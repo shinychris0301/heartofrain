@@ -26,7 +26,11 @@ namespace HeartOfTheRain.App.Shop
   public void EndDrag(bool reducedMotion=false)
   {
    if(!Dragging)return;Dragging=false;float delta=Position-(Index+1);
-   from=Position;to=Index+1+(Math.Abs(delta)>=.16f?(delta>0?1:-1):0);elapsed=0;Sliding=true;Touch();if(reducedMotion)Finish();
+   from=Position;to=Index+1+(Math.Abs(delta)>=.16f?(delta>0?1:-1):0);
+   // Commit the card being shown before the easing ends. A paused animation
+   // must not leave its visible SKU behind the previously selected SKU.
+   Index=((int)Math.Round(to)-1+Count)%Count;
+   elapsed=0;Sliding=true;Touch();if(reducedMotion)Finish();
   }
   public void Cancel(){Dragging=Sliding=false;Position=Count>1?Index+1:0;Touch();}
   public void Tick(float delta,bool paused,bool reducedMotion,bool holdAuto=false)

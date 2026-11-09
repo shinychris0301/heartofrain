@@ -29,7 +29,12 @@ namespace HeartOfTheRain.App.RuStore {
         public void GetPurchaseAvailability(Action<PayReply<PayAvailability>> done){
             Dispatch(done,complete=>{
 #if HOTR_RUSTORE_PAY
-                RuStorePayClient.Instance.GetPurchaseAvailability(error=>{LogUnavailable(error);complete(PayReply<PayAvailability>.Fail(Error(error)));},value=>{if(value!=null&&!value.isAvailable)LogUnavailable(value.cause);complete(value==null?PayReply<PayAvailability>.Fail("MissingAvailability"):PayReply<PayAvailability>.Ok(new PayAvailability(value.isAvailable)));});
+                RuStorePayClient.Instance.GetUserAuthorizationStatus(
+                    error=>complete(PayReply<PayAvailability>.Fail(Error(error))),
+                    status=>{
+                        if(status!=UserAuthorizationStatus.AUTHORIZED){complete(PayReply<PayAvailability>.Fail("RuStoreUserUnauthorized"));return;}
+                        RuStorePayClient.Instance.GetPurchaseAvailability(error=>{LogUnavailable(error);complete(PayReply<PayAvailability>.Fail(Error(error)));},value=>{if(value!=null&&!value.isAvailable)LogUnavailable(value.cause);complete(value==null?PayReply<PayAvailability>.Fail("MissingAvailability"):PayReply<PayAvailability>.Ok(new PayAvailability(value.isAvailable)));});
+                    });
 #endif
             });
         }
@@ -46,13 +51,18 @@ namespace HeartOfTheRain.App.RuStore {
         }
         public void Purchase(PayRequest request,Action<PayReply<PayLocator>> done){
             if(request==null||!request.Valid){done(PayReply<PayLocator>.Fail("InvalidServerOrder"));return;}if(!authority.WalletReady){done(PayReply<PayLocator>.Fail("AuthoritativeWalletUnavailable"));return;}
-            PurchaseCore(request,done);
+            PurchaseCore(request,done,false);
         }
         public void PurchaseDirect(PayRequest request,Action<PayReply<PayLocator>> done){
             if(request==null||!request.Valid){done(PayReply<PayLocator>.Fail("InvalidLocalOrder"));return;}
-            PurchaseCore(request,done);
+            // No invoice has been opened if this fresh authorization/availability
+            // check fails, so the durable dispatched intent can close as not sent.
+            GetPurchaseAvailability(availability=>{
+                if(!availability.Succeeded||!availability.value.available){done(PayReply<PayLocator>.Fail(availability.error?.code??"RuStoreUnavailable"));return;}
+                PurchaseCore(request,done,true);
+            });
         }
-        void PurchaseCore(PayRequest request,Action<PayReply<PayLocator>> done){
+        void PurchaseCore(PayRequest request,Action<PayReply<PayLocator>> done,bool direct){
             Dispatch(done,complete=>{
 #if HOTR_RUSTORE_PAY
                 // Supply the actual SDK AppUserId field. Never replace a
@@ -61,7 +71,10 @@ namespace HeartOfTheRain.App.RuStore {
                 RuStorePayClient.Instance.Purchase(parameters,PreferredPurchaseType.ONE_STEP,error=>complete(PayReply<PayLocator>.Fail(Error(error),true,RecoveryPurchaseId(error))),value=>{
                     if(value==null){complete(PayReply<PayLocator>.Fail("MissingPurchaseResult",true));return;}
                     var locator=new PayLocator(value.purchaseId?.value,value.invoiceId?.value,value.orderId?.value,value.productId?.value,value.quantity?.value??0,value.sandbox);
-                    complete(locator.Matches(request)?PayReply<PayLocator>.Ok(locator):PayReply<PayLocator>.Fail("PurchaseCorrelationMismatch",true));
+                    // A review build can still receive a live payment if RuStore's
+                    // tester mode is not active. The provider's sandbox bit is an
+                    // observed property, never an input to the direct order match.
+                    complete((direct?locator.MatchesDirect(request):locator.Matches(request))?PayReply<PayLocator>.Ok(locator):PayReply<PayLocator>.Fail("PurchaseCorrelationMismatch",true));
                 });
 #endif
             },true);
@@ -101,7 +114,7 @@ namespace HeartOfTheRain.App.RuStore {
             },true);
         }
         public void AcknowledgeDirect(PayRequest request,PayPurchase purchase,DirectPurchaseReceipt receipt,Action<PayReply<PayAvailability>> done){
-            if(receipt==null||!receipt.sandbox.Equals(request?.sandbox)||receipt.orderId!=request.orderId||
+            if(receipt==null||request==null||receipt.sandbox!=purchase?.locator?.sandbox||receipt.orderId!=request.orderId||
                 receipt.productId==null||receipt.storeProductId!=request.productId||receipt.purchaseId!=purchase?.locator?.purchaseId||
                 receipt.invoiceId!=purchase.locator.invoiceId||!DirectPurchaseLedger.Confirmed(request,purchase,DirectPurchaseCatalog.Find(receipt.productId))||
                 receipt.phase!="Credited"&&receipt.phase!="Acknowledged"){
@@ -113,7 +126,7 @@ namespace HeartOfTheRain.App.RuStore {
                 RuStorePayClient.Instance.UpdateAcknowledgementState(new PurchaseId(purchase.locator.purchaseId),AcknowledgementState.ACKNOWLEDGED,null,
                     error=>complete(PayReply<PayAvailability>.Fail(Error(error),true)),state=>{
                         if(state!=AcknowledgementState.ACKNOWLEDGED){complete(PayReply<PayAvailability>.Fail("AcknowledgementPending",true));return;}
-                        GetPurchase(purchase.locator.purchaseId,observed=>complete(observed.Succeeded&&observed.value.Matches(request)&&
+                        GetPurchase(purchase.locator.purchaseId,observed=>complete(observed.Succeeded&&observed.value.MatchesDirect(request)&&
                             observed.value.acknowledgementState=="ACKNOWLEDGED"?PayReply<PayAvailability>.Ok(new PayAvailability(true)):PayReply<PayAvailability>.Fail("AcknowledgementNotVerified",true)));
                     });
 #endif

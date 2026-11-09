@@ -21,6 +21,20 @@ namespace HeartOfTheRain.App.NoMoves {
         bool noticePending,applicationPaused;string nextScreen;ContinueOffer nextQuote;int nextCoins;bool nextBusy;Coroutine noticeTimer;
         Font Title=>art&&art.titleFont?art.titleFont:Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         Font Regular=>art&&art.bodyFont?art.bodyFont:Title;
+        Font FontFor(string role,string value,Font fallback){
+            Font candidate=art&&art.fontRoles?art.fontRoles.NoMoves(role):null;
+            if(candidate)foreach(char c in value)if(!char.IsControl(c)&&!candidate.HasCharacter(c)){candidate=null;break;}
+            return candidate?candidate:fallback;
+        }
+        static string TextRole(string name){
+            if(name=="Notice title")return "notice-title";
+            if(name=="Continue title")return "continue-title";
+            if(name=="End title")return "end-title";
+            if(name=="Shop title")return "shop-title";
+            if(name=="Offer description"||name=="Shop availability"||name=="Purchase reconciliation"||name=="Continue status"||name=="Waiting title")return "status";
+            if(name=="Life loss warning")return "warning";
+            return "action";
+        }
         public void Show(string screen,ContinueOffer offer,int balance,bool disabled){
             if(noticePending&&screen!="notice"){nextScreen=screen;nextQuote=offer;nextCoins=balance;nextBusy=disabled;return;}
             if(screen!="shop")checkout86Open=false;Screen=screen;quote=offer;coins=balance;busy=disabled;Build();canvas.gameObject.SetActive(true);Layout();
@@ -51,7 +65,12 @@ namespace HeartOfTheRain.App.NoMoves {
             float scale=Mathf.Max(.25f,Mathf.Min(home.CurrentUIScale,Mathf.Min(sr.width/320,sr.height/520)));scaler.scaleFactor=scale;canvas.scaleFactor=scale;float w=sr.width/scale,h=sr.height/scale;Place(safe,sr.x/scale,(UnityEngine.Screen.height-sr.yMax)/scale,w,h);
             bool compact=h<680||w<345;float pw=Mathf.Min(w-16,430);body=R("No Moves content",safe);
             if(Screen=="notice"){
-                Place(body,(w-pw)/2,(h-86)/2,pw,86);var band=Picture(body,"Notice band",art?art.notice:null,0,0,pw,86,true);if(!band.sprite)band.color=new Color32(18,64,107,255);Label(body,"Notice title",NoMovesText.T("out"),12,0,pw-24,86,30,true,new Color32(255,247,225,255));
+                // The approved notice is one short band. A second dialog frame
+                // adds an overlapping panel before the Continue offer appears.
+                Place(body,(w-pw)/2,(h-86)/2,pw,86);
+                Picture(body,"Notice band",art?art.notice:null,0,0,pw,86,true);
+                var notice=Button(body,"No moves notice","notice","",0,0,pw,86,null);
+                Label(notice.transform,"Notice title",NoMovesText.T("out"),12,0,pw-24,86,30,true,new Color32(255,247,225,255));
             }else if(Screen=="waiting"){
                 Place(body,(w-pw)/2,(h-70)/2,pw,70);Label(body,"Waiting title",NoMovesText.T("loadingOffer"),12,0,pw-24,70,22,true,Color.white);
             }else if(Screen=="shop")BuildShop(w,h,pw);
@@ -80,8 +99,8 @@ namespace HeartOfTheRain.App.NoMoves {
             Picture(body,"Lost heart",art?art.heart:null,(pw-54)/2,70,54,54,false,true);
             Label(body,"Life loss warning",NoMovesText.T("loseLife"),12,130,pw-24,38,18,false,new Color32(27,47,66,255));
             // Match the approved compact primary: fit localized copy and preserve its gold corners.
-            float keepWidth=Mathf.Clamp(Measure(NoMovesText.T("keep"),22,true)+50,185,pw-40);
-            float endWidth=Mathf.Clamp(Measure(NoMovesText.T("end"),18,true)+46,185,pw-40);
+            float keepWidth=Mathf.Clamp(Measure(NoMovesText.T("keep"),22)+50,185,pw-40);
+            float endWidth=Mathf.Clamp(Measure(NoMovesText.T("end"),18)+46,185,pw-40);
             Button(body,"Keep attempt","back",NoMovesText.T("keep"),(pw-keepWidth)/2,178,keepWidth,57,art?art.primary:null);
             Button(body,"End attempt","end",NoMovesText.T("end"),(pw-endWidth)/2,244,endWidth,48,art?art.secondary:null,18);
         }
@@ -107,19 +126,19 @@ namespace HeartOfTheRain.App.NoMoves {
                 var face=buy.targetGraphic as Image;if(face&&face.sprite)face.pixelsPerUnitMultiplier=(300f/30)*canvas.referencePixelsPerUnit/face.sprite.pixelsPerUnit;
                 buy.interactable=selected&&!checkout.busy&&(pending||checkout.canBuy?.Invoke(pack.id)==true);y+=91;
             }
-            float backWidth=Mathf.Clamp(Regular?Measure(NoMovesText.T("return"),17)+46:185,160,iw);
+            float backWidth=Mathf.Clamp(Measure(NoMovesText.T("return"),17)+46,160,iw);
             Place(content,0,0,iw,Mathf.Max(y,listHeight));var back=Button(interior,"Shop back","back",NoMovesText.T("return"),(iw-backWidth)/2,footerY,backWidth,48,art?art.secondary:null,17);
             var backFace=back.targetGraphic as Image;if(backFace&&backFace.sprite)backFace.pixelsPerUnitMultiplier=4*canvas.referencePixelsPerUnit/backFace.sprite.pixelsPerUnit;
         }
-        float Measure(string text,int fontSize,bool title=false){var settings=new TextGenerationSettings{font=title?Title:Regular,fontSize=fontSize,scaleFactor=1,fontStyle=FontStyle.Normal,horizontalOverflow=HorizontalWrapMode.Overflow,verticalOverflow=VerticalWrapMode.Overflow,richText=false,lineSpacing=1};return new TextGenerator().GetPreferredWidth(text,settings);}
+        float Measure(string text,int fontSize){var settings=new TextGenerationSettings{font=FontFor("action",text,Title),fontSize=fontSize,scaleFactor=1,fontStyle=FontStyle.Normal,horizontalOverflow=HorizontalWrapMode.Overflow,verticalOverflow=VerticalWrapMode.Overflow,richText=false,lineSpacing=1};return new TextGenerator().GetPreferredWidth(text,settings);}
         void Close(Transform root,float width){var close=Button(root,"Continue close","back","",width-54,-19,48,48,null);Picture(close.transform,"Close art",art?art.close:null,-2,-2,52,52,false,true);}
         Button Button(Transform parent,string name,string action,string text,float x,float y,float w,float h,Sprite sprite,int font=22){var r=R(name,parent);Place(r,x,y,w,h);var hit=r.gameObject.AddComponent<Image>();hit.color=Color.clear;var button=r.gameObject.AddComponent<Button>();button.targetGraphic=hit;button.interactable=!busy;int binding=generation;button.onClick.AddListener(()=>{if(binding==generation&&Visible&&!busy)Requested?.Invoke(action);});var graphic=Picture(r,name+" art",sprite,0,0,w,h,true);if(graphic&&sprite){
                 if(art&&(sprite==art.primary||sprite==art.secondary)){
                     float density=sprite==art.primary?Mathf.Max(300f/35,(sprite.border.y+sprite.border.w)/Mathf.Max(1,h)):4;
                     graphic.pixelsPerUnitMultiplier=density*canvas.referencePixelsPerUnit/sprite.pixelsPerUnit;
                 }
-                button.targetGraphic=graphic;button.colors=new ColorBlock{normalColor=Color.white,highlightedColor=new Color(1,1,.94f),pressedColor=new Color(.85f,.9f,1),selectedColor=Color.white,disabledColor=new Color(.65f,.65f,.65f),colorMultiplier=1,fadeDuration=.1f};}if(!string.IsNullOrEmpty(text))Label(r,name+" label",text,5,0,w-10,h,font,true,art&&sprite==art.secondary?new Color32(27,47,66,255):Color.white);return button;}
-        Text Label(Transform parent,string name,string text,float x,float y,float w,float h,int size,bool title,Color color){var r=R(name,parent);Place(r,x,y,w,h);var t=r.gameObject.AddComponent<Text>();t.font=title?Title:Regular;t.text=text;t.fontSize=size;t.color=color;t.raycastTarget=false;t.supportRichText=false;t.alignment=TextAnchor.MiddleCenter;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Truncate;t.resizeTextForBestFit=true;t.resizeTextMinSize=Mathf.Max(11,size-5);t.resizeTextMaxSize=size;return t;}
+                button.targetGraphic=graphic;button.colors=new ColorBlock{normalColor=Color.white,highlightedColor=new Color(1,1,.94f),pressedColor=new Color(.85f,.9f,1),selectedColor=Color.white,disabledColor=new Color(.65f,.65f,.65f),colorMultiplier=1,fadeDuration=.1f};}if(!string.IsNullOrEmpty(text)){var label=Label(r,name+" label",text,5,0,w-10,h,font,true,art&&sprite==art.secondary?new Color32(27,47,66,255):Color.white);if(name=="Play on"||name=="Keep attempt"||name=="End attempt")HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplySoftAction(label);else HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyModal(label);}return button;}
+        Text Label(Transform parent,string name,string text,float x,float y,float w,float h,int size,bool title,Color color){var r=R(name,parent);Place(r,x,y,w,h);var t=r.gameObject.AddComponent<Text>();t.font=FontFor(TextRole(name),text,title?Title:Regular);t.text=text;t.fontSize=size;t.color=color;t.raycastTarget=false;t.supportRichText=false;t.alignment=TextAnchor.MiddleCenter;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Truncate;t.resizeTextForBestFit=true;t.resizeTextMinSize=Mathf.Max(11,size-5);t.resizeTextMaxSize=size;if(name=="Notice title"||name=="Continue title"||name=="End title"||name=="Shop title")HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyModal(t);return t;}
         Image Picture(Transform parent,string name,Sprite sprite,float x,float y,float w,float h,bool sliced=false,bool aspect=false,float multiplier=1){var r=R(name,parent);Place(r,x,y,w,h);var im=r.gameObject.AddComponent<Image>();im.sprite=sprite;im.color=sprite?Color.white:Color.clear;im.raycastTarget=false;im.preserveAspect=aspect;im.type=sliced&&sprite&&sprite.border!=Vector4.zero?Image.Type.Sliced:Image.Type.Simple;im.pixelsPerUnitMultiplier=multiplier;return im;}
         RectTransform R(string name,Transform parent){var r=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();r.SetParent(parent,false);r.anchorMin=r.anchorMax=r.pivot=new Vector2(0,1);Nodes[name]=r;return r;}
         static void Place(RectTransform r,float x,float y,float w,float h){r.anchoredPosition=new Vector2(x,-y);r.sizeDelta=new Vector2(w,h);}

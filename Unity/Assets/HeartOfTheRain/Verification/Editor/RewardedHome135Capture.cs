@@ -16,7 +16,7 @@ namespace HeartOfTheRain.Verification
     public static class RewardedHome135Capture
     {
         const string Key="HOTR.RewardedHome135Capture";
-        static readonly Vector2Int[] Sizes={new Vector2Int(360,640),new Vector2Int(390,844)};
+        static readonly Vector2Int[] Sizes={new Vector2Int(320,480),new Vector2Int(360,640),new Vector2Int(390,844),new Vector2Int(412,915)};
         static double started,readyAt;static int index;static string error;
         static RewardedHome135Capture(){if(SessionState.GetBool(Key,false))Attach();}
         static object Group(){var a=typeof(Editor).Assembly;var t=a.GetType("UnityEditor.GameViewSizes");var i=typeof(ScriptableSingleton<>).MakeGenericType(t).GetProperty("instance",BindingFlags.Public|BindingFlags.Static).GetValue(null);return t.GetMethod("GetGroup").Invoke(i,new[]{Enum.Parse(a.GetType("UnityEditor.GameViewSizeGroupType"),SessionState.GetString(Key+".group","Standalone"))});}
@@ -35,7 +35,7 @@ namespace HeartOfTheRain.Verification
         }
         static void Attach(){started=readyAt=EditorApplication.timeSinceStartup;index=0;error="";Application.logMessageReceived+=OnLog;EditorApplication.update+=Tick;}
         static void OnLog(string message,string stack,LogType type){if(type==LogType.Error||type==LogType.Exception||type==LogType.Assert)error=message+"\n"+stack;}
-        static string Output=>Path.GetFullPath("../Verification/Evidence/RewardedHome135");
+        static string Output=>Path.GetFullPath("../Verification/Evidence/Review148");
         static void Tick()
         {
             try
@@ -46,12 +46,15 @@ namespace HeartOfTheRain.Verification
                 View().Repaint();if(Screen.width!=Sizes[index].x||Screen.height!=Sizes[index].y){readyAt=EditorApplication.timeSinceStartup;return;}
                 if(EditorApplication.timeSinceStartup-readyAt<1)return;
                 var home=UnityEngine.Object.FindFirstObjectByType<HomePage>();if(!home||!home.PresentationVisible)return;
-                GameLocale.Select(4);home.SetRewardedShortcut(true,false,"...");
+                GameLocale.Select(4);home.ShowEvents(false);home.SetRewardedShortcut(true,false,"...");
+                if(!home.GetComponentsInChildren<RectTransform>().Any(r=>r.name=="video"))home.ShowEvents(true);
                 string forwarded=null;UnityEngine.Events.UnityAction<string> onRoute=action=>forwarded=action;home.NavigationRequested.AddListener(onRoute);home.Request("video");home.NavigationRequested.RemoveListener(onRoute);if(forwarded!="video")throw new InvalidOperationException("Home video action was not forwarded to page routing.");
-                var icon=home.GetComponentsInChildren<Image>().SingleOrDefault(i=>i.name=="video-icon");if(!icon||!icon.sprite)throw new InvalidOperationException("Native Home video icon is not bound.");
-                var team=home.GetComponentsInChildren<RectTransform>().SingleOrDefault(r=>r.name=="team");var video=home.GetComponentsInChildren<RectTransform>().SingleOrDefault(r=>r.name=="video");
+                var icon=home.GetComponentsInChildren<Image>().SingleOrDefault(i=>i.name=="video-icon"||i.name=="drawer-video-icon");if(!icon||!icon.sprite)throw new InvalidOperationException("Native Home video icon is not bound.");
+                var team=home.GetComponentsInChildren<RectTransform>().SingleOrDefault(r=>r.name=="team"||r.name=="drawer-team");var video=home.GetComponentsInChildren<RectTransform>().SingleOrDefault(r=>r.name=="video"||r.name=="drawer-video");
                 if(!team||!video||video.position.y>=team.position.y)throw new InvalidOperationException("Native Video shortcut is not below Team Quest.");
-                Directory.CreateDirectory(Output);Capture(home,Path.Combine(Output,"Home_"+Screen.width+"x"+Screen.height+".png"));
+                Directory.CreateDirectory(Output);Capture(home,Path.Combine(Output,"Home_"+Screen.width+"x"+Screen.height+"_Blue.png"));
+                home.SetRewardedShortcut(true,true,"●");
+                Capture(home,Path.Combine(Output,"Home_"+Screen.width+"x"+Screen.height+"_Green.png"));
                 index++;if(index==Sizes.Length){Finish(0);return;}Selection(View()).SetValue(View(),SessionState.GetInt(Key+".first",0)+index);readyAt=EditorApplication.timeSinceStartup;
             }
             catch(Exception ex){error=ex.ToString();Finish(1);}

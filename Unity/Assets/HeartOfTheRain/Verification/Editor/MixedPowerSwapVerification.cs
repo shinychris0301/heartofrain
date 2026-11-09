@@ -65,8 +65,8 @@ namespace HeartOfTheRain.Verification
             check(wave.All(s=>s.after.pieces.Any(p=>p.id==made.id&&p.family=="power"&&p.power==expected)),"Reward survives every action in the originating wave "+label);
             check(wave.All(s=>(s.powerPlan.flight!=null?new[]{s.powerPlan.flight}:s.powerPlan.flights??new ReviewFlight[0]).All(f=>f.targetX!=made.x||f.targetY!=made.y)),"Actual aimed projectiles select another eligible cell "+label);
             check(board.Moves==19&&board.Turn==1&&board.Status!="Resolution limit","Exactly one settled move and turn "+label);board.Validate();
-            var playback=BoardPlayback.Build(turn.steps,board.Level);var creation=playback.First(s=>s.created.Any(p=>p.id==made.id));var view=new BoardPresentation();view.Add(creation,0);var draw=view.Sample(creation,creation.before,.08f,0).FirstOrDefault(d=>d.pieceId==made.id&&d.bank=="power");
-            check(draw!=null&&draw.key==BoardPresentation.CreationClip(BoardPresentation.PowerAtlas(expected)),"Generated item receives authored creation playback "+label);
+            var playback=BoardPlayback.Build(turn.steps,board.Level);var creation=playback.First(s=>s.created.Any(p=>p.id==made.id));var view=new BoardPresentation();view.Add(creation,0);var draw=view.Sample(creation,creation.before,.08f,0).FirstOrDefault(d=>d.pieceId==made.id&&d.bank=="originalPower");
+            check(draw!=null&&draw.key==BoardPresentation.CreationClip(BoardPresentation.PowerAtlas(expected)),"Generated item receives authored creation playback "+label+" (draw="+(draw==null?"none":draw.bank+"/"+draw.key)+")");
             report.cases.Add(new CaseResult{name=label,sourcePower=sourcePower,recipe=recipe,createdId=made.id,createdKind=made.power,chained=chained,sourceHitsBirthCell=contacted,protectedBirth=protectedBirth});
         }
         static void ExistingChainAndExpiry(int rotation,Report report,Action<bool,string> check)

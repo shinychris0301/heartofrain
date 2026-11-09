@@ -3,5 +3,9 @@
     <!-- Ordinary verification API22 stays unchanged; the explicit C#/Java
          identity constructor refuses operation below API26. No initializer. -->
     <uses-sdk android:minSdkVersion="22" />
-    <application />
+    <application>
+        <activity android:name="com.heartoftherain.identity.VkNativeAuthActivity209"
+                  android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden"
+                  android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
 </manifest>

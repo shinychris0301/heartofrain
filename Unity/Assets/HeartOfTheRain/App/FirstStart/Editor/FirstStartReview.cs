@@ -1,7 +1,64 @@
 #if UNITY_EDITOR
-using System;using System.IO;using System.Linq;using UnityEditor;using UnityEditor.SceneManagement;using UnityEngine;
+using System;using System.IO;using System.Linq;using System.Collections.Generic;using System.Reflection;using UnityEditor;using UnityEditor.SceneManagement;using UnityEngine;using UnityEngine.UI;
+using HeartOfTheRain.App.Home;using HeartOfTheRain.App.Journey;using HeartOfTheRain.App.Localization;using HeartOfTheRain.App.Settings;using HeartOfTheRain.Branding.Fonts;using HeartOfTheRain.M46;
 namespace HeartOfTheRain.App.FirstStart.Editor {
  public static class FirstStartReview {
+  [Serializable] sealed class FontReport {public string status,unity;public int cases,checks;public List<string> failures=new List<string>();}
+  sealed class Memory:ISettingsStore {readonly Dictionary<string,int> values=new Dictionary<string,int>();public int Read(string key,int fallback)=>values.TryGetValue(key,out int value)?value:fallback;public void Write(string key,int value){values[key]=value;}public void Flush(){}}
+  static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+  static void Check(FontReport report,bool value,string message){report.checks++;if(!value)report.failures.Add(message);}
+  public static void RunFontStage()
+  {
+   string output=Path.GetFullPath(Environment.GetEnvironmentVariable("HOTR_FIRST_START_FONT_OUT")??"../Verification/Evidence/FontOptionF/FirstStartEditor179_Report.json");
+   Directory.CreateDirectory(Path.GetDirectoryName(output));var report=new FontReport{unity=Application.unityVersion};int original=GameLocale.Current;
+   try
+   {
+    var assets=AssetDatabase.LoadAssetAtPath<FirstStartAssets>(Root+"FirstStartAssets.asset");
+    Check(report,assets&&assets.Home&&assets.Home.fontRoles,"First Start has assigned Option F roles");
+    if(!assets||!assets.Home||!assets.Home.fontRoles)throw new InvalidOperationException("First Start font assets missing");
+    var roles=assets.Home.fontRoles;var lessons=assets.lessons.Select(v=>JsonUtility.FromJson<LevelData>(v.text)).ToArray();
+    string opening=JsonUtility.FromJson<JourneyCatalog>(assets.shared.shop.teams.leaderboard.journey.catalog.text).chapters[0].opening;
+    foreach(int locale in new[]{0,1,2,3,4})foreach(var size in new[]{new Vector2(320,480),new Vector2(360,640),new Vector2(393,852),new Vector2(720,1024)})foreach(int state in new[]{0,1,2})
+    {
+     GameLocale.Select(locale);var session=new FirstStartSession(new Memory(),lessons);if(state>0)session.Next();
+     var frame=FirstStartLayout.Build(size.x,size.y,session,opening,true,state==2);
+     var owner=new GameObject("First Start font fixture");
+     try
+     {
+      var home=owner.AddComponent<HomePage>();var page=owner.AddComponent<FirstStartPage>();page.home=home;page.assets=assets;
+      typeof(FirstStartPage).GetMethod("Build",Private).Invoke(page,null);
+      foreach(string part in new[]{"chrome","content","overlay"})
+      {
+       var model=part=="chrome"?frame.chrome:part=="content"?frame.content:frame.overlay;
+       var root=(RectTransform)typeof(FirstStartPage).GetField(part,Private).GetValue(page);
+       typeof(FirstStartPage).GetMethod("Render",Private).Invoke(page,new object[]{model,root});
+       foreach(var e in model.elements)
+       {
+        if(e.kind!="text"&&e.kind!="paragraph"&&e.kind!="heading")continue;
+        RectTransform node=null;foreach(var rect in root.GetComponentsInChildren<RectTransform>(true))if(rect.name==e.id){node=rect;break;}
+        Check(report,node!=null,"missing "+e.id+" locale "+locale+" "+size+" state "+state);
+        if(!node)continue;var labels=node.GetComponentsInChildren<Text>(true);
+        Check(report,labels.Length>0,"no text for "+e.id);
+        foreach(var label in labels)
+        {
+         Font expected=roles.FirstStart(e.id,e.kind);bool supported=expected!=null;
+         if(supported)foreach(char c in label.text)if(!char.IsControl(c)&&!expected.HasCharacter(c)){supported=false;break;}
+         Font fallback=e.kind=="paragraph"?assets.Home.regularFont:assets.Home.boldFont;
+         Check(report,label.font==(supported?expected:fallback),"font "+e.id+" locale "+locale);
+         Check(report,!label.supportRichText&&!label.raycastTarget,"plain non-interactive "+e.id);
+         Check(report,label.preferredWidth<=label.rectTransform.rect.width+1.5f,"width "+e.id+" locale "+locale+" "+size);
+         Check(report,label.preferredHeight<=label.rectTransform.rect.height+1.5f,"height "+e.id+" locale "+locale+" "+size);
+        }
+       }
+      }
+      report.cases++;
+     }
+     finally{UnityEngine.Object.DestroyImmediate(owner);}
+    }
+   }
+   catch(Exception error){report.failures.Add(error.ToString());}
+   finally{GameLocale.Select(original);report.status=report.failures.Count==0?"PASS_FIRST_START_FONT_STAGE":"FAIL_FIRST_START_FONT_STAGE";File.WriteAllText(output,JsonUtility.ToJson(report,true));Debug.Log(report.status+" checks="+report.checks+" cases="+report.cases+" failures="+report.failures.Count);EditorApplication.Exit(report.failures.Count==0?0:1);}
+  }
   const string Root="Assets/HeartOfTheRain/App/FirstStart/";
   [MenuItem("Heart of the Rain/App/M65/Open First Start Review")]
   public static void Review(){if(EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())EditorSceneManager.OpenScene(Root+"Scenes/M65_First_Start_Review.unity");}

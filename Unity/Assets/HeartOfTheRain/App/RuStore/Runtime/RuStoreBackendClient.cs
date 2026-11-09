@@ -411,6 +411,10 @@ namespace HeartOfTheRain.App.RuStore
             if(!Require(WalletReady && ValidCommand(commandId, revision) && PayRequest.Hex(attemptId) && tool >= 0 && tool <= 3, done)) return;
             Send("POST", "/v1/attempts/" + attemptId + "/tools", new ToolCommand { commandId = commandId, expectedRevision = revision, tool = tool }, json => Mutation(json, "attempt.tool", attemptId), done);
         }
+        public void BuyTool(string commandId, long revision, string attemptId, int tool, Action<PayReply<RuStoreWalletMutation>> done) {
+            if(!Require(WalletReady && ValidCommand(commandId, revision) && PayRequest.Hex(attemptId) && tool >= 0 && tool <= 3, done)) return;
+            Send("POST", "/v1/attempts/" + attemptId + "/tools/buy", new ToolCommand { commandId = commandId, expectedRevision = revision, tool = tool }, json => Mutation(json, "attempt.buy_tool", attemptId), done);
+        }
         public void Refill(string commandId, long revision, Action<PayReply<RuStoreWalletMutation>> done) {
             if(!Require(WalletReady && ValidCommand(commandId, revision), done)) return;
             Send("POST", "/v1/wallet/refill", new WalletCommand { commandId = commandId, expectedRevision = revision }, json => Mutation(json, "life.refill", null), done);

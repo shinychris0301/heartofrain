@@ -219,6 +219,21 @@ namespace HeartOfTheRain.Verification {
         }using(var f=new Fixture("privacy")){
             f.Drive(f.flow.Watch(new AdPrivacy85(false))).End();Need(f.api.statusCalls==0&&f.providers.Count==0&&!f.flow.Busy,"MissingExplicitConsentMakesNoRequest");
         }}
+        static void ClosedBeforeReward(){using(var f=new Fixture("closedBeforeReward")){
+            var first=f.Watch();var firstIntent=f.Saved();f.Finish(first,false);
+            Need(f.api.cancelCalls==1&&f.api.cancelIds.Single()==firstIntent.cancelCommandId&&f.api.opportunity.state=="Cancelled",
+                "ShownButUnrewardedAdCancelsItsExactReservation");
+            Need(f.api.reportCalls==0&&f.api.claimCalls==0&&f.api.grants==0&&f.api.coins==1250&&
+                f.projectedCoins==1250&&f.flow.Receipt==null&&!f.flow.Pending&&!File.Exists(f.path),
+                "EarlyCloseCannotCreditOrLeaveAHiddenPendingIntent");
+            f.Open();f.Drive(f.flow.Refresh()).End();
+            Need(f.flow.Status!=null&&f.flow.Status.available&&f.flow.Status.remainingToday==3&&
+                f.flow.Error==null&&f.providers.Count==1,"EarlyCloseDoesNotConsumeDailyQuotaOrReplayVideoOnRestart");
+            var second=f.Watch();f.Finish(second);
+            Need(f.providers.Count==2&&f.api.reserveCalls==2&&f.api.cancelCalls==1&&f.api.grants==1&&
+                f.api.coins==1650&&f.projectedCoins==1650&&f.flow.Receipt?.coins==400&&!f.flow.Pending,
+                "ExplicitRetryAfterEarlyCloseCanClaimOnce");
+        }}
         static void WalletRefresh(){using(var f=new Fixture("wallet")){
             f.failRefreshOnce=true;var driver=f.Watch();f.Finish(driver);
             Need(f.api.grants==1&&f.projectedCoins==1250&&f.flow.Receipt==null&&f.flow.Pending,"ClaimedButWalletUnavailableKeepsReceiptHidden");
@@ -277,6 +292,17 @@ namespace HeartOfTheRain.Verification {
             f.renewOnAuthorize=true;f.providers[0].Emit(RewardedSignal85.Closed);driver.End();
             Need(f.access&&f.authorizations>=2&&f.api.reportIds.SequenceEqual(new[]{ids.reportCommandId})&&f.api.claimIds.SequenceEqual(new[]{ids.claimCommandId})&&f.api.grants==1&&f.projectedCoins==1650&&f.flow.Receipt?.coins==400&&!f.flow.Pending,"ExplicitPostAdAuthorizationRenewsBeforeSingleClaim");
         }}
+        static void LongLocalPresentation(){
+            var watch=new LocalAdPresentationWait149();
+            for(int i=0;i<240;i++)Need(!watch.TimedOut(true,false,1f),"VisibleNativeAdMustRetainCompletionListenerBeyond120Seconds");
+            for(int i=0;i<4;i++)Need(!watch.TimedOut(true,true,1f),"ReturnedGameAllowsDelayedDismissalCallback");
+            Need(watch.TimedOut(true,true,1f),"MissingDismissalCallbackEventuallyReleasesLocalFlow");
+            var notShown=new LocalAdPresentationWait149();
+            for(int i=0;i<7;i++)Need(!notShown.TimedOut(false,true,1f),"UnshownAdWaitsForSdkFailure");
+            Need(notShown.TimedOut(false,true,1f),"UnshownAdCannotLeaveShopBusyForever");
+            var neverLostFocus=new LocalAdPresentationWait149();
+            for(int i=0;i<240;i++)Need(!neverLostFocus.TimedOut(true,true,1f),"ShownAdWithoutFocusSignalMustWaitForSdkDismissal");
+        }
         static void StaleOwnerAndUnwind(){using(var f=new Fixture("stale")){
             var oldDriver=f.Watch();var old=f.providers[0];f.access=false;f.flow.Invalidate();old.Emit(RewardedSignal85.Shown);old.Emit(RewardedSignal85.CompletedInfoOnly);
             Need(!f.Saved().CompletionReported&&f.api.reportCalls==0&&f.api.grants==0,"OldOwnerCallbacksCannotMarkCompletion");
@@ -304,13 +330,15 @@ namespace HeartOfTheRain.Verification {
                 Case("FreshReserveUnconfiguredTrustedDenialResolves",()=>FreshReserveDenial(503,"trusted_completion_unavailable"));
                 Case("UnprovenReserveDenialsRetainExactIntent",UnprovenReserveDenials);
                 Case("UnknownReserveThenDefinitiveDenialRetainsExactIntent",UnknownThenDefinitiveDenial);
-                Case("IncompleteQuotaAndConsent",IncompleteAndQuota);Case("WalletBeforeReceipt",WalletRefresh);
+                Case("IncompleteQuotaAndConsent",IncompleteAndQuota);Case("ClosedBeforeRewardAndExplicitRetry",ClosedBeforeReward);
+                Case("WalletBeforeReceipt",WalletRefresh);
                 Case("DiskBeforeCommit",DiskBeforeCommit);Case("DiskAfterCommitAcknowledgement",DiskLostAck);
                 Case("SameProcessCompletionBeforeCommitRetry",DiskCompletionRetry);
                 Case("FinalResolvedCommitFailureHidesFeedback",()=>FinalResolutionFailure(false));Case("FinalClearFailureRecoversSameReceipt",()=>FinalResolutionFailure(true));Case("LostClearAcknowledgementConfirmedByRead",LostClearAcknowledgement);
                 Case("DiskCorruptionFailsClosed",Corruption);Case("StaleOwnerAndInterleavedUnwind",StaleOwnerAndUnwind);
                 Case("MissingJournalServerReportedCompletion",()=>MissingJournalServerCompletion(false));Case("MissingJournalServerVerifiedCompletion",()=>MissingJournalServerCompletion(true));
                 Case("AccessExpiryDuringExternalAdPresentation",ExpiredAccessDuringPresentation);
+                Case("LongLocalAdKeepsCompletionListener",LongLocalPresentation);
                 if(report.errors.Count==0)report.status="PASS_NATIVE_REWARDED_ADS_FLOW85";
             }catch(Exception error){report.errors.Add(error.GetType().Name);}
             string output=Environment.GetEnvironmentVariable("HOTR_ADS85_OUTPUT");if(string.IsNullOrEmpty(output))output=Path.Combine(workspace,"Verification","Evidence","ShopAds85");

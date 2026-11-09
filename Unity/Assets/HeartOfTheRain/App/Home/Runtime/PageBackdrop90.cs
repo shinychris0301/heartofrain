@@ -48,6 +48,14 @@ namespace HeartOfTheRain.App.Home
                 : new Rect(0, (1 - source / target) / 2, 1, source / target);
         }
 
+        // Rankings renders TA_Background as a full Image with preserveAspect off.
+        // RawImage pages use the same texture but otherwise crop it with Cover.
+        // Keep their backdrop root and draw order while matching Rankings' UVs.
+        public static void MatchRankings(RawImage image)
+        {
+            if (image) image.uvRect = new Rect(0, 0, 1, 1);
+        }
+
         static void SetBounds(MaskableGraphic graphic, float left, float bottom, float right, float top)
         {
             graphic.maskable = false;

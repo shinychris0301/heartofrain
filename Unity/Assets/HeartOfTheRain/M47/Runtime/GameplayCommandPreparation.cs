@@ -57,9 +57,11 @@ namespace HeartOfTheRain.M47 {
         }
         HashSet<string> Resolve(EffectResources typed){
             var paths=new HashSet<string>();
-            foreach(int atlas in typed.powers){var path=PathAt(metadata.Powers,atlas);if(!string.IsNullOrEmpty(path))paths.Add(path);}
+            foreach(int atlas in typed.originalPowers){string path=PathAt(metadata.Powers,atlas);if(!string.IsNullOrEmpty(path))paths.Add(path);}
             foreach(string key in typed.bodies){string path;if(metadata.Bodies.TryGetValue(key,out path)&&!string.IsNullOrEmpty(path))paths.Add(path);}
-            foreach(string family in typed.obstacleFamilies)foreach(string path in FamilyPaths(family))paths.Add(path);
+            if(typed.obstacleFamilies.Contains("crystal"))foreach(string key in new[]{"crystalBase","crystalMiddle","crystalTop","crystalBaseDamaged","crystalMiddleDamaged","crystalTopDamaged"}){
+                string path;if(metadata.Bodies.TryGetValue(key,out path)&&!string.IsNullOrEmpty(path))paths.Add(path);
+            }
             return paths;
         }
         string BodyKey(Piece piece){
@@ -72,12 +74,14 @@ namespace HeartOfTheRain.M47 {
             if(queue==null)throw new ArgumentNullException(nameof(queue));
             var phases=new BoardStep[queue.Count];var paths=new HashSet<string>[queue.Count];var all=new EffectResources();
             for(int i=0;i<queue.Count;i++){
-                phases[i]=queue[i];var typed=EffectResources.ForSteps(Flatten(phases[i]),BodyKey,PowerAtlas);paths[i]=Resolve(typed);
-                all.powers.UnionWith(typed.powers);all.bodies.UnionWith(typed.bodies);all.obstacleFamilies.UnionWith(typed.obstacleFamilies);
+                phases[i]=queue[i];var flat=Flatten(phases[i]).ToArray();var typed=EffectResources.ForSteps(flat,BodyKey,PowerAtlas);paths[i]=Resolve(typed);
+                GameplayVisualR1.AddStepResources(paths[i],flat);
+                all.powers.UnionWith(typed.powers);all.originalPowers.UnionWith(typed.originalPowers);all.bodies.UnionWith(typed.bodies);all.obstacleFamilies.UnionWith(typed.obstacleFamilies);
             }
             // A union of phase path sets would interleave powers/bodies/clips.
             // Resolve the combined categories to retain the old request order.
-            return new Plan(phases,paths,Resolve(all));
+            var combined=Resolve(all);foreach(var phase in paths)combined.UnionWith(phase);
+            return new Plan(phases,paths,combined);
         }
     }
     public sealed partial class GameplayScreen {

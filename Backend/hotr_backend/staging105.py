@@ -43,6 +43,7 @@ class VkSettings:
     enabled: bool
     client_id: str
     redirect_uri: str
+    mode: str = 'web'
 
 
 @dataclass(frozen=True)
@@ -160,7 +161,7 @@ def read_manifest(value):
             v = {'version': 1, 'mode': 'staging', 'publicOrigin': value.public_origin, 'identityScope': value.identity_scope,
                  'deploymentId': value.deployment_id, 'dataDirectory': str(value.data_directory), 'port': value.port,
                  'rewardedAdsEnabled': value.rewarded_ads_enabled,
-                 'vk': {'enabled': value.vk.enabled, 'clientId': value.vk.client_id, 'redirectUri': value.vk.redirect_uri},
+                 'vk': {'enabled': value.vk.enabled, 'clientId': value.vk.client_id, 'redirectUri': value.vk.redirect_uri, **({'mode': value.vk.mode} if value.vk.mode != 'web' else {})},
                  'replay': {'enabled': value.replay.enabled, 'bundle': value.replay.bundle, 'approvalFile': value.replay.approval_file, 'approvalSHA256': value.replay.approval_sha256}}
         else:
             path = _local_path(value)
@@ -177,9 +178,9 @@ def read_manifest(value):
         _require(type(v['deploymentId']) is str and re.fullmatch(r'[a-z][a-z0-9-]{2,47}', v['deploymentId']), 'staging_deployment_id_required')
         _require(type(v['port']) is int and (v['port'] == 0 or 1024 <= v['port'] <= 65535), 'staging_port_invalid')
         vk, replay = v['vk'], v['replay']
-        _require(type(vk) is dict and set(vk) == {'enabled', 'clientId', 'redirectUri'} and type(vk['enabled']) is bool and type(vk['clientId']) is str and type(vk['redirectUri']) is str, 'staging_vk_fields_invalid')
+        _require(type(vk) is dict and {'enabled', 'clientId', 'redirectUri'} <= set(vk) <= {'enabled', 'clientId', 'redirectUri', 'mode'} and type(vk['enabled']) is bool and type(vk['clientId']) is str and type(vk['redirectUri']) is str and vk.get('mode', 'web') in ('web', 'android'), 'staging_vk_fields_invalid')
         if vk['enabled']:
-            _require(re.fullmatch(r'[1-9][0-9]{0,19}', vk['clientId']) and vk['redirectUri'] == origin + '/v1/identity/vk/callback', 'staging_vk_configuration_invalid')
+            _require(re.fullmatch(r'[1-9][0-9]{0,19}', vk['clientId']) and (vk['redirectUri'] == origin + '/v1/identity/vk/callback' if vk.get('mode', 'web') == 'web' else not vk['redirectUri']), 'staging_vk_configuration_invalid')
         else:
             _require(vk['clientId'] == vk['redirectUri'] == '', 'staging_disabled_vk_fields_must_be_empty')
         _require(type(replay) is dict and set(replay) == {'enabled', 'bundle', 'approvalFile', 'approvalSHA256'} and type(replay['enabled']) is bool and all(type(replay[k]) is str for k in ('bundle', 'approvalFile', 'approvalSHA256')), 'staging_replay_fields_invalid')
@@ -189,7 +190,7 @@ def read_manifest(value):
             _local_path(replay['approvalFile'], absolute_required=True)
         else:
             _require(all(replay[k] == '' for k in ('bundle', 'approvalFile', 'approvalSHA256')), 'staging_disabled_replay_fields_must_be_empty')
-        return StagingManifest(origin, v['identityScope'], v['deploymentId'], _private_path(v['dataDirectory']), v['port'], VkSettings(vk['enabled'], vk['clientId'], vk['redirectUri']), ReplaySettings(replay['enabled'], replay['bundle'], replay['approvalFile'], replay['approvalSHA256']), rewarded_ads_enabled)
+        return StagingManifest(origin, v['identityScope'], v['deploymentId'], _private_path(v['dataDirectory']), v['port'], VkSettings(vk['enabled'], vk['clientId'], vk['redirectUri'], vk.get('mode', 'web')), ReplaySettings(replay['enabled'], replay['bundle'], replay['approvalFile'], replay['approvalSHA256']), rewarded_ads_enabled)
     except StagingError:
         raise
     except (OSError, ValueError, TypeError, AttributeError):
@@ -205,7 +206,7 @@ def manifest_mapping(manifest):
     return {'version': 1, 'mode': 'staging', 'publicOrigin': m.public_origin, 'identityScope': m.identity_scope,
             'deploymentId': m.deployment_id, 'dataDirectory': str(m.data_directory), 'port': m.port,
             'rewardedAdsEnabled': m.rewarded_ads_enabled,
-            'vk': {'enabled': m.vk.enabled, 'clientId': m.vk.client_id, 'redirectUri': m.vk.redirect_uri},
+            'vk': {'enabled': m.vk.enabled, 'clientId': m.vk.client_id, 'redirectUri': m.vk.redirect_uri, **({'mode': m.vk.mode} if m.vk.mode != 'web' else {})},
             'replay': {'enabled': m.replay.enabled, 'bundle': m.replay.bundle, 'approvalFile': m.replay.approval_file, 'approvalSHA256': m.replay.approval_sha256}}
 
 
@@ -470,7 +471,7 @@ def _construct(m, worker):
                       commerce_config_path=m.data_directory / COMMERCE, commerce_provider=UnavailablePurchaseProvider(),
                       identity_enabled=True, social_enabled=True, notifications_enabled=False,
                       replay_enabled=m.replay.enabled, replay_worker=worker, ads_config_path=m.data_directory / ADS, service_runtime=True,
-                      vk_configuration=VkConfiguration(m.vk.enabled, m.vk.client_id, m.vk.redirect_uri))
+                      vk_configuration=VkConfiguration(m.vk.enabled, m.vk.client_id, m.vk.redirect_uri, m.vk.mode))
 
 
 def start(manifest, *, run_id=None):

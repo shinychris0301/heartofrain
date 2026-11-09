@@ -5,9 +5,10 @@ using UnityEngine.EventSystems;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.Profile;
 using HeartOfTheRain.App.Localization;
+using HeartOfTheRain.Branding.Fonts;
 namespace HeartOfTheRain.App.AccountDesign {
     [DisallowMultipleComponent] public sealed partial class AccountModal:MonoBehaviour {
-        HomePage home;AccountDesignAssets art;ProfileAssets profiles;IAccountService service;
+        HomePage home;AccountDesignAssets art;ProfileAssets profiles;IAccountService service;OptionFFontRoles fonts;
         // Keep actions clear of the painted frame and separate scroll content from the fixed footer.
         const float ContentSideInset=28,ContentTopInset=72,FooterBottomInset=22,FooterHeight=46,FooterGap=12;
         const float ContentReservedHeight=ContentTopInset+FooterGap+FooterHeight+FooterBottomInset;
@@ -19,10 +20,10 @@ namespace HeartOfTheRain.App.AccountDesign {
         public AccountStatus Snapshot=>status?.Copy();
         public bool IsBusy=>busy;
         public string ScreenKey=>Managed!=null?"server":linkError||status==null||!status.localSaved&&!status.linked?"error":status.linked?"connected":!status.online?"offline":"save";
-        public void Configure(HomePage owner,AccountDesignAssets assets){home=owner;art=assets;profiles=Resources.Load<ProfileAssets>("HeartOfTheRainProfile/Config");}
+        public void Configure(HomePage owner,AccountDesignAssets assets,OptionFFontRoles roles=null){home=owner;art=assets;fonts=roles;profiles=Resources.Load<ProfileAssets>("HeartOfTheRainProfile/Config");}
         public bool Show(IAccountService source){
             if(IsVisible||!home||!art||source==null)return false;
-            service=source;AttachManagedAccount();ClearServerAccountInput();generation++;busy=linkError=false;Refresh();Build();canvas.gameObject.SetActive(true);Layout();Focus("Account close");Providers?.RefreshProviders();return true;
+            service=source;AttachManagedAccount();ClearServerAccountInput();generation++;busy=linkError=false;Refresh();Build();canvas.gameObject.SetActive(true);Layout();Focus("Account close");if(!VkHidden293)Providers?.RefreshProviders();return true;
         }
         void Refresh(){try{status=service.Read()?.Copy()??new AccountStatus();}catch(Exception){status=new AccountStatus();linkError=true;}}
         public void Hide(bool notify=true){if(!IsVisible)return;generation++;busy=false;ClearServerAccountInput();canvas.gameObject.SetActive(false);if(notify)Dismissed?.Invoke();}
@@ -75,12 +76,12 @@ namespace HeartOfTheRain.App.AccountDesign {
             else if(key=="save"){
                 y=Paragraph("Save introduction",AccountText.T("saveIntro"),y,bw,15);
                 if(Application.platform==RuntimePlatform.IPhonePlayer)y=Provider("Apple",art.apple,y,bw);
-                y=Provider("VK",null,y,bw);y=Paragraph("Save promise",AccountText.T("promise"),y,bw,12);
+                if(!VkHidden293)y=Provider("VK",null,y,bw);y=Paragraph("Save promise",AccountText.T("promise"),y,bw,12);
                 if(!status.canLink)y=Paragraph("Link availability",AccountText.T("linkUnavailable"),y,bw,12);
             }else if(key=="connected"){
                 float statusY=y;y=Paragraph("Sync status",AccountText.T(status.CloudSaved?"saved":status.StatusKey),y,bw,19,true);
                 if(status.CloudSaved){var label=body.Find("Sync status").GetComponent<Text>();float tw=label.preferredWidth;if(tw+32<=bw){float x=(bw-tw-32)/2;Picture(body,"Verified cloud check",art.check,x,statusY+(label.rectTransform.rect.height-24)/2,24,24).preserveAspect=true;Place(label.rectTransform,x+32,statusY,tw,label.rectTransform.rect.height);}}
-                y=Paragraph("Account provider",string.IsNullOrEmpty(status.provider)?AccountText.T("connected"):status.provider+" · "+AccountText.T("connected"),y,bw,14);
+                y=Paragraph("Account provider",VkHidden293||string.IsNullOrEmpty(status.provider)?AccountText.T("connected"):status.provider+" · "+AccountText.T("connected"),y,bw,14);
                 if(status.CloudSaved)y=Paragraph("Cloud timestamp",AccountText.T("cloud")+"\n"+DateTimeOffset.FromUnixTimeSeconds(status.confirmedCloudSaveUtc).UtcDateTime.ToString("yyyy-MM-dd HH:mm 'UTC'"),y,bw,13);
                 else y=Paragraph("Local status",AccountText.T(status.localSaved?"saveLocalStatus":"localUnverified"),y,bw,12);
             }else{
@@ -111,7 +112,8 @@ namespace HeartOfTheRain.App.AccountDesign {
         }
         float Provider(string name,Sprite mark,float y,float w){var b=Button(body,"Provider "+name,name,AccountText.T(name.ToLowerInvariant()),0,y,w,50);b.interactable=name!="VK"&&status.canLink&&!busy;var text=b.GetComponentInChildren<Text>();Place(text.rectTransform,42,0,w-50,50);if(mark)Picture(b.transform,"Provider mark",mark,14,14,22,22).preserveAspect=true;else Label(b.transform,"VK label mark","VK",8,0,36,50,14,true).color=new Color32(0,119,255,255);var face=b.targetGraphic as Image;face.color=name=="Apple"?Color.black:Color.white;text.color=name=="Apple"?Color.white:new Color32(9,29,85,255);return y+60;}
         float Paragraph(string name,string text,float y,float w,int fontSize,bool bold=false){var label=Label(body,name,text,2,y,w-4,200,fontSize,bold);float h=Mathf.Max(fontSize*1.5f,label.preferredHeight+8);Place(label.rectTransform,2,y,w-4,h);return y+h+7;}
-        Text Label(Transform parent,string name,string value,float x,float y,float w,float h,int fontSize,bool bold=false){var rt=R(name,parent);Place(rt,x,y,w,h);var t=rt.gameObject.AddComponent<Text>();t.font=bold?art.titleFont:art.bodyFont;t.text=value;t.fontSize=fontSize;t.alignment=TextAnchor.MiddleCenter;t.supportRichText=false;t.raycastTarget=false;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Truncate;t.color=new Color32(9,29,85,255);return t;}
+        Text Label(Transform parent,string name,string value,float x,float y,float w,float h,int fontSize,bool bold=false){var rt=R(name,parent);Place(rt,x,y,w,h);var t=rt.gameObject.AddComponent<Text>();t.font=AccountFont(name,value,bold);t.text=value;t.fontSize=fontSize;t.alignment=TextAnchor.MiddleCenter;t.supportRichText=false;t.raycastTarget=false;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Truncate;t.color=new Color32(9,29,85,255);return t;}
+        Font AccountFont(string name,string value,bool bold){var fallback=bold?art.titleFont:art.bodyFont;var font=fonts?fonts.Account(name):null;if(!font)return fallback;foreach(char c in value)if(!char.IsControl(c)&&!font.HasCharacter(c))return fallback;return font;}
         Button Button(Transform parent,string name,string action,string label,float x,float y,float w,float h,bool primary=false){var rt=R(name,parent);Place(rt,x,y,w,h);var face=rt.gameObject.AddComponent<Image>();face.color=primary?Color.white:Color.clear;if(primary){face.sprite=art.primary;face.type=Image.Type.Sliced;face.pixelsPerUnitMultiplier=h<56?13.33f:8.57f;}var b=rt.gameObject.AddComponent<Button>();b.targetGraphic=face;b.onClick.AddListener(()=>Request(action));if(label.Length>0){var t=Label(rt,name+" label",label,8,4,w-16,h-8,primary?19:14,primary);t.resizeTextForBestFit=true;t.resizeTextMinSize=primary?13:12;t.resizeTextMaxSize=primary?19:14;if(primary)t.color=Color.white;}var access=rt.gameObject.AddComponent<HomeControlLabel>();access.action=action;access.label=label.Length>0?label:AccountText.T("close");return b;}
         static Image Picture(Transform parent,string name,Sprite sprite,float x,float y,float w,float h){var rt=R(name,parent);Place(rt,x,y,w,h);var im=rt.gameObject.AddComponent<Image>();im.sprite=sprite;im.color=Color.white;im.raycastTarget=false;return im;}
         void Update(){if(!IsVisible)return;if(size.x!=Screen.width||size.y!=Screen.height||safeArea!=Screen.safeArea||locale!=GameLocale.Revision||Mathf.Abs(uiScale-home.CurrentUIScale)>.01f){Layout();Focus("Account close");}

@@ -21,6 +21,9 @@ namespace HeartOfTheRain.App.NoMoves {
             r3.GetComponent<ContinueCanvasProfile>().tabletLayout=aspect>=.68f&&aspect<=1.8f;
             var model=Screen=="loading"?ContinueOfferViewModel.Loading():Screen=="error"?ContinueOfferViewModel.Error():quote==null?ContinueOfferViewModel.Unavailable():ContinueOfferViewModel.Ready(new Quote{CoinCost=quote.cost,ExtraMoves=quote.moves});
             var labels=new ContinueLabels{Title=NoMovesText.T("continue"),AddMoves=NoMovesText.T("addMoves"),PlayOn=NoMovesText.T("play"),EndLevel=NoMovesText.T("end"),Loading=NoMovesText.T("loadingOffer"),Unavailable=NoMovesText.T("unavailable"),Error=NoMovesText.T("offerError"),Retry=GameLocale.T("Try again"),PackName=NoMovesText.T("purse"),PackAmount=NoMovesText.T("coinAmount").Replace("{n}",1000.ToString("N0")),PackPrice=NoMovesText.T("shop")};
+            r3.FontRoles=art.fontRoles;
+            r3.FallbackTitle=art.titleFont;
+            r3.FallbackBody=art.bodyFont;
             // The existing catalog is a preview. Browse the 1,000-coin entry;
             // no fabricated cash price, store purchase or automatic coin grant.
             var shop=home.GetComponent<HeartOfTheRain.App.Shop.ShopPage>();

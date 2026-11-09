@@ -3,6 +3,7 @@ using UnityEngine;using UnityEngine.UI;using UnityEngine.EventSystems;
 using HeartOfTheRain.App.Home;using HeartOfTheRain.App.PreLevel;using HeartOfTheRain.App.Settings;
 using HeartOfTheRain.App.Journey;using HeartOfTheRain.App.Leaderboard;using HeartOfTheRain.App.Teams;using HeartOfTheRain.App.Shop;using HeartOfTheRain.M46;
 using HeartOfTheRain.App.AccountDesign;
+using HeartOfTheRain.Branding.Fonts;
 namespace HeartOfTheRain.App.AppSettings
 {
  [DisallowMultipleComponent] public sealed class AppSettingsPage:MonoBehaviour
@@ -29,7 +30,7 @@ namespace HeartOfTheRain.App.AppSettings
    if(VerificationStore!=null)storage=VerificationStore;
 #endif
    home.Build();session=new AppSettingsSession(storage,JsonUtility.FromJson<AppSettingsLinks>(assets.destinations.text));home.NavigationRequested.AddListener(Route);
-   accountArt=AccountDesignAssets.Load();account=home.gameObject.AddComponent<AccountModal>();account.Configure(home,accountArt);account.Dismissed+=ReturnFromAccount;
+   accountArt=AccountDesignAssets.Load();account=home.gameObject.AddComponent<AccountModal>();account.Configure(home,accountArt,assets.Home.fontRoles);account.Dismissed+=ReturnFromAccount;
    EnsureAccountService();
    if(openOnStart)StartCoroutine(OpenAfterStart());
   }
@@ -110,7 +111,7 @@ namespace HeartOfTheRain.App.AppSettings
    float scale=Mathf.Max(.25f,Mathf.Min(home.CurrentUIScale,Mathf.Min(sr.width/320f,sr.height/300f)));scaler.scaleFactor=scale;canvas.scaleFactor=scale;
    float w=sr.width/scale,h=sr.height/scale;Place(safe,sr.x/scale,(Screen.height-sr.yMax)/scale,w,h);var f=AppSettingsLayout.Build(w,h,session);
    Place(chrome,0,0,f.width,f.height);Place(viewport,f.viewportX,f.viewportY,f.viewportWidth,f.viewportHeight);Place(content,0,0,f.content.width,f.content.height);
-   Render(f.chrome,chrome);Render(f.content,content);Canvas.ForceUpdateCanvases();scroll.verticalNormalizedPosition=position;UpdateIndicator();lastSize=new Vector2Int(Screen.width,Screen.height);lastSafe=Screen.safeArea;lastScale=home.CurrentUIScale;
+   Render(f.chrome,chrome);Render(f.content,content);HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyNamedEmphasis(nodes,"page-title");HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyActionLabels(nodes);Canvas.ForceUpdateCanvases();scroll.verticalNormalizedPosition=position;UpdateIndicator();lastSize=new Vector2Int(Screen.width,Screen.height);lastSafe=Screen.safeArea;lastScale=home.CurrentUIScale;
    if(focus.Length>0)Focus(focus);
   }
   void Render(HomeFrame frame,RectTransform root)
@@ -121,7 +122,7 @@ namespace HeartOfTheRain.App.AppSettings
     if(e.kind=="group")
     {if(string.IsNullOrEmpty(e.action))continue;var im=rt.gameObject.AddComponent<Image>();im.color=Color.clear;var b=rt.gameObject.AddComponent<Button>();b.targetGraphic=im;b.transition=Selectable.Transition.None;b.interactable=e.action!="disabled";string action=e.action;b.onClick.AddListener(()=>Request(action));var label=rt.gameObject.AddComponent<HomeControlLabel>();label.action=action;label.label=e.label;rt.gameObject.AddComponent<AppSettingsFocusScroll>().owner=this;}
     else if(e.kind=="text"||e.kind=="lefttext")
-    {var t=rt.gameObject.AddComponent<Text>();t.font=e.id=="save-progress-label"&&accountArt?accountArt.titleFont:e.id=="save-progress-status"&&accountArt?accountArt.bodyFont:assets.Home.boldFont;t.text=e.text;t.color=ColorOf(e.color);t.fontSize=e.fontSize;t.supportRichText=false;t.raycastTarget=false;t.alignment=e.kind=="lefttext"?TextAnchor.MiddleLeft:TextAnchor.MiddleCenter;t.horizontalOverflow=HorizontalWrapMode.Overflow;t.verticalOverflow=VerticalWrapMode.Truncate;LabelFit.Apply(t,e.width,e.height);}
+    {var t=rt.gameObject.AddComponent<Text>();var fallback=e.id=="save-progress-label"&&accountArt?accountArt.titleFont:e.id=="save-progress-status"&&accountArt?accountArt.bodyFont:assets.Home.boldFont;t.text=e.text;t.font=SettingsFont(e.id,e.text,fallback);t.color=ColorOf(e.color);t.fontSize=e.fontSize;t.supportRichText=false;t.raycastTarget=false;t.alignment=e.kind=="lefttext"?TextAnchor.MiddleLeft:TextAnchor.MiddleCenter;t.horizontalOverflow=HorizontalWrapMode.Overflow;t.verticalOverflow=VerticalWrapMode.Truncate;LabelFit.Apply(t,e.width,e.height);}
     else
     {var im=rt.gameObject.AddComponent<Image>();if(e.kind!="color")im.sprite=e.asset=="Account_Primary"&&accountArt?accountArt.primary:assets.Find(e.asset);im.color=ColorOf(e.color);im.type=e.sliced?Image.Type.Sliced:Image.Type.Simple;im.pixelsPerUnitMultiplier=e.asset=="Account_Primary"?8.57f:e.sliced?4:1;im.preserveAspect=e.preserveAspect;SpriteFit.Center(im);im.raycastTarget=false;}
    }
@@ -136,6 +137,8 @@ namespace HeartOfTheRain.App.AppSettings
    if(!IsVisible||!target.IsChildOf(content))return;Canvas.ForceUpdateCanvases();var b=RectTransformUtility.CalculateRelativeRectTransformBounds(viewport,target);float delta=b.max.y>0?-b.max.y:b.min.y<-viewport.rect.height?-viewport.rect.height-b.min.y:0;
    var p=content.anchoredPosition;p.y=Mathf.Clamp(p.y+delta,0,Mathf.Max(0,content.rect.height-viewport.rect.height));content.anchoredPosition=p;
   }
+  Font SettingsFont(string id,string value,Font fallback)
+  {var roles=assets.Home.fontRoles;var candidate=roles?roles.Settings(id):null;if(!candidate)return fallback;foreach(char c in value)if(!char.IsControl(c)&&!candidate.HasCharacter(c))return fallback;return candidate;}
   void Focus(string id){RectTransform rt;if(!EventSystem.current||!nodes.TryGetValue(id,out rt))return;var b=rt.GetComponent<Selectable>();if(b&&b.IsInteractable())EventSystem.current.SetSelectedGameObject(rt.gameObject);}
   static Color ColorOf(string value){Color c;return ColorUtility.TryParseHtmlString(value,out c)?c:Color.white;}
   static RectTransform Rect(string name,Transform parent){var go=new GameObject(name,typeof(RectTransform));go.transform.SetParent(parent,false);return (RectTransform)go.transform;}

@@ -11,6 +11,7 @@ import uuid
 
 from fastapi import Depends, Query, Request
 from fastapi.responses import HTMLResponse
+from pydantic import Field
 
 from .guards import require_actor, require_active_player
 from .schemas import Id, Model
@@ -22,11 +23,19 @@ class ProviderLinkRequest(Model):
     requestId: Id
 
 
+class NativeAuthorizationCode(Model):
+    flowId: Id
+    state: str = Field(pattern=r'^[A-Za-z0-9_-]{43}$')
+    code: str = Field(min_length=1, max_length=4096)
+    deviceId: str = Field(min_length=1, max_length=512)
+
+
 def environment_configuration():
     flag = os.getenv('HOTR_VK_ID_ENABLED', '0')
     if flag not in ('0', '1'):
         raise RuntimeError('Invalid explicit VK configuration')
-    return VkConfiguration(flag == '1', os.getenv('HOTR_VK_ID_CLIENT_ID', ''), os.getenv('HOTR_VK_ID_REDIRECT_URI', ''))
+    return VkConfiguration(flag == '1', os.getenv('HOTR_VK_ID_CLIENT_ID', ''),
+                           os.getenv('HOTR_VK_ID_REDIRECT_URI', ''), os.getenv('HOTR_VK_ID_MODE', 'web'))
 
 
 class ProviderIdentity:
@@ -50,9 +59,14 @@ class ProviderIdentity:
                  'linked': bool(linked), 'linkedAt': linked['linked_at'] if linked else 0,
                  'phase': flow['phase'] if flow else 'Idle', 'flowId': flow['id'] if flow else '',
                  'requestId': flow['request_id'] if flow else '', 'expiresAt': flow['expires_at'] if flow else 0,
-                 'authorizeUrl': '', 'serverUtc': actor.now, 'samePlayer': True}
+                 'authorizeUrl': '', 'authMode': self.configuration.mode, 'authState': '', 'codeChallenge': '',
+                 'serverUtc': actor.now, 'samePlayer': True}
         if include_url and flow and flow['phase'] == 'Pending' and flow['configuration_digest'] == self.configuration.fingerprint:
-            value['authorizeUrl'] = self.provider.authorize_url(flow['state_secret'], flow['verifier'])
+            if self.configuration.mode == 'android':
+                value['authState'] = flow['state_secret']
+                value['codeChallenge'] = self.provider.challenge(flow['verifier'])
+            else:
+                value['authorizeUrl'] = self.provider.authorize_url(flow['state_secret'], flow['verifier'])
         return value
 
     def status(self, actor):
@@ -169,9 +183,32 @@ def register_provider_routes(app, service, actor_dependency, signin_service=None
             raise ServiceError(422, 'invalid_request')
         return service.cancel(current, flow_id)
 
+    @app.post('/v1/identity/vk/native/code')
+    def native_code(body: NativeAuthorizationCode, current=Depends(actor_dependency)):
+        if service.configuration.mode != 'android' or not service.configuration.enabled:
+            raise ServiceError(503, 'vk_native_not_configured')
+        digest = hashlib.sha256(body.state.encode('ascii')).hexdigest()
+        with service.database.connect() as db:
+            link = db.execute('SELECT player_id FROM account_provider_flows WHERE id=? AND state_digest=?',
+                              (body.flowId, digest)).fetchone()
+            signin = None if signin_service is None else db.execute(
+                'SELECT source_player FROM account_provider_signins WHERE id=? AND state_digest=?',
+                (body.flowId, digest)).fetchone()
+        if link and link['player_id'] == current.player:
+            phase = service.callback(body.state, body.code, body.deviceId)
+            return {'phase': phase, 'flowId': body.flowId}
+        if signin and signin['source_player'] == current.player:
+            # The existing signin callback independently checks that the
+            # originating managed device/session remains active.
+            phase = signin_service.callback(body.state, body.code, body.deviceId)
+            return {'phase': phase, 'flowId': body.flowId}
+        raise ServiceError(404, 'vk_native_flow_not_found')
+
     @app.get('/v1/identity/vk/callback')
     def provider_callback(request: Request, state: str = Query('', max_length=43), code: str = Query('', max_length=4096),
                           device_id: str = Query('', max_length=512), error: str = Query('', max_length=256)):
+        if service.configuration.mode != 'web':
+            raise ServiceError(404, 'vk_web_callback_unavailable')
         for key in ('state', 'code', 'device_id', 'error'):
             if len(request.query_params.getlist(key)) > 1:
                 raise ServiceError(400, 'vk_callback_invalid')

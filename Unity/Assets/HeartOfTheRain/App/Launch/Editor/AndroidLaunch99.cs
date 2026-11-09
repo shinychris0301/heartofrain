@@ -9,17 +9,18 @@ using UnityEditor.Build;
 
 namespace HeartOfTheRain.App.Launch.Editor
 {
-    // Native layout only: copy the approved PNG byte-for-byte, then inset it
-    // with Android drawables. Never repaint/cut out the user's artwork.
+    // Native launch keeps the approved square artwork. The launcher uses the
+    // foreground/background derived from its master as separate adaptive layers.
     public sealed class AndroidLaunch99 : IPostGenerateGradleAndroidProject
     {
         public int callbackOrder => 120;
         public const string IconPath = "Assets/HeartOfTheRain/App/Launch/Art/App_Icon_R1.png";
+        public const string ForegroundPath = "Assets/HeartOfTheRain/App/Launch/Art/App_Icon_Adaptive_Foreground_R6.png";
+        public const string BackgroundPath = "Assets/HeartOfTheRain/App/Launch/Art/App_Icon_Adaptive_Background_R6.png";
+        public const string ForegroundDrawable = "hotr_icon_foreground_r6";
+        public const string BackgroundDrawable = "hotr_icon_background_r6";
         public const string AndroidNamespace = "http://schemas.android.com/apk/res/android";
-        public const string LauncherInset = "20.37037%"; // 64 of the108-layer units.
         public const string StartupInset = "16.666667%"; // fits the system's2/3 icon mask.
-        // Exact existing artwork's top-left pixel, not a new palette choice.
-        public const string IconSapphire = "#032A8C";
 
         public void OnPostGenerateGradleAndroidProject(string path) => Apply(path);
 
@@ -27,11 +28,16 @@ namespace HeartOfTheRain.App.Launch.Editor
         {
             string source = Path.GetFullPath(IconPath);
             if (!File.Exists(source)) throw new BuildFailedException("Approved Heart of the Rain icon is missing.");
+            string foregroundSource = Path.GetFullPath(ForegroundPath);
+            string backgroundSource = Path.GetFullPath(BackgroundPath);
+            if (!File.Exists(foregroundSource) || !File.Exists(backgroundSource))
+                throw new BuildFailedException("Approved Heart of the Rain adaptive icon layers are missing.");
             string resources = Path.Combine(unityLibrary, "src/main/res");
             string original = Path.Combine(resources, "drawable-nodpi/hotr_icon_original99.png");
             Directory.CreateDirectory(Path.GetDirectoryName(original)); File.Copy(source, original, true);
+            File.Copy(foregroundSource, Path.Combine(resources, "drawable-nodpi/" + ForegroundDrawable + ".png"), true);
+            File.Copy(backgroundSource, Path.Combine(resources, "drawable-nodpi/" + BackgroundDrawable + ".png"), true);
             Write(resources, "values/hotr_launch99.xml", "<resources>\n"
-                + "<color name=\"hotr_icon_sapphire99\">" + IconSapphire + "</color>\n"
                 + "<bool name=\"hotr_curtain_enabled99\">" + ((!PlayerSettings.SplashScreen.show && !PlayerSettings.SplashScreen.showUnityLogo) ? "true" : "false") + "</bool>\n"
                 + "<style name=\"HeartRainLaunch99Base\" parent=\"@style/UnityThemeSelector\"><item name=\"android:windowBackground\">@drawable/hotr_start_background99</item></style>\n"
                 + "<style name=\"HeartRainLaunch99\" parent=\"@style/HeartRainLaunch99Base\"/>\n</resources>");
@@ -40,7 +46,8 @@ namespace HeartOfTheRain.App.Launch.Editor
                 + "<item android:width=\"192dp\" android:height=\"192dp\" android:gravity=\"center\"><bitmap android:src=\"@drawable/hotr_icon_original99\" android:gravity=\"fill\" android:filter=\"true\"/></item></layer-list>");
             Write(resources, "drawable/hotr_start_icon99.xml", Inset(StartupInset));
             Write(resources, "mipmap-anydpi-v26/hotr_launcher_icon99.xml", "<adaptive-icon xmlns:android=\"" + AndroidNamespace + "\">"
-                + "<background android:drawable=\"@color/hotr_icon_sapphire99\"/><foreground>" + Inset(LauncherInset) + "</foreground></adaptive-icon>");
+                + "<background android:drawable=\"@drawable/" + BackgroundDrawable + "\"/>"
+                + "<foreground android:drawable=\"@drawable/" + ForegroundDrawable + "\"/></adaptive-icon>");
             Write(resources, "values-v31/hotr_launch99.xml", "<resources>"
                 + "<style name=\"HeartRainLaunch99Api31\" parent=\"@style/HeartRainLaunch99Base\">"
                 + "<item name=\"android:windowBackground\">@android:color/black</item>"

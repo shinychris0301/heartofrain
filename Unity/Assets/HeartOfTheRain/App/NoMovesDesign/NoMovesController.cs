@@ -16,17 +16,21 @@ namespace HeartOfTheRain.App.NoMoves {
             this.game=game;this.home=home;this.profile=profile;this.attempt=attempt;this.current=current;this.decline=decline;
             if(profile.ServerSession&&!profile.LocalEconomyMode){server=gameObject.AddComponent<ServerContinueCoordinator>();server.Configure(game,home,profile,current,decline);return;}
             page=gameObject.AddComponent<NoMovesPage>();page.home=home;page.Requested=Request;
+            // Start loading while the player is still playing, so the notice
+            // cannot open with the temporary solid-blue fallback surface.
+            request=NoMovesAssets.LoadAsync();
         }
         bool Valid=>game&&current!=null&&current();
-        public void Open(bool restoring=false){if(server){server.Open(restoring);return;}if(active||!Valid)return;if(request==null)request=NoMovesAssets.LoadAsync();active=true;busy=true;quote=null;operation=null;page.Status="";game.ReviewInputBlocked=true;game.SetPause(true);if(request.isDone)page.art=request.asset as NoMovesAssets;if(!restoring)page.ShowExhaustionNotice(home.State.coins);page.Show(restoring&&(!page.art||!page.art.continuePrefab)?"waiting":"loading",null,home.State.coins,true);StartCoroutine(Begin(restoring));}
+        public void Open(bool restoring=false){if(server){server.Open(restoring);return;}if(active||!Valid)return;if(request==null)request=NoMovesAssets.LoadAsync();active=true;busy=true;quote=null;operation=null;page.Status="";game.ReviewInputBlocked=true;game.SetPause(true);StartCoroutine(Begin(restoring));}
         IEnumerator Begin(bool restoring){
-            yield return request;if(!active||!Valid)yield break;
+            if(!request.isDone)yield return request;if(!active||!Valid)yield break;
             page.art=request.asset as NoMovesAssets;
             bool enabled=profile.LocalEconomyMode;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             enabled=profile.BackendGifts==null;
 #endif
-            if(!page.art||!page.art.continuePrefab){busy=false;page.Show("error",null,home.State.coins,false);yield break;}
+            if(!page.art||!page.art.continuePrefab||!page.art.notice||!page.art.chrome){busy=false;page.Show("error",null,home.State.coins,false);yield break;}
+            if(!restoring)page.ShowExhaustionNotice(home.State.coins);
             page.Show("loading",null,home.State.coins,true);
             service=new DevelopmentContinueService(profile.Service,page.art.rules,profile.Now,n=>JsonUtility.FromJson<LevelData>(game.uiAssets.boards.levels[n-1].text),enabled,a=>VersionedLevel117.Resolve(game.uiAssets.boards,a.level,a.config));
             if(!restoring){if(!Try(()=>service.Capture(attempt,game.Model.Checkpoint()),()=>StartCoroutine(Begin(false))))yield break;}

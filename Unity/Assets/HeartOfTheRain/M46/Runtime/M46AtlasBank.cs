@@ -25,6 +25,8 @@ namespace HeartOfTheRain.M46 {
         readonly string[][] powerKeys;readonly Dictionary<string,string[]> obstacleKeys=new Dictionary<string,string[]>();
         readonly SpriteEntry[][] powerFrames;
         readonly Dictionary<string,SpriteEntry[]> obstacleFrames=new Dictionary<string,SpriteEntry[]>();
+        static readonly bool UseR1Visuals=true;
+        static readonly string[] R1CommonEffects={"TileStar","ObstacleFlash","BombBurst","RocketPlume","SeekerWake","TargetBeam"};
         readonly List<KeyValuePair<string,SpriteEntry>> spriteCandidates=new List<KeyValuePair<string,SpriteEntry>>();
         readonly List<KeyValuePair<string,TextureEntry>> textureCandidates=new List<KeyValuePair<string,TextureEntry>>();
         readonly List<string> textureSpriteKeys=new List<string>();
@@ -74,7 +76,7 @@ namespace HeartOfTheRain.M46 {
             var snapshot=new List<Sprite>(Math.Min(Math.Max(0,maximum),sprites.Count));
             foreach(var pair in sprites){
                 if(snapshot.Count>=maximum)break;
-                if(pair.Key.StartsWith("p/",StringComparison.Ordinal)||pair.Key.StartsWith("o/",StringComparison.Ordinal))snapshot.Add(pair.Value.sprite);
+                if(pair.Key.StartsWith("p/",StringComparison.Ordinal)||pair.Key.StartsWith("o/",StringComparison.Ordinal)||pair.Key.StartsWith(GameplayVisualR1.Root,StringComparison.Ordinal))snapshot.Add(pair.Value.sprite);
             }
             return snapshot.ToArray();
         }
@@ -188,10 +190,40 @@ namespace HeartOfTheRain.M46 {
                 }
             }finally{powerPreparationRunning=false;}
         }
+        // Newly imported frames use individual, transparent textures. Prepare
+        // their native Sprite and effect-mesh geometry in bounded batches after
+        // async prefetch, before the effect normally reaches its visible phase.
+        public IEnumerator WarmR1Frames(IEnumerable<string> resourcePaths,Action<Sprite> prepareGeometry,double budgetMilliseconds=1,int maxFramesPerBatch=16){
+            int count=0;long stamp=System.Diagnostics.Stopwatch.GetTimestamp();
+            foreach(var path in resourcePaths){
+                if(disposed)yield break;
+                if(path==null||!path.StartsWith(GameplayVisualR1.Root,StringComparison.Ordinal)||path.Contains("/ObstacleStates/"))continue;
+                TextureEntry resident;if(!textures.TryGetValue(path,out resident))continue;
+                SpriteEntry existing;Sprite sprite;
+                if(sprites.TryGetValue(path,out existing))sprite=existing.sprite;
+                else sprite=Frame(path,resident.texture,new Rect(0,0,resident.texture.width,resident.texture.height),resident.texture.width/GameplayVisualR1.CanvasCellsForPath(path));
+                prepareGeometry?.Invoke(sprite);
+                count++;
+                if(count>=Math.Max(1,maxFramesPerBatch)||(System.Diagnostics.Stopwatch.GetTimestamp()-stamp)*1000.0/System.Diagnostics.Stopwatch.Frequency>=Math.Max(.1,budgetMilliseconds)){
+                    count=0;stamp=System.Diagnostics.Stopwatch.GetTimestamp();yield return null;
+                }
+            }
+        }
         // These atlases are already loaded for every board. Prepare their
         // native sprite objects before input, in bounded batches, without
         // loading another texture or changing the authored frame geometry.
         public IEnumerator WarmCommonFrames(int batch=16){
+            if(UseR1Visuals){
+                int prepared=0;
+                foreach(var effect in R1CommonEffects){
+                    string path=GameplayVisualR1.Root+"Effects/"+effect;
+                    TextureEntry resident;
+                    if(!textures.TryGetValue(path,out resident))throw new InvalidOperationException("Common R1 effect was not prefetched: "+path);
+                    Frame(path,resident.texture,new Rect(0,0,resident.texture.width,resident.texture.height),resident.texture.width/GameplayVisualR1.CanvasCellsForPath(path));
+                    if(++prepared>=Math.Max(1,batch)){prepared=0;yield return null;}
+                }
+                yield break;
+            }
             int work=0;
             foreach(int atlas in new[]{2,3,4,12}){
                 var texture=Texture(assets.powerAtlases[atlas],PathAt(assets.powerResources,atlas));var manifest=powers[atlas];
@@ -236,6 +268,7 @@ namespace HeartOfTheRain.M46 {
         // for crates only; the first hit on any other family still created its
         // frames on the frame the debris appeared.
         public IEnumerator WarmObstacleFrames(BoardSnapshot snapshot,int batch=16){
+            if(UseR1Visuals)yield break;
             var families=ObstacleFamilies(snapshot);
             if(families.Count==0)yield break;
             int work=0;
@@ -264,26 +297,36 @@ namespace HeartOfTheRain.M46 {
             TextureBudget=Math.Max(TextureBudget,WorkingSetTextureBudget+pinnedBytes);
         }
         public HashSet<string> CommonResources(BoardSnapshot snapshot){
-            var needed=new HashSet<string>();foreach(int i in new[]{2,3,4,12}){var path=PathAt(assets.powerResources,i);if(!string.IsNullOrEmpty(path))needed.Add(path);}
-            foreach(var p in snapshot.pieces){BodyAsset b;if(bodies.TryGetValue(BoardPresentation.BodyKey(p),out b)&&!string.IsNullOrEmpty(b.resource))needed.Add(b.resource);}
+            var needed=new HashSet<string>();if(!UseR1Visuals)foreach(int i in new[]{2,3,4,12}){var path=PathAt(assets.powerResources,i);if(!string.IsNullOrEmpty(path))needed.Add(path);}
+            foreach(var p in snapshot.pieces){
+                if(p.family=="power"){var path=PathAt(assets.powerResources,BoardPresentation.PowerAtlas(p.power));if(!string.IsNullOrEmpty(path))needed.Add(path);continue;}
+                BodyAsset b;if(bodies.TryGetValue(BoardPresentation.BodyKey(p),out b)&&!string.IsNullOrEmpty(b.resource))needed.Add(b.resource);
+            }
             // Every refill color is known before the first move.
             for(int i=0;i<6;i++){BodyAsset b;if(bodies.TryGetValue("tile"+i,out b)&&!string.IsNullOrEmpty(b.resource))needed.Add(b.resource);}
             // Every obstacle family on the board: its clip pages and the bodies
             // of each layer it can reveal. Loading these during preparation
             // keeps the first hit of each family off the playback gate.
             var families=ObstacleFamilies(snapshot);
-            foreach(var c in clips.Values)if(HasFamilyPrefix(c.key,families))foreach(var path in c.pageResources??Array.Empty<string>())if(!string.IsNullOrEmpty(path))needed.Add(path);
+            if(!UseR1Visuals)foreach(var c in clips.Values)if(HasFamilyPrefix(c.key,families))foreach(var path in c.pageResources??Array.Empty<string>())if(!string.IsNullOrEmpty(path))needed.Add(path);
             foreach(var key in ObstacleBodyKeys(snapshot,families)){BodyAsset b;if(bodies.TryGetValue(key,out b)&&!string.IsNullOrEmpty(b.resource))needed.Add(b.resource);}
+            if(families.Contains("crystal"))foreach(var key in new[]{"crystalBase","crystalMiddle","crystalTop","crystalBaseDamaged","crystalMiddleDamaged","crystalTopDamaged"}){
+                BodyAsset b;if(bodies.TryGetValue(key,out b)&&!string.IsNullOrEmpty(b.resource))needed.Add(b.resource);
+            }
+            // New creation and collection effects can appear on the first move.
+            foreach(var effect in R1CommonEffects)
+                needed.Add(GameplayVisualR1.Root+"Effects/"+effect);
             return needed;
         }
         public HashSet<string> RequiredResources(IEnumerable<BoardStep> steps) {
-            steps=steps.SelectMany(s=>s.playbackTracks==null?new[]{s}:new[]{s}.Concat(s.playbackTracks.Select(t=>t.step)));
+            steps=steps.SelectMany(s=>s.playbackTracks==null?new[]{s}:new[]{s}.Concat(s.playbackTracks.Select(t=>t.step))).ToArray();
             var needed=new HashSet<string>();
             Action<int> power=i=>{var p=PathAt(assets.powerResources,i);if(!string.IsNullOrEmpty(p))needed.Add(p);};
             Action<string> body=key=>{BodyAsset b;if(bodies.TryGetValue(key,out b)&&!string.IsNullOrEmpty(b.resource))needed.Add(b.resource);};
-            Action<string> family=f=>{foreach(var c in clips.Values.Where(c=>c.key.StartsWith(f+"/",StringComparison.Ordinal)))foreach(var p in c.pageResources??new string[0])if(!string.IsNullOrEmpty(p))needed.Add(p);};
+            Action<string> family=f=>{if(!UseR1Visuals)foreach(var c in clips.Values.Where(c=>c.key.StartsWith(f+"/",StringComparison.Ordinal)))foreach(var p in c.pageResources??new string[0])if(!string.IsNullOrEmpty(p))needed.Add(p);};
             var plan=HeartOfTheRain.M48.EffectResources.ForSteps(steps);
-            foreach(var p in plan.powers)power(p);foreach(var b in plan.bodies)body(b);foreach(var f in plan.obstacleFamilies)family(f);
+            foreach(var p in plan.originalPowers)power(p);foreach(var b in plan.bodies)body(b);foreach(var f in plan.obstacleFamilies)family(f);
+            GameplayVisualR1.AddStepResources(needed,steps);
             return needed;
         }
         public void BeginFrame(){frame++;frameTime=Time.unscaledTime;}
@@ -311,12 +354,12 @@ namespace HeartOfTheRain.M46 {
             entry.frame=frame;if(entry.owner!=null)entry.owner.used=frame==0?Time.unscaledTime:frameTime;
             sprite=entry.sprite;return true;
         }
-        Sprite Frame(string key,Texture2D texture,Rect rect,float ppu,bool pinned=false) {
+        Sprite Frame(string key,Texture2D texture,Rect rect,float ppu,bool pinned=false,Vector2? pivot=null) {
             SpriteEntry e;
             if(!sprites.TryGetValue(key,out e)) {
                 if(rect.x<0||rect.y<0||rect.xMax>texture.width||rect.yMax>texture.height)
                     throw new InvalidOperationException("Atlas was resized during import: "+key);
-                var s=Sprite.Create(texture,rect,new Vector2(.5f,.5f),ppu,0,SpriteMeshType.FullRect);s.name=key;
+                var s=Sprite.Create(texture,rect,pivot??new Vector2(.5f,.5f),ppu,0,SpriteMeshType.FullRect);s.name=key;
                 TextureEntry owner;textureOwners.TryGetValue(texture,out owner);
                 e=new SpriteEntry{sprite=s,owner=owner};sprites.Add(key,e);
                 SpriteCreates++;SpriteHighWaterMark=Math.Max(SpriteHighWaterMark,sprites.Count);
@@ -324,14 +367,26 @@ namespace HeartOfTheRain.M46 {
             e.frame=frame;if(pinned){if(!e.pinned){e.pinned=true;pinnedSprites++;}pinnedTextures.Add(texture);}return e.sprite;
         }
         public Sprite Whole(string key,Texture2D texture,float cells,bool pinned=false)=>Frame(key,texture,new Rect(0,0,texture.width,texture.height),texture.width/cells,pinned);
+        Sprite WholeBody(string key,BodyAsset body){var texture=Texture(body.texture,body.resource);var pivot=body.pivotX==0&&body.pivotY==0?new Vector2(.5f,.5f):new Vector2(body.pivotX,body.pivotY);return Frame(key,texture,new Rect(0,0,texture.width,texture.height),texture.width/body.canvasCells,false,pivot);}
         public Sprite BoardSurface(int i){var t=Texture(assets.surfaces[i],PathAt(assets.surfaceResources,i));return Whole("surface/"+i,t,t.width/64f,true);}
         public Sprite BoardMask(int i){var t=Texture(assets.masks[i],PathAt(assets.maskResources,i));return Whole("mask/"+i,t,t.width/64f,true);}
         public Sprite BoardSurface(int i,string resource,int width,int height){var t=Texture(null,resource);if(t.width!=width||t.height!=height)throw new InvalidOperationException("Saved board surface dimensions differ");return Whole("surface/"+i+"/"+resource,t,t.width/64f,true);}
         public Sprite BoardMask(int i,string resource,int width,int height){var t=Texture(null,resource);if(t.width!=width||t.height!=height)throw new InvalidOperationException("Saved board mask dimensions differ");return Whole("mask/"+i+"/"+resource,t,t.width/64f,true);}
         public Sprite Get(DrawSprite d) {
             Sprite cached;
-            if(d.bank=="body"){if(Cached(d.key,out cached))return cached;var b=bodies[d.key];return Whole(d.key,Texture(b.texture,b.resource),b.canvasCells);}
-            if(d.bank=="power") {
+            if(d.bank=="body"){if(Cached(d.key,out cached))return cached;return WholeBody(d.key,bodies[d.key]);}
+            GameplayVisualR1.Spec replacement;
+            if(GameplayVisualR1.TryResolve(d,out replacement)){
+                if(replacement.bodyKey!=null){
+                    if(Cached(replacement.bodyKey,out cached))return cached;
+                    return WholeBody(replacement.bodyKey,bodies[replacement.bodyKey]);
+                }
+                string path=GameplayVisualR1.ResourceFor(d,replacement);
+                if(Cached(path,out cached))return cached;
+                var replacementTexture=Texture(null,path);
+                return Frame(path,replacementTexture,new Rect(0,0,replacementTexture.width,replacementTexture.height),replacementTexture.width/replacement.canvasCells);
+            }
+            if(d.bank=="originalPower") {
                 var m=powers[d.atlas];HeartOfTheRain.M05.SpriteSequence c;
                 if(!powerClips[d.atlas].TryGetValue(d.key,out c))throw new InvalidOperationException("Missing clip "+d.atlas+"/"+d.key);
                 int n=Mathf.Max(0,Mathf.FloorToInt(d.age*c.fps));

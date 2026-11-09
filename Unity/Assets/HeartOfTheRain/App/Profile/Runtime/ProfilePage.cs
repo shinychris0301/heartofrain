@@ -8,6 +8,7 @@ using UnityEngine.UI;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.PreLevel;
 using HeartOfTheRain.App.Localization;
+using HeartOfTheRain.Branding.Fonts;
 
 namespace HeartOfTheRain.App.Profile
 {
@@ -157,7 +158,7 @@ namespace HeartOfTheRain.App.Profile
             Box("Team emblem",116,524,95,102);Box("Team name",223,550,160,51);ButtonBox(join,396,542,190,67);
             Box("Level title",620,526,142,38);Box("Level value",620,564,142,67);
             float[] xs={73,314,502,693},ws={241,188,191,179};for(int i=0;i<4;i++)ButtonBox(tabs[i],xs[i],658,ws[i],87);
-            Place(collection,70,743,800,785);Place(sectionTitle.rectTransform,25,24,750,65);Place(viewport,28,108,742,tab==3?663:565);
+            Place(collection,70,743,800,785);Place(sectionTitle.rectTransform,25,24,750,65);Place(viewport,28,108,742,tab==3&&string.IsNullOrEmpty(status.text)?663:565);
             RefreshText();RenderCollection();LayoutRename();CoverBackdrop();
             Canvas.ForceUpdateCanvases();outerScroll.verticalNormalizedPosition=outerScroll.vertical?pagePosition:1;
             size=new Vector2Int(Screen.width,Screen.height);safeRect=Screen.safeArea;lastScale=home.CurrentUIScale;locale=GameLocale.Revision;
@@ -189,9 +190,10 @@ namespace HeartOfTheRain.App.Profile
         }
         void RenderCollection()
         {
-            var current=Snapshot;string key=tab+"|"+current.avatarId+"|"+current.bannerId+"|"+current.frameId+"|"+GameLocale.Revision+"|"+StatsKey()+"|"+StatsColumns;
+            var current=Snapshot;string key=tab+"|"+current.avatarId+"|"+current.bannerId+"|"+current.frameId+"|"+GameLocale.Revision+"|"+StatsKey()+"|"+StatsColumns+"|"+(tab==3?status.text:"");
             if(collectionKey==key)return;
-            Place(viewport,28,108,742,tab==3?663:565);
+            // Connected records use the existing footer; keep them outside the scrolling stat cards.
+            Place(viewport,28,108,742,tab==3&&string.IsNullOrEmpty(status.text)?663:565);
             for(int i=content.childCount-1;i>=0;i--){var old=content.GetChild(i);old.gameObject.SetActive(false);old.SetParent(null,false);Destroy(old.gameObject);}var d=Snapshot;float width=742,gap=22;
             if(tab==3)
             {
@@ -261,7 +263,8 @@ namespace HeartOfTheRain.App.Profile
         }
         void UpdatePortrait(RectTransform r,string avatar,string frame){var image=r.GetChild(0).GetChild(0).GetComponent<Image>();image.sprite=assets.Find("Avatar_"+avatar);image.GetComponent<AspectRatioFitter>().aspectRatio=image.sprite.rect.width/image.sprite.rect.height;r.GetChild(1).GetComponent<Image>().sprite=assets.Find("Frame"+frame);}
         Font CurrentFont(){return assets.profileFont?assets.profileFont:assets.home.boldFont;}
-        void UpdateFonts(Transform root){foreach(var t in root.GetComponentsInChildren<Text>(true)){var font=CurrentFont();foreach(char c in t.text)if(!font.HasCharacter(c)){font=assets.profileFont;break;}t.font=font;}}
+        Font ProfileFont(string id){var roles=assets.home.fontRoles;var font=roles?roles.Profile(id):null;return font?font:CurrentFont();}
+        void UpdateFonts(Transform root){foreach(var t in root.GetComponentsInChildren<Text>(true)){var font=ProfileFont(t.name);foreach(char c in t.text)if(!font.HasCharacter(c)){font=CurrentFont();break;}t.font=font;}}
         void Depth(Text t,float outline,float shadow){var o=t.gameObject.AddComponent<Outline>();o.effectColor=new Color32(19,32,51,255);o.effectDistance=new Vector2(outline,-outline);var s=t.gameObject.AddComponent<Shadow>();s.effectColor=new Color32(19,32,51,255);s.effectDistance=new Vector2(0,-shadow);}
         Sprite CircleMask()
         {
@@ -291,7 +294,7 @@ namespace HeartOfTheRain.App.Profile
         Image Plain(Transform parent,string name,Color color){var im=R(name,parent).gameObject.AddComponent<Image>();im.color=color;im.raycastTarget=false;return im;}
         Image ImageNode(Transform parent,string name,string asset,bool track=true){var im=R(name,parent,track).gameObject.AddComponent<Image>();im.sprite=assets.Find(asset);im.raycastTarget=false;return im;}
         Image Skin(Transform parent,string name,string asset,bool track=true){var im=ImageNode(parent,name,asset,track);im.type=Image.Type.Simple;Stretch(im.rectTransform);return im;}
-        Text Label(Transform parent,string name,int fontSize,bool bold,Color color,TextAnchor align=TextAnchor.MiddleCenter){var t=R(name,parent,false).gameObject.AddComponent<Text>();if(parent==panel||parent==renamePanel)nodes[name]=t.rectTransform;t.font=CurrentFont();t.text="";t.fontSize=fontSize;t.color=color;t.alignment=align;t.supportRichText=false;t.raycastTarget=false;t.resizeTextForBestFit=true;t.resizeTextMinSize=Mathf.RoundToInt(fontSize*.68f);t.resizeTextMaxSize=fontSize;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Truncate;return t;}
+        Text Label(Transform parent,string name,int fontSize,bool bold,Color color,TextAnchor align=TextAnchor.MiddleCenter){var t=R(name,parent,false).gameObject.AddComponent<Text>();if(parent==panel||parent==renamePanel)nodes[name]=t.rectTransform;t.font=ProfileFont(name);t.text="";t.fontSize=fontSize;t.color=color;t.alignment=align;t.supportRichText=false;t.raycastTarget=false;t.resizeTextForBestFit=true;t.resizeTextMinSize=Mathf.RoundToInt(fontSize*.68f);t.resizeTextMaxSize=fontSize;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Truncate;return t;}
         Button Icon(Transform parent,string name,string asset,Action action)
         {
             var r=R(name,parent);var hit=r.gameObject.AddComponent<Image>();hit.color=Color.clear;var b=r.gameObject.AddComponent<Button>();b.targetGraphic=hit;b.transition=Selectable.Transition.None;b.onClick.AddListener(()=>action());CircleImage(r,"Visual",asset);var a=r.gameObject.AddComponent<HomeControlLabel>();a.label=ProfileText.T(name.Contains("close")||name=="Close"?"Close":"Change name");return b;

@@ -11,7 +11,43 @@ namespace HeartOfTheRain.App.Shop.Editor
   [MenuItem("Heart of the Rain/App/M63/Capture Actual Shop Game View")]
   public static void Capture(){var p=Object.FindFirstObjectByType<ShopPage>();if(!Application.isPlaying||!p||!p.IsVisible){Debug.LogWarning("Open Shop in Play Mode first.");return;}string d=Path.GetFullPath("../ReviewCaptures");Directory.CreateDirectory(d);ScreenCapture.CaptureScreenshot(Path.Combine(d,"M63_Shop_"+System.DateTime.Now.ToString("yyyyMMdd_HHmmss")+".png"));}
   [MenuItem("Heart of the Rain/App/M63/Validate Shop Assets")]
-  public static void Validate(){var a=AssetDatabase.LoadAssetAtPath<ShopAssets>("Assets/HeartOfTheRain/App/Shop/ShopAssets.asset");if(!a||!a.teams||!a.catalog)throw new System.Exception("Missing Shop binding");var s=new ShopSession(JsonUtility.FromJson<ShopCatalog>(a.catalog.text));foreach(var v in a.sprites)if(!v.sprite)throw new System.Exception("Missing sprite "+v.id);foreach(var o in s.Specials)a.Find(o.art);foreach(var o in s.Mega)a.Find(o.art);foreach(var o in s.Coins)a.Find(o.art);foreach(var key in new[]{"Rocket","Bomb","RainbowOrb_R2","GoldenSeeker_R2","RewardCoin","Nav_Active"})a.Find(key);var background=ShopLayout.Build(360,640,s,0).chrome.elements.Find(e=>e.id=="background");if(background==null||background.kind!="cover"||background.asset!="TA_Background"||!a.Find(background.asset))throw new System.Exception("Shop and Teams must resolve the same cover background");Debug.Log("Shop bindings, shared Teams background and sample catalogue valid. Purchases are unavailable in this design preview.");}
+  public static void Validate()
+  {
+   var a=AssetDatabase.LoadAssetAtPath<ShopAssets>("Assets/HeartOfTheRain/App/Shop/ShopAssets.asset");
+   if(!a||!a.teams||!a.catalog)throw new System.Exception("Missing Shop binding");
+   var s=new ShopSession(JsonUtility.FromJson<ShopCatalog>(a.catalog.text));
+   foreach(var v in a.sprites)if(!v.sprite)throw new System.Exception("Missing sprite "+v.id);
+   foreach(var o in s.Specials)a.Find(o.art);foreach(var o in s.Mega)a.Find(o.art);foreach(var o in s.Coins)a.Find(o.art);
+   foreach(var key in new[]{"Rocket","Bomb","RainbowOrb","GoldenSeeker","RewardCoin","Nav_Active"})a.Find(key);
+   foreach(var key in new[]{ShopButtonStyle.Preview,ShopButtonStyle.Action,ShopButtonStyle.Disabled})if(!ShopButtonSkin.Resolve(key))throw new System.Exception("Missing Shop button skin "+key);
+   foreach(var key in new[]{"TA_Close_Disc","TA_Icon_Close"})if(!a.Find(key))throw new System.Exception("Missing Shop close art "+key);
+   foreach(var size in new[]{new Vector2(360,640),new Vector2(900,1600),new Vector2(960,540)})
+   {
+    var frame=ShopLayout.Build(size.x,size.y,s,0);
+    foreach(var section in new[]{frame.content,frame.specials})foreach(var button in section.elements.FindAll(e=>e.id.EndsWith("-view-art",System.StringComparison.Ordinal)))
+     if(button.asset!=ShopButtonStyle.Preview||!button.sliced)throw new System.Exception("Offer detail buttons must use the Shop secondary style");
+    var background=frame.chrome.elements.Find(e=>e.id=="background");
+    if(background==null||background.kind!="cover"||background.asset!="TA_Background"||!a.Find(background.asset))throw new System.Exception("Shop and Teams must resolve the same cover background");
+    var title=frame.chrome.elements.Find(e=>e.id=="title");
+    var wallet=frame.chrome.elements.Find(e=>e.id=="balance-panel");
+    var walletValue=frame.chrome.elements.Find(e=>e.id=="balance");
+    if(title==null||wallet==null||walletValue==null||title.x+title.width/2!=frame.width/2||wallet.x+wallet.width>title.x||walletValue.x+walletValue.width>wallet.x+wallet.width)throw new System.Exception("Centered Shop title must clear the coin wallet");
+    if(size.x==360&&title.width<160)throw new System.Exception("Russian Shop title needs enough width to render at the shared page-header size");
+    var journeyCatalog=new HeartOfTheRain.App.Journey.JourneyCatalog{chapters=new[]{new HeartOfTheRain.App.Journey.JourneyChapter{number=1,title="Test",art="Unrevealed"}}};
+    var journey=HeartOfTheRain.App.Journey.JourneyLayout.Build(size.x,size.y,new HeartOfTheRain.App.Journey.JourneySession(journeyCatalog));
+    var journeyTitle=journey.chrome.elements.Find(e=>e.id=="title");
+    if(title==null||journeyTitle==null||title.y!=journeyTitle.y||title.height!=journeyTitle.height||title.fontSize!=journeyTitle.fontSize)throw new System.Exception("Shop title must align with Journey header");
+    if(frame.viewportY-title.y-title.height<18)throw new System.Exception("Scrolled Shop offers must clear the fixed title");
+    var dock=frame.chrome.elements.Find(e=>e.id=="nav-shop-plate");
+    var note=frame.content.elements.Find(e=>e.id=="preview-note");
+    if(dock==null||note==null||frame.chrome.elements.Exists(e=>e.id=="preview-note"))throw new System.Exception("Shop footer must be in scroll content, above a retained dock");
+    float plateTop=HeartOfTheRain.App.Home.MainNavigationLayout.SelectedPlateTop(size.x,size.y);
+    float barTop=HeartOfTheRain.App.Home.MainNavigationLayout.BarTop(size.x,size.y);
+    if(System.Math.Abs(dock.y-plateTop)>.1f||frame.viewportY+frame.viewportHeight>barTop-1)throw new System.Exception("Offers viewport extends under the bar image");
+    if(note.y+note.height>frame.content.height-4)throw new System.Exception("Shop footer cannot scroll fully into view");
+   }
+   Debug.Log("Shop bindings, shared background, title, bar boundary and scrolling footer valid. Purchases are unavailable in this design preview.");
+  }
  }
 }
 #endif

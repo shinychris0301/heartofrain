@@ -8,7 +8,7 @@ from pathlib import Path
 
 from hotr_backend.readiness import database_write_ready
 from hotr_backend.storage import Database
-from sdk_fixture125 import SdkProductionFixture125
+from tests.sdk_fixture125 import SdkProductionFixture125
 
 class SdkReadiness125Tests(unittest.TestCase):
     def setUp(self):

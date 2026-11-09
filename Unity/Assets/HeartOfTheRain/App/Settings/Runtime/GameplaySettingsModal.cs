@@ -82,6 +82,9 @@ namespace HeartOfTheRain.App.Settings
                 }
             }
             // Art and labels deliberately stay siblings so they can share exported geometry.
+            HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyNamed(nodes,"title");
+            HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyActionLabels(nodes);
+            HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyNamedSoftAction(nodes,"exit-text","resume-text");
             foreach(var e in frame.elements)if(!string.IsNullOrEmpty(e.action))
             {
                 var visuals=new List<Graphic>();

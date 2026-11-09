@@ -688,6 +688,10 @@ def create_app(database_path=None, config_path=None, clock=None, commerce_provid
     def spend_tool(attempt_id: str, request: SpendTool, current=Depends(actor)):
         return wallet.command(current, attempt_id, 'tool', request)
 
+    @app.post('/v1/attempts/{attempt_id}/tools/buy')
+    def buy_tool(attempt_id: str, request: SpendTool, current=Depends(actor)):
+        return wallet.command(current, attempt_id, 'buy_tool', request)
+
     @app.post('/internal/v1/attempts/settle', description='Separately provisioned upstream verifier only. This service does not validate a board replay; player outcome submissions are forbidden.')
     def settle_attempt(request: SettleAttempt, current=Depends(verifier)):
         return wallet.settle(current, request)

@@ -1,16 +1,17 @@
 """Durable rewarded-ad opportunities with explicit, unequal completion trust.
 
-Approved policy: 400 coins, three credited grants per player-local day, and a
-600-second cooldown beginning at the authoritative claim commit. Reservations,
-cancel/no-fill and unverified SDK callbacks spend no quota and start no cooldown.
+Policy: 400 coins for each completed video. A zero quota and cooldown in the
+current configuration allow another distinct opportunity immediately.
 One unresolved opportunity serializes all of a player's devices. Verified
 opportunities survive midnight/restart; their eventual claim uses the *current*
 server day/cap. Unverified opportunities expire after the bounded technical TTL.
 
-The SDK-reported mode deliberately accepts a forgeable client completion report
-for capped soft currency. It is not impression proof or provider verification.
+The legacy-named SDK-reported mode accepts a forgeable client completion report
+for soft currency, including the unlimited policy. It is not impression proof
+or provider verification; keep this backend route disabled until a trusted
+completion source is available.
 Only the authenticated server claim can credit the fixed policy reward; the
-client cannot choose its amount, day or cooldown. Rollout defaults to disabled.
+client cannot choose its amount. Rollout defaults to disabled.
 """
 import hashlib
 from datetime import datetime, timedelta, timezone
@@ -165,8 +166,7 @@ class RewardedAds:
         latest = db.execute("SELECT MAX(claimed_at) FROM rewarded_ad_opportunities WHERE player_id=? AND state='Claimed'", (player,)).fetchone()[0]
         return count, latest
 
-    @staticmethod
-    def _view(db, row, now):
+    def _view(self, db, row, now):
         receipt = None
         if row['reward_id']:
             ledger = db.execute('SELECT id,revision,created_at FROM wallet_ledger WHERE player_id=? AND origin=?', (row['player_id'], 'reward/' + row['reward_id'])).fetchone()
@@ -175,13 +175,19 @@ class RewardedAds:
             receipt = {'id': row['reward_id'], 'walletReceiptId': ledger['id'], 'coins': row['coins'],
                        'serverUtc': ledger['created_at'], 'walletRevision': ledger['revision'],
                        'completionSource': row['completion_source']}
+        # The database keeps legacy snapshot values for its CHECK constraints.
+        # Present the active policy for current-version opportunities so an
+        # unlimited offer does not advertise the old three-per-day rule.
+        current_policy = row['config_version'] == self.config.version
+        daily_limit = self.config.dailyLimit if current_policy else row['daily_limit']
+        cooldown_seconds = self.config.cooldownSeconds if current_policy else row['cooldown']
         return {'opportunityId': row['id'], 'playerId': row['player_id'], 'placement': row['placement'],
                 'configVersion': row['config_version'], 'rewardCoins': row['coins'],
                 'completionMode': row['completion_mode'], 'verificationMode': row['verification_mode'],
                 'completionSource': row['completion_source'],
-                'dailyLimit': row['daily_limit'], 'utcOffsetSeconds': row['local_utc_offset'],
+                'dailyLimit': daily_limit, 'utcOffsetSeconds': row['local_utc_offset'],
                 'claimedUtcOffsetSeconds': row['claim_utc_offset'],
-                'cooldownSeconds': row['cooldown'], 'reservedDay': row['reserved_day'],
+                'cooldownSeconds': cooldown_seconds, 'reservedDay': row['reserved_day'],
                 'createdAt': row['created_at'], 'expiresAt': row['expires_at'], 'state': row['state'],
                 'clientReportedAt': row['client_reported_at'], 'verifiedAt': row['verified_at'],
                 'claimedAt': row['claimed_at'], 'claimedDay': row['claimed_day'], 'receipt': receipt,
@@ -198,9 +204,9 @@ class RewardedAds:
             active = db.execute("SELECT * FROM rewarded_ad_opportunities WHERE player_id=? AND state IN ('Reserved','AwaitingVerification','CompletedReported','Verified')", (actor.player,)).fetchone()
             reported = self.config.completionMode == 'sdk_client_reported_capped'
             ready = self.config.enabled and (reported or bool(self.verifier.configured))
-            cooldown = max(0, (latest + self.config.cooldownSeconds) - now) if latest is not None else 0
+            cooldown = max(0, (latest + self.config.cooldownSeconds) - now) if latest is not None and self.config.cooldownSeconds else 0
             reason = ('ads_disabled' if not self.config.enabled else 'trusted_completion_unavailable' if not reported and not self.verifier.configured
-                      else 'pending_opportunity' if active is not None else 'daily_limit' if count >= self.config.dailyLimit
+                      else 'pending_opportunity' if active is not None else 'daily_limit' if self.config.dailyLimit and count >= self.config.dailyLimit
                       else 'cooldown' if cooldown else 'ready_client_reported_capped' if reported else 'ready')
             try:
                 self._wallet_guard(db, actor)
@@ -216,8 +222,8 @@ class RewardedAds:
                     'utcOffsetSeconds': calendar['offset'], 'cooldownSeconds': self.config.cooldownSeconds,
                     'timeZoneId': calendar['zone'], 'nextDayUtcOffsetSeconds': calendar['next_offset'],
                     'day': self._day(now, calendar['offset']), 'dayStartedAt': calendar['start'],
-                    'claimedToday': count, 'remainingToday': max(0, self.config.dailyLimit - count),
-                    'cooldownRemainingSeconds': cooldown, 'nextEligibleAt': max(now, latest + self.config.cooldownSeconds) if latest is not None else now,
+                    'claimedToday': count, 'remainingToday': max(0, self.config.dailyLimit - count) if self.config.dailyLimit else 0,
+                    'cooldownRemainingSeconds': cooldown, 'nextEligibleAt': now + cooldown,
                     'nextDayAt': calendar['end'],
                     'activeOpportunity': None if active is None else self._view(db, active, now), 'serverUtc': now}
         return self._transaction(run)
@@ -240,9 +246,9 @@ class RewardedAds:
                     raise ServiceError(409, 'ad_opportunity_pending')
                 calendar = self._calendar(db, actor.player, now)
                 count, latest = self._counts(db, actor.player, calendar)
-                if count >= self.config.dailyLimit:
+                if self.config.dailyLimit and count >= self.config.dailyLimit:
                     raise ServiceError(409, 'ad_daily_limit')
-                if latest is not None and now < latest + self.config.cooldownSeconds:
+                if self.config.cooldownSeconds and latest is not None and now < latest + self.config.cooldownSeconds:
                     raise ServiceError(409, 'ad_cooldown')
                 opportunity = uuid.uuid4().hex
                 db.execute('''INSERT INTO rewarded_ad_opportunities
@@ -250,7 +256,10 @@ class RewardedAds:
                     VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,'Reserved')''',
                     (opportunity, actor.player, self.config.placement, self.config.version, self.config.completionMode,
                      'sdk_client_reported_capped' if self.config.completionMode == 'sdk_client_reported_capped' else self.verifier.mode, self.config.rewardCoins,
-                     self.config.dailyLimit, self.config.utcOffsetSeconds, self.config.cooldownSeconds, self._day(now, calendar['offset']),
+                     # Legacy SQLite rows require these snapshot values. Eligibility
+                     # and claims use the current config above and below, so a
+                     # zero-limit rollout needs no financial-table rebuild.
+                     3, self.config.utcOffsetSeconds, 600, self._day(now, calendar['offset']),
                      now, now + self.config.opportunityTtlSeconds, calendar['offset']))
                 return self._view(db, self._row(db, actor, opportunity), now)
             return self.authority._command(db, actor, 'ads.reserve', request.commandId, request.model_dump(exclude={'commandId'}), execute)
@@ -321,9 +330,9 @@ class RewardedAds:
                     return self._view(db, row, now)
                 calendar = self._calendar(db, actor.player, now)
                 count, latest = self._counts(db, actor.player, calendar)
-                if count >= row['daily_limit']:
+                if self.config.dailyLimit and count >= self.config.dailyLimit:
                     raise ServiceError(409, 'ad_daily_limit')
-                if latest is not None and now < latest + row['cooldown']:
+                if self.config.cooldownSeconds and latest is not None and now < latest + self.config.cooldownSeconds:
                     raise ServiceError(409, 'ad_cooldown')
                 receipt_id = 'rewarded-ad/' + opportunity_id
                 # Use the current commit clock, never the earlier authenticated

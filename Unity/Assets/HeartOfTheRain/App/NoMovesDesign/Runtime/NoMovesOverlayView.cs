@@ -5,6 +5,7 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.UI;
 using HeartOfTheRain.ContinueReference;
+using HeartOfTheRain.Branding.Fonts;
 namespace HeartOfTheRain.NoMovesUI
 {
     [Serializable] public sealed class ContinueLabels
@@ -20,6 +21,8 @@ namespace HeartOfTheRain.NoMovesUI
         public Image Scrim, BandImage, Dariya, Halo, Badge, Primary, WalletImage, PackImage, PackIcon, PackButtonImage;
         public Image CloseImage, WalletCoin, PriceCoin, WalletPlus;
         public Text Title, Amount, Copy, PlayLabel, Price, Balance, PackName, PackAmount, PackPrice;
+        public OptionFFontRoles FontRoles;
+        public Font FallbackTitle, FallbackBody;
         public Button PlayButton, CloseButton, WalletButton, PackButton;
         public event Action PlayRequested, ShopRequested, EndConfirmationRequested, RetryQuoteRequested, PackRequested;
         ContinueOfferViewModel model = ContinueOfferViewModel.Loading();
@@ -73,11 +76,32 @@ namespace HeartOfTheRain.NoMovesUI
             showPack = valid && !busy && !string.IsNullOrEmpty(text.PackPrice);
             Pack.gameObject.SetActive(showPack);
             PackName.text = text.PackName; PackAmount.text = text.PackAmount; PackPrice.text = text.PackPrice;
+            ApplyFont(Title,"continue-title",true);
+            ApplyFont(Amount,"amount",true);
+            ApplyFont(Copy,"copy",false);
+            ApplyFont(PlayLabel,"action",true);
+            ApplyFont(Price,"price",true);
+            ApplyFont(Balance,"balance",true);
+            ApplyFont(PackName,"pack-name",true);
+            ApplyFont(PackAmount,"pack-amount",false);
+            ApplyFont(PackPrice,"action",true);
+            // The offer is a prefab, so the dynamic NoMovesPage label pass
+            // never visits these visible title and action glyphs.
+            OutlinedUiText.ApplyModal(Title);
+            OutlinedUiText.ApplySoftAction(PlayLabel);
+            OutlinedUiText.ApplySoftAction(PackPrice);
             // DO NOT disable Play On for an insufficient balance. Its tap opens Shop.
             PlayButton.interactable = !busy && model.Status != ContinueOfferStatus.Loading;
             CloseButton.interactable = WalletButton.interactable = !busy;
             PackButton.interactable = showPack && !busy;
             Relayout();
+        }
+        void ApplyFont(Text label,string role,bool bold) {
+            if(!label)return;
+            Font fallback=bold?FallbackTitle:FallbackBody;
+            Font candidate=FontRoles?FontRoles.NoMoves(role):null;
+            if(candidate)foreach(char c in label.text)if(!char.IsControl(c)&&!candidate.HasCharacter(c)){candidate=null;break;}
+            if(candidate||fallback)label.font=candidate?candidate:fallback;
         }
         public void SetTransactionPending(bool value)
         { if (labels != null) Render(model, wallet, labels, culture.Name, value); }

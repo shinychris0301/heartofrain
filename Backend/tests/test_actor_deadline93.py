@@ -269,7 +269,7 @@ class ActorDeadline93Tests(unittest.TestCase):
         self.assertEqual((value['claimedAt'], value['claimedDay']), (self.now, 101))
         self.assertEqual(value['receipt']['serverUtc'], self.now)
         status = self.client.get('/v1/ads/rewarded/status', headers=headers).json()
-        self.assertEqual((status['claimedToday'], status['cooldownRemainingSeconds']), (1, 600))
+        self.assertEqual((status['claimedToday'], status['cooldownRemainingSeconds']), (1, 0))
 
     def test_10_reported_ad_passing_its_expiry_during_claim_writer_wait_still_credits_once(self):
         headers, path, value = self.reported_ad()

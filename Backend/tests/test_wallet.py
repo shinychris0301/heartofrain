@@ -166,6 +166,33 @@ class WalletTests(unittest.TestCase):
         self.assertEqual(self.wallet(), wallet)
         self.reconciles()
 
+    def test_in_level_tool_purchase_is_atomic_and_idempotent(self):
+        attempt = self.started()
+        self.fund()
+        before = self.wallet()
+        for tool, price in enumerate((300, 400, 500, 600)):
+            body = self.request(tool=tool)
+            path = '/v1/attempts/' + attempt['attemptId'] + '/tools/buy'
+            first = self.ok(self.post(path, body))
+            self.assertEqual(first['operation'], 'attempt.buy_tool')
+            self.assertEqual(first['wallet']['coins'], before['coins'] - price)
+            self.assertEqual(first['wallet']['tools'][tool], before['tools'][tool] + 1)
+            self.restart()
+            repeated = self.ok(self.post(path, body))
+            self.assertEqual(repeated['receiptId'], first['receiptId'])
+            self.assertEqual(self.wallet()['revision'], first['wallet']['revision'])
+            before = self.wallet()
+        self.reconciles()
+        # A changed request cannot reuse a command, and a finished attempt
+        # cannot buy more tools. Neither failure changes the ledger.
+        changed = self.post(path, {**body, 'tool': 0})
+        self.assertEqual(changed.status_code, 409)
+        self.command(attempt, 'quit')
+        after = self.wallet()
+        denied = self.post(path, self.request(tool=0))
+        self.assertEqual(denied.status_code, 409)
+        self.assertEqual(self.wallet(), after)
+
     def test_02_all_50_level_contracts_match_approved_source_and_rewards(self):
         catalog = json.loads((CONFIG / 'levels.json').read_text('utf-8-sig'))
         self.assertEqual([r['level'] for r in catalog['levels']], list(range(1, 51)))

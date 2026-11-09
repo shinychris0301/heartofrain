@@ -156,6 +156,7 @@ namespace HeartOfTheRain.M47 {
         }
         public BoardModel Model=>board;public bool Busy=>current!=null||preparing||StartupPending79;
         public BoosterInventory SharedToolInventory {get;set;}
+        public Action<BoosterKind> ToolPurchaseRequested {get;set;}
         public Func<BoosterKind,int,int,bool> CommitToolSpend {get;set;}
         // The spend went to the server and this tool retries when it confirms. That first
         // refusal is not a failure, so it shows no error text and plays no invalid sound.
@@ -337,7 +338,8 @@ namespace HeartOfTheRain.M47 {
             if(!pendingGesture.HasPending)return;if(pause||ReviewInputBlocked||hud.IsBlocking||board.Status!="Playing"){pendingGesture.Clear();return;}
             Cell from,to;if(CanAct&&pendingGesture.Take(board,out from,out to)){gestureGate.Interrupt();if(to==null)PlayerTap(from.x,from.y);else PlayerSwap(from.x,from.y,to.x,to.y);}
         }
-        public void SelectBooster(int kind){if(!CanAct||kind<0||kind>3||inventory.Count((BoosterKind)kind)<=0)return;
+        public void SelectBooster(int kind){if(!CanAct||kind<0||kind>3)return;
+            if(inventory.Count((BoosterKind)kind)<=0){ToolPurchaseRequested?.Invoke((BoosterKind)kind);return;}
             feedback.Play("ui_select",.65f,"select");if(kind==3){boosterSelection=-1;UseBooster(BoosterKind.Atlas,0,0);return;}
             boosterSelection=boosterSelection==kind?-1:kind;selected=null;uiHint=boosterSelection<0?"":new[]{"Hammer: choose a tile","Axe: choose a column","Ram: choose a row"}[kind];}
         public void UseBooster(BoosterKind kind,int x,int y){if(!CanAct)return;

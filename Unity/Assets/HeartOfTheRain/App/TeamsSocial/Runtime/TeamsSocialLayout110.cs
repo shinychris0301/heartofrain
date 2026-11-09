@@ -119,12 +119,12 @@ namespace HeartOfTheRain.App.TeamsSocial
             var r=new OnlineTeamsFrame82{width=w,height=h,artScale=cw/1000};r.chrome.width=r.overlay.width=w;r.chrome.height=r.overlay.height=h;r.content.width=w;
             var bg=Add(r.chrome,"online-teams-background","cover109",0,0,w,h);bg.asset="TA_Background";
             bool compactPending=v.pending&&!v.giftsOpen110&&!v.keyboard110;
-            if(!v.keyboard110)Text(r.chrome,"online-teams-title",T(v.giftsOpen110?"saved_lives":"teams"),x+(compactPending?8:35),13,cw-(compactPending?116:70),38,28,"#FFFFFF",false);
+            if(!v.keyboard110)Text(r.chrome,"online-teams-title",T(v.giftsOpen110?"saved_lives":"teams"),x+(compactPending?8:35),22,cw-(compactPending?116:70),43,32,"#FFFFFF",false);
             bool enabled=v.connected&&!v.busy&&!v.pending&&!v.offline110;
             float top;
-            if(v.giftsOpen110){Button(r.chrome,"online-saved-close","close-saved-lives",T("cancel"),x+cw-96,59,96,48,true);top=118;}
+            if(v.giftsOpen110){Button(r.chrome,"online-saved-close","close-saved-lives",T("cancel"),x+cw-96,81,96,48,true);top=140;}
             else {
-                float sy=v.keyboard110?4:61,sh=v.keyboard110?56:compactPending?82:110,ty=sy+sh+12;
+                float sy=v.keyboard110?4:83,sh=v.keyboard110?56:compactPending?82:110,ty=sy+sh+12;
                 Art(r.chrome,"online-team-header","TA_Panel_Cream",x,sy,cw,sh);Art(r.chrome,"online-team-crest",TeamsAccessBadges109.Asset(v.team?.badgeId),x+7,sy+(v.keyboard110?6:compactPending?9:12),v.keyboard110?44:64,v.keyboard110?44:64,false);
                 float nameX=x+(v.keyboard110?60:78),nameW=cw-(v.keyboard110?163:181);Text(r.chrome,"online-team-name",v.team?.name,nameX,sy+9,nameW,31,17,"#073354",true,"chatname110");var fullName=Add(r.chrome,"online-team-name-open","group",nameX-1,sy+1,nameW+3,48);fullName.action=v.composing110?"disabled":"tab-info";fullName.label=v.team?.name??"";
                 if(!v.keyboard110){Art(r.chrome,"online-team-count-icon","TA_Icon_People",x+80,sy+50,20,20,false,"#05426B");Text(r.chrome,"online-team-count",(v.team?.memberCount??0)+" / "+(v.team?.capacity??0),x+104,sy+48,cw-213,23,12,"#073354");}

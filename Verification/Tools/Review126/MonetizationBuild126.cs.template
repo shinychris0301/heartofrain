@@ -15,6 +15,7 @@ using HeartOfTheRain.App.ServerGameplay.Editor;
 using HeartOfTheRain.App.ShopCheckout86;
 using UnityEditor;
 using UnityEditor.Android;
+using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
@@ -61,7 +62,7 @@ namespace HeartOfTheRain.Verification {
   static void PrepareAndCheck(Report r){
    Validate();
    Check(r,Application.unityVersion=="6000.3.27f1"&&EditorUserBuildSettings.activeBuildTarget==BuildTarget.Android,"ApprovedIsolatedAndroidLts");
-   Check(r,PlayerSettings.GetApplicationIdentifier(BuildTargetGroup.Android)=="com.heartoftherain.game","RegisteredAndroidPackage");
+   Check(r,PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android)=="com.heartoftherain.game","RegisteredAndroidPackage");
    Check(r,(int)PlayerSettings.Android.minSdkVersion==26&&(int)PlayerSettings.Android.targetSdkVersion==36&&PlayerSettings.Android.bundleVersionCode==126,"ExplicitSandboxVersionAndApi");
    r.toolchainErrors=SdkCheckoutBuild125.ActualToolchainErrors();
    r.toolchainPaths=new[]{EditorApplication.applicationContentsPath,AndroidExternalToolsSettings.sdkRootPath,AndroidExternalToolsSettings.ndkRootPath,AndroidExternalToolsSettings.jdkRootPath,AndroidExternalToolsSettings.Gradle.path};
@@ -79,7 +80,7 @@ namespace HeartOfTheRain.Verification {
    Check(r,SdkVendorBindings125.ActualBindingErrors(checkout.consoleAppId,release.paymentReturnScheme).Length==0,"ActualVendorIdAndPaymentReturnManifest");
    Check(r,AdvertisingBuild107.CombinedErrors126().Length==0,"PinnedYandexRuntimeDependenciesAndPrivacyManifest");
    Check(r,!PlayerSettings.SplashScreen.show&&!PlayerSettings.SplashScreen.showUnityLogo,"ApprovedSplashRemovalRetained");
-   Check(r,PlayerSettings.GetScriptingBackend(BuildTargetGroup.Android)==ScriptingImplementation.IL2CPP&&PlayerSettings.Android.targetArchitectures==AndroidArchitecture.ARM64,"Arm64Il2Cpp");
+   Check(r,PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android)==ScriptingImplementation.IL2CPP&&PlayerSettings.Android.targetArchitectures==AndroidArchitecture.ARM64,"Arm64Il2Cpp");
    var scenes=EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).ToArray();
    Check(r,scenes.SequenceEqual(new[]{HeartOfTheRain.App.Launch.LaunchPage.ScenePath,HeartOfTheRain.App.Launch.LaunchPage.GameScenePath}),"ApprovedLaunchAndGameScenes");
    r.packageName=release.packageName;r.consoleAppId=release.consoleApplicationId;r.signingCertificateSha256=release.signingCertificateSha256;r.sdkEnabled=r.adsEnabled=true;

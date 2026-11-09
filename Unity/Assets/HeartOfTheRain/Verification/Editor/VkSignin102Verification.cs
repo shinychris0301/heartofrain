@@ -54,14 +54,14 @@ namespace HeartOfTheRain.Verification {
         }
         sealed class Managed:IManagedServerAccount83,IProviderAccount89,IProviderSignin102 {
             public event Action Changed{add{}remove{}}
-            public bool available=true;public VkSigninStatus102 signin;public int begun,finished,cancelled,checkedStatus,legacy;public string receivedTarget;public bool confirmed;
+            public bool available=true;public VkSigninStatus102 signin;public int begun,finished,cancelled,checkedStatus,opened,legacy;public string receivedTarget;public bool confirmed;
             public ProviderStatus89 VkStatus=>new ProviderStatus89{available=available,playerId=Player,provider="vk",samePlayer=true,phase="Idle",serverUtc=100};
             public bool ProviderBusy=>false;public VkSigninStatus102 VkSignin=>signin?.Copy();
             public ServerAccountControls83 Controls=>new ServerAccountControls83{ready=signin?.phase!="Committing",blocked=signin?.phase=="Committing",pending=signin?.phase=="Committing",purpose=signin?.phase=="Committing"?"vk":"",playerId=Player,canCopyRecovery=false};
             public AccountStatus Read()=>new AccountStatus{managed=true,serverSaved=Controls.ready,confirmedServerSaveUtc=Controls.ready?100:0,playerId=Player,online=true,sync=Controls.ready?AccountSync.Synced:AccountSync.Failed};
             public void Link(string p,Action<AccountLinkResult> done)=>throw new InvalidOperationException("No real provider in UI fixture");
             public void RefreshProviders(){}public void BeginVk(Action<bool,string> done){legacy++;done(false,"Legacy");}public void CancelVk(Action<bool,string> done){legacy++;done(false,"Legacy");}
-            public void BeginVkSignin(Action<bool,string> done){begun++;done(true,null);}public void RefreshVkSignin(Action<bool,string> done){checkedStatus++;done(true,null);}public void CancelVkSignin(Action<bool,string> done){cancelled++;done(true,null);}
+            public void BeginVkSignin(Action<bool,string> done){begun++;done(true,null);}public void RefreshVkSignin(Action<bool,string> done){checkedStatus++;done(true,null);}public bool OpenPendingVkSignin(){opened++;return signin?.phase=="Pending";}public void CancelVkSignin(Action<bool,string> done){cancelled++;done(true,null);}
             public void CompleteVkSignin(string target,bool consent,Action<bool,string> done){finished++;receivedTarget=target;confirmed=consent;done(target==signin.targetPlayerId&&consent,null);}
             public void Refresh(Action<bool,string> done)=>done(true,null);public bool CopyRecovery()=>false;
             public void Recover(string id,string code,bool yes,Action<bool,string> done)=>done(false,"Unused");public void StartAnotherRecovery(string id,string code,bool yes,Action<bool,string> done)=>done(false,"Unused");
@@ -168,7 +168,7 @@ namespace HeartOfTheRain.Verification {
             GameLocale.Select(locale);GameObject owner=null,eventOwner=null;
             try{
                 owner=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/HeartOfTheRain/App/Home/HomePage.prefab"));var home=owner.GetComponent<HomePage>();home.enabled=false;if(!EventSystem.current)eventOwner=new GameObject("VK102 test EventSystem",typeof(EventSystem));
-                var fixture=new Managed{available=phase!="Unavailable"};if(phase!="Unavailable"&&phase!="Idle")fixture.signin=new VkSigninStatus102{playerId=Player,provider="vk",available=true,phase=phase.StartsWith("Ready",StringComparison.Ordinal)?"Ready":phase,targetPlayerId=phase=="ReadySame"?Player:phase=="ReadyOther"||phase=="Completed"?Target:"",requiresConfirmation=phase=="ReadyOther",flowId=Flow,requestId=Flow,expiresAt=700,serverUtc=100};
+                var fixture=new Managed{available=phase!="Unavailable"};if(phase!="Unavailable"&&phase!="Idle")fixture.signin=new VkSigninStatus102{playerId=Player,provider="vk",available=true,phase=phase.StartsWith("Ready",StringComparison.Ordinal)?"Ready":phase,targetPlayerId=phase=="ReadySame"?Player:phase=="ReadyOther"||phase=="Completed"?Target:"",requiresConfirmation=phase=="ReadyOther",flowId=Flow,requestId=Flow,expiresAt=700,serverUtc=100,authorizeUrl=phase=="Pending"?"https://id.vk.ru/authorize?client_id=54867814":""};
                 var modal=owner.AddComponent<AccountModal>();modal.Configure(home,AccountDesignAssets.Load());Check(modal.Show(fixture),"Existing approved account modal opens");Canvas.ForceUpdateCanvases();
                 var canvas=(Canvas)typeof(AccountModal).GetField("canvas",Private).GetValue(modal);var buttons=canvas.GetComponentsInChildren<Button>().Where(b=>b.gameObject.activeInHierarchy).ToArray();var begin=buttons.Single(b=>b.name=="VK registration or sign in");
                 Check(begin.interactable==(phase=="Idle"||phase=="Completed"||phase=="Cancelled"),"VK begin follows availability and flow state");Check(!buttons.Any(b=>b.name=="Server provider Google"),"Unsupported Google sign-in is hidden");Check(!canvas.GetComponentsInChildren<Text>().Any(t=>t.text.Contains("Google")),"Managed modal has no Google sign-in copy");
@@ -191,7 +191,11 @@ namespace HeartOfTheRain.Verification {
                     Check(backup.Any(b=>b.name=="Account return")&&!backup.Any(b=>b.name=="Confirm VK saved game"),"Backup subpage keeps ordinary Continue and cannot hide a VK confirmation");modal.Request("vk102-complete");Check(fixture.finished==0,"Hidden VK callback on a subpage has no captured target");
                     modal.Request("server-refresh");Canvas.ForceUpdateCanvases();var finish=canvas.GetComponentsInChildren<Button>().Single(b=>b.gameObject.activeInHierarchy&&b.name=="Confirm VK saved game");fixture.signin.targetPlayerId=new string('e',32);finish.onClick.Invoke();Check(fixture.finished==1&&fixture.receivedTarget==Target&&fixture.confirmed,"Confirmation binds target displayed before later status changed");
                 }
-                if(phase=="Pending"){buttons.Single(b=>b.name=="Cancel VK sign in").onClick.Invoke();Check(fixture.cancelled==1&&fixture.legacy==0,"Actual cancel uses signup flow service");}
+                if(phase=="Pending"){
+                    buttons.Single(b=>b.name=="Check VK sign in").onClick.Invoke();Check(fixture.checkedStatus==1&&fixture.opened==0,"Check status does not reopen the browser");
+                    buttons.Single(b=>b.name=="Open pending VK authorization").onClick.Invoke();Check(fixture.opened==1,"Only explicit resume opens pending browser authorization");
+                    buttons.Single(b=>b.name=="Cancel VK sign in").onClick.Invoke();Check(fixture.cancelled==1&&fixture.legacy==0,"Actual cancel uses signup flow service");
+                }
                 if(phase=="Committing")Check(buttons.Any(b=>b.GetComponent<HomeControlLabel>()?.action=="server-resume"),"Confirmed pending sign-in keeps the existing Resume action available");
                 if(phase=="Unavailable"){modal.Request("VK");Check(fixture.begun==0&&!modal.Snapshot.linked,"Local/unconfigured mode cannot fabricate VK signup");}
                 report.layouts++;

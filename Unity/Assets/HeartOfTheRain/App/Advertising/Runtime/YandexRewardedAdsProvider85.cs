@@ -16,7 +16,7 @@ namespace HeartOfTheRain.App.Advertising {
         readonly int ownerThread;readonly bool fixtureDemo;
         int disposed,generation;
 #if HOTR_YANDEX_ADS
-        RewardedAdLoader loader;RewardedAd ad;Timer loadDeadline;
+        RewardedAdLoader loader;RewardedAd ad;Timer loadDeadline,dismissDeadline;
         Action<bool,string> loadedCallback;Action<RewardedSignal85> showCallback;
         bool loading,showing,shown,rewarded,terminal;
 #endif
@@ -80,9 +80,23 @@ namespace HeartOfTheRain.App.Advertising {
             int token=Volatile.Read(ref generation);showing=true;showCallback=signal;
             ad.OnAdShown+=(sender,args)=>Post(()=>{if(Current(token)&&showing&&!terminal&&!shown){shown=true;Signal(showCallback,RewardedSignal85.Shown);}});
             ad.OnRewarded+=(sender,args)=>Post(()=>{
-                if(Current(token)&&showing&&shown&&!terminal&&!rewarded){rewarded=true;Signal(showCallback,RewardedSignal85.CompletedInfoOnly);}
+                // The SDK reward event is the evidence that viewing qualified.
+                // Native callbacks can be dispatched across threads; if it reaches
+                // Unity before OnAdShown, deliver Shown first on this same queue.
+                if(Current(token)&&showing&&!terminal&&!rewarded){
+                    rewarded=true;
+                    if(!shown){shown=true;Signal(showCallback,RewardedSignal85.Shown);}
+                    Signal(showCallback,RewardedSignal85.CompletedInfoOnly);
+                }
             });
-            ad.OnAdDismissed+=(sender,args)=>Post(()=>FinishShow(token,RewardedSignal85.Closed));
+            // The vendor facade queues events on its own main-thread dispatcher.
+            // A dismissal can reach us before its already queued reward event;
+            // retain the ad/listeners briefly so OnRewarded is not lost.
+            ad.OnAdDismissed+=(sender,args)=>Post(()=>{
+                if(!Current(token)||!showing||terminal)return;
+                dismissDeadline?.Dispose();
+                dismissDeadline=new Timer(_=>Post(()=>FinishShow(token,RewardedSignal85.Closed)),null,1000,Timeout.Infinite);
+            });
             ad.OnAdFailedToShow+=(sender,args)=>Post(()=>FinishShow(token,RewardedSignal85.Failed));
             try{ad.Show();}catch{FinishShow(token,RewardedSignal85.Failed);}
 #endif
@@ -98,13 +112,14 @@ namespace HeartOfTheRain.App.Advertising {
         }
         void FinishShow(int token,RewardedSignal85 value) {
             if(!Current(token)||!showing||terminal)return;
+            dismissDeadline?.Dispose();dismissDeadline=null;
             terminal=true;showing=false;var callback=showCallback;showCallback=null;
             var old=ad;ad=null;Destroy(old);Signal(callback,value);
         }
         void StopDeadline(){var old=loadDeadline;loadDeadline=null;if(old!=null)old.Dispose();}
         void CancelLoader(){var old=loader;loader=null;if(old!=null)try{old.CancelLoading();}catch{}}
         static void Destroy(RewardedAd value){if(value!=null)try{value.Destroy();}catch{}}
-        void Cleanup(){StopDeadline();CancelLoader();var old=ad;ad=null;Destroy(old);loading=false;showing=false;terminal=true;loadedCallback=null;showCallback=null;}
+        void Cleanup(){StopDeadline();dismissDeadline?.Dispose();dismissDeadline=null;CancelLoader();var old=ad;ad=null;Destroy(old);loading=false;showing=false;terminal=true;loadedCallback=null;showCallback=null;}
 #endif
         public void Dispose() {
             if(Interlocked.Exchange(ref disposed,1)!=0)return;

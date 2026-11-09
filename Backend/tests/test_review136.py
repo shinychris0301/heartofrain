@@ -20,7 +20,7 @@ from hotr_backend.replay_contract import ReplayError
 from hotr_backend.replay_service import FAILURES_WHEN_OTHERS_SUCCEED
 from hotr_backend.runtime136 import Metrics, RequestGuard, Retention, ServiceRuntime
 from hotr_backend.storage import Database, WriterGate, remove_performance_objects
-from test_replay_service import ReplayServiceTests, ScriptedWorker, ident
+from tests.test_replay_service import ReplayServiceTests, ScriptedWorker, ident
 
 CONFIG = Path(__file__).resolve().parents[1] / 'config'
 
@@ -559,7 +559,7 @@ class PermitChecks(unittest.TestCase):
 
 class LauncherStartup(unittest.TestCase):
     def test_01_real_launcher_skips_whole_file_checks_selects_runtime_and_does_not_listen_yet(self):
-        from test_staging_sdk126 import Fixture
+        from tests.test_staging_sdk126 import Fixture
         from hotr_backend import sdk_schema125, staging_sdk126 as sdk
         import socket
         fixture = Fixture()

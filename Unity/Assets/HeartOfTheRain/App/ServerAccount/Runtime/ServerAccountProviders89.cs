@@ -29,19 +29,51 @@ namespace HeartOfTheRain.App.ServerAccount {
             });
         }
         public void RefreshProviders(){
+#if HOTR_HIDE_VK293
+            return;
+#else
             if(disposed||!gateway)return;if(providerOwner!=gateway.PlayerId){vkStatus=null;providerOwner=gateway.PlayerId;}
             ProviderRequest((client,done)=>client.Status(done),(ok,why)=>{if(ok&&!disposed&&gateway)gateway.AccountVkRefresh((finished,error)=>{if(!disposed)Notify();});});
+#endif
         }
         public void BeginVk(Action<bool,string> done){
+#if HOTR_HIDE_VK293
+            done?.Invoke(false,"ProviderUnavailable");return;
+#else
             if(disposed||!gateway||providerOwner!=gateway.PlayerId||vkStatus==null||!vkStatus.available||vkStatus.linked){done?.Invoke(false,"ProviderUnavailable");return;}
+            if(vkStatus.phase=="Pending"&&vkStatus.authMode=="android"){
+                bool launched=OpenNativeVkLink(vkStatus);done?.Invoke(launched,launched?null:"VkNativeUnavailable");return;
+            }
             if(vkStatus.phase=="Pending"&&ProviderIdentityClient89.SafeAuthorizeUrl(vkStatus.authorizeUrl)){Application.OpenURL(vkStatus.authorizeUrl);done?.Invoke(true,null);return;}
             if(vkStatus.Pending){done?.Invoke(false,"ProviderPending");return;}
             if(gateway.AccountTransitionBlocker()!=null){done?.Invoke(false,"AccountPendingActions");return;}
             ProviderRequest((client,complete)=>client.Begin(Guid.NewGuid().ToString("N"),complete),(ok,why)=>{
-                if(ok&&vkStatus!=null&&vkStatus.phase=="Pending"&&ProviderIdentityClient89.SafeAuthorizeUrl(vkStatus.authorizeUrl))Application.OpenURL(vkStatus.authorizeUrl);
-                done?.Invoke(ok,why);
+                bool opened=!ok;
+                if(ok&&vkStatus!=null&&vkStatus.phase=="Pending"){
+                    if(vkStatus.authMode=="android")opened=OpenNativeVkLink(vkStatus);
+                    else if(ProviderIdentityClient89.SafeAuthorizeUrl(vkStatus.authorizeUrl)){Application.OpenURL(vkStatus.authorizeUrl);opened=true;}
+                }
+                done?.Invoke(ok&&opened,ok&&!opened?"VkAuthorizationUnavailable":why);
             });
+#endif
         }
-        public void CancelVk(Action<bool,string> done){if(disposed||!gateway||providerOwner!=gateway.PlayerId||vkStatus==null||!vkStatus.Pending){done?.Invoke(false,"ProviderUnavailable");return;}string flow=vkStatus.flowId;ProviderRequest((client,complete)=>client.Cancel(flow,complete),done);}
+        bool OpenNativeVkLink(ProviderStatus89 state){
+            if(state==null||state.authMode!="android"||!VkNativeAuthorization209.ValidIntent(state.flowId,state.authState,state.codeChallenge)||!gateway)return false;
+            string owner=gateway.PlayerId,flow=state.flowId,proof=state.authState,challenge=state.codeChallenge;
+            gateway.WithAuthenticatedSession((context,error)=>{
+                if(disposed||!gateway||context==null||gateway.PlayerId!=owner)return;
+                gateway.StartCoroutine(VkNativeAuthorization209.Run(context.Origin,
+                    ()=>!disposed&&gateway&&gateway.PlayerId==owner?context.CurrentAccess:null,
+                    flow,proof,challenge,(ok,why)=>{if(ok&&!disposed&&gateway&&gateway.PlayerId==owner)RefreshProviders();}));
+            });
+            return true;
+        }
+        public void CancelVk(Action<bool,string> done){
+#if HOTR_HIDE_VK293
+            done?.Invoke(false,"ProviderUnavailable");
+#else
+            if(disposed||!gateway||providerOwner!=gateway.PlayerId||vkStatus==null||!vkStatus.Pending){done?.Invoke(false,"ProviderUnavailable");return;}string flow=vkStatus.flowId;ProviderRequest((client,complete)=>client.Cancel(flow,complete),done);
+#endif
+        }
     }
 }

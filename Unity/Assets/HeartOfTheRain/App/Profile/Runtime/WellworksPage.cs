@@ -4,10 +4,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using TMPro;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.PreLevel;
 using HeartOfTheRain.App.Localization;
 using HeartOfTheRain.App.ServerRewards;
+using HeartOfTheRain.Branding.Fonts;
 namespace HeartOfTheRain.App.Profile {
     [DisallowMultipleComponent] public sealed class WellworksPage:MonoBehaviour {
         HomePage home;PreLevelAssets assets;PlayerProfileHost profile;Canvas canvas;CanvasScaler scaler;RectTransform safe,content,panel,viewport;ScrollRect scroll;CanvasGroup fade,panelFade;WellworksDesignAssets design;RawImage backdrop;RenderTexture blurred;Sprite backdropSource;Coroutine motion,opening,progressMotion;int shownProgress=-1;
@@ -89,12 +91,23 @@ namespace HeartOfTheRain.App.Profile {
                     if(e.id=="progress-clip"){rt.gameObject.AddComponent<RectMask2D>();rt.gameObject.SetActive(e.width>0);}
                     if(string.IsNullOrEmpty(e.action))continue;var hit=rt.gameObject.AddComponent<Image>();hit.color=Color.clear;var b=rt.gameObject.AddComponent<Button>();b.targetGraphic=hit;b.transition=Selectable.Transition.None;b.interactable=e.action!="disabled";string action=e.action;b.onClick.AddListener(()=>Request(action));var label=rt.gameObject.AddComponent<HomeControlLabel>();label.action=action;label.label=action=="close"?WellworksDesignText.T("close"):action=="retry"?WellworksText.T("Please try again"):WellworksDesignText.T("claim");
                 }else if(e.kind=="text"){
-                    var t=rt.gameObject.AddComponent<Text>();bool bold=e.id=="title"||e.id.Contains("label")||e.id.Contains("title")||e.id.Contains("quantity")||e.id=="heading"||e.id=="progress-count";t.font=bold?design.shared.titleFont:design.shared.bodyFont;t.text=e.text;t.fontSize=e.fontSize;ColorUtility.TryParseHtmlString(e.color,out var color);t.color=color;t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;t.supportRichText=false;t.verticalOverflow=VerticalWrapMode.Truncate;
-                    if(e.id.StartsWith("claim-",StringComparison.Ordinal)&&e.id.EndsWith("-label",StringComparison.Ordinal)){t.horizontalOverflow=HorizontalWrapMode.Overflow;while(t.fontSize>12&&t.preferredWidth>e.width+.01f)t.fontSize--;}
-                    else{t.horizontalOverflow=HorizontalWrapMode.Wrap;while(t.fontSize>9&&t.preferredHeight>e.height+.01f)t.fontSize--;}
-                    if(e.id=="title"){var shadow=t.gameObject.AddComponent<Shadow>();shadow.effectColor=new Color(0,.05f,.15f,.9f);shadow.effectDistance=new Vector2(0,-2);}
+                    var roles=assets.home.fontRoles;ColorUtility.TryParseHtmlString(e.color,out var color);
+                    if(e.id=="title"&&roles&&roles.majorHeadingTmp){
+                        var heading=rt.gameObject.AddComponent<TextMeshProUGUI>();heading.font=roles.majorHeadingTmp;heading.text=e.text;heading.color=color;
+                        heading.fontSize=e.fontSize;heading.fontSizeMax=e.fontSize;heading.fontSizeMin=10;heading.enableAutoSizing=true;
+                        heading.alignment=TextAlignmentOptions.Center;OptionFFontRoles.SetNoWrap(heading);heading.overflowMode=TextOverflowModes.Ellipsis;
+                        heading.richText=false;heading.raycastTarget=false;
+                        OptionFFontRoles.ApplyPageHeader(heading,roles);
+                    }else{
+                        var t=rt.gameObject.AddComponent<Text>();bool bold=e.id.Contains("label")||e.id.Contains("title")||e.id.Contains("quantity")||e.id=="heading"||e.id=="progress-count";
+                        t.font=roles?roles.Wellworks(e.id):null;if(!t.font)t.font=bold?design.shared.titleFont:design.shared.bodyFont;
+                        t.text=e.text;t.fontSize=e.fontSize;t.color=color;t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;t.supportRichText=false;t.verticalOverflow=VerticalWrapMode.Truncate;
+                        if(e.id.StartsWith("claim-",StringComparison.Ordinal)&&e.id.EndsWith("-label",StringComparison.Ordinal)){t.horizontalOverflow=HorizontalWrapMode.Overflow;while(t.fontSize>12&&t.preferredWidth>e.width+.01f)t.fontSize--;}
+                        else{t.horizontalOverflow=HorizontalWrapMode.Wrap;while(t.fontSize>9&&t.preferredHeight>e.height+.01f)t.fontSize--;}
+                    }
                 }else{var im=rt.gameObject.AddComponent<Image>();im.sprite=design.Find(e.asset)??assets.Find(e.asset);if(!im.sprite)throw new InvalidOperationException("Missing Wellworks sprite: "+e.asset);im.raycastTarget=false;im.type=e.sliced?Image.Type.Sliced:Image.Type.Simple;im.preserveAspect=e.preserveAspect;im.pixelsPerUnitMultiplier=e.sliced?WellworksDesignAssets.Multiplier(e.asset):1;im.color=Color.white;}
             }
+            OutlinedUiText.ApplyActionLabels(nodes);
             scroll.vertical=scroll.content.rect.height>viewport.rect.height+.1f;scroll.verticalNormalizedPosition=1;
             foreach(var e in frame.elements)if(e.kind=="group"&&!string.IsNullOrEmpty(e.action)){var rt=nodes[e.id];var graphics=new List<Graphic>();foreach(var g in rt.GetComponentsInChildren<Graphic>())if(g.transform!=rt)graphics.Add(g);rt.gameObject.AddComponent<PreLevelButtonFeedback>().Configure(graphics.ToArray(),home.State.reduceMotion);}
             var source=home.ProfileBackground;if(source&&(!blurred||source!=backdropSource)){ProfileBackdrop.Release(blurred);blurred=ProfileBackdrop.Blur(source.texture);backdropSource=source;backdrop.texture=blurred?(Texture)blurred:source.texture;}

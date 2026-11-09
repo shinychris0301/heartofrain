@@ -23,7 +23,7 @@ namespace HeartOfTheRain.Verification {
         [Serializable] sealed class Row {public int width,height,locale,active;public float scale,offset,originalGap,newGap,groupCenter;public bool inset,compact,reduced;}
         [Serializable] sealed class Report {
             public string status="RUNNING",unity,utc;
-            public string scope="Actual Editor shared layout, imported sprite meshes/alpha, UGUI labels, routes and interaction handlers in bounded navigation fixtures. Exact105 dimension reconstruction is source-controlled; original105 selected-frame protrusion is intentional. Compact under320 logical-width fallback retains106 bounds. No Android/APK/device, backend, impression, full-page extreme-scale acceptance or whole-app visual certification.";
+            public string scope="Actual Editor shared layout, imported sprite meshes/alpha, UGUI labels, routes and interaction handlers in bounded navigation fixtures. Selected plate and icon are 1.2 times their original size; touch columns and dock remain fixed. No Android/APK/device, backend, impression, full-page extreme-scale acceptance or whole-app visual certification.";
             public int checks,cases;public bool ordinaryProfilesPreserved,serverReviewPreserved,languagePreferencePreserved;
             public List<Row> rows=new List<Row>();public List<string> captures=new List<string>(),errors=new List<string>();
         }
@@ -54,15 +54,17 @@ namespace HeartOfTheRain.Verification {
             Check(Near(dock.x,x)&&Near(dock.y,y+dy+h*.22f)&&Near(dock.width,w)&&Near(dock.height,h*.78f),"Original105 dock dimensions with only bounded downward offset");
             if(w<320){Check(frame.elements.All(e=>e.width>0&&e.height>0),"Compact106 fallback has no negative original-size boxes");return;}
             float cw=w/5,s=Math.Min(cw-22,Math.Min(h*.5f,h-44)),pw=Math.Min(cw,h*.9f);var icons=Names.Select(n=>byId["nav-"+n+"-icon"]).ToArray();
-            Check(Near((icons[0].x+icons[4].x+s)/2,x+w/2),"Original-size visual group remains horizontally centered");
+            Check(Near((byId["nav-journey"].x+byId["nav-shop"].x+cw)/2,x+w/2),"Fixed five-column navigation remains centered");
             for(int i=0;i<5;i++){
                 var icon=icons[i];var plate=byId["nav-"+Names[i]+"-plate"];var label=byId["nav-"+Names[i]+"-label"];var hit=byId["nav-"+Names[i]];
-                Check(Near(icon.width,s)&&Near(icon.height,s)&&icon.preserveAspect&&Near(icon.y,y+dy+(i==active?18:30)),"Exact105 icon dimensions and selected vertical relationship "+i);
-                Check(Near(plate.width,pw)&&Near(plate.height,h)&&!plate.preserveAspect&&Near(plate.y,y+dy),"Exact105 selected-frame size and original style "+i);
-                Check(Near(label.width,pw*.78f)&&Near(label.height,18)&&Near(label.y,y+dy+h-26)&&label.fontSize==(pw<90?12:14),"Exact105 label box/font sizing "+i);
+                float factor=i==active?MainNavigationLayout.SelectedScale:1;
+                Check(Near(icon.width,s*factor)&&Near(icon.height,s*factor)&&icon.preserveAspect,"Selected icon enlarges uniformly without changing approved artwork "+i);
+                Check(Near(plate.width,pw*factor)&&Near(plate.height,h*factor)&&!plate.preserveAspect,"Selected plate enlarges uniformly; inactive plates retain original style "+i);
+                Check(plate.x>=x-.001f&&plate.x+plate.width<=x+w+.001f&&plate.y>=-.001f&&plate.y+plate.height<=height+.001f,"Selected plate stays inside safe navigation viewport "+i);
+                Check(Near(label.width,pw*.78f)&&Near(label.height,18)&&label.fontSize==(pw<90?12:14),"Original label box/font sizing retained "+i);
                 Check(Near(hit.x,x+i*cw)&&Near(hit.y,y+dy)&&Near(hit.width,cw)&&Near(hit.height,h)&&hit.action==Names[i],"Original fixed full-size hit column and action "+i);
-                Check(Near(icon.x+s/2,plate.x+pw/2)&&Near(icon.x+s/2,label.x+label.width/2),"Each original-size item shares its centered visual axis "+i);
-                if(i>0)Check(Near(icon.x-(icons[i-1].x+s),.95f*(cw-s)),"Each intervening original icon-footprint gap is exactly95percent "+i);
+                Check(Near(icon.x+icon.width/2,plate.x+plate.width/2)&&Near(icon.x+icon.width/2,label.x+label.width/2),"Selected icon, panel and caption share a visual axis "+i);
+                if(i>0&&i!=active&&i-1!=active)Check(Near(icon.x-(icons[i-1].x+s),.95f*(cw-s)),"Inactive icon-footprint gap remains exactly95percent "+i);
             }
         }
         static void Case(Vector2Int size,float scale,bool inset,int active,bool reduced){
@@ -84,18 +86,18 @@ namespace HeartOfTheRain.Verification {
                 bool compact=MainNavigationLayout.Width(width,height)<320;float h=MainNavigationLayout.Height(width,height),w=MainNavigationLayout.Width(width,height),s=Math.Min(w/5-22,Math.Min(h*.5f,h-44));
                 for(int i=0;i<5;i++){
                     string id="nav-"+Names[i];var hit=nodes[id];var icon=nodes[id+"-icon"].GetComponent<Image>();var painted=Painted(icon,safe);var plate=nodes[id+"-plate"];
-                    Check(Contains(viewport,bounds[i])&&Contains(bounds[i],painted),"Actual full touch column and opaque icon remain safe "+i);
-                    Check(Contains(viewport,Bounds(plate,safe)),"Original selected-frame protrusion fits full reserved safe region "+i);
-                    if(!compact){Check(Near(iconRects[i].width,s)&&Near(iconRects[i].height,s),"Renderer retains exact105 normal icon box "+i);if(i>0)Check(Near(iconRects[i].xMin-iconRects[i-1].xMax,.95f*(w/5-s)),"Renderer retains exact5percent footprint-gap reduction "+i);}
+                    Check(Contains(viewport,bounds[i])&&Contains(viewport,painted),"Touch column and painted icon remain in safe viewport "+i);
+                    Check(Contains(viewport,Bounds(plate,safe)),"Enlarged selected plate fits safe viewport "+i);
+                    if(!compact){float factor=i==active?MainNavigationLayout.SelectedScale:1;Check(Near(iconRects[i].width,s*factor)&&Near(iconRects[i].height,s*factor),"Renderer retains selected icon enlargement "+i);if(i>0&&i!=active&&i-1!=active)Check(Near(iconRects[i].xMin-iconRects[i-1].xMax,.95f*(w/5-s)),"Renderer retains inactive footprint gap "+i);}
                     var label=nodes[id+"-label"].GetComponent<Text>();if(label.color.a>.5f&&label.text.Length>0){Check(label.preferredWidth<=label.rectTransform.rect.width+.1f&&label.preferredHeight<=label.rectTransform.rect.height+.1f,"Actual selected locale label fits original-size box");var mesh=label.canvasRenderer.GetMesh();Check(mesh&&mesh.vertexCount>0,"Selected label has actual glyphs");var points=mesh.vertices.Select(p=>safe.InverseTransformPoint(label.transform.TransformPoint(p))).ToArray();var glyphs=Rect.MinMaxRect(points.Min(p=>p.x),-points.Max(p=>p.y),points.Max(p=>p.x),-points.Min(p=>p.y));Check(Contains(viewport,glyphs)&&glyphs.yMin>=painted.yMax-.15f,"Original-size selected icon and actual glyphs remain separated and safe");}
                     var before=Bounds(hit,safe);var plateBefore=Bounds(plate,safe);var center=painted.center;var feedback=hit.GetComponent<MainNavigationFeedback>();feedback.OnPointerDown(new PointerEventData(EventSystem.current));typeof(MainNavigationFeedback).GetField("amount",Private).SetValue(feedback,1f);typeof(MainNavigationFeedback).GetMethod("LateUpdate",Private).Invoke(feedback,null);Canvas.ForceUpdateCanvases();
-                    Check(Bounds(hit,safe)==before&&Bounds(plate,safe)==plateBefore,"Press does not shift fixed hit region or original selected frame "+i);Check(Vector2.Distance(Painted(icon,safe).center,center)<.15f,"Tap feedback preserves centered artwork "+i);Check(Contains(before,Painted(icon,safe)),"Tap animation remains inside full-size target "+i);
+                    Check(Bounds(hit,safe)==before&&Bounds(plate,safe)==plateBefore,"Press does not shift fixed hit region or selected frame "+i);Check(Vector2.Distance(Painted(icon,safe).center,center)<.15f,"Tap feedback preserves centered artwork "+i);Check(Contains(viewport,Painted(icon,safe)),"Tap animation remains inside safe viewport "+i);
                     feedback.OnPointerUp(null);feedback.enabled=false;hit.GetComponent<Button>().onClick.Invoke();Check(clicked==Names[i]&&hit.GetComponent<HomeControlLabel>().action==Names[i],"Original action/accessibility route retained "+i);
                 }
                 Check(bounds.All(r=>Near(r.width,bounds[0].width))&&Names.All(n=>nodes["nav-"+n].GetComponents<MainNavigationFeedback>().Length==1),"Five stable touch columns and one feedback handler each");
                 var previous=Names.Select(n=>Bounds(nodes["nav-"+n+"-icon"],safe)).ToArray();MainNavigationFeedback.Bind(nodes,reduced);Canvas.ForceUpdateCanvases();Check(Names.Select((n,i)=>Bounds(nodes["nav-"+n+"-icon"],safe)==previous[i]).All(v=>v),"Repeated binding does not compound viewport fitting or spacing");
                 report.rows.Add(new Row{width=size.x,height=size.y,locale=GameLocale.Current,active=active,scale=scale,inset=inset,reduced=reduced,compact=compact,offset=Math.Min(4,MainNavigationLayout.BottomInset(width,height)),originalGap=compact?0:w/5-s,newGap=compact?0:.95f*(w/5-s),groupCenter=(iconRects[0].xMin+iconRects[4].xMax)/2});report.cases++;
-                if(GameLocale.Current==4&&active==2&&!inset&&scale==1&&(size.x==393||size.x==768))Capture(canvas,size,"Navigation108_ru_"+size.x+".png");
+                if(GameLocale.Current==4&&!inset&&scale==1&&(size.x==393||size.x==768||size.x==360||size.x==390))Capture(canvas,size,"Navigation160_ru_"+size.x+"_tab"+active+".png");
             }finally{UnityEngine.Object.DestroyImmediate(owner);}
         }
         static void SharedAndClamp(){
@@ -118,9 +120,9 @@ namespace HeartOfTheRain.Verification {
             report=new Report{utc=DateTime.UtcNow.ToString("o"),unity=Application.unityVersion};output=Path.GetFullPath(Environment.GetEnvironmentVariable("HOTR_REVIEW108_OUT")??"../Verification/Evidence/Review108/Native");Directory.CreateDirectory(output);
             bool had=PlayerPrefs.HasKey(GameLocale.PreferenceKey);int saved=PlayerPrefs.GetInt(GameLocale.PreferenceKey,int.MinValue),locale=GameLocale.Current;string p=null,s=null;GameObject events=null;
             try{
-                p=Digest(Path.Combine(Application.persistentDataPath,"Profiles"));s=Digest(Path.Combine(Application.persistentDataPath,"ServerReview"));Check(Application.unityVersion=="2022.3.62f3","Pinned Editor retained");assets=AssetDatabase.LoadAssetAtPath<HomePageAssets>("Assets/HeartOfTheRain/App/Home/HomePageAssets.asset");Check(assets,"Approved navigation artwork and fonts available");events=new GameObject("Navigation108 events");events.AddComponent<EventSystem>();SharedAndClamp();
+                p=Digest(Path.Combine(Application.persistentDataPath,"Profiles"));s=Digest(Path.Combine(Application.persistentDataPath,"ServerReview"));Check(Application.unityVersion=="2022.3.62f3"||Application.unityVersion=="6000.3.27f1","Approved Editor retained");assets=AssetDatabase.LoadAssetAtPath<HomePageAssets>("Assets/HeartOfTheRain/App/Home/HomePageAssets.asset");Check(assets,"Approved navigation artwork and fonts available");events=new GameObject("Navigation108 events");events.AddComponent<EventSystem>();SharedAndClamp();
                 foreach(int language in Enumerable.Range(0,5)){GameLocale.Select(language);foreach(var size in new[]{new Vector2Int(393,852),new Vector2Int(768,1024)})foreach(int active in Enumerable.Range(0,5))Case(size,1,false,active,active%2==0);}
-                GameLocale.Select(4);foreach(int active in Enumerable.Range(0,5)){Case(new Vector2Int(393,852),1,true,active,false);Case(new Vector2Int(720,1600),1,false,active,true);Case(new Vector2Int(320,568),2.5f,false,active,false);Case(new Vector2Int(393,852),5,true,active,true);}
+                GameLocale.Select(4);foreach(int active in Enumerable.Range(0,5)){Case(new Vector2Int(360,640),1,false,active,false);Case(new Vector2Int(390,844),1,false,active,false);Case(new Vector2Int(393,852),1,true,active,false);Case(new Vector2Int(720,1600),1,false,active,true);Case(new Vector2Int(320,568),2.5f,false,active,false);Case(new Vector2Int(393,852),5,true,active,true);}
                 report.status="PASS_NATIVE_NAVIGATION108";
             }catch(Exception e){report.errors.Add(e.ToString());}
             finally{

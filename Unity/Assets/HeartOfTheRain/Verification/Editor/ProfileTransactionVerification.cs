@@ -35,6 +35,22 @@ namespace HeartOfTheRain.Verification {
         }
         public static void Run(){
             report=new Report{utc=DateTime.UtcNow.ToString("o")};root=Path.GetFullPath("../.verification-cache/DailyGift/Native-"+Id());Directory.CreateDirectory(root);
+            Case("Direct practice gift ledger retains legacy claims and isolates another player",()=>{
+                string direct=Path.Combine(root,"direct-gifts"),a=Id(),b=Id();
+                string legacy=Path.Combine(direct,"DailyGiftPracticeAuthority");
+                string scopedA=Path.Combine(direct,"DailyGiftPracticeAuthorityByPlayer",a);
+                Check(PracticeGiftLedgerPath.Select(direct,a)==scopedA,"New player uses own ledger");
+                var old=new ProfileService(new FileProfileRepository(legacy,()=>new PlayerProfile{playerId=a,coins=0,starting=new int[4],tools=new int[4]}));
+                old.Read();old.Change(p=>{p.giftClaims=1;p.lastGiftDay=100;return true;});
+                Check(PracticeGiftLedgerPath.Select(direct,a)==legacy,"Original player retains legacy ledger");
+                Check(new FileProfileRepository(legacy,()=>throw new Exception()).Read().giftClaims==1,"Original claims preserved");
+                string scopedB=PracticeGiftLedgerPath.Select(direct,b);
+                Check(scopedB==Path.Combine(direct,"DailyGiftPracticeAuthorityByPlayer",b)&&scopedB!=scopedA,"Second player has separate ledger");
+                var next=new FileProfileRepository(scopedB,()=>new PlayerProfile{playerId=b,coins=0,starting=new int[4],tools=new int[4]});
+                Check(new DevelopmentGiftAuthority(next,()=>100,GiftSchedule.Preview()).Offer(b)!=null,"Second player can open gift");
+                Check(new FileProfileRepository(legacy,()=>throw new Exception()).Read().giftClaims==1,"Second player's view does not change old claims");
+                Throws<ArgumentException>(()=>PracticeGiftLedgerPath.Select(direct,"../invalid"),"Ledger path rejects unsafe identity");
+            });
             Case("Safe defaults, legacy split inventory, defensive snapshots",()=>{
                 var p=PlayerProfile.New(new[]{5,3,2});Check(p.starting.SequenceEqual(new[]{5,5,3,2}),"Legacy Rocket/Bomb split");Check(p.completed==0&&p.currentLevel==1,"Never bootstrap from Home preview level18");var r=Files("defaults",p);var s=r.Read();Check(s.playerId==p.playerId,"Stable identity");s.coins=0;Check(r.Read().coins==1250,"Read has no mutable alias");var changed=r.Read();changed.coins=1300;r.Commit(changed.revision,changed);changed.coins=1;Check(r.Read().coins==1300,"Commit has no mutable alias");Check(Files("defaults").Read().playerId==p.playerId,"Reopen preserves identity");
             });

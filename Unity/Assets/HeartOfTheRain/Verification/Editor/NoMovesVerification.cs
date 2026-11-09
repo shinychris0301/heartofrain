@@ -16,7 +16,7 @@ namespace HeartOfTheRain.Verification {
             try{
                 var assets=AssetDatabase.LoadAssetAtPath<GameplayUIAssets>("Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset");
                 LevelData Level(int index){var v=JsonUtility.FromJson<LevelData>(assets.boards.levels[index].text);v.movesProposal=1;return v;}
-                var art=Resources.Load<HeartOfTheRain.App.NoMoves.NoMovesAssets>("HOTR_NoMoves/Design");Check(art&&art.hero&&art.band&&art.primary&&art.titleFont&&art.bodyFont,"Native design bindings");Check(art.rules.enabled&&art.rules.coinCost==900&&art.rules.extraMoves==5&&art.rules.maximumContinues==0,"Owner-approved development offer");
+                var art=Resources.Load<HeartOfTheRain.App.NoMoves.NoMovesAssets>("HOTR_NoMoves/Design");Check(art&&art.hero&&art.band&&art.notice&&art.chrome&&art.primary&&art.titleFont&&art.bodyFont,"Native design and notice-panel bindings");Check(art.rules.enabled&&art.rules.coinCost==900&&art.rules.extraMoves==5&&art.rules.maximumContinues==0,"Owner-approved development offer");
                 var rules=new ContinueRules{enabled=true};long clock=1000;
                 for(int n=0;n<50;n++)foreach(int kind in new[]{-1,4,5,7,11,16,21}){
                     var level=Level(n);var board=new BoardModel(level);TurnResult turn;

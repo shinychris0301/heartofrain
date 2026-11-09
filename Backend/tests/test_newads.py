@@ -46,6 +46,11 @@ class RewardedAdTests(unittest.TestCase):
         self.config = json.loads((CONFIG / 'ads.json').read_text('utf-8'))
         self.config['enabled'] = True
         self.config['completionMode'] = 'trusted_completion'
+        self.config['version'] = 'rewarded-shop-v1'
+        # Historical quota tests exercise the v1 policy explicitly. New builds
+        # use the uncapped v2 policy from config/ads.json.
+        self.config['dailyLimit'] = 3
+        self.config['cooldownSeconds'] = 600
         self.write_config()
         self.key = secrets.token_bytes(32)
         self.now = 500 * 86400
@@ -186,6 +191,27 @@ class RewardedAdTests(unittest.TestCase):
         self.assertEqual(self.status()['remainingToday'], 0)
         self.assertEqual(self.status()['reason'], 'daily_limit')
         self.assertEqual(self.post('/v1/ads/rewarded/reserve', {'commandId': ident(), 'placement': 'shop_rewarded'}).status_code, 409)
+
+    def test_04b_unlimited_distinct_videos_without_interval(self):
+        self.config.update(version='rewarded-shop-v2', dailyLimit=0, cooldownSeconds=0)
+        self.write_config()
+        self.restart()
+        before = self.coins()
+        for index in range(5):
+            result = self.claimed()
+            self.assertEqual(result['dailyLimit'], 0)
+            self.assertEqual(result['cooldownSeconds'], 0)
+            self.assertEqual(self.action(result, 'claim').json()['receipt'], result['receipt'])
+            state = self.status()
+            self.assertTrue(state['available'])
+            self.assertEqual(state['claimedToday'], index + 1)
+            self.assertEqual(state['dailyLimit'], 0)
+            self.assertEqual(state['cooldownRemainingSeconds'], 0)
+            self.assertEqual(state['nextEligibleAt'], self.now)
+        self.assertEqual(self.coins(), before + 5 * 400)
+        self.restart()
+        self.assertTrue(self.status()['available'])
+        self.assertEqual(self.coins(), before + 5 * 400)
 
     def test_05_fixed_utc10_day_not_utc_or_client_timezone(self):
         boundary = 501 * 86400 - 36000

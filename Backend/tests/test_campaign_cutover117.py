@@ -8,7 +8,7 @@ import unittest
 
 from fastapi.testclient import TestClient
 from hotr_backend.api import create_app
-import test_replay_service as fixtures
+from tests import test_replay_service as fixtures
 
 
 class CampaignCutover117Tests(unittest.TestCase):

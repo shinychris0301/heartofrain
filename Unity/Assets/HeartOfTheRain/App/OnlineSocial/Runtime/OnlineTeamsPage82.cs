@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -15,6 +16,7 @@ using HeartOfTheRain.App.Journey;
 using HeartOfTheRain.App.Leaderboard;
 using HeartOfTheRain.App.Localization;
 using HeartOfTheRain.App.TeamsAccess;
+using HeartOfTheRain.Branding.Fonts;
 
 namespace HeartOfTheRain.App.OnlineSocial
 {
@@ -59,6 +61,7 @@ namespace HeartOfTheRain.App.OnlineSocial
         float ScrollPosition=>scroll?scroll.verticalNormalizedPosition:(tab==0?0:1);
         Font BodyFont=>assets.leaderboard.journey.home.regularFont;
         Font BoldFont=>assets.leaderboard.journey.home.boldFont;
+        OptionFFontRoles FontRoles=>assets.leaderboard.journey.home.fontRoles;
         static int timestampWarmScheduled;
         static void WarmLocalTimeCache() {
             if(System.Threading.Interlocked.Exchange(ref timestampWarmScheduled,1)!=0)return;
@@ -501,8 +504,9 @@ namespace HeartOfTheRain.App.OnlineSocial
                 } else if(e.kind=="input") {
                     rt.gameObject.AddComponent<RectMask2D>();var im=rt.gameObject.AddComponent<Image>();im.color=Color.clear;var input=rt.gameObject.AddComponent<InputField>();input.targetGraphic=im;
                     bool message=e.id=="online-message-input",name=e.id=="online-team-name-input",country=e.id=="country-code-input",search=e.id=="online-team-search-input",inviteSearch=e.id=="invite-search-input";input.characterLimit=country?80:message?2000:name?64:search||inviteSearch?128:320;input.lineType=message?InputField.LineType.MultiLineNewline:name||country||search||inviteSearch?InputField.LineType.SingleLine:InputField.LineType.MultiLineSubmit;input.interactable=e.action!="disabled";
-                    var tr=Rect("Input text",rt);Place(tr,0,0,e.width,e.height);var text=tr.gameObject.AddComponent<Text>();text.font=BodyFont;text.fontSize=e.fontSize;text.color=ColorOf(e.color);text.alignment=TextAnchor.UpperLeft;text.supportRichText=false;text.raycastTarget=false;input.textComponent=text;
-                    var ph=Rect("Placeholder",rt);Place(ph,0,0,e.width,e.height);var placeholder=ph.gameObject.AddComponent<Text>();placeholder.font=BodyFont;placeholder.fontSize=e.fontSize;placeholder.text=e.label;placeholder.supportRichText=false;placeholder.raycastTarget=false;placeholder.color=ColorOf("#73818B");input.placeholder=placeholder;
+                    var inputFont=!message&&FontRoles&&FontRoles.body?FontRoles.body:BodyFont;
+                    var tr=Rect("Input text",rt);Place(tr,0,0,e.width,e.height);var text=tr.gameObject.AddComponent<Text>();text.font=inputFont;text.fontSize=e.fontSize;text.color=ColorOf(e.color);text.alignment=input.lineType==InputField.LineType.SingleLine?TextAnchor.MiddleLeft:TextAnchor.UpperLeft;text.supportRichText=false;text.raycastTarget=false;input.textComponent=text;
+                    var ph=Rect("Placeholder",rt);Place(ph,0,0,e.width,e.height);var placeholder=ph.gameObject.AddComponent<Text>();placeholder.font=inputFont;placeholder.fontSize=e.fontSize;placeholder.text=e.label;placeholder.alignment=input.lineType==InputField.LineType.SingleLine?TextAnchor.MiddleLeft:TextAnchor.UpperLeft;placeholder.supportRichText=false;placeholder.raycastTarget=false;placeholder.color=ColorOf("#73818B");input.placeholder=placeholder;
                     input.text=country?countryDraft:message?messageDraft:name?nameDraft:search?searchDraft:inviteSearch?inviteSearch112:descriptionDraft;input.onValueChanged.AddListener(value=>{if(country)countryDraft=value;else if(message){messageDraft=value;UpdateComposer110();}else if(name){nameDraft=value;RectTransform counter;if(nodes.TryGetValue("online-name-count",out counter))counter.GetComponent<Text>().text=SocialBackendClient82.TeamTextLength109(value)+" / 32";}else if(search)searchDraft=value;else if(inviteSearch)ChangeInviteSearch112(value);else descriptionDraft=value;});
                     var focus=rt.gameObject.AddComponent<TeamsAccessInputFocus109>();focus.owner=this;
                 } else if(e.kind=="leavename113") {
@@ -514,15 +518,19 @@ namespace HeartOfTheRain.App.OnlineSocial
                     var text=rt.gameObject.AddComponent<Text>();text.font=BoldFont;text.fontSize=e.fontSize;text.text=HeartOfTheRain.App.TeamsSocial.TeamsSocialLayout110.PlainText118(e.text);text.color=ColorOf(e.color);text.alignment=TextAnchor.MiddleLeft;text.supportRichText=false;text.raycastTarget=false;text.horizontalOverflow=HorizontalWrapMode.Overflow;text.verticalOverflow=VerticalWrapMode.Truncate;
                     var settings=text.GetGenerationSettings(new Vector2(e.width,e.height));settings.horizontalOverflow=HorizontalWrapMode.Overflow;var generator=new TextGenerator();if(generator.GetPreferredWidth(text.text,settings)>e.width){string value=text.text;while(value.Length>0&&generator.GetPreferredWidth(value+"…",settings)>e.width)value=value.Substring(0,value.Length-(char.IsLowSurrogate(value[value.Length-1])&&value.Length>1?2:1));text.text=value+"…";}
                 } else if(e.kind=="paragraph") {
-                    var text=rt.gameObject.AddComponent<Text>();text.font=BodyFont;text.fontSize=e.fontSize;text.text=HeartOfTheRain.App.TeamsSocial.TeamsSocialLayout110.PlainText118(e.text);text.color=ColorOf(e.color);text.alignment=TextAnchor.UpperLeft;text.supportRichText=false;text.raycastTarget=false;text.horizontalOverflow=HorizontalWrapMode.Overflow;text.verticalOverflow=VerticalWrapMode.Truncate;
+                    var text=rt.gameObject.AddComponent<Text>();text.font=FontRoles?FontRoles.Teams(e.id,e.kind):null;if(!text.font)text.font=BodyFont;text.fontSize=e.fontSize;text.text=HeartOfTheRain.App.TeamsSocial.TeamsSocialLayout110.PlainText118(e.text);text.color=ColorOf(e.color);text.alignment=TextAnchor.UpperLeft;text.supportRichText=false;text.raycastTarget=false;text.horizontalOverflow=HorizontalWrapMode.Overflow;text.verticalOverflow=VerticalWrapMode.Truncate;
                 } else if(e.kind=="text"||e.kind=="lefttext") {
-                    var text=rt.gameObject.AddComponent<Text>();text.font=BoldFont;text.text=HeartOfTheRain.App.TeamsSocial.TeamsSocialLayout110.PlainText118(e.text);text.color=ColorOf(e.color);text.fontSize=e.fontSize;text.supportRichText=false;text.raycastTarget=false;text.alignment=e.kind=="lefttext"?TextAnchor.MiddleLeft:TextAnchor.MiddleCenter;text.horizontalOverflow=HorizontalWrapMode.Overflow;text.verticalOverflow=VerticalWrapMode.Truncate;LabelFit.Apply(text,e.width,e.height,9);if(e.id=="leave-title113"||e.id=="leave-toast113"){var semantic=rt.gameObject.AddComponent<HomeControlLabel>();semantic.label=text.text;}if(e.shadow){var shadow=rt.gameObject.AddComponent<Shadow>();shadow.effectColor=new Color(0,.02f,.05f,.8f);shadow.effectDistance=new Vector2(0,-1);}
+                    if(e.id=="online-teams-title"&&FontRoles&&FontRoles.majorHeadingTmp){var heading=rt.gameObject.AddComponent<TextMeshProUGUI>();heading.font=FontRoles.majorHeadingTmp;heading.text=HeartOfTheRain.App.TeamsSocial.TeamsSocialLayout110.PlainText118(e.text);heading.color=ColorOf(e.color);heading.fontSize=e.fontSize;heading.enableAutoSizing=true;heading.fontSizeMin=Mathf.Min(11,e.fontSize);heading.fontSizeMax=e.fontSize;heading.alignment=TextAlignmentOptions.Center;OptionFFontRoles.SetNoWrap(heading);heading.overflowMode=TextOverflowModes.Ellipsis;heading.richText=false;heading.raycastTarget=false;heading.fontStyle=FontStyles.Normal;
+                        OptionFFontRoles.ApplyPageHeader(heading,FontRoles);continue;}
+                    var text=rt.gameObject.AddComponent<Text>();text.font=FontRoles?FontRoles.Teams(e.id,e.kind):null;if(!text.font)text.font=BoldFont;text.text=HeartOfTheRain.App.TeamsSocial.TeamsSocialLayout110.PlainText118(e.text);text.color=ColorOf(e.color);text.fontSize=e.fontSize;text.supportRichText=false;text.raycastTarget=false;text.alignment=e.kind=="lefttext"?TextAnchor.MiddleLeft:TextAnchor.MiddleCenter;text.horizontalOverflow=HorizontalWrapMode.Overflow;text.verticalOverflow=VerticalWrapMode.Truncate;LabelFit.Apply(text,e.width,e.height,9);if(e.id=="leave-title113"||e.id=="leave-toast113"){var semantic=rt.gameObject.AddComponent<HomeControlLabel>();semantic.label=text.text;}if(e.shadow){var shadow=rt.gameObject.AddComponent<Shadow>();shadow.effectColor=new Color(0,.02f,.05f,.8f);shadow.effectDistance=new Vector2(0,-1);}
                 } else {
                     var image=rt.gameObject.AddComponent<Image>();if(e.kind!="color")image.sprite=assets.Find(e.asset);image.type=e.sliced?Image.Type.Sliced:Image.Type.Simple;image.pixelsPerUnitMultiplier=e.sliced?(e.asset!=null&&e.asset.StartsWith("TC_",StringComparison.Ordinal)&&assets.social?assets.social.SliceMultiplier(frame.artScale):e.asset!=null&&e.asset.StartsWith("TA_",StringComparison.Ordinal)&&assets.access?assets.access.SliceMultiplier(e.asset,frame.artScale):4):1;image.color=ColorOf(e.color);image.raycastTarget=false;image.preserveAspect=e.preserveAspect;SpriteFit.Center(image);
                 }
             }
             foreach(var e in model.elements)if(e.id=="online-teams-background"||e.id=="online-modal-shade"||e.id=="country-shade")PageBackdrop90.Fill(nodes[e.id].GetComponent<MaskableGraphic>(),canvas);
-            foreach(var e in model.elements)if(e.kind=="cover109")PageBackdrop90.Cover(nodes[e.id].GetComponent<RawImage>());else if(e.kind=="badgegrid109"||e.kind=="mailbody111"||e.kind=="invitebody112")nodes[e.id].GetComponent<ScrollRect>().content=nodes[e.label];
+            HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyActionLabels(nodes);
+            HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyNamed(nodes,"online-chat-tab-label","online-mail-tab-label");
+            foreach(var e in model.elements)if(e.kind=="cover109"){var image=nodes[e.id].GetComponent<RawImage>();if(e.id=="online-teams-background")PageBackdrop90.MatchRankings(image);else PageBackdrop90.Cover(image);}else if(e.kind=="badgegrid109"||e.kind=="mailbody111"||e.kind=="invitebody112")nodes[e.id].GetComponent<ScrollRect>().content=nodes[e.label];
             foreach(var e in model.elements)if(!string.IsNullOrEmpty(e.action)&&e.action!="disabled"&&!e.id.StartsWith("nav-",StringComparison.Ordinal)) {
                 var graphics=nodes.Where(pair=>pair.Key.StartsWith(e.id+"-",StringComparison.Ordinal)).Select(pair=>pair.Value.GetComponent<Graphic>()).Where(value=>value).ToArray();
                 nodes[e.id].gameObject.AddComponent<PreLevelButtonFeedback>().Configure(graphics,home&&home.State.reduceMotion);

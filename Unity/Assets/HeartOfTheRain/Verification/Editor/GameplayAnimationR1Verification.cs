@@ -1,0 +1,118 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using HeartOfTheRain.M46;
+using HeartOfTheRain.M47;
+using UnityEditor;
+using UnityEngine;
+
+namespace HeartOfTheRain.Verification {
+    public static class GameplayAnimationR1Verification {
+        [Serializable] sealed class Report {public string status,error;public int checks,legacyPowerClips,legacyObstacleClips,newSprites;}
+        public static void Run(){
+            var report=new Report();M46AtlasBank bank=null;
+            string output=Path.GetFullPath(Environment.GetEnvironmentVariable("HOTR_ANIMATION_R1_OUTPUT")??"../Verification/Evidence/GameplayAnimationR1");
+            Directory.CreateDirectory(output);
+            void Check(bool ok,string why){report.checks++;if(!ok)throw new Exception(why);}
+            try{
+                var ui=AssetDatabase.LoadAssetAtPath<GameplayUIAssets>("Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset");
+                Check(ui!=null&&ui.boards!=null,"Live M48 asset");var assets=ui.boards;bank=new M46AtlasBank(assets);
+                var bodies=assets.bodies.ToDictionary(b=>b.key);
+                foreach(var body in bodies.Values)Check(body.resource!=null&&(body.resource.StartsWith("HOTR_GameplayR2/",StringComparison.Ordinal)||body.resource.StartsWith("HOTR_AnimationR1/",StringComparison.Ordinal)),"Unexpected gameplay body binding: "+body.key);
+                foreach(var key in new[]{"cabinet_1","cabinet_2","cabinet_3","cabinet_4","cabinet_5","crystalBase","crystalMiddle","crystalTop","crystalBaseDamaged","crystalMiddleDamaged","crystalTopDamaged","waterSpirit","collectionGlint"}){
+                    Check(bodies.ContainsKey(key),"Replacement body missing: "+key);
+                    Check(Resources.Load<Texture2D>(bodies[key].resource)!=null,"Replacement body resource missing: "+key);
+                }
+                for(int atlas=0;atlas<assets.powerManifests.Length;atlas++){
+                    var manifest=JsonUtility.FromJson<HeartOfTheRain.M05.SpriteManifest>(assets.powerManifests[atlas].text);
+                    foreach(var clip in manifest.clips){
+                        GameplayVisualR1.Spec spec;
+                        Check(GameplayVisualR1.TryResolve(new DrawSprite{bank="power",atlas=atlas,key=clip.name},out spec),"Old power visual exposed: "+atlas+"/"+clip.name);
+                        Check(spec.bodyKey==null||bodies.ContainsKey(spec.bodyKey),"Replacement power body missing: "+atlas+"/"+clip.name);
+                        if(spec.resource!=null){
+                            Check(Resources.Load<Texture2D>(spec.resource)!=null,"Replacement power effect missing: "+spec.resource);
+                            Check(Math.Abs(spec.canvasCells-GameplayVisualR1.CanvasCellsForPath(spec.resource))<.0001f,"Prewarm/live effect size differs: "+atlas+"/"+clip.name);
+                        }
+                        if(spec.clip!=null){
+                            string framePath=GameplayVisualR1.FramePath(spec.clip,4);
+                            Check(Resources.Load<Texture2D>(framePath)!=null,"Replacement power clip missing: "+spec.clip);
+                            Check(Math.Abs(spec.canvasCells-GameplayVisualR1.CanvasCellsForPath(framePath))<.0001f,"Prewarm/live power frame size differs: "+spec.clip);
+                        }
+                        report.legacyPowerClips++;
+                    }
+                }
+                foreach(var old in assets.obstacleClips){
+                    GameplayVisualR1.Spec spec;
+                    Check(GameplayVisualR1.TryResolve(new DrawSprite{bank="obstacle",key=old.key},out spec),"Old obstacle visual exposed: "+old.key);
+                    Check(spec.bodyKey==null||bodies.ContainsKey(spec.bodyKey),"Replacement obstacle body missing: "+old.key);
+                    if(spec.resource!=null){
+                        Check(Resources.Load<Texture2D>(spec.resource)!=null,"Replacement debris missing: "+spec.resource);
+                        Check(Math.Abs(spec.canvasCells-GameplayVisualR1.CanvasCellsForPath(spec.resource))<.0001f,"Prewarm/live obstacle size differs: "+old.key);
+                    }
+                    if(spec.clip!=null){
+                        string framePath=GameplayVisualR1.FramePath(spec.clip,4);
+                        Check(Resources.Load<Texture2D>(framePath)!=null,"Replacement obstacle clip missing: "+spec.clip);
+                        Check(Math.Abs(spec.canvasCells-GameplayVisualR1.CanvasCellsForPath(framePath))<.0001f,"Prewarm/live obstacle frame size differs: "+spec.clip);
+                    }
+                    report.legacyObstacleClips++;
+                }
+                string art="Assets/HeartOfTheRain/Gameplay/Art/AnimationR1/Resources/HOTR_AnimationR1/";
+                foreach(var guid in AssetDatabase.FindAssets("t:Texture2D",new[]{art})){
+                    string path=AssetDatabase.GUIDToAssetPath(guid);
+                    if(!path.EndsWith(".png",StringComparison.OrdinalIgnoreCase))continue;
+                    var importer=AssetImporter.GetAtPath(path) as TextureImporter;
+                    Check(importer!=null&&importer.mipmapEnabled&&importer.npotScale==TextureImporterNPOTScale.None,"Animation import filtering: "+path);
+                    report.newSprites++;
+                }
+                Check(report.newSprites==406,"Animation package sprite count");
+                foreach(var sample in new[]{
+                    new DrawSprite{bank="power",atlas=6,key="Detonate",age=.20f,visualDuration=.40f},
+                    new DrawSprite{bank="power",atlas=9,key="Flight",age=.10f,visualDuration=.25f},
+                    new DrawSprite{bank="power",atlas=19,key="OR_Channel",age=.25f,visualDuration=.50f},
+                    new DrawSprite{bank="power",atlas=29,key="RS_Flight",age=.40f,visualDuration=.80f},
+                    new DrawSprite{bank="power",atlas=40,key="GS_Flight",age=.40f,visualDuration=.80f},
+                    new DrawSprite{bank="power",atlas=41,key="GS_Duplicate",age=.20f,visualDuration=.40f},
+                    new DrawSprite{bank="obstacle",key="cabinet/Cabinet_Open",age=.20f},
+                    new DrawSprite{bank="obstacle",key="crate/Wood_Tumble_0",age=.20f},
+                    new DrawSprite{bank="animation",key="Tile_Heart_Break",age=.20f,visualDuration=.50f},
+                }){
+                    var sprite=bank.Get(sample);
+                    Check(sprite!=null&&sprite.texture!=null,"Replacement sprite resolves: "+sample.bank+"/"+sample.key);
+                    Check(!sprite.texture.name.StartsWith("M48Textures",StringComparison.Ordinal),"Retired atlas displayed: "+sample.key);
+                }
+                Check(bank.CachedEffectSpritesSnapshot().Any(s=>s.name.StartsWith("HOTR_AnimationR1/",StringComparison.Ordinal)),"New effect sprites excluded from native mesh preparation");
+                var one=new Piece{id=1,x=2,y=3,family="gem",color=2};
+                var snapshot=new BoardSnapshot{pieces=new[]{one},goals=Array.Empty<Goal>()};
+                var step=new BoardStep{kind="match",before=snapshot,after=snapshot};
+                step.removed.Add(new Removed{piece=one,cause="match"});
+                var tileView=new BoardPresentation{columns=9,rows=9};tileView.Add(step,0);
+                var earlyTile=tileView.Sample(step,snapshot,.1f,0).Single(d=>d.bank=="animation"&&d.key=="Tile_Heart_Break");
+                var lateTile=tileView.Sample(step,snapshot,.72f,0).Single(d=>d.bank=="animation"&&d.key=="Tile_Heart_Break");
+                Check(lateTile.y<earlyTile.y-.7f&&lateTile.alpha>0&&lateTile.alpha<1,"Tile debris descends and fades after the old half-second cutoff");
+                Check(!tileView.Sample(step,snapshot,.9f,0).Any(d=>d.bank=="animation"&&d.key=="Tile_Heart_Break"),"Tile fragments finish before one second");
+                var empty=new BoardSnapshot{pieces=Array.Empty<Piece>(),goals=Array.Empty<Goal>()};
+                var hit=new BoardStep{kind="power",before=empty,after=empty};hit.damage.Add(new Damage{id=2,x=2,y=3,family="crate",beforeHP=2,afterHP=1});
+                var clear=new BoardStep{kind="power",before=empty,after=empty};clear.damage.Add(new Damage{id=3,x=2,y=3,family="crate",beforeHP=1,afterHP=0});
+                foreach(var pair in new[]{new {step=hit,cutoff=.26f},new {step=clear,cutoff=.24f}}){
+                    var view=new BoardPresentation{columns=9,rows=9};
+                    foreach(var profile in assets.debrisProfiles)view.profiles[profile.family]=JsonUtility.FromJson<DebrisProfile>(profile.metadata.text);
+                    view.Add(pair.step,0);
+                    Check(view.Sample(pair.step,empty,pair.cutoff-.02f,0).Any(d=>d.order==32&&d.alpha>0),"Obstacle accent visible during impact");
+                    Check(!view.Sample(pair.step,empty,pair.cutoff+.02f,0).Any(d=>d.order==32),"Obstacle accent gone after its bounded impact window");
+                    var fragments=view.Sample(pair.step,empty,.35f,0).Where(d=>d.order==43).ToArray();
+                    Check(fragments.Length>0,"Obstacle fragments remain in motion after accent clears");
+                }
+                var paths=new HeartOfTheRain.M47.CommandResourcePreparation(assets).Build(new[]{step}).All;
+                for(int frame=0;frame<10;frame++)Check(paths.Contains(GameplayVisualR1.FramePath("Tile_Heart_Break",frame)),"Live command prefetch includes tile break frame "+frame);
+                Check(!paths.Any(p=>p.StartsWith("M48Textures/",StringComparison.Ordinal)),"Live command prefetch still loads retired atlas pages");
+                Check(!bank.CommonResources(snapshot).Any(p=>p.StartsWith("M48Textures/",StringComparison.Ordinal)),"Board preparation still loads retired atlas pages");
+                Check(!bank.RequiredResources(new[]{step}).Any(p=>p.StartsWith("M48Textures/",StringComparison.Ordinal)),"Playback prefetch still loads retired atlas pages");
+                report.status="PASS";
+            }catch(Exception ex){report.status="FAIL";report.error=ex.ToString();Debug.LogException(ex);}
+            finally{bank?.Dispose();File.WriteAllText(Path.Combine(output,"UnityCheck.json"),JsonUtility.ToJson(report,true));EditorApplication.Exit(report.status=="PASS"?0:1);}
+        }
+    }
+}
+#endif

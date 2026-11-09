@@ -77,15 +77,16 @@ namespace HeartOfTheRain.App.ServerGameplay.Editor {
             return new ServerConfigurationInput104(true,asset.text);
         }
         public static bool GuardIfSelected(BuildReport report){
+            if(HeartOfTheRain.App.RuStore.Editor.DirectSandboxBuild137.GuardIfSelected(report))return true;
             if(FirstModeration130.GuardIfSelected(report))return true;
             var sdk=Imported(CheckoutSdkConfiguration125.ResourceKey,CheckoutSdkConfiguration125.ResourceAssetPath);
-            var defines=PlayerSettings.GetScriptingDefineSymbolsForGroup(BuildTargetGroup.Android).Split(';');
+            var defines=PlayerSettings.GetScriptingDefineSymbols(NamedBuildTarget.Android).Split(';');
             if(!sdk.present&&!defines.Contains(Define))return false;
             if(report==null)throw new BuildFailedException("SdkCheckoutBuildReportRequired");
             var options=report.summary.options;
             var errors=Validate(report.summary.platform==BuildTarget.Android,(options&BuildOptions.Development)!=0,
                 (options&(BuildOptions.AllowDebugging|BuildOptions.ConnectWithProfiler|BuildOptions.EnableDeepProfilingSupport))!=0,
-                PlayerSettings.Android.useCustomKeystore,(int)PlayerSettings.Android.minSdkVersion,PlayerSettings.GetApplicationIdentifier(BuildTargetGroup.Android),defines,Application.unityVersion,sdk,
+                PlayerSettings.Android.useCustomKeystore,(int)PlayerSettings.Android.minSdkVersion,PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android),defines,Application.unityVersion,sdk,
                 Imported(ServerProductionConfiguration122.ResourceKey,ServerProductionConfiguration122.ResourceAssetPath),
                 Imported(ServerStagingConfiguration104.ResourceKey,ServerStagingConfiguration104.ResourceAssetPath),
                 Imported(ServerProductionConfiguration122.CheckoutResourceKey,ServerProductionConfiguration122.CheckoutResourceAssetPath)).ToList();

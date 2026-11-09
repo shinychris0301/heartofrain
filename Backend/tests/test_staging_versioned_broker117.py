@@ -10,7 +10,7 @@ from hotr_backend.replay_versions117 import WorkerRegistry
 from hotr_backend.service import ServiceError
 from hotr_backend.staging_versioned_replay117 import STAGING_BINDINGS_DDL, StagingBoundAttempts, StagingVersionedReplay
 from hotr_backend.wallet_schemas import ReserveAttempt, WalletCommand
-import test_replay_service as fixtures
+from tests import test_replay_service as fixtures
 
 
 class VersionedScriptedWorker(fixtures.ScriptedWorker):

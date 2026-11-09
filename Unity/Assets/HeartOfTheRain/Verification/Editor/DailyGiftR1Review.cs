@@ -8,6 +8,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 using UnityEngine.SceneManagement;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.Profile;
@@ -15,13 +16,14 @@ using HeartOfTheRain.App.FirstStart;
 using HeartOfTheRain.App.AppSettings;
 using HeartOfTheRain.App.Settings;
 using HeartOfTheRain.App.Localization;
+using HeartOfTheRain.Branding.Fonts;
 namespace HeartOfTheRain.Verification {
     [InitializeOnLoad] public static class DailyGiftR1Review {
         const string Key="HOTR.DailyGiftR1";const BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
         static string Output=>Path.GetFullPath(System.Environment.GetEnvironmentVariable("HOTR_REVIEW93_OUT")??"../Verification/Evidence/DailyGiftR1");
         [Serializable] class Report {public string utc,status,error,scope="Native Unity Editor Play Mode UGUI captures, isolated in-memory profile and development authority. Visual day/network fixtures are labelled; no Android, physical input, remote-service or performance certification.";public int checks,layouts;public List<string> frames=new List<string>();}
         sealed class SettingsStore:ISettingsStore {public int Read(string k,int f)=>f;public void Write(string k,int v){}public void Flush(){}}
-        static Report report;static double began,next;static int index,phase,originalLocale,first,previous;static long day=100;
+        static Report report;static double began,next;static int index,phase,originalLocale,first,previous;static long day=100;static bool rulesReady;
         static HomePage home;static DailyGiftPage page;static PlayerProfileHost host;static DevelopmentGiftAuthority authority;
         static readonly Vector2Int[] Sizes={new Vector2Int(393,852),new Vector2Int(320,568),new Vector2Int(430,932),new Vector2Int(768,1024),new Vector2Int(844,390),new Vector2Int(320,480)};
         static EditorWindow View()=>EditorWindow.GetWindow(typeof(Editor).Assembly.GetType("UnityEditor.GameView"));
@@ -42,7 +44,7 @@ namespace HeartOfTheRain.Verification {
         // A terminated verification may leave its temporary sizes in another target group.
         static void CleanupStaleSizes(){var a=typeof(Editor).Assembly;var type=a.GetType("UnityEditor.GameViewSizes");var instance=typeof(ScriptableSingleton<>).MakeGenericType(type).GetProperty("instance",BindingFlags.Public|BindingFlags.Static).GetValue(null);foreach(string key in new[]{"Standalone","Android","iOS"}){var group=type.GetMethod("GetGroup").Invoke(instance,new[]{Enum.Parse(a.GetType("UnityEditor.GameViewSizeGroupType"),key)});var names=(string[])group.GetType().GetMethod("GetDisplayTexts").Invoke(group,null);for(int i=names.Length-1;i>=0;i--)if(names[i].StartsWith("HOTR Daily Gift R1",StringComparison.Ordinal))group.GetType().GetMethod("RemoveCustomSize").Invoke(group,new object[]{i});}}
         public static void Run(){
-            SessionState.SetBool(Key,true);EditorSceneManager.OpenScene("Assets/HeartOfTheRain/App/FirstStart/Scenes/M65_First_Start.unity");UnityEngine.Object.FindFirstObjectByType<FirstStartPage>().reviewAlways=true;
+            rulesReady=false;SessionState.SetBool(Key,true);EditorSceneManager.OpenScene("Assets/HeartOfTheRain/App/FirstStart/Scenes/M65_First_Start.unity");UnityEngine.Object.FindFirstObjectByType<FirstStartPage>().reviewAlways=true;
             var group=Group();first=(int)group.GetType().GetMethod("GetTotalCount").Invoke(group,null);previous=(int)View().GetType().GetProperty("selectedSizeIndex",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance).GetValue(View());SessionState.SetInt(Key+".first",first);SessionState.SetInt(Key+".previous",previous);
             var asm=typeof(Editor).Assembly;foreach(var size in Sizes){var v=Activator.CreateInstance(asm.GetType("UnityEditor.GameViewSize"),BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,new object[]{Enum.Parse(asm.GetType("UnityEditor.GameViewSizeType"),"FixedResolution"),size.x,size.y,"HOTR Daily Gift R1"},null);group.GetType().GetMethod("AddCustomSize").Invoke(group,new[]{v});}
             EditorApplication.isPlaying=true;
@@ -53,7 +55,7 @@ namespace HeartOfTheRain.Verification {
         static Dictionary<string,RectTransform> Nodes=>Field<Dictionary<string,RectTransform>>(page,"nodes");
         static void Render(DailyGiftView v){typeof(DailyGiftPage).GetField("view",Private).SetValue(page,v);typeof(DailyGiftPage).GetMethod("Render",Private).Invoke(page,null);}
         static DailyGiftView Fixture(int step=0,bool claimed=false)=>new DailyGiftView{schedule=host.Schedule,development=true,claims=step+(claimed?1:0),offer=new GiftOffer{step=step,claimed=claimed,grant=host.Schedule.days[step].Copy()}};
-        static void Capture(string file){typeof(HomeLevelButtonReview).GetMethod("Capture",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{home,Path.Combine(Output,file)});report.frames.Add(file);}
+        static void Capture(string file){Directory.CreateDirectory(Output);typeof(HomeLevelButtonReview).GetMethod("Capture",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{home,Path.Combine(Output,file)});report.frames.Add(file);}
         static void Rules(){
             Check(host.IsTransient,"Review uses isolated in-memory campaign");Check(authority!=null,"Explicit local test authority injected");
             var before=host.Service.Read();page.Show();page.Request("claim");page.Request("claim");var after=host.Service.Read();Check(after.coins==before.coins+50&&after.giftClaims==1,"Double claim credits exactly 50 coins once");Check(Nodes["claim"].GetComponent<Button>().interactable&&Nodes["claim-label"].GetComponent<Text>().text==DailyGiftDesignText.T("done"),"Confirmed gift offers Done");Check(!Nodes["hero"].Find("Collection effects"),"Reduced motion has no transient effects");Nodes["claim"].GetComponent<Button>().onClick.Invoke();Check(!page.IsVisible,"Done returns to Home");
@@ -67,9 +69,11 @@ namespace HeartOfTheRain.Verification {
             Check(!Nodes["panel"].GetComponent<RectMask2D>()&&!Nodes["header"].GetComponent<RectMask2D>()&&Nodes["viewport"].GetComponent<RectMask2D>(),"Only body viewport clips");
             Check(Nodes["claim"].IsChildOf(Nodes["footer"])&&!Nodes["claim"].IsChildOf(Nodes["body"]),"Claim remains outside scroll body");
             var corners=new Vector3[4];Nodes["close"].GetWorldCorners(corners);Check(corners.All(v=>Screen.safeArea.Contains(new Vector2(v.x,v.y))),"Close touch target stays in device safe area");
+            var heading=Nodes["title"].GetComponent<TextMeshProUGUI>();var roles=AssetDatabase.LoadAssetAtPath<OptionFFontRoles>("Assets/HeartOfTheRain/Branding/Fonts/OptionF/OptionFFontRoles.asset");
+            Check(heading&&roles&&heading.font==roles.majorHeadingTmp&&heading.enableAutoSizing&&!heading.isTextOverflowing&&!heading.richText&&!heading.raycastTarget,"Daily Gift heading uses bounded Rubik TMP without clipping or input capture");
             foreach(var t in Field<Canvas>(page,"canvas").GetComponentsInChildren<Text>()){
                 Check(t.preferredHeight<=t.rectTransform.rect.height+1,"Localized text height "+t.name);Check(t.fontSize>=10,"Readable localized text "+t.name);Check(t.text.All(c=>char.IsWhiteSpace(c)||t.font.HasCharacter(c)),"Native glyph coverage "+t.name);
-                if(t.name=="title"||t.name=="claim-label")Check(t.cachedTextGenerator.characterCountVisible>=t.text.Count(c=>!char.IsWhiteSpace(c)),"Rendered text completeness "+t.name);
+                if(t.name=="claim-label")Check(t.cachedTextGenerator.characterCountVisible>=t.text.Count(c=>!char.IsWhiteSpace(c)),"Rendered text completeness "+t.name);
             }
             for(int i=0;i<6;i++)Check(Nodes["day-"+i].rect.height>=91,"Larger card "+i);
             Check(Nodes["shell"].GetComponent<Image>().pixelsPerUnitMultiplier==3.891f,"Chrome nine-slice multiplier retained");
@@ -78,7 +82,8 @@ namespace HeartOfTheRain.Verification {
         static void Tick(){try{
             if(EditorApplication.timeSinceStartup-began>240)throw new TimeoutException("Daily Gift native review timeout");if(!string.IsNullOrEmpty(report.error))throw new Exception(report.error);
             if(!EditorApplication.isPlaying||EditorApplication.isCompiling||EditorApplication.isUpdating||EditorApplication.timeSinceStartup<next)return;
-            if(!home){home=UnityEngine.Object.FindFirstObjectByType<HomePage>();if(!home||!home.GetComponent<PlayerProfileHost>()||!home.GetComponent<PlayerProfileHost>().Ready){home=null;return;}var firstPage=home.GetComponent<FirstStartPage>();if(!firstPage.Initialized){home=null;return;}if(firstPage.IsVisible){firstPage.Request("skip");firstPage.Request("skip");}host=home.GetComponent<PlayerProfileHost>();page=home.GetComponent<DailyGiftPage>();home.State.reduceMotion=true;Rules();Size(0);return;}
+            if(!home){home=UnityEngine.Object.FindFirstObjectByType<HomePage>();if(!home||!home.GetComponent<PlayerProfileHost>()||!home.GetComponent<PlayerProfileHost>().Ready){home=null;return;}var firstPage=home.GetComponent<FirstStartPage>();if(!firstPage.Initialized){home=null;return;}if(firstPage.IsVisible){firstPage.Request("skip");firstPage.Request("skip");}host=home.GetComponent<PlayerProfileHost>();page=home.GetComponent<DailyGiftPage>();home.State.reduceMotion=true;page.Show();return;}
+            if(!rulesReady){if(!page.IsVisible)return;Rules();rulesReady=true;Size(0);return;}
             if(index<30){int dim=index/5,lang=index%5;if(Screen.width!=Sizes[dim].x||Screen.height!=Sizes[dim].y)return;GameLocale.Select(lang);
                 if(phase==0){page.Show();Render(Fixture(lang==1?3:lang==2||lang==4?6:0,lang==3));phase=1;next=EditorApplication.timeSinceStartup+.2;return;}
                 LayoutChecks();Capture($"Gift_{GameLocale.Codes[lang]}_{Screen.width}x{Screen.height}.png");

@@ -12,7 +12,7 @@ from hotr_backend import production_runtime122 as runtime
 from hotr_backend import sdk_prepare125 as prepare
 from hotr_backend.operations import _validate
 from hotr_backend.sdk_schema125 import validate_sdk_database
-from production_fixture122 import ProductionFixture122
+from tests.production_fixture122 import ProductionFixture122
 
 class SdkPreparation125Tests(unittest.TestCase):
     def setUp(self):

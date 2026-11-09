@@ -132,7 +132,7 @@ def _open_versioned_application(manifest, registry, catalog_path, catalog_sha256
                                  commerce_provider=UnavailablePurchaseProvider(), identity_enabled=True,
                                  social_enabled=True, notifications_enabled=False, replay_enabled=True,
                                  ads_config_path=m.data_directory / staging.ADS,
-                                 vk_configuration=VkConfiguration(m.vk.enabled, m.vk.client_id, m.vk.redirect_uri),
+                                 vk_configuration=VkConfiguration(m.vk.enabled, m.vk.client_id, m.vk.redirect_uri, m.vk.mode),
                                  _versioned_staging_permit117=permit)
             except BaseException:
                 permit.close()

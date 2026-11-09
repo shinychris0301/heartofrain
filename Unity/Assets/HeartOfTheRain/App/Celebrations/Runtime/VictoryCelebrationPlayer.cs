@@ -10,7 +10,7 @@ namespace HeartOfTheRain.App.Celebrations
     {
         HomePage home;M68CelebrationAssets data;Canvas canvas;CanvasScaler scaler;
         RectTransform safe,actor;DariaCelebrationView daria;Image shade;RawImage halo;RawImage[] particles;
-        Button input;AudioSource sound;AudioListener ownedListener;Action complete;GameObject previousFocus;
+        Button input;AudioSource sound;AudioListener ownedListener;Action complete,covered;GameObject previousFocus;
         readonly CelebrationFrameTiming timing=new CelebrationFrameTiming();
         public CelebrationTimingReport LastTiming=>timing.Report;
         readonly VictoryPlaybackSession clock=new VictoryPlaybackSession();
@@ -20,13 +20,13 @@ namespace HeartOfTheRain.App.Celebrations
         public bool IsVisible=>canvas&&canvas.gameObject.activeSelf;
         public static bool IsPlaying(HomePage h){var p=h?h.GetComponent<VictoryCelebrationPlayer>():null;return p&&p.IsVisible;}
         float UIScale=>home?home.CurrentUIScale:Mathf.Max(.25f,Screen.safeArea.width/430f);
-        public static bool TryPlay(HomePage h,int level,Action after)=>h&&PlayOn(h.gameObject,h,h.State.reduceMotion,after);
-        public static bool TryPlayStandalone(MonoBehaviour owner,int level,Action after)=>owner&&PlayOn(owner.gameObject,null,false,after);
-        static bool PlayOn(GameObject owner,HomePage h,bool reduced,Action after)
+        public static bool TryPlay(HomePage h,int level,Action after,Action onCovered=null)=>h&&PlayOn(h.gameObject,h,h.State.reduceMotion,after,onCovered);
+        public static bool TryPlayStandalone(MonoBehaviour owner,int level,Action after)=>owner&&PlayOn(owner.gameObject,null,false,after,null);
+        static bool PlayOn(GameObject owner,HomePage h,bool reduced,Action after,Action onCovered)
         {
             var a=M68CelebrationAssets.Load();if(!a)return false;
             var p=owner.GetComponent<VictoryCelebrationPlayer>();if(p&&p.IsVisible)return false;if(!p)p=owner.AddComponent<VictoryCelebrationPlayer>();
-            p.home=h;p.data=a;p.complete=after;p.clock.Open(reduced);p.timing.Reset();p.soundStarted=false;p.skipping=false;p.skipTime=0;
+            p.home=h;p.data=a;p.complete=after;p.covered=onCovered;p.clock.Open(reduced);p.timing.Reset();p.soundStarted=false;p.skipping=false;p.skipTime=0;
             p.previousFocus=EventSystem.current?EventSystem.current.currentSelectedGameObject:null;
             if(!p.canvas)p.Build();p.canvas.gameObject.SetActive(true);p.Reflow();p.Sample();
             if(EventSystem.current)EventSystem.current.SetSelectedGameObject(p.input.gameObject);return true;
@@ -55,7 +55,8 @@ namespace HeartOfTheRain.App.Celebrations
             if(!IsVisible)return;if(lastSize.x!=Screen.width||lastSize.y!=Screen.height||lastSafe!=Screen.safeArea||lastScale!=UIScale)Reflow();
             bool active=focused&&!suspended;timing.Record(Time.unscaledDeltaTime,active);clock.Advance(Time.unscaledDeltaTime,active);if(skipping&&active)skipTime+=Time.unscaledDeltaTime;
             if(!soundStarted&&clock.Elapsed>=.18f){soundStarted=true;if(PlayerPrefs.GetInt("HeartOfTheRain.Settings.v1.sound",1)!=0&&data.sound){if(FindObjectsByType<AudioListener>(UnityEngine.FindObjectsSortMode.InstanceID).Length==0)ownedListener=gameObject.AddComponent<AudioListener>();sound.Play();}}
-            Sample();if(clock.Finished||skipping&&skipTime>=.18f){Finish();return;}
+            Sample();if(covered!=null&&shade.color.a>=.95f)RevealUnderlay();
+            if(clock.Finished||skipping&&skipTime>=.18f){Finish();return;}
 #if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
             bool back=UnityEngine.InputSystem.Keyboard.current!=null&&UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame;
 #else
@@ -74,15 +75,21 @@ namespace HeartOfTheRain.App.Celebrations
             if(!clock.Reduced)foreach(var v in sample.particles){var im=particles[v.id];im.enabled=true;float size=g.size*v.size;Place(im.rectTransform,g.x+g.size*v.x-size/2,g.y+g.size*v.y-size*v.height_ratio/2,size,size*v.height_ratio);im.rectTransform.localRotation=Quaternion.Euler(0,0,v.angle);var c=data.Design.seeds[v.id].star?Color.white:data.Colors[v.id];c.a=v.opacity*fade;im.color=c;}
         }
         public void Skip(){if(clock.CanSkip&&!skipping){skipping=true;skipTime=0;}}
+        void RevealUnderlay(){var callback=covered;covered=null;callback?.Invoke();}
         public void Finish()
         {
-            if(!IsVisible||!clock.Close())return;closedFrame=Time.frameCount;canvas.gameObject.SetActive(false);if(sound)sound.Stop();if(ownedListener){Destroy(ownedListener);ownedListener=null;}
-            if(EventSystem.current&&previousFocus&&previousFocus.activeInHierarchy)EventSystem.current.SetSelectedGameObject(previousFocus);var done=complete;complete=null;done?.Invoke();
+            if(!IsVisible||!clock.Close())return;closedFrame=Time.frameCount;if(sound)sound.Stop();if(ownedListener){Destroy(ownedListener);ownedListener=null;}
+            // Completion always hides gameplay before the overlay is removed,
+            // even if playback ended before its opening scrim covered the board.
+            covered=null;
+            var done=complete;complete=null;done?.Invoke();
+            canvas.gameObject.SetActive(false);
+            if(EventSystem.current&&previousFocus&&previousFocus.activeInHierarchy)EventSystem.current.SetSelectedGameObject(previousFocus);
         }
-        public void Cancel(){complete=null;Finish();}
+        public void Cancel(){complete=null;covered=null;Finish();}
         void OnApplicationFocus(bool value){focused=value;AudioFocus();}void OnApplicationPause(bool value){suspended=value;AudioFocus();}
         void AudioFocus(){if(!sound)return;if(!focused||suspended)sound.Pause();else if(IsVisible&&soundStarted)sound.UnPause();}
-        void OnDestroy(){clock.Close();complete=null;if(sound)sound.Stop();if(ownedListener)Destroy(ownedListener);}
+        void OnDestroy(){clock.Close();complete=null;covered=null;if(sound)sound.Stop();if(ownedListener)Destroy(ownedListener);}
         static RectTransform Rect(string name,Transform parent){var g=new GameObject(name,typeof(RectTransform));g.transform.SetParent(parent,false);return (RectTransform)g.transform;}
         static RawImage Art(string name,Transform parent,Texture texture){var im=Rect(name,parent).gameObject.AddComponent<RawImage>();im.texture=texture;im.raycastTarget=false;return im;}
         static void Stretch(RectTransform r){r.anchorMin=Vector2.zero;r.anchorMax=Vector2.one;r.offsetMin=r.offsetMax=Vector2.zero;}

@@ -12,6 +12,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
+using HeartOfTheRain.Branding.Fonts;
 
 namespace HeartOfTheRain.Verification
 {
@@ -55,6 +56,23 @@ namespace HeartOfTheRain.Verification
             var assets=Resources.Load<ProfileAssets>("HeartOfTheRainProfile/Config");foreach(var id in ProfileRules.Frames)Check(assets.Find("Frame"+id)==assets.Find("Frame"+id),"Frame slice is not cached");
             foreach(var id in ProfileRules.Banners)Check(assets.Find("Banner_"+id).rect.size==new Vector2(2172,724),"Banner was resized");
         }
+        static void Typography(ProfilePage page)
+        {
+            var roles=AssetDatabase.LoadAssetAtPath<OptionFFontRoles>("Assets/HeartOfTheRain/Branding/Fonts/OptionF/OptionFFontRoles.asset");
+            var root=page.transform.Find("Profile Canvas");Check(roles&&root,"Profile font roles and canvas are bound");
+            var labels=root.GetComponentsInChildren<Text>(true);
+            foreach(var name in new[]{"Title","Rename title","Section title","Player name","Level value","Rename hint","Editable name"})
+            {
+                var text=labels.Single(t=>t.name==name);Check(text.font==roles.Profile(name),"Profile font role "+name);
+                Check(!text.supportRichText&&!text.raycastTarget,"Profile label is plain and noninteractive "+name);
+            }
+            Check(labels.Where(t=>t.name=="Label").All(t=>t.font==roles.primaryAction),"Profile tabs and buttons use Rubik 700");
+            foreach(var name in new[]{"Title","Rename title"})
+            {
+                var text=labels.Single(t=>t.name==name);var generator=new TextGenerator();generator.Populate(text.text,text.GetGenerationSettings(text.rectTransform.rect.size));
+                Check(generator.lines.Count==1&&generator.characterCountVisible>=text.text.Length,"Profile heading fits on one line "+name);
+            }
+        }
         static void Tick()
         {
             try
@@ -75,6 +93,7 @@ namespace HeartOfTheRain.Verification
                 // Exercise each classic/new choice and ensure Home retains the R2 square footprint.
                 if(index==0)foreach(var id in ProfileRules.Frames){Click(page,"Choice "+id);var selected=home.GetComponentsInChildren<RectTransform>().Single(t=>t.name=="Selected profile avatar");var header=home.GetComponentsInChildren<RectTransform>().Single(t=>t.name=="header");Check(Mathf.Abs(selected.rect.width-header.rect.width*.17f)<.01f&&Mathf.Abs(selected.rect.width-selected.rect.height)<.01f,"Home frame footprint changed: "+id);Check(new ProfileStore((IAppearancePreferences)typeof(ProfileStore).GetField("preferences",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(typeof(ProfilePage).GetField("store",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(page))).Snapshot.frameId==id,"UI selection was not persisted");}if(index==0)Click(page,"Choice RainkeeperGold");
                 int tab=index==3||index==12?2:index==4?1:3;Click(page,"Tab "+tab);Canvas.ForceUpdateCanvases();
+                Typography(page);
                 if(index==3){for(int language=0;language<5;language++){GameLocale.Select(language);Call(page,"RefreshText");Call(page,"RenderCollection");foreach(var text in page.GetComponentsInChildren<Text>().Where(t=>t.name.StartsWith("Choice label "))){var generator=new TextGenerator();generator.Populate(text.text,text.GetGenerationSettings(text.rectTransform.rect.size));Check(generator.characterCountVisible>=text.text.Length,"Localized frame caption clipped: "+text.text);}}GameLocale.Select(0);Call(page,"RefreshText");Call(page,"RenderCollection");}
                 var inner=page.GetComponentsInChildren<ScrollRect>().Single(s=>s.name=="Collection viewport");var outer=page.GetComponentsInChildren<ScrollRect>().Single(s=>s.name=="Profile Safe Area");
                 if(size==1||size==2||size==4)outer.verticalNormalizedPosition=0;inner.verticalNormalizedPosition=index==3||index==4||index==10||index==12||index==16||index==17?0:1;
@@ -87,12 +106,27 @@ namespace HeartOfTheRain.Verification
                     var cards=page.GetComponentsInChildren<RectTransform>().Where(t=>t.name=="Stat 0"||t.name=="Stat 1").ToArray();Check(size==1||size==4?cards[0].anchoredPosition.x==cards[1].anchoredPosition.x:cards[0].anchoredPosition.y==cards[1].anchoredPosition.y,"Stats column policy wrong");
                     foreach(var label in page.GetComponentsInChildren<Text>().Where(t=>t.name.StartsWith("Stat label "))){var generator=new TextGenerator();generator.Populate(label.text,label.GetGenerationSettings(label.rectTransform.rect.size));Check(generator.characterCountVisible>=label.text.Length&&generator.lines.Count<=2,"Localized stats label clipped: "+label.text);}
                     foreach(var icon in page.GetComponentsInChildren<Image>().Where(i=>i.name.StartsWith("Stat icon ")))Check(icon.preserveAspect&&icon.sprite.rect.width>0&&icon.sprite.rect.height>0,"Stats icon distorted or absent");
+                    if(index==0)
+                    {
+                        var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+                        var statusText=(Text)typeof(ProfilePage).GetField("status",flags).GetValue(page);
+                        var viewport=(RectTransform)typeof(ProfilePage).GetField("viewport",flags).GetValue(page);
+                        statusText.text="Review records";
+                        Call(page,"RenderCollection");
+                        Canvas.ForceUpdateCanvases();
+                        Check(Mathf.Abs(viewport.rect.height-565)<.01f,"Connected records overlap the stat cards");
+                        statusText.text="";
+                        Call(page,"RenderCollection");
+                        Canvas.ForceUpdateCanvases();
+                        Check(Mathf.Abs(viewport.rect.height-663)<.01f,"Local stats lost their full viewport");
+                    }
                 }
                 if(index==15){home.State.currentLevel=50;home.State.completedLevelsInChapter=99;home.State.stars=88;Call(page,"Update");Check(ProgressMatches(page,1),"Progress exceeds 100 percent or clipped fill geometry changed");home.State.completedLevelsInChapter=-1;Call(page,"Update");Check(ProgressMatches(page,0),"Negative progress not clamped and hidden");home.State.completedLevelsInChapter=49;Call(page,"Update");Check(page.GetComponentsInChildren<Text>().Single(t=>t.name=="Stat value 3").text=="88","Live stat refresh failed");}
                 if(index==16){home.State.levelsPerChapter=0;Call(page,"RefreshText");Call(page,"RenderCollection");Check(page.GetComponentsInChildren<Text>().Single(t=>t.name=="Stat value 2").text=="—"&&ProgressMatches(page,0),"Zero denominator not handled and hidden");}
                 var host=home.GetComponent<PlayerProfileHost>();if(index==17){typeof(PlayerProfileHost).GetProperty("Ready").SetValue(host,false);Call(page,"RefreshText");Call(page,"RenderCollection");Check(page.GetComponentsInChildren<Text>().Where(t=>t.name.StartsWith("Stat value ")).All(t=>t.text=="—"),"Unloaded stats fabricate zeroes");}
                 if(index>=15)inner.verticalNormalizedPosition=0; // Put the changed fraction/stars in the captured viewport.
                 string file=$"{index:00}_{banner}_{frame}_Tab{tab}_{GameLocale.Codes[GameLocale.Current]}_{Screen.width}x{Screen.height}.png";Directory.CreateDirectory(Output);Capture(home,Path.Combine(Output,file));report.frames.Add(file);
+                if(index==8){Click(page,"Edit name");Check(page.IsRenaming,"Profile rename modal did not open");Typography(page);const string renameFile="Rename_ru_393x852.png";Capture(home,Path.Combine(Output,renameFile));report.frames.Add(renameFile);Click(page,"Rename close");Check(!page.IsRenaming,"Profile rename modal did not close");}
                 if(index==17)typeof(PlayerProfileHost).GetProperty("Ready").SetValue(host,true);
                 Check(PlayerPrefs.GetString(ProfileStore.Key,"<absent>")==ordinary,"Ordinary appearance modified");page.Hide();Check(home.PresentationInteractable,"Profile close did not restore Home");
                 index++;if(index==Size.Length){Finish(0);return;}if(Size[index]!=size){var view=EditorWindow.GetWindow(typeof(Editor).Assembly.GetType("UnityEditor.GameView"));view.GetType().GetProperty("selectedSizeIndex",BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic).SetValue(view,SessionState.GetInt("HOTR.M71.Verification.first",0)+Size[index]);view.Repaint();}readyAt=EditorApplication.timeSinceStartup;

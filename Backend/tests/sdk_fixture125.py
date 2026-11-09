@@ -2,7 +2,7 @@
 import hashlib
 import json
 import uuid
-from production_fixture122 import ProductionFixture122
+from tests.production_fixture122 import ProductionFixture122
 from hotr_backend import production_runtime122 as runtime
 
 class SdkProductionFixture125(ProductionFixture122):

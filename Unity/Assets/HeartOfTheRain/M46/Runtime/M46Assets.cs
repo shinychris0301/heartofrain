@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Manifest = HeartOfTheRain.M05.SpriteManifest;
 namespace HeartOfTheRain.M46 {
-    [Serializable] public class BodyAsset {public string key;public Texture2D texture;public string resource;public float canvasCells=1;}
+    [Serializable] public class BodyAsset {public string key;public Texture2D texture;public string resource;public float canvasCells=1;public float pivotX,pivotY;}
     [Serializable] public class ClipAsset {public string key;public TextAsset metadata;public Texture2D[] pages;public string[] pageResources;}
     [Serializable] public class ProfileAsset {public string family;public TextAsset metadata;}
     [CreateAssetMenu(menuName="Heart of the Rain/M46 assets")]

@@ -29,6 +29,20 @@ namespace HeartOfTheRain.App.ServerGameplay {
         EditorEphemeralIdentity82 editorVault;
 #endif
         public bool Ready=>!closed&&!accountBlocked&&wallet!=null&&wallet.initialized&&journal!=null&&document!=null&&broker!=null;
+        public bool CanCreateOfflineDirectProfile {
+            get {
+                if(closed||config==null||identity==null||accountSelection==null)return false;
+                try {
+                    var view=identity.View;
+                    bool hasAccount=view.hasSession||!string.IsNullOrEmpty(view.playerId)||
+                        !string.IsNullOrEmpty(accountSelection.lastPlayer);
+                    bool transition=!string.IsNullOrEmpty(accountSelection.purpose)||
+                        !string.IsNullOrEmpty(accountSelection.pendingScope)||
+                        view.hasPending&&view.pendingPurpose!="guest";
+                    return DirectEconomyMigration132.CanCreateOfflineFresh(error,busy,accountBlocked,hasAccount,transition);
+                } catch(Exception){return false;}
+            }
+        }
         public bool Busy=>busy;
         public string LastError=>error;
         public string PlayerId=>identity?.ActivePlayerId??identity?.KnownPlayerId;

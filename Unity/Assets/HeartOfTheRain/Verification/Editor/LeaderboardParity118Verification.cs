@@ -74,9 +74,27 @@ namespace HeartOfTheRain.Verification {
    Check(f.viewportY>=0&&f.viewportHeight>0&&f.viewportY+f.viewportHeight<=f.height-dock+.1f,"ranking viewport above dock");
    foreach(var e in f.chrome.elements.Where(e=>e.kind=="group")){Check(e.x>=-.1f&&e.y>=-.1f&&e.x+e.width<=f.width+.1f&&e.y+e.height<=f.height+.1f,"fixed hit bounds "+e.id);if(!e.id.StartsWith("nav-",StringComparison.Ordinal))Check(e.width>=48&&e.height>=48,"fixed touch target "+e.id);}
   }
+  static void CardBalance(OnlineTeamsFrame82 frame,bool teams){
+   string prefix=teams?"online-team-rank-":"online-rank-";
+   foreach(int n in new[]{1,2,3}){
+    string id=prefix+Id(n);var panel=One(frame.content,id+"-base");var portrait=One(frame.content,id+(teams?"-badge":"-avatar-frame"));var score=One(frame.content,id+"-score");var medal=One(frame.content,id+"-medal");
+    float above=portrait.y-panel.y,below=medal.y-(score.y+score.height);var icon=One(frame.content,id+(teams?"-star":"-score-icon"));
+    Check(above>=0&&below>=0&&Mathf.Abs(above-below)<=8.1f,"Podium content balances above medal without collision: "+id);
+    Check(Mathf.Abs((icon.x+score.x+score.width)*.5f-(panel.x+panel.width*.5f))<.1f,"Podium icon and score are centered as one group: "+id);
+    var name=One(frame.content,id+"-name");Check(name.y>=portrait.y+portrait.height&&name.y+name.height<=score.y,"Podium avatar, name and score retain vertical order: "+id);
+   }
+   foreach(int n in new[]{4,5}){
+    string id=prefix+Id(n);var panel=One(frame.content,id+"-base");float center=panel.y+panel.height*.5f;var portrait=One(frame.content,id+(teams?"-badge":"-avatar-frame"));var icon=One(frame.content,id+(teams?"-star":"-score-icon"));var score=One(frame.content,id+"-score");
+    Check(Mathf.Abs(portrait.y+portrait.height*.5f-center)<=3.1f&&Mathf.Abs(icon.y+icon.height*.5f-center)<=1.1f&&Mathf.Abs(score.y+score.height*.5f-center)<=1.1f,"Row artwork and score are vertically centered: "+id);
+    Check(!frame.content.elements.Any(e=>e.id==id+"-metric-art")&&icon.x>=panel.x&&score.x+score.width<=panel.x+panel.width,"Row score has no blue backing and stays inside panel: "+id);
+    var name=One(frame.content,id+"-name");float textCenter=teams?(name.y+One(frame.content,id+"-members").y+One(frame.content,id+"-members").height)*.5f:name.y+name.height*.5f;
+    Check(Mathf.Abs(textCenter-center)<=2.1f&&name.y>=panel.y&&name.y+name.height<=panel.y+panel.height,"Row caption is vertically centered and contained: "+id);
+   }
+  }
   static void Ranks(LeaderboardAssets art,int width,int height){
    var view=View();view.ranks115.entries=new[]{Player(1,"Aurora",50,1),Player(2,"Old Oak",49,2),Player(3,"Riverlight",47,3),Player(4,"Mira",43,4),Player(5,"Northstar",41,5)};
    view.editorVisualFixture118=true;var f=LeaderboardR3Layout118.Build(width,height,view);Contained(f,width,height);
+   CardBalance(f,false);
    Check(All(f).Any(e=>e.action=="scope-global"),"World scope always available");
    Check(!All(f).Any(e=>e.action=="scope-regional"),"My region hidden without previously saved region");
    Check(!All(f).Any(e=>e.action!=null&&e.action.IndexOf("country",StringComparison.OrdinalIgnoreCase)>=0),"no country selection control");
@@ -88,6 +106,8 @@ namespace HeartOfTheRain.Verification {
    Check(gold.x>silver.x&&gold.x<bronze.x&&gold.y<silver.y,"R3 centered first, side second and third");
    foreach(int n in new[]{4,5}){var row=One(list,"online-rank-"+Id(n)+"-base");Check(row.y+row.height<=f.viewportHeight+.5f,"ranks 4/5 fully visible at "+width+"x"+height);}
    Check(One(f.chrome,"online-pin-rank").text=="12"&&One(f.chrome,"online-pin-score").text=="1","server self rank and score pinned");
+   view.ranks115.hasSelfEntry=false;view.ranks115.selfEntry=null;var unranked=LeaderboardR3Layout118.Build(width,height,view);Check(!unranked.chrome.elements.Any(e=>e.id.StartsWith("online-pin-",StringComparison.Ordinal))&&unranked.viewportHeight>f.viewportHeight,"Unavailable player rank hides its panel and releases viewport space");
+   view.ranks115.hasSelfEntry=true;view.ranks115.selfEntry=Player(12,"You",1,12);
    view.editorVisualFixture118=false;f=LeaderboardR3Layout118.Build(width,height,view);
    Check(!f.content.elements.Any(e=>e.id.EndsWith("-avatar-portrait",StringComparison.Ordinal)),"review portraits absent without explicit Editor gate");
    view.ranks115.entries=new[]{Player(1,"One",50,1),Player(2,"Tie",50,1),Player(3,"Tie 2",50,1),Player(4,"Next",49,4)};view.ranks115.nextOffset=4;
@@ -104,19 +124,23 @@ namespace HeartOfTheRain.Verification {
    view.busy=true;view.status="";f=LeaderboardR3Layout118.Build(width,height,view);
    Check(One(f.content,"online-friends-unavailable118").text=="","Friends transient fetch has no Loading text");
    view=View();view.teamRanking=true;f=LeaderboardR3Layout118.Build(width,height,view);
+   CardBalance(f,true);
    Check(One(f.content,"online-team-rank-"+Id(1)+"-badge").asset=="TA_Badge_drop","team crest uses authenticated badge ID");
    Check(One(f.content,"online-team-rank-"+Id(1)+"-star").asset=="TA_Stat_star","team metric uses painted star");
    Check(One(f.content,"online-team-rank-"+Id(1)+"-score-label").text.Length>0,"team podium score label present");
    Check(One(f.content,"online-team-rank-"+Id(4)+"-member-icon").asset=="TA_Icon_People","team row shows verified member-count icon");
    Check(One(f.content,"online-team-rank-"+Id(2)+"-medal").asset=="TA_Rank_Silver","team rank 2 silver");
+   view.teamRanks115.hasSelfEntry=false;view.teamRanks115.selfEntry=null;var unrankedTeam=LeaderboardR3Layout118.Build(width,height,view);Check(!unrankedTeam.chrome.elements.Any(e=>e.id.StartsWith("online-pin-",StringComparison.Ordinal))&&unrankedTeam.viewportHeight>f.viewportHeight,"Unavailable team rank hides its panel and releases viewport space");
    view=View();view.regionCode="RU";view.regional=true;f=LeaderboardR3Layout118.Build(width,height,view);
    Check(All(f).Any(e=>e.action=="scope-regional"),"saved region selectable");
    Check(!All(f).Any(e=>e.action!=null&&e.action.IndexOf("country",StringComparison.OrdinalIgnoreCase)>=0),"saved-region view has no country selector");
    Check(!f.content.elements.Any(e=>e.id.StartsWith("online-rank-",StringComparison.Ordinal)),"global cache not displayed as regional data");
    view=View();f=LeaderboardR3Layout118.Build(360,612,view,28);Contained(f,360,612);
-   Check(One(f.chrome,"online-players-title").y==0&&One(f.chrome,"online-tabs").y==46&&One(f.chrome,"online-scopes").y==91,"measured Android inset compacts header within safe area");
-   foreach(int n in new[]{4,5}){var row=One(f.content,"online-rank-"+Id(n)+"-base");Check(row.y+row.height<=f.viewportHeight+.5f,"short safe-area viewport shows row "+n);}
-   view=View();view.tab=1;f=LeaderboardR3Layout118.Build(360,612,view,28);Contained(f,360,612);Check(f.viewportY==95,"Friends list uses the same measured safe-area compaction");
+   var title=One(f.chrome,"online-players-title");var teamsTitle=HeartOfTheRain.App.TeamsAccess.TeamsAccessLayout109.Build(360,612,new OnlineTeamsView82()).chrome.elements.First(e=>e.id=="online-teams-title");
+   Check(title.y==teamsTitle.y&&title.height==teamsTitle.height&&title.fontSize==teamsTitle.fontSize,"Rankings heading matches the Teams safe-area baseline and type size");
+   Check(One(f.chrome,"online-tabs").y>=title.y+title.height&&One(f.chrome,"online-scopes").y>=One(f.chrome,"online-tabs").y+One(f.chrome,"online-tabs").height,"header controls stay below the heading without overlap");
+   foreach(int n in new[]{4,5}){var row=One(f.content,"online-rank-"+Id(n)+"-base");Check(row.y+row.height<=f.content.height+.5f,"short safe-area viewport can scroll to row "+n);}
+   view=View();view.tab=1;f=LeaderboardR3Layout118.Build(360,612,view,28);Contained(f,360,612);Check(f.viewportY>=One(f.chrome,"online-tabs").y+One(f.chrome,"online-tabs").height,"Friends list begins below the header tabs");
   }
   static void Fallback(LeaderboardAssets art){
    var go=new GameObject("Leaderboard118 offline route");try{var page=go.AddComponent<LeaderboardPage>();page.enabled=false;page.assets=art;page.editorOnlyReviewFixture=false;
@@ -165,19 +189,28 @@ namespace HeartOfTheRain.Verification {
    var frame=LeaderboardR3Layout118.Build(width,height,view);
    var sliceIds=frame.chrome.elements.Concat(frame.content.elements).Where(e=>e.sliced&&e.asset!=null&&e.asset.StartsWith("TA_",StringComparison.Ordinal)).Select(e=>e.id).Distinct().ToArray();
    Check(sliceIds.Length>=3,"R3 page has sliced panels/tabs to compare");
-   surface.Apply(frame.width,frame.height,1,new Rect(0,0,width,height),height,frame.viewportY,frame.viewportHeight,frame.chrome,frame.content,frame.overlay,false,true,false,1,1,frame.r3SliceScale118);
+   surface.Apply(frame.width,frame.height,1,new Rect(0,0,width,height),height,frame.viewportY,frame.viewportHeight,frame.chrome,frame.content,frame.overlay,false,true,false,1,1,frame.r3SliceScale118,true);
    var proofPpu=sliceIds.ToDictionary(id=>id,id=>surface.nodes[id].GetComponent<Image>().pixelsPerUnitMultiplier);
-   surface.Apply(frame.width,frame.height,1,new Rect(0,0,width,height),height,frame.viewportY,frame.viewportHeight,frame.chrome,frame.content,frame.overlay,false,true,false,1,frame.artScale,frame.r3SliceScale118);
+   surface.Apply(frame.width,frame.height,1,new Rect(0,0,width,height),height,frame.viewportY,frame.viewportHeight,frame.chrome,frame.content,frame.overlay,false,true,false,1,frame.artScale,frame.r3SliceScale118,true);
+   var heading=surface.nodes["online-players-title"].GetComponent<TMPro.TextMeshProUGUI>();
+   Check(heading&&heading.font==AssetDatabase.LoadAssetAtPath<LeaderboardAssets>("Assets/HeartOfTheRain/App/Leaderboard/LeaderboardAssets.asset").journey.home.fontRoles.majorHeadingTmp,
+    "R3 title uses the approved TMP heading role");
+   var pageHeader=AssetDatabase.LoadAssetAtPath<LeaderboardAssets>("Assets/HeartOfTheRain/App/Leaderboard/LeaderboardAssets.asset").journey.home.fontRoles.pageHeaderTextMaterial;
+   Check(pageHeader&&heading.fontSharedMaterial==pageHeader&&heading.extraPadding&&heading.enableVertexGradient&&
+    heading.rectTransform.parent.name!="HeaderTitle","Ranking stroke is applied directly to live TMP title text");
    foreach(var id in sliceIds)Check(Mathf.Abs(surface.nodes[id].GetComponent<Image>().pixelsPerUnitMultiplier*frame.artScale-proofPpu[id])<.0005f,"R3 native slice follows authored proof scale "+id);
+   foreach(var e in frame.chrome.elements.Concat(frame.content.elements).Where(e=>e.kind=="rankname115"||e.kind=="ranknameleft115"||e.id.StartsWith("online-primary-",StringComparison.Ordinal)&&e.id.EndsWith("-label",StringComparison.Ordinal)||e.id.EndsWith("-score",StringComparison.Ordinal))){var label=surface.nodes[e.id].GetComponent<Text>();Check(label&&label.preferredWidth<=e.width+1&&label.preferredHeight<=e.height+1,"Ranking panel label fits: "+e.id);if(e.id.StartsWith("online-primary-",StringComparison.Ordinal))Check(label.alignment==TextAnchor.MiddleCenter,"Ranking tab caption is centered: "+e.id);}
    RenderBindings(surface,frame,AssetDatabase.LoadAssetAtPath<LeaderboardAssets>("Assets/HeartOfTheRain/App/Leaderboard/LeaderboardAssets.asset"));Canvas.ForceUpdateCanvases();Capture(surface,width,height,name);
   }
   static void Captures(LeaderboardAssets art){
    var root=new GameObject("Leaderboard R3 Editor Game fixture");
-   try{var surface=new OnlineSocialSurface82(root.transform,art.Find,art.journey.home.regularFont,art.journey.home.boldFont,_=>{},_=>"",(_,__)=>{});
+   try{var surface=new OnlineSocialSurface82(root.transform,art.Find,art.journey.home.regularFont,art.journey.home.boldFont,_=>{},_=>"",(_,__)=>{},art.journey.home.fontRoles);
     foreach(var size in new[]{new Vector2Int(360,640),new Vector2Int(390,844)}){
      var v=View();v.editorVisualFixture118=true;v.regionCode="RU";v.ranks115.entries=new[]{Player(1,"Aurora",50,1),Player(2,"Old Oak",49,2),Player(3,"Riverlight",47,3),Player(4,"Mira",43,4),Player(5,"Northstar",41,5)};
      string suffix=size.x+"x"+size.y;
      Paint(surface,size.x,size.y,v,"Players_World_"+suffix);
+     v.ranks115.hasSelfEntry=false;v.ranks115.selfEntry=null;Paint(surface,size.x,size.y,v,"Players_Unranked_"+suffix);
+     v.ranks115.hasSelfEntry=true;v.ranks115.selfEntry=Player(12,"You",1,12);
      v.regionCode="RU";v.regional=true;v.ranks115.scope="regional";v.ranks115.regionCode="RU";Paint(surface,size.x,size.y,v,"Players_Region_"+suffix);
      v=View();v.tab=1;v.editorVisualFixture118=true;Paint(surface,size.x,size.y,v,"Friends_"+suffix);
      v.searchOpen115=true;v.searchQuery115="Rain";Paint(surface,size.x,size.y,v,"Find_Friends_"+suffix);

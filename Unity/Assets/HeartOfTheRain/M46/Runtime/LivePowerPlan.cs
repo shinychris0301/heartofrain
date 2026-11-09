@@ -43,7 +43,7 @@ namespace HeartOfTheRain.M46 {
             var plan=ReviewPlan.Build(live.Columns,live.Rows,kind,new Vector2Int(live.OriginX,live.OriginY),false,color,target,request.vertical,live);
             // Cell-centred impacts only appear in active cells; broad explosions,
             // flight paths and solid debris may extend beyond the board.
-            var retained=new List<ReviewFx>(plan.effects.Length);foreach(var e in plan.effects){bool cellCentred=e.clip=="OR_Hit"||e.clip=="OR_Stars"||e.clip=="OR_Target"||e.clip=="Contact"||e.clip=="Wake0"||e.clip=="Wake1";if(!cellCentred||live.Active.Contains((int)Math.Round(e.y)*live.Columns+(int)Math.Round(e.x)))retained.Add(e);}plan.effects=retained.ToArray();
+            var retained=new List<ReviewFx>(plan.effects.Length);foreach(var e in plan.effects){bool cellCentred=e.clip=="OR_Hit"||e.clip=="OR_Stars"||e.clip=="OR_Target"||e.clip=="Contact"||e.clip=="Wake0"||e.clip=="Wake1"||e.clip=="StarTrail";if(!cellCentred||live.Active.Contains((int)Math.Round(e.y)*live.Columns+(int)Math.Round(e.x)))retained.Add(e);}plan.effects=retained.ToArray();
             if(kind==16||kind==14){
                 int expected=kind==16?2:3;var fx=plan.effects.ToList();int existing=plan.flights==null?0:plan.flights.Length;
                 if(kind==16)foreach(var f in plan.flights)f.golden=true;

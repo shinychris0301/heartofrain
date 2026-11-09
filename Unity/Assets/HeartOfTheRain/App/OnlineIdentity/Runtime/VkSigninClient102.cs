@@ -36,7 +36,11 @@ namespace HeartOfTheRain.App.OnlineIdentity {
                 ||value.phase!="Ready"&&value.phase!="Completed"&&!string.IsNullOrEmpty(value.targetPlayerId)
                 ||value.phase!="Ready"&&value.phase!="Completed"&&value.requiresConfirmation
                 ||(value.phase=="Ready"||value.phase=="Completed")&&value.requiresConfirmation!=(value.targetPlayerId!=expectedPlayer)
-                ||!string.IsNullOrEmpty(value.authorizeUrl)&&(!ProviderIdentityClient89.SafeAuthorizeUrl(value.authorizeUrl)||value.phase!="Pending"))
+                ||!string.IsNullOrEmpty(value.authorizeUrl)&&(!ProviderIdentityClient89.SafeAuthorizeUrl(value.authorizeUrl)||value.phase!="Pending")
+                ||(value.authMode!="android"&&!string.IsNullOrEmpty(value.authMode)&&value.authMode!="web")
+                ||(value.authMode=="android"&&(!string.IsNullOrEmpty(value.authorizeUrl)
+                    ||(value.phase=="Pending"&&!VkNativeAuthorization209.ValidIntent(value.flowId,value.authState,value.codeChallenge))))
+                ||(value.authMode!="android"&&(!string.IsNullOrEmpty(value.authState)||!string.IsNullOrEmpty(value.codeChallenge))))
                 throw new InvalidOperationException("VkSigninResponseInvalid");
             return value;
         }

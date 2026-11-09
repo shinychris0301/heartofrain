@@ -51,7 +51,7 @@ namespace HeartOfTheRain.Verification
             yield return bank.Prewarm(ids.Select(i=>ui.boards.powerResources[i]));
             foreach(int i in ids){
                 var m=JsonUtility.FromJson<Manifest>(ui.boards.powerManifests[i].text);manifests.Add(i,m);var c=m.clips.First();
-                var sprite=bank.Get(new DrawSprite{bank="power",atlas=i,key=c.name});var texture=sprite.texture;
+                var sprite=bank.Get(new DrawSprite{bank="originalPower",atlas=i,key=c.name});var texture=sprite.texture;
                 string textureName=texture.name;
                 string[] sourceNames={"Rocket_Horizontal_Atlas","Rocket_Vertical_Atlas","Bomb_Atlas","RainSeekerBody_Atlas","GoldenSeekerBody_Atlas","RainbowOrbBody_Atlas","DoubleOrbBody_Atlas"};
                 string sourceName=sourceNames[Array.IndexOf(ids,i)];

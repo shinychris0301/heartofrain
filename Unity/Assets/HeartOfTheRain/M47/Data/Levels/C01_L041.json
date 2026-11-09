@@ -1,18 +1,22 @@
 {
   "schemaVersion": 4,
-  "revision": "M50 R1 / first measured balance pass",
+  "revision": "DRAFT Review228 nine-column layout; not approved for release",
   "id": "C01_L041",
   "chapter": 1,
   "levelInChapter": 41,
   "globalLevel": 41,
   "name": "Outer Basin",
   "storyBeat": "Restore the well",
-  "columns": 11,
-  "rows": 11,
+  "columns": 9,
+  "rows": 9,
   "coordinateSystem": "bottom_left_y_up",
   "activeCells": [
     {
       "x": 0,
+      "y": 3
+    },
+    {
+      "x": 0,
       "y": 4
     },
     {
@@ -20,10 +24,6 @@
       "y": 5
     },
     {
-      "x": 0,
-      "y": 6
-    },
-    {
       "x": 1,
       "y": 2
     },
@@ -44,12 +44,12 @@
       "y": 6
     },
     {
-      "x": 1,
-      "y": 7
+      "x": 2,
+      "y": 0
     },
     {
-      "x": 1,
-      "y": 8
+      "x": 2,
+      "y": 1
     },
     {
       "x": 2,
@@ -116,14 +116,6 @@
       "y": 8
     },
     {
-      "x": 3,
-      "y": 9
-    },
-    {
-      "x": 3,
-      "y": 10
-    },
-    {
       "x": 4,
       "y": 0
     },
@@ -158,14 +150,6 @@
     {
       "x": 4,
       "y": 8
-    },
-    {
-      "x": 4,
-      "y": 9
-    },
-    {
-      "x": 4,
-      "y": 10
     },
     {
       "x": 5,
@@ -204,14 +188,6 @@
       "y": 8
     },
     {
-      "x": 5,
-      "y": 9
-    },
-    {
-      "x": 5,
-      "y": 10
-    },
-    {
       "x": 6,
       "y": 0
     },
@@ -248,22 +224,6 @@
       "y": 8
     },
     {
-      "x": 6,
-      "y": 9
-    },
-    {
-      "x": 6,
-      "y": 10
-    },
-    {
-      "x": 7,
-      "y": 0
-    },
-    {
-      "x": 7,
-      "y": 1
-    },
-    {
       "x": 7,
       "y": 2
     },
@@ -284,26 +244,6 @@
       "y": 6
     },
     {
-      "x": 7,
-      "y": 7
-    },
-    {
-      "x": 7,
-      "y": 8
-    },
-    {
-      "x": 7,
-      "y": 9
-    },
-    {
-      "x": 7,
-      "y": 10
-    },
-    {
-      "x": 8,
-      "y": 2
-    },
-    {
       "x": 8,
       "y": 3
     },
@@ -314,114 +254,57 @@
     {
       "x": 8,
       "y": 5
-    },
-    {
-      "x": 8,
-      "y": 6
-    },
-    {
-      "x": 8,
-      "y": 7
-    },
-    {
-      "x": 8,
-      "y": 8
-    },
-    {
-      "x": 9,
-      "y": 2
-    },
-    {
-      "x": 9,
-      "y": 3
-    },
-    {
-      "x": 9,
-      "y": 4
-    },
-    {
-      "x": 9,
-      "y": 5
-    },
-    {
-      "x": 9,
-      "y": 6
-    },
-    {
-      "x": 9,
-      "y": 7
-    },
-    {
-      "x": 9,
-      "y": 8
-    },
-    {
-      "x": 10,
-      "y": 4
-    },
-    {
-      "x": 10,
-      "y": 5
-    },
-    {
-      "x": 10,
-      "y": 6
     }
   ],
   "initialTiles": [
     {
-      "x": 1,
-      "y": 6,
-      "color": 1
+      "x": 2,
+      "y": 2,
+      "color": 2
     },
     {
       "x": 1,
-      "y": 7,
+      "y": 3,
+      "color": 4
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "color": 5
+    },
+    {
+      "x": 0,
+      "y": 4,
       "color": 3
     },
     {
+      "x": 3,
+      "y": 4,
+      "color": 4
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "color": 5
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "color": 2
+    },
+    {
       "x": 1,
-      "y": 8,
-      "color": 1
-    },
-    {
-      "x": 2,
-      "y": 6,
+      "y": 5,
       "color": 2
     },
     {
       "x": 2,
-      "y": 7,
-      "color": 1
-    },
-    {
-      "x": 2,
-      "y": 8,
-      "color": 2
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "color": 2
-    },
-    {
-      "x": 3,
-      "y": 7,
+      "y": 5,
       "color": 1
     },
     {
       "x": 3,
-      "y": 8,
-      "color": 2
-    },
-    {
-      "x": 3,
-      "y": 9,
-      "color": 1
-    },
-    {
-      "x": 3,
-      "y": 10,
+      "y": 5,
       "color": 5
     },
     {
@@ -430,144 +313,94 @@
       "color": 2
     },
     {
-      "x": 4,
-      "y": 6,
-      "color": 3
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "color": 2
-    },
-    {
-      "x": 4,
-      "y": 8,
-      "color": 1
-    },
-    {
-      "x": 4,
-      "y": 9,
-      "color": 5
-    },
-    {
-      "x": 4,
-      "y": 10,
-      "color": 2
-    },
-    {
       "x": 5,
       "y": 5,
       "color": 1
     },
     {
-      "x": 5,
+      "x": 1,
+      "y": 6,
+      "color": 2
+    },
+    {
+      "x": 2,
       "y": 6,
       "color": 0
     },
     {
-      "x": 5,
-      "y": 7,
-      "color": 4
-    },
-    {
-      "x": 5,
-      "y": 8,
+      "x": 3,
+      "y": 6,
       "color": 2
     },
     {
-      "x": 5,
-      "y": 9,
-      "color": 2
-    },
-    {
-      "x": 5,
-      "y": 10,
+      "x": 4,
+      "y": 6,
       "color": 5
     },
     {
-      "x": 6,
-      "y": 5,
-      "color": 2
+      "x": 5,
+      "y": 6,
+      "color": 1
     },
     {
       "x": 6,
       "y": 6,
+      "color": 3
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "color": 2
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "color": 5
+    },
+    {
+      "x": 3,
+      "y": 7,
       "color": 0
     },
     {
-      "x": 6,
+      "x": 4,
       "y": 7,
       "color": 2
     },
     {
-      "x": 6,
-      "y": 8,
+      "x": 5,
+      "y": 7,
       "color": 3
     },
     {
       "x": 6,
-      "y": 9,
-      "color": 1
+      "y": 7,
+      "color": 3
     },
     {
-      "x": 6,
-      "y": 10,
+      "x": 2,
+      "y": 8,
+      "color": 2
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "color": 4
+    },
+    {
+      "x": 4,
+      "y": 8,
       "color": 0
     },
     {
-      "x": 7,
-      "y": 6,
-      "color": 2
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "color": 5
-    },
-    {
-      "x": 7,
-      "y": 8,
-      "color": 1
-    },
-    {
-      "x": 7,
-      "y": 9,
-      "color": 1
-    },
-    {
-      "x": 7,
-      "y": 10,
-      "color": 5
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "color": 3
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "color": 3
-    },
-    {
-      "x": 8,
+      "x": 5,
       "y": 8,
       "color": 4
     },
     {
-      "x": 9,
-      "y": 6,
-      "color": 4
-    },
-    {
-      "x": 9,
-      "y": 7,
-      "color": 4
-    },
-    {
-      "x": 9,
+      "x": 6,
       "y": 8,
-      "color": 2
+      "color": 4
     }
   ],
   "obstacles": [
@@ -577,7 +410,7 @@
       "layer": "body",
       "hp": 0,
       "x": 1,
-      "y": 5,
+      "y": 4,
       "art": "OB_PAIL_FULL",
       "motion": "falls"
     },
@@ -587,7 +420,7 @@
       "layer": "body",
       "hp": 0,
       "x": 2,
-      "y": 5,
+      "y": 4,
       "art": "OB_PAIL_FULL",
       "motion": "falls"
     },
@@ -596,43 +429,23 @@
       "family": "pail",
       "layer": "body",
       "hp": 0,
-      "x": 3,
-      "y": 5,
+      "x": 2,
+      "y": 3,
       "art": "OB_PAIL_FULL",
       "motion": "falls"
     },
     {
-      "instanceId": "C01_L041_moss_0_4",
+      "instanceId": "C01_L041_moss_3_1",
       "family": "moss",
       "layer": "body",
       "hp": 1,
-      "x": 0,
-      "y": 4,
+      "x": 2,
+      "y": 0,
       "art": "OB_MOSS_HP1",
       "motion": "anchored"
     },
     {
-      "instanceId": "C01_L041_moss_0_5",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 0,
-      "y": 5,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L041_moss_0_6",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 0,
-      "y": 6,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L041_moss_1_2",
+      "instanceId": "C01_L041_moss_3_2",
       "family": "moss",
       "layer": "body",
       "hp": 1,
@@ -642,11 +455,61 @@
       "motion": "anchored"
     },
     {
-      "instanceId": "C01_L041_moss_1_3",
+      "instanceId": "C01_L041_moss_0_4",
       "family": "moss",
       "layer": "body",
       "hp": 1,
-      "x": 1,
+      "x": 0,
+      "y": 3,
+      "art": "OB_MOSS_HP1",
+      "motion": "anchored"
+    },
+    {
+      "instanceId": "C01_L041_moss_2_3",
+      "family": "moss",
+      "layer": "body",
+      "hp": 1,
+      "x": 3,
+      "y": 0,
+      "art": "OB_MOSS_HP1",
+      "motion": "anchored"
+    },
+    {
+      "instanceId": "C01_L041_moss_3_3",
+      "family": "moss",
+      "layer": "body",
+      "hp": 1,
+      "x": 4,
+      "y": 0,
+      "art": "OB_MOSS_HP1",
+      "motion": "anchored"
+    },
+    {
+      "instanceId": "C01_L041_moss_2_4",
+      "family": "moss",
+      "layer": "body",
+      "hp": 1,
+      "x": 5,
+      "y": 0,
+      "art": "OB_MOSS_HP1",
+      "motion": "anchored"
+    },
+    {
+      "instanceId": "C01_L041_moss_5_4",
+      "family": "moss",
+      "layer": "body",
+      "hp": 1,
+      "x": 7,
+      "y": 2,
+      "art": "OB_MOSS_HP1",
+      "motion": "anchored"
+    },
+    {
+      "instanceId": "C01_L041_moss_0_6",
+      "family": "moss",
+      "layer": "body",
+      "hp": 1,
+      "x": 8,
       "y": 3,
       "art": "OB_MOSS_HP1",
       "motion": "anchored"
@@ -656,108 +519,8 @@
       "family": "moss",
       "layer": "body",
       "hp": 1,
-      "x": 1,
-      "y": 4,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L041_moss_2_2",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 2,
-      "y": 2,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L041_moss_2_3",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 2,
-      "y": 3,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L041_moss_2_4",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 2,
-      "y": 4,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L041_moss_3_1",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 3,
-      "y": 1,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L041_moss_3_2",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 3,
-      "y": 2,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L041_moss_3_3",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 3,
-      "y": 3,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L041_moss_3_4",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 3,
-      "y": 4,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L041_moss_4_3",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 4,
-      "y": 3,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L041_moss_4_4",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 4,
-      "y": 4,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L041_moss_5_4",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 5,
-      "y": 4,
+      "x": 6,
+      "y": 0,
       "art": "OB_MOSS_HP1",
       "motion": "anchored"
     },
@@ -766,18 +529,28 @@
       "family": "crate",
       "layer": "body",
       "hp": 2,
-      "x": 3,
-      "y": 0,
+      "x": 2,
+      "y": 1,
       "art": "OB_CRATE_HP2",
       "motion": "falls"
     },
     {
-      "instanceId": "C01_L041_crate_4_0",
+      "instanceId": "C01_L041_crate_5_0",
       "family": "crate",
       "layer": "body",
       "hp": 2,
       "x": 4,
-      "y": 0,
+      "y": 1,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L041_crate_6_0",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
+      "x": 5,
+      "y": 1,
       "art": "OB_CRATE_HP2",
       "motion": "falls"
     },
@@ -786,7 +559,27 @@
       "family": "crate",
       "layer": "body",
       "hp": 2,
+      "x": 3,
+      "y": 1,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L041_crate_5_1",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
       "x": 4,
+      "y": 2,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L041_crate_7_1",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
+      "x": 6,
       "y": 1,
       "art": "OB_CRATE_HP2",
       "motion": "falls"
@@ -796,68 +589,8 @@
       "family": "crate",
       "layer": "body",
       "hp": 2,
-      "x": 4,
+      "x": 3,
       "y": 2,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_5_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 5,
-      "y": 0,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_5_1",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 5,
-      "y": 1,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_5_2",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 5,
-      "y": 2,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_5_3",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 5,
-      "y": 3,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_6_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 6,
-      "y": 0,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_6_1",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 6,
-      "y": 1,
       "art": "OB_CRATE_HP2",
       "motion": "falls"
     },
@@ -866,17 +599,57 @@
       "family": "crate",
       "layer": "body",
       "hp": 2,
+      "x": 5,
+      "y": 2,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L041_crate_7_2",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
       "x": 6,
       "y": 2,
       "art": "OB_CRATE_HP2",
       "motion": "falls"
     },
     {
-      "instanceId": "C01_L041_crate_6_3",
+      "instanceId": "C01_L041_crate_9_2",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
+      "x": 7,
+      "y": 3,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L041_crate_5_3",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
+      "x": 4,
+      "y": 3,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L041_crate_7_3",
       "family": "crate",
       "layer": "body",
       "hp": 2,
       "x": 6,
+      "y": 3,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L041_crate_8_3",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
+      "x": 5,
       "y": 3,
       "art": "OB_CRATE_HP2",
       "motion": "falls"
@@ -886,49 +659,9 @@
       "family": "crate",
       "layer": "body",
       "hp": 1,
-      "x": 6,
+      "x": 5,
       "y": 4,
       "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_7_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 7,
-      "y": 0,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_7_1",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 7,
-      "y": 1,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_7_2",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 7,
-      "y": 2,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_7_3",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 7,
-      "y": 3,
-      "art": "OB_CRATE_HP2",
       "motion": "falls"
     },
     {
@@ -936,43 +669,23 @@
       "family": "crate",
       "layer": "body",
       "hp": 2,
+      "x": 6,
+      "y": 4,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L041_crate_9_4",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
       "x": 7,
       "y": 4,
       "art": "OB_CRATE_HP2",
       "motion": "falls"
     },
     {
-      "instanceId": "C01_L041_crate_7_5",
-      "family": "crate",
-      "layer": "body",
-      "hp": 1,
-      "x": 7,
-      "y": 5,
-      "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_8_2",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 8,
-      "y": 2,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_8_3",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 8,
-      "y": 3,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_8_4",
+      "instanceId": "C01_L041_crate_10_4",
       "family": "crate",
       "layer": "body",
       "hp": 2,
@@ -986,39 +699,9 @@
       "family": "crate",
       "layer": "body",
       "hp": 1,
-      "x": 8,
+      "x": 6,
       "y": 5,
       "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_9_2",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 9,
-      "y": 2,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_9_3",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 9,
-      "y": 3,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_9_4",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 9,
-      "y": 4,
-      "art": "OB_CRATE_HP2",
       "motion": "falls"
     },
     {
@@ -1026,29 +709,9 @@
       "family": "crate",
       "layer": "body",
       "hp": 1,
-      "x": 9,
+      "x": 7,
       "y": 5,
       "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_10_4",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 10,
-      "y": 4,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L041_crate_10_5",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 10,
-      "y": 5,
-      "art": "OB_CRATE_HP2",
       "motion": "falls"
     },
     {
@@ -1056,8 +719,8 @@
       "family": "crate",
       "layer": "body",
       "hp": 1,
-      "x": 10,
-      "y": 6,
+      "x": 8,
+      "y": 5,
       "art": "OB_CRATE_HP1",
       "motion": "falls"
     }
@@ -1075,11 +738,11 @@
   "spawnPoints": [
     {
       "x": 0,
-      "y": 6
+      "y": 5
     },
     {
       "x": 1,
-      "y": 8
+      "y": 6
     },
     {
       "x": 2,
@@ -1087,35 +750,27 @@
     },
     {
       "x": 3,
-      "y": 10
+      "y": 8
     },
     {
       "x": 4,
-      "y": 10
+      "y": 8
     },
     {
       "x": 5,
-      "y": 10
+      "y": 8
     },
     {
       "x": 6,
-      "y": 10
+      "y": 8
     },
     {
       "x": 7,
-      "y": 10
+      "y": 6
     },
     {
       "x": 8,
-      "y": 8
-    },
-    {
-      "x": 9,
-      "y": 8
-    },
-    {
-      "x": 10,
-      "y": 6
+      "y": 5
     }
   ],
   "gravity": "down_per_vertical_active_segment; fixed bodies block fall",
@@ -1128,18 +783,18 @@
     },
     {
       "x": 2,
-      "y": 2
+      "y": 0
     },
     {
-      "x": 3,
-      "y": 0
+      "x": 2,
+      "y": 2
     }
   ],
   "deliveryRoutes": [
     {
       "start": {
         "x": 1,
-        "y": 5
+        "y": 4
       },
       "exit": {
         "x": 1,
@@ -1157,17 +812,13 @@
         {
           "x": 1,
           "y": 4
-        },
-        {
-          "x": 1,
-          "y": 5
         }
       ]
     },
     {
       "start": {
         "x": 2,
-        "y": 5
+        "y": 4
       },
       "exit": {
         "x": 2,
@@ -1185,46 +836,34 @@
         {
           "x": 2,
           "y": 4
-        },
-        {
-          "x": 2,
-          "y": 5
         }
       ]
     },
     {
       "start": {
-        "x": 3,
-        "y": 5
+        "x": 2,
+        "y": 3
       },
       "exit": {
-        "x": 3,
+        "x": 2,
         "y": 0
       },
       "cells": [
         {
-          "x": 3,
+          "x": 2,
           "y": 0
         },
         {
-          "x": 3,
+          "x": 2,
           "y": 1
         },
         {
-          "x": 3,
+          "x": 2,
           "y": 2
         },
         {
-          "x": 3,
+          "x": 2,
           "y": 3
-        },
-        {
-          "x": 3,
-          "y": 4
-        },
-        {
-          "x": 3,
-          "y": 5
         }
       ]
     }
@@ -1258,12 +897,12 @@
     {
       "type": "clear_obstacle",
       "family": "crate",
-      "count": 30
+      "count": 20
     },
     {
       "type": "clear_obstacle",
       "family": "moss",
-      "count": 16
+      "count": 9
     },
     {
       "type": "deliver",
@@ -1271,261 +910,19 @@
       "count": 3
     }
   ],
-  "formations": [
-    {
-      "layer": "body",
-      "cells": [
-        {
-          "x": 0,
-          "y": 4
-        },
-        {
-          "x": 0,
-          "y": 5
-        },
-        {
-          "x": 0,
-          "y": 6
-        },
-        {
-          "x": 1,
-          "y": 2
-        },
-        {
-          "x": 1,
-          "y": 3
-        },
-        {
-          "x": 1,
-          "y": 4
-        },
-        {
-          "x": 1,
-          "y": 5
-        },
-        {
-          "x": 2,
-          "y": 2
-        },
-        {
-          "x": 2,
-          "y": 3
-        },
-        {
-          "x": 2,
-          "y": 4
-        },
-        {
-          "x": 2,
-          "y": 5
-        },
-        {
-          "x": 3,
-          "y": 0
-        },
-        {
-          "x": 3,
-          "y": 1
-        },
-        {
-          "x": 3,
-          "y": 2
-        },
-        {
-          "x": 3,
-          "y": 3
-        },
-        {
-          "x": 3,
-          "y": 4
-        },
-        {
-          "x": 3,
-          "y": 5
-        },
-        {
-          "x": 4,
-          "y": 0
-        },
-        {
-          "x": 4,
-          "y": 1
-        },
-        {
-          "x": 4,
-          "y": 2
-        },
-        {
-          "x": 4,
-          "y": 3
-        },
-        {
-          "x": 4,
-          "y": 4
-        },
-        {
-          "x": 5,
-          "y": 0
-        },
-        {
-          "x": 5,
-          "y": 1
-        },
-        {
-          "x": 5,
-          "y": 2
-        },
-        {
-          "x": 5,
-          "y": 3
-        },
-        {
-          "x": 5,
-          "y": 4
-        },
-        {
-          "x": 6,
-          "y": 0
-        },
-        {
-          "x": 6,
-          "y": 1
-        },
-        {
-          "x": 6,
-          "y": 2
-        },
-        {
-          "x": 6,
-          "y": 3
-        },
-        {
-          "x": 6,
-          "y": 4
-        },
-        {
-          "x": 7,
-          "y": 0
-        },
-        {
-          "x": 7,
-          "y": 1
-        },
-        {
-          "x": 7,
-          "y": 2
-        },
-        {
-          "x": 7,
-          "y": 3
-        },
-        {
-          "x": 7,
-          "y": 4
-        },
-        {
-          "x": 7,
-          "y": 5
-        },
-        {
-          "x": 8,
-          "y": 2
-        },
-        {
-          "x": 8,
-          "y": 3
-        },
-        {
-          "x": 8,
-          "y": 4
-        },
-        {
-          "x": 8,
-          "y": 5
-        },
-        {
-          "x": 9,
-          "y": 2
-        },
-        {
-          "x": 9,
-          "y": 3
-        },
-        {
-          "x": 9,
-          "y": 4
-        },
-        {
-          "x": 9,
-          "y": 5
-        },
-        {
-          "x": 10,
-          "y": 4
-        },
-        {
-          "x": 10,
-          "y": 5
-        },
-        {
-          "x": 10,
-          "y": 6
-        }
-      ]
-    }
-  ],
+  "formations": [],
   "metrics": {
-    "activeCells": 89,
-    "bodyCells": 49,
-    "underlayCells": 0,
-    "overlayCells": 0,
-    "occupiedObstacleCells": 49,
-    "coveragePercent": 55.1,
-    "coverageCapPercent": 56,
-    "targetTypes": 3,
-    "damageUnits": 71,
-    "minimumDamageUnitsPerMove": 1.77,
-    "counts": {
-      "pail": 3,
-      "moss": 16,
-      "crate": 30
-    }
+    "status": "DRAFT_RECALCULATION_REQUIRED",
+    "activeCells": 61,
+    "occupiedObstacleCells": 32,
+    "coveragePercent": 52.46,
+    "coverageCapPercent": 56.0
   },
   "validation": {
-    "noInitialMatches": true,
-    "legalOpeningSwaps": 17,
-    "frontierSwaps": 4,
-    "waterGateOpeningSwaps": 0,
-    "powerUpCreationOpeningSwaps": 1,
-    "exampleFrontierSwap": [
-      [
-        1,
-        7
-      ],
-      [
-        2,
-        7
-      ]
-    ],
-    "exampleWaterSwap": null,
-    "examplePowerUpSwap": [
-      [
-        4,
-        7
-      ],
-      [
-        4,
-        8
-      ]
-    ],
-    "seedAttempts": 1,
-    "fullSolvability": "NOT_TESTED",
-    "difficultyParity": "NOT_VERIFIED"
+    "status": "DRAFT_NOT_VALIDATED"
   },
   "balancePass": {
-    "baselineRuns": 5,
-    "scope": "Agent diagnostic tuning, not production balance",
-    "preserved": "Board mask, obstacle positions/families/counts, goal types and art",
-    "reason": "Reduce repeated layer bottleneck / allow more planning moves"
+    "status": "DRAFT_NOT_VALIDATED",
+    "scope": "Single bottom fixed obstacle per segment; provisional count rebalance, not playtest approval"
   }
 }

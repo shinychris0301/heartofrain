@@ -1,18 +1,22 @@
 {
   "schemaVersion": 5,
-  "revision": "M49 R1 / Chapter 1 obstacle progression",
+  "revision": "DRAFT Review228 nine-column layout; not approved for release",
   "id": "C01_L044",
   "chapter": 1,
   "levelInChapter": 44,
   "globalLevel": 44,
   "name": "Western Retaining Wall",
   "storyBeat": "Restore the well",
-  "columns": 11,
-  "rows": 11,
+  "columns": 9,
+  "rows": 9,
   "coordinateSystem": "bottom_left_y_up",
   "activeCells": [
     {
       "x": 0,
+      "y": 3
+    },
+    {
+      "x": 0,
       "y": 4
     },
     {
@@ -24,14 +28,6 @@
       "y": 6
     },
     {
-      "x": 0,
-      "y": 7
-    },
-    {
-      "x": 0,
-      "y": 8
-    },
-    {
       "x": 1,
       "y": 0
     },
@@ -66,14 +62,6 @@
     {
       "x": 1,
       "y": 8
-    },
-    {
-      "x": 1,
-      "y": 9
-    },
-    {
-      "x": 1,
-      "y": 10
     },
     {
       "x": 2,
@@ -112,14 +100,6 @@
       "y": 8
     },
     {
-      "x": 2,
-      "y": 9
-    },
-    {
-      "x": 2,
-      "y": 10
-    },
-    {
       "x": 3,
       "y": 0
     },
@@ -154,14 +134,6 @@
     {
       "x": 3,
       "y": 8
-    },
-    {
-      "x": 3,
-      "y": 9
-    },
-    {
-      "x": 3,
-      "y": 10
     },
     {
       "x": 4,
@@ -200,14 +172,6 @@
       "y": 8
     },
     {
-      "x": 4,
-      "y": 9
-    },
-    {
-      "x": 4,
-      "y": 10
-    },
-    {
       "x": 5,
       "y": 0
     },
@@ -242,14 +206,6 @@
     {
       "x": 5,
       "y": 8
-    },
-    {
-      "x": 5,
-      "y": 9
-    },
-    {
-      "x": 5,
-      "y": 10
     },
     {
       "x": 6,
@@ -288,14 +244,6 @@
       "y": 8
     },
     {
-      "x": 6,
-      "y": 9
-    },
-    {
-      "x": 6,
-      "y": 10
-    },
-    {
       "x": 7,
       "y": 0
     },
@@ -332,26 +280,6 @@
       "y": 8
     },
     {
-      "x": 7,
-      "y": 9
-    },
-    {
-      "x": 7,
-      "y": 10
-    },
-    {
-      "x": 8,
-      "y": 0
-    },
-    {
-      "x": 8,
-      "y": 1
-    },
-    {
-      "x": 8,
-      "y": 2
-    },
-    {
       "x": 8,
       "y": 3
     },
@@ -366,91 +294,146 @@
     {
       "x": 8,
       "y": 6
-    },
-    {
-      "x": 8,
-      "y": 7
-    },
-    {
-      "x": 8,
-      "y": 8
-    },
-    {
-      "x": 8,
-      "y": 9
-    },
-    {
-      "x": 8,
-      "y": 10
-    },
-    {
-      "x": 9,
-      "y": 0
-    },
-    {
-      "x": 9,
-      "y": 1
-    },
-    {
-      "x": 9,
-      "y": 2
-    },
-    {
-      "x": 9,
-      "y": 3
-    },
-    {
-      "x": 9,
-      "y": 4
-    },
-    {
-      "x": 9,
-      "y": 5
-    },
-    {
-      "x": 9,
-      "y": 6
-    },
-    {
-      "x": 9,
-      "y": 7
-    },
-    {
-      "x": 9,
-      "y": 8
-    },
-    {
-      "x": 9,
-      "y": 9
-    },
-    {
-      "x": 9,
-      "y": 10
-    },
-    {
-      "x": 10,
-      "y": 4
-    },
-    {
-      "x": 10,
-      "y": 5
-    },
-    {
-      "x": 10,
-      "y": 6
-    },
-    {
-      "x": 10,
-      "y": 7
-    },
-    {
-      "x": 10,
-      "y": 8
     }
   ],
   "initialTiles": [
     {
+      "x": 1,
+      "y": 1,
+      "color": 1
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "color": 0
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "color": 0
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "color": 5
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "color": 3
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "color": 3
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "color": 2
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "color": 2
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "color": 3
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "color": 1
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "color": 1
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "color": 4
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "color": 5
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "color": 0
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "color": 3
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "color": 0
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "color": 2
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "color": 1
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "color": 1
+    },
+    {
       "x": 0,
+      "y": 4,
+      "color": 2
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "color": 4
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "color": 5
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "color": 1
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "color": 1
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "color": 4
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "color": 0
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "color": 0
+    },
+    {
+      "x": 8,
       "y": 4,
       "color": 2
     },
@@ -460,332 +443,82 @@
       "color": 4
     },
     {
-      "x": 0,
-      "y": 6,
+      "x": 1,
+      "y": 5,
+      "color": 1
+    },
+    {
+      "x": 2,
+      "y": 5,
       "color": 5
     },
     {
+      "x": 3,
+      "y": 5,
+      "color": 1
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "color": 2
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "color": 1
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "color": 0
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "color": 2
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "color": 0
+    },
+    {
       "x": 0,
+      "y": 6,
+      "color": 4
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "color": 0
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "color": 4
+    },
+    {
+      "x": 1,
       "y": 7,
       "color": 4
     },
     {
-      "x": 0,
+      "x": 5,
+      "y": 7,
+      "color": 3
+    },
+    {
+      "x": 4,
       "y": 8,
-      "color": 3
-    },
-    {
-      "x": 1,
-      "y": 0,
-      "color": 0
-    },
-    {
-      "x": 1,
-      "y": 1,
-      "color": 3
-    },
-    {
-      "x": 1,
-      "y": 2,
       "color": 1
-    },
-    {
-      "x": 1,
-      "y": 3,
-      "color": 4
-    },
-    {
-      "x": 1,
-      "y": 4,
-      "color": 5
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "color": 0
-    },
-    {
-      "x": 1,
-      "y": 6,
-      "color": 1
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "color": 1
-    },
-    {
-      "x": 2,
-      "y": 0,
-      "color": 0
-    },
-    {
-      "x": 2,
-      "y": 1,
-      "color": 5
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "color": 4
-    },
-    {
-      "x": 2,
-      "y": 5,
-      "color": 3
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "color": 2
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "color": 5
-    },
-    {
-      "x": 3,
-      "y": 0,
-      "color": 4
-    },
-    {
-      "x": 3,
-      "y": 1,
-      "color": 2
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "color": 4
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "color": 4
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "color": 5
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "color": 5
-    },
-    {
-      "x": 4,
-      "y": 0,
-      "color": 4
-    },
-    {
-      "x": 4,
-      "y": 1,
-      "color": 0
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "color": 3
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "color": 2
-    },
-    {
-      "x": 5,
-      "y": 0,
-      "color": 0
-    },
-    {
-      "x": 5,
-      "y": 1,
-      "color": 4
-    },
-    {
-      "x": 5,
-      "y": 2,
-      "color": 0
-    },
-    {
-      "x": 5,
-      "y": 3,
-      "color": 0
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "color": 4
-    },
-    {
-      "x": 5,
-      "y": 7,
-      "color": 2
-    },
-    {
-      "x": 6,
-      "y": 0,
-      "color": 0
-    },
-    {
-      "x": 6,
-      "y": 1,
-      "color": 0
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "color": 5
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "color": 5
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "color": 1
-    },
-    {
-      "x": 6,
-      "y": 7,
-      "color": 3
-    },
-    {
-      "x": 7,
-      "y": 0,
-      "color": 3
-    },
-    {
-      "x": 7,
-      "y": 1,
-      "color": 1
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "color": 0
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "color": 3
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "color": 5
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "color": 0
-    },
-    {
-      "x": 8,
-      "y": 0,
-      "color": 3
-    },
-    {
-      "x": 8,
-      "y": 1,
-      "color": 0
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "color": 3
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "color": 4
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "color": 4
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "color": 5
-    },
-    {
-      "x": 9,
-      "y": 0,
-      "color": 4
-    },
-    {
-      "x": 9,
-      "y": 1,
-      "color": 2
-    },
-    {
-      "x": 9,
-      "y": 2,
-      "color": 3
-    },
-    {
-      "x": 9,
-      "y": 3,
-      "color": 4
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 9,
-      "y": 5,
-      "color": 1
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "color": 1
-    },
-    {
-      "x": 9,
-      "y": 7,
-      "color": 3
-    },
-    {
-      "x": 10,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 10,
-      "y": 5,
-      "color": 5
-    },
-    {
-      "x": 10,
-      "y": 6,
-      "color": 0
-    },
-    {
-      "x": 10,
-      "y": 7,
-      "color": 1
-    },
-    {
-      "x": 10,
-      "y": 8,
-      "color": 0
     }
   ],
   "obstacles": [
     {
       "instanceId": "C01_L044_cabinet_4_5",
       "family": "cabinet",
-      "x": 4,
-      "y": 5,
+      "x": 3,
+      "y": 0,
       "hp": 5,
       "motion": "anchored",
       "footprint": {
@@ -794,334 +527,10 @@
       }
     },
     {
-      "instanceId": "C01_L044_crate_1_8",
-      "family": "crate",
-      "x": 1,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_2_8",
-      "family": "crate",
-      "x": 2,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_3_8",
-      "family": "crate",
-      "x": 3,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_4_8",
-      "family": "crate",
-      "x": 4,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_5_8",
-      "family": "crate",
-      "x": 5,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_6_8",
-      "family": "crate",
-      "x": 6,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_7_8",
-      "family": "crate",
-      "x": 7,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_8_8",
-      "family": "crate",
-      "x": 8,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_9_8",
-      "family": "crate",
-      "x": 9,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_1_9",
-      "family": "crate",
-      "x": 1,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_2_9",
-      "family": "crate",
-      "x": 2,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_3_9",
-      "family": "crate",
-      "x": 3,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_4_9",
-      "family": "crate",
-      "x": 4,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_5_9",
-      "family": "crate",
-      "x": 5,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_6_9",
-      "family": "crate",
-      "x": 6,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_7_9",
-      "family": "crate",
-      "x": 7,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_8_9",
-      "family": "crate",
-      "x": 8,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_9_9",
-      "family": "crate",
-      "x": 9,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_1_10",
-      "family": "crate",
-      "x": 1,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_2_10",
-      "family": "crate",
-      "x": 2,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_3_10",
-      "family": "crate",
-      "x": 3,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_4_10",
-      "family": "crate",
-      "x": 4,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_5_10",
-      "family": "crate",
-      "x": 5,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_6_10",
-      "family": "crate",
-      "x": 6,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_7_10",
-      "family": "crate",
-      "x": 7,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_8_10",
-      "family": "crate",
-      "x": 8,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_crate_9_10",
-      "family": "crate",
-      "x": 9,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_moss_2_2",
+      "instanceId": "C01_L044_moss_4_3",
       "family": "moss",
       "x": 2,
-      "y": 2,
+      "y": 0,
       "hp": 2,
       "motion": "anchored",
       "footprint": {
@@ -1130,22 +539,10 @@
       }
     },
     {
-      "instanceId": "C01_L044_moss_3_2",
+      "instanceId": "C01_L044_moss_6_3",
       "family": "moss",
-      "x": 3,
-      "y": 2,
-      "hp": 2,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_moss_4_2",
-      "family": "moss",
-      "x": 4,
-      "y": 2,
+      "x": 5,
+      "y": 0,
       "hp": 2,
       "motion": "anchored",
       "footprint": {
@@ -1156,7 +553,7 @@
     {
       "instanceId": "C01_L044_moss_2_3",
       "family": "moss",
-      "x": 2,
+      "x": 0,
       "y": 3,
       "hp": 2,
       "motion": "anchored",
@@ -1166,22 +563,10 @@
       }
     },
     {
-      "instanceId": "C01_L044_moss_3_3",
+      "instanceId": "C01_L044_moss_4_2",
       "family": "moss",
-      "x": 3,
-      "y": 3,
-      "hp": 2,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_moss_4_3",
-      "family": "moss",
-      "x": 4,
-      "y": 3,
+      "x": 1,
+      "y": 0,
       "hp": 2,
       "motion": "anchored",
       "footprint": {
@@ -1193,19 +578,7 @@
       "instanceId": "C01_L044_moss_6_2",
       "family": "moss",
       "x": 6,
-      "y": 2,
-      "hp": 2,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_moss_7_2",
-      "family": "moss",
-      "x": 7,
-      "y": 2,
+      "y": 0,
       "hp": 2,
       "motion": "anchored",
       "footprint": {
@@ -1216,32 +589,8 @@
     {
       "instanceId": "C01_L044_moss_8_2",
       "family": "moss",
-      "x": 8,
-      "y": 2,
-      "hp": 2,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_moss_6_3",
-      "family": "moss",
-      "x": 6,
-      "y": 3,
-      "hp": 2,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L044_moss_7_3",
-      "family": "moss",
       "x": 7,
-      "y": 3,
+      "y": 0,
       "hp": 2,
       "motion": "anchored",
       "footprint": {
@@ -1256,6 +605,210 @@
       "y": 3,
       "hp": 2,
       "motion": "anchored",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_1_8",
+      "family": "crate",
+      "x": 1,
+      "y": 6,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_3_8",
+      "family": "crate",
+      "x": 2,
+      "y": 6,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_4_8",
+      "family": "crate",
+      "x": 3,
+      "y": 6,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_6_8",
+      "family": "crate",
+      "x": 5,
+      "y": 6,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_8_8",
+      "family": "crate",
+      "x": 6,
+      "y": 6,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_9_8",
+      "family": "crate",
+      "x": 7,
+      "y": 6,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_2_9",
+      "family": "crate",
+      "x": 2,
+      "y": 7,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_3_9",
+      "family": "crate",
+      "x": 2,
+      "y": 8,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_5_9",
+      "family": "crate",
+      "x": 4,
+      "y": 7,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_7_9",
+      "family": "crate",
+      "x": 6,
+      "y": 7,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_8_9",
+      "family": "crate",
+      "x": 7,
+      "y": 7,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_1_10",
+      "family": "crate",
+      "x": 1,
+      "y": 8,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_2_10",
+      "family": "crate",
+      "x": 3,
+      "y": 8,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_4_10",
+      "family": "crate",
+      "x": 3,
+      "y": 7,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_6_10",
+      "family": "crate",
+      "x": 5,
+      "y": 8,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_7_10",
+      "family": "crate",
+      "x": 6,
+      "y": 8,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L044_crate_9_10",
+      "family": "crate",
+      "x": 7,
+      "y": 8,
+      "hp": 2,
+      "motion": "falling",
       "footprint": {
         "width": 1,
         "height": 1
@@ -1275,47 +828,39 @@
   "spawnPoints": [
     {
       "x": 0,
-      "y": 8
+      "y": 6
     },
     {
       "x": 1,
-      "y": 10
+      "y": 8
     },
     {
       "x": 2,
-      "y": 10
+      "y": 8
     },
     {
       "x": 3,
-      "y": 10
+      "y": 8
     },
     {
       "x": 4,
-      "y": 10
+      "y": 8
     },
     {
       "x": 5,
-      "y": 10
+      "y": 8
     },
     {
       "x": 6,
-      "y": 10
+      "y": 8
     },
     {
       "x": 7,
-      "y": 10
+      "y": 8
     },
     {
       "x": 8,
-      "y": 10
-    },
-    {
-      "x": 9,
-      "y": 10
-    },
-    {
-      "x": 10,
-      "y": 8
+      "y": 6
     }
   ],
   "gravity": "down_per_vertical_active_segment; fixed bodies block fall",
@@ -1327,7 +872,8 @@
   "mossRegrowth": {
     "enabled": true,
     "undamagedMoves": 2,
-    "maxNewClumps": 3
+    "maxNewClumps": 3,
+    "safeSegmentBottom": true
   },
   "movesProposal": 38,
   "difficultyIntent": "Standard",
@@ -1346,7 +892,7 @@
     {
       "type": "clear_obstacle",
       "family": "crate",
-      "count": 27
+      "count": 17
     },
     {
       "type": "collect_rainlight",
@@ -1356,217 +902,28 @@
     {
       "type": "clear_obstacle",
       "family": "moss",
-      "count": 12
+      "count": 7
     }
   ],
-  "formations": [
-    {
-      "family": "crate",
-      "anchors": [
-        {
-          "x": 1,
-          "y": 8
-        },
-        {
-          "x": 2,
-          "y": 8
-        },
-        {
-          "x": 3,
-          "y": 8
-        },
-        {
-          "x": 4,
-          "y": 8
-        },
-        {
-          "x": 5,
-          "y": 8
-        },
-        {
-          "x": 6,
-          "y": 8
-        },
-        {
-          "x": 7,
-          "y": 8
-        },
-        {
-          "x": 8,
-          "y": 8
-        },
-        {
-          "x": 9,
-          "y": 8
-        },
-        {
-          "x": 1,
-          "y": 9
-        },
-        {
-          "x": 2,
-          "y": 9
-        },
-        {
-          "x": 3,
-          "y": 9
-        },
-        {
-          "x": 4,
-          "y": 9
-        },
-        {
-          "x": 5,
-          "y": 9
-        },
-        {
-          "x": 6,
-          "y": 9
-        },
-        {
-          "x": 7,
-          "y": 9
-        },
-        {
-          "x": 8,
-          "y": 9
-        },
-        {
-          "x": 9,
-          "y": 9
-        },
-        {
-          "x": 1,
-          "y": 10
-        },
-        {
-          "x": 2,
-          "y": 10
-        },
-        {
-          "x": 3,
-          "y": 10
-        },
-        {
-          "x": 4,
-          "y": 10
-        },
-        {
-          "x": 5,
-          "y": 10
-        },
-        {
-          "x": 6,
-          "y": 10
-        },
-        {
-          "x": 7,
-          "y": 10
-        },
-        {
-          "x": 8,
-          "y": 10
-        },
-        {
-          "x": 9,
-          "y": 10
-        }
-      ]
-    },
-    {
-      "family": "cabinet",
-      "anchors": [
-        {
-          "x": 4,
-          "y": 5
-        }
-      ]
-    },
-    {
-      "family": "moss",
-      "anchors": [
-        {
-          "x": 2,
-          "y": 2
-        },
-        {
-          "x": 3,
-          "y": 2
-        },
-        {
-          "x": 4,
-          "y": 2
-        },
-        {
-          "x": 2,
-          "y": 3
-        },
-        {
-          "x": 3,
-          "y": 3
-        },
-        {
-          "x": 4,
-          "y": 3
-        },
-        {
-          "x": 6,
-          "y": 2
-        },
-        {
-          "x": 7,
-          "y": 2
-        },
-        {
-          "x": 8,
-          "y": 2
-        },
-        {
-          "x": 6,
-          "y": 3
-        },
-        {
-          "x": 7,
-          "y": 3
-        },
-        {
-          "x": 8,
-          "y": 3
-        }
-      ]
-    }
-  ],
+  "formations": [],
   "metrics": {
-    "activeCells": 109,
-    "occupiedObstacleCells": 43,
-    "logicalObstacles": 40,
-    "coveragePercent": 39.4,
-    "targetTypes": 3,
-    "damageUnits": 83,
-    "goalUnits": 43
+    "status": "DRAFT_RECALCULATION_REQUIRED",
+    "activeCells": 71,
+    "occupiedObstacleCells": 28,
+    "coveragePercent": 39.44,
+    "coverageCapPercent": 42.0
   },
   "validation": {
-    "noInitialMatches": true,
-    "legalOpeningSwaps": 9,
-    "frontierSwaps": 8,
-    "exampleFrontierSwap": [
-      [
-        1,
-        3
-      ],
-      [
-        1,
-        4
-      ]
-    ],
-    "introductionOpeningSwap": null,
-    "fullSolvability": "NOT_YET_PLAYTESTED",
-    "difficultyParity": "NOT_VERIFIED"
+    "status": "DRAFT_NOT_VALIDATED"
   },
   "introductionTitle": "",
   "introductionInstruction": "",
   "integrationNotes": [
     "Board mask, dimensions, approved sprite art and palette are preserved.",
     "Move budgets are proposals; natural-play balance requires playtesting."
-  ]
+  ],
+  "balancePass": {
+    "status": "DRAFT_NOT_VALIDATED",
+    "scope": "Single bottom fixed obstacle per segment; provisional count rebalance, not playtest approval"
+  }
 }

@@ -3,11 +3,12 @@ using UnityEngine;
 using UnityEngine.UI;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.Localization;
+using HeartOfTheRain.Branding.Fonts;
 
 namespace HeartOfTheRain.App.GameplayLoading {
     // Presentation only. Reservations, starting items and failures belong to HomeLevelFlow/profile services.
     public sealed class GameplayLoadingPage:MonoBehaviour {
-        public HomePage home;public Font font;public GameplayLoadingAssets art;
+        public HomePage home;public Font font;public OptionFFontRoles fontRoles;public GameplayLoadingAssets art;
         public Action RetryRequested,BackRequested;
         Canvas canvas;CanvasGroup group;RectTransform safe,diagram;Text title,status,detail;Image pattern;
         readonly Text[] dots=new Text[3];Button retry,back;Vector2Int size;Rect safeArea;float scale;int locale=-1;
@@ -73,12 +74,12 @@ namespace HeartOfTheRain.App.GameplayLoading {
             if(wide){dw=Mathf.Min(300,w*.44f,(h-30)*1.5f);dh=dw*2/3;tw=Mathf.Min(360,w-dw-54);dx=(w-dw-24-tw)/2;tx=dx+dw+24;ty=(h-(failed?298:148))/2;fy=ty+96;dy=(h-dh)/2;}
             bool showTip=tip!=""&&art&&art.Find(tip=="rain"?"Rain_Seeker_Original":"Rainbow_Orb_Original");
             if(failed&&!wide){float available=fy-16-dy;dw=Mathf.Min(dw,Mathf.Max(0,available)*1.5f);dh=dw*2/3;dx=(w-dw)/2;if(dh<120)showTip=false;}
-            title.gameObject.SetActive(showTip);diagram.gameObject.SetActive(showTip);title.text=GameplayLoadingText.T(tip);title.resizeTextMaxSize=wide?34:Mathf.Min(40,Mathf.FloorToInt(w*.104f));Place(title.rectTransform,tx,ty,tw,wide?76:84);
+            title.gameObject.SetActive(showTip);diagram.gameObject.SetActive(showTip);title.text=GameplayLoadingText.T(tip);AssignFont(title);title.resizeTextMaxSize=wide?34:Mathf.Min(40,Mathf.FloorToInt(w*.104f));Place(title.rectTransform,tx,ty,tw,wide?76:84);
             Place(diagram,dx,dy,360,240);diagram.localScale=Vector3.one*(dw/360);BuildDiagram();
-            string label=GameplayLoadingText.T(failed?"error":"loading");status.text=label;status.resizeTextMaxSize=failed?22:26;
+            string label=GameplayLoadingText.T(failed?"error":"loading");status.text=label;AssignFont(status);status.resizeTextMaxSize=failed?22:26;
             float sw=Mathf.Min(tw-(failed?0:30),status.preferredWidth+4);float sx=tx+(tw-sw-(failed?0:26))/2;Place(status.rectTransform,sx,fy,sw,42);
             for(int i=0;i<3;i++){dots[i].gameObject.SetActive(!failed);Place(dots[i].rectTransform,sx+sw+i*8,fy,8,42);}
-            detail.text=GameplayLoadingText.T("detail");detail.gameObject.SetActive(failed);Place(detail.rectTransform,tx,fy+42,tw,32);
+            detail.text=GameplayLoadingText.T("detail");AssignFont(detail);detail.gameObject.SetActive(failed);Place(detail.rectTransform,tx,fy+42,tw,32);
             retry.gameObject.SetActive(failed);back.gameObject.SetActive(failed);float bw=Mathf.Min(280,tw);Place(retry.GetComponent<RectTransform>(),tx+(tw-bw)/2,fy+82,bw,48);Place(back.GetComponent<RectTransform>(),tx+(tw-bw)/2,fy+139,bw,48);
             SetButton(retry,GameplayLoadingText.T("retry"));SetButton(back,GameplayLoadingText.T("back"));
             // Fixed decorative dots are excluded from announcements; no percentage is invented.
@@ -94,9 +95,10 @@ namespace HeartOfTheRain.App.GameplayLoading {
         }
         void Art(string name,string key,float x,float y,float w,float h,bool sliced=false){var im=CreateImage(name,diagram,key);Place(im.rectTransform,x,y,w,h);im.type=sliced?Image.Type.Sliced:Image.Type.Simple;im.pixelsPerUnitMultiplier=1;im.preserveAspect=!sliced;im.raycastTarget=false;}
         Image CreateImage(string name,Transform parent,string key){var rt=Rect(name,parent);var im=rt.gameObject.AddComponent<Image>();im.sprite=art?art.Find(key):null;im.raycastTarget=false;if(!im.sprite)im.color=Color.clear;return im;}
-        Text Label(string name,Transform parent,int fontSize){var rt=Rect(name,parent);var t=rt.gameObject.AddComponent<Text>();t.font=font;t.fontSize=fontSize;t.alignment=TextAnchor.MiddleCenter;t.color=new Color(1,.953f,.851f);t.raycastTarget=false;t.supportRichText=false;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Truncate;return t;}
+        void AssignFont(Text t){var candidate=fontRoles?fontRoles.GameplayLoading(t.name):null;if(candidate)foreach(char c in t.text)if(!char.IsControl(c)&&!candidate.HasCharacter(c)){candidate=null;break;}t.font=candidate?candidate:font;}
+        Text Label(string name,Transform parent,int fontSize){var rt=Rect(name,parent);var t=rt.gameObject.AddComponent<Text>();AssignFont(t);t.fontSize=fontSize;t.alignment=TextAnchor.MiddleCenter;t.color=new Color(1,.953f,.851f);t.raycastTarget=false;t.supportRichText=false;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Truncate;return t;}
         Button Button(string name,Transform parent,string key,Action action){var im=CreateImage(name,parent,key);im.type=Image.Type.Sliced;im.pixelsPerUnitMultiplier=1;im.raycastTarget=true;var b=im.gameObject.AddComponent<Button>();b.targetGraphic=im;b.onClick.AddListener(()=>action());var text=Label("Label",im.transform,16);Stretch(text.rectTransform);im.gameObject.AddComponent<HomeControlLabel>();return b;}
-        static void SetButton(Button b,string label){b.GetComponentInChildren<Text>().text=label;var a=b.GetComponent<HomeControlLabel>();a.label=label;a.action=b.name;}
+        void SetButton(Button b,string label){var t=b.GetComponentInChildren<Text>();t.text=label;AssignFont(t);var a=b.GetComponent<HomeControlLabel>();a.label=label;a.action=b.name;}
         static RectTransform Rect(string name,Transform parent){var go=new GameObject(name,typeof(RectTransform));go.transform.SetParent(parent,false);return (RectTransform)go.transform;}
         static void Stretch(RectTransform r){r.anchorMin=Vector2.zero;r.anchorMax=Vector2.one;r.offsetMin=r.offsetMax=Vector2.zero;}
         static void Place(RectTransform r,float x,float y,float w,float h){r.anchorMin=r.anchorMax=r.pivot=new Vector2(0,1);r.anchoredPosition=new Vector2(x,-y);r.sizeDelta=new Vector2(w,h);}

@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace HeartOfTheRain.App.OnlineIdentity {
     [Serializable] public sealed class VkSigninStatus102 {
-        public string playerId,provider,phase,flowId,requestId,authorizeUrl,targetPlayerId;
+        public string playerId,provider,phase,flowId,requestId,authorizeUrl,targetPlayerId,authMode,authState,codeChallenge;
         public bool available,requiresConfirmation;
         public long expiresAt,serverUtc;
         public bool Pending=>phase=="Pending"||phase=="Exchanging";

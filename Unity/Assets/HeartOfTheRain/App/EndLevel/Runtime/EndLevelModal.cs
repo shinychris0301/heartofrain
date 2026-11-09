@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.PreLevel;
+using HeartOfTheRain.Branding.Fonts;
 namespace HeartOfTheRain.App.EndLevel
 {
     public sealed class EndLevelModal:MonoBehaviour
@@ -81,6 +82,11 @@ namespace HeartOfTheRain.App.EndLevel
                     im.type=e.sliced?Image.Type.Sliced:Image.Type.Simple;im.preserveAspect=e.preserveAspect;SpriteFit.Center(im);im.pixelsPerUnitMultiplier=e.sliced?4:1;
                 }
             }
+            // This is the live Settings > End Level confirmation, separate
+            // from the out-of-moves confirmation owned by NoMovesPage.
+            OutlinedUiText.ApplyActionLabels(nodes);
+            OutlinedUiText.ApplyNamedModal(nodes,"title");
+            OutlinedUiText.ApplyNamedSoftAction(nodes,"keep-text","exit-text");
             // Art and labels deliberately stay siblings so they can share exported geometry.
             foreach(var e in frame.elements)if(!string.IsNullOrEmpty(e.action))
             {

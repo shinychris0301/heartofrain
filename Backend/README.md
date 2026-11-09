@@ -99,12 +99,11 @@ VK sign-in/restoration flow described above; recovery codes remain available as
 an independent path. No live provider configuration is supplied. See
 `Release/RuStore/VK_ID_SETUP.txt` for registration and HTTPS setup.
 
-Rewarded ads retain400coins, three credits per player-local day and600seconds
-between credits. Android supplies an IANA zone; server time and pinned timezone
-rules calculate local midnight, including daylight-saving transitions. Changing
-time zones retains the current quota through its existing reset. Fixed-offset and
-older-client compatibility are documented in `Release/Advertising/README.md`.
-The Shop note states that free rewards can be claimed three times a day.
+Rewarded ads grant 400 coins per completed video. Review208 removes the daily
+cap and cooldown from the current configured policy; the backend still accepts
+the older three-credit/600-second policy for compatibility. Android can supply
+an IANA zone for that older capped mode. Fixed-offset and older-client
+compatibility are documented in `Release/Advertising/README.md`.
 
 Schema8 upgrades add these records transactionally, preserve existing wallets,
 reservations and receipts, and extend validated backup/restore. Account deletion
@@ -432,11 +431,12 @@ The ASGI launch follows [FastAPI's server documentation](https://fastapi.tiangol
 ## Rewarded Shop video (checkpoint85)
 
 Schema 7 adds durable rewarded-ad opportunities, command results and receipts.
-`config/ads.json` defaults disabled. The approved policy is 400 coins, three
-credits per player-local day, with 600 seconds after each credit. The server
-persists an IANA timezone or offset; travel changes wait for the current quota
-window, and UTC+10 is only the compatibility fallback for older clients. Reservations,
-no fill and cancellation do not spend quota; the cooldown survives midnight.
+`config/ads.json` defaults disabled. The current configured policy is 400 coins
+per completed video, with no daily cap or cooldown. The legacy three-per-day,
+600-second policy remains supported for older configurations. The server
+persists an IANA timezone or offset for capped offers; travel changes wait for
+the current quota window, and UTC+10 is only a compatibility fallback for
+older clients. Reservations, no fill and cancellation do not grant coins.
 Authenticated routes under `/v1/ads/rewarded` provide `status`, `reserve`,
 opportunity reads, `client-completion`, `claim` and `cancel`. Claims atomically
 credit the authoritative wallet and are idempotent across retries/processes.

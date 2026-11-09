@@ -13,7 +13,7 @@ namespace HeartOfTheRain.App.AppSettings.Editor
   {
    var a=AssetDatabase.LoadAssetAtPath<AppSettingsAssets>("Assets/HeartOfTheRain/App/AppSettings/AppSettingsAssets.asset");if(!a||!a.shop||!a.gameplaySettings||!a.destinations||!a.Home)throw new System.Exception("Missing main Settings binding");
    foreach(var s in a.sprites)if(!s.sprite)throw new System.Exception("Missing Settings sprite "+s.id);
-   foreach(var key in new[]{"ModalShell_R2","Close","ToggleOn","ToggleOff","Rocket","Bomb","RainbowOrb_R2","GoldenSeeker_R2","ShopHammer","ShopAxe","ShopRam","ShopAtlas","AS_Globe","AS_Support"})if(!a.Find(key))throw new System.Exception("Missing shared sprite "+key);
+   foreach(var key in new[]{"ModalShell_R2","Close","ToggleOn","ToggleOff","Rocket","Bomb","RainbowOrb","GoldenSeeker","ShopHammer","ShopAxe","ShopRam","ShopAtlas","AS_Globe","AS_Support"})if(!a.Find(key))throw new System.Exception("Missing shared sprite "+key);
    var links=JsonUtility.FromJson<AppSettingsLinks>(a.destinations.text);foreach(var key in new[]{"support","instagram","youtube","facebook","terms","privacy"}){string value=links.Get(key);if(!string.IsNullOrEmpty(value)&&!AppSettingsLinks.ValidURL(value))throw new System.Exception("Invalid HTTPS destination: "+key);}
    foreach(var key in new[]{"support","terms","privacy"})if(!AppSettingsLinks.ValidURL(links.Get(key)))throw new System.Exception("Required published page is missing: "+key);
    Debug.Log("M64 bindings valid. Published support, terms, and privacy destinations are configured; Unity rendering and native input still need review.");

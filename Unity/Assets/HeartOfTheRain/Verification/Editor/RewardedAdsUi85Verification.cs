@@ -32,16 +32,25 @@ namespace HeartOfTheRain.Verification {
             var nodes=Field<Dictionary<string,RectTransform>>(shop,"nodes");var button=nodes["ad-action"].GetComponent<Button>();
             Check(!button.interactable&&nodes["ad-action-label"].GetComponent<Text>().text==AdText85.T("unavailable"),"No SDK/publisher does not pretend an available ad");
             Check(nodes["ad-card"].rect.height==162&&nodes["ad-action"].rect.height>=44,"Actual card/button retains touch bounds");
+            Check(nodes["ad-action-art"].GetComponent<Image>().sprite==ShopButtonSkin.Resolve(ShopButtonStyle.Disabled),"Unavailable ad uses the Shop disabled button skin");
             var policy=nodes["ad-policy"].GetComponent<Text>();
-            Check(policy.text==AdText85.T("policy")&&policy.text.Contains("3")&&!policy.text.Contains("UTC")&&!policy.text.Contains("10"),"Shop explains three free daily rewards without timezone/cooldown schedule");
+            Check(policy.text==AdText85.T("policy")&&policy.text.Contains("400")&&!policy.text.Contains("3 times")&&!policy.text.Contains("10"),"Shop explains reward per completed video without old limits");
             string cooldown=AdText85.T("cooldown");
             Check(!policy.text.Contains("?")&&!cooldown.Contains("?"),"New policy and cooldown translations contain no replacement question marks");
-            string[] policyWords={"Free rewards","día","Récompenses","täglich","Бесплатная награда"},cooldownWords={"Next free reward","Próximo","récompense","Nächste","Следующая награда"};
+            string[] policyWords={"completed video","vídeo completo","vidéo regardée","vollständig","досмотренное видео"},cooldownWords={"Next free reward","Próximo","récompense","Nächste","Следующая награда"};
             Check(policy.text.Contains(policyWords[index%5])&&cooldown.Contains(cooldownWords[index%5]),"Translated policy and cooldown retain actual accented/Cyrillic words");
             policy.font.RequestCharactersInTexture(policy.text,policy.fontSize,policy.fontStyle);
-            Check(policy.preferredHeight<=policy.rectTransform.rect.height+.5f,"Local-day policy text fits actual card");
+            Check(policy.preferredHeight<=policy.rectTransform.rect.height+.5f,"Unlimited reward policy fits actual card");
             if(index==4||index==9||index==14)Capture("Unavailable_Russian_"+Screen.width+"x"+Screen.height);
             var overlay=Field<RectTransform>(shop,"overlay");foreach(Transform child in overlay){child.gameObject.SetActive(false);UnityEngine.Object.Destroy(child.gameObject);}
+            float cardWidth=Mathf.Min(Screen.width,320);var ready=new HomeFrame{width=cardWidth,height=174};RewardedAdsLayout85.AddCard(ready,0,0,cardWidth,new AdShopView85{button=AdText85.T("watch"),action="ad:watch"});
+            typeof(ShopPage).GetMethod("Render",Private).Invoke(shop,new object[]{ready,overlay});Canvas.ForceUpdateCanvases();nodes=Field<Dictionary<string,RectTransform>>(shop,"nodes");
+            var watch=nodes["ad-action"];var watchText=nodes["ad-action-label"].GetComponent<Text>();watchText.font.RequestCharactersInTexture(watchText.text,watchText.fontSize,watchText.fontStyle);
+            Check(watch.rect.width>=136&&watch.rect.width<=190&&watch.rect.height>=44&&Mathf.Abs(watch.anchoredPosition.x-(cardWidth-watch.rect.width)/2)<.1f,"Ready video action is compact, centered and touchable");
+            Check(watchText.preferredWidth<=watchText.rectTransform.rect.width+1&&watchText.preferredHeight<=watchText.rectTransform.rect.height+1,"Localized video caption fits its compact button");
+            Check(nodes["ad-action-art"].GetComponent<Image>().sprite==ShopButtonSkin.Resolve(ShopButtonStyle.Action),"Ready ad uses the Shop primary button skin");
+            if(index==4||index==9||index==14)Capture("ReadyLayoutFixture_Russian_"+Screen.width+"x"+Screen.height);
+            foreach(Transform child in overlay){child.gameObject.SetActive(false);UnityEngine.Object.Destroy(child.gameObject);}
             var consent=new HomeFrame{width=Screen.width,height=Screen.height};RewardedAdsLayout85.AddConsent(consent,Screen.width,Screen.height);
             typeof(ShopPage).GetMethod("Render",Private).Invoke(shop,new object[]{consent,overlay});Canvas.ForceUpdateCanvases();
             nodes=Field<Dictionary<string,RectTransform>>(shop,"nodes");
@@ -72,7 +81,7 @@ namespace HeartOfTheRain.Verification {
             if(!EditorApplication.isPlaying||EditorApplication.isCompiling||EditorApplication.isUpdating||EditorApplication.timeSinceStartup<next)return;
             if(phase==0){home=UnityEngine.Object.FindFirstObjectByType<HomePage>();shop=UnityEngine.Object.FindFirstObjectByType<ShopPage>();if(!home||!shop||!shop.IsVisible||Screen.width!=393||Screen.height!=852)return;home.State.reduceMotion=true;before=JsonUtility.ToJson(home.State);phase=1;}
             int size=index/5;int[] widths={393,320,768},heights={852,480,1024};if(Screen.width!=widths[size]||Screen.height!=heights[size])return;Case();index++;
-            if(index==15){Check(report.cases==15&&report.captures.Count==6,"All UI cases/captures complete");Finish(0);return;}if(index%5==0)Size(index/5);next=EditorApplication.timeSinceStartup+.08;
+            if(index==15){Check(report.cases==15&&report.captures.Count==9,"All UI cases/captures complete");Finish(0);return;}if(index%5==0)Size(index/5);next=EditorApplication.timeSinceStartup+.08;
         }catch(Exception error){report.errors.Add(error.ToString());Finish(1);}}
         static void Finish(int code){GameLocale.Select(SessionState.GetInt(Key+".locale",4));report.status=code==0?"PASS_NATIVE_REWARDED_ADS85_UI":"FAIL_NATIVE_REWARDED_ADS85_UI";Directory.CreateDirectory(Path.Combine(Output,"Native"));File.WriteAllText(Path.Combine(Output,"Native/RewardedAdsUi85.json"),JsonUtility.ToJson(report,true));EditorApplication.update-=Tick;Application.logMessageReceived-=Log;SessionState.EraseBool(Key);
             try{View().GetType().GetProperty("selectedSizeIndex",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance).SetValue(View(),SessionState.GetInt("HOTR.M71.Verification.previous",0));var group=typeof(ProfileM71Verification).GetMethod("Group",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,null);for(int n=4;n>=0;n--)group.GetType().GetMethod("RemoveCustomSize").Invoke(group,new object[]{SessionState.GetInt("HOTR.M71.Verification.first",0)+n});}catch{}EditorApplication.Exit(code);}

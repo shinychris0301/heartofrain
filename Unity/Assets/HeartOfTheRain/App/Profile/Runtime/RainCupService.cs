@@ -34,7 +34,7 @@ namespace HeartOfTheRain.App.Profile {
         }
         public static string Badge(RainCupSnapshot s,long remaining){if(s.state=="Active")return (remaining/3600).ToString("00")+":"+(remaining%3600/60).ToString("00");if(s.state=="Finished")return "Ready";if(s.state=="Locked")return s.completed+"/"+s.rules.unlockClears;if(s.state=="Unavailable")return "Unavailable";return s.canJoin?"Ready":"✓";}
     }
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || DEVELOPMENT_BUILD || HOTR_DIRECT_PAY132
     // LOCAL, untrusted practice authority. Rival scores follow a fixed linear
     // script; these are never presented as live people or a production ranking.
     public sealed class DevelopmentRainCupService:IRainCupService {

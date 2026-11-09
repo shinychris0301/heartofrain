@@ -9,6 +9,7 @@ namespace HeartOfTheRain.App.ServerGameplay {
     public sealed partial class ServerGameSession {
         [Serializable] class WalletRequest{public string commandId;public long expectedRevision;}
         [Serializable] sealed class ReserveRequest:WalletRequest{public int level;public int[] starting;}
+        [Serializable] sealed class BuyToolRequest:WalletRequest{public int tool;}
         public void Reserve(int level,int[] selected,Action<bool,string> done,bool settled=false){
             if(selected==null||selected.Length!=4||selected.Any(v=>v<0||v>1)||level<1||level>50){Deliver(done,false,"InvalidServerReservation");return;}
             if(busy&&Ready&&!closed&&journal!=null){StartCoroutine(AfterGate(()=>Reserve(level,selected,done),done));return;}
@@ -48,6 +49,10 @@ namespace HeartOfTheRain.App.ServerGameplay {
         }
         public void CancelReservation(Action<bool,string> done)=>Quit(done);
         public void RefillLives(Action<bool,string> done)=>BeginFinancial("Refill",()=>new WalletRequest{commandId=NewId(),expectedRevision=wallet.revision},done);
+        public void BuyTool(int tool,Action<bool,string> done){
+            if(tool<0||tool>3){Deliver(done,false,"InvalidTool");return;}
+            BeginFinancial("BuyTool",()=>new BuyToolRequest{commandId=NewId(),expectedRevision=wallet.revision,tool=tool},done);
+        }
         void BeginFinancial(string operation,Func<WalletRequest> create,Action<bool,string> done){
             if(busy&&Ready&&!closed&&journal!=null){StartCoroutine(AfterGate(()=>BeginFinancial(operation,create,done),done));return;}
             if(!Ready||closed||journal==null){Deliver(done,false,"ServerSessionUnavailable");return;}
@@ -86,6 +91,7 @@ namespace HeartOfTheRain.App.ServerGameplay {
                     case "Start":walletClient.Start(request.commandId,request.expectedRevision,pending.attemptId,r=>reply=r);break;
                     case "Quit":walletClient.Quit(request.commandId,request.expectedRevision,pending.attemptId,r=>reply=r);break;
                     case "Refill":walletClient.Refill(request.commandId,request.expectedRevision,r=>reply=r);break;
+                    case "BuyTool":var buy=JsonUtility.FromJson<BuyToolRequest>(pending.payload);walletClient.BuyTool(buy.commandId,buy.expectedRevision,pending.attemptId,buy.tool,r=>reply=r);break;
                     default:throw new InvalidOperationException();
                 }
             }catch(Exception){done(false,"ServerDispatchUnavailable");yield break;}

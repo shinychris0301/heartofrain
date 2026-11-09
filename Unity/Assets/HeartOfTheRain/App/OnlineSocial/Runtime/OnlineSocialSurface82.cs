@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.PreLevel;
+using HeartOfTheRain.Branding.Fonts;
 
 namespace HeartOfTheRain.App.OnlineSocial
 {
@@ -15,9 +17,9 @@ namespace HeartOfTheRain.App.OnlineSocial
         public readonly Canvas canvas;public readonly ScrollRect scroll;
         public readonly Dictionary<string,RectTransform> nodes=new Dictionary<string,RectTransform>();
         readonly CanvasScaler scaler;readonly RectTransform safe,chrome,viewport,content,overlay;
-        readonly Func<string,Sprite> find;readonly Font regular,bold;readonly Action<string> request;readonly Func<string,string> draft;readonly Action<string,string> changed;
-        public OnlineSocialSurface82(Transform parent,Func<string,Sprite> art,Font regular,Font bold,Action<string> request,Func<string,string> draft,Action<string,string> changed) {
-            find=art;this.regular=regular;this.bold=bold;this.request=request;this.draft=draft;this.changed=changed;
+        readonly Func<string,Sprite> find;readonly Font regular,bold;readonly OptionFFontRoles fontRoles;readonly Action<string> request;readonly Func<string,string> draft;readonly Action<string,string> changed;
+        public OnlineSocialSurface82(Transform parent,Func<string,Sprite> art,Font regular,Font bold,Action<string> request,Func<string,string> draft,Action<string,string> changed,OptionFFontRoles roles=null) {
+            find=art;this.regular=regular;this.bold=bold;fontRoles=roles;this.request=request;this.draft=draft;this.changed=changed;
             var root=Rect("Connected Players Canvas82",parent);canvas=root.gameObject.AddComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=66;
 #if UNITY_2022_3_OR_NEWER
             canvas.vertexColorAlwaysGammaSpace=true;
@@ -30,24 +32,29 @@ namespace HeartOfTheRain.App.OnlineSocial
         float artScale115=1;
         HeartOfTheRain.App.TeamsAccess.TeamsAccessAssets109 access115;
         float Slice115(string id){if(!access115)access115=Resources.Load<HeartOfTheRain.App.TeamsAccess.TeamsAccessAssets109>("HOTR_TeamsAccess109/Assets");return access115?access115.SliceMultiplier(id,artScale115):4;}
-        public void Apply(float width,float height,float scale,Rect physical,int physicalHeight,float viewportY,float viewportHeight,HomeFrame fixedFrame,HomeFrame body,HomeFrame dialog,bool modal,bool reduced,bool preserveTop=true,float position=1,float artScale=1,bool r3SliceScale118=false) {
+        public void Apply(float width,float height,float scale,Rect physical,int physicalHeight,float viewportY,float viewportHeight,HomeFrame fixedFrame,HomeFrame body,HomeFrame dialog,bool modal,bool reduced,bool preserveTop=true,float position=1,float artScale=1,bool r3SliceScale118=false,bool optionFLeaderboard=false) {
             artScale115=artScale;
             float top=Math.Max(0,content.anchoredPosition.y);
             foreach(var root in new[]{chrome,content,overlay})foreach(Transform child in root.Cast<Transform>().ToArray()){child.gameObject.SetActive(false);if(Application.isPlaying)UnityEngine.Object.Destroy(child.gameObject);else UnityEngine.Object.DestroyImmediate(child.gameObject);}nodes.Clear();
             scaler.scaleFactor=scale;canvas.scaleFactor=scale;Place(safe,physical.x/scale,(physicalHeight-physical.yMax)/scale,width,height);
             Place(chrome,0,0,width,height);Place(overlay,0,0,width,height);Place(viewport,0,viewportY,width,viewportHeight);Place(content,0,0,width,body.height);
-            Render(fixedFrame,chrome,reduced,r3SliceScale118);Render(body,content,reduced,r3SliceScale118);Render(dialog,overlay,reduced,false);
+            Render(fixedFrame,chrome,reduced,r3SliceScale118,optionFLeaderboard);Render(body,content,reduced,r3SliceScale118,optionFLeaderboard);Render(dialog,overlay,reduced,false,optionFLeaderboard);
             foreach(var root in new[]{chrome,viewport}){var group=root.GetComponent<CanvasGroup>();if(!group)group=root.gameObject.AddComponent<CanvasGroup>();group.interactable=!modal;group.blocksRaycasts=!modal;}scroll.enabled=!modal;
             MainNavigationFeedback.Bind(nodes,reduced);Canvas.ForceUpdateCanvases();float range=Math.Max(0,body.height-viewportHeight);scroll.verticalNormalizedPosition=preserveTop?(range<.01f?1:1-Mathf.Clamp01(top/range)):position;
         }
-        void Render(HomeFrame model,RectTransform root,bool reduced,bool r3SliceScale118) {
+        void Render(HomeFrame model,RectTransform root,bool reduced,bool r3SliceScale118,bool optionFLeaderboard) {
             foreach(var e in model.elements){var parent=string.IsNullOrEmpty(e.parent)?root:nodes[e.parent];var rt=Rect(e.id,parent);Place(rt,e.x,e.y,e.width,e.height);nodes[e.id]=rt;
                 if(e.kind=="rankbody115"){var image=rt.gameObject.AddComponent<Image>();image.color=Color.clear;rt.gameObject.AddComponent<RectMask2D>();var inner=rt.gameObject.AddComponent<ScrollRect>();inner.viewport=rt;inner.horizontal=false;inner.movementType=ScrollRect.MovementType.Clamped;inner.scrollSensitivity=35;}
                 else if(e.kind=="group") {if(string.IsNullOrEmpty(e.action))continue;var image=rt.gameObject.AddComponent<Image>();image.color=Color.clear;var button=rt.gameObject.AddComponent<Button>();button.targetGraphic=image;button.transition=Selectable.Transition.None;button.interactable=e.action!="disabled";string action=e.action;button.onClick.AddListener(()=>request(action));var label=rt.gameObject.AddComponent<HomeControlLabel>();label.action=action;label.label=e.label;}
                 else if(e.kind=="input") {rt.gameObject.AddComponent<RectMask2D>();var image=rt.gameObject.AddComponent<Image>();image.color=Color.clear;var input=rt.gameObject.AddComponent<InputField>();input.targetGraphic=image;bool code=e.id=="online-player-code-input",country=e.id=="country-code-input";input.characterLimit=country?80:code?128:120;input.lineType=code||country?InputField.LineType.SingleLine:InputField.LineType.MultiLineNewline;
-                    var tr=Rect("Text",rt);Place(tr,0,0,e.width,e.height);var text=tr.gameObject.AddComponent<Text>();text.font=regular;text.fontSize=e.fontSize;text.color=ColorOf(e.color);text.alignment=code?TextAnchor.MiddleLeft:TextAnchor.UpperLeft;text.supportRichText=false;text.raycastTarget=false;input.textComponent=text;
-                    var ph=Rect("Placeholder",rt);Place(ph,0,0,e.width,e.height);var placeholder=ph.gameObject.AddComponent<Text>();placeholder.font=regular;placeholder.fontSize=e.fontSize;placeholder.text=e.label;placeholder.alignment=code?TextAnchor.MiddleLeft:TextAnchor.UpperLeft;placeholder.color=ColorOf("#73818B");placeholder.supportRichText=false;placeholder.raycastTarget=false;input.placeholder=placeholder;input.text=draft(e.id);input.onValueChanged.AddListener(value=>changed(e.id,value));}
-                else if(e.kind=="text"||e.kind=="lefttext"||e.kind=="rankname115"||e.kind=="ranknameleft115"||e.kind=="paragraph") {var text=rt.gameObject.AddComponent<Text>();text.font=e.kind=="paragraph"?regular:bold;text.fontSize=e.fontSize;text.text=e.text;text.color=ColorOf(e.color);text.supportRichText=false;text.raycastTarget=false;text.horizontalOverflow=HorizontalWrapMode.Overflow;text.verticalOverflow=VerticalWrapMode.Truncate;text.alignment=e.kind=="paragraph"?TextAnchor.UpperLeft:(e.kind=="lefttext"||e.kind=="ranknameleft115")?TextAnchor.MiddleLeft:TextAnchor.MiddleCenter;
+                    var inputFont=optionFLeaderboard&&fontRoles&&fontRoles.body?fontRoles.body:regular;
+                    var tr=Rect("Text",rt);Place(tr,0,0,e.width,e.height);var text=tr.gameObject.AddComponent<Text>();text.font=inputFont;text.fontSize=e.fontSize;text.color=ColorOf(e.color);text.alignment=code?TextAnchor.MiddleLeft:TextAnchor.UpperLeft;text.supportRichText=false;text.raycastTarget=false;input.textComponent=text;
+                    var ph=Rect("Placeholder",rt);Place(ph,0,0,e.width,e.height);var placeholder=ph.gameObject.AddComponent<Text>();placeholder.font=inputFont;placeholder.fontSize=e.fontSize;placeholder.text=e.label;placeholder.alignment=code?TextAnchor.MiddleLeft:TextAnchor.UpperLeft;placeholder.color=ColorOf("#73818B");placeholder.supportRichText=false;placeholder.raycastTarget=false;input.placeholder=placeholder;input.text=draft(e.id);input.onValueChanged.AddListener(value=>changed(e.id,value));}
+                else if(e.kind=="text"||e.kind=="lefttext"||e.kind=="rankname115"||e.kind=="ranknameleft115"||e.kind=="paragraph") {
+                    if(optionFLeaderboard&&e.id=="online-players-title"&&fontRoles&&fontRoles.majorHeadingTmp){
+                        var heading=rt.gameObject.AddComponent<TextMeshProUGUI>();heading.font=fontRoles.majorHeadingTmp;heading.text=e.text;heading.color=ColorOf(e.color);heading.fontSize=e.fontSize;heading.enableAutoSizing=true;heading.fontSizeMin=Mathf.Min(11,e.fontSize);heading.fontSizeMax=e.fontSize;heading.alignment=TextAlignmentOptions.Center;OptionFFontRoles.SetNoWrap(heading);heading.overflowMode=TextOverflowModes.Ellipsis;heading.richText=false;heading.raycastTarget=false;heading.fontStyle=FontStyles.Normal;OptionFFontRoles.ApplyPageHeader(heading,fontRoles);continue;
+                    }
+                    var text=rt.gameObject.AddComponent<Text>();text.font=optionFLeaderboard&&fontRoles?fontRoles.Leaderboard(e.id,e.kind):null;if(!text.font)text.font=e.kind=="paragraph"?regular:bold;text.fontSize=e.fontSize;text.text=e.text;text.color=ColorOf(e.color);text.supportRichText=false;text.raycastTarget=false;text.horizontalOverflow=HorizontalWrapMode.Overflow;text.verticalOverflow=VerticalWrapMode.Truncate;text.alignment=e.kind=="paragraph"?TextAnchor.UpperLeft:(e.kind=="lefttext"||e.kind=="ranknameleft115")?TextAnchor.MiddleLeft:TextAnchor.MiddleCenter;
                     // This empty-state paragraph is a leaf, with no bubble or
                     // following rows to reposition. Reserve its actual font
                     // metric rather than assuming fontSize+6 fits each line.
@@ -60,6 +67,7 @@ namespace HeartOfTheRain.App.OnlineSocial
                     image.preserveAspect=e.preserveAspect;image.raycastTarget=false;if(e.kind=="mask"){var mask=rt.gameObject.AddComponent<Mask>();mask.showMaskGraphic=false;}SpriteFit.Center(image);}
             }
             foreach(var e in model.elements)if(e.kind=="rankbody115"){RectTransform inner;if(nodes.TryGetValue(e.label,out inner))nodes[e.id].GetComponent<ScrollRect>().content=inner;}
+            HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyActionLabels(nodes);
             foreach(var e in model.elements)if(e.id=="online-players-background"||e.id=="online-player-modal-shade"||e.id=="country-shade")PageBackdrop90.Fill(nodes[e.id].GetComponent<MaskableGraphic>(),canvas);
             foreach(var e in model.elements)if(!string.IsNullOrEmpty(e.action)&&e.action!="disabled"&&!e.id.StartsWith("nav-",StringComparison.Ordinal)){var graphics=nodes.Where(pair=>pair.Key.StartsWith(e.id+"-",StringComparison.Ordinal)).Select(pair=>pair.Value.GetComponent<Graphic>()).Where(value=>value).ToArray();nodes[e.id].gameObject.AddComponent<PreLevelButtonFeedback>().Configure(graphics,reduced);}
         }

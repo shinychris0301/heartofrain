@@ -50,6 +50,14 @@ namespace HeartOfTheRain.Verification {
                 Sample("Verified",Trusted,"provider_verified",0,100006,0,true),Sample("Claimed",Trusted,"provider_verified",100005,100006,100008,true)};
             foreach(string json in values){var value=RewardedAdsClient85.ParseOpportunity(json,Player,Opportunity);Check(value.playerId==Player&&value.opportunityId==Opportunity,"Positive fixed-policy state parses "+value.state+"/"+value.completionMode);if(value.state!="Claimed")Check(value.receipt==null&&value.claimedDay==-1,"Actual null receipt/day normalized without fabricated claim "+value.state);report.positiveCases++;}
             var ready=RewardedAdsClient85.ParseStatus(Status(),Player);Check(ready.available&&ready.activeOpportunity==null&&ready.day==1,"Ready status preserves actual null active opportunity");report.positiveCases++;
+            string unlimited=Status().Replace("\"configVersion\":\"rewarded-shop-v1\"","\"configVersion\":\"rewarded-shop-v2\"")
+                .Replace("\"dailyLimit\":3","\"dailyLimit\":0").Replace("\"cooldownSeconds\":600","\"cooldownSeconds\":0")
+                .Replace("\"claimedToday\":0","\"claimedToday\":5").Replace("\"remainingToday\":3","\"remainingToday\":0");
+            var unlimitedStatus=RewardedAdsClient85.ParseStatus(unlimited,Player);
+            Check(unlimitedStatus.available&&unlimitedStatus.claimedToday==5&&unlimitedStatus.dailyLimit==0&&unlimitedStatus.cooldownSeconds==0,"Unlimited status remains ready after five same-day claims");report.positiveCases++;
+            string unlimitedOpportunity=Sample().Replace("\"dailyLimit\":3","\"dailyLimit\":0").Replace("\"cooldownSeconds\":600","\"cooldownSeconds\":0");
+            Check(RewardedAdsClient85.ParseOpportunity(unlimitedOpportunity,Player,Opportunity).dailyLimit==0,"Future unlimited opportunity snapshot parses");report.positiveCases++;
+            Mutate(unlimited,"\"cooldownSeconds\":0","\"cooldownSeconds\":600","Mismatched unlimited policy is rejected",true);
             var pending=RewardedAdsClient85.ParseStatus(Status(Sample("CompletedReported",SDK,SDK,100005),false),Player);Check(!pending.available&&pending.activeOpportunity.claimedDay==-1&&pending.activeOpportunity.receipt==null,"Nested pending status normalizes actual null fields");report.positiveCases++;
             foreach(int offset in new[]{-43200,-18000,0,19800,20700,36000,50400}){
                 long day=(long)Math.Floor((100010L+offset)/86400d),createdDay=(long)Math.Floor((100000L+offset)/86400d),end=(day+1)*86400-offset;

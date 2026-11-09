@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 820436af53a23704d95e24e4fc24986a, type: 3}
+  m_Name: OptionFFontRoles
+  m_EditorClassIdentifier: 
+  majorHeading: {fileID: 12800000, guid: b3fd6b72802d574da5e9e2ffdb2f3e5d, type: 3}
+  primaryAction: {fileID: 12800000, guid: d263e80cc22350d6b30f63688a077115, type: 3}
+  supportingLabel: {fileID: 12800000, guid: 57624e72fa365cc6aa88832708e606cc, type: 3}
+  body: {fileID: 12800000, guid: f821d22cfc1554e9ac52277121d07ca2, type: 3}
+  majorHeadingTmp: {fileID: 11400000, guid: 7c1a4eb9f3430c84b8559208f33ab990, type: 2}
+  primaryActionTmp: {fileID: 11400000, guid: f453864dd9d4c9d429da56231aaf4f5e, type: 2}
+  supportingLabelTmp: {fileID: 11400000, guid: 5baf62029bab63143a2eee213e72e2da, type: 2}
+  bodyTmp: {fileID: 11400000, guid: 61bbc7646b7667544a57fef4ade288e7, type: 2}
+  pageHeaderTextMaterial: {fileID: 2100000, guid: dcfc2bcedab5795449e34d71eb693514, type: 2}

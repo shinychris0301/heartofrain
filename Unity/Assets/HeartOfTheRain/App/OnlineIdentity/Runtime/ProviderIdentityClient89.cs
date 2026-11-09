@@ -8,7 +8,7 @@ using HeartOfTheRain.App.RuStore;
 
 namespace HeartOfTheRain.App.OnlineIdentity {
     [Serializable] public sealed class ProviderStatus89 {
-        public string playerId,provider,phase,flowId,requestId,authorizeUrl;
+        public string playerId,provider,phase,flowId,requestId,authorizeUrl,authMode,authState,codeChallenge;
         public bool available,linked,samePlayer;
         public long linkedAt,expiresAt,serverUtc;
         public bool Pending=>phase=="Pending"||phase=="Exchanging";
@@ -44,7 +44,11 @@ namespace HeartOfTheRain.App.OnlineIdentity {
                 ||(!string.IsNullOrEmpty(value.flowId)&&(!IdentityProtocol82.Id(value.flowId)||!IdentityProtocol82.Id(value.requestId)))
                 ||(value.Pending&&(!IdentityProtocol82.Id(value.flowId)||value.expiresAt<=value.serverUtc))
                 ||(value.linked&&(value.linkedAt<=0||value.linkedAt>value.serverUtc))
-                ||(!string.IsNullOrEmpty(value.authorizeUrl)&&!SafeAuthorizeUrl(value.authorizeUrl)))throw new InvalidOperationException("ProviderResponseInvalid");
+                ||(!string.IsNullOrEmpty(value.authorizeUrl)&&!SafeAuthorizeUrl(value.authorizeUrl))
+                ||(value.authMode!="android"&&!string.IsNullOrEmpty(value.authMode)&&value.authMode!="web")
+                ||(value.authMode=="android"&&(!string.IsNullOrEmpty(value.authorizeUrl)
+                    ||(value.phase=="Pending"&&!VkNativeAuthorization209.ValidIntent(value.flowId,value.authState,value.codeChallenge))))
+                ||(value.authMode!="android"&&(!string.IsNullOrEmpty(value.authState)||!string.IsNullOrEmpty(value.codeChallenge))))throw new InvalidOperationException("ProviderResponseInvalid");
             return value;
         }
         public void Status(Action<ProviderStatus89,string> done)=>Send("GET","/v1/identity/vk/status",null,done);

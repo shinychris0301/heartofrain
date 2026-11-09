@@ -379,7 +379,7 @@ def _application_context(manifest_or_path, *, clock=None):
                     identity_enabled=True, social_enabled=True, notifications_enabled=False,
                     replay_enabled=m.replay.enabled, replay_worker=worker,
                     ads_config_path=m.data_directory / staging.ADS,
-                    vk_configuration=VkConfiguration(m.vk.enabled,m.vk.client_id,m.vk.redirect_uri),
+                    vk_configuration=VkConfiguration(m.vk.enabled,m.vk.client_id,m.vk.redirect_uri,m.vk.mode),
                     trusted_client_header='X-Hotr-Verified-Client-IP', service_runtime=True,
                     _staging_sdk_permit126=permit)
                 app.state.sdk_staging_socket126 = listener

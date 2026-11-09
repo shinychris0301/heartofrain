@@ -1,5 +1,7 @@
 using HeartOfTheRain.App.Localization;
+using HeartOfTheRain.Branding.Fonts;
 using HeartOfTheRain.App.Celebrations;
+using TMPro;
 using System;using System.Collections.Generic;using UnityEngine;using UnityEngine.UI;using UnityEngine.EventSystems;
 using HeartOfTheRain.App.Home;using HeartOfTheRain.App.PreLevel;
 namespace HeartOfTheRain.App.Journey
@@ -8,7 +10,7 @@ namespace HeartOfTheRain.App.Journey
  public sealed class JourneyPage:MonoBehaviour
  {
   public HomePage home;public JourneyAssets assets;public bool openOnStart;
-  JourneySession session;Canvas canvas;CanvasScaler scaler;CanvasGroup fade;RectTransform safe,chrome,viewport,content;ScrollRect scroll;
+  JourneySession session;Canvas canvas;CanvasScaler scaler;CanvasGroup fade;RectTransform safe,backdropRoot,chrome,viewport,content;ScrollRect scroll;
   int localeRevision=-1;int campaignProgress=-1;Vector2Int lastSize;Rect lastSafe;float lastScale,opened,archivePosition=1;
   readonly Dictionary<string,RectTransform> nodes=new Dictionary<string,RectTransform>();
   public bool IsVisible=>canvas&&canvas.gameObject.activeSelf;
@@ -53,10 +55,11 @@ namespace HeartOfTheRain.App.Journey
    canvas.vertexColorAlwaysGammaSpace=true;
 #endif
    scaler=root.gameObject.AddComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ConstantPixelSize;root.gameObject.AddComponent<GraphicRaycaster>();fade=root.gameObject.AddComponent<CanvasGroup>();
-   safe=Rect("Journey safe area",root);safe.gameObject.AddComponent<RectMask2D>();chrome=Rect("Fixed header and navigation",safe);
+   safe=Rect("Journey safe area",root);safe.gameObject.AddComponent<RectMask2D>();backdropRoot=Rect("Journey backdrop",safe);
    viewport=Rect("Chapter viewport",safe);var target=viewport.gameObject.AddComponent<Image>();target.color=Color.clear;viewport.gameObject.AddComponent<RectMask2D>();
    scroll=viewport.gameObject.AddComponent<ScrollRect>();scroll.viewport=viewport;scroll.horizontal=false;scroll.vertical=true;scroll.movementType=ScrollRect.MovementType.Clamped;scroll.scrollSensitivity=35;
    content=Rect("Journey content",viewport);scroll.content=content;
+   chrome=Rect("Fixed header and navigation",safe);
   }
   void Update()
   {
@@ -74,11 +77,16 @@ namespace HeartOfTheRain.App.Journey
   {
    float position=restore>=0?restore:reset?1:scroll.verticalNormalizedPosition;
    string focus="";if(EventSystem.current&&EventSystem.current.currentSelectedGameObject){var label=EventSystem.current.currentSelectedGameObject.GetComponent<HomeControlLabel>();if(label)focus=label.action;}
-   foreach(Transform t in chrome){t.gameObject.SetActive(false);Destroy(t.gameObject);}foreach(Transform t in content){t.gameObject.SetActive(false);Destroy(t.gameObject);}nodes.Clear();
+   foreach(var root in new[]{backdropRoot,chrome,content})foreach(Transform t in root){t.gameObject.SetActive(false);Destroy(t.gameObject);}nodes.Clear();
    float scale=home.CurrentUIScale;scaler.scaleFactor=scale;canvas.scaleFactor=scale;Rect sr=Screen.safeArea;if(sr.width<=0||sr.height<=0)sr=new Rect(0,0,Screen.width,Screen.height);
    float w=sr.width/scale,h=sr.height/scale;Place(safe,sr.x/scale,(Screen.height-sr.yMax)/scale,w,h);var frame=JourneyLayout.Build(w,h,session,Reading&&ChapterCelebrationPlayer.Available(session.State.readingChapter));
-   Place(chrome,0,0,frame.width,frame.height);Place(viewport,0,frame.viewportY,frame.width,frame.viewportHeight);Place(content,0,0,frame.content.width,frame.content.height);
-   Render(frame.chrome,chrome);Render(frame.content,content);MainNavigationFeedback.Bind(nodes,home.State.reduceMotion);Canvas.ForceUpdateCanvases();scroll.verticalNormalizedPosition=position;
+   Place(backdropRoot,0,0,frame.width,frame.height);Place(chrome,0,0,frame.width,frame.height);Place(viewport,0,frame.viewportY,frame.width,frame.viewportHeight);Place(content,0,0,frame.content.width,frame.content.height);
+   Render(frame.chrome,chrome);Render(frame.content,content);OutlinedUiText.ApplyActionLabels(nodes);
+   // Soften only chapter/reader button lettering; keep dock and chapter titles as approved.
+   foreach(var pair in nodes)if((pair.Key.StartsWith("chapter-",StringComparison.Ordinal)&&pair.Key.EndsWith("-view-text",StringComparison.Ordinal))||
+       (pair.Key.StartsWith("reader-",StringComparison.Ordinal)&&pair.Key.EndsWith("-text",StringComparison.Ordinal)))
+       OutlinedUiText.ApplySoftAction(pair.Value.GetComponent<Text>());
+   MainNavigationFeedback.Bind(nodes,home.State.reduceMotion);Canvas.ForceUpdateCanvases();scroll.verticalNormalizedPosition=position;
    localeRevision=GameLocale.Revision;lastSize=new Vector2Int(Screen.width,Screen.height);lastSafe=Screen.safeArea;lastScale=scale;
    if(!string.IsNullOrEmpty(focus))foreach(var e in frame.content.elements)if(e.action==focus){Focus(e.id);break;}
   }
@@ -86,7 +94,7 @@ namespace HeartOfTheRain.App.Journey
   {
    foreach(var e in frame.elements)
    {
-    var parent=string.IsNullOrEmpty(e.parent)?root:nodes[e.parent];var rt=Rect(e.id,parent);Place(rt,e.x,e.y,e.width,e.height);nodes[e.id]=rt;
+    var parent=string.IsNullOrEmpty(e.parent)?e.id=="backdrop"?backdropRoot:root:nodes[e.parent];var rt=Rect(e.id,parent);Place(rt,e.x,e.y,e.width,e.height);nodes[e.id]=rt;
     if(e.kind=="group")
     {
      if(string.IsNullOrEmpty(e.action))continue;var im=rt.gameObject.AddComponent<Image>();im.color=Color.clear;var b=rt.gameObject.AddComponent<Button>();b.targetGraphic=im;b.transition=Selectable.Transition.None;b.interactable=e.action!="disabled";string action=e.action;b.onClick.AddListener(()=>Request(action));var a=rt.gameObject.AddComponent<HomeControlLabel>();a.action=action;a.label=e.label;
@@ -95,16 +103,20 @@ namespace HeartOfTheRain.App.Journey
     {
      // One Text per measured line prevents engine rewrapping from clipping translated prose.
      var lines=e.text.Split('\n');float step=e.kind=="paragraph"?24:(e.id=="reader-heading"?e.fontSize+6:e.fontSize+3);
-     for(int i=0;i<lines.Length;i++){var line=Rect(e.id+"-line-"+i,rt);Place(line,0,i*step,e.width,step);var t=line.gameObject.AddComponent<Text>();t.font=e.kind=="paragraph"?assets.home.regularFont:assets.home.boldFont;t.text=lines[i];t.fontSize=e.fontSize;t.color=ColorOf(e.color);t.supportRichText=false;t.raycastTarget=false;t.alignment=e.kind=="paragraph"?TextAnchor.UpperLeft:TextAnchor.MiddleCenter;t.horizontalOverflow=HorizontalWrapMode.Overflow;t.verticalOverflow=VerticalWrapMode.Truncate;
+     for(int i=0;i<lines.Length;i++){var line=Rect(e.id+"-line-"+i,rt);Place(line,0,i*step,e.width,step);var t=line.gameObject.AddComponent<Text>();t.font=JourneyFont(e.id,e.kind,lines[i]);t.text=lines[i];t.fontSize=e.fontSize;t.color=ColorOf(e.color);t.supportRichText=false;t.raycastTarget=false;t.alignment=e.kind=="paragraph"?TextAnchor.UpperLeft:TextAnchor.MiddleCenter;t.horizontalOverflow=HorizontalWrapMode.Overflow;t.verticalOverflow=VerticalWrapMode.Truncate;
       LabelFit.Apply(t,e.width,step,e.fontSize);if(e.shadow){var sh=line.gameObject.AddComponent<Shadow>();sh.effectColor=new Color(0,.02f,.05f,.8f);sh.effectDistance=new Vector2(0,-1);}
+      if(e.kind=="story-title")OutlinedUiText.ApplyEmphasis(t);
      }
     }
     else if(e.kind=="text")
     {
-     var t=rt.gameObject.AddComponent<Text>();t.font=e.kind=="paragraph"?assets.home.regularFont:assets.home.boldFont;t.text=e.text;t.color=ColorOf(e.color);t.fontSize=e.fontSize;t.supportRichText=false;t.raycastTarget=false;t.alignment=e.kind=="paragraph"?TextAnchor.UpperLeft:TextAnchor.MiddleCenter;
+     if(e.id=="title"&&assets.home.fontRoles&&assets.home.fontRoles.majorHeadingTmp)
+     {var heading=rt.gameObject.AddComponent<TextMeshProUGUI>();heading.font=assets.home.fontRoles.majorHeadingTmp;heading.text=e.text;heading.color=ColorOf(e.color);heading.fontSize=e.fontSize;heading.enableAutoSizing=true;heading.fontSizeMin=Mathf.Min(11,e.fontSize);heading.fontSizeMax=e.fontSize;heading.alignment=TextAlignmentOptions.Center;OptionFFontRoles.SetNoWrap(heading);heading.overflowMode=TextOverflowModes.Ellipsis;heading.richText=false;heading.raycastTarget=false;heading.fontStyle=FontStyles.Normal;OptionFFontRoles.ApplyPageHeader(heading,assets.home.fontRoles);continue;}
+     var t=rt.gameObject.AddComponent<Text>();t.font=JourneyFont(e.id,e.kind,e.text);t.text=e.text;t.color=ColorOf(e.color);t.fontSize=e.fontSize;t.supportRichText=false;t.raycastTarget=false;t.alignment=e.kind=="paragraph"?TextAnchor.UpperLeft:TextAnchor.MiddleCenter;
      t.horizontalOverflow=e.kind=="paragraph"?HorizontalWrapMode.Wrap:HorizontalWrapMode.Overflow;t.verticalOverflow=VerticalWrapMode.Truncate;t.lineSpacing=e.kind=="paragraph"?1.10f:1;
      if(e.kind=="text")LabelFit.Apply(t,e.width,e.height);
      if(e.shadow){var sh=rt.gameObject.AddComponent<Shadow>();sh.effectColor=new Color(0,.02f,.05f,.8f);sh.effectDistance=new Vector2(0,-1);}
+     if((e.id.StartsWith("chapter-",StringComparison.Ordinal)&&e.id.EndsWith("-number",StringComparison.Ordinal))||e.id=="reader-chapter")OutlinedUiText.ApplyEmphasis(t);
     }
     else if(e.kind=="cover")
     {
@@ -115,10 +127,17 @@ namespace HeartOfTheRain.App.Journey
      var im=rt.gameObject.AddComponent<Image>();im.sprite=assets.Find(e.asset);im.color=ColorOf(e.color);im.type=e.sliced?Image.Type.Sliced:Image.Type.Simple;im.pixelsPerUnitMultiplier=e.sliced?4:1;im.preserveAspect=e.preserveAspect;SpriteFit.Center(im);im.raycastTarget=false;if(e.kind=="mask"){var m=rt.gameObject.AddComponent<Mask>();m.showMaskGraphic=false;}
     }
    }
-   foreach(var e in frame.elements)if(e.id=="backdrop")PageBackdrop90.Fill(nodes[e.id].GetComponent<MaskableGraphic>(),canvas);
-   foreach(var e in frame.elements)if(e.id=="top-bar")PageBackdrop90.ExtendTop(nodes[e.id].GetComponent<MaskableGraphic>(),canvas);
+   foreach(var e in frame.elements)if(e.id=="backdrop") { var backdrop=nodes[e.id].GetComponent<MaskableGraphic>();PageBackdrop90.Fill(backdrop,canvas);PageBackdrop90.MatchRankings(backdrop as RawImage); }
    foreach(var e in frame.elements)if(!string.IsNullOrEmpty(e.action)&&e.action!="disabled"&&!e.id.StartsWith("nav-",StringComparison.Ordinal))
    {var graphics=new List<Graphic>();foreach(var n in nodes)if(n.Key.StartsWith(e.id+"-",StringComparison.Ordinal)){var g=n.Value.GetComponent<Graphic>();if(g)graphics.Add(g);}nodes[e.id].gameObject.AddComponent<PreLevelButtonFeedback>().Configure(graphics.ToArray(),home.State.reduceMotion);}
+  }
+  Font JourneyFont(string id,string kind,string value)
+  {
+   Font fallback=kind=="paragraph"?assets.home.regularFont:assets.home.boldFont;
+   OptionFFontRoles roles=assets.home.fontRoles;Font candidate=roles?roles.Journey(id,kind):null;
+   if(!candidate)return fallback;
+   foreach(char c in value)if(!char.IsControl(c)&&!candidate.HasCharacter(c))return fallback;
+   return candidate;
   }
   public static Rect CoverUV(Sprite sp,float w,float h)
   {Rect t=sp.textureRect;float scale=Mathf.Max(w/t.width,h/t.height),fx=w/(t.width*scale),fy=h/(t.height*scale);return new Rect((t.x+(1-fx)*t.width*.5f)/sp.texture.width,(t.y+(1-fy)*t.height*.88f)/sp.texture.height,fx*t.width/sp.texture.width,fy*t.height/sp.texture.height);}

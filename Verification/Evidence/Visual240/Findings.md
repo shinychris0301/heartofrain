@@ -1,0 +1,6 @@
+# Portrait concept R1 verification
+
+- `Concept.html` is an interactive 360 × 640 design mockup with Home, Game, Shop, Journey, Rankings, Teams, Events and Character views. `Concept_*.png` are browser captures of those views. None is a Unity or Android capture. The mockup uses layout placeholders; it does not invent production ranking or team data, and story copy still comes from the game's existing catalog.
+- The three new PNGs were added as versioned assets with new GUIDs; original artwork and GUIDs were left in place. Unity 6000.3.27f1 imported them and `UnityBindings.json` reports `PASS_UNITY_ASSET_BINDINGS` for Home, the shared page art, Dariya, and portrait-only orientation.
+- An isolated native Home render was attempted twice. The first attempt had no graphics device in `-nographics` mode. The GPU attempt failed in Unity Editor's SearchDatabase startup indexing before a frame was captured. `UnityHomeRender.log` and `UnityHomeRenderGpu.log` record these failures. No device or runtime visual parity is claimed.
+- The production v296 APK was not rebuilt or modified. Existing Home controls, other character states, gameplay art, music, and early-level balance still require the implementation and acceptance work in `240_PORTRAIT_VISUAL_REDESIGN_CONCEPT.md`.

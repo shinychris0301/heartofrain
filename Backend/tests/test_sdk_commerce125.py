@@ -17,8 +17,8 @@ from hotr_backend.sdk_commerce_schemas125 import SdkPurchaseReport125
 from hotr_backend.sdk_schema125 import validate_sdk_database
 from hotr_backend.service import Actor, ServiceError
 from hotr_backend.storage import Database
-from production_fixture122 import ProductionFixture122, CONFIG
-from sdk_fixture125 import SdkProductionFixture125
+from tests.production_fixture122 import ProductionFixture122, CONFIG
+from tests.sdk_fixture125 import SdkProductionFixture125
 
 class SdkCommerce125Tests(unittest.TestCase):
     def setUp(self):

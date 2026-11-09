@@ -31,6 +31,7 @@ namespace HeartOfTheRain.M46 {
         static DrawSprite Add(List<DrawSprite> a,string bank,string key,int atlas,float age,float x,float y,float sx,float sy,int order=34,float alpha=1,float angle=0){
             var d=new DrawSprite{bank=bank,key=key,atlas=atlas,age=age,x=x,y=y,sx=sx,sy=sy,order=order,alpha=alpha,angle=angle};a.Add(d);return d;
         }
+        // The tool effects use the updated R1 visuals; board power-ups use their original atlas bank.
         static DrawSprite FX(List<DrawSprite> a,int atlas,string key,float age,float x,float y,float scale,int order=34,float alpha=1,float angle=0){return Add(a,"power",key,atlas,age,x,y,scale,scale,order,alpha,angle);}
         static void Tint(DrawSprite d,float r,float g,float b){d.red=r;d.green=g;d.blue=b;}
         // A small, damped displacement of the board, never of the HUD.

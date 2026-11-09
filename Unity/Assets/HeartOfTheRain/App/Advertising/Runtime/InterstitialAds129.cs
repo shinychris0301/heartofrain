@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Concurrent;
 using System.Threading;
 using UnityEngine;
@@ -14,18 +13,18 @@ namespace HeartOfTheRain.App.Advertising {
         void Load(Action<bool> done);
         void Show(Action shown,Action done);
     }
-    // Owner decision, 1 November 2026: at the start of levels 1, 6, 11, 16 and so on, never at
-    // launch or after a win. Only the level the player is progressing through counts, once.
+    // Show after the celebration for the first clear of levels 5, 10, 15 and so on.
+    // The caller supplies the pre-win completion count, so replays never qualify.
     public sealed class InterstitialPolicy129 {
         public const int LevelsBetween=5;
         public const string LastLevelKey="HeartOfTheRain.Interstitial129.lastShownLevel";
         readonly Func<string,int,int> read;readonly Action<string,int> write;public bool AnyLevel;
         public InterstitialPolicy129(Func<string,int,int> read,Action<string,int> write){this.read=read;this.write=write;}
-        public bool Due(int level,int completed)=>AnyLevel||level%LevelsBetween==1&&level==completed+1&&level>read(LastLevelKey,0);
+        public bool Due(int level,int completed)=>AnyLevel||level>0&&level%LevelsBetween==0&&level==completed+1&&level>read(LastLevelKey,0);
         public void Mark(int level){write(LastLevelKey,level);AnyLevel=false;}
     }
-    // Grants nothing and contacts no game server. Level start waits only briefly: with
-    // no ad ready the level starts, and the ad stays due if that level is started again.
+    // Grants nothing and contacts no game server. The ad is preloaded before play;
+    // after a win, missing inventory never delays the Home handoff.
     [DisallowMultipleComponent] public sealed class InterstitialAds129:MonoBehaviour {
         const float LoadSeconds=20,ShowSeconds=8,ResumeSeconds=3;
         public static InterstitialAds129 Instance{get;private set;}
@@ -93,14 +92,14 @@ namespace HeartOfTheRain.App.Advertising {
         // An ad loaded for a level the player left is released rather than held in memory.
         public void Prepare(int level,int completed){if(Due(level,completed))Load();else if(!showing)Release();}
         public bool Due(int level,int completed)=>policy!=null&&policy.Due(level,completed);
-        // Runs before the attempt exists, so no life is at stake while the ad is open.
-        public IEnumerator ShowForLevel(int level,int completed,float waitSeconds){
-            if(!Due(level,completed))yield break;
-            Load();float end=Time.unscaledTime+waitSeconds;
-            while(loading&&Time.unscaledTime<end)yield return null;
-            if(!loaded){Release();yield break;}
-            bool finished=false;Show(level,()=>finished=true);
-            while(!finished)yield return null;
+        // Called directly from the celebration's closing callback. Native
+        // loading here would create a visible Home frame or a victory pause.
+        public void ShowPreparedForLevel(int level,int completed,Action done){
+            if(!Due(level,completed)||!loaded||provider==null){
+                if(!showing)Release();
+                done?.Invoke();return;
+            }
+            Show(level,done);
         }
         void OnDestroy(){if(Instance==this)Instance=null;Release();}
     }

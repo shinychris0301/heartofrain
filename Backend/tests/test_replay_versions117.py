@@ -5,8 +5,8 @@ from dataclasses import FrozenInstanceError, replace
 
 from hotr_backend.replay_contract import ReplayError
 from hotr_backend.replay_versions117 import AttemptVersion, WorkerRegistry
-import test_replay_service as fixtures
-import test_replay_contract as contract_fixtures
+from tests import test_replay_service as fixtures
+from tests import test_replay_contract as contract_fixtures
 
 
 class ReplayVersionRegistry117Tests(unittest.TestCase):

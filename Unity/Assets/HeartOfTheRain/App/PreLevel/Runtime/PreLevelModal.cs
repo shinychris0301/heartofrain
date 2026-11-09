@@ -71,7 +71,7 @@ namespace HeartOfTheRain.App.PreLevel
                 }
                 else if(e.kind=="text")
                 {
-                    var t=rt.gameObject.AddComponent<Text>();t.font=assets.home.boldFont;t.text=e.text;t.color=ColorOf(e.color);t.fontSize=e.fontSize;
+                    var t=rt.gameObject.AddComponent<Text>();t.font=assets.home.fontRoles?assets.home.fontRoles.Dialog(e.id):assets.home.boldFont;if(!t.font)t.font=assets.home.boldFont;t.text=e.text;t.color=ColorOf(e.color);t.fontSize=e.fontSize;
                     t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;t.supportRichText=false;t.horizontalOverflow=HorizontalWrapMode.Overflow;t.verticalOverflow=VerticalWrapMode.Truncate;
                     LabelFit.Apply(t,e.width,e.height);
                     if(e.shadow){var shadow=rt.gameObject.AddComponent<Shadow>();shadow.effectColor=new Color(0,.025f,.06f,.9f);shadow.effectDistance=new Vector2(0,-1);}
@@ -83,6 +83,8 @@ namespace HeartOfTheRain.App.PreLevel
                 }
             }
             // Art and labels deliberately stay siblings so they can share exported geometry.
+            HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyNamed(nodes,"level","play-text");
+            HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyActionLabels(nodes);
             foreach(var e in frame.elements)if(!string.IsNullOrEmpty(e.action))
             {
                 var visuals=new List<Graphic>();

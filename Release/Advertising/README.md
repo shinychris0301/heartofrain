@@ -1,12 +1,14 @@
 # Rewarded video setup
 
-The approved first placement is a voluntary **Shop video for 400 coins**,
-**three credited rewards per player-local day**, with a
-**600-second cooldown after each credit**. The Shop note says that free rewards
-can be claimed three times a day; it no longer advertises a fixed timezone or
-cooldown schedule. Reservations,
-no fill, cancellation and incomplete videos do not consume quota or start a
-cooldown. Crossing midnight does not shorten an existing cooldown.
+The current approved placement is a voluntary **Shop video for 400 coins per
+completed video**, with no daily claim limit or cooldown. The Shop note reflects
+that rule. Cancellation, no fill and incomplete videos do not grant coins.
+Distinct completed videos use distinct durable reward IDs; retrying the same
+completion cannot grant twice. See review208 for the signed Android/device
+checks and the remaining provider-verification limitation.
+
+The following timezone/quota notes describe the earlier capped policy and
+remain relevant only to older clients or a future configurable capped offer:
 
 The Android client sends its `java.util.TimeZone` ID and current offset only
 when requesting authenticated ad status. The server uses its own UTC clock and
@@ -17,7 +19,8 @@ first-party `tzdata` package on Windows. See the [Python documentation](https://
 and [Android TimeZone reference](https://developer.android.com/reference/java/util/TimeZone).
 
 A change of timezone waits until the current quota window ends, then follows
-the new zone's local midnights. It cannot clear the current three-reward quota.
+the new zone's local midnights. Under the earlier capped rule it could not
+clear a three-reward quota.
 The travel transition can be shorter than a normal day; there is no additional
 24-hour lockout. The device clock cannot advance a server quota or cooldown.
 Unsupported/non-Android zone IDs use a persisted offset fallback, refreshed on
@@ -26,10 +29,11 @@ reported. Older clients retain the UTC+10 compatibility fallback until a local
 calendar is supplied. Existing credited UTC+10 rewards survive migration: that
 current window completes before the new local calendar takes effect.
 
-The ordinary SDK-free game shows an unavailable placement. The owner supplied
-rewarded unit `R-M-20291714-1` and interstitial unit `R-M-20291714-2`. Publisher
-app ownership, moderation, live delivery and advertising revenue have not been
-verified. Opening Shop never initializes/loads the SDK. The player must
+The ordinary SDK-free game shows an unavailable placement. The configured
+rewarded unit is `R-M-20291714-1` and interstitial unit is `R-M-20291714-2`.
+On the connected phone, the owner observed a real advertiser creative for
+each format, and the rewarded claim credited 400 coins. Revenue/impression
+reporting was not independently audited. The player must
 choose the video, review the explanation/privacy link and explicitly start it.
 The first integration requests non-personalized, age-restricted ads, disables
 location tracking and AppMetrica ad analytics reporting. Required native
@@ -40,14 +44,14 @@ these settings do not establish zero collection or zero pre-consent traffic.
 
 | Format | Public ID | Current behavior |
 | --- | --- | --- |
-| Rewarded video | `R-M-20291714-1` | Voluntary Shop offer; requires explicit consent, an SDK-enabled build and configured managed backend. |
-| Interstitial | `R-M-20291714-2` | Stored separately; no load/show call or automatic interruption point. |
+| Rewarded video | `R-M-20291714-1` | Voluntary Shop/Home offer; explicit prompt, SDK completion callback and local idempotent wallet grant in the current build. |
+| Interstitial | `R-M-20291714-2` | Preloaded for a milestone level and displayed after the celebration for its first clear (levels 5, 10, 15, ...). If no ad is ready, Home opens without waiting. The earlier production build showed a commercial creative before Level 1. |
 
-`advertising.example.json` and the packaged default deliberately use
-`enabled: false` and an empty privacy URL. The owner confirmed that hosting and
-privacy URLs are not ready. A registered unit ID does not supply those inputs.
-The current integration work uses the already reviewed official SDK 8.6.0;
-there is no automatic SDK or main-project engine upgrade.
+The backend `config/ads.json` remains `enabled: false`; the current signed game
+uses its direct local reward path. Its published privacy URL and Yandex
+placements are configured separately from that inactive backend route. The
+integration uses the reviewed official SDK 8.6.0; there is no automatic SDK or
+main-project engine upgrade.
 
 The 107 build tooling prepares a fresh isolated Unity 6000.3.27f1 development
 candidate. It can validate and temporarily package separate advertising and
@@ -129,6 +133,27 @@ interface remains for a future verifiable provider. Its synthetic HMAC adapter
 is restricted to in-process local/staging tests and has no public grant route.
 
 ## Historical SDK build evidence and current build support
+
+### Three Yandex dummy-loader compiler warnings
+
+The pinned Yandex Mobile Ads Unity 8.6.0 import has three `CS0414` warnings in
+`DummyAppOpenAdLoaderClient`, `DummyInterstitialAdLoaderClient`, and
+`DummyRewardedAdLoaderClient`. In an SDK-enabled build clone, run the reviewed
+overlay **after importing the official package and before opening Unity**:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File Release\Advertising\ApplyYandexDummyWarningFix.ps1 -UnityProject C:\path\to\isolated\Game
+```
+
+Run the command from the repository root, or use an absolute script path. It
+accepts only the pinned original or already-patched source hashes, changes one
+event-clearing statement in each file, is safe to rerun, and leaves `.meta`
+files intact. The advertising build boundary pins the patched hashes; an
+unpatched, unknown, or newer vendor import fails closed. Do not suppress
+`CS0414` globally. The signed v239 Android player build compiled with zero
+warnings and zero errors; Editor-only obsolete-API warnings (`CS0618`) remain
+outside this three-warning change. See
+`Codex_Handoff/Documentation/199_SHOP_STARTUP_CACHE_AND_YANDEX_WARNINGS_REVIEW.md`.
 
 The main project remains on Unity 2022.3.62f3 with its original packages/tool
 settings and no native Yandex dependency. The actual official Unity SDK 8.6.0

@@ -15,12 +15,14 @@ namespace HeartOfTheRain.App.Journey
   {Art(f,id+"-art","R4_Start",x,y,w,h,parent,false,enabled?"#FFFFFF":"#788A9D");Label(f,id+"-text",text,x+12,y+7,w-24,h-14,size,parent);Hit(f,id,enabled?action:"disabled",x,y,w,h,text,parent);}
   static void Chrome(JourneyFrame r)
   {
-   var f=r.chrome;float w=r.width,h=r.height;bool wide=w/h>1.4f;float head=wide?70:92;
-   Art(f,"backdrop","ArchiveBackdrop",0,0,w,h);Art(f,"top-bar","HeaderBar",0,0,w,head);
-   Label(f,"title",r.reading?"Story":"Journey",52,wide?8:14,w-104,42,32);
+   var f=r.chrome;float w=r.width,h=r.height;const float head=84;
+   Art(f,"backdrop","TA_Background",0,0,w,h,"",false,"#FFFFFF","cover");
+   Label(f,"title",r.reading?"Story":"Journey",52,22,w-104,43,32,"","#FFFFFF",false);
    if(r.reading){Art(f,"reader-close-art","Close",w-46,16,30,30);Hit(f,"reader-close","reader-close",w-53,9,44,44,"Return to Journey");}
    MainNavigationLayout.AddDock(f,w,h,0);
-   r.viewportY=head;r.viewportHeight=Math.Max(120,h-MainNavigationLayout.ReservedHeight(w,h)-head-2);
+   // Content reaches the bar. The foreground dock covers its raised selected
+   // plate, while the scroll range lets the final actions clear that plate.
+   r.viewportY=head;r.viewportHeight=Math.Max(120,MainNavigationLayout.BarTop(w,h)-2-head);
   }
   static void Card(HomeFrame f,JourneySession s,JourneyChapter c,float x,float y,float w,float h)
   {
@@ -69,14 +71,14 @@ namespace HeartOfTheRain.App.Journey
    Label(f,"reader-chapter",GameLocale.Format("CHAPTER {0}",c.number)+"  ·  "+GameLocale.T(s.State.beat==0?"OPENING":"ENDING"),tx,ty,textW,21,12,"reader","#776442",false);
    var heading=Add(f,"reader-heading","story-title","reader",tx,ty+26,textW,titleH);heading.text=title;heading.fontSize=23;heading.color="#17354E";
    var p=Add(f,"reader-copy","paragraph","reader",tx,textY,textW,textH);p.text=wrapped;p.fontSize=size;p.color="#244255";
-   float by=textY+textH+18;
-   if(s.State.beat==0&&!s.Complete(c.number))Label(f,"reader-next-lock","Ending unlocks after Level "+JourneySession.LastLevel(c.number),tx,by,textW,22,12,"reader","#6C6455",false);
-   else Label(f,"reader-page",(s.State.beat+1)+" / 2",tx,by,textW,22,13,"reader","#6C6455",false);
+   float by=textY+textH+8;
+   if(s.State.beat==0&&!s.Complete(c.number))Label(f,"reader-next-lock","Ending unlocks after Level "+JourneySession.LastLevel(c.number),tx,by,textW,18,12,"reader","#6C6455",false);
+   else Label(f,"reader-page",(s.State.beat+1)+" / 2",tx,by,textW,18,13,"reader","#6C6455",false);
    if(watch){Button(f,"reader-watch","celebration",CelebrationText.T("Watch celebration"),tx,by+32,textW,48,"reader",true,17);by+=62;}
    float bw=Math.Min(150,(textW-12)/2),start=tx+(textW-(bw*2+12))/2;
-   Button(f,"reader-prev","previous","Back",start,by+34,bw,46,"reader",s.State.beat>0,18);
-   Button(f,"reader-next",s.State.beat==1?"reader-close":"next",s.State.beat==1?"Done":"Next",start+bw+12,by+34,bw,46,"reader",s.State.beat==1||s.Complete(c.number),18);
-   f.width=w;f.height=Math.Max(r.viewportHeight,ph+28);
+   Button(f,"reader-prev","previous","Back",start,by+26,bw,46,"reader",s.State.beat>0,18);
+   Button(f,"reader-next",s.State.beat==1?"reader-close":"next",s.State.beat==1?"Done":"Next",start+bw+12,by+26,bw,46,"reader",s.State.beat==1||s.Complete(c.number),18);
+   f.width=w;f.height=Math.Max(r.viewportHeight,ph+16);
   }
   public static JourneyFrame Build(float width,float height,JourneySession session,bool animationAvailable=false)
   {

@@ -22,7 +22,7 @@ namespace HeartOfTheRain.App.Profile {
         public GiftOffer Offer(string playerId)=>null;
         public GiftDecision Claim(string playerId,PendingGift request){throw new InvalidOperationException("Daily Gift is unavailable");}
     }
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || DEVELOPMENT_BUILD || HOTR_DIRECT_PAY132
     // Explicitly untrusted LOCAL development service. Separate repository and
     // receipt namespace; never selected by the release factory. It simulates
     // remote confirmation/retry so no server-security claim is implied.

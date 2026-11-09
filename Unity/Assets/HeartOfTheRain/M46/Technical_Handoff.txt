@@ -42,14 +42,15 @@ an explicit guard, which was not reached by the delivered verification cases.
 Match creation
 3 in line: normal clear. 4 horizontal/vertical: corresponding rocket.
 5 or more in line: Rainbow Orb. Intersecting horizontal and vertical runs:
-Bomb. 2x2 square: Rain Seeker. Priority is orb, bomb, rocket, square. The swapped
+Bomb. 2x2 square: alternating Rain and Golden Seekers (starting with Rain per
+attempt). Priority is orb, bomb, rocket, square. The swapped
 destination is preferred for creation. Canonical layouts were originally
 validated for line matches; some contain dormant 2x2 groups. Only groups
 intersecting newly swapped/fallen/refilled piece IDs resolve, so an unrelated
 opening move does not clear a dormant group elsewhere. Revisit initial-board
 square avoidance in the campaign authoring milestone.
-Golden Seeker has no invented match recipe or unlock rule. It is review-placed
-here and produces TWO Golden Seekers when activated. Targets prefer damageable
+Golden Seeker also enters through starting boosters and produces TWO Golden
+Seeker flights when activated. Targets prefer damageable
 obstacles, then distant eligible gems. A delivery jar is never a seeker target.
 When too few targets exist, excess children dissolve without inventing a hit.
 

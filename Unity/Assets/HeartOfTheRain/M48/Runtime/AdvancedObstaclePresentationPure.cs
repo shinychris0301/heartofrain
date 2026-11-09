@@ -4,7 +4,8 @@ using System.Linq;
 using UnityEngine;
 namespace HeartOfTheRain.M46 {
     public sealed partial class BoardPresentation {
-        static readonly string[] CrystalPulseKeys={"crystal/Crystal_Pulse_Base","crystal/Crystal_Pulse_Middle","crystal/Crystal_Pulse_Top"};
+        static readonly string[] CrystalBodyKeys={"crystalBase","crystalMiddle","crystalTop"};
+        static readonly string[] CrystalDamagedKeys={"crystalBaseDamaged","crystalMiddleDamaged","crystalTopDamaged"};
         public readonly Dictionary<string,Vector2> goalTargets=new Dictionary<string,Vector2>();
         bool AdvancedBody(List<DrawSprite> list,Piece p,BoardStep step,float age,float time){
             if(p.family!="crystal"&&p.family!="cabinet"&&p.family!="pod")return false;
@@ -12,12 +13,17 @@ namespace HeartOfTheRain.M46 {
             float t=hit==null?-1:age-hit.time;
             if(p.family=="crystal"){
                 float height=hit==null?p.hp:CrystalHeight(hit.beforeHP,t);
-                float b=height>=2?1:height>=1?.34f+.66f*(height-1):.34f*height;
-                float middle=Mathf.Max(0,height-2),c=height-b-middle,bottom=p.y-.5f;
-                for(int i=0;i<3;i++){
-                    float size=i==0?b:i==1?middle:c;
-                    if(size>.00001f){var d=Draw(list,"obstacle",CrystalPulseKeys[i],t<0?.8f:t,p.x,bottom+size/2,10);d.sy=size;d.masked=true;}
-                    bottom+=size;
+                // Each R2 segment owns exactly one board cell. Stretching one
+                // old middle atlas frame over the whole column both exposed the
+                // old design and made the new facets look undersized.
+                int count=Mathf.CeilToInt(Mathf.Max(0,height));
+                var keys=hit!=null&&t>=0&&t<.3f?CrystalDamagedKeys:CrystalBodyKeys;
+                for(int i=0;i<count;i++){
+                    float segmentHeight=Mathf.Clamp01(height-i);
+                    if(segmentHeight<=.00001f)continue;
+                    string key=keys[i==0?0:i==count-1?2:1];
+                    var d=Draw(list,"body",key,time,p.x,p.y-.5f+i+segmentHeight*.5f,10);
+                    d.sy=segmentHeight;d.masked=true;
                 }
                 return true;
             }
@@ -54,7 +60,10 @@ namespace HeartOfTheRain.M46 {
             foreach(var c in step.collections){
                 float age=time-c.launch,duration=c.arrival-c.launch;if(age<0||age>duration+.25f)continue;
                 Vector2 target;if(!goalTargets.TryGetValue(c.family,out target))target=new Vector2((columns-1)*.5f,rows+1.6f);
-                if(age>=duration){var d=Draw(list,"body","collectionGlint",0,target.x,target.y,72,.55f+.4f*Ease((age-duration)/.25f));d.alpha=1-(age-duration)/.25f;d.uiOverlay=true;continue;}
+                if(age>=duration){
+                    var d=c.family=="rainlight"?Draw(list,"animation","Obstacle_Rainlight_Collect",age-duration,target.x,target.y,72,.8f):Draw(list,"body","collectionGlint",0,target.x,target.y,72,.55f+.4f*Ease((age-duration)/.25f));
+                    d.visualDuration=.25f;d.alpha=1-(age-duration)/.25f;d.uiOverlay=true;continue;
+                }
                 var pos=FlightPoint(c,age,target);float u=Mathf.Clamp01(age/duration);
                 var body=Draw(list,"body",c.family=="pod"?"waterSpirit":"rainlight",0,pos.x,pos.y,70,c.family=="pod"?(age<.28f?.38f+.42f*Ease(age/.28f):.8f-.38f*Ease((age-.28f)/(duration-.28f))):.55f*(1+.28f*Mathf.Sin(Mathf.PI*u))*(1-.48f*Mathf.Pow(u,5)));
                 body.uiOverlay=true;body.angle=10*Mathf.Sin(age*10)*Mathf.Sin(Mathf.PI*u);

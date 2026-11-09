@@ -86,7 +86,7 @@ namespace HeartOfTheRain.M46
         // so durable win settlement and reward recovery retain their outcome.
         public void RecordPresentationFault(string detail){if(Status=="Won"||Status=="Engine fault")return;Status="Engine fault";FaultDetail=detail;}
         public int QuietMoves {get;private set;} public int GrowthUsed {get;private set;}
-        uint random; int nextId=1,activationSerial,powerOrigin; bool mossHit;float powerStart;
+        uint random; int nextId=1,activationSerial,powerOrigin,seekerBirthCount; bool mossHit;float powerStart;
         readonly HashSet<string> acceptedDamage=new HashSet<string>();
         // A mixed gem/power swap first earns its match reward. That newborn
         // must survive the source and any existing powers chained by its wave.
@@ -355,7 +355,12 @@ namespace HeartOfTheRain.M46
                 // its partner matches, use that matching endpoint instead.
                 int keep=m.cells.Where(Pieces.ContainsKey).OrderBy(k=>Pieces[k].id==preferred?0:Pieces[k].id==secondary?1:2).ThenBy(k=>k).First();
                 foreach(int k in m.cells.OrderBy(k=>k)){Piece p;if(!Pieces.TryGetValue(k,out p)||p.family!="gem")continue;Adjacent(p.x,p.y,m.color,id,.05f,step);
-                    if(k==keep&&kind>=0){p.family="power";p.power=kind;p.color=-1;step.created.Add(p.Copy());if(protectCreated)protectedSwapBirths.Add(p.id);}
+                    if(k==keep&&kind>=0){
+                        // Square matches alternate Rain and Golden seekers within
+                        // this attempt. Count only a power that was actually born.
+                        int bornKind=kind==11?(seekerBirthCount++%2==0?11:16):kind;
+                        p.family="power";p.power=bornKind;p.color=-1;step.created.Add(p.Copy());if(protectCreated)protectedSwapBirths.Add(p.id);
+                    }
                     else RemoveGem(p,step,.05f,"match");}
             }Finish(step,result);
         }

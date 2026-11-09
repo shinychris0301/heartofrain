@@ -39,7 +39,7 @@ namespace HeartOfTheRain.App.Home
         {
             if(!label)return;float width=label.rectTransform.rect.width,height=label.rectTransform.rect.height;
             if(height<10){label.text="";return;} // Keep the full accessible name; do not squeeze ink into an unreadable blue inset.
-            LabelFit.Apply(label,width,height,9);var shadow=label.GetComponent<Shadow>();if(shadow)shadow.effectDistance=new Vector2(0,-Mathf.Min(1,height*.08f));
+            LabelFit.Apply(label,width,height,9);var shadow=label.GetComponent<Shadow>();if(shadow&&!label.GetComponent<Outline>())shadow.effectDistance=new Vector2(0,-Mathf.Min(1,height*.08f));
             if(label.preferredHeight>height+.01f){label.text="";return;}
             if(label.preferredWidth<=width)return;
             string text=label.text;while(text.Length>0&&label.preferredWidth>width){text=text.Substring(0,text.Length-1);label.text=text+"\u2026";}

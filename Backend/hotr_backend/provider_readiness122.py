@@ -61,9 +61,10 @@ def _vk_report(origin, value):
     errors = []
     enabled = False
     callback_matches = False
-    if (type(value) is not dict or set(value) != _VK_FIELDS
+    if (type(value) is not dict or not _VK_FIELDS <= set(value) <= _VK_FIELDS | {'mode'}
             or type(value.get('enabled')) is not bool
-            or any(type(value.get(key)) is not str for key in ('clientId', 'redirectUri'))):
+            or any(type(value.get(key)) is not str for key in ('clientId', 'redirectUri'))
+            or value.get('mode', 'web') not in ('web', 'android')):
         errors.append('vk_fields_invalid')
     else:
         enabled = value['enabled']
@@ -72,11 +73,12 @@ def _vk_report(origin, value):
                 errors.append('vk_disabled_fields_must_be_empty')
         else:
             try:
-                VkConfiguration(True, value['clientId'], value['redirectUri'])
+                VkConfiguration(True, value['clientId'], value['redirectUri'], value.get('mode', 'web'))
             except (TypeError, ValueError):
                 errors.append('vk_configuration_invalid')
-            callback_matches = bool(origin and value['redirectUri'] == origin + CALLBACK_PATH)
-            if not callback_matches:
+            native = value.get('mode', 'web') == 'android'
+            callback_matches = bool(not native and origin and value['redirectUri'] == origin + CALLBACK_PATH)
+            if not native and not callback_matches:
                 errors.append('vk_callback_origin_mismatch')
     blockers = list(errors)
     if not enabled:
@@ -117,6 +119,8 @@ def _advertising_report(value, backend):
         errors.append('advertising_backend_policy_invalid')
     if policy is not None and policy.completionMode != 'sdk_client_reported_capped':
         errors.append('yandex_trusted_completion_unsupported')
+    if policy is not None and (policy.dailyLimit != 0 or policy.cooldownSeconds != 0):
+        errors.append('advertising_backend_policy_outdated')
     if client_enabled != backend_enabled:
         errors.append('advertising_client_backend_enablement_mismatch')
     blockers = list(errors)
@@ -126,8 +130,10 @@ def _advertising_report(value, backend):
             'backendEnabled': backend_enabled, 'privacyConfigured': privacy_configured,
             'readyForProviderTest': not blockers, 'blockers': blockers,
             'completionMode': 'sdk_client_reported_capped',
-            'completionAuthoritative': False, 'rewardCoins': 400, 'dailyLimit': 3,
-            'cooldownSeconds': 600, 'interstitialPlacementAdded': False,
+            'completionAuthoritative': False, 'rewardCoins': 400,
+            'dailyLimit': policy.dailyLimit if policy is not None else None,
+            'cooldownSeconds': policy.cooldownSeconds if policy is not None else None,
+            'interstitialPlacementAdded': False,
             'liveAcceptanceVerified': False}
 
 

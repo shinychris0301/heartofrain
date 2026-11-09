@@ -22,14 +22,19 @@ namespace HeartOfTheRain.App.Profile {
     }
     [Serializable] public sealed class DirectPurchaseIntent {
         public string orderId,commandId,productId,storeProductId,developerPayload,purchaseId,invoiceId,phase;
-        public int amountMinor;public bool sandbox;
+        public int amountMinor,localDay;public bool sandbox;
     }
     [Serializable] public sealed class DirectPurchaseReceipt {
         public string purchaseId,invoiceId,orderId,productId,storeProductId,phase;
-        public int amountMinor;public bool sandbox;
+        public int amountMinor,localDay;public bool sandbox;
     }
     [Serializable] public sealed class LifeCreditReceipt {public string key;public long at;public int lives;}
     [Serializable] public sealed class LifeRefillReceipt {public string key;public long at;public int coins,livesBefore,livesAfter;}
+    [Serializable] public sealed class ToolPurchaseReceipt {public string commandId,attemptId;public int tool,coins;}
+    // Provisional in-level prices, kept in one catalog for the local wallet.
+    public static class ToolPurchaseRules {
+        public static int Price(int tool){switch(tool){case 0:return 300;case 1:return 400;case 2:return 500;case 3:return 600;default:throw new ArgumentOutOfRangeException(nameof(tool));}}
+    }
     // Owner decisions: one life every 30 minutes up to maxLives (22 October 2026),
     // and a full refill at zero lives for 900 coins (24 October 2026). Times are
     // device UTC seconds until a trusted time service exists.
@@ -43,6 +48,7 @@ namespace HeartOfTheRain.App.Profile {
         public int[] starting={5,5,3,2},tools={3,3,3,3};
         public List<AttemptRecord> attempts=new List<AttemptRecord>();
         public List<RewardReceipt> rewards=new List<RewardReceipt>();
+        public List<ToolPurchaseReceipt> toolPurchases=new List<ToolPurchaseReceipt>();
         // The receipt and its wallet grant are committed in the same profile revision.
         public List<DirectPurchaseIntent> directPurchaseIntents=new List<DirectPurchaseIntent>();
         public List<DirectPurchaseReceipt> directPurchaseReceipts=new List<DirectPurchaseReceipt>();
@@ -64,6 +70,7 @@ namespace HeartOfTheRain.App.Profile {
             // are empty, while an invalid populated journal still fails closed.
             if(directPurchaseIntents==null)directPurchaseIntents=new List<DirectPurchaseIntent>();
             if(directPurchaseReceipts==null)directPurchaseReceipts=new List<DirectPurchaseReceipt>();
+            if(toolPurchases==null)toolPurchases=new List<ToolPurchaseReceipt>();
             Guid id;if(schemaVersion!=1||!Guid.TryParseExact(playerId,"N",out id)||revision<0)throw new InvalidOperationException("Unsupported or invalid profile");
             if(coins<0||stars<0||maxLives<1||lives<0||lives>maxLives||completed<0||completed>50||currentLevel<1||currentLevel>Math.Min(50,completed+1))throw new InvalidOperationException("Invalid profile progression or balances");
             new RewardGrant{starting=starting,tools=tools}.Validate();
@@ -77,13 +84,19 @@ namespace HeartOfTheRain.App.Profile {
             }
             if(active>1)throw new InvalidOperationException("Conflicting attempts");
             ids.Clear();foreach(var r in rewards){if(r==null||string.IsNullOrEmpty(r.key)||r.key.Length>256||!ids.Add(r.key)||string.IsNullOrEmpty(r.source)||r.grant==null)throw new InvalidOperationException("Invalid reward receipt");r.grant.Validate();}
+            if(toolPurchases.Count>100000)throw new InvalidOperationException("Invalid tool purchase journal");
+            ids.Clear();foreach(var r in toolPurchases){
+                if(r==null||!Guid.TryParseExact(r.commandId,"N",out id)||!ids.Add(r.commandId)||
+                   !attempts.Any(a=>a.id==r.attemptId)||r.tool<0||r.tool>3||r.coins<=0)
+                    throw new InvalidOperationException("Invalid tool purchase receipt");
+            }
             if(directPurchaseIntents==null||directPurchaseReceipts==null||directPurchaseIntents.Count>100000||directPurchaseReceipts.Count>100000)throw new InvalidOperationException("Invalid direct purchase journal");
             ids.Clear();foreach(var i in directPurchaseIntents){
-                if(i==null||!Guid.TryParseExact(i.orderId,"N",out id)||!ids.Add(i.orderId)||!Guid.TryParseExact(i.commandId,"N",out id)||string.IsNullOrWhiteSpace(i.productId)||string.IsNullOrWhiteSpace(i.storeProductId)||i.developerPayload!="hotr-order-v1:"+i.orderId+":"+i.commandId||i.amountMinor<=0||!new[]{"Intent","Dispatched","OutcomeUnknown","Confirmed","Acknowledged","Terminal","RefundReview"}.Contains(i.phase))throw new InvalidOperationException("Invalid direct purchase intent");
+                if(i==null||!Guid.TryParseExact(i.orderId,"N",out id)||!ids.Add(i.orderId)||!Guid.TryParseExact(i.commandId,"N",out id)||string.IsNullOrWhiteSpace(i.productId)||string.IsNullOrWhiteSpace(i.storeProductId)||i.developerPayload!="hotr-order-v1:"+i.orderId+":"+i.commandId||i.amountMinor<=0||i.localDay<0||i.localDay>99991231||!new[]{"Intent","Dispatched","OutcomeUnknown","Deferred","Confirmed","Acknowledged","Terminal","RefundReview"}.Contains(i.phase))throw new InvalidOperationException("Invalid direct purchase intent");
             }
             ids.Clear();foreach(var r in directPurchaseReceipts){
-                if(r==null||!Guid.TryParse(r.purchaseId,out id)||!ids.Add(r.purchaseId)||!Guid.TryParseExact(r.orderId,"N",out id)||string.IsNullOrWhiteSpace(r.productId)||string.IsNullOrWhiteSpace(r.storeProductId)||r.amountMinor<=0||!new[]{"Credited","Acknowledged","RefundReview"}.Contains(r.phase)||
-                    !directPurchaseIntents.Any(i=>i.orderId==r.orderId&&i.productId==r.productId&&i.storeProductId==r.storeProductId&&i.purchaseId==r.purchaseId)||
+                if(r==null||!Guid.TryParse(r.purchaseId,out id)||!ids.Add(r.purchaseId)||!Guid.TryParseExact(r.orderId,"N",out id)||string.IsNullOrWhiteSpace(r.productId)||string.IsNullOrWhiteSpace(r.storeProductId)||r.amountMinor<=0||r.localDay<0||r.localDay>99991231||!new[]{"Credited","Acknowledged","RefundReview"}.Contains(r.phase)||
+                    !directPurchaseIntents.Any(i=>i.orderId==r.orderId&&i.productId==r.productId&&i.storeProductId==r.storeProductId&&i.purchaseId==r.purchaseId&&i.localDay==r.localDay)||
                     !rewards.Any(v=>v.key=="rustore:"+r.purchaseId&&v.source=="rustore-direct"))throw new InvalidOperationException("Invalid direct purchase receipt");
             }
             if(livesRefillDueUnix<0||lifeCredits==null||lifeRefills==null||lifeCredits.Count>100000||lifeRefills.Count>100000)throw new InvalidOperationException("Invalid life journal");
@@ -139,7 +152,7 @@ namespace HeartOfTheRain.App.Profile {
             a.completedBefore=p.completed;a.firstClear=a.level==p.completed+1;
             if(a.firstClear){p.coins=checked(p.coins+a.coins);p.stars=checked(p.stars+a.stars);p.completed++;p.currentLevel=Math.Min(50,p.completed+1);a.awardedCoins=a.coins;a.awardedStars=a.stars;}
             a.completedAfter=p.completed;a.livesAfter=p.lives;a.state="Won";
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || DEVELOPMENT_BUILD || HOTR_DIRECT_PAY132
             if(rainCupTime.HasValue)DevelopmentRainCupService.RecordWin(p,a,rainCupTime.Value);
 #endif
             return a;
@@ -199,6 +212,17 @@ namespace HeartOfTheRain.App.Profile {
             string key=tool+":"+command;var prior=a.toolCommands.FirstOrDefault(v=>v.EndsWith(":"+command,StringComparison.Ordinal));if(prior!=null){if(prior!=key)throw new InvalidOperationException("Tool command contents changed");return false;}
             if(a.state!="Started"||p.tools[tool]<=0)throw new InvalidOperationException("No active attempt or tool available");p.tools[tool]--;a.toolCommands.Add(key);return true;
         });}
+        public ToolPurchaseReceipt BuyTool(string attempt,string command,int tool)=>Change(p=>{
+            Guid parsed;if(!Guid.TryParseExact(command,"N",out parsed))throw new InvalidOperationException("Invalid tool purchase command");
+            int price=ToolPurchaseRules.Price(tool);
+            var prior=p.toolPurchases.FirstOrDefault(r=>r.commandId==command);
+            if(prior!=null){if(prior.attemptId!=attempt||prior.tool!=tool||prior.coins!=price)throw new InvalidOperationException("Tool purchase command changed");return prior;}
+            var active=Find(p,attempt);
+            if(active.state!="Started")throw new InvalidOperationException("No active attempt");
+            if(p.coins<price)throw new InvalidOperationException("Not enough coins");
+            p.coins-=price;p.tools[tool]=checked(p.tools[tool]+1);
+            var receipt=new ToolPurchaseReceipt{commandId=command,attemptId=attempt,tool=tool,coins=price};p.toolPurchases.Add(receipt);return receipt;
+        });
         public bool Grant(string key,string source,RewardGrant grant)=>Change(p=>ApplyGrant(p,key,source,grant));
         public static bool ApplyGrant(PlayerProfile p,string key,string source,RewardGrant grant){
             if(grant==null)throw new ArgumentNullException(nameof(grant));grant.Validate();var old=p.rewards.FirstOrDefault(r=>r.key==key);

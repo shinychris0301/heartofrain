@@ -55,7 +55,12 @@ namespace HeartOfTheRain.App.Advertising.Editor {
                     if(fault=="placement")config=config.Replace(AdvertisingConfiguration107.RewardedUnitId,"R-M-20291714-9");
                     Check(AdvertisingCombinedBoundary126.Validate(config,symbols,compiled,observed,gradle,manifest).Length>0,"RejectCombinedBoundary_"+fault);
                 }
-                Check(AdvertisingBuild107.CombinedErrors126().Length==0,"ActualOrdinaryDisabledProfileRemainsUnchanged");
+                var packaged=File.ReadAllText(AdvertisingConfiguration107.ResourceAssetPath);
+                RewardedAdsConfiguration85 actual;string parseError;
+                Check(RewardedAdsConfiguration85.TryParsePackaged(packaged,out actual,out parseError),"ActualAdvertisingConfigurationParses");
+                var actualErrors=AdvertisingBuild107.CombinedErrors126();
+                if(actual.enabled)Check(actualErrors.Contains("Ads126ActualYandexSdkBranchRequired"),"EnabledMainProjectWithoutImportedSdkCannotBuildAds");
+                else Check(actualErrors.Length==0,"ActualOrdinaryDisabledProfileRemainsUnchanged");
                 report.status="PASS_NATIVE_COMBINED_ADVERTISING126";
             }catch(Exception error){report.errors.Add(error is InvalidOperationException?error.Message:error.GetType().Name);}
             string output=Environment.GetEnvironmentVariable("HOTR_REVIEW126_ADVERTISING_OUT");if(string.IsNullOrEmpty(output))throw new InvalidOperationException("ExplicitAds126OutputRequired");Directory.CreateDirectory(output);File.WriteAllText(Path.Combine(output,"AdvertisingCombined126.json"),JsonUtility.ToJson(report,true));

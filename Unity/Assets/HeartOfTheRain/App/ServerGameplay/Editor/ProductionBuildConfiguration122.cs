@@ -48,12 +48,12 @@ namespace HeartOfTheRain.App.ServerGameplay.Editor {
             if(SdkCheckoutBuild125.GuardIfSelected(report))return true;
             var server=Imported(ServerProductionConfiguration122.ResourceKey,ServerProductionConfiguration122.ResourceAssetPath);
             var checkout=Imported(ServerProductionConfiguration122.CheckoutResourceKey,ServerProductionConfiguration122.CheckoutResourceAssetPath);
-            var defines=PlayerSettings.GetScriptingDefineSymbolsForGroup(BuildTargetGroup.Android).Split(';');
+            var defines=PlayerSettings.GetScriptingDefineSymbols(NamedBuildTarget.Android).Split(';');
             if(!server.present&&!checkout.present&&!defines.Contains("HOTR_PRODUCTION122"))return false;
             bool staging=AssetDatabase.GetAllAssetPaths().Any(StagingServerBuild104.ReservedResourcePath);
             var options=report.summary.options;
             var errors=Validate(report.summary.platform==BuildTarget.Android,(options&(BuildOptions.Development|BuildOptions.AllowDebugging|BuildOptions.ConnectWithProfiler|BuildOptions.EnableDeepProfilingSupport))!=0,
-                PlayerSettings.Android.useCustomKeystore,(int)PlayerSettings.Android.minSdkVersion,PlayerSettings.GetApplicationIdentifier(BuildTargetGroup.Android),defines,server,checkout,staging).ToList();
+                PlayerSettings.Android.useCustomKeystore,(int)PlayerSettings.Android.minSdkVersion,PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android),defines,server,checkout,staging).ToList();
             var advertising=Imported(AdvertisingConfiguration107.ResourceKey,AdvertisingConfiguration107.ResourceAssetPath);
             RewardedAdsConfiguration85 ads;string why;
             if(!advertising.present||advertising.failed||!RewardedAdsConfiguration85.TryParsePackaged(advertising.json,out ads,out why))errors.Add("ProductionAdvertisingPayloadInvalid");

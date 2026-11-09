@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.Localization;
+using HeartOfTheRain.Branding.Fonts;
 namespace HeartOfTheRain.App.Celebrations
 {
     // Presentation only. Rewards and progression belong to LevelCompleteSession.
@@ -17,6 +18,13 @@ namespace HeartOfTheRain.App.Celebrations
         Action closed;GameObject previousFocus;readonly CelebrationPlaybackSession playback=new CelebrationPlaybackSession();float elapsed=>playback.Elapsed;int locale=-1;
         bool focused=true,suspended;Vector2Int lastSize;Rect lastSafe;
         float lastScale;CelebrationGeometry geometry;
+        OptionFFontRoles FontRoles=>assets&&assets.ui&&assets.ui.preLevel&&assets.ui.preLevel.home?assets.ui.preLevel.home.fontRoles:null;
+        Font Fallback(Text t)=>t.name=="Story text"?assets.ui.preLevel.home.regularFont:assets.ui.preLevel.home.boldFont;
+        void AssignFont(Text t,string value){
+            var roles=FontRoles;Font candidate=roles?roles.ChapterCelebration(t.name):null;
+            if(candidate)foreach(char c in value)if(!char.IsControl(c)&&!candidate.HasCharacter(c)){candidate=null;break;}
+            t.font=candidate?candidate:Fallback(t);
+        }
         static int closedFrame=-1;
         public static bool ConsumedInputThisFrame=>closedFrame==Time.frameCount;
         public bool IsVisible=>canvas&&canvas.gameObject.activeSelf;
@@ -54,7 +62,7 @@ namespace HeartOfTheRain.App.Celebrations
             title=Label("Chapter title",safe,24,Color.white);chapterName=Label("Chapter name",safe,16,new Color(1,.94f,.80f));range=Label("Chapter range",safe,12,new Color(1,.88f,.64f));
             caption=Rect("Story caption",safe);var panel=Sprite("Caption well",caption,assets.ui.Find("LC_RewardWell"),true);Stretch(panel.rectTransform);
             speaker=Label("Speaker",caption,14,new Color(.53f,.38f,.16f));
-            copy=Label("Story text",caption,17,new Color(.09f,.20f,.30f));copy.font=assets.ui.preLevel.home.regularFont;copy.horizontalOverflow=HorizontalWrapMode.Wrap;
+            copy=Label("Story text",caption,17,new Color(.09f,.20f,.30f));copy.horizontalOverflow=HorizontalWrapMode.Wrap;
             var br=Rect("Continue",safe);var bi=br.gameObject.AddComponent<Image>();bi.sprite=assets.ui.Find("R4_Start");bi.preserveAspect=false;
             close=br.gameObject.AddComponent<Button>();close.targetGraphic=bi;close.onClick.AddListener(Finish);
             buttonText=Label("Continue text",br,22,Color.white);Stretch(buttonText.rectTransform);
@@ -71,19 +79,21 @@ namespace HeartOfTheRain.App.Celebrations
             Place((RectTransform)daria.transform,g.dariaX,g.dariaY,g.dariaSize,g.dariaSize);
             float plaqueW=g.landscape?g.captionW:Math.Min(360,g.width-28),plaqueX=g.landscape?g.captionX:(g.width-plaqueW)/2;
             Place((RectTransform)safe.Find("Chapter plaque"),plaqueX,12,plaqueW,96);
-            Place(title.rectTransform,plaqueX+18,23,plaqueW-36,30);Place(chapterName.rectTransform,plaqueX+18,51,plaqueW-36,24);Place(range.rectTransform,plaqueX+18,76,plaqueW-36,20);
+            // The raised gold crest overlaps the plaque's upper text inset. Keep
+            // the three lines visually centered within the usable blue area.
+            Place(title.rectTransform,plaqueX+18,30,plaqueW-36,30);Place(chapterName.rectTransform,plaqueX+18,55,plaqueW-36,24);Place(range.rectTransform,plaqueX+18,80,plaqueW-36,20);
             Place(caption,g.captionX,g.captionY,g.captionW,g.captionH);
             Place(speaker.rectTransform,16,12,g.captionW-32,22);
             Place(copy.rectTransform,18,38,g.captionW-36,g.captionH-111);
             Place(close.GetComponent<RectTransform>(),g.buttonX,g.buttonY,g.buttonW,56);
-            chapterName.text=StoryLocale.Title(chapter.chapter,chapter.title);Fit(chapterName);
-            title.text=CelebrationText.Format("Chapter {0} complete",chapter.chapter);Fit(title);
-            range.text=CelebrationText.Format("Levels {0}–{1}",CelebrationMotion.FirstLevel(chapter.chapter),CelebrationMotion.LastLevel(chapter.chapter));
+            chapterName.text=StoryLocale.Title(chapter.chapter,chapter.title);AssignFont(chapterName,chapterName.text);Fit(chapterName);
+            title.text=CelebrationText.Format("Chapter {0} complete",chapter.chapter);AssignFont(title,title.text);Fit(title);
+            range.text=CelebrationText.Format("Levels {0}–{1}",CelebrationMotion.FirstLevel(chapter.chapter),CelebrationMotion.LastLevel(chapter.chapter));AssignFont(range,range.text);
             lastSize=new Vector2Int(Screen.width,Screen.height);lastSafe=Screen.safeArea;lastScale=home.CurrentUIScale;locale=GameLocale.Revision;refit=true;
         }
         // Labels are regenerated only when their text or geometry changes, not
         // every frame of the 9 s cinematic.
-        void SetText(Text t,string value){if(!refit&&t.text==value)return;t.text=value;Fit(t);}
+        void SetText(Text t,string value){if(!refit&&t.text==value)return;t.text=value;AssignFont(t,value);Fit(t);}
         void Update()
         {
             if(!IsVisible)return;
@@ -108,7 +118,7 @@ namespace HeartOfTheRain.App.Celebrations
             daria.Sample(Mathf.Max(0,elapsed-2.4f),0,reduced,pose.dariaAlpha);
             SetText(speaker,CelebrationText.T(beat==0?"Village restored":beat==1?"Daria":"A message from the city"));
             string story=CelebrationText.T(chapter.captions[Mathf.Min(beat,chapter.captions.Length-1)]);
-            if(refit||copy.text!=story){copy.text=story;copy.fontSize=17;while(copy.fontSize>12&&copy.preferredHeight>copy.rectTransform.rect.height)copy.fontSize--;}
+            if(refit||copy.text!=story){copy.text=story;AssignFont(copy,story);copy.fontSize=17;while(copy.fontSize>12&&copy.preferredHeight>copy.rectTransform.rect.height)copy.fontSize--;}
             SetText(buttonText,CelebrationText.T(elapsed>=CelebrationMotion.FinaleDuration?"Continue":"Skip"));refit=false;
             for(int i=0;i<stars.Length;i++)
             {
@@ -130,10 +140,12 @@ namespace HeartOfTheRain.App.Celebrations
         }
         public void Finish()
         {
-            if(!IsVisible||!playback.Close())return;closedFrame=Time.frameCount;canvas.gameObject.SetActive(false);if(music)music.Stop();
+            if(!IsVisible||!playback.Close())return;closedFrame=Time.frameCount;if(music)music.Stop();
             if(ownedListener){Destroy(ownedListener);ownedListener=null;}
-            if(EventSystem.current&&previousFocus&&previousFocus.activeInHierarchy)EventSystem.current.SetSelectedGameObject(previousFocus);
+            // Complete the Home handoff while the cinematic still covers gameplay.
             var callback=closed;closed=null;callback?.Invoke();
+            canvas.gameObject.SetActive(false);
+            if(EventSystem.current&&previousFocus&&previousFocus.activeInHierarchy)EventSystem.current.SetSelectedGameObject(previousFocus);
         }
         public void Cancel(){closed=null;Finish();}
         void OnApplicationPause(bool value){suspended=value;AudioFocus();}
@@ -141,7 +153,7 @@ namespace HeartOfTheRain.App.Celebrations
         void AudioFocus(){if(!music)return;if(suspended||!focused)music.Pause();else if(IsVisible)music.UnPause();}
         void OnDestroy(){playback.Close();closed=null;if(music)music.Stop();if(ownedListener)Destroy(ownedListener);}
         Text Label(string name,Transform parent,int size,Color color)
-        {var t=Rect(name,parent).gameObject.AddComponent<Text>();t.font=assets.ui.preLevel.home.boldFont;t.fontSize=size;t.color=color;t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;t.supportRichText=false;t.horizontalOverflow=HorizontalWrapMode.Overflow;t.verticalOverflow=VerticalWrapMode.Truncate;return t;}
+        {var t=Rect(name,parent).gameObject.AddComponent<Text>();AssignFont(t,"");t.fontSize=size;t.color=color;t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;t.supportRichText=false;t.horizontalOverflow=HorizontalWrapMode.Overflow;t.verticalOverflow=VerticalWrapMode.Truncate;return t;}
         static void Fit(Text t){int start=t.name=="Chapter title"?24:t.name=="Continue text"?22:t.name=="Chapter name"?16:14;t.fontSize=start;LabelFit.Apply(t,t.rectTransform.rect.width-12,t.rectTransform.rect.height,11);}
         static RawImage Raw(string name,Transform parent){var r=Rect(name,parent).gameObject.AddComponent<RawImage>();r.raycastTarget=false;return r;}
         static Image Sprite(string name,Transform parent,Sprite sprite,bool sliced){var im=Rect(name,parent).gameObject.AddComponent<Image>();im.sprite=sprite;im.type=sliced?Image.Type.Sliced:Image.Type.Simple;im.pixelsPerUnitMultiplier=sliced?4:1;im.raycastTarget=false;return im;}

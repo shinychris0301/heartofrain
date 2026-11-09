@@ -54,6 +54,10 @@ namespace HeartOfTheRain.Verification {
    first.Request("skip");first.Request("skip");home=UnityEngine.Object.FindFirstObjectByType<HomePage>();flow=home.GetComponent<HomeLevelFlow>();host=home.GetComponent<PlayerProfileHost>();flow.Open(1);home.GetComponent<PreLevelModal>().Requested("play");yield return WaitReady();
    host.Service.Change(p=>{p.coins=1600;return true;});host.Refresh();BudgetOne();Swap();while(game.Busy)yield return null;controller=game.GetComponent<NoMovesController>();while(!controller.Active)yield return null;
    Check(controller.Page.Screen=="notice"&&controller.Page.Visible,"The zero-move turn shows one out-of-moves notice first");
+   var noticeBand=controller.Page.Nodes["Notice band"].GetComponent<Image>();
+   Check(controller.Page.art&&noticeBand.sprite==controller.Page.art.notice&&!controller.Page.Nodes.ContainsKey("Notice frame"),"The live notice presents only its original band, with no second panel");
+   var noticeRoot=controller.Page.Nodes["No Moves content"];var noticeSafe=(RectTransform)noticeRoot.parent;
+   Check(noticeBand.rectTransform.rect.width<noticeSafe.rect.width&&noticeBand.rectTransform.rect.height==86,"The original short notice stays within the safe area");
    Check(game.ReviewInputBlocked&&controller.Page.R3==null,"The board is blocked and no Continue prefab flashes behind the notice");Capture("Connected_Notice_EN.png");
    controller.Request("back");Check(controller.Page.Screen=="notice"&&host.Service.Read().lives==5,"Back cannot dismiss or settle the timed notice");
    yield return new WaitForSecondsRealtime(.25f);Check(controller.Page.Screen=="notice","Notice remains visible long enough to read");
@@ -62,8 +66,12 @@ namespace HeartOfTheRain.Verification {
     if(controller.Page.Screen=="loading"){Check(controller.Page.R3!=null,"Loading never displays the obsolete fallback Continue panel");if(firstOverlay==null)firstOverlay=controller.Page.R3;else Check(firstOverlay==controller.Page.R3,"Loading uses one Continue instance");}
     yield return null;
    }
-   Check(game.Model.Status=="Out of moves"&&!game.GetComponent<GameplayHUD>().LossPending,"Zero-move turn is intercepted before old loss settlement");Check(controller.Page.Screen=="offer"&&host.Service.Read().lives==5,"The notice transitions to the Continue offer without a life debit");Check(firstOverlay==null||firstOverlay==controller.Page.R3,"Resolved offer reuses the same loading prefab");
+   Check(game.Model.Status=="Out of moves"&&!game.GetComponent<GameplayHUD>().LossPending,"Zero-move turn is intercepted before old loss settlement");Check(controller.Page.Screen=="offer"&&host.Service.Read().lives==5,"The notice transitions to the Continue offer without a life debit");Check(firstOverlay==null||firstOverlay==controller.Page.R3,"Resolved offer reuses the same loading prefab");Check(!Field<Canvas>(controller.Page,"canvas").gameObject.activeSelf,"Continue does not draw the notice canvas underneath its panel");
    string attempt=Field<string>(flow,"attemptId");var beforeBoard=game.Model;string checkpoint=JsonUtility.ToJson(beforeBoard.Checkpoint());Check(host.Service.Read().attempts.Last().state=="Started","Attempt remains started");Capture("Connected_Offer_EN.png");
+   if(Environment.GetEnvironmentVariable("HOTR_NO_MOVES_NOTICE_ONLY")=="1"){
+    report.scope="Native Editor connected GameplayScreen, one-move exhaustion, original single-band notice, safe-area layout, input blocking, minimum display duration and transition to one Continue offer. No purchase or Android claim.";
+    report.flow.Add("Live zero-move turn / single-band notice / one Continue offer / no life loss");Finish(null);yield break;
+   }
    // Exercise the actual page with a deliberately delayed asset/error and a
    // cancelled presentation. These are UI-only fixtures: no profile mutation.
    var timingObject=new GameObject("No Moves delayed-art fixture");var timing=timingObject.AddComponent<NoMovesPage>();timing.home=home;timing.ShowExhaustionNotice(0);timing.Show("loading",null,0,true);

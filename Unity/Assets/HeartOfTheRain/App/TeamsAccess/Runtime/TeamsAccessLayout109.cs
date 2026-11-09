@@ -21,7 +21,7 @@ namespace HeartOfTheRain.App.TeamsAccess {
    var r=new OnlineTeamsFrame82{width=w,height=h,artScale=cw/1000};r.chrome.width=r.overlay.width=w;r.chrome.height=r.overlay.height=h;r.content.width=w;
    var bg=Add(r.chrome,"online-teams-background","cover109",0,0,w,h);bg.asset="TA_Background";
    bool member=view.team?.isMember==true,details=view.details!=null||view.detailsOpen||member;float top;
-   Text(r.chrome,"online-teams-title",T(details?"team_details":"teams"),cx+(details?4:35),22,cw-(details?68:70),43,29,"#FFFFFF",false);
+   Text(r.chrome,"online-teams-title",T(details?"team_details":"teams"),cx+(details?4:35),22,cw-(details?68:70),43,32,"#FFFFFF",false);
    if(details){CloseDisc(r.chrome,"online-details-close","close-details",cx+cw-48,20);top=83;}
    else{
     Art(r.chrome,"online-access-tabs","TA_Tab_Track",cx+22,80,cw-44,48);float half=(cw-44)/2;
@@ -87,7 +87,7 @@ namespace HeartOfTheRain.App.TeamsAccess {
   }
   static string PendingMessage(OnlineTeamsView82 v){string reason=v.mutationError.Length>0?v.mutationError:v.status;return string.IsNullOrEmpty(reason)||reason==T("Pending")||reason==T("Loading")?T("Pending"):T("Pending")+"\n"+reason;}
   static void RecoveryCaption(HomeFrame f,string id){
-   var hit=f.elements.First(e=>e.id==id);var label=f.elements.First(e=>e.id==id+"-label");label.x=hit.x+5;label.width=hit.width-10;label.fontSize=14;
+   var hit=f.elements.First(e=>e.id==id);var label=f.elements.First(e=>e.id==id+"-label");label.x=hit.x+4;label.width=hit.width-8;label.fontSize=14;
    // Fixed localized captions only: split at a word boundary into at most
    // two complete lines. The full accessible name on the hit stays unchanged.
    string[] words=label.text.Split(new[]{' '},StringSplitOptions.RemoveEmptyEntries);if(words.Length<2)return;int best=1,spread=int.MaxValue;

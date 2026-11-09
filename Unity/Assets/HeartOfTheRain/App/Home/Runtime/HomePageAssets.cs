@@ -10,6 +10,8 @@ namespace HeartOfTheRain.App.Home
         public Sprite chapterBackground;
         public Font regularFont;
         public Font boldFont;
+        public HeartOfTheRain.Branding.Fonts.OptionFFontRoles fontRoles;
+        public Material startLevelTextMaterial;
         public TextAsset layout;
         public TextAsset previewState;
         public HomeSprite[] sprites;

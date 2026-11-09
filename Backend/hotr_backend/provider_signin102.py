@@ -86,10 +86,15 @@ class ProviderSignin102:
         value = dict(playerId=flow['source_player'], provider='vk', available=self.enabled,
                      phase=flow['phase'], flowId=flow['id'], requestId=flow['request_id'],
                      expiresAt=flow['expires_at'], serverUtc=now, authorizeUrl='',
+                     authMode=self.configuration.mode, authState='', codeChallenge='',
                      targetPlayerId=target,
                      requiresConfirmation=bool(target and target != flow['source_player']))
         if flow['phase'] == 'Pending' and flow['configuration_digest'] == self.configuration.fingerprint:
-            value['authorizeUrl'] = self.provider.authorize_url(flow['state_secret'], flow['verifier'])
+            if self.configuration.mode == 'android':
+                value['authState'] = flow['state_secret']
+                value['codeChallenge'] = self.provider.challenge(flow['verifier'])
+            else:
+                value['authorizeUrl'] = self.provider.authorize_url(flow['state_secret'], flow['verifier'])
         return value
 
     def _reconcile_ready(self, db, flow, now):

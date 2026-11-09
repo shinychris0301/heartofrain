@@ -31,11 +31,17 @@ namespace HeartOfTheRain.App.RuStore {
     public sealed class PayLocator {
         public readonly string purchaseId,invoiceId,orderId,productId;public readonly int quantity;public readonly bool sandbox;
         public PayLocator(string purchaseId,string invoiceId,string orderId,string productId,int quantity,bool sandbox){this.purchaseId=purchaseId;this.invoiceId=invoiceId;this.orderId=orderId;this.productId=productId;this.quantity=quantity;this.sandbox=sandbox;}
-        public bool Matches(PayRequest request)=>request!=null&&request.Valid&&orderId==request.orderId&&productId==request.productId&&quantity==request.quantity&&sandbox==request.sandbox&&!string.IsNullOrWhiteSpace(purchaseId)&&invoiceId!=null&&Regex.IsMatch(invoiceId,@"\A[1-9][0-9]{0,29}\z");
+        // RuStore's orderId is nullable in purchase observations. The direct
+        // flow requires the exact developer payload when it is absent.
+        public bool MatchesDirect(PayRequest request)=>request!=null&&request.Valid&&(string.IsNullOrEmpty(orderId)||orderId==request.orderId)&&productId==request.productId&&quantity==request.quantity&&!string.IsNullOrWhiteSpace(purchaseId)&&invoiceId!=null&&Regex.IsMatch(invoiceId,@"\A[1-9][0-9]{0,29}\z");
+        public bool Matches(PayRequest request)=>MatchesDirect(request)&&orderId==request.orderId&&sandbox==request.sandbox;
     }
     public sealed class PayPurchase {
         public readonly PayLocator locator;public readonly string developerPayload,status,purchaseType,acknowledgementState,productType,currency;public readonly long? amountMinor;
         public PayPurchase(PayLocator locator,string developerPayload,string status,string purchaseType,string acknowledgementState,string productType="CONSUMABLE_PRODUCT",long? amountMinor=null,string currency=null){this.locator=locator;this.developerPayload=developerPayload;this.status=status;this.purchaseType=purchaseType;this.acknowledgementState=acknowledgementState;this.productType=productType;this.amountMinor=amountMinor;this.currency=currency;}
+        public bool MatchesDirect(PayRequest request)=>locator!=null&&locator.MatchesDirect(request)&&productType=="CONSUMABLE_PRODUCT"&&
+            (string.IsNullOrEmpty(developerPayload)||developerPayload==request.developerPayload)&&
+            (locator.orderId==request.orderId||developerPayload==request.developerPayload);
         public bool Matches(PayRequest request)=>locator!=null&&locator.Matches(request)&&developerPayload==request.developerPayload&&productType=="CONSUMABLE_PRODUCT";
     }
     // Only the authenticated authoritative service may supply this decision.

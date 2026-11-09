@@ -102,9 +102,9 @@ namespace HeartOfTheRain.App.AppSettings
                     Card(body,"help","Help & Support","Tips and answers","AS_Support","help",0,377,bw);
                     Card(body,"follow","Follow Us","News from the village","AS_Follow","follow",0,447,bw);body.height=513;
                 }
-                float fy=py+ph-56,half=(pw-48)/2;
+                float fy=py+ph-56,legalGap=8,half=(pw-48-legalGap)/2;
                 Text(c,"terms-label","Terms of Service",px+24,fy,half,44,12,"#FFF2D4");Hit(c,"terms","link:terms","Terms of Service",px+24,fy,half,44);
-                Text(c,"privacy-label","Privacy Policy",px+24+half,fy,half,44,12,"#FFF2D4");Hit(c,"privacy","link:privacy","Privacy Policy",px+24+half,fy,half,44);
+                Text(c,"privacy-label","Privacy Policy",px+24+half+legalGap,fy,half,44,12,"#FFF2D4");Hit(c,"privacy","link:privacy","Privacy Policy",px+24+half+legalGap,fy,half,44);
             }
             else
             {

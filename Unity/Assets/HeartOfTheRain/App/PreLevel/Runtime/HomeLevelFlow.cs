@@ -22,7 +22,7 @@ namespace HeartOfTheRain.App.PreLevel
         readonly BoosterInventory tools=new BoosterInventory();bool failureSettled;int completionSerial;
         PlayerProfileHost profile;string attemptId;readonly ToolSpendReconciliation toolSpend=new ToolSpendReconciliation();bool finishingLaunch;
         string refillKey;float nextLifeTick;
-        GameplayLoadingPage loading;PreLevelTicket launchTicket;int launchGeneration;ResourceRequest artRequest;float launchDeadline,pausedAt=-1;bool levelAdOpen;
+        GameplayLoadingPage loading;PreLevelTicket launchTicket;int launchGeneration;ResourceRequest artRequest;float launchDeadline,pausedAt=-1;
         public GameplayLoadingPage Loading=>loading;
         long? cupWinTime;bool cupWinTimeCaptured;
         // Snapshots are read from a button handler: a transient read failure
@@ -38,7 +38,7 @@ namespace HeartOfTheRain.App.PreLevel
             if(!home||!assets||!assets.home||!assets.gameplay){Debug.LogError("Assign Home and PreLevelAssets.",this);enabled=false;return;}
             home.Build();profile=home.GetComponent<PlayerProfileHost>();if(!profile)profile=home.gameObject.AddComponent<PlayerProfileHost>();profile.Initialize(home,assets);
             session=new PreLevelSession(profile.Ready?profile.Service.Read().starting:assets.initialStock);SyncTools();modal=gameObject.AddComponent<PreLevelModal>();modal.home=home;modal.assets=assets;modal.Requested=Handle;
-            loading=gameObject.AddComponent<GameplayLoadingPage>();loading.home=home;loading.font=assets.home.boldFont;loading.RetryRequested=RetryLoading;loading.BackRequested=BackFromLoading;loading.Prepare();
+            loading=gameObject.AddComponent<GameplayLoadingPage>();loading.home=home;loading.font=assets.home.boldFont;loading.fontRoles=assets.home.fontRoles;loading.RetryRequested=RetryLoading;loading.BackRequested=BackFromLoading;loading.Prepare();
             home.PreLevelRequested.AddListener(Open);home.NavigationRequested.AddListener(OpenLives);
             StartCoroutine(M68CelebrationAssets.Warmup());
             if(Server)StartCoroutine(AwaitServerRestore());
@@ -85,7 +85,6 @@ namespace HeartOfTheRain.App.PreLevel
             int completed=CompletedLevels();bool rewardEligible=index+1==completed+1;
             session.Open(index+1,home.State.lives,data.goals.Select(g=>new PreLevelGoal{family=g.family,count=g.count}).ToArray(),rewardEligible?assets.rewardCoins:0,rewardEligible?assets.rewardStars:0,retry:retry);
             SyncLifeTimer();home.SetPresentation(true,false);modal.Show(session.View);EnsureLoadingArt();
-            var ads=HeartOfTheRain.App.Advertising.InterstitialAds129.Ensure();if(ads)ads.Prepare(index+1,completed);
         }
         int CompletedLevels()=>Math.Max(home.State.currentLevel-1,(home.State.chapterNumber-1)*50+home.State.completedLevelsInChapter);
         // The loading screen's uncompressed art (≈38 MB) is resident only while a pre-level is open or a
@@ -133,7 +132,7 @@ namespace HeartOfTheRain.App.PreLevel
         void Handle(string action)
         {
             if(string.IsNullOrEmpty(action))return;
-            if(gameplay||levelAdOpen||(loading&&loading.IsVisible))return;
+            if(gameplay||(loading&&loading.IsVisible))return;
             if(session!=null&&session.View.livesOnly&&action!="close"&&action!="refill")return;
             if(action=="close")
             {if(session.Close()){modal.Hide();home.SetPresentation(true,true);ReleaseLoadingArt();}return;}
@@ -145,16 +144,10 @@ namespace HeartOfTheRain.App.PreLevel
                 session.RefreshLives(home.State.lives);
                 PreLevelTicket ticket;
                 if(session.TryBegin(out ticket)){
-                    var ads=HeartOfTheRain.App.Advertising.InterstitialAds129.Instance;int completed=CompletedLevels();
-                    if(ads&&ads.Due(ticket.level,completed)){levelAdOpen=true;modal.Show(session.View);StartCoroutine(BeginAfterLevelAd(ads,ticket,completed));}
-                    else BeginLoading(ticket,false);
+                    BeginLoading(ticket,false);
                 }
                 else modal.Show(session.View);
             }
-        }
-        IEnumerator BeginAfterLevelAd(HeartOfTheRain.App.Advertising.InterstitialAds129 ads,PreLevelTicket ticket,int completed){
-            yield return ads.ShowForLevel(ticket.level,completed,3);
-            levelAdOpen=false;BeginLoading(ticket,false);
         }
         void BeginLoading(PreLevelTicket ticket,bool keepTip){
             attemptId=Guid.NewGuid().ToString("N");toolSpend.BeginAttempt(attemptId);cupWinTimeCaptured=false;cupWinTime=null;
@@ -194,6 +187,7 @@ namespace HeartOfTheRain.App.PreLevel
             if(Server)gameplay.RestoredLevelConfiguration=RetainedLevel(ticket.level,Server.Attempt.configHash);
             var source=gameplay;gameplay.ModelTurnAccepted+=turn=>CommitWonModel(source);
             gameplay.CommitToolSpend=CommitTool;ObserveServerActions(source);
+            gameplay.ToolPurchaseRequested=kind=>OfferTool(source,kind);
             // Time spent in the background does not count against the preparation budget.
             launchDeadline=Time.realtimeSinceStartup+15;
             while(CurrentLaunch(ticket,generation)&&gameplay&&!gameplay.InitializationComplete&&Time.realtimeSinceStartup<launchDeadline)yield return null;
@@ -265,6 +259,9 @@ namespace HeartOfTheRain.App.PreLevel
             ConfigureContinuation(launched);
             // Immediate handoff: no dwell, progress simulation or exit fade. Creation begins on the visible board.
             modal.Hide();home.SetPresentation(false,false);loading.Hide();ReleaseLoadingArt();launchTicket=null;gameplay.ReviewInputBlocked=false;
+            // Begin loading a milestone ad only after the board is actually live.
+            // Showing remains exclusively in FinishCompletion after celebration.
+            var ads=HeartOfTheRain.App.Advertising.InterstitialAds129.Ensure();if(ads)ads.Prepare(ticket.level,CompletedLevels());
             finishingLaunch=false;profile.Refresh();
         }
         // Unreachable through the ticket guards today; if the session ever rejects a committed start,
@@ -278,6 +275,42 @@ namespace HeartOfTheRain.App.PreLevel
             session.Fail(ticket,"Could not start. Please try again.");loading.ShowFailure();
         }
         void SyncTools(){if(!profile||!profile.Ready)return;var stock=profile.Service.Read().tools;tools.hammer=stock[0];tools.axe=stock[1];tools.ram=stock[2];tools.atlas=stock[3];}
+        void OfferTool(GameplayScreen source,BoosterKind kind){
+            if(!source||source!=gameplay||source.Busy||source.ReviewInputBlocked||serverToolPending||
+               source.Model.Status!="Playing"||tools.Count(kind)>0)return;
+            int balance;try{
+                var current=profile.Service.Read();balance=current.coins;
+                if(current.tools[(int)kind]>0){SyncTools();return;}
+            }catch(Exception){profile.ShowSaveError(()=>OfferTool(source,kind));return;}
+            var hud=source.GetComponent<GameplayHUD>();if(!hud)return;
+            // Reuse the same command when a save or network response is uncertain.
+            string command=Guid.NewGuid().ToString("N");
+            hud.ShowToolOffer((int)kind,balance,ToolPurchaseRules.Price((int)kind),done=>{
+                if(!source||source!=gameplay){done(false,"LevelClosed");return;}
+                if(Server){
+                    var sessionOwner=Server;
+                    sessionOwner.BuyTool((int)kind,(ok,why)=>{
+                        if(!source||source!=gameplay||Server!=sessionOwner)return;
+                        if(ok){
+                            try{if(!profile.Refresh())throw new InvalidOperationException("Save unavailable");SyncTools();done(true,null);}
+                            catch(Exception){profile.ShowSaveError(()=>{if(profile.Refresh()){SyncTools();done(true,null);}});}
+                        }else done(false,sessionOwner.HasPending?"PurchasePending":why);
+                    });
+                    return;
+                }
+                try{
+                    profile.Service.BuyTool(attemptId,command,(int)kind);
+                    if(!profile.Refresh())throw new InvalidOperationException("Save unavailable");
+                    SyncTools();done(true,null);
+                }catch(InvalidOperationException e) when(e.Message=="Not enough coins"||e.Message=="No active attempt"){
+                    done(false,e.Message);
+                }catch(Exception){
+                    // The command may have committed despite a failed read; retrying
+                    // it is safe because BuyTool returns its durable receipt.
+                    done(false,"PurchasePending");
+                }
+            });
+        }
         bool CommitTool(BoosterKind kind,int x,int y){
             if(Server)return ServerCommitTool(kind,x,y);
             bool unconfirmed;
@@ -346,14 +379,31 @@ namespace HeartOfTheRain.App.PreLevel
             profile.Refresh();
             source.ReviewInputBlocked=true;source.SetPause(true);source.GetComponent<GameplayHUD>().Close(false);
             var journey=home.GetComponent<JourneyPage>();if(journey)journey.UseHomeProgress();
-            if(CelebrationMotion.ShouldPlayFinale(number,completion.View.firstClear,completion.View.completedAfter)&&ChapterCelebrationPlayer.TryPlay(home,completion.View.chapter,()=>FinishCompletion("home")))return true;
-            if(!VictoryCelebrationPlayer.TryPlay(home,number,()=>FinishCompletion("home")))FinishCompletion("home");
+            if(CelebrationMotion.ShouldPlayFinale(number,completion.View.firstClear,completion.View.completedAfter)&&ChapterCelebrationPlayer.TryPlay(home,completion.View.chapter,()=>FinishCompletion("home"))){ShowHomeUnderCelebration(source);return true;}
+            if(!VictoryCelebrationPlayer.TryPlay(home,number,()=>FinishCompletion("home"),()=>ShowHomeUnderCelebration(source)))FinishCompletion("home");
             return true;
+        }
+        void ShowHomeUnderCelebration(GameplayScreen source){
+            // The regular celebration invokes this once its opening scrim covers
+            // the settled board. Home remains underneath its transparent ending.
+            source.gameObject.SetActive(false);home.ApplyState(home.State);home.SetPresentation(true,false);
         }
         void FinishCompletion(string action)
         {
             if(action!="continue"&&action!="home")return;if(!completion.IsOpen)return;var result=completion.View;if(!completion.Close())return;
-            if(gameplay){gameplay.gameObject.SetActive(false);Destroy(gameplay.gameObject);gameplay=null;}modal.Hide();home.ApplyState(home.State);home.SetPresentation(true,true);
+            if(gameplay){gameplay.gameObject.SetActive(false);Destroy(gameplay.gameObject);gameplay=null;}modal.Hide();home.ApplyState(home.State);
+            var ads=HeartOfTheRain.App.Advertising.InterstitialAds129.Instance;
+            if(result.firstClear&&ads&&ads.Due(result.level,result.completedBefore)){
+                home.SetPresentation(true,false);
+                ads.ShowPreparedForLevel(result.level,result.completedBefore,()=>RevealCompletedRewards(result));
+            }else{
+                home.SetPresentation(true,true);
+                home.PlayRewardReveal(result.coins,result.stars,result.completedBefore);
+            }
+        }
+        void RevealCompletedRewards(LevelCompleteViewData result){
+            if(!home)return;
+            home.SetPresentation(true,true);
             home.PlayRewardReveal(result.coins,result.stars,result.completedBefore);
         }
         void ConfirmExit(GameplayScreen source,EndLevelDecision decision)

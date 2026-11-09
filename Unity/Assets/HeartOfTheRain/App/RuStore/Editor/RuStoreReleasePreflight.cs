@@ -12,6 +12,8 @@ using UnityEditor.Android;
 using UnityEngine;
 using HeartOfTheRain.App.ServerGameplay;
 using HeartOfTheRain.App.ShopCheckout86;
+using HeartOfTheRain.M46;
+using HeartOfTheRain.M47;
 using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
 namespace HeartOfTheRain.App.RuStore.Editor
@@ -160,7 +162,27 @@ namespace HeartOfTheRain.App.RuStore.Editor
                 if((int)PlayerSettings.Android.targetSdkVersion!=config.targetApiLevel) errors.Add("release_target_api_not_applied");
             }
             errors.AddRange(integration);
+            errors.AddRange(CampaignDimensionBlockers());
             return errors.Distinct().ToList();
+        }
+        // The approved board orientation is nine columns across and nine to
+        // eleven rows down. Check the bound assets, not an unrelated JSON copy.
+        public static List<string> CampaignDimensionBlockers()
+        {
+            var errors=new List<string>();
+            var ui=AssetDatabase.LoadAssetAtPath<GameplayUIAssets>("Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset");
+            M46Assets boards=ui!=null?ui.boards:null;
+            if(boards==null||boards.levels==null||boards.levels.Length!=50){errors.Add("campaign_50_bound_levels_required");return errors;}
+            for(int i=0;i<boards.levels.Length;i++){
+                var text=boards.levels[i];
+                LevelData level=null;
+                try { if(text!=null)level=JsonUtility.FromJson<LevelData>(text.text); }
+                catch(Exception) { /* Invalid bound data is reported below. */ }
+                if(level==null||level.globalLevel!=i+1){errors.Add("campaign_level_binding_invalid_"+(i+1));continue;}
+                if(level.columns!=9||level.rows<9||level.rows>11)
+                    errors.Add("campaign_dimensions_invalid_"+(i+1));
+            }
+            return errors;
         }
         static string JavaVersion(string root=null)
         {
@@ -201,6 +223,7 @@ namespace HeartOfTheRain.App.RuStore.Editor
         public int callbackOrder=>-10000;
         public void OnPreprocessBuild(BuildReport report)
         {
+            if(DirectSandboxBuild137.GuardIfSelected(report))return;
             if(FirstModeration130.GuardIfSelected(report))return;
             bool productionAndroid=report!=null&&report.summary.platform==BuildTarget.Android&&
                 (report.summary.options&BuildOptions.Development)==0&&

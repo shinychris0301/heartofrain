@@ -102,6 +102,8 @@ namespace HeartOfTheRain.App.Leaderboard
    float w=sr.width/scale,h=sr.height/scale;Place(safe,sr.x/scale,(Screen.height-sr.yMax)/scale,w,h);var frame=LeaderboardLayout.Build(w,h,session);
    Place(chrome,0,0,frame.width,frame.height);Place(overlay,0,0,frame.width,frame.height);Place(viewport,0,frame.viewportY,frame.width,frame.viewportHeight);Place(content,0,0,frame.content.width,frame.content.height);
    Render(frame.chrome,chrome);Render(frame.content,content);Render(frame.overlay,overlay);
+   HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyNamedEmphasis(nodes,"title");
+   HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyActionLabels(nodes);
    bool modal=session.ConfirmRemoveId.Length>0;foreach(var section in new[]{chrome,viewport}){var group=section.GetComponent<CanvasGroup>();if(!group)group=section.gameObject.AddComponent<CanvasGroup>();group.interactable=!modal;group.blocksRaycasts=!modal;}scroll.enabled=!modal;
    MainNavigationFeedback.Bind(nodes,home.State.reduceMotion);
    Canvas.ForceUpdateCanvases();scroll.verticalNormalizedPosition=position;

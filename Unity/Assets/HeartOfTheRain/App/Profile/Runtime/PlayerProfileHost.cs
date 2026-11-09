@@ -71,34 +71,43 @@ namespace HeartOfTheRain.App.Profile {
             var receipts=home.GetComponent<RewardReceiptPresenter>();if(!receipts)receipts=home.gameObject.AddComponent<RewardReceiptPresenter>();receipts.Configure(home,this,assets);
         }
         PlayerProfile CreateDirectProfile(){
+            if(ServerSession&&ServerSession.CanCreateOfflineDirectProfile)
+                return PlayerProfile.New(assets.initialStock);
             var wallet=ServerSession?.Wallet;
             return DirectEconomyMigration132.Create(wallet,ServerSession&&ServerSession.Ready,ServerSession&&ServerSession.HasPending);
         }
         void ConfigureServices(PlayerProfile player){
             if(Cup==null){Cup=new UnavailableRainCupService();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD || HOTR_DIRECT_PAY132
+                if(!ServerSession||LocalEconomyMode)try{var resource=Resources.Load<TextAsset>("HOTR_RainCup/Rules");if(resource){Func<long> clock=()=>Now();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-                if(!ServerSession)try{var resource=Resources.Load<TextAsset>("HOTR_RainCup/Rules");if(resource)Cup=new DevelopmentRainCupService(Service,JsonUtility.FromJson<RainCupRules>(resource.text),VerificationCupClock??(()=>DateTimeOffset.UtcNow.ToUnixTimeSeconds()));}catch(Exception){Cup=new UnavailableRainCupService();}
+                    clock=VerificationCupClock??clock;
+#endif
+                    Cup=new DevelopmentRainCupService(Service,JsonUtility.FromJson<RainCupRules>(resource.text),clock);}}catch(Exception){Cup=new UnavailableRainCupService();}
 #endif
             }
             if(Wellworks==null){var config=Resources.Load<TextAsset>("HOTR_Wellworks/Schedule");if(!config)throw new InvalidOperationException("Missing Wellworks schedule");bool enabled=false;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-                enabled=!ServerSession;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD || HOTR_DIRECT_PAY132
+                enabled=!ServerSession||LocalEconomyMode;
 #endif
                 Wellworks=new WellworksService(Service,JsonUtility.FromJson<WellworksSchedule>(config.text),enabled);
             }
             if(Schedule==null){var resource=Resources.Load<TextAsset>("HOTR_DailyGift/Schedule");if(!resource)throw new InvalidOperationException("Missing Daily Gift schedule");Schedule=JsonUtility.FromJson<GiftSchedule>(resource.text);}Schedule.Validate();
             if(Gifts!=null)return;IDailyGiftAuthority authority=new UnavailableGiftAuthority();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD || HOTR_DIRECT_PAY132
+                if(ServerSession&&!LocalEconomyMode){ /* Server claims use the async gateway; never local ApplyGrant. */ }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-                if(ServerSession){ /* Server claims use the async gateway; never local ApplyGrant. */ }
                 else if(VerificationBackendClient!=null){
                     if(VerificationRepository==null)throw new InvalidOperationException("Backend review requires an isolated repository");
                     BackendGifts=new BackendGiftSession(Service,VerificationBackendClient,Schedule);
                 }
                 else if(VerificationAuthorityFactory!=null)authority=VerificationAuthorityFactory(player.playerId);
+#endif
                 else{
                     var initial=new PlayerProfile{playerId=player.playerId,coins=0,starting=new int[4],tools=new int[4]};
-                    IProfileRepository ledger=IsTransient?(IProfileRepository)new MemoryProfileRepository(initial):new FileProfileRepository(Path.Combine(ProfileDirectory(),"DailyGiftDevelopmentAuthority"),()=>initial);
-                    authority=new DevelopmentGiftAuthority(ledger,()=>DateTimeOffset.UtcNow.ToUnixTimeSeconds()/86400,Schedule);
+                    string directory=LocalEconomyMode?PracticeGiftLedgerPath.Select(Path.Combine(Application.persistentDataPath,"Profiles","Direct132-v1"),player.playerId):Path.Combine(ProfileDirectory(),"DailyGiftDevelopmentAuthority");
+                    IProfileRepository ledger=IsTransient?(IProfileRepository)new MemoryProfileRepository(initial):new FileProfileRepository(directory,()=>initial);
+                    authority=new DevelopmentGiftAuthority(ledger,()=>Now()/86400,Schedule);
                 }
 #endif
             Gifts=new DailyGiftService(Service,authority,Schedule);

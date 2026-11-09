@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using TMPro;
 
 namespace HeartOfTheRain.App.Home
 {
@@ -76,7 +77,7 @@ namespace HeartOfTheRain.App.Home
             if(!PresentationInteractable||!RewardPresentationForeground){CancelRewardReveal();yield break;}
             var keys=new List<string>();var amounts=new List<int>();
             if(grant.coins>0){keys.Add("RewardCoin");amounts.Add(grant.coins);}if(grant.stars>0){keys.Add("RewardStar_R2");amounts.Add(grant.stars);}
-            for(int i=0;i<4;i++)if(grant.starting[i]>0){keys.Add(new[]{"Rocket","Bomb","RainbowOrb_R2","GoldenSeeker_R2"}[i]);amounts.Add(grant.starting[i]);}
+            for(int i=0;i<4;i++)if(grant.starting[i]>0){keys.Add(new[]{"Rocket","Bomb","RainbowOrb","GoldenSeeker"}[i]);amounts.Add(grant.starting[i]);}
             for(int i=0;i<4;i++)if(grant.tools[i]>0){keys.Add(new[]{"boosterHammer","boosterAxe","boosterRam","boosterAtlas"}[i]);amounts.Add(grant.tools[i]);}
             float width=Mathf.Min(350,safeViewport.rect.width-16),cell=width/Mathf.Min(5,Mathf.Max(1,keys.Count));int rows=(keys.Count+4)/5;
             receiptVisual=Rect("Committed reward receipt",safeViewport);Place(receiptVisual,(safeViewport.rect.width-width)/2,105,width,rows*66+12);
@@ -86,7 +87,7 @@ namespace HeartOfTheRain.App.Home
                 int inRow=Mathf.Min(5,keys.Count-i/5*5);float x=(width-inRow*cell)/2+i%5*cell;
                 var image=Rect("Receipt "+keys[i],receiptVisual).gameObject.AddComponent<Image>();Place(image.rectTransform,x+(cell-40)/2,6+i/5*66,40,40);image.sprite=icons.Find(keys[i]);image.preserveAspect=true;image.raycastTarget=false;
                 if(!image.sprite){CancelRewardReveal();yield break;}
-                var label=Rect("Receipt quantity "+keys[i],receiptVisual).gameObject.AddComponent<Text>();Place(label.rectTransform,x,46+i/5*66,cell,20);label.font=assets.boldFont;label.fontSize=14;label.text="+"+amounts[i].ToString(System.Globalization.CultureInfo.InvariantCulture);label.alignment=TextAnchor.MiddleCenter;label.color=Parse("#173B52");label.raycastTarget=false;
+                var label=Rect("Receipt quantity "+keys[i],receiptVisual).gameObject.AddComponent<Text>();Place(label.rectTransform,x,46+i/5*66,cell,20);label.font=assets.fontRoles&&assets.fontRoles.primaryAction?assets.fontRoles.primaryAction:assets.boldFont;label.fontSize=14;label.text="+"+amounts[i].ToString(System.Globalization.CultureInfo.InvariantCulture);label.alignment=TextAnchor.MiddleCenter;label.color=Parse("#173B52");label.raycastTarget=false;
                 LabelFit.Apply(label,cell,20,9);
             }
             float elapsed=0,duration=state.reduceMotion?1.5f:2;
@@ -162,7 +163,7 @@ namespace HeartOfTheRain.App.Home
                 e.AddComponent<StandaloneInputModule>();
 #endif
             }
-            LifeFeedback=gameObject.AddComponent<HomeLivesFeedback>();LifeFeedback.Configure(this,assets.boldFont,canvasRect);
+            LifeFeedback=gameObject.AddComponent<HomeLivesFeedback>();LifeFeedback.Configure(this,assets.fontRoles&&assets.fontRoles.primaryAction?assets.fontRoles.primaryAction:assets.boldFont,canvasRect);
             Reflow();
             HeartOfTheRain.App.Profile.ProfilePage.Attach(this);
         }
@@ -314,7 +315,41 @@ namespace HeartOfTheRain.App.Home
                 }
                 if(e.kind=="text")
                 {
-                    var label=r.gameObject.AddComponent<Text>();label.font=assets.boldFont;label.text=e.text;label.color=Parse(e.color);
+                    // Start with static headings: live counters still use uGUI Text during this staged rollout.
+                    if(assets.fontRoles && assets.fontRoles.majorHeadingTmp &&
+                       (e.id=="chapter-title" || e.id=="start-label"))
+                    {
+                        var heading=r.gameObject.AddComponent<TextMeshProUGUI>();
+                        heading.font=assets.fontRoles.majorHeadingTmp;
+                        heading.text=e.text;heading.color=Parse(e.color);heading.fontSize=e.fontSize;
+                        heading.enableAutoSizing=true;heading.fontSizeMin=Mathf.Min(12,e.fontSize);heading.fontSizeMax=e.fontSize;
+                        heading.alignment=TextAlignmentOptions.Center;HeartOfTheRain.Branding.Fonts.OptionFFontRoles.SetNoWrap(heading);
+                        heading.overflowMode=TextOverflowModes.Ellipsis;heading.richText=false;heading.raycastTarget=false;
+                        // Rubik 800 is already the bold face. Avoid synthetic
+                        // TMP Bold dilation on the phone-sized bitmap glyphs.
+                        heading.fontStyle=FontStyles.Normal;
+                        if(e.id=="start-label") {
+                            // Android renders wider inter-letter gaps than the
+                            // reference at phone size. Keep letter and word gaps
+                            // independent so a level number remains readable.
+                            heading.characterSpacing=-heading.fontSize*.32f;
+                            heading.wordSpacing=heading.fontSize*.62f;
+                            // The reference has taller, narrower glyphs than the
+                            // project font. Scale only this live text vertically;
+                            // the Start button image and hit area remain unchanged.
+                            r.localScale=new Vector3(1f,1.11f,1f);
+                        }
+                        if(e.id=="start-label" && assets.startLevelTextMaterial) {
+                            heading.fontSharedMaterial=assets.startLevelTextMaterial;
+                            heading.extraPadding=true;
+                            heading.enableVertexGradient=true;
+                            heading.colorGradient=new VertexGradient(
+                                Color.white,Color.white,
+                                new Color32(252,254,253,255),new Color32(252,254,253,255));
+                        }
+                        continue;
+                    }
+                    var label=r.gameObject.AddComponent<Text>();label.font=assets.fontRoles?assets.fontRoles.Home(e.id):assets.boldFont;if(!label.font)label.font=assets.boldFont;label.text=e.text;label.color=Parse(e.color);
                     label.alignment=TextAnchor.MiddleCenter;label.horizontalOverflow=HorizontalWrapMode.Overflow;label.verticalOverflow=VerticalWrapMode.Truncate;
                     label.raycastTarget=false;label.supportRichText=false;label.fontSize=e.fontSize;
                     int minimum=Math.Min(e.fontSize,12);
@@ -332,11 +367,12 @@ namespace HeartOfTheRain.App.Home
                 {
                     var im=r.gameObject.AddComponent<Image>();im.raycastTarget=false;im.color=Parse(e.color);
                     if(e.kind=="sprite")
-                    {im.sprite=e.asset=="HomeHeaderPanel"?headerSprites.Panel:e.asset=="HomeHeaderDefaultAvatar"?headerSprites.DefaultAvatar:e.asset=="HomeHeaderConnector"?headerSprites.Connector:assets.Find(e.asset);im.type=e.sliced?Image.Type.Sliced:Image.Type.Simple;im.preserveAspect=e.preserveAspect;if(e.asset=="HomeHeaderConnector")r.sizeDelta+=new Vector2(2/scale,0); // Cover the shared edge beneath the wallet in framebuffer pixels.
+                    {im.sprite=e.asset=="HomeHeaderPanel"?headerSprites.Panel:e.asset=="HomeHeaderDefaultAvatar"?headerSprites.DefaultAvatar:e.asset=="HomeHeaderConnector"?headerSprites.Connector:assets.Find(e.asset);im.type=e.sliced?Image.Type.Sliced:Image.Type.Simple;im.preserveAspect=e.preserveAspect;if(e.bottomFill>0){im.type=Image.Type.Filled;im.fillMethod=Image.FillMethod.Vertical;im.fillOrigin=(int)Image.OriginVertical.Bottom;im.fillAmount=e.bottomFill;}if(e.asset=="HomeHeaderConnector")r.sizeDelta+=new Vector2(2/scale,0); // Cover the shared edge beneath the wallet in framebuffer pixels.
                         SpriteFit.Center(im);im.pixelsPerUnitMultiplier=e.sliced?(e.asset.StartsWith("Nav_",StringComparison.Ordinal)?4:e.height>100?3:im.sprite.rect.height/Mathf.Max(1,e.height)):1;}
                 }
             }
             if(drawer)PageBackdrop90.Fill(nodes["drawer-shade"].GetComponent<MaskableGraphic>(),canvas);
+            HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyActionLabels(nodes);
             RenderHomeAvatar();
             if(LifeFeedback)LifeFeedback.Bind(nodes["header"],nodes["life-count"].GetComponent<Text>(),nodes["life-refill-status"].GetComponent<Text>());
             // Shared button feedback transforms only child visuals, leaving anchors and touch bounds fixed.

@@ -11,15 +11,15 @@ namespace HeartOfTheRain.M47 {
         static Rect Pixels(float left,float top,float right,float bottom,float width,float height)=>new Rect(left/width,top/height,(right-left)/width,(bottom-top)/height);
         public static Rect VisibleBounds(string id){
             switch(id){
-                case "crate_1":return Pixels(36,40,477,469,512,512);
-                case "moss_1":return Pixels(94,110,418,401,512,512);
-                case "stone_1":return Pixels(94,99,418,413,512,512);
-                case "pail_Full":return Pixels(119,116,393,400,512,512);
-                case "case_1":return Pixels(98,112,414,398,512,512);
-                case "gate_1":return Pixels(94,108,418,403,512,512);
+                case "crate_1":return Pixels(42,64,358,387,418,418);
+                case "moss_1":return Pixels(47,38,372,369,420,415);
+                case "stone_1":return Pixels(55,66,346,361,418,418);
+                case "pail_Full":return Pixels(106,78,530,570,627,627);
+                case "case_1":return Pixels(33,6,386,321,418,418);
+                case "gate_1":return Pixels(74,68,434,421,512,512);
                 case "crystalIcon":return Pixels(36,3,449,780,484,780);
                 case "waterSpirit":return Pixels(36,40,476,472,512,512);
-                case "rainlight":return Pixels(11,11,326,535,336,547);
+                case "rainlight":return Pixels(390,245,861,969,1254,1254);
                 default:return new Rect(0,0,1,1);
             }
         }

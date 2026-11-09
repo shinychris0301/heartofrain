@@ -12,14 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ceb12e228f0e5a0092b5644109e74195, type: 3}
   m_Name: M55 Home R3 Assets
   m_EditorClassIdentifier: 
-  chapterBackground: {fileID: 21300000, guid: 79016e1d2af753dc8f250504aeac3654, type: 3}
+  chapterBackground: {fileID: 21300000, guid: 98115a2e1cf44b93a5bc9e0f8b827367, type: 3}
   regularFont: {fileID: 12800000, guid: 4e75215013ed57a0bda4bc72d1b42945, type: 3}
   boldFont: {fileID: 12800000, guid: c8788ad069a35eff90dc88314e5dcc9e, type: 3}
+  fontRoles: {fileID: 11400000, guid: c982de0c40c3d9f49ae7b32ece11ad36, type: 2}
+  startLevelTextMaterial: {fileID: 2100000, guid: b9ca82d0fce2d46499ad92a0e81d8abd, type: 2}
   layout: {fileID: 4900000, guid: 44e722439dff5d1c922fba2ac83b92da, type: 3}
   previewState: {fileID: 4900000, guid: 1f8bb6ae885755f6b970a50eaa7fa63c, type: 3}
   sprites:
   - id: Chapter01_VillageWell
-    sprite: {fileID: 21300000, guid: 79016e1d2af753dc8f250504aeac3654, type: 3}
+    sprite: {fileID: 21300000, guid: 98115a2e1cf44b93a5bc9e0f8b827367, type: 3}
   - id: Chapter01_VillageWell_Landscape
     sprite: {fileID: 21300000, guid: 01db42f609df51d09077501532edd355, type: 3}
   - id: Chapter01_VillageWell_Tablet

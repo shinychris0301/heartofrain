@@ -1,6 +1,5 @@
 #if UNITY_EDITOR
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using HeartOfTheRain.App.Advertising;
@@ -30,72 +29,72 @@ namespace HeartOfTheRain.Verification {
             host.Configure(new InterstitialPolicy129(memory.Read,memory.Write),_=>provider);
             return host;
         }
-        static void Drain(IEnumerator routine,int limit=8){for(int i=0;i<limit&&routine.MoveNext();i++){}}
         static void Policy(){
             var memory=new Memory();var policy=new InterstitialPolicy129(memory.Read,memory.Write);
-            for(int level=1;level<=60;level++){bool expected=level==1||level==6||level==11||level==16||level==21||level==26||level==31||level==36||level==41||level==46||level==51||level==56;Check(policy.Due(level,level-1)==expected,"Progressing player: level "+level+(expected?" owes an ad":" owes none"));}
-            Check(!policy.Due(6,10)&&!policy.Due(1,3),"Replaying an old milestone level owes no ad");
-            Check(!policy.Due(6,4),"A level ahead of the player's progress owes no ad");
-            policy.Mark(1);Check(!policy.Due(1,0),"Level 1's ad shows once, even if the level is retried");
-            Check(policy.Due(6,5),"Showing Level 1's ad leaves Level 6's due");
-            policy.Mark(6);Check(!policy.Due(6,5),"Level 6's ad shows once, even if the level is retried");
-            Check(policy.Due(11,10),"Level 11's ad follows");
+            for(int level=1;level<=60;level++){bool expected=level%5==0;Check(policy.Due(level,level-1)==expected,"First clear: level "+level+(expected?" owes an ad":" owes none"));}
+            Check(!policy.Due(5,10)&&!policy.Due(10,15),"Replaying a completed milestone level owes no ad");
+            Check(!policy.Due(5,3),"A level ahead of the player's progress owes no ad");
+            policy.Mark(5);Check(!policy.Due(5,4),"Level 5's ad shows once, even if the callback repeats");
+            Check(policy.Due(10,9),"Showing Level 5's ad leaves Level 10's due");
+            policy.Mark(10);Check(!policy.Due(10,9),"Level 10's ad shows once, even if the callback repeats");
+            Check(policy.Due(15,14),"Level 15's ad follows");
             memory=new Memory();policy=new InterstitialPolicy129(memory.Read,memory.Write);
             Check(!policy.Due(18,17)&&!policy.Due(19,18),"An existing player between milestones owes nothing");
-            Check(policy.Due(21,20),"An existing player gets the ad at the next milestone level");
+            Check(policy.Due(20,19),"An existing player gets the ad after the next milestone win");
             memory=new Memory();policy=new InterstitialPolicy129(memory.Read,memory.Write){AnyLevel=true};
             Check(policy.Due(3,2),"Test mode covers a level that is not a milestone");policy.Mark(3);Check(!policy.Due(4,3),"Test mode ends after one ad");
         }
-        static void LevelStart(GameObject owner,int level){
+        static void LevelCompletion(GameObject owner,int level){
             string name="Level "+level+": ";
             var memory=new Memory();var provider=new Scripted();var host=Host(memory,provider,owner);
-            host.Prepare(level,level-1);Check(provider.loads==1&&host.Loaded,name+"opening the pre-level preloads");
+            host.Prepare(level,level-1);Check(provider.loads==1&&host.Loaded&&provider.shows==0,name+"opening the pre-level preloads but does not show");
             host.Prepare(level,level-1);Check(provider.loads==1,name+"reopening does not load a second ad");
-            bool ended=false;IEnumerator Wrap(){yield return host.ShowForLevel(level,level-1,3);ended=true;}
-            var stack=new Stack<IEnumerator>();stack.Push(Wrap());
-            void Step(){for(int i=0;i<6&&stack.Count>0;i++){if(!stack.Peek().MoveNext()){stack.Pop();continue;}if(stack.Peek().Current is IEnumerator nested){stack.Push(nested);continue;}break;}}
-            Step();
-            Check(provider.shows==1&&host.Showing&&!ended,name+"the level waits while the ad is open");
+            int ended=0;host.ShowPreparedForLevel(level,level-1,()=>ended++);
+            Check(provider.shows==1&&host.Showing&&ended==0,name+"the post-celebration handoff waits while the ad is open");
             Check(!memory.values.ContainsKey(InterstitialPolicy129.LastLevelKey),name+"loading alone does not mark an impression");
             provider.pendingShown();
             Check(memory.values[InterstitialPolicy129.LastLevelKey]==level,name+"the show event records the impression before the ad closes");
-            provider.pendingShow();Step();
-            Check(ended&&!host.Showing&&provider.disposed==1,name+"closing the ad continues into the level and releases the ad");
+            provider.pendingShow();
+            Check(ended==1&&!host.Showing&&provider.disposed==1,name+"closing the ad completes the Home handoff and releases the ad");
+            provider.pendingShow();Check(ended==1,name+"a duplicate dismissal cannot repeat the Home reward reveal");
             UnityEngine.Object.DestroyImmediate(host);
             memory=new Memory();provider=new Scripted{loadResult=false};host=Host(memory,provider,owner);
-            host.Prepare(level,level-1);Drain(host.ShowForLevel(level,level-1,3));
-            Check(provider.shows==0&&!memory.values.ContainsKey(InterstitialPolicy129.LastLevelKey),name+"no ad available: the level starts and the ad stays due");
+            bool skipped=false;host.Prepare(level,level-1);host.ShowPreparedForLevel(level,level-1,()=>skipped=true);
+            Check(skipped&&provider.shows==0&&!memory.values.ContainsKey(InterstitialPolicy129.LastLevelKey),name+"no ad available: the win finishes without a show or impression");
             UnityEngine.Object.DestroyImmediate(host);
         }
         static void Limits(GameObject owner){
-            var memory=new Memory();var provider=new Scripted{installed=false};var host=Host(memory,provider,owner);
-            host.Prepare(1,0);Drain(host.ShowForLevel(1,0,3));Check(provider.shows==0,"An unavailable SDK never shows or blocks");
+            var memory=new Memory();var provider=new Scripted();var host=Host(memory,provider,owner);
+            bool completed=false;host.ShowPreparedForLevel(5,4,()=>completed=true);Check(completed&&provider.loads==0&&provider.shows==0,"A missing preload does not start native loading after victory");
+            UnityEngine.Object.DestroyImmediate(host);
+            memory=new Memory();provider=new Scripted{installed=false};host=Host(memory,provider,owner);
+            completed=false;host.Prepare(5,4);host.ShowPreparedForLevel(5,4,()=>completed=true);Check(completed&&provider.shows==0,"An unavailable SDK never shows or blocks");
             UnityEngine.Object.DestroyImmediate(host);
             memory=new Memory();provider=new Scripted();host=Host(memory,provider,owner);
-            host.Prepare(4,3);Drain(host.ShowForLevel(4,3,3));Check(provider.loads==0&&provider.shows==0,"A level that owes no ad neither loads nor shows");
+            completed=false;host.Prepare(4,3);host.ShowPreparedForLevel(4,3,()=>completed=true);Check(completed&&provider.loads==0&&provider.shows==0,"A level that owes no ad neither loads nor shows");
             UnityEngine.Object.DestroyImmediate(host);
             memory=new Memory();provider=new Scripted();host=Host(memory,provider,owner);
-            host.Prepare(6,5);host.Prepare(7,5);Check(provider.disposed==1&&!host.Loaded,"An ad loaded for a level the player left is released");
+            host.Prepare(5,4);host.Prepare(6,4);Check(provider.disposed==1&&!host.Loaded,"An ad loaded for a level the player left is released");
             UnityEngine.Object.DestroyImmediate(host);
             memory=new Memory();provider=new Scripted{answerLoad=false};host=Host(memory,provider,owner);
-            host.Prepare(1,0);var late=host.ShowForLevel(1,0,0);while(late.MoveNext()){}
-            Check(provider.shows==0&&provider.disposed==1&&!host.Loading,"A slow load cannot hold the level past its limit");
+            completed=false;host.Prepare(5,4);host.ShowPreparedForLevel(5,4,()=>completed=true);
+            Check(completed&&provider.shows==0&&provider.disposed==1&&!host.Loading,"A slow load cannot delay the Home handoff");
             provider.pendingLoad(true);Check(!host.Loaded,"An abandoned load's late answer is ignored");
             UnityEngine.Object.DestroyImmediate(host);
             memory=new Memory();provider=new Scripted{throwOnShow=true};host=Host(memory,provider,owner);
-            host.Prepare(1,0);var failing=host.ShowForLevel(1,0,3);failing.MoveNext();
-            Check(!host.Showing&&!memory.values.ContainsKey(InterstitialPolicy129.LastLevelKey),"A failing show cannot strand the level start or consume its impression");
+            completed=false;host.Prepare(5,4);host.ShowPreparedForLevel(5,4,()=>completed=true);
+            Check(completed&&!host.Showing&&!memory.values.ContainsKey(InterstitialPolicy129.LastLevelKey),"A failing show cannot strand the Home handoff or consume its impression");
             UnityEngine.Object.DestroyImmediate(host);
             memory=new Memory();provider=new Scripted();host=Host(memory,provider,owner);
-            host.Prepare(1,0);var rejected=host.ShowForLevel(1,0,3);rejected.MoveNext();provider.pendingShow();
-            Check(!host.Showing&&!memory.values.ContainsKey(InterstitialPolicy129.LastLevelKey),"A native failed-to-show callback leaves the level's ad due");
+            completed=false;host.Prepare(5,4);host.ShowPreparedForLevel(5,4,()=>completed=true);provider.pendingShow();
+            Check(completed&&!host.Showing&&!memory.values.ContainsKey(InterstitialPolicy129.LastLevelKey),"A native failed-to-show callback leaves the level's ad due");
             UnityEngine.Object.DestroyImmediate(host);
         }
         public static void Run(){
             report=new Report{utc=DateTime.UtcNow.ToString("o"),unity=Application.unityVersion};
             var owner=new GameObject("Interstitial129 verification");
             try{
-                Policy();LevelStart(owner,1);LevelStart(owner,6);LevelStart(owner,11);Limits(owner);
+                Policy();LevelCompletion(owner,5);LevelCompletion(owner,10);LevelCompletion(owner,15);Limits(owner);
                 report.status="PASS_NATIVE_INTERSTITIAL129";
             }catch(Exception failure){report.error=failure.Message;}
             finally{UnityEngine.Object.DestroyImmediate(owner);}

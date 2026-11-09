@@ -44,11 +44,11 @@ namespace HeartOfTheRain.Verification {
         static ProfilePage profilePage;static string appearanceBefore;static bool leaderboardOptIn;
         static DailyGiftPage daily;static WellworksPage works;static RainCupPage cup;static ServerRewardsCoordinator rewards;
         static double pageAt;static bool victoryCaptured;static long rewardRevision;static Action settledDialogCheck;static string sleepToken,heldAttempt;static bool lastFocus=true,lastPause;
-        static bool firstBadgeReadChecked;static int initialBadgeBatches;static int interstitialShows;static bool interstitialHomeLocked;
-        // A scripted interstitial through the real level start. Everything after it must show none.
+        static bool firstBadgeReadChecked;static int initialBadgeBatches;static int interstitialShows;
+        // Guard against an interstitial during Play or a replayed-level win.
         sealed class ScriptedInterstitial:HeartOfTheRain.App.Advertising.IInterstitialProvider129 {
             public bool Installed=>true;public void Load(Action<bool> done)=>done(true);public void Dispose(){}
-            public void Show(Action shown,Action done){interstitialShows++;interstitialHomeLocked=home&&home.PresentationVisible&&!home.PresentationInteractable;shown();done();}
+            public void Show(Action shown,Action done){interstitialShows++;shown();done();}
         }
         static ServerGameplay83HttpVerification(){if(SessionState.GetBool(Key,false))EditorApplication.update+=Tick;}
         static T Field<T>(object owner,string name)=>(T)owner.GetType().GetField(name,Private).GetValue(owner);
@@ -149,9 +149,9 @@ namespace HeartOfTheRain.Verification {
                         var reopenedProfile=Field<ServerProfileController83>(profilePage,"onlineProfile");if(reopenedProfile==null||reopenedProfile.Busy||reopenedProfile.Records==null||server.Busy)return;
                         Call(profilePage,"SelectTab",3);Check(profilePage.Snapshot.displayName=="Rain Reviewer 83"&&reopenedProfile.Profile.leaderboardOptIn==leaderboardOptIn&&reopenedProfile.Records.completedLevels==7,"reopened Profile name/records retain existing opt-in");
                         report.serverProfileRenameAndRecords=true;report.localAppearanceUnchanged=JsonUtility.ToJson(Field<ProfileStore>(profilePage,"store").Snapshot)==appearanceBefore;profilePage.Hide();
-                        // This fixture's player has cleared levels, so the override stands in for a first start.
-                        HeartOfTheRain.App.Advertising.InterstitialAds129.VerificationAnyLevel=true;HeartOfTheRain.App.Advertising.InterstitialAds129.VerificationFactory=_=>new ScriptedInterstitial();PlayerPrefs.DeleteKey(HeartOfTheRain.App.Advertising.InterstitialPolicy129.LastLevelKey);
-                        flow.Open(1);home.GetComponent<PreLevelModal>().Requested("toggle:0");home.GetComponent<PreLevelModal>().Requested("play");Check(interstitialShows==1&&interstitialHomeLocked,"The level-start ad runs from the Play tap with Home locked");phase=1;return;
+                        // This fixture replays Level 1; no ad may appear before Play or on its win.
+                        HeartOfTheRain.App.Advertising.InterstitialAds129.VerificationAnyLevel=false;HeartOfTheRain.App.Advertising.InterstitialAds129.VerificationFactory=_=>new ScriptedInterstitial();PlayerPrefs.DeleteKey(HeartOfTheRain.App.Advertising.InterstitialPolicy129.LastLevelKey);
+                        flow.Open(1);home.GetComponent<PreLevelModal>().Requested("toggle:0");home.GetComponent<PreLevelModal>().Requested("play");Check(interstitialShows==0,"Play starts without an interstitial");phase=1;return;
                     case 1:
                         game=Field<GameplayScreen>(flow,"gameplay");if(!Idle||game.ReviewInputBlocked||flow.Loading.IsVisible||server.Busy)return;
                         report.firstAttemptId=server.Attempt.attemptId;Check(server.Attempt.state=="Started"&&server.Wallet.starting[0]==4&&server.Wallet.lives==5,"actual Play starts and spends one selected Rocket once");Check(game.CurrentSeed==(uint)server.Attempt.seed,"actual board uses server seed");
@@ -229,7 +229,7 @@ namespace HeartOfTheRain.Verification {
                         if(Field<GameplayScreen>(flow,"gameplay")||server.Busy||VictoryCelebrationPlayer.IsPlaying(home)||!flow.CanOpenAppSettings||!home.PresentationInteractable||home.RewardRevealPlaying)return;
                         var wonBadges=home.GetComponent<ServerRewardsSession>();if(!wonBadges.HomeMetadataReady||wonBadges.HomeMetadataBusy||home.State.wellworksStatus!="8/10"||home.State.cupStatus!="8/10")return;
                         Check(report.naturalVictoryObserved&&report.naturalHomeRevealObserved,"Verified win naturally plays M67 then returns to interactive Home and completes reward reveal");
-                        Check(interstitialShows==1,"Winning levels and starting non-milestone levels show no interstitial");
+                        Check(interstitialShows==0,"A replay win and non-milestone level start show no interstitial");
                         HomeBadge("daily","Ready");HomeBadge("wellworks","8/10");HomeBadge("cup","8/10");Check(server.Wallet.coins==400&&!wonBadges.Coordinator.HasPending,"Progress metadata refresh has no reward or claim side effect");
                         Check(home.State.coins==400&&home.State.stars==1&&home.State.completedLevelsInChapter==8,"Natural Home displays authoritative verified win balances");report.portraitWidth=Screen.width;report.portraitHeight=Screen.height;Capture("Home_AfterVerifiedWin");
                         daily=home.GetComponent<DailyGiftPage>();Check(daily!=null,"Ordinary host installs actual DailyGiftPage");daily.Show();pageAt=EditorApplication.timeSinceStartup+.35;phase=31;return;

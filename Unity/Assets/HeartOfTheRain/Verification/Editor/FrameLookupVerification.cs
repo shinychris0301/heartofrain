@@ -30,7 +30,7 @@ namespace HeartOfTheRain.Verification {
                 var draws=new List<DrawSprite>();
                 for(int a=0;a<ui.boards.powerManifests.Length;a++){
                     var meta=JsonUtility.FromJson<Manifest>(ui.boards.powerManifests[a].text);
-                    foreach(var clip in meta.clips){report.powerClips++;foreach(float age in new[]{-.01f,0,(clip.count-.5f)/clip.fps,(clip.count+.5f)/clip.fps,2.7f*clip.count/clip.fps})draws.Add(new DrawSprite{bank="power",atlas=a,key=clip.name,age=age});}
+                    foreach(var clip in meta.clips){report.powerClips++;foreach(float age in new[]{-.01f,0,(clip.count-.5f)/clip.fps,(clip.count+.5f)/clip.fps,2.7f*clip.count/clip.fps})draws.Add(new DrawSprite{bank="originalPower",atlas=a,key=clip.name,age=age});}
                 }
                 foreach(var clip in ui.boards.obstacleClips){
                     var meta=JsonUtility.FromJson<ClipData>(clip.metadata.text);report.obstacleClips++;
@@ -46,7 +46,7 @@ namespace HeartOfTheRain.Verification {
                     }
                     IdleObserverControls(ui,bank);
                     // Warm a deterministic subset in both directions before timing.
-                    var measured=draws.Where(d=>d.bank=="power"&&new[]{2,3,4,12}.Contains(d.atlas)||d.bank=="obstacle"&&d.key.StartsWith("crate/",StringComparison.Ordinal)).ToArray();
+                    var measured=draws.Where(d=>d.bank=="originalPower"&&new[]{2,3,4,12}.Contains(d.atlas)||d.bank=="obstacle"&&d.key.StartsWith("crate/",StringComparison.Ordinal)).ToArray();
                     for(int pass=0;pass<3;pass++)foreach(var d in measured)bank.Get(d);
                     for(int n=0;n<32;n++){
                         var timing=new Timing{iteration=n,lookups=measured.Length*16};
@@ -62,9 +62,9 @@ namespace HeartOfTheRain.Verification {
                 }finally{bank.Dispose();}
                 var pressure=new M46AtlasBank(ui.boards){SpriteLimit=1};
                 try {
-                    var candidates=draws.Where(d=>d.bank=="power"&&d.atlas==2&&d.age==0).ToArray();Check(candidates.Length>=2,"Two pressure clips exist");
+                    var candidates=draws.Where(d=>d.bank=="originalPower"&&d.atlas==2&&d.age==0).ToArray();Check(candidates.Length>=2,"Two pressure clips exist");
                     var first=candidates[0];pressure.BeginFrame();var old=pressure.Get(first);pressure.Get(first);
-                    pressure.BeginFrame();var other=draws.First(d=>d.bank=="power"&&d.atlas==3&&d.age==0);pressure.Get(other);pressure.EndFrame(false);
+                    pressure.BeginFrame();var other=draws.First(d=>d.bank=="originalPower"&&d.atlas==3&&d.age==0);pressure.Get(other);pressure.EndFrame(false);
                     Check(pressure.SpriteEvictions>0,"Pressure evicts an unused direct slot");int count=pressure.SpriteCreates;pressure.BeginFrame();var restored=pressure.Get(first);
                     Check(!ReferenceEquals(old,restored)&&pressure.SpriteCreates==count+1,"Evicted slot recreates rather than resurrecting old sprite");
                     pressure.VerificationUseLegacyFrameLookup=true;Check(ReferenceEquals(restored,pressure.Get(first)),"Recreated entry matches legacy lookup");
@@ -82,7 +82,7 @@ namespace HeartOfTheRain.Verification {
                 foreach(int first in new[]{6,30}){
                     var row=new IdleObserverRow{power=power,atlas=atlas,firstFrame=first,middleFrame=first+6,lastFrame=first+12};
                     foreach(int index in new[]{row.firstFrame,row.middleFrame,row.lastFrame}){
-                        var draw=new DrawSprite{bank="power",atlas=atlas,key="Idle",age=(index+.125f)/clip.fps};var sprite=bank.Get(draw);int logical=clip.start+Mathf.FloorToInt(draw.age*clip.fps)%clip.count;
+                        var draw=new DrawSprite{bank="originalPower",atlas=atlas,key="Idle",age=(index+.125f)/clip.fps};var sprite=bank.Get(draw);int logical=clip.start+Mathf.FloorToInt(draw.age*clip.fps)%clip.count;
                         row.samples.Add(new PowerupDeviceVerification.IdleSample{frame=row.samples.Count+1,clock=draw.age,drawAge=draw.age,key=draw.key,sprite=sprite.name,logicalFrame=logical,rect=sprite.rect});
                     }
                     row.endpointRectsEqual=row.samples[0].rect==row.samples[2].rect;

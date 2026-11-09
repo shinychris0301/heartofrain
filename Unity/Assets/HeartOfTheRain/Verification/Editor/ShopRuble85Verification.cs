@@ -84,8 +84,8 @@ namespace HeartOfTheRain.Verification {
                 Check(unconfiguredLive.Price(offer)=="Unavailable","Unconfigured live bundle never falls back to a preview quotation "+offer.id);
                 Check(shop.ReviewSession.Open(offer.id),"Bundle detail can be inspected "+offer.id);
                 var frame=ShopLayout.Build(393,852,shop.ReviewSession,home.State.coins);
-                HeartOfTheRain.App.ShopCheckout86.ShopCheckoutUi86.Apply(frame,shop.ReviewSession,new HeartOfTheRain.App.ShopCheckout86.CheckoutUiState86{configured=true,price=id=>HeartOfTheRain.App.ShopCheckout86.CheckoutCatalogRules86.Ids.Contains(id)?"999 RUB":null,canBuy=id=>HeartOfTheRain.App.ShopCheckout86.CheckoutCatalogRules86.Ids.Contains(id)});
-                Check(frame.overlay.elements.Where(e=>!string.IsNullOrEmpty(e.action)).All(e=>e.action=="close"||e.action=="disabled"),"Coin-only configured quotes cannot purchase an unquoted inventory bundle "+offer.id);
+                HeartOfTheRain.App.ShopCheckout86.ShopCheckoutUi86.Apply(frame,shop.ReviewSession,new HeartOfTheRain.App.ShopCheckout86.CheckoutUiState86{configured=true,price=id=>id.StartsWith("coins-",StringComparison.Ordinal)?"999 RUB":null,canBuy=id=>id.StartsWith("coins-",StringComparison.Ordinal)});
+                Check(frame.overlay.elements.Where(e=>!string.IsNullOrEmpty(e.action)).All(e=>!e.action.StartsWith("checkout:buy:",StringComparison.Ordinal)),"Coin-only configured quotes cannot purchase an unquoted inventory bundle "+offer.id);
                 shop.ReviewSession.Close();report.bundlePriceMappings++;
             }
             Check(catalog.offers.All(o=>NoUsd(o.priceLabel))&&preview.products.All(p=>NoUsd(p.priceLabel)),"No USD remains in either current preview catalog");
@@ -110,7 +110,10 @@ namespace HeartOfTheRain.Verification {
             foreach(var offer in offers){
                 nodes=Field<Dictionary<string,RectTransform>>(shop,"nodes");string buttonId="offer-"+offer.id+"-view";
                 if(offer.section=="special"){
-                    shop.Request("offer:"+offer.id); // Carousel has one active card; the same production dispatcher handles selection.
+                    int selected=Array.FindIndex(shop.ReviewSession.Specials,s=>s.id==offer.id);
+                    Check(shop.ReviewSession.SelectSpecial(selected),"Select the authored carousel card before its preview action "+offer.id);
+                    typeof(ShopPage).GetMethod("Reflow",Private).Invoke(shop,new object[]{1f});
+                    shop.Request("offer:"+offer.id);
                 }else nodes[buttonId].GetComponent<Button>().onClick.Invoke();
                 Check(shop.ReviewSession.Modal&&shop.ReviewSession.OpenOfferId==offer.id,"Actual offer opens only its detail modal "+index+"/"+offer.id);
                 nodes=Field<Dictionary<string,RectTransform>>(shop,"nodes");var price=nodes["detail-price"].GetComponent<Text>();

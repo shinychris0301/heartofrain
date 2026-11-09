@@ -1,13 +1,14 @@
 using System;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.Localization;
+using HeartOfTheRain.App.Shop;
 
 namespace HeartOfTheRain.App.Advertising {
     public static class AdText85 {
         public static string T(string key){int n=GameLocale.Current;string[] text;
             switch(key){
                 case "title":text=new[]{"Video reward · 400 coins","Vídeo · 400 monedas","Vidéo · 400 pièces","Video · 400 Münzen","Видео · 400 монет"};break;
-                case "policy":text=new[]{"Free rewards: 3 times a day","Premios gratis: 3 veces al día","Récompenses gratuites : 3 fois par jour","Gratis-Belohnungen: 3-mal täglich","Бесплатная награда — 3 раза в день"};break;
+                case "policy":text=new[]{"400 coins for each completed video","400 monedas por cada vídeo completo","400 pièces par vidéo regardée en entier","400 Münzen für jedes vollständig angesehene Video","400 монет за каждое досмотренное видео"};break;
                 case "unavailable":text=new[]{"Video ads are currently unavailable.","Los vídeos no están disponibles.","Les vidéos sont indisponibles.","Videos sind derzeit nicht verfügbar.","Рекламные видео пока недоступны."};break;
                 case "watch":text=new[]{"Watch video","Ver vídeo","Voir la vidéo","Video ansehen","Смотреть видео"};break;
                 case "ready":text=new[]{"Optional video. Gameplay is unaffected.","Vídeo opcional. No afecta a la partida.","Vidéo facultative, sans effet sur la partie.","Freiwilliges Video, ohne Einfluss aufs Spiel.","Видео по желанию. Игра не прерывается."};break;
@@ -32,7 +33,7 @@ namespace HeartOfTheRain.App.Advertising {
         }
     }
     // What the card needs from its host, so the wording rules stay plain data.
-    public sealed class AdCardState85 {public bool present,consent,pending,installed,busy,reading,loading,ready,idle,readFailed,rewarded;public string error;public AdStatus85 status;public long now;}
+    public sealed class AdCardState85 {public bool present,local,consent,pending,installed,busy,reading,loading,ready,idle,readFailed,rewarded;public string error;public AdStatus85 status;public long now;}
     public sealed class AdShopView85 {
         public string message,button,action;public bool consent;
         public static AdShopView85 From(RewardedShop85 host)=>Build(host?host.Card():new AdCardState85());
@@ -45,7 +46,13 @@ namespace HeartOfTheRain.App.Advertising {
             if(s.pending&&!s.busy){v.message=AdText85.T("pending");v.button=AdText85.T("retry");v.action="ad:retry";return v;}
             if(!s.installed)return v;
             if(s.busy){v.message=AdText85.T(s.loading?"loading":s.pending&&!s.reading?"pending":"checking");v.button=AdText85.T("busy");return v;}
-            if(!s.ready)return v;
+            if(!s.ready){
+                // A direct-wallet profile can become ready after a temporary
+                // migration/network failure. The existing retry action must
+                // remain reachable without promising or granting a video.
+                if(s.local){v.message=AdText85.T("checkFailed");v.button=AdText85.T("retry");v.action="ad:retry";}
+                return v;
+            }
             v.button=AdText85.T("retry");v.action="ad:retry";
             if(s.readFailed){v.message=AdText85.T("checkFailed");return v;}
             if(s.status==null){v.message=AdText85.T(s.rewarded?"received":s.error!=null?"failed":"checking");return v;}
@@ -63,6 +70,9 @@ namespace HeartOfTheRain.App.Advertising {
         }
     }
     public static class RewardedAdsLayout85 {
+        // Keep the reward control close to its localized caption while retaining
+        // at least a 44 px touch height and room for longer unavailable labels.
+        public static float ActionWidth(float cardWidth,string label)=>Math.Min(cardWidth-24,Math.Max(136,32+(label??"").Length*8));
         static HomeElement Add(HomeFrame f,string id,string kind,float x,float y,float w,float h,string text="",int size=14,string asset="",string action=""){
             var e=new HomeElement{id=id,kind=kind,x=x,y=y,width=w,height=h,text=text,fontSize=size,asset=asset,color=kind=="text"||kind=="subtext"?"#21465E":"#FFFFFF",action=action,sliced=kind=="sprite"};f.elements.Add(e);return e;
         }
@@ -71,9 +81,9 @@ namespace HeartOfTheRain.App.Advertising {
             Add(f,"ad-title","text",x+12,y+10,w-24,26,AdText85.T("title"),19);
             Add(f,"ad-policy","subtext",x+12,y+39,w-24,22,AdText85.T("policy"),12);
             Add(f,"ad-status","subtext",x+12,y+64,w-24,30,v.message,13);
-            float bw=Math.Min(w-24,244),bx=x+(w-bw)/2;
-            Add(f,"ad-action-art","sprite",bx,y+104,bw,46,asset:v.action=="disabled"?"LB2_ButtonNeutral":"TM_Green");
-            var label=Add(f,"ad-action-label","text",bx+8,y+109,bw-16,34,v.button,16);if(v.action!="disabled")label.color="#FFFFFF";
+            float bw=ActionWidth(w,v.button),bx=x+(w-bw)/2;
+            Add(f,"ad-action-art","sprite",bx,y+104,bw,46,asset:v.action=="disabled"?ShopButtonStyle.Disabled:ShopButtonStyle.Action);
+            var label=Add(f,"ad-action-label","text",bx+11,y+109,bw-22,34,v.button,16);label.color=v.action=="disabled"?"#F3F0E9":"#FFFFFF";
             var hit=Add(f,"ad-action","group",bx,y+104,bw,46,action:v.action);hit.label=v.button;return 174;
         }
         public static void AddConsent(HomeFrame f,float w,float h){
@@ -84,8 +94,8 @@ namespace HeartOfTheRain.App.Advertising {
             Add(f,"ad-consent-body","adparagraph",x+20,y+60,cw-40,ch-244,AdText85.T("consentBody"),17).color="#21465E";
             string[] keys={"privacy","watch","cancel"},actions={"ad:privacy","ad:accept","ad:close"};
             for(int i=0;i<3;i++){float by=y+ch-174+i*53;string id="ad-consent-"+keys[i];
-                Add(f,id+"-art","sprite",x+20,by,cw-40,46,asset:i==1?"TM_Green":"LB2_ButtonNeutral");
-                var label=Add(f,id+"-label","text",x+28,by+4,cw-56,36,AdText85.T(keys[i]),16);if(i==1)label.color="#FFFFFF";
+                Add(f,id+"-art","sprite",x+20,by,cw-40,46,asset:i==1?ShopButtonStyle.Action:ShopButtonStyle.Preview);
+                var label=Add(f,id+"-label","text",x+28,by+4,cw-56,36,AdText85.T(keys[i]),16);label.color="#FFFFFF";
                 Add(f,id,"group",x+20,by,cw-40,46,action:actions[i]).label=AdText85.T(keys[i]);}
         }
     }

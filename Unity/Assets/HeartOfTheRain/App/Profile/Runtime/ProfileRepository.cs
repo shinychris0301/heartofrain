@@ -51,4 +51,18 @@ namespace HeartOfTheRain.App.Profile {
             File.Replace(temp,current,backup);Checkpoint?.Invoke("Committed");return ProfileJson.Copy(saved);
         }}
     }
+    public static class PracticeGiftLedgerPath {
+        public static string Select(string directProfileDirectory,string playerId){
+            if(string.IsNullOrEmpty(directProfileDirectory)||!Guid.TryParseExact(playerId,"N",out _))throw new ArgumentException("Invalid direct gift identity");
+            string root=Path.GetFullPath(directProfileDirectory);
+            string legacy=Path.Combine(root,"DailyGiftPracticeAuthority");
+            if(File.Exists(Path.Combine(legacy,"profile.json"))||File.Exists(Path.Combine(legacy,"profile.backup.json"))){
+                // Existing claims keep their original ledger. A different player must
+                // never inherit that ledger's claimed day or rewards.
+                var saved=new FileProfileRepository(legacy,()=>throw new InvalidOperationException("Missing legacy gift ledger")).Read();
+                if(saved.playerId==playerId)return legacy;
+            }
+            return Path.Combine(root,"DailyGiftPracticeAuthorityByPlayer",playerId);
+        }
+    }
 }

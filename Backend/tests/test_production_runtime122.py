@@ -300,7 +300,7 @@ class ProductionRuntime122Tests(unittest.TestCase):
                 self.assertTrue(value['productionEnabled'])
                 self.assertTrue(value['enabled'])
                 self.assertEqual(value['verificationMode'], 'sdk_client_reported_capped')
-                self.assertEqual((value['rewardCoins'], value['dailyLimit'], value['cooldownSeconds']), (400, 3, 600))
+                self.assertEqual((value['rewardCoins'], value['dailyLimit'], value['cooldownSeconds']), (400, 0, 0))
 
     def test_context_close_blocks_retained_app_and_releases_listener(self):
         context = self.fixture.context()

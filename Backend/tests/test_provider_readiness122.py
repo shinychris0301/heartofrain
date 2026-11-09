@@ -37,7 +37,16 @@ class ProviderReadiness122Tests(unittest.TestCase):
         self.assertFalse(result['providerAcceptanceVerified'])
         self.assertFalse(result['advertising']['completionAuthoritative'])
         self.assertFalse(result['advertising']['interstitialPlacementAdded'])
+        self.assertEqual(result['advertising']['dailyLimit'], 0)
+        self.assertEqual(result['advertising']['cooldownSeconds'], 0)
         self.assertFalse(result['vk']['liveAcceptanceVerified'])
+
+    def test_old_reward_quota_and_cooldown_are_not_release_ready(self):
+        for key, value in (('dailyLimit', 3), ('cooldownSeconds', 600)):
+            with self.subTest(key=key):
+                result = self.report(backend_ads=dict(self.policy, **{key: value}))
+                self.assertFalse(result['readyForProviderTest'])
+                self.assertIn('advertising_backend_policy_outdated', result['blockers'])
 
     def test_repository_disabled_examples_remain_valid_but_blocked(self):
         self.vk = {'enabled': False, 'clientId': '', 'redirectUri': ''}
@@ -158,7 +167,7 @@ class ProviderReadiness122Tests(unittest.TestCase):
         self.assertFalse(result['advertising']['completionAuthoritative'])
 
     def test_ad_economy_and_calendar_cannot_change_through_deployment_configuration(self):
-        for key, value in (('rewardCoins', 401), ('dailyLimit', 4), ('cooldownSeconds', 0),
+        for key, value in (('rewardCoins', 401), ('dailyLimit', 4), ('cooldownSeconds', 601),
                            ('placement', 'interstitial_reward'), ('dayMode', 'utc'),
                            ('utcOffsetSeconds', 0), ('opportunityTtlSeconds', 0)):
             with self.subTest(key=key):

@@ -30,6 +30,7 @@ namespace HeartOfTheRain.App.Home
         public float x, y, width, height;
         public int fontSize;
         public bool sliced, preserveAspect, shadow;
+        public float bottomFill;
     }
     [Serializable] public sealed class HomeFrame
     {
@@ -50,30 +51,31 @@ namespace HeartOfTheRain.App.Home
         }
         static HomeElement Group(HomeFrame f, string id, float x, float y, float w, float h, string action="", string label="")
         { var e=Add(f,id,"","group",x,y,w,h);e.action=action;e.label=GameLocale.T(label);return e; }
-        static void Sprite(HomeFrame f,string id,string parent,string asset,float x,float y,float w,float h,bool sliced=false,bool aspect=false)
-        {var e=Add(f,id,parent,"sprite",x,y,w,h);e.asset=asset;e.sliced=sliced;e.preserveAspect=aspect;}
+        static HomeElement Sprite(HomeFrame f,string id,string parent,string asset,float x,float y,float w,float h,bool sliced=false,bool aspect=false)
+        {var e=Add(f,id,parent,"sprite",x,y,w,h);e.asset=asset;e.sliced=sliced;e.preserveAspect=aspect;return e;}
         static void Text(HomeFrame f,string id,string parent,string text,float x,float y,float w,float h,int size,string color="#FFFFFF",bool shadow=true)
         {var e=Add(f,id,parent,"text",x,y,w,h);e.text=GameLocale.Element(id,text);e.fontSize=size;e.color=color;e.shadow=shadow;}
         static void Color(HomeFrame f,string id,string parent,float x,float y,float w,float h,string color)
         {var e=Add(f,id,parent,"color",x,y,w,h);e.color=color;}
-        static void Event(HomeFrame f,string id,string asset,string name,string status,float x,float y,float w,float h)
+        static void Event(HomeFrame f,string id,string asset,string name,string status,float x,float y,float w,float h,string icon=null,bool dimIcon=false,string action=null)
         {
-            Group(f,id,x,y,w,h,id,name+", "+status);
+            Group(f,id,x,y,w,h,action??id,name+", "+status);
             float ah=Math.Min(h,w*1.13f),aw=ah/1.13f,ox=(w-aw)/2;
-            Sprite(f,id+"-art",id,asset,ox,0,aw,ah);
+            if(icon==null)Sprite(f,id+"-art",id,asset,ox,0,aw,ah);
+            else
+            {
+                // The reward emblem already contains the circular shell. Reuse
+                // the sibling artwork's ribbon and plate, rendered over it.
+                var image=Sprite(f,id+"-icon",id,icon,ox,0,aw,aw,false,true);
+                if(dimIcon)image.color="#FFFFFFA6";
+                Sprite(f,id+"-front",id,asset,ox,0,aw,ah).bottomFill=.39f;
+            }
             Text(f,id+"-title",id,name,ox+aw*.04f,ah*.635f,aw*.92f,ah*.145f,(int)Math.Round(aw*.145f),"#09182A",false);
             Text(f,id+"-status",id,status,ox+aw*.12f,ah*.81f,aw*.76f,ah*.135f,(int)Math.Round(aw*.155f));
         }
         static void RewardedEvent(HomeFrame f,string id,HomeState state,float x,float y,float w,float h)
         {
-            Group(f,id,x,y,w,h,"video",GameLocale.T("Video"));
-            float ah=Math.Min(h,w*1.13f),aw=ah/1.13f,ox=(w-aw)/2;
-            Sprite(f,id+"-icon",id,"Rewarded_Video_Icon",ox+aw*.035f,0,aw*.93f,ah*.75f,false,true);
-            if(!state.rewardedEligible)f.elements[f.elements.Count-1].color="#FFFFFFA6";
-            Sprite(f,id+"-ribbon",id,"R3_Ribbon",ox,ah*.625f,aw,ah*.19f);
-            Text(f,id+"-title",id,"Video",ox+aw*.08f,ah*.655f,aw*.84f,ah*.12f,(int)Math.Round(aw*.145f),"#09182A",false);
-            Sprite(f,id+"-plate",id,"R3_Header",ox+aw*.14f,ah*.82f,aw*.72f,ah*.15f);
-            Text(f,id+"-status",id,state.rewardedStatus??"",ox+aw*.18f,ah*.825f,aw*.64f,ah*.13f,(int)Math.Round(aw*.16f),state.rewardedEligible?"#8BF278":"#E8EFF8",false);
+            Event(f,id,state.rewardedEligible?"R4_Daily":"R4_Team","Video",state.rewardedStatus??"",x,y,w,h,"Rewarded_Video_Icon",!state.rewardedEligible,"video");
         }
         static void Header(HomeFrame f,HomeState state,float x,float y,float w)
         {
@@ -102,7 +104,7 @@ namespace HeartOfTheRain.App.Home
             string levelLabel=s.walletUnavailable?GameLocale.Format("Level {0}","\u2014"):GameLocale.Format("Level {0}",s.currentLevel);
             Group(f,"start",x,startY,startW,Math.Max(44,sh),"prelevel",levelLabel);
             Sprite(f,"start-art","start","R4_Start",0,0,startW,sh);
-            Text(f,"start-label","start",levelLabel,startW*.11f,sh*.12f,startW*.78f,sh*.76f,(int)Math.Round(startW*.16f));
+            Text(f,"start-label","start",levelLabel,startW*.06f,sh*.08f,startW*.88f,sh*.84f,(int)Math.Round(startW*.153f));
             Group(f,"progress",x+(startW-pw)/2,startY-ph-startW*.05f,pw,ph);
             Sprite(f,"progress-art","progress","R4_Progress",0,0,pw,ph);
             Text(f,"progress-count","progress",(s.walletUnavailable?"\u2014":s.completedLevelsInChapter.ToString())+" / "+s.levelsPerChapter,pw*.21f,ph*.13f,pw*.54f,ph*.36f,(int)Math.Round(pw*.047f));
@@ -121,10 +123,6 @@ namespace HeartOfTheRain.App.Home
                 float s=tablet?Math.Min(w/1086,h/1200):Math.Min(w/941,h/1200);
                 float hw=tablet?Math.Max(300,675*s):Math.Max(300,866*s),hy=tablet?60*s:22*s;
                 Header(f,state,(w-hw)/2,hy,hw);
-                float cw=(tablet?285:352)*s,ch=cw*501/2100,cy=(tablet?174:160)*s;
-                Group(f,"chapter",(w-cw)/2,cy,cw,ch);Sprite(f,"chapter-art","chapter","R4_Chapter",0,0,cw,ch);
-                Text(f,"chapter-index","chapter","Chapter "+state.chapterNumber,cw*.15f,ch*.05f,cw*.7f,ch*.31f,(int)Math.Round(cw*.064f));
-                Text(f,"chapter-title","chapter",state.chapterTitle,cw*.08f,ch*.36f,cw*.84f,ch*.47f,(int)Math.Round(cw*.100f));
                 float dw=MainNavigationLayout.Width(w,h),dh=MainNavigationLayout.Height(w,h),dy=h-MainNavigationLayout.BottomInset(w,h)-dh;
                 Dock(f,(w-dw)/2,dy,dw);
                 float sw=(tablet?394:489)*s,sy=dy-26*s-sw*437/1420;
@@ -135,7 +133,7 @@ namespace HeartOfTheRain.App.Home
                 f.compact=ey2+ew*1.13f+12>progressY||state.rewardedVisible&&ey2+(ey2-ey)+ew*1.13f+12>progressY;
                 if(f.compact)
                 {
-                    float dy2=Math.Min(progressY-56,cy+ch+16);
+                    float dy2=Math.Min(progressY-56,hy+hw*360/2121+16);
                     Group(f,"events",w-86,dy2,76,44,"events","Open events");
                     Sprite(f,"events-art","events","R3_Header",0,0,76,44,true);
                     Text(f,"events-label","events","Events",4,8,68,28,14);
@@ -148,10 +146,6 @@ namespace HeartOfTheRain.App.Home
                 float hw=Math.Min(w-32,Math.Max(300,h*.85f));Header(f,state,(w-hw)/2,8,hw);
                 float by=12+hw*360/2121,sw=Math.Min(w*.28f,Math.Max(180,h*.40f)),sx=w-sw-16;
                 float sy=dy-12-sw*437/1420;Controls(f,state,sx,sy,sw);progressY=sy-sw*521/489*310/1644-sw*.05f;
-                float cw=Math.Min(200,w*.27f),ch=cw*501/2100;
-                Group(f,"chapter",(w-cw)/2,by,cw,ch);Sprite(f,"chapter-art","chapter","R4_Chapter",0,0,cw,ch);
-                Text(f,"chapter-index","chapter","Chapter "+state.chapterNumber,cw*.15f,ch*.05f,cw*.7f,ch*.31f,(int)Math.Round(cw*.064f));
-                Text(f,"chapter-title","chapter",state.chapterTitle,cw*.08f,ch*.36f,cw*.84f,ch*.47f,(int)Math.Round(cw*.100f));
                 ew=Math.Min((sw-12)/2,(progressY-by-20)/2.4f);ey=by+6;ey2=ey+ew*1.18f;left=sx;right=sx+sw-ew;
                 f.compact=ew<64||state.rewardedVisible&&ey2+(ey2-ey)+ew*1.13f+12>progressY;
                 if(f.compact)
@@ -202,9 +196,35 @@ namespace HeartOfTheRain.App.Home
 
     public static class MainNavigationLayout
     {
+        public const float SelectedScale=1.2f;
+        static float Fit(float value,float minimum,float maximum){return Math.Max(minimum,Math.Min(maximum,value));}
+        static void SelectedPlate(float center,float top,float width,float height,float left,float right,float bottom,out float px,out float py,out float pw,out float ph)
+        {
+            pw=width*SelectedScale;ph=height*SelectedScale;
+            px=Fit(center-pw/2,left,right-pw);
+            py=Fit(top-(ph-height)/2,0,bottom-ph);
+        }
         public static float BottomInset(float width,float height){if(width/Math.Max(1,height)>=1.18f)return 8;bool tablet=width/height>=.68f&&width>=480;return (tablet?40:36)*Math.Min(width/(tablet?1086:941),height/1200);}
         public static float Width(float width,float height){bool tablet=width/Math.Max(1,height)<1.18f&&width/height>=.68f&&width>=480;return Math.Min(620,tablet?924*Math.Min(width/1086,height/1200):width);}
         public static float ReservedHeight(float width,float height)=>Height(width,height)+BottomInset(width,height);
+        public static float BarTop(float width,float height)
+        {
+            float h=Height(width,height),inset=BottomInset(width,height);
+            float y=height-inset-h+Math.Min(4,Math.Max(0,inset));
+            return y+h*.22f;
+        }
+        // The selected plate rises above the ordinary dock. Use this edge to
+        // check that scrolling can bring actions clear of the selected tab.
+        public static float SelectedPlateTop(float width,float height)
+        {
+            float w=Width(width,height),h=Height(width,height),inset=BottomInset(width,height);
+            float y=height-inset-h+Math.Min(4,Math.Max(0,inset));
+            if(w>=320){float ph=h*SelectedScale;return Fit(y-(ph-h)/2,0,height-ph);}
+            float barH=h*.78f,plateH=Math.Min(barH*.82f,Math.Max(1,(w-2*w*.08f)/5)/(1342f/1172f));
+            float plateY=y+h*.22f+(barH-plateH)/2;
+            float selectedH=plateH*SelectedScale;
+            return Fit(plateY-(selectedH-plateH)/2,0,height-selectedH);
+        }
         public static void AddDock(HomeFrame frame,float width,float height,int active){frame.width=width;frame.height=height;float w=Width(width,height),h=Height(width,height);Add(frame,(width-w)/2,height-BottomInset(width,height)-h,w,h,active);}
         public static float Height(float width,float height)
         {return width/Math.Max(1,height)>1.4f?76:Math.Min(103,Math.Max(86,width*.255f));}
@@ -224,10 +244,15 @@ namespace HeartOfTheRain.App.Home
             for(int i=0;i<5;i++)
             {
                 float center=x+w/2+(i-2)*pitch;bool selected=i==active;string id="nav-"+names[i].ToLowerInvariant();
-                f.elements.Add(new HomeElement{id=id+"-plate",kind="sprite",asset="Nav_Active",x=center-pw/2,y=y,width=pw,height=h,color=selected?"#FFFFFF":"#FFFFFF00"});
-                f.elements.Add(new HomeElement{id=id+"-icon",kind="sprite",asset="R3_"+names[i],x=center-size/2,y=y+(selected?18:30),width=size,height=size,preserveAspect=true,color="#FFFFFF"});
+                float plateX=center-pw/2,plateY=y,plateW=pw,plateH=h;
+                if(selected)SelectedPlate(center,y,pw,h,x,x+w,f.height,out plateX,out plateY,out plateW,out plateH);
+                float visualCenter=selected?plateX+plateW/2:center,iconSize=selected?size*SelectedScale:size;
+                float iconY=selected?plateY+plateH*.45f-iconSize/2:y+33;
+                f.elements.Add(new HomeElement{id=id+"-plate",kind="sprite",asset="Nav_Active",x=plateX,y=plateY,width=plateW,height=plateH,color=selected?"#FFFFFF":"#FFFFFF00"});
+                f.elements.Add(new HomeElement{id=id+"-icon",kind="sprite",asset="R3_"+names[i],x=visualCenter-iconSize/2,y=iconY,width=iconSize,height=iconSize,preserveAspect=true,color="#FFFFFF"});
                 string label=i==1?(cw<70?"Ranks":"Rankings"):names[i];
-                f.elements.Add(new HomeElement{id=id+"-label",kind="text",text=GameLocale.T(label),x=center-pw*.78f/2,y=y+h-26,width=pw*.78f,height=18,fontSize=pw<90?12:14,color=selected?"#FFFFFF":"#FFFFFF00",shadow=selected});
+                float labelY=selected?plateY+plateH*.83f-9:y+h-26;
+                f.elements.Add(new HomeElement{id=id+"-label",kind="text",text=GameLocale.T(label),x=visualCenter-pw*.78f/2,y=labelY,width=pw*.78f,height=18,fontSize=pw<90?12:14,color=selected?"#FFFFFF":"#FFFFFF00",shadow=selected});
                 f.elements.Add(new HomeElement{id=id,kind="group",x=x+i*cw,y=y,width=cw,height=h,action=names[i].ToLowerInvariant(),label=GameLocale.T(names[i])});
             }
         }
@@ -246,12 +271,17 @@ namespace HeartOfTheRain.App.Home
             for(int i=0;i<5;i++)
             {
                 float xx=x+side+i*cw,ph=Math.Min(barH*.82f,Math.Max(1,cw)/(1342f/1172f)),pw=ph*(1342f/1172f),py=barY+(barH-ph)/2;bool selected=i==active;string id="nav-"+names[i].ToLowerInvariant();
-                f.elements.Add(new HomeElement{id=id+"-plate",kind="sprite",asset="Nav_Active",x=xx+(cw-pw)/2,y=py,width=pw,height=ph,preserveAspect=true,color=selected?"#FFFFFF":"#FFFFFF00"});
+                float center=xx+cw/2,plateX=center-pw/2,plateY=py,plateW=pw,plateH=ph;
+                if(selected)SelectedPlate(center,py,pw,ph,x,x+w,f.height,out plateX,out plateY,out plateW,out plateH);
+                float visualCenter=selected?plateX+plateW/2:center;
+                f.elements.Add(new HomeElement{id=id+"-plate",kind="sprite",asset="Nav_Active",x=plateX,y=plateY,width=plateW,height=plateH,preserveAspect=true,color=selected?"#FFFFFF":"#FFFFFF00"});
                 // Match visible icon height without squashing the original PNGs.
-                float ih=ph*.40f,iw=ih*aspect[i];
-                f.elements.Add(new HomeElement{id=id+"-icon",kind="sprite",asset="R3_"+names[i],x=xx+(cw-iw)/2,y=py+ph*.43f-ih/2,width=iw,height=ih,preserveAspect=true,color="#FFFFFF"});
+                float ih=ph*.40f*(selected?SelectedScale:1),iw=ih*aspect[i];
+                float iconY=selected?plateY+plateH*.43f-ih/2:py+ph*.46f-ih/2;
+                f.elements.Add(new HomeElement{id=id+"-icon",kind="sprite",asset="R3_"+names[i],x=visualCenter-iw/2,y=iconY,width=iw,height=ih,preserveAspect=true,color="#FFFFFF"});
                 string label=i==1?(cw<70?"Ranks":"Rankings"):names[i];float labelH=ph*.20f;
-                f.elements.Add(new HomeElement{id=id+"-label",kind="text",text=GameLocale.T(label),x=xx+(cw-pw*.60f)/2,y=py+ph*.66f,width=pw*.60f,height=labelH,fontSize=pw<90?12:14,color=selected?"#FFFFFF":"#FFFFFF00",shadow=selected});
+                float labelY=selected?plateY+plateH*.82f-labelH/2:py+ph*.66f;
+                f.elements.Add(new HomeElement{id=id+"-label",kind="text",text=GameLocale.T(label),x=visualCenter-pw*.60f/2,y=labelY,width=pw*.60f,height=labelH,fontSize=pw<90?12:14,color=selected?"#FFFFFF":"#FFFFFF00",shadow=selected});
                 f.elements.Add(new HomeElement{id=id,kind="group",x=xx,y=y,width=cw,height=h,action=names[i].ToLowerInvariant(),label=GameLocale.T(names[i])});
             }
         }
@@ -277,7 +307,7 @@ namespace HeartOfTheRain.App.Home
         public static void StartingBooster(HomeFrame f,string id,int index,float x,float y,float size,string parent="",string color="#FFFFFF")
         {
             if(index<0||index>3)throw new ArgumentOutOfRangeException(nameof(index));
-            Icon(f,id+"-icon",new[]{"Rocket","Bomb","RainbowOrb_R2","GoldenSeeker_R2"}[index],x+size*.05f,y+size*.05f,size*.9f,size*.9f,parent,color);
+            Icon(f,id+"-icon",new[]{"Rocket","Bomb","RainbowOrb","GoldenSeeker"}[index],x+size*.05f,y+size*.05f,size*.9f,size*.9f,parent,color);
         }
     }
 }

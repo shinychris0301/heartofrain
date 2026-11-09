@@ -236,6 +236,12 @@ namespace HeartOfTheRain.Verification {
    var frame=TeamsSocialLayout110.Build(360,640,view);
    var action=frame.chrome.elements.First(e=>e.id=="online-compose");var status=frame.chrome.elements.First(e=>e.id=="online-status");
    Check(status.y>=action.y+action.height-0.1f,"Team status appears below the chat actions instead of overlapping their hit targets");report.cases++;
+   var title=frame.chrome.elements.First(e=>e.id=="online-teams-title");var header=frame.chrome.elements.First(e=>e.id=="online-team-header");
+   var journeyCatalog=new HeartOfTheRain.App.Journey.JourneyCatalog{chapters=new[]{new HeartOfTheRain.App.Journey.JourneyChapter{number=1,title="Test",art="Unrevealed"}}};
+   var journey=HeartOfTheRain.App.Journey.JourneyLayout.Build(360,640,new HeartOfTheRain.App.Journey.JourneySession(journeyCatalog));
+   var journeyTitle=journey.chrome.elements.First(e=>e.id=="title");
+   Check(title.y==journeyTitle.y&&title.height==journeyTitle.height&&title.fontSize==journeyTitle.fontSize,"Teams member title aligns with Journey title");
+   Check(header.y-title.y-title.height>=18&&frame.viewportY>=header.y+header.height,"Teams header and chat content clear the fixed title");
   }
   static void PendingViewCache(){
    using(var store=new MemoryStore()){
@@ -363,7 +369,11 @@ namespace HeartOfTheRain.Verification {
      Check(bubble!=null&&e.y+e.height<=bubble.y+bubble.height-12,"Message timestamp clears painted bubble border "+e.id);
     }
     if(e.kind=="text"||e.kind=="lefttext"||e.kind=="chatbody110"||e.kind=="chatname110"){
-     var text=node.GetComponent<Text>();Check(text&&!text.supportRichText&&text.font,"UGC/localized label is plain native text "+e.id);bool wrap=e.kind=="chatbody110";Check((wrap||text.preferredWidth<=text.rectTransform.rect.width+1.5f)&&text.preferredHeight<=text.rectTransform.rect.height+1.5f,"Localized chat text fits "+state+"/"+GameLocale.Current+"/"+e.id+" preferred="+text.preferredWidth+"x"+text.preferredHeight+" box="+text.rectTransform.rect.size);var mesh=text.canvasRenderer.GetMesh();if(mesh&&mesh.vertexCount>0)GlyphBounds(page,e,node,text,mesh);
+     if(e.id=="online-teams-title"){
+      var heading=node.GetComponent<TMPro.TextMeshProUGUI>();Check(heading&&heading.font&&heading.enableAutoSizing&&!heading.richText&&heading.fontSharedMaterial,"Team header uses live bounded TMP text");
+     }else{
+      var text=node.GetComponent<Text>();Check(text&&!text.supportRichText&&text.font,"UGC/localized label is plain native text "+e.id);bool wrap=e.kind=="chatbody110";Check((wrap||text.preferredWidth<=text.rectTransform.rect.width+1.5f)&&text.preferredHeight<=text.rectTransform.rect.height+1.5f,"Localized chat text fits "+state+"/"+GameLocale.Current+"/"+e.id+" preferred="+text.preferredWidth+"x"+text.preferredHeight+" box="+text.rectTransform.rect.size);var mesh=text.canvasRenderer.GetMesh();if(mesh&&mesh.vertexCount>0)GlyphBounds(page,e,node,text,mesh);
+     }
     }
     if(!string.IsNullOrEmpty(e.asset)&&(e.asset.StartsWith("TA_",StringComparison.Ordinal)||e.asset.StartsWith("TC_",StringComparison.Ordinal))){if(e.kind=="cover109"){var raw=node.GetComponent<RawImage>();Check(raw&&raw.texture==assets.Find(e.asset).texture&&!raw.maskable,"Background uses approved full-viewport texture without clipping");}else{var image=node.GetComponent<Image>();Check(image&&image.sprite==assets.Find(e.asset),"Native chat image uses exact approved sprite "+e.id);if(e.sliced)Check(image.type==Image.Type.Sliced&&image.sprite.border.sqrMagnitude>0,"Chat chrome retains real sliced borders "+e.id);if(e.asset=="TA_Stat_heart"&&e.color=="#FFFFFF")Check(image.color==Color.white,"Confirmed filled pink heart artwork is not tinted");}}
     if(layer!=frame.content&&e.id!="online-teams-background"&&e.id!="online-modal-shade"&&e.id!="country-shade")Check(e.x>=-.2f&&e.y>=-.2f&&e.x+e.width<=frame.width+.2f&&e.y+e.height<=frame.height+.2f,"Pinned chat node stays inside safe logical frame "+state+"/"+e.id);

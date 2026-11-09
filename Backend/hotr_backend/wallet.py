@@ -269,6 +269,14 @@ class Wallet:
                 delta[0] = -900
                 state = 'Started'
                 db.execute('UPDATE gameplay_attempts SET moves=moves+5,continues=continues+1 WHERE id=?', (attempt_id,))
+            elif operation == 'buy_tool':
+                if state != 'Started':
+                    raise ServiceError(409, 'attempt_state_conflict')
+                price = (300, 400, 500, 600)[request.tool]
+                if values[0] < price:
+                    raise ServiceError(409, 'insufficient_coins')
+                delta[0] = -price
+                delta[6 + request.tool] = 1
             elif operation == 'tool':
                 if state != 'Started' or values[6 + request.tool] <= 0:
                     raise ServiceError(409, 'tool_unavailable')

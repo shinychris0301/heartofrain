@@ -1,14 +1,14 @@
 {
   "schemaVersion": 5,
-  "revision": "M49 R1 / Chapter 1 obstacle progression",
+  "revision": "DRAFT Review228 nine-column layout; not approved for release",
   "id": "C01_L022",
   "chapter": 1,
   "levelInChapter": 22,
   "globalLevel": 22,
   "name": "Recessed Square",
   "storyBeat": "Brace the well",
-  "columns": 11,
-  "rows": 11,
+  "columns": 9,
+  "rows": 9,
   "coordinateSystem": "bottom_left_y_up",
   "activeCells": [
     {
@@ -32,14 +32,6 @@
       "y": 6
     },
     {
-      "x": 0,
-      "y": 7
-    },
-    {
-      "x": 0,
-      "y": 8
-    },
-    {
       "x": 1,
       "y": 1
     },
@@ -66,14 +58,6 @@
     {
       "x": 1,
       "y": 7
-    },
-    {
-      "x": 1,
-      "y": 8
-    },
-    {
-      "x": 1,
-      "y": 9
     },
     {
       "x": 2,
@@ -112,14 +96,6 @@
       "y": 8
     },
     {
-      "x": 2,
-      "y": 9
-    },
-    {
-      "x": 2,
-      "y": 10
-    },
-    {
       "x": 3,
       "y": 0
     },
@@ -154,14 +130,6 @@
     {
       "x": 3,
       "y": 8
-    },
-    {
-      "x": 3,
-      "y": 9
-    },
-    {
-      "x": 3,
-      "y": 10
     },
     {
       "x": 4,
@@ -200,14 +168,6 @@
       "y": 8
     },
     {
-      "x": 4,
-      "y": 9
-    },
-    {
-      "x": 4,
-      "y": 10
-    },
-    {
       "x": 5,
       "y": 0
     },
@@ -242,14 +202,6 @@
     {
       "x": 5,
       "y": 8
-    },
-    {
-      "x": 5,
-      "y": 9
-    },
-    {
-      "x": 5,
-      "y": 10
     },
     {
       "x": 6,
@@ -288,18 +240,6 @@
       "y": 8
     },
     {
-      "x": 6,
-      "y": 9
-    },
-    {
-      "x": 6,
-      "y": 10
-    },
-    {
-      "x": 7,
-      "y": 0
-    },
-    {
       "x": 7,
       "y": 1
     },
@@ -326,18 +266,6 @@
     {
       "x": 7,
       "y": 7
-    },
-    {
-      "x": 7,
-      "y": 8
-    },
-    {
-      "x": 7,
-      "y": 9
-    },
-    {
-      "x": 7,
-      "y": 10
     },
     {
       "x": 8,
@@ -366,283 +294,188 @@
     {
       "x": 8,
       "y": 6
-    },
-    {
-      "x": 8,
-      "y": 7
-    },
-    {
-      "x": 8,
-      "y": 8
-    },
-    {
-      "x": 8,
-      "y": 9
-    },
-    {
-      "x": 8,
-      "y": 10
-    },
-    {
-      "x": 9,
-      "y": 1
-    },
-    {
-      "x": 9,
-      "y": 2
-    },
-    {
-      "x": 9,
-      "y": 3
-    },
-    {
-      "x": 9,
-      "y": 4
-    },
-    {
-      "x": 9,
-      "y": 5
-    },
-    {
-      "x": 9,
-      "y": 6
-    },
-    {
-      "x": 9,
-      "y": 7
-    },
-    {
-      "x": 9,
-      "y": 8
-    },
-    {
-      "x": 9,
-      "y": 9
-    },
-    {
-      "x": 10,
-      "y": 2
-    },
-    {
-      "x": 10,
-      "y": 3
-    },
-    {
-      "x": 10,
-      "y": 4
-    },
-    {
-      "x": 10,
-      "y": 5
-    },
-    {
-      "x": 10,
-      "y": 6
-    },
-    {
-      "x": 10,
-      "y": 7
-    },
-    {
-      "x": 10,
-      "y": 8
     }
   ],
   "initialTiles": [
     {
-      "x": 0,
-      "y": 2,
+      "x": 2,
+      "y": 0,
+      "color": 4
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "color": 5
+    },
+    {
+      "x": 2,
+      "y": 1,
       "color": 1
     },
     {
+      "x": 4,
+      "y": 1,
+      "color": 4
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "color": 4
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "color": 5
+    },
+    {
       "x": 0,
+      "y": 3,
+      "color": 2
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "color": 2
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "color": 1
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "color": 5
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "color": 2
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "color": 5
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "color": 4
+    },
+    {
+      "x": 7,
       "y": 3,
       "color": 1
     },
     {
       "x": 0,
       "y": 4,
+      "color": 5
+    },
+    {
+      "x": 1,
+      "y": 4,
       "color": 2
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "color": 4
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "color": 3
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "color": 1
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "color": 3
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "color": 3
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "color": 5
     },
     {
       "x": 0,
       "y": 5,
+      "color": 5
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "color": 2
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "color": 4
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "color": 2
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "color": 5
+    },
+    {
+      "x": 6,
+      "y": 5,
       "color": 3
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "color": 4
     },
     {
       "x": 0,
       "y": 6,
-      "color": 4
+      "color": 3
     },
     {
-      "x": 0,
+      "x": 5,
+      "y": 6,
+      "color": 5
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "color": 1
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "color": 1
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "color": 2
+    },
+    {
+      "x": 3,
       "y": 7,
       "color": 1
     },
     {
-      "x": 0,
-      "y": 8,
-      "color": 2
-    },
-    {
-      "x": 1,
-      "y": 1,
-      "color": 3
-    },
-    {
-      "x": 1,
-      "y": 2,
-      "color": 3
-    },
-    {
-      "x": 1,
-      "y": 3,
-      "color": 1
-    },
-    {
-      "x": 1,
-      "y": 4,
-      "color": 1
-    },
-    {
-      "x": 1,
-      "y": 5,
+      "x": 5,
+      "y": 7,
       "color": 4
-    },
-    {
-      "x": 1,
-      "y": 6,
-      "color": 4
-    },
-    {
-      "x": 2,
-      "y": 0,
-      "color": 1
-    },
-    {
-      "x": 2,
-      "y": 1,
-      "color": 3
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "color": 4
-    },
-    {
-      "x": 2,
-      "y": 5,
-      "color": 2
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "color": 3
-    },
-    {
-      "x": 2,
-      "y": 10,
-      "color": 5
-    },
-    {
-      "x": 3,
-      "y": 0,
-      "color": 2
-    },
-    {
-      "x": 3,
-      "y": 1,
-      "color": 4
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "color": 2
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "color": 5
-    },
-    {
-      "x": 3,
-      "y": 10,
-      "color": 3
-    },
-    {
-      "x": 4,
-      "y": 0,
-      "color": 1
-    },
-    {
-      "x": 4,
-      "y": 1,
-      "color": 5
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "color": 3
-    },
-    {
-      "x": 4,
-      "y": 5,
-      "color": 1
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "color": 1
-    },
-    {
-      "x": 4,
-      "y": 10,
-      "color": 2
-    },
-    {
-      "x": 5,
-      "y": 0,
-      "color": 5
-    },
-    {
-      "x": 5,
-      "y": 1,
-      "color": 1
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 5,
-      "y": 5,
-      "color": 5
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "color": 2
-    },
-    {
-      "x": 5,
-      "y": 10,
-      "color": 2
-    },
-    {
-      "x": 6,
-      "y": 0,
-      "color": 3
-    },
-    {
-      "x": 6,
-      "y": 1,
-      "color": 1
     },
     {
       "x": 6,
@@ -650,137 +483,37 @@
       "color": 3
     },
     {
-      "x": 6,
-      "y": 8,
-      "color": 3
-    },
-    {
-      "x": 6,
-      "y": 9,
-      "color": 2
-    },
-    {
-      "x": 6,
-      "y": 10,
-      "color": 5
-    },
-    {
-      "x": 7,
-      "y": 0,
-      "color": 2
-    },
-    {
-      "x": 7,
-      "y": 1,
-      "color": 4
-    },
-    {
       "x": 7,
       "y": 7,
       "color": 5
     },
     {
-      "x": 7,
+      "x": 3,
       "y": 8,
-      "color": 3
-    },
-    {
-      "x": 7,
-      "y": 9,
-      "color": 5
-    },
-    {
-      "x": 7,
-      "y": 10,
       "color": 1
     },
     {
-      "x": 8,
-      "y": 0,
-      "color": 5
-    },
-    {
-      "x": 8,
-      "y": 1,
-      "color": 2
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "color": 5
-    },
-    {
-      "x": 8,
+      "x": 4,
       "y": 8,
-      "color": 2
-    },
-    {
-      "x": 8,
-      "y": 9,
-      "color": 2
-    },
-    {
-      "x": 8,
-      "y": 10,
-      "color": 5
-    },
-    {
-      "x": 9,
-      "y": 1,
-      "color": 3
-    },
-    {
-      "x": 9,
-      "y": 2,
-      "color": 2
-    },
-    {
-      "x": 9,
-      "y": 3,
       "color": 1
     },
     {
-      "x": 9,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 9,
-      "y": 5,
-      "color": 5
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "color": 3
-    },
-    {
-      "x": 9,
-      "y": 7,
-      "color": 2
-    },
-    {
-      "x": 9,
+      "x": 5,
       "y": 8,
       "color": 4
     },
     {
-      "x": 9,
-      "y": 9,
-      "color": 2
-    },
-    {
-      "x": 10,
+      "x": 6,
       "y": 8,
-      "color": 5
+      "color": 3
     }
   ],
   "obstacles": [
     {
       "instanceId": "C01_L022_crystal_10_2",
       "family": "crystal",
-      "x": 10,
-      "y": 2,
+      "x": 8,
+      "y": 0,
       "hp": 6,
       "motion": "anchored",
       "footprint": {
@@ -789,180 +522,72 @@
       }
     },
     {
-      "instanceId": "C01_L022_crate_1_7",
-      "family": "crate",
-      "x": 1,
-      "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_crate_2_7",
-      "family": "crate",
-      "x": 2,
-      "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_crate_3_7",
-      "family": "crate",
-      "x": 3,
-      "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_crate_4_7",
-      "family": "crate",
-      "x": 4,
-      "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_crate_5_7",
-      "family": "crate",
+      "instanceId": "C01_L022_stone_6_4",
+      "family": "stone",
       "x": 5,
-      "y": 7,
-      "hp": 2,
-      "motion": "falling",
+      "y": 0,
+      "hp": 1,
+      "motion": "anchored",
       "footprint": {
         "width": 1,
         "height": 1
       }
     },
     {
-      "instanceId": "C01_L022_crate_1_8",
-      "family": "crate",
-      "x": 1,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
+      "instanceId": "C01_L022_stone_8_4",
+      "family": "stone",
+      "x": 6,
+      "y": 0,
+      "hp": 1,
+      "motion": "anchored",
       "footprint": {
         "width": 1,
         "height": 1
       }
     },
     {
-      "instanceId": "C01_L022_crate_2_8",
-      "family": "crate",
-      "x": 2,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_crate_3_8",
-      "family": "crate",
-      "x": 3,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_crate_4_8",
-      "family": "crate",
+      "instanceId": "C01_L022_stone_6_5",
+      "family": "stone",
       "x": 4,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
+      "y": 0,
+      "hp": 1,
+      "motion": "anchored",
       "footprint": {
         "width": 1,
         "height": 1
       }
     },
     {
-      "instanceId": "C01_L022_crate_5_8",
-      "family": "crate",
-      "x": 5,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
+      "instanceId": "C01_L022_stone_8_5",
+      "family": "stone",
+      "x": 7,
+      "y": 1,
+      "hp": 1,
+      "motion": "anchored",
       "footprint": {
         "width": 1,
         "height": 1
       }
     },
     {
-      "instanceId": "C01_L022_crate_1_9",
-      "family": "crate",
-      "x": 1,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_crate_2_9",
-      "family": "crate",
-      "x": 2,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_crate_3_9",
-      "family": "crate",
+      "instanceId": "C01_L022_stone_6_6",
+      "family": "stone",
       "x": 3,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
+      "y": 0,
+      "hp": 1,
+      "motion": "anchored",
       "footprint": {
         "width": 1,
         "height": 1
       }
     },
     {
-      "instanceId": "C01_L022_crate_4_9",
-      "family": "crate",
-      "x": 4,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_crate_5_9",
-      "family": "crate",
-      "x": 5,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
+      "instanceId": "C01_L022_stone_8_6",
+      "family": "stone",
+      "x": 0,
+      "y": 2,
+      "hp": 1,
+      "motion": "anchored",
       "footprint": {
         "width": 1,
         "height": 1
@@ -981,33 +606,9 @@
       }
     },
     {
-      "instanceId": "C01_L022_crate_3_2",
-      "family": "crate",
-      "x": 3,
-      "y": 2,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
       "instanceId": "C01_L022_crate_4_2",
       "family": "crate",
-      "x": 4,
-      "y": 2,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_crate_5_2",
-      "family": "crate",
-      "x": 5,
+      "x": 3,
       "y": 2,
       "hp": 1,
       "motion": "falling",
@@ -1019,7 +620,7 @@
     {
       "instanceId": "C01_L022_crate_6_2",
       "family": "crate",
-      "x": 6,
+      "x": 5,
       "y": 2,
       "hp": 1,
       "motion": "falling",
@@ -1031,19 +632,7 @@
     {
       "instanceId": "C01_L022_crate_7_2",
       "family": "crate",
-      "x": 7,
-      "y": 2,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_crate_8_2",
-      "family": "crate",
-      "x": 8,
+      "x": 6,
       "y": 2,
       "hp": 1,
       "motion": "falling",
@@ -1055,20 +644,8 @@
     {
       "instanceId": "C01_L022_crate_2_3",
       "family": "crate",
-      "x": 2,
-      "y": 3,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_crate_3_3",
-      "family": "crate",
-      "x": 3,
-      "y": 3,
+      "x": 1,
+      "y": 2,
       "hp": 1,
       "motion": "falling",
       "footprint": {
@@ -1079,20 +656,8 @@
     {
       "instanceId": "C01_L022_crate_4_3",
       "family": "crate",
-      "x": 4,
-      "y": 3,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_crate_5_3",
-      "family": "crate",
-      "x": 5,
-      "y": 3,
+      "x": 3,
+      "y": 1,
       "hp": 1,
       "motion": "falling",
       "footprint": {
@@ -1103,8 +668,8 @@
     {
       "instanceId": "C01_L022_crate_6_3",
       "family": "crate",
-      "x": 6,
-      "y": 3,
+      "x": 4,
+      "y": 2,
       "hp": 1,
       "motion": "falling",
       "footprint": {
@@ -1116,7 +681,7 @@
       "instanceId": "C01_L022_crate_7_3",
       "family": "crate",
       "x": 7,
-      "y": 3,
+      "y": 2,
       "hp": 1,
       "motion": "falling",
       "footprint": {
@@ -1125,11 +690,11 @@
       }
     },
     {
-      "instanceId": "C01_L022_crate_8_3",
+      "instanceId": "C01_L022_crate_1_7",
       "family": "crate",
-      "x": 8,
-      "y": 3,
-      "hp": 1,
+      "x": 1,
+      "y": 6,
+      "hp": 2,
       "motion": "falling",
       "footprint": {
         "width": 1,
@@ -1137,108 +702,96 @@
       }
     },
     {
-      "instanceId": "C01_L022_stone_6_4",
-      "family": "stone",
-      "x": 6,
-      "y": 4,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_stone_7_4",
-      "family": "stone",
-      "x": 7,
-      "y": 4,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_stone_8_4",
-      "family": "stone",
-      "x": 8,
-      "y": 4,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_stone_6_5",
-      "family": "stone",
-      "x": 6,
-      "y": 5,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_stone_7_5",
-      "family": "stone",
-      "x": 7,
-      "y": 5,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_stone_8_5",
-      "family": "stone",
-      "x": 8,
-      "y": 5,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L022_stone_6_6",
-      "family": "stone",
-      "x": 6,
+      "instanceId": "C01_L022_crate_3_7",
+      "family": "crate",
+      "x": 2,
       "y": 6,
-      "hp": 1,
-      "motion": "anchored",
+      "hp": 2,
+      "motion": "falling",
       "footprint": {
         "width": 1,
         "height": 1
       }
     },
     {
-      "instanceId": "C01_L022_stone_7_6",
-      "family": "stone",
-      "x": 7,
+      "instanceId": "C01_L022_crate_4_7",
+      "family": "crate",
+      "x": 3,
       "y": 6,
-      "hp": 1,
-      "motion": "anchored",
+      "hp": 2,
+      "motion": "falling",
       "footprint": {
         "width": 1,
         "height": 1
       }
     },
     {
-      "instanceId": "C01_L022_stone_8_6",
-      "family": "stone",
-      "x": 8,
+      "instanceId": "C01_L022_crate_1_8",
+      "family": "crate",
+      "x": 1,
+      "y": 5,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L022_crate_3_8",
+      "family": "crate",
+      "x": 2,
+      "y": 7,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L022_crate_5_8",
+      "family": "crate",
+      "x": 4,
       "y": 6,
-      "hp": 1,
-      "motion": "anchored",
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L022_crate_1_9",
+      "family": "crate",
+      "x": 1,
+      "y": 7,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L022_crate_3_9",
+      "family": "crate",
+      "x": 2,
+      "y": 8,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L022_crate_5_9",
+      "family": "crate",
+      "x": 4,
+      "y": 7,
+      "hp": 2,
+      "motion": "falling",
       "footprint": {
         "width": 1,
         "height": 1
@@ -1257,47 +810,39 @@
   "spawnPoints": [
     {
       "x": 0,
-      "y": 8
+      "y": 6
     },
     {
       "x": 1,
-      "y": 9
+      "y": 7
     },
     {
       "x": 2,
-      "y": 10
+      "y": 8
     },
     {
       "x": 3,
-      "y": 10
+      "y": 8
     },
     {
       "x": 4,
-      "y": 10
+      "y": 8
     },
     {
       "x": 5,
-      "y": 10
+      "y": 8
     },
     {
       "x": 6,
-      "y": 10
+      "y": 8
     },
     {
       "x": 7,
-      "y": 10
+      "y": 7
     },
     {
       "x": 8,
-      "y": 10
-    },
-    {
-      "x": 9,
-      "y": 9
-    },
-    {
-      "x": 10,
-      "y": 8
+      "y": 6
     }
   ],
   "gravity": "down_per_vertical_active_segment; fixed bodies block fall",
@@ -1328,7 +873,7 @@
     {
       "type": "clear_obstacle",
       "family": "crate",
-      "count": 29
+      "count": 17
     },
     {
       "type": "clear_column",
@@ -1338,213 +883,28 @@
     {
       "type": "clear_obstacle",
       "family": "stone",
-      "count": 9
+      "count": 6
     }
   ],
-  "formations": [
-    {
-      "family": "crate",
-      "anchors": [
-        {
-          "x": 1,
-          "y": 7
-        },
-        {
-          "x": 2,
-          "y": 7
-        },
-        {
-          "x": 3,
-          "y": 7
-        },
-        {
-          "x": 4,
-          "y": 7
-        },
-        {
-          "x": 5,
-          "y": 7
-        },
-        {
-          "x": 1,
-          "y": 8
-        },
-        {
-          "x": 2,
-          "y": 8
-        },
-        {
-          "x": 3,
-          "y": 8
-        },
-        {
-          "x": 4,
-          "y": 8
-        },
-        {
-          "x": 5,
-          "y": 8
-        },
-        {
-          "x": 1,
-          "y": 9
-        },
-        {
-          "x": 2,
-          "y": 9
-        },
-        {
-          "x": 3,
-          "y": 9
-        },
-        {
-          "x": 4,
-          "y": 9
-        },
-        {
-          "x": 5,
-          "y": 9
-        },
-        {
-          "x": 2,
-          "y": 2
-        },
-        {
-          "x": 3,
-          "y": 2
-        },
-        {
-          "x": 4,
-          "y": 2
-        },
-        {
-          "x": 5,
-          "y": 2
-        },
-        {
-          "x": 6,
-          "y": 2
-        },
-        {
-          "x": 7,
-          "y": 2
-        },
-        {
-          "x": 8,
-          "y": 2
-        },
-        {
-          "x": 2,
-          "y": 3
-        },
-        {
-          "x": 3,
-          "y": 3
-        },
-        {
-          "x": 4,
-          "y": 3
-        },
-        {
-          "x": 5,
-          "y": 3
-        },
-        {
-          "x": 6,
-          "y": 3
-        },
-        {
-          "x": 7,
-          "y": 3
-        },
-        {
-          "x": 8,
-          "y": 3
-        }
-      ]
-    },
-    {
-      "family": "crystal",
-      "anchors": [
-        {
-          "x": 10,
-          "y": 2
-        }
-      ]
-    },
-    {
-      "family": "stone",
-      "anchors": [
-        {
-          "x": 6,
-          "y": 4
-        },
-        {
-          "x": 7,
-          "y": 4
-        },
-        {
-          "x": 8,
-          "y": 4
-        },
-        {
-          "x": 6,
-          "y": 5
-        },
-        {
-          "x": 7,
-          "y": 5
-        },
-        {
-          "x": 8,
-          "y": 5
-        },
-        {
-          "x": 6,
-          "y": 6
-        },
-        {
-          "x": 7,
-          "y": 6
-        },
-        {
-          "x": 8,
-          "y": 6
-        }
-      ]
-    }
-  ],
+  "formations": [],
   "metrics": {
-    "activeCells": 109,
-    "occupiedObstacleCells": 44,
-    "logicalObstacles": 39,
-    "coveragePercent": 40.4,
-    "targetTypes": 3,
-    "damageUnits": 59,
-    "goalUnits": 39
+    "status": "DRAFT_RECALCULATION_REQUIRED",
+    "activeCells": 71,
+    "occupiedObstacleCells": 29,
+    "coveragePercent": 40.85,
+    "coverageCapPercent": 43.0
   },
   "validation": {
-    "noInitialMatches": true,
-    "legalOpeningSwaps": 10,
-    "frontierSwaps": 6,
-    "exampleFrontierSwap": [
-      [
-        0,
-        2
-      ],
-      [
-        1,
-        2
-      ]
-    ],
-    "introductionOpeningSwap": null,
-    "fullSolvability": "NOT_YET_PLAYTESTED",
-    "difficultyParity": "NOT_VERIFIED"
+    "status": "DRAFT_NOT_VALIDATED"
   },
   "introductionTitle": "",
   "introductionInstruction": "",
   "integrationNotes": [
     "Board mask, dimensions, approved sprite art and palette are preserved.",
     "Move budgets are proposals; natural-play balance requires playtesting."
-  ]
+  ],
+  "balancePass": {
+    "status": "DRAFT_NOT_VALIDATED",
+    "scope": "Single bottom fixed obstacle per segment; provisional count rebalance, not playtest approval"
+  }
 }

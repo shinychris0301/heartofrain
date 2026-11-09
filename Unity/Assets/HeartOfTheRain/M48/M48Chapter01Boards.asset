@@ -169,148 +169,254 @@ MonoBehaviour:
   bodies:
   - key: crate_1
     texture: {fileID: 0}
-    canvasCells: 1.0
-    resource: M48Textures/d7e8d64338895612832a74b0255049f2
+    canvasCells: 1.1643
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Crate_HP1
+    pivotX: 0.478
+    pivotY: 0.461
   - key: crate_2
     texture: {fileID: 0}
-    canvasCells: 1.0
-    resource: M48Textures/501cb74ecf3a5dcbac2f624f5803ee66
+    canvasCells: 1.1643
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Crate_HP2
+    pivotX: 0.499
+    pivotY: 0.461
   - key: crate_3
     texture: {fileID: 0}
-    canvasCells: 1.0
-    resource: M48Textures/81abfa3a8716503f8755061a33289275
+    canvasCells: 1.1613
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Crate_HP3
+    pivotX: 0.524
+    pivotY: 0.459
   - key: moss_1
     texture: {fileID: 0}
-    canvasCells: 1.4
-    resource: M48Textures/083231d7963b597da6461cb36d919937
+    canvasCells: 1.1321
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Moss_HP1
+    pivotX: 0.499
+    pivotY: 0.508
   - key: moss_2
     texture: {fileID: 0}
-    canvasCells: 1.4
-    resource: M48Textures/11f5fac5d3dc5315939f7b9fa84e573c
+    canvasCells: 1.1278
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Moss_HP2
+    pivotX: 0.554
+    pivotY: 0.507
   - key: stone_1
     texture: {fileID: 0}
-    canvasCells: 1.4
-    resource: M48Textures/2378982bbb475e0bbb988bbc596d215b
+    canvasCells: 1.2748
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Stone_HP1
+    pivotX: 0.481
+    pivotY: 0.489
   - key: stone_2
     texture: {fileID: 0}
-    canvasCells: 1.4
-    resource: M48Textures/47b17ff1ea0b5e819a253413319ef5a4
+    canvasCells: 1.2931
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Stone_HP2
+    pivotX: 0.498
+    pivotY: 0.484
   - key: stone_3
     texture: {fileID: 0}
-    canvasCells: 1.4
-    resource: M48Textures/b0fef9587b5859988ce6427d02bb0307
+    canvasCells: 1.2968
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Stone_HP3
+    pivotX: 0.518
+    pivotY: 0.486
   - key: pail_Full
     texture: {fileID: 0}
-    canvasCells: 1.4
-    resource: M48Textures/8c77866528875476ae675f598de7ee08
+    canvasCells: 1.1465
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Pail_Full
+    pivotX: 0.507
+    pivotY: 0.483
   - key: pail_Empty
     texture: {fileID: 0}
-    canvasCells: 1.4
-    resource: M48Textures/55e1a9d4048d541b91419af6b9df3156
+    canvasCells: 1.0702
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Pail_Empty
+    pivotX: 0.479
+    pivotY: 0.510
   - key: case_1
     texture: {fileID: 0}
-    canvasCells: 1.4
-    resource: M48Textures/8cd7343413635bb0b9ea14fdd1f2166e
+    canvasCells: 1.0689
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Case_HP1
+    pivotX: 0.500
+    pivotY: 0.609
   - key: case_2
     texture: {fileID: 0}
-    canvasCells: 1.4
-    resource: M48Textures/a6a43eec1d245e5c8dc6fb876aa18894
+    canvasCells: 1.0626
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Case_HP2
+    pivotX: 0.522
+    pivotY: 0.608
   - key: gate_1
     texture: {fileID: 0}
-    canvasCells: 1.4
-    resource: M48Textures/4d383ac543d25afa955d36169ff47587
+    canvasCells: 1.2802
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Gate_HP1
+    pivotX: 0.496
+    pivotY: 0.521
   - key: gate_2
     texture: {fileID: 0}
-    canvasCells: 1.4
-    resource: M48Textures/bc9d6324f6535233a4240a4a0f6ee1ca
+    canvasCells: 1.2658
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Gate_HP2
+    pivotX: 0.539
+    pivotY: 0.522
   - key: tile0
     texture: {fileID: 0}
-    canvasCells: 1.0867
-    resource: M48Textures/e17816c24d815a308c13f6b045bed3aa
+    canvasCells: 1.2010
+    resource: HOTR_GameplayR2/Tiles/Tile_Lantern
+    pivotX: 0.493
+    pivotY: 0.502
   - key: tile1
     texture: {fileID: 0}
-    canvasCells: 0.9106
-    resource: M48Textures/0131e6eea9585125b54cdf904db6dc4a
+    canvasCells: 1.2432
+    resource: HOTR_GameplayR2/Tiles/Tile_Leaf
+    pivotX: 0.495
+    pivotY: 0.495
   - key: tile2
     texture: {fileID: 0}
-    canvasCells: 0.9916
-    resource: M48Textures/52f9d7ce752657ee86e7884d8ae4d271
+    canvasCells: 1.1933
+    resource: HOTR_GameplayR2/Tiles/Tile_Heart
+    pivotX: 0.519
+    pivotY: 0.479
   - key: tile3
     texture: {fileID: 0}
-    canvasCells: 1.0194
-    resource: M48Textures/e8628db9872c5418836ed8d99afb3072
+    canvasCells: 1.3013
+    resource: HOTR_GameplayR2/Tiles/Tile_Amethyst
+    pivotX: 0.498
+    pivotY: 0.491
   - key: tile4
     texture: {fileID: 0}
-    canvasCells: 1.0285
-    resource: M48Textures/d7e33e5ca0375406a5f1ab0108e98aac
+    canvasCells: 1.2105
+    resource: HOTR_GameplayR2/Tiles/Tile_Sun
+    pivotX: 0.499
+    pivotY: 0.497
   - key: tile5
     texture: {fileID: 0}
-    canvasCells: 0.9469
-    resource: M48Textures/c2de4f2020235a648ebf03e95bfebb16
+    canvasCells: 1.1840
+    resource: HOTR_GameplayR2/Tiles/Tile_WaterDrop
+    pivotX: 0.522
+    pivotY: 0.494
   - key: boosterHammer
     texture: {fileID: 0}
     canvasCells: 1.0
-    resource: M48Textures/3b83193b2e2153809f45f5ebf57ee9ff
+    resource: HOTR_GameplayR2/Boosters/Booster_MasonsHammer
   - key: boosterAxe
     texture: {fileID: 0}
     canvasCells: 1.0
-    resource: M48Textures/261e8f30056654fab60e04fef6bde457
+    resource: HOTR_GameplayR2/Boosters/Booster_WoodcuttersAxe
   - key: boosterRam
     texture: {fileID: 0}
     canvasCells: 1.0
-    resource: M48Textures/e0d1655f7f4c57448f9fdec274867a0a
+    resource: HOTR_GameplayR2/Boosters/Booster_ChannelRam
   - key: boosterAtlas
     texture: {fileID: 0}
     canvasCells: 1.0
-    resource: M48Textures/0dcacbe2fc475380a4766bd1153863b5
+    resource: HOTR_GameplayR2/Boosters/Booster_DariasAtlas
   - key: pod_1
     texture: {fileID: 0}
-    canvasCells: 1.4
-    resource: M48Textures/fc1e84fab96b5df3bac7bff6706a9890
+    canvasCells: 1.2329
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Pod_HP1_ReleasePose
+    pivotX: 0.443
+    pivotY: 0.527
   - key: pod_2
     texture: {fileID: 0}
-    canvasCells: 1.4
-    resource: M48Textures/65af50191fea591f91db557aa6f0ab59
+    canvasCells: 1.1905
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Pod_HP2
+    pivotX: 0.490
+    pivotY: 0.542
   - key: pod_3
     texture: {fileID: 0}
-    canvasCells: 1.4
-    resource: M48Textures/e772a6879b155726b890f3afc1e258ce
+    canvasCells: 1.1905
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Pod_HP3
+    pivotX: 0.535
+    pivotY: 0.542
   - key: cabinet_1
     texture: {fileID: 0}
-    canvasCells: 3
-    resource: M48Textures/0b0d40e354ab5fd9a48e0300ff17ff67
+    canvasCells: 2.25
+    resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open0
   - key: cabinet_2
     texture: {fileID: 0}
-    canvasCells: 3
-    resource: M48Textures/7d3108d9bbb15253801310658715f3aa
+    canvasCells: 2.25
+    resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open1
   - key: cabinet_3
     texture: {fileID: 0}
-    canvasCells: 3
-    resource: M48Textures/58ac98c869ed5c77b1cf07b6c1f6e7cf
+    canvasCells: 2.25
+    resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open2
   - key: cabinet_4
     texture: {fileID: 0}
-    canvasCells: 3
-    resource: M48Textures/69626165e1105170983ef4e97d7d8347
+    canvasCells: 2.25
+    resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open3
   - key: cabinet_5
     texture: {fileID: 0}
-    canvasCells: 3
-    resource: M48Textures/5c1b6460550a59d08927285c40252fc8
+    canvasCells: 2.25
+    resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open4
   - key: crystalIcon
     texture: {fileID: 0}
     canvasCells: 1.2
-    resource: M48Textures/c57a5be37b96537d91c620353e3a320e
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Crystal_Top
+  - key: crystalBase
+    texture: {fileID: 0}
+    canvasCells: 1.2
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Crystal_Base
+  - key: crystalMiddle
+    texture: {fileID: 0}
+    canvasCells: 1.2
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Crystal_Body
+  - key: crystalTop
+    texture: {fileID: 0}
+    canvasCells: 1.2
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Crystal_Top
+  - key: crystalBaseDamaged
+    texture: {fileID: 0}
+    canvasCells: 1.2
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Crystal_Base_Damaged
+  - key: crystalMiddleDamaged
+    texture: {fileID: 0}
+    canvasCells: 1.2
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Crystal_Body_Damaged
+  - key: crystalTopDamaged
+    texture: {fileID: 0}
+    canvasCells: 1.2
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Crystal_Top_Damaged
   - key: waterSpirit
     texture: {fileID: 0}
-    canvasCells: 1.4
-    resource: M48Textures/375e6605aa265c6383ceca16474aa86c
+    canvasCells: 0.614
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child
   - key: rainlight
     texture: {fileID: 0}
     canvasCells: 0.614
-    resource: M48Textures/ed89cf28191851acb13daaa93670414b
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child
   - key: collectionGlint
     texture: {fileID: 0}
     canvasCells: 1
-    resource: M48Textures/dc6f1e4d069258908dde474c8da8f68a
+    resource: HOTR_AnimationR1/Effects/TileStar
+  - key: powerIdle4
+    texture: {fileID: 0}
+    canvasCells: 1.1372
+    resource: HOTR_GameplayR2/PowerUps/Power_Rocket_H
+    pivotX: 0.516
+    pivotY: 0.483
+  - key: powerIdle5
+    texture: {fileID: 0}
+    canvasCells: 1.0685
+    resource: HOTR_GameplayR2/PowerUps/Power_Rocket_V
+    pivotX: 0.493
+    pivotY: 0.499
+  - key: powerIdle7
+    texture: {fileID: 0}
+    canvasCells: 1.3609
+    resource: HOTR_GameplayR2/PowerUps/Power_RainbowOrb
+    pivotX: 0.496
+    pivotY: 0.504
+  - key: powerIdle11
+    texture: {fileID: 0}
+    canvasCells: 1.0048
+    resource: HOTR_GameplayR2/PowerUps/Power_RainSeeker
+    pivotX: 0.495
+    pivotY: 0.487
+  - key: powerIdle16
+    texture: {fileID: 0}
+    canvasCells: 1.0033
+    resource: HOTR_GameplayR2/PowerUps/Power_GoldenSeeker
+    pivotX: 0.505
+    pivotY: 0.487
+  - key: powerIdle21
+    texture: {fileID: 0}
+    canvasCells: 1.0587
+    resource: HOTR_GameplayR2/PowerUps/Power_Bomb
+    pivotX: 0.521
+    pivotY: 0.511
   powerAtlases:
   - fileID: 0
   - fileID: 0
@@ -1306,16 +1412,16 @@ MonoBehaviour:
   - M48Textures/b72af46078b8529280c8cd288a69b12e
   - M48Textures/b00c971a32b45d4a86d323679c61abe1
   - M48Textures/9351814511775e2aa6912a3cae2fcc8d
-  - M48Textures/de3a63ca97125b6083f969745b4e86b1
-  - M48Textures/3f77783871d152daba8bb8b7f861f48e
-  - M48Textures/a706784583425969a7253112464325a3
-  - M48Textures/66666c961b0a5adbb97e71a395636ba4
-  - M48Textures/1f26894f0e625bfcb1fcd0026ba907b0
-  - M48Textures/8f675c82e89d58d2839eaaf10336056c
-  - M48Textures/3ba7efee008a576dbfc248c5f8dae4d4
-  - M48Textures/4be6566551c2598bb2bd0865acf88805
-  - M48Textures/ffacf1faaaf5540c8081c0f8e36dc93c
-  - M48Textures/51cc4d67add756bcbea723c384d038be
+  - M48Textures/Live293_C01_L021_Surface
+  - M48Textures/Live293_C01_L022_Surface
+  - M48Textures/Live293_C01_L023_Surface
+  - M48Textures/Live293_C01_L024_Surface
+  - M48Textures/Live293_C01_L025_Surface
+  - M48Textures/Live293_C01_L026_Surface
+  - M48Textures/Live293_C01_L027_Surface
+  - M48Textures/Live293_C01_L028_Surface
+  - M48Textures/Live293_C01_L029_Surface
+  - M48Textures/Live293_C01_L030_Surface
   - M48Textures/428893d91b375fe0b5f46bde0767e91f
   - M48Textures/0210148e5851593baf17fd93ff21f2cd
   - M48Textures/6e23b9b3d51d5eadbc68b388871afcd9
@@ -1326,16 +1432,16 @@ MonoBehaviour:
   - M48Textures/a28350ca500e54bea95bde414637e67b
   - M48Textures/064248d6842855dbbbd10789b59aad57
   - M48Textures/b23b293f2044536e93ec212e47e88376
-  - M48Textures/a8aae9ea9dea541c938167c91bb4566e
-  - M48Textures/e7c01b6a1b5b5ae9bd92b46ee2c881b2
-  - M48Textures/d06e2551d5ee53e78f55cd96471a069e
-  - M48Textures/50ffd3556a89556bada62c9455c5c2ce
-  - M48Textures/a274a343407850b283f9490cacbd6221
-  - M48Textures/dc058af66c145731b097e2de0fbcbe2a
-  - M48Textures/9c96f8f165f85da4a5d0e7e57c3b647c
-  - M48Textures/1d84871b18e153ecbb165fe4095f6664
-  - M48Textures/5070fa2293d85dacba466c62aae491dc
-  - M48Textures/f342448b0fc450c883b62d3f847d07b4
+  - M48Textures/Live293_C01_L041_Surface
+  - M48Textures/Live293_C01_L042_Surface
+  - M48Textures/Live293_C01_L043_Surface
+  - M48Textures/Live293_C01_L044_Surface
+  - M48Textures/Live293_C01_L045_Surface
+  - M48Textures/Live293_C01_L046_Surface
+  - M48Textures/Live293_C01_L047_Surface
+  - M48Textures/Live293_C01_L048_Surface
+  - M48Textures/Live293_C01_L049_Surface
+  - M48Textures/Live293_C01_L050_Surface
   maskResources:
   - M48Textures/a2ae0b77af045d4ba96ddf5896986224
   - M48Textures/aac06b90b76e555ab25d7f4feb1b0246
@@ -1357,16 +1463,16 @@ MonoBehaviour:
   - M48Textures/db985d6d6af1566986c628ad58ce82dc
   - M48Textures/9e4a39cdc2a956b28c7cf8df5ef2ea1f
   - M48Textures/3967a494e7fc5cd2aa6486a600daa425
-  - M48Textures/9834718a8a2a5f53887ece4d022fcf4f
-  - M48Textures/1a09751eb9435d37a5c260b0570de991
-  - M48Textures/97043b5a00705e139be463ee0fb991a0
-  - M48Textures/819262daa8915a74adfbecf136a3f419
-  - M48Textures/b1f0b81f0f1c5203b2dd5651a7ddd1db
-  - M48Textures/f636b36624b354e7a042c1bd9984ce6b
-  - M48Textures/1b6f4dabc3d35deca23becba6645d9bb
-  - M48Textures/e423da70d9c85e54a01a00f31554c023
-  - M48Textures/874c4a864d225b77b81242ee4c408fa1
-  - M48Textures/f734e0efd6b451b2bd6cc78fbd781072
+  - M48Textures/Live293_C01_L021_AlphaMask
+  - M48Textures/Live293_C01_L022_AlphaMask
+  - M48Textures/Live293_C01_L023_AlphaMask
+  - M48Textures/Live293_C01_L024_AlphaMask
+  - M48Textures/Live293_C01_L025_AlphaMask
+  - M48Textures/Live293_C01_L026_AlphaMask
+  - M48Textures/Live293_C01_L027_AlphaMask
+  - M48Textures/Live293_C01_L028_AlphaMask
+  - M48Textures/Live293_C01_L029_AlphaMask
+  - M48Textures/Live293_C01_L030_AlphaMask
   - M48Textures/d6ca5ae91b4656dda34c1c72751a9e4f
   - M48Textures/28214c1dbbdb507d9568467e5cdc055e
   - M48Textures/e6a19b6caf8157fc8400c7bf5fcfbb27
@@ -1377,16 +1483,16 @@ MonoBehaviour:
   - M48Textures/423ed473eead53f6a8d9ad256350a348
   - M48Textures/4a433784d65d558f805371e02dcf6b11
   - M48Textures/cda3c302bb595f65b80a6ca719f7df0e
-  - M48Textures/92f64df30a7850f1ba3b964280cd6e2e
-  - M48Textures/ce456d38cc47582e9bffbc4d48b6937e
-  - M48Textures/ba65cc55858556ea91ee6219332e8fab
-  - M48Textures/f6cda5567018590588165eb70678e34f
-  - M48Textures/bacbc60789765121a233789d77fb9cc0
-  - M48Textures/8330cd99dcb85341a353f749bf70685b
-  - M48Textures/05f332971c44580c8ceae53addd25730
-  - M48Textures/a999c66ecfc757e897c08e3edfa537d2
-  - M48Textures/31acec01ede05eeba426f1f976381bda
-  - M48Textures/088fdb883d5b5bd4b43e509a93741f50
+  - M48Textures/Live293_C01_L041_AlphaMask
+  - M48Textures/Live293_C01_L042_AlphaMask
+  - M48Textures/Live293_C01_L043_AlphaMask
+  - M48Textures/Live293_C01_L044_AlphaMask
+  - M48Textures/Live293_C01_L045_AlphaMask
+  - M48Textures/Live293_C01_L046_AlphaMask
+  - M48Textures/Live293_C01_L047_AlphaMask
+  - M48Textures/Live293_C01_L048_AlphaMask
+  - M48Textures/Live293_C01_L049_AlphaMask
+  - M48Textures/Live293_C01_L050_AlphaMask
   powerResources:
   - M48Textures/5ae03df1c1c85ac0be387251ff6e989e
   - M48Textures/b25cc182b1555b46979522c2f2665181

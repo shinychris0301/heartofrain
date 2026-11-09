@@ -1,14 +1,14 @@
 {
   "schemaVersion": 5,
-  "revision": "M50 R1 / first measured balance pass",
+  "revision": "DRAFT Review228 nine-column layout; not approved for release",
   "id": "C01_L049",
   "chapter": 1,
   "levelInChapter": 49,
   "globalLevel": 49,
   "name": "Wellhead Chambers",
   "storyBeat": "Restore the well",
-  "columns": 11,
-  "rows": 11,
+  "columns": 9,
+  "rows": 9,
   "coordinateSystem": "bottom_left_y_up",
   "activeCells": [
     {
@@ -48,14 +48,6 @@
       "y": 8
     },
     {
-      "x": 0,
-      "y": 9
-    },
-    {
-      "x": 0,
-      "y": 10
-    },
-    {
       "x": 1,
       "y": 0
     },
@@ -90,14 +82,6 @@
     {
       "x": 1,
       "y": 8
-    },
-    {
-      "x": 1,
-      "y": 9
-    },
-    {
-      "x": 1,
-      "y": 10
     },
     {
       "x": 2,
@@ -136,14 +120,6 @@
       "y": 8
     },
     {
-      "x": 2,
-      "y": 9
-    },
-    {
-      "x": 2,
-      "y": 10
-    },
-    {
       "x": 3,
       "y": 0
     },
@@ -180,22 +156,6 @@
       "y": 8
     },
     {
-      "x": 3,
-      "y": 9
-    },
-    {
-      "x": 3,
-      "y": 10
-    },
-    {
-      "x": 4,
-      "y": 0
-    },
-    {
-      "x": 4,
-      "y": 1
-    },
-    {
       "x": 4,
       "y": 2
     },
@@ -216,20 +176,16 @@
       "y": 6
     },
     {
-      "x": 4,
-      "y": 7
+      "x": 5,
+      "y": 0
     },
     {
-      "x": 4,
-      "y": 8
+      "x": 5,
+      "y": 1
     },
     {
-      "x": 4,
-      "y": 9
-    },
-    {
-      "x": 4,
-      "y": 10
+      "x": 5,
+      "y": 2
     },
     {
       "x": 5,
@@ -252,6 +208,10 @@
       "y": 7
     },
     {
+      "x": 5,
+      "y": 8
+    },
+    {
       "x": 6,
       "y": 0
     },
@@ -286,14 +246,6 @@
     {
       "x": 6,
       "y": 8
-    },
-    {
-      "x": 6,
-      "y": 9
-    },
-    {
-      "x": 6,
-      "y": 10
     },
     {
       "x": 7,
@@ -332,14 +284,6 @@
       "y": 8
     },
     {
-      "x": 7,
-      "y": 9
-    },
-    {
-      "x": 7,
-      "y": 10
-    },
-    {
       "x": 8,
       "y": 0
     },
@@ -374,269 +318,148 @@
     {
       "x": 8,
       "y": 8
-    },
-    {
-      "x": 8,
-      "y": 9
-    },
-    {
-      "x": 8,
-      "y": 10
-    },
-    {
-      "x": 9,
-      "y": 0
-    },
-    {
-      "x": 9,
-      "y": 1
-    },
-    {
-      "x": 9,
-      "y": 2
-    },
-    {
-      "x": 9,
-      "y": 3
-    },
-    {
-      "x": 9,
-      "y": 4
-    },
-    {
-      "x": 9,
-      "y": 5
-    },
-    {
-      "x": 9,
-      "y": 6
-    },
-    {
-      "x": 9,
-      "y": 7
-    },
-    {
-      "x": 9,
-      "y": 8
-    },
-    {
-      "x": 9,
-      "y": 9
-    },
-    {
-      "x": 9,
-      "y": 10
-    },
-    {
-      "x": 10,
-      "y": 0
-    },
-    {
-      "x": 10,
-      "y": 1
-    },
-    {
-      "x": 10,
-      "y": 2
-    },
-    {
-      "x": 10,
-      "y": 3
-    },
-    {
-      "x": 10,
-      "y": 4
-    },
-    {
-      "x": 10,
-      "y": 5
-    },
-    {
-      "x": 10,
-      "y": 6
-    },
-    {
-      "x": 10,
-      "y": 7
-    },
-    {
-      "x": 10,
-      "y": 8
-    },
-    {
-      "x": 10,
-      "y": 9
-    },
-    {
-      "x": 10,
-      "y": 10
     }
   ],
   "initialTiles": [
     {
-      "x": 0,
-      "y": 7,
-      "color": 0
-    },
-    {
-      "x": 0,
-      "y": 8,
-      "color": 0
-    },
-    {
-      "x": 0,
-      "y": 9,
-      "color": 1
-    },
-    {
-      "x": 0,
-      "y": 10,
-      "color": 3
-    },
-    {
-      "x": 1,
-      "y": 0,
+      "x": 5,
+      "y": 1,
       "color": 4
     },
     {
-      "x": 1,
+      "x": 7,
       "y": 1,
+      "color": 3
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "color": 0
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "color": 2
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "color": 2
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "color": 0
+    },
+    {
+      "x": 4,
+      "y": 3,
       "color": 5
     },
     {
-      "x": 1,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "color": 2
-    },
-    {
-      "x": 1,
-      "y": 6,
-      "color": 4
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "color": 3
-    },
-    {
-      "x": 1,
-      "y": 8,
-      "color": 2
-    },
-    {
-      "x": 2,
-      "y": 0,
-      "color": 3
-    },
-    {
-      "x": 2,
-      "y": 1,
-      "color": 1
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "color": 0
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "color": 0
-    },
-    {
-      "x": 2,
-      "y": 8,
-      "color": 2
-    },
-    {
-      "x": 3,
-      "y": 0,
-      "color": 3
-    },
-    {
-      "x": 3,
-      "y": 1,
-      "color": 4
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "color": 0
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "color": 3
-    },
-    {
-      "x": 3,
-      "y": 8,
-      "color": 1
-    },
-    {
-      "x": 4,
-      "y": 0,
-      "color": 0
-    },
-    {
-      "x": 4,
-      "y": 1,
-      "color": 4
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "color": 0
-    },
-    {
-      "x": 4,
-      "y": 8,
-      "color": 2
-    },
-    {
-      "x": 5,
+      "x": 6,
       "y": 3,
       "color": 1
     },
     {
-      "x": 5,
+      "x": 7,
+      "y": 3,
+      "color": 1
+    },
+    {
+      "x": 1,
       "y": 4,
-      "color": 0
+      "color": 1
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "color": 1
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "color": 4
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "color": 5
     },
     {
       "x": 5,
-      "y": 7,
-      "color": 0
-    },
-    {
-      "x": 6,
-      "y": 0,
-      "color": 3
-    },
-    {
-      "x": 6,
-      "y": 1,
-      "color": 0
-    },
-    {
-      "x": 6,
       "y": 4,
       "color": 4
     },
     {
       "x": 6,
+      "y": 4,
+      "color": 2
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "color": 2
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "color": 5
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "color": 1
+    },
+    {
+      "x": 3,
       "y": 5,
       "color": 0
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "color": 0
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "color": 2
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "color": 1
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "color": 3
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "color": 4
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "color": 2
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "color": 1
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "color": 4
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "color": 2
     },
     {
       "x": 6,
@@ -644,119 +467,44 @@
       "color": 1
     },
     {
-      "x": 6,
-      "y": 7,
-      "color": 4
-    },
-    {
-      "x": 6,
-      "y": 8,
-      "color": 4
-    },
-    {
-      "x": 7,
-      "y": 0,
-      "color": 0
-    },
-    {
-      "x": 7,
-      "y": 1,
-      "color": 4
-    },
-    {
       "x": 7,
       "y": 6,
-      "color": 0
+      "color": 3
     },
     {
-      "x": 7,
+      "x": 0,
       "y": 7,
       "color": 0
     },
     {
-      "x": 7,
+      "x": 5,
+      "y": 7,
+      "color": 3
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "color": 5
+    },
+    {
+      "x": 0,
+      "y": 8,
+      "color": 5
+    },
+    {
+      "x": 1,
+      "y": 8,
+      "color": 5
+    },
+    {
+      "x": 5,
       "y": 8,
       "color": 2
     },
     {
       "x": 8,
-      "y": 0,
-      "color": 4
-    },
-    {
-      "x": 8,
-      "y": 1,
-      "color": 3
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "color": 1
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "color": 0
-    },
-    {
-      "x": 8,
       "y": 8,
-      "color": 3
-    },
-    {
-      "x": 9,
-      "y": 0,
-      "color": 4
-    },
-    {
-      "x": 9,
-      "y": 1,
-      "color": 4
-    },
-    {
-      "x": 9,
-      "y": 4,
       "color": 5
-    },
-    {
-      "x": 9,
-      "y": 5,
-      "color": 5
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "color": 0
-    },
-    {
-      "x": 9,
-      "y": 7,
-      "color": 5
-    },
-    {
-      "x": 9,
-      "y": 8,
-      "color": 0
-    },
-    {
-      "x": 10,
-      "y": 7,
-      "color": 0
-    },
-    {
-      "x": 10,
-      "y": 8,
-      "color": 0
-    },
-    {
-      "x": 10,
-      "y": 9,
-      "color": 4
-    },
-    {
-      "x": 10,
-      "y": 10,
-      "color": 0
     }
   ],
   "obstacles": [
@@ -775,7 +523,7 @@
     {
       "instanceId": "C01_L049_crystal_10_0",
       "family": "crystal",
-      "x": 10,
+      "x": 8,
       "y": 0,
       "hp": 7,
       "motion": "anchored",
@@ -787,8 +535,8 @@
     {
       "instanceId": "C01_L049_cabinet_4_5",
       "family": "cabinet",
-      "x": 4,
-      "y": 5,
+      "x": 2,
+      "y": 0,
       "hp": 5,
       "motion": "anchored",
       "footprint": {
@@ -799,44 +547,8 @@
     {
       "instanceId": "C01_L049_pod_2_4",
       "family": "pod",
-      "x": 2,
-      "y": 4,
-      "hp": 3,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_pod_3_4",
-      "family": "pod",
-      "x": 3,
-      "y": 4,
-      "hp": 3,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_pod_2_5",
-      "family": "pod",
-      "x": 2,
-      "y": 5,
-      "hp": 3,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_pod_3_5",
-      "family": "pod",
-      "x": 3,
-      "y": 5,
+      "x": 4,
+      "y": 2,
       "hp": 3,
       "motion": "anchored",
       "footprint": {
@@ -847,8 +559,8 @@
     {
       "instanceId": "C01_L049_pod_7_4",
       "family": "pod",
-      "x": 7,
-      "y": 4,
+      "x": 6,
+      "y": 0,
       "hp": 3,
       "motion": "anchored",
       "footprint": {
@@ -857,22 +569,10 @@
       }
     },
     {
-      "instanceId": "C01_L049_pod_8_4",
+      "instanceId": "C01_L049_pod_2_5",
       "family": "pod",
-      "x": 8,
-      "y": 4,
-      "hp": 3,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_pod_7_5",
-      "family": "pod",
-      "x": 7,
-      "y": 5,
+      "x": 1,
+      "y": 0,
       "hp": 3,
       "motion": "anchored",
       "footprint": {
@@ -883,8 +583,8 @@
     {
       "instanceId": "C01_L049_pod_8_5",
       "family": "pod",
-      "x": 8,
-      "y": 5,
+      "x": 5,
+      "y": 0,
       "hp": 3,
       "motion": "anchored",
       "footprint": {
@@ -893,192 +593,12 @@
       }
     },
     {
-      "instanceId": "C01_L049_crate_1_9",
-      "family": "crate",
-      "x": 1,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_2_9",
-      "family": "crate",
-      "x": 2,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_3_9",
-      "family": "crate",
-      "x": 3,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_4_9",
-      "family": "crate",
-      "x": 4,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_6_9",
-      "family": "crate",
-      "x": 6,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_7_9",
-      "family": "crate",
+      "instanceId": "C01_L049_pod_3_5",
+      "family": "pod",
       "x": 7,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_8_9",
-      "family": "crate",
-      "x": 8,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_9_9",
-      "family": "crate",
-      "x": 9,
-      "y": 9,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_1_10",
-      "family": "crate",
-      "x": 1,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_2_10",
-      "family": "crate",
-      "x": 2,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_3_10",
-      "family": "crate",
-      "x": 3,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_4_10",
-      "family": "crate",
-      "x": 4,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_6_10",
-      "family": "crate",
-      "x": 6,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_7_10",
-      "family": "crate",
-      "x": 7,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_8_10",
-      "family": "crate",
-      "x": 8,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_9_10",
-      "family": "crate",
-      "x": 9,
-      "y": 10,
-      "hp": 2,
-      "motion": "falling",
+      "y": 0,
+      "hp": 3,
+      "motion": "anchored",
       "footprint": {
         "width": 1,
         "height": 1
@@ -1097,7 +617,7 @@
       }
     },
     {
-      "instanceId": "C01_L049_crate_2_2",
+      "instanceId": "C01_L049_crate_3_2",
       "family": "crate",
       "x": 2,
       "y": 2,
@@ -1109,9 +629,9 @@
       }
     },
     {
-      "instanceId": "C01_L049_crate_3_2",
+      "instanceId": "C01_L049_crate_6_2",
       "family": "crate",
-      "x": 3,
+      "x": 5,
       "y": 2,
       "hp": 1,
       "motion": "falling",
@@ -1121,9 +641,9 @@
       }
     },
     {
-      "instanceId": "C01_L049_crate_4_2",
+      "instanceId": "C01_L049_crate_8_2",
       "family": "crate",
-      "x": 4,
+      "x": 6,
       "y": 2,
       "hp": 1,
       "motion": "falling",
@@ -1136,19 +656,7 @@
       "instanceId": "C01_L049_crate_1_3",
       "family": "crate",
       "x": 1,
-      "y": 3,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_2_3",
-      "family": "crate",
-      "x": 2,
-      "y": 3,
+      "y": 1,
       "hp": 1,
       "motion": "falling",
       "footprint": {
@@ -1160,66 +668,6 @@
       "instanceId": "C01_L049_crate_3_3",
       "family": "crate",
       "x": 3,
-      "y": 3,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_4_3",
-      "family": "crate",
-      "x": 4,
-      "y": 3,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_6_2",
-      "family": "crate",
-      "x": 6,
-      "y": 2,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_7_2",
-      "family": "crate",
-      "x": 7,
-      "y": 2,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_8_2",
-      "family": "crate",
-      "x": 8,
-      "y": 2,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_9_2",
-      "family": "crate",
-      "x": 9,
       "y": 2,
       "hp": 1,
       "motion": "falling",
@@ -1231,19 +679,7 @@
     {
       "instanceId": "C01_L049_crate_6_3",
       "family": "crate",
-      "x": 6,
-      "y": 3,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L049_crate_7_3",
-      "family": "crate",
-      "x": 7,
+      "x": 5,
       "y": 3,
       "hp": 1,
       "motion": "falling",
@@ -1255,8 +691,8 @@
     {
       "instanceId": "C01_L049_crate_8_3",
       "family": "crate",
-      "x": 8,
-      "y": 3,
+      "x": 6,
+      "y": 1,
       "hp": 1,
       "motion": "falling",
       "footprint": {
@@ -1265,11 +701,107 @@
       }
     },
     {
-      "instanceId": "C01_L049_crate_9_3",
+      "instanceId": "C01_L049_crate_1_9",
       "family": "crate",
-      "x": 9,
-      "y": 3,
-      "hp": 1,
+      "x": 1,
+      "y": 7,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L049_crate_2_9",
+      "family": "crate",
+      "x": 2,
+      "y": 7,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L049_crate_4_9",
+      "family": "crate",
+      "x": 3,
+      "y": 7,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L049_crate_7_9",
+      "family": "crate",
+      "x": 6,
+      "y": 7,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L049_crate_9_9",
+      "family": "crate",
+      "x": 7,
+      "y": 7,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L049_crate_2_10",
+      "family": "crate",
+      "x": 2,
+      "y": 8,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L049_crate_4_10",
+      "family": "crate",
+      "x": 3,
+      "y": 8,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L049_crate_7_10",
+      "family": "crate",
+      "x": 6,
+      "y": 8,
+      "hp": 2,
+      "motion": "falling",
+      "footprint": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "instanceId": "C01_L049_crate_9_10",
+      "family": "crate",
+      "x": 7,
+      "y": 8,
+      "hp": 2,
       "motion": "falling",
       "footprint": {
         "width": 1,
@@ -1290,47 +822,39 @@
   "spawnPoints": [
     {
       "x": 0,
-      "y": 10
+      "y": 8
     },
     {
       "x": 1,
-      "y": 10
+      "y": 8
     },
     {
       "x": 2,
-      "y": 10
+      "y": 8
     },
     {
       "x": 3,
-      "y": 10
+      "y": 8
     },
     {
       "x": 4,
-      "y": 10
+      "y": 6
     },
     {
       "x": 5,
-      "y": 7
+      "y": 8
     },
     {
       "x": 6,
-      "y": 10
+      "y": 8
     },
     {
       "x": 7,
-      "y": 10
+      "y": 8
     },
     {
       "x": 8,
-      "y": 10
-    },
-    {
-      "x": 9,
-      "y": 10
-    },
-    {
-      "x": 10,
-      "y": 10
+      "y": 8
     }
   ],
   "gravity": "down_per_vertical_active_segment; fixed bodies block fall",
@@ -1362,7 +886,7 @@
     {
       "type": "clear_obstacle",
       "family": "crate",
-      "count": 32
+      "count": 17
     },
     {
       "type": "clear_column",
@@ -1372,7 +896,7 @@
     {
       "type": "release_spirit",
       "family": "pod",
-      "count": 8
+      "count": 5
     },
     {
       "type": "collect_rainlight",
@@ -1380,216 +904,16 @@
       "count": 4
     }
   ],
-  "formations": [
-    {
-      "family": "crate",
-      "anchors": [
-        {
-          "x": 1,
-          "y": 9
-        },
-        {
-          "x": 2,
-          "y": 9
-        },
-        {
-          "x": 3,
-          "y": 9
-        },
-        {
-          "x": 4,
-          "y": 9
-        },
-        {
-          "x": 6,
-          "y": 9
-        },
-        {
-          "x": 7,
-          "y": 9
-        },
-        {
-          "x": 8,
-          "y": 9
-        },
-        {
-          "x": 9,
-          "y": 9
-        },
-        {
-          "x": 1,
-          "y": 10
-        },
-        {
-          "x": 2,
-          "y": 10
-        },
-        {
-          "x": 3,
-          "y": 10
-        },
-        {
-          "x": 4,
-          "y": 10
-        },
-        {
-          "x": 6,
-          "y": 10
-        },
-        {
-          "x": 7,
-          "y": 10
-        },
-        {
-          "x": 8,
-          "y": 10
-        },
-        {
-          "x": 9,
-          "y": 10
-        },
-        {
-          "x": 1,
-          "y": 2
-        },
-        {
-          "x": 2,
-          "y": 2
-        },
-        {
-          "x": 3,
-          "y": 2
-        },
-        {
-          "x": 4,
-          "y": 2
-        },
-        {
-          "x": 1,
-          "y": 3
-        },
-        {
-          "x": 2,
-          "y": 3
-        },
-        {
-          "x": 3,
-          "y": 3
-        },
-        {
-          "x": 4,
-          "y": 3
-        },
-        {
-          "x": 6,
-          "y": 2
-        },
-        {
-          "x": 7,
-          "y": 2
-        },
-        {
-          "x": 8,
-          "y": 2
-        },
-        {
-          "x": 9,
-          "y": 2
-        },
-        {
-          "x": 6,
-          "y": 3
-        },
-        {
-          "x": 7,
-          "y": 3
-        },
-        {
-          "x": 8,
-          "y": 3
-        },
-        {
-          "x": 9,
-          "y": 3
-        }
-      ]
-    },
-    {
-      "family": "crystal",
-      "anchors": [
-        {
-          "x": 0,
-          "y": 0
-        },
-        {
-          "x": 10,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "family": "pod",
-      "anchors": [
-        {
-          "x": 2,
-          "y": 4
-        },
-        {
-          "x": 3,
-          "y": 4
-        },
-        {
-          "x": 2,
-          "y": 5
-        },
-        {
-          "x": 3,
-          "y": 5
-        },
-        {
-          "x": 7,
-          "y": 4
-        },
-        {
-          "x": 8,
-          "y": 4
-        },
-        {
-          "x": 7,
-          "y": 5
-        },
-        {
-          "x": 8,
-          "y": 5
-        }
-      ]
-    },
-    {
-      "family": "cabinet",
-      "anchors": [
-        {
-          "x": 4,
-          "y": 5
-        }
-      ]
-    }
-  ],
+  "formations": [],
   "metrics": {
-    "activeCells": 115,
-    "occupiedObstacleCells": 58,
-    "logicalObstacles": 43,
-    "coveragePercent": 50.4,
-    "targetTypes": 4,
-    "damageUnits": 91,
-    "goalUnits": 46,
-    "minimumDamageUnitsPerMove": 2.07,
-    "bodyCells": 58
+    "status": "DRAFT_RECALCULATION_REQUIRED",
+    "activeCells": 77,
+    "occupiedObstacleCells": 40,
+    "coveragePercent": 51.95,
+    "coverageCapPercent": 53.0
   },
   "validation": {
-    "noInitialMatches": true,
-    "openingAudit": "See Validation/Starting_Board_Checks.json",
-    "fullSolvability": "SEE_AUTOMATED_RUNS_NOT_HUMAN_BALANCE",
-    "difficultyParity": "NOT_VERIFIED"
+    "status": "DRAFT_NOT_VALIDATED"
   },
   "introductionTitle": "",
   "introductionInstruction": "",
@@ -1598,10 +922,7 @@
     "Move budgets are proposals; natural-play balance requires playtesting."
   ],
   "balancePass": {
-    "baselineRuns": 5,
-    "scope": "Agent diagnostic tuning, not production balance",
-    "preserved": "Board mask, obstacle positions/families/counts, goal types and art",
-    "reason": "Reduce repeated layer bottleneck / allow more planning moves",
-    "windowRefinement": "Eight cells reopened to give access to the grouped banks; board silhouette and four target families retained."
+    "status": "DRAFT_NOT_VALIDATED",
+    "scope": "Single bottom fixed obstacle per segment; provisional count rebalance, not playtest approval"
   }
 }

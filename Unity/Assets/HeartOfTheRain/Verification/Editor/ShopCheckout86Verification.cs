@@ -231,6 +231,7 @@ namespace HeartOfTheRain.Verification {
                 canvas.GetComponent<CanvasScaler>().scaleFactor=renderScale;canvas.scaleFactor=renderScale;
                 GameLocale.Select(language);var frame=ShopLayout.Build(width,800,session,1250);var state=new CheckoutUiState86{configured=true,price=Price,canBuy=id=>true};ShopCheckoutUi86.Apply(frame,session,state);
                 Need(frame.overlay.elements.Single(e=>e.id=="detail-back").action=="checkout:buy:"+productId&&frame.overlay.elements.Single(e=>e.id=="detail-price").text==Price(productId),"RenderedBuyUsesOnlyMatchedSdkLabel");
+                Need(frame.overlay.elements.Single(e=>e.id=="detail-back-art").asset==ShopButtonStyle.Action,"QuotedPurchaseUsesPrimaryShopButtonArt");
                 foreach(Transform child in root.Cast<Transform>().ToArray())UnityEngine.Object.DestroyImmediate(child.gameObject);typeof(ShopPage).GetField("nodes",Hidden).GetValue(page).GetType().GetMethod("Clear").Invoke(typeof(ShopPage).GetField("nodes",Hidden).GetValue(page),null);
                 root.anchorMin=root.anchorMax=root.pivot=new Vector2(0,1);root.anchoredPosition=Vector2.zero;root.sizeDelta=new Vector2(width,800);typeof(ShopPage).GetMethod("Render",Hidden).Invoke(page,new object[]{frame.overlay,root});Canvas.ForceUpdateCanvases();
                 foreach(string id in new[]{"detail-price","detail-price-note","detail-status-1","detail-status-2","detail-back-label"}){var label=root.GetComponentsInChildren<Text>().Single(t=>t.name==id);Need(!label.supportRichText&&label.preferredWidth<=label.rectTransform.rect.width+2&&label.preferredHeight<=label.rectTransform.rect.height+2,"ActualCheckoutTextFits_"+id);}
@@ -246,7 +247,7 @@ namespace HeartOfTheRain.Verification {
                 string scaleName=renderScale.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture).Replace('.', 'p');
                 bool keepImage=width==320&&(language==0||language==4)&&(renderScale==3||productId=="wellkeeper");
                 if(session.OpenOffer.section!="coins"||keepImage)Capture(canvas,width,800,"Shop_"+productId+"_"+GameLocale.Codes[language]+"_s"+scaleName,renderScale,keepImage);
-                state.canBuy=id=>false;state.error="QuoteMismatch";frame=ShopLayout.Build(width,800,session,1250);ShopCheckoutUi86.Apply(frame,session,state);Need(frame.overlay.elements.Single(e=>e.id=="detail-back").action=="disabled","UnmatchedQuoteNeverOffersBuy");
+                state.canBuy=id=>false;state.error="QuoteMismatch";frame=ShopLayout.Build(width,800,session,1250);ShopCheckoutUi86.Apply(frame,session,state);Need(frame.overlay.elements.Single(e=>e.id=="detail-back").action=="disabled"&&frame.overlay.elements.Single(e=>e.id=="detail-back-art").asset==ShopButtonStyle.Disabled,"UnmatchedQuoteNeverOffersBuy");
                 if(session.OpenOffer.section=="special"){
                     state.eligibility=id=>"Purchased";frame=ShopLayout.Build(width,800,session,1250);ShopCheckoutUi86.Apply(frame,session,state);
                     Need(frame.overlay.elements.Single(e=>e.id=="detail-status-1").text==CheckoutText86.T("purchased")&&frame.overlay.elements.Single(e=>e.id=="detail-status-2").text==CheckoutText86.T("once")&&frame.overlay.elements.Single(e=>e.id=="detail-back").action=="disabled","OneTimeOwnedOfferShowsStatusAndCannotBuyAgain");

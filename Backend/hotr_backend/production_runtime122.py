@@ -112,6 +112,7 @@ class VkSettings(Model):
     enabled: bool = False
     clientId: str = ''
     redirectUri: str = ''
+    mode: Literal['web', 'android'] = 'web'
 
 
 class AdsSettings(Model):
@@ -216,10 +217,13 @@ def read_manifest(value):
                  and model.ingress.clientAddressHeader == 'X-Hotr-Verified-Client-IP',
                  'production_verified_loopback_ingress_required')
         from .vk_provider import VkConfiguration
-        VkConfiguration(model.vk.enabled, model.vk.clientId, model.vk.redirectUri)
+        VkConfiguration(model.vk.enabled, model.vk.clientId, model.vk.redirectUri, model.vk.mode)
         if model.vk.enabled:
-            _require(model.vk.redirectUri == origin + '/v1/identity/vk/callback',
-                     'production_vk_callback_origin_mismatch')
+            if model.vk.mode == 'web':
+                _require(model.vk.redirectUri == origin + '/v1/identity/vk/callback',
+                         'production_vk_callback_origin_mismatch')
+            else:
+                _require(not model.vk.redirectUri, 'production_native_vk_web_callback_forbidden')
         else:
             _require(not model.vk.clientId and not model.vk.redirectUri, 'production_disabled_vk_values_required')
         if model.ads.enabled:
@@ -231,10 +235,13 @@ def read_manifest(value):
             _require(not model.ads.configFile and not model.ads.configSHA256
                      and not model.ads.acceptClientReportedCompletion,
                      'production_disabled_ad_values_required')
+        original = _json(raw)
         document = model.model_dump()
         # Keep existing API manifest ownership hashes byte-for-byte compatible.
-        if 'verificationMode' not in _json(raw):
+        if 'verificationMode' not in original:
             document.pop('verificationMode')
+        if 'mode' not in original['vk']:
+            document['vk'].pop('mode')
         canonical = _bytes(document)
         return ProductionManifest(origin, model.identityScope, model.deploymentId, data,
             model.port, config, commerce, model.commerceSHA256, canonical,
@@ -387,8 +394,8 @@ def _configuration_unchecked(manifest):
                  'production_ad_configuration_hash_mismatch')
         config = RewardedAdsConfig.model_validate(_json(ad_raw, 16384))
         _require(config.enabled and config.completionMode == 'sdk_client_reported_capped'
-                 and config.rewardCoins == 400 and config.dailyLimit == 3
-                 and config.dayMode == 'player_local' and config.cooldownSeconds == 600,
+                 and config.rewardCoins == 400 and config.dailyLimit == 0
+                 and config.dayMode == 'player_local' and config.cooldownSeconds == 0,
                  'production_approved_capped_ad_policy_required')
     elif m.data_directory.exists():
         path = m.data_directory / DISABLED_ADS
@@ -587,7 +594,7 @@ def _application_context(manifest, *, purpose='api', clock=None):
                     identity_enabled=True, social_enabled=True, replay_enabled=True, replay_worker=worker, service_runtime=True,
                     notifications_enabled=not sdk_mode, notification_key_source=notification_source,
                     notification_allowed_networks=networks,
-                    vk_configuration=VkConfiguration(vk['enabled'], vk['clientId'], vk['redirectUri']),
+                    vk_configuration=VkConfiguration(vk['enabled'], vk['clientId'], vk['redirectUri'], vk.get('mode', 'web')),
                     ads_config_path=raw['ads']['configFile'] if raw['ads']['enabled'] else m.data_directory / DISABLED_ADS,
                     _production_permit122=permit)
                 _validate_database(database, verification_mode=m.verification_mode)

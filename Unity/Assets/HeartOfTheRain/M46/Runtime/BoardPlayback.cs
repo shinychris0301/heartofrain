@@ -30,7 +30,15 @@ namespace HeartOfTheRain.M46
         static float Local(float time,float leadIn)=>Math.Max(0,time-leadIn);
         static float LeadIn(BoardStep s,bool hit){
             if(s.powerPlan==null)return 0;
-            switch(s.powerPlan.kind){case 4:case 5:case 21:return hit?.90f:.84f;case 7:return hit?1.28f:1.15f;case 11:case 16:return hit?.95f:.87f;default:return 0;}
+            switch(s.powerPlan.kind){
+                // Keep the Rocket's charge visible before the lane crosses a
+                // narrow board. The old skip left only ~0.16 s of anticipation.
+                case 4:case 5:return hit?.72f:.68f;
+                case 21:return hit?.90f:.84f;
+                case 7:return hit?1.28f:1.15f;
+                case 11:case 16:return hit?.95f:.87f;
+                default:return 0;
+            }
         }
         // A late frame must not consume the whole input tween or newborn power
         // before intermediate poses reach the renderer. Other phases retain their clock.

@@ -40,7 +40,7 @@ namespace HeartOfTheRain.M46
             c=Mathf.Clamp(c,3,15);r=Mathf.Clamp(r,3,15);kind=Mathf.Clamp(kind,0,21);bool autoColor=(kind==8||kind==9||kind==15)&&targetColor<0;targetColor=Mathf.Clamp(targetColor,0,5);
             int ox=origin.x<0?c/2:Mathf.Clamp(origin.x,0,c-1),oy=origin.y<0?r/2:Mathf.Clamp(origin.y,0,r-1),partner=live!=null?live.PartnerX:ox+1<c?ox+1:ox-1,partnerY=live!=null?live.PartnerY:oy;
             var requested=targetCell??new Vector2Int(-1,-1);ReviewFlight flight=null;var flights=new List<ReviewFlight>();var seekerLaunches=new List<ReviewSeekerLaunch>();float launchTime=0;var aimedTargets=new HashSet<int>();var covered=new HashSet<int>();var converted=new Dictionary<int,float>();var beams=new List<ReviewBeam>();int[,] grid=live!=null?live.Grid:Layout.MakeLayout(c,r);if(live!=null)covered.UnionWith(live.Obstacles);float activation=0;
-            var fx=new List<ReviewFx>();var tiles=new List<ReviewTile>();var powers=new List<ReviewPower>();var blasts=new List<ReviewBlast>();var hits=new Dictionary<int,Hit>();float speed=kind==2?22:(kind==4||kind==5)?18:24;
+            var fx=new List<ReviewFx>();var tiles=new List<ReviewTile>();var powers=new List<ReviewPower>();var blasts=new List<ReviewBlast>();var hits=new Dictionary<int,Hit>();float speed=kind==2?22:(kind==4||kind==5)?14:24;
             void Emit(int atlas,string clip,float start,float duration,float x,float y,int order=30,float scale=1,float angle=0,float vx=0,float vy=0,float dx=0,float dy=0,float gravity=0,float ramp=0)
             {fx.Add(new ReviewFx{atlas=atlas,clip=clip,start=start,duration=duration,x=x,y=y,order=order,scale=scale,angle=angle,vx=vx,vy=vy,driftX=dx,driftY=dy,gravity=gravity,ramp=ramp});}
             void Power(int atlas,int x,int y,float end,float charge=.18f,float begin=0){powers.Add(new ReviewPower{atlas=atlas,x=x,y=y,end=end,charge=charge,begin=begin});}
@@ -55,18 +55,19 @@ namespace HeartOfTheRain.M46
             void Lane(int x,int y,float t,bool vertical)
             {
                 int neg=vertical?y:x,pos=vertical?r-1-y:c-1-x;
-                if(kind==4||kind==5||kind==8)Emit(1,"Ignition",t,.2f,x,y,31,1,vertical?90:0);
+                bool singleRocket=kind==4||kind==5;
+                if(singleRocket||kind==8)Emit(1,"Ignition",t,.2f,x,y,31,singleRocket?1.2f:1,vertical?90:0);
                 for(int side=0;side<2;side++)
                 {
                     int sign=side==0?1:-1,limit=side==0?pos:neg;float vx=vertical?0:sign*speed,vy=vertical?sign*speed:0,angle=vertical?(sign>0?90:270):(sign>0?0:180),dur=(limit+.7f)/speed;
-                    Emit(vertical?10:9,"Flight",t,dur,x,y,32,1,sign>0?0:180,vx,vy);Emit(1,"Jet",t,dur,x,y,29,kind==2?1.12f:1,angle,vx,vy);
+                    Emit(vertical?10:9,"Flight",t,dur,x,y,32,1,sign>0?0:180,vx,vy);Emit(1,"Jet",t,dur,x,y,29,singleRocket?1.18f:kind==2?1.12f:1,angle,vx,vy);
                 }
                 for(int i=-neg;i<=pos;i++)
                 {
                     int xx=vertical?x:x+i,yy=vertical?y+i:y,sign=i<0?-1:1,v=(xx*7+yy*11)%2;float age=t+Mathf.Abs(i)/speed,angle=vertical?(sign>0?90:270):(sign>0?0:180);
-                    Emit(1,"Wake"+v,age,.4f,xx,yy,24,(.90f+.04f*((xx*3+yy*7)%4))*(kind==2?1.12f:1),angle+((xx*13+yy*5)%7-3));
+                    Emit(1,"Wake"+v,age,.4f,xx,yy,24,(.90f+.04f*((xx*3+yy*7)%4))*(singleRocket?1.12f:kind==2?1.12f:1),angle+((xx*13+yy*5)%7-3));
                     int key=yy*c+xx;bool fresh=kind!=8||(!converted.ContainsKey(key)&&!(yy==oy&&(xx==ox||xx==partner))&&(!hits.ContainsKey(key)||age<hits[key].time));
-                    if(fresh){Emit(1,"Contact",age,8f/60f,xx,yy,31,(.75f+.07f*((xx+yy)%3))*(kind==2?1.15f:1),angle);if((i+neg)%2==0)Emit(12,"StarTrail",age+.035f,10f/30f,xx,yy,44,1,angle);}
+                    if(fresh){Emit(1,"Contact",age,8f/60f,xx,yy,31,(.75f+.07f*((xx+yy)%3))*(singleRocket?1.25f:kind==2?1.15f:1),angle);if(singleRocket||(i+neg)%2==0)Emit(12,"StarTrail",age+.035f,10f/30f,xx,yy,44,singleRocket?.8f:1,angle);}
                     Touch(xx,yy,age,vertical?0:sign*.55f,vertical?sign*.55f:0);
                 }
             }

@@ -1,5 +1,15 @@
 VK ID authorization-page diagnostic request — 1 November 2026
 
+6 November update: We identified the hidden browser-console error behind the
+generic page: {code: "invalid_request", message: "redirect_uri is missing or
+invalid"}. The game definitely supplies redirect_uri. Android intent fields
+show client_id 54867814 and exactly
+https://api.novamind-it.ru/v1/identity/vk/callback. An isolated desktop
+Chrome test with dummy state/PKCE and VK Web SDK-shaped fields receives the
+same error. See Verification/Evidence/Review203/ActualGameAuthFields.json and
+VkSdkShape.json. Please explain why this trusted redirect is rejected for
+the specified Web client, or identify the correct application/platform record.
+
 Application ID: 54867814
 Application type: Web (owner confirmed)
 Application status: Active (owner confirmed)
@@ -27,11 +37,32 @@ the authorization endpoint is returning a request-specific error or incident
 identifier that the generic page does not display. Please provide the error
 code or safe diagnostic identifier and required configuration correction.
 
+The error code is now observed as invalid_request; we still need the provider's
+specific registration or policy reason for rejecting this exact redirect.
+
 For correlation, use the approximate test window 1 November 2026,
 17:40–18:20 UTC. We can supply an exact timestamp and a screenshot of the
 generic page through a private support channel if requested. Do not request
 the player's password, authorization code, state, PKCE verifier, access token,
 or a full live authorization URL.
+
+Fresh reproduction on 6 November 2026, approximately 08:19–08:28 UTC:
+- The Windows VPS staging backend is healthy and has the corrected VK ID
+  token-exchange implementation. Its public callback route is reachable.
+- A fresh in-game VK sign-in on a physical realme (app v237) again opened
+  id.vk.ru and showed the generic loading error before consent/callback.
+- An isolated desktop Chrome run with this public client ID, the registered
+  redirect, and dummy state/PKCE values rendered the same VK error. The
+  authorization document and VK JavaScript/CSS/manifest returned HTTP 200;
+  no network error was recorded for those requests. The cause remains unknown.
+- Redacted, credential-free captures are available at
+  Verification/Evidence/Review202/VkAuthorizeRealme.png and
+  Verification/Evidence/Review202/VkAuthorizeDesktopDummy.png.
+
+Please correlate the fresh test window as well and identify the provider-side
+authorization error or safe incident ID. Confirm whether app 54867814 has
+completed all Web OAuth activation, allowed-domain and redirect checks for
+the exact HTTPS callback above. This message remains an unsent draft.
 
 Project-side checks already passed: 71 backend VK/provider tests and 253
 Unity 2022.3.62f3 native provider checks. These use simulated provider replies

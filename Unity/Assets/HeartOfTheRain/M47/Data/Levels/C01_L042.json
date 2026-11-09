@@ -1,14 +1,14 @@
 {
   "schemaVersion": 4,
-  "revision": "M50 R1 / first measured balance pass",
+  "revision": "DRAFT Review228 nine-column layout; not approved for release",
   "id": "C01_L042",
   "chapter": 1,
   "levelInChapter": 42,
   "globalLevel": 42,
   "name": "Four Banks",
   "storyBeat": "Restore the well",
-  "columns": 11,
-  "rows": 11,
+  "columns": 9,
+  "rows": 9,
   "coordinateSystem": "bottom_left_y_up",
   "activeCells": [
     {
@@ -25,15 +25,15 @@
     },
     {
       "x": 0,
-      "y": 8
+      "y": 6
     },
     {
       "x": 0,
-      "y": 9
+      "y": 7
     },
     {
       "x": 0,
-      "y": 10
+      "y": 8
     },
     {
       "x": 1,
@@ -53,7 +53,7 @@
     },
     {
       "x": 1,
-      "y": 4
+      "y": 5
     },
     {
       "x": 1,
@@ -66,14 +66,6 @@
     {
       "x": 1,
       "y": 8
-    },
-    {
-      "x": 1,
-      "y": 9
-    },
-    {
-      "x": 1,
-      "y": 10
     },
     {
       "x": 2,
@@ -112,14 +104,6 @@
       "y": 8
     },
     {
-      "x": 2,
-      "y": 9
-    },
-    {
-      "x": 2,
-      "y": 10
-    },
-    {
       "x": 3,
       "y": 0
     },
@@ -154,14 +138,6 @@
     {
       "x": 3,
       "y": 8
-    },
-    {
-      "x": 3,
-      "y": 9
-    },
-    {
-      "x": 3,
-      "y": 10
     },
     {
       "x": 4,
@@ -200,14 +176,6 @@
       "y": 8
     },
     {
-      "x": 4,
-      "y": 9
-    },
-    {
-      "x": 4,
-      "y": 10
-    },
-    {
       "x": 5,
       "y": 0
     },
@@ -242,14 +210,6 @@
     {
       "x": 5,
       "y": 8
-    },
-    {
-      "x": 5,
-      "y": 9
-    },
-    {
-      "x": 5,
-      "y": 10
     },
     {
       "x": 6,
@@ -288,14 +248,6 @@
       "y": 8
     },
     {
-      "x": 6,
-      "y": 9
-    },
-    {
-      "x": 6,
-      "y": 10
-    },
-    {
       "x": 7,
       "y": 0
     },
@@ -310,10 +262,6 @@
     {
       "x": 7,
       "y": 3
-    },
-    {
-      "x": 7,
-      "y": 4
     },
     {
       "x": 7,
@@ -332,14 +280,6 @@
       "y": 8
     },
     {
-      "x": 7,
-      "y": 9
-    },
-    {
-      "x": 7,
-      "y": 10
-    },
-    {
       "x": 8,
       "y": 0
     },
@@ -350,18 +290,6 @@
     {
       "x": 8,
       "y": 2
-    },
-    {
-      "x": 8,
-      "y": 3
-    },
-    {
-      "x": 8,
-      "y": 4
-    },
-    {
-      "x": 8,
-      "y": 5
     },
     {
       "x": 8,
@@ -374,325 +302,173 @@
     {
       "x": 8,
       "y": 8
-    },
-    {
-      "x": 8,
-      "y": 9
-    },
-    {
-      "x": 8,
-      "y": 10
-    },
-    {
-      "x": 9,
-      "y": 0
-    },
-    {
-      "x": 9,
-      "y": 1
-    },
-    {
-      "x": 9,
-      "y": 2
-    },
-    {
-      "x": 9,
-      "y": 3
-    },
-    {
-      "x": 9,
-      "y": 4
-    },
-    {
-      "x": 9,
-      "y": 6
-    },
-    {
-      "x": 9,
-      "y": 7
-    },
-    {
-      "x": 9,
-      "y": 8
-    },
-    {
-      "x": 9,
-      "y": 9
-    },
-    {
-      "x": 9,
-      "y": 10
-    },
-    {
-      "x": 10,
-      "y": 0
-    },
-    {
-      "x": 10,
-      "y": 1
-    },
-    {
-      "x": 10,
-      "y": 2
-    },
-    {
-      "x": 10,
-      "y": 8
-    },
-    {
-      "x": 10,
-      "y": 9
-    },
-    {
-      "x": 10,
-      "y": 10
     }
   ],
   "initialTiles": [
     {
       "x": 1,
-      "y": 4,
+      "y": 0,
+      "color": 4
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "color": 4
+    },
+    {
+      "x": 5,
+      "y": 0,
       "color": 1
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "color": 2
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "color": 4
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "color": 3
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "color": 3
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "color": 2
     },
     {
       "x": 1,
-      "y": 6,
-      "color": 5
+      "y": 3,
+      "color": 2
     },
     {
       "x": 2,
-      "y": 4,
-      "color": 1
-    },
-    {
-      "x": 2,
-      "y": 5,
-      "color": 0
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "color": 1
-    },
-    {
-      "x": 3,
-      "y": 4,
+      "y": 3,
       "color": 4
     },
     {
       "x": 3,
-      "y": 5,
-      "color": 5
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "color": 4
-    },
-    {
-      "x": 4,
-      "y": 0,
-      "color": 4
-    },
-    {
-      "x": 4,
-      "y": 1,
-      "color": 4
-    },
-    {
-      "x": 4,
-      "y": 2,
-      "color": 1
+      "y": 3,
+      "color": 2
     },
     {
       "x": 4,
       "y": 3,
-      "color": 3
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 4,
-      "y": 5,
-      "color": 5
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "color": 5
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "color": 3
-    },
-    {
-      "x": 4,
-      "y": 8,
-      "color": 3
-    },
-    {
-      "x": 4,
-      "y": 9,
-      "color": 5
-    },
-    {
-      "x": 4,
-      "y": 10,
-      "color": 5
-    },
-    {
-      "x": 5,
-      "y": 0,
-      "color": 2
-    },
-    {
-      "x": 5,
-      "y": 1,
-      "color": 5
-    },
-    {
-      "x": 5,
-      "y": 2,
       "color": 4
     },
     {
       "x": 5,
       "y": 3,
-      "color": 3
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "color": 3
-    },
-    {
-      "x": 5,
-      "y": 5,
-      "color": 4
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "color": 5
-    },
-    {
-      "x": 5,
-      "y": 7,
-      "color": 5
-    },
-    {
-      "x": 5,
-      "y": 8,
-      "color": 1
-    },
-    {
-      "x": 5,
-      "y": 9,
-      "color": 5
-    },
-    {
-      "x": 5,
-      "y": 10,
-      "color": 3
-    },
-    {
-      "x": 6,
-      "y": 0,
       "color": 0
     },
     {
-      "x": 6,
-      "y": 1,
-      "color": 4
-    },
-    {
-      "x": 6,
-      "y": 2,
-      "color": 5
-    },
-    {
-      "x": 6,
+      "x": 7,
       "y": 3,
-      "color": 2
+      "color": 0
     },
     {
-      "x": 6,
+      "x": 2,
       "y": 4,
-      "color": 2
+      "color": 0
     },
     {
-      "x": 6,
-      "y": 5,
+      "x": 3,
+      "y": 4,
+      "color": 0
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "color": 5
+    },
+    {
+      "x": 5,
+      "y": 4,
       "color": 0
     },
     {
       "x": 6,
+      "y": 4,
+      "color": 5
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "color": 3
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "color": 1
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "color": 1
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "color": 5
+    },
+    {
+      "x": 3,
       "y": 6,
+      "color": 3
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "color": 3
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "color": 5
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "color": 4
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "color": 1
+    },
+    {
+      "x": 5,
+      "y": 7,
       "color": 0
     },
     {
       "x": 6,
       "y": 7,
-      "color": 3
+      "color": 0
     },
     {
-      "x": 6,
+      "x": 4,
+      "y": 8,
+      "color": 5
+    },
+    {
+      "x": 5,
       "y": 8,
       "color": 5
     },
     {
       "x": 6,
-      "y": 9,
-      "color": 1
-    },
-    {
-      "x": 6,
-      "y": 10,
-      "color": 2
-    },
-    {
-      "x": 7,
-      "y": 4,
+      "y": 8,
       "color": 3
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "color": 5
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "color": 4
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "color": 5
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "color": 3
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "color": 0
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "color": 3
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "color": 0
     }
   ],
   "obstacles": [
@@ -702,7 +478,7 @@
       "layer": "body",
       "hp": 0,
       "x": 0,
-      "y": 10,
+      "y": 8,
       "art": "OB_PAIL_FULL",
       "motion": "falls"
     },
@@ -712,7 +488,7 @@
       "layer": "body",
       "hp": 0,
       "x": 1,
-      "y": 10,
+      "y": 8,
       "art": "OB_PAIL_FULL",
       "motion": "falls"
     },
@@ -722,7 +498,7 @@
       "layer": "body",
       "hp": 0,
       "x": 2,
-      "y": 10,
+      "y": 8,
       "art": "OB_PAIL_FULL",
       "motion": "falls"
     },
@@ -732,7 +508,7 @@
       "layer": "body",
       "hp": 0,
       "x": 3,
-      "y": 10,
+      "y": 8,
       "art": "OB_PAIL_FULL",
       "motion": "falls"
     },
@@ -742,37 +518,7 @@
       "layer": "body",
       "hp": 1,
       "x": 7,
-      "y": 7,
-      "art": "OB_GATE_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L042_gate_7_8",
-      "family": "gate",
-      "layer": "body",
-      "hp": 1,
-      "x": 7,
-      "y": 8,
-      "art": "OB_GATE_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L042_gate_7_9",
-      "family": "gate",
-      "layer": "body",
-      "hp": 1,
-      "x": 7,
-      "y": 9,
-      "art": "OB_GATE_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L042_gate_7_10",
-      "family": "gate",
-      "layer": "body",
-      "hp": 1,
-      "x": 7,
-      "y": 10,
+      "y": 5,
       "art": "OB_GATE_HP1",
       "motion": "anchored"
     },
@@ -782,7 +528,17 @@
       "layer": "body",
       "hp": 1,
       "x": 8,
-      "y": 8,
+      "y": 6,
+      "art": "OB_GATE_HP1",
+      "motion": "anchored"
+    },
+    {
+      "instanceId": "C01_L042_gate_7_10",
+      "family": "gate",
+      "layer": "body",
+      "hp": 1,
+      "x": 0,
+      "y": 6,
       "art": "OB_GATE_HP1",
       "motion": "anchored"
     },
@@ -791,18 +547,8 @@
       "family": "gate",
       "layer": "body",
       "hp": 1,
-      "x": 8,
-      "y": 9,
-      "art": "OB_GATE_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L042_gate_8_10",
-      "family": "gate",
-      "layer": "body",
-      "hp": 1,
-      "x": 8,
-      "y": 10,
+      "x": 1,
+      "y": 5,
       "art": "OB_GATE_HP1",
       "motion": "anchored"
     },
@@ -811,8 +557,8 @@
       "family": "gate",
       "layer": "body",
       "hp": 1,
-      "x": 9,
-      "y": 10,
+      "x": 8,
+      "y": 0,
       "art": "OB_GATE_HP1",
       "motion": "anchored"
     },
@@ -822,6 +568,46 @@
       "layer": "body",
       "hp": 2,
       "x": 0,
+      "y": 0,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_2_0",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
+      "x": 2,
+      "y": 0,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_3_0",
+      "family": "crate",
+      "layer": "body",
+      "hp": 1,
+      "x": 3,
+      "y": 0,
+      "art": "OB_CRATE_HP1",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_8_0",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
+      "x": 6,
+      "y": 0,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_9_0",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
+      "x": 7,
       "y": 0,
       "art": "OB_CRATE_HP2",
       "motion": "falls"
@@ -837,52 +623,52 @@
       "motion": "falls"
     },
     {
+      "instanceId": "C01_L042_crate_2_1",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
+      "x": 2,
+      "y": 1,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_3_1",
+      "family": "crate",
+      "layer": "body",
+      "hp": 1,
+      "x": 3,
+      "y": 1,
+      "art": "OB_CRATE_HP1",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_8_1",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
+      "x": 6,
+      "y": 1,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_9_1",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
+      "x": 7,
+      "y": 1,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
       "instanceId": "C01_L042_crate_0_2",
       "family": "crate",
       "layer": "body",
       "hp": 2,
       "x": 0,
       "y": 2,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_0_8",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 0,
-      "y": 8,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_0_9",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 0,
-      "y": 9,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_1_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 1,
-      "y": 0,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_1_1",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 1,
-      "y": 1,
       "art": "OB_CRATE_HP2",
       "motion": "falls"
     },
@@ -897,11 +683,71 @@
       "motion": "falls"
     },
     {
+      "instanceId": "C01_L042_crate_3_2",
+      "family": "crate",
+      "layer": "body",
+      "hp": 1,
+      "x": 2,
+      "y": 2,
+      "art": "OB_CRATE_HP1",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_7_2",
+      "family": "crate",
+      "layer": "body",
+      "hp": 1,
+      "x": 6,
+      "y": 2,
+      "art": "OB_CRATE_HP1",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_9_2",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
+      "x": 7,
+      "y": 2,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
       "instanceId": "C01_L042_crate_1_3",
       "family": "crate",
       "layer": "body",
       "hp": 1,
       "x": 1,
+      "y": 1,
+      "art": "OB_CRATE_HP1",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_2_3",
+      "family": "crate",
+      "layer": "body",
+      "hp": 1,
+      "x": 3,
+      "y": 2,
+      "art": "OB_CRATE_HP1",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_7_3",
+      "family": "crate",
+      "layer": "body",
+      "hp": 1,
+      "x": 5,
+      "y": 2,
+      "art": "OB_CRATE_HP1",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_8_3",
+      "family": "crate",
+      "layer": "body",
+      "hp": 1,
+      "x": 6,
       "y": 3,
       "art": "OB_CRATE_HP1",
       "motion": "falls"
@@ -912,67 +758,7 @@
       "layer": "body",
       "hp": 1,
       "x": 1,
-      "y": 7,
-      "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_1_8",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 1,
-      "y": 8,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_1_9",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 1,
-      "y": 9,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_2_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 2,
-      "y": 0,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_2_1",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 2,
-      "y": 1,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_2_2",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 2,
-      "y": 2,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_2_3",
-      "family": "crate",
-      "layer": "body",
-      "hp": 1,
-      "x": 2,
-      "y": 3,
+      "y": 6,
       "art": "OB_CRATE_HP1",
       "motion": "falls"
     },
@@ -982,177 +768,7 @@
       "layer": "body",
       "hp": 1,
       "x": 2,
-      "y": 7,
-      "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_2_8",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 2,
-      "y": 8,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_2_9",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 2,
-      "y": 9,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_3_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 1,
-      "x": 3,
-      "y": 0,
-      "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_3_1",
-      "family": "crate",
-      "layer": "body",
-      "hp": 1,
-      "x": 3,
-      "y": 1,
-      "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_3_2",
-      "family": "crate",
-      "layer": "body",
-      "hp": 1,
-      "x": 3,
-      "y": 2,
-      "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_3_3",
-      "family": "crate",
-      "layer": "body",
-      "hp": 1,
-      "x": 3,
-      "y": 3,
-      "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_3_7",
-      "family": "crate",
-      "layer": "body",
-      "hp": 1,
-      "x": 3,
-      "y": 7,
-      "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_3_8",
-      "family": "crate",
-      "layer": "body",
-      "hp": 1,
-      "x": 3,
-      "y": 8,
-      "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_3_9",
-      "family": "crate",
-      "layer": "body",
-      "hp": 1,
-      "x": 3,
-      "y": 9,
-      "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_7_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 1,
-      "x": 7,
-      "y": 0,
-      "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_7_1",
-      "family": "crate",
-      "layer": "body",
-      "hp": 1,
-      "x": 7,
-      "y": 1,
-      "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_7_2",
-      "family": "crate",
-      "layer": "body",
-      "hp": 1,
-      "x": 7,
-      "y": 2,
-      "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_7_3",
-      "family": "crate",
-      "layer": "body",
-      "hp": 1,
-      "x": 7,
-      "y": 3,
-      "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_8_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 8,
-      "y": 0,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_8_1",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 8,
-      "y": 1,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_8_2",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 8,
-      "y": 2,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_8_3",
-      "family": "crate",
-      "layer": "body",
-      "hp": 1,
-      "x": 8,
-      "y": 3,
+      "y": 6,
       "art": "OB_CRATE_HP1",
       "motion": "falls"
     },
@@ -1161,48 +777,8 @@
       "family": "crate",
       "layer": "body",
       "hp": 1,
-      "x": 8,
-      "y": 7,
-      "art": "OB_CRATE_HP1",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_9_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 9,
-      "y": 0,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_9_1",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 9,
-      "y": 1,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_9_2",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 9,
-      "y": 2,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_9_3",
-      "family": "crate",
-      "layer": "body",
-      "hp": 1,
-      "x": 9,
-      "y": 3,
+      "x": 7,
+      "y": 6,
       "art": "OB_CRATE_HP1",
       "motion": "falls"
     },
@@ -1211,9 +787,29 @@
       "family": "crate",
       "layer": "body",
       "hp": 1,
-      "x": 9,
+      "x": 7,
       "y": 7,
       "art": "OB_CRATE_HP1",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_1_8",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
+      "x": 2,
+      "y": 5,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_2_8",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
+      "x": 2,
+      "y": 7,
+      "art": "OB_CRATE_HP2",
       "motion": "falls"
     },
     {
@@ -1221,9 +817,39 @@
       "family": "crate",
       "layer": "body",
       "hp": 2,
-      "x": 9,
-      "y": 8,
+      "x": 8,
+      "y": 7,
       "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_0_9",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
+      "x": 0,
+      "y": 7,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_1_9",
+      "family": "crate",
+      "layer": "body",
+      "hp": 2,
+      "x": 1,
+      "y": 7,
+      "art": "OB_CRATE_HP2",
+      "motion": "falls"
+    },
+    {
+      "instanceId": "C01_L042_crate_3_9",
+      "family": "crate",
+      "layer": "body",
+      "hp": 1,
+      "x": 3,
+      "y": 7,
+      "art": "OB_CRATE_HP1",
       "motion": "falls"
     },
     {
@@ -1231,58 +857,8 @@
       "family": "crate",
       "layer": "body",
       "hp": 2,
-      "x": 9,
-      "y": 9,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_10_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 10,
-      "y": 0,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_10_1",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 10,
-      "y": 1,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_10_2",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 10,
-      "y": 2,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_10_8",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 10,
+      "x": 7,
       "y": 8,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L042_crate_10_9",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 10,
-      "y": 9,
       "art": "OB_CRATE_HP2",
       "motion": "falls"
     },
@@ -1291,8 +867,8 @@
       "family": "crate",
       "layer": "body",
       "hp": 2,
-      "x": 10,
-      "y": 10,
+      "x": 8,
+      "y": 8,
       "art": "OB_CRATE_HP2",
       "motion": "falls"
     }
@@ -1314,59 +890,51 @@
     },
     {
       "x": 0,
-      "y": 10
+      "y": 8
     },
     {
       "x": 1,
-      "y": 4
+      "y": 3
     },
     {
       "x": 1,
-      "y": 10
+      "y": 8
     },
     {
       "x": 2,
-      "y": 10
+      "y": 8
     },
     {
       "x": 3,
-      "y": 10
+      "y": 8
     },
     {
       "x": 4,
-      "y": 10
+      "y": 8
     },
     {
       "x": 5,
-      "y": 10
+      "y": 8
     },
     {
       "x": 6,
-      "y": 10
+      "y": 8
     },
     {
       "x": 7,
-      "y": 10
+      "y": 3
+    },
+    {
+      "x": 7,
+      "y": 8
     },
     {
       "x": 8,
-      "y": 10
-    },
-    {
-      "x": 9,
-      "y": 4
-    },
-    {
-      "x": 9,
-      "y": 10
-    },
-    {
-      "x": 10,
       "y": 2
     },
     {
-      "x": 10,
-      "y": 10
+      "x": 8,
+      "y": 8
     }
   ],
   "gravity": "down_per_vertical_active_segment; fixed bodies block fall",
@@ -1375,11 +943,11 @@
   "deliveryExits": [
     {
       "x": 0,
-      "y": 8
+      "y": 6
     },
     {
       "x": 1,
-      "y": 6
+      "y": 5
     },
     {
       "x": 2,
@@ -1394,38 +962,42 @@
     {
       "start": {
         "x": 0,
-        "y": 10
+        "y": 8
       },
       "exit": {
         "x": 0,
-        "y": 8
-      },
-      "cells": [
-        {
-          "x": 0,
-          "y": 8
-        },
-        {
-          "x": 0,
-          "y": 9
-        },
-        {
-          "x": 0,
-          "y": 10
-        }
-      ]
-    },
-    {
-      "start": {
-        "x": 1,
-        "y": 10
-      },
-      "exit": {
-        "x": 1,
         "y": 6
       },
       "cells": [
         {
+          "x": 0,
+          "y": 6
+        },
+        {
+          "x": 0,
+          "y": 7
+        },
+        {
+          "x": 0,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "start": {
+        "x": 1,
+        "y": 8
+      },
+      "exit": {
+        "x": 1,
+        "y": 5
+      },
+      "cells": [
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
           "x": 1,
           "y": 6
         },
@@ -1436,21 +1008,13 @@
         {
           "x": 1,
           "y": 8
-        },
-        {
-          "x": 1,
-          "y": 9
-        },
-        {
-          "x": 1,
-          "y": 10
         }
       ]
     },
     {
       "start": {
         "x": 2,
-        "y": 10
+        "y": 8
       },
       "exit": {
         "x": 2,
@@ -1492,21 +1056,13 @@
         {
           "x": 2,
           "y": 8
-        },
-        {
-          "x": 2,
-          "y": 9
-        },
-        {
-          "x": 2,
-          "y": 10
         }
       ]
     },
     {
       "start": {
         "x": 3,
-        "y": 10
+        "y": 8
       },
       "exit": {
         "x": 3,
@@ -1548,14 +1104,6 @@
         {
           "x": 3,
           "y": 8
-        },
-        {
-          "x": 3,
-          "y": 9
-        },
-        {
-          "x": 3,
-          "y": 10
         }
       ]
     }
@@ -1589,7 +1137,7 @@
     {
       "type": "clear_obstacle",
       "family": "crate",
-      "count": 48
+      "count": 31
     },
     {
       "type": "deliver",
@@ -1599,332 +1147,22 @@
     {
       "type": "clear_obstacle",
       "family": "gate",
-      "count": 8
+      "count": 5
     }
   ],
-  "formations": [
-    {
-      "layer": "body",
-      "cells": [
-        {
-          "x": 0,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 1
-        },
-        {
-          "x": 0,
-          "y": 2
-        },
-        {
-          "x": 1,
-          "y": 0
-        },
-        {
-          "x": 1,
-          "y": 1
-        },
-        {
-          "x": 1,
-          "y": 2
-        },
-        {
-          "x": 1,
-          "y": 3
-        },
-        {
-          "x": 2,
-          "y": 0
-        },
-        {
-          "x": 2,
-          "y": 1
-        },
-        {
-          "x": 2,
-          "y": 2
-        },
-        {
-          "x": 2,
-          "y": 3
-        },
-        {
-          "x": 3,
-          "y": 0
-        },
-        {
-          "x": 3,
-          "y": 1
-        },
-        {
-          "x": 3,
-          "y": 2
-        },
-        {
-          "x": 3,
-          "y": 3
-        }
-      ]
-    },
-    {
-      "layer": "body",
-      "cells": [
-        {
-          "x": 0,
-          "y": 8
-        },
-        {
-          "x": 0,
-          "y": 9
-        },
-        {
-          "x": 0,
-          "y": 10
-        },
-        {
-          "x": 1,
-          "y": 7
-        },
-        {
-          "x": 1,
-          "y": 8
-        },
-        {
-          "x": 1,
-          "y": 9
-        },
-        {
-          "x": 1,
-          "y": 10
-        },
-        {
-          "x": 2,
-          "y": 7
-        },
-        {
-          "x": 2,
-          "y": 8
-        },
-        {
-          "x": 2,
-          "y": 9
-        },
-        {
-          "x": 2,
-          "y": 10
-        },
-        {
-          "x": 3,
-          "y": 7
-        },
-        {
-          "x": 3,
-          "y": 8
-        },
-        {
-          "x": 3,
-          "y": 9
-        },
-        {
-          "x": 3,
-          "y": 10
-        }
-      ]
-    },
-    {
-      "layer": "body",
-      "cells": [
-        {
-          "x": 7,
-          "y": 0
-        },
-        {
-          "x": 7,
-          "y": 1
-        },
-        {
-          "x": 7,
-          "y": 2
-        },
-        {
-          "x": 7,
-          "y": 3
-        },
-        {
-          "x": 8,
-          "y": 0
-        },
-        {
-          "x": 8,
-          "y": 1
-        },
-        {
-          "x": 8,
-          "y": 2
-        },
-        {
-          "x": 8,
-          "y": 3
-        },
-        {
-          "x": 9,
-          "y": 0
-        },
-        {
-          "x": 9,
-          "y": 1
-        },
-        {
-          "x": 9,
-          "y": 2
-        },
-        {
-          "x": 9,
-          "y": 3
-        },
-        {
-          "x": 10,
-          "y": 0
-        },
-        {
-          "x": 10,
-          "y": 1
-        },
-        {
-          "x": 10,
-          "y": 2
-        }
-      ]
-    },
-    {
-      "layer": "body",
-      "cells": [
-        {
-          "x": 7,
-          "y": 7
-        },
-        {
-          "x": 7,
-          "y": 8
-        },
-        {
-          "x": 7,
-          "y": 9
-        },
-        {
-          "x": 7,
-          "y": 10
-        },
-        {
-          "x": 8,
-          "y": 7
-        },
-        {
-          "x": 8,
-          "y": 8
-        },
-        {
-          "x": 8,
-          "y": 9
-        },
-        {
-          "x": 8,
-          "y": 10
-        },
-        {
-          "x": 9,
-          "y": 7
-        },
-        {
-          "x": 9,
-          "y": 8
-        },
-        {
-          "x": 9,
-          "y": 9
-        },
-        {
-          "x": 9,
-          "y": 10
-        },
-        {
-          "x": 10,
-          "y": 8
-        },
-        {
-          "x": 10,
-          "y": 9
-        },
-        {
-          "x": 10,
-          "y": 10
-        }
-      ]
-    }
-  ],
+  "formations": [],
   "metrics": {
-    "activeCells": 109,
-    "bodyCells": 60,
-    "underlayCells": 0,
-    "overlayCells": 0,
-    "occupiedObstacleCells": 60,
-    "coveragePercent": 55.0,
-    "coverageCapPercent": 56,
-    "targetTypes": 3,
-    "damageUnits": 85,
-    "minimumDamageUnitsPerMove": 2.02,
-    "counts": {
-      "pail": 4,
-      "gate": 8,
-      "crate": 48
-    }
+    "status": "DRAFT_RECALCULATION_REQUIRED",
+    "activeCells": 73,
+    "occupiedObstacleCells": 40,
+    "coveragePercent": 54.79,
+    "coverageCapPercent": 56.0
   },
   "validation": {
-    "noInitialMatches": true,
-    "legalOpeningSwaps": 11,
-    "frontierSwaps": 7,
-    "waterGateOpeningSwaps": 1,
-    "powerUpCreationOpeningSwaps": 1,
-    "exampleFrontierSwap": [
-      [
-        3,
-        5
-      ],
-      [
-        3,
-        6
-      ]
-    ],
-    "exampleWaterSwap": [
-      [
-        6,
-        8
-      ],
-      [
-        6,
-        9
-      ]
-    ],
-    "examplePowerUpSwap": [
-      [
-        5,
-        8
-      ],
-      [
-        6,
-        8
-      ]
-    ],
-    "seedAttempts": 5,
-    "fullSolvability": "NOT_TESTED",
-    "difficultyParity": "NOT_VERIFIED"
+    "status": "DRAFT_NOT_VALIDATED"
   },
   "balancePass": {
-    "baselineRuns": 5,
-    "scope": "Agent diagnostic tuning, not production balance",
-    "preserved": "Board mask, obstacle positions/families/counts, goal types and art",
-    "reason": "Reduce repeated layer bottleneck / allow more planning moves"
+    "status": "DRAFT_NOT_VALIDATED",
+    "scope": "Single bottom fixed obstacle per segment; provisional count rebalance, not playtest approval"
   }
 }

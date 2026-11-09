@@ -24,7 +24,7 @@ namespace HeartOfTheRain.Verification
         }
         [Serializable] sealed class Report
         {
-            public string utc, status, allocationCounter;
+            public string utc, status, allocationCounter, campaign;
             public string scope="Native Unity custom model/stress checks and sampled obstacle phase diagnostics. No physical-device, balance, durable-profile or service certification.";
             public int checks, naturalBoards, naturalActions, pairCases, toolCases;
             public List<string> failures=new List<string>();
@@ -61,12 +61,18 @@ namespace HeartOfTheRain.Verification
             {
                 var ui=AssetDatabase.LoadAssetAtPath<GameplayUIAssets>("Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset");
                 Check(ui!=null&&ui.boards!=null&&ui.boards.levels.Length==50,"Live 50-level bindings");
+                string candidateRoot=Environment.GetEnvironmentVariable("HOTR_GAMEPLAY_AUDIT_LEVELS");
+                r.campaign=string.IsNullOrEmpty(candidateRoot)?"M48 live level bindings":Path.GetFullPath(candidateRoot);
                 long allocationControl=GC.GetAllocatedBytesForCurrentThread();var knownAllocation=new byte[4096];GC.KeepAlive(knownAllocation);
                 bool allocationSupported=GC.GetAllocatedBytesForCurrentThread()>allocationControl;
                 r.allocationCounter=allocationSupported?"AVAILABLE_WITH_POSITIVE_CONTROL":"UNAVAILABLE_POSITIVE_CONTROL_NOT_OBSERVED; no zero-allocation claim";
                 if(stress)for(int level=0;level<50;level++)
                 {
-                    var data=JsonUtility.FromJson<LevelData>(ui.boards.levels[level].text);
+                    string json=string.IsNullOrEmpty(candidateRoot)
+                        ?ui.boards.levels[level].text
+                        :File.ReadAllText(Path.Combine(candidateRoot,"C01_L"+(level+1).ToString("D3")+".json"));
+                    var data=JsonUtility.FromJson<LevelData>(json);
+                    if(!string.IsNullOrEmpty(candidateRoot))Check(data.columns==9&&data.rows>=9&&data.rows<=11,"L"+(level+1)+": candidate dimensions");
                     foreach(uint seed in new[]{(uint)data.tileSeed,(uint)(data.tileSeed+317),(uint)(data.tileSeed+7751)})
                     {
                         var board=new BoardModel(data,seed);var twin=new BoardModel(data,seed);r.naturalBoards++;
@@ -173,7 +179,10 @@ namespace HeartOfTheRain.Verification
             }
             catch(Exception ex){r.failures.Add(ex.ToString());}
             r.status=r.failures.Count==0?"PASS_NATIVE_GAMEPLAY_AUDIT_WITH_DIAGNOSTICS":"FAIL_NATIVE_GAMEPLAY_AUDIT";
-            string folder=Path.GetFullPath("../Verification/Evidence/GameplayAudit");Directory.CreateDirectory(folder);File.WriteAllText(Path.Combine(folder,stress?"Audit_Checks.json":"Obstacle_Checks.json"),JsonUtility.ToJson(r,true));
+            string output=Environment.GetEnvironmentVariable("HOTR_GAMEPLAY_AUDIT_REPORT");
+            if(string.IsNullOrEmpty(output))output=Path.GetFullPath(Path.Combine("../Verification/Evidence/GameplayAudit",stress?"Audit_Checks.json":"Obstacle_Checks.json"));
+            output=Path.GetFullPath(output);
+            Directory.CreateDirectory(Path.GetDirectoryName(output));File.WriteAllText(output,JsonUtility.ToJson(r,true));
             EditorApplication.Exit(r.failures.Count==0?0:1);
         }
     }

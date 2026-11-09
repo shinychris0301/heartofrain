@@ -55,8 +55,8 @@ namespace HeartOfTheRain.App.Advertising {
         static string Text(Dictionary<string,object> row,string key,int cap=64)=>SocialJson82.Text(row,key,cap);
         static bool Flag(Dictionary<string,object> row,string key)=>SocialJson82.Flag(row,key);
         static long Day(long now,int offset)=>(long)Math.Floor((now+offset)/86400d);
-        // Only the local zone offset is sent. Device wall-clock values never
-        // participate in a quota, cooldown or claim calculation.
+        // The local zone offset is retained for older server calendars. Device
+        // wall-clock values never authorize a reward claim.
         public static int LocalUtcOffsetSeconds(){
             try{int value=(int)DateTimeOffset.Now.Offset.TotalSeconds;return value>=-43200&&value<=50400&&value%900==0?value:0;}
             catch{return 0;}
@@ -76,8 +76,10 @@ namespace HeartOfTheRain.App.Advertising {
         static bool IsPending(string state)=>state=="Reserved"||state=="AwaitingVerification"||state=="CompletedReported"||state=="Verified";
         static int Policy(Dictionary<string,object> row){
             Need(Text(row,"placement")==Placement&&Code(Text(row,"configVersion")));
-            Number(row,"rewardCoins",400,400);Number(row,"dailyLimit",3,3);
-            int offset=Offset(row,"utcOffsetSeconds");Number(row,"cooldownSeconds",600,600);return offset;
+            Number(row,"rewardCoins",400,400);
+            long limit=Number(row,"dailyLimit",0,3),cooldown=Number(row,"cooldownSeconds",0,600);
+            Need((limit==0&&cooldown==0)||(limit==3&&cooldown==600));
+            return Offset(row,"utcOffsetSeconds");
         }
         static string Mode(Dictionary<string,object> row){
             string mode=Text(row,"completionMode");Need(mode==Trusted||mode==Reported);
@@ -136,9 +138,10 @@ namespace HeartOfTheRain.App.Advertising {
             bool enabled=Flag(row,"enabled"),available=Flag(row,"available");Need(Flag(row,"productionEnabled")==expectedProduction);
             string reason=Text(row,"reason",128);Need(Code(reason,128));
             long now=Number(row,"serverUtc",0,MaxTime),day=Number(row,"day",-1);Need(day==Day(now,offset));
-            long claimed=Number(row,"claimedToday",0,3),remaining=Number(row,"remainingToday",0,3);
-            Need(remaining==3-claimed);
-            long cooldown=Number(row,"cooldownRemainingSeconds",0,600);
+            long limit=Number(row,"dailyLimit",0,3);
+            long claimed=Number(row,"claimedToday",0,1000000000),remaining=Number(row,"remainingToday",0,3);
+            Need(remaining==(limit==0?0:limit-claimed));
+            long cooldown=Number(row,"cooldownRemainingSeconds",0,limit==0?0:600);
             Need(Number(row,"nextEligibleAt",now,MaxTime+600)==now+cooldown);
             long end=Number(row,"nextDayAt",now+1,MaxTime+86400);
             int nextOffset=row.ContainsKey("nextDayUtcOffsetSeconds")?Offset(row,"nextDayUtcOffsetSeconds"):offset;
@@ -152,7 +155,7 @@ namespace HeartOfTheRain.App.Advertising {
             }else Need(end==(day+1)*86400-nextOffset); // Legacy status/cached fixture.
             object active=SocialJson82.Field(row,"activeOpportunity");
             if(active!=null){var pending=SocialJson82.Object(active);Opportunity(pending,expectedPlayerId);Need(IsPending(Text(pending,"state",32)));}
-            if(available)Need(enabled&&active==null&&remaining>0&&cooldown==0&&reason==(mode==Reported?"ready_client_reported_capped":"ready")&&Text(row,"verificationMode")!="unavailable");
+            if(available)Need(enabled&&active==null&&(limit==0||remaining>0)&&cooldown==0&&reason==(mode==Reported?"ready_client_reported_capped":"ready")&&Text(row,"verificationMode")!="unavailable");
             if(active!=null)SocialJson82.Object(active)["claimedDay"]=-1L;
             var value=JsonUtility.FromJson<AdStatus85>(SocialJson82.Write(row));Need(value!=null);
             if(active==null)value.activeOpportunity=null;

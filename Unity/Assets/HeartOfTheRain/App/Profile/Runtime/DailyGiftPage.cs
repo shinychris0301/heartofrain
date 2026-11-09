@@ -4,10 +4,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using TMPro;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.PreLevel;
 using HeartOfTheRain.App.Localization;
 using HeartOfTheRain.App.ServerRewards;
+using HeartOfTheRain.Branding.Fonts;
 namespace HeartOfTheRain.App.Profile {
     [DisallowMultipleComponent] public sealed class DailyGiftPage:MonoBehaviour {
         HomePage home;PreLevelAssets assets;PlayerProfileHost profile;Canvas canvas;CanvasScaler scaler;RectTransform safe,content,panel,viewport;ScrollRect scroll;CanvasGroup fade;DailyGiftDesignAssets design;RawImage backdrop;Image shade;RenderTexture blurred;Sprite backdropSource;Coroutine motion,opening;int presentationEpoch;
@@ -129,12 +131,25 @@ namespace HeartOfTheRain.App.Profile {
                     if(e.id=="body")scroll.content=rt;
                     if(string.IsNullOrEmpty(e.action))continue;var hit=rt.gameObject.AddComponent<Image>();hit.color=Color.clear;var button=rt.gameObject.AddComponent<Button>();button.targetGraphic=hit;button.transition=Selectable.Transition.None;button.interactable=e.action!="disabled";string action=e.action;button.onClick.AddListener(()=>Request(action));var label=rt.gameObject.AddComponent<HomeControlLabel>();label.action=action;label.label=e.id=="close"?DailyGiftDesignText.T("close"):DailyGiftDesignText.T("claim");
                 }else if(e.kind=="text"){
-                    var t=rt.gameObject.AddComponent<Text>();bool title=e.id=="title"||e.id.Contains("label")||e.id.Contains("quantity")||e.id.Contains("heading");t.font=title?design.titleFont:design.bodyFont;t.text=e.text;t.fontSize=e.fontSize;ColorUtility.TryParseHtmlString(e.color,out var color);t.color=color;t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;t.supportRichText=false;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Truncate;
-                    if(e.id=="title"){t.fontSize=e.width<=250?22:24;if(GameLocale.Current!=4)t.fontSize=e.fontSize;t.lineSpacing=.9f;var shadow=t.gameObject.AddComponent<Shadow>();shadow.effectColor=new Color(0,.05f,.15f,.9f);shadow.effectDistance=new Vector2(0,-2);}
-                    while(t.preferredHeight>e.height+.1f&&t.fontSize>10)t.fontSize--;
+                    var roles=assets.home.fontRoles;
+                    ColorUtility.TryParseHtmlString(e.color,out var color);
+                    if(e.id=="title"&&roles&&roles.majorHeadingTmp){
+                        var heading=rt.gameObject.AddComponent<TextMeshProUGUI>();heading.font=roles.majorHeadingTmp;heading.text=e.text;heading.color=color;
+                        heading.fontSize=GameLocale.Current==4?(e.width<=250?22:24):e.fontSize;heading.fontSizeMax=heading.fontSize;heading.fontSizeMin=10;
+                        heading.enableAutoSizing=true;heading.alignment=TextAlignmentOptions.Center;OptionFFontRoles.SetNoWrap(heading);
+                        heading.overflowMode=TextOverflowModes.Ellipsis;heading.richText=false;heading.raycastTarget=false;
+                        OptionFFontRoles.ApplyPageHeader(heading,roles);
+                    }else{
+                        var t=rt.gameObject.AddComponent<Text>();bool prominent=e.id.Contains("label")||e.id.Contains("quantity")||e.id.Contains("heading");
+                        t.font=roles?roles.DailyGift(e.id):null;if(!t.font)t.font=prominent?design.titleFont:design.bodyFont;
+                        t.text=e.text;t.fontSize=e.fontSize;t.color=color;t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;t.supportRichText=false;
+                        t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Truncate;
+                        while(t.preferredHeight>e.height+.1f&&t.fontSize>10)t.fontSize--;
+                    }
                 }else if(e.kind=="dot"){var dot=rt.gameObject.AddComponent<DailyGiftGlow>();dot.solidCircle=true;ColorUtility.TryParseHtmlString(e.color,out var c);dot.color=c;dot.raycastTarget=false;
                 }else{var im=rt.gameObject.AddComponent<Image>();im.sprite=design.Find(e.asset);if(!im.sprite)throw new InvalidOperationException("Missing Daily Gift sprite: "+e.asset);im.raycastTarget=false;im.type=e.sliced?Image.Type.Sliced:Image.Type.Simple;im.preserveAspect=e.preserveAspect;im.pixelsPerUnitMultiplier=e.asset=="DG_Chrome"?3.891f:e.asset=="DG_Primary"?8.57f:e.sliced?6:1;im.color=Color.white;if(e.id=="chest")rt.localRotation=Quaternion.Euler(0,0,-4);}
             }
+            OutlinedUiText.ApplyActionLabels(nodes);
             scroll.vertical=scroll.content.rect.height>viewport.rect.height+.1f;scroll.verticalNormalizedPosition=1;
             nodes["claim"].GetComponent<HomeControlLabel>().label=nodes["claim-label"].GetComponent<Text>().text;
             foreach(string id in new[]{"close","claim"})if(nodes.TryGetValue(id,out var rt)){var graphics=new List<Graphic>();foreach(var g in rt.GetComponentsInChildren<Graphic>())if(g.transform!=rt)graphics.Add(g);rt.gameObject.AddComponent<PreLevelButtonFeedback>().Configure(graphics.ToArray(),home.State.reduceMotion);}

@@ -20,7 +20,7 @@ using HeartOfTheRain.App.Settings;
 namespace HeartOfTheRain.Verification {
     [InitializeOnLoad] public static class AccountR6Review {
         const string Key="HOTR.AccountR6";const BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
-        static string Output=>Path.GetFullPath("../Verification/Evidence/AccountR6");
+        static string Output=>Path.GetFullPath(Environment.GetEnvironmentVariable("HOTR_OPTION_F_SETTINGS_OUT")??"../Verification/Evidence/AccountR6");
         [Serializable] class Report {public string utc,status,error,scope="Native Unity Editor/Play Mode, isolated campaign/appearance/settings and explicit fake account service for linked/sync/callback cases. Camera-rendered UGUI; not Android, physical touch or real provider/cloud integration.";public int checks,layouts;public List<string> frames=new List<string>();}
         sealed class SettingsStore:ISettingsStore {public readonly Dictionary<string,int> values=new Dictionary<string,int>();public int Read(string k,int f)=>values.TryGetValue(k,out int v)?v:f;public void Write(string k,int v){values[k]=v;}public void Flush(){}}
         sealed class AccountFixture:IAccountService {public AccountStatus status=new AccountStatus{localSaved=true,online=true,playerId="native-fixture-id"};public Action<AccountLinkResult> done;public int links,reads;public AccountStatus Read(){reads++;return status.Copy();}public void Link(string provider,Action<AccountLinkResult> callback){links++;done=callback;}}
@@ -65,18 +65,40 @@ namespace HeartOfTheRain.Verification {
             source.status.online=true;source.status.canLink=true;settings.Request("save-progress");settings.AccountView.Request("Google");settings.AccountView.Request("Google");Check(source.links==1&&settings.AccountView.IsBusy,"Provider double tap blocked");var stale=source.done;settings.AccountView.Hide();settings.Request("save-progress");stale(AccountLinkResult.Failed);Check(settings.AccountView.ScreenKey=="save"&&!settings.AccountView.IsBusy,"Late callback cannot replace reopened modal");settings.AccountView.Request("Google");source.done(AccountLinkResult.Cancelled);Check(settings.AccountView.ScreenKey=="save"&&!settings.AccountView.IsBusy,"Cancellation returns quietly");settings.AccountView.Request("Google");source.done(AccountLinkResult.Failed);Check(settings.AccountView.ScreenKey=="error","Provider failure shows safe error");settings.AccountView.Hide();
             Check(campaign==JsonUtility.ToJson(home.GetComponent<PlayerProfileHost>().Service.Read())&&look==JsonUtility.ToJson(home.GetComponent<ProfilePage>().Snapshot),"Account navigation never mutates campaign/economy/appearance");
             settings.Hide();home.NavigationRequested.Invoke("profile");Check(home.GetComponent<ProfilePage>().IsVisible,"Home avatar still opens Profile");home.GetComponent<ProfilePage>().Hide();
-            foreach(string key in new[]{"inventory","language","help","follow"}){settings.Show();settings.Request(key);Check(settings.ReviewSession.Page==key,"Existing Settings route retained: "+key);settings.Request("back");settings.Hide();}
+            foreach(string key in new[]{"inventory","language","help","follow"}){settings.Show();settings.Request(key);Check(settings.ReviewSession.Page==key,"Existing Settings route retained: "+key);SettingsTypography();settings.Request("back");settings.Hide();}
             settings.AccountService=new LocalAccountService(home);var real=settings.AccountService.Read();Check(real.playerId==before.playerId&&!real.linked&&real.localSaved&&!real.canLink,"Default service reports verified local identity only");
         }
         static void LayoutChecks(){
             var accountCanvas=Field<Canvas>(settings.AccountView,"canvas");var pointer=new PointerEventData(EventSystem.current){position=new Vector2(Screen.width*.5f,Screen.height*.5f)};var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(pointer,hits);Check(hits.Count>0&&hits[0].gameObject.transform.IsChildOf(accountCanvas.transform),"Foremost native raycast belongs to account modal: "+string.Join(",",hits.Select(h=>h.gameObject.name+"/"+h.depth)));
+            var roles=settings.assets.Home.fontRoles;Check(roles!=null,"Option F role asset is assigned to the account modal");
+            foreach(var label in accountCanvas.GetComponentsInChildren<Text>()){
+                var expected=roles.Account(label.name);bool supported=label.text.All(c=>char.IsControl(c)||expected.HasCharacter(c));
+                if(supported)Check(label.font==expected,"Account font role mismatch: "+label.name);
+                Check(!label.supportRichText&&!label.raycastTarget,"Account text captures input or parses markup: "+label.name);
+            }
             Check(Field<ScrollRect>(settings.AccountView,"scroll").verticalScrollbar.handleRect.rect.width<=4,"Scrollbar thumb remains narrow");
             var frame=AppSettingsLayout.Build(Screen.width/home.CurrentUIScale,Screen.height/home.CurrentUIScale,settings.ReviewSession);var entry=frame.content.elements.Single(e=>e.id=="save-progress");var inventory=frame.content.elements.Single(e=>e.id=="inventory");Check(entry.height==60&&entry.y+60<inventory.y,"Save entry precedes Inventory without overlap");
             foreach(var t in Field<Canvas>(settings.AccountView,"canvas").GetComponentsInChildren<Text>()){if(t.name=="Account title")Check(t.cachedTextGenerator.characterCountVisible>=t.text.Count(c=>!char.IsWhiteSpace(c)),"Rendered characters retained "+t.name+": "+t.cachedTextGenerator.characterCountVisible+" / "+t.text.Length);Check(t.fontSize>=12,"Readable account copy "+t.name);Check(t.preferredHeight<=t.rectTransform.rect.height+2,"Account text fits "+t.name+" font="+t.fontSize+" preferred="+t.preferredHeight+" rect="+t.rectTransform.rect.height);}
             var corners=new Vector3[4];var close=Field<Canvas>(settings.AccountView,"canvas").GetComponentsInChildren<Button>().Single(b=>b.name=="Account close");close.GetComponent<RectTransform>().GetWorldCorners(corners);Check(corners.All(v=>Screen.safeArea.Contains(new Vector2(v.x,v.y))),"Close stays inside safe area");
             Check(!Field<RectTransform>(settings.AccountView,"panel").GetComponent<RectMask2D>()&&!Field<RectTransform>(settings.AccountView,"header").GetComponent<RectMask2D>(),"Header/artwork are outside body clip");report.layouts++;
         }
-        static void Capture(string file){typeof(HomeLevelButtonReview).GetMethod("Capture",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{home,Path.Combine(Output,file)});report.frames.Add(file);}
+        static void SettingsTypography(){
+            var roles=settings.assets.Home.fontRoles;Check(roles!=null,"Option F role asset is assigned to Settings");
+            if(settings.ReviewSession.Page=="main"){
+                var compact=AppSettingsLayout.Build(320,480,settings.ReviewSession).chrome.elements;
+                var terms=compact.Single(e=>e.id=="terms-label");var privacy=compact.Single(e=>e.id=="privacy-label");
+                Check(privacy.x-terms.x-terms.width>=8,"Compact legal links touch or overlap");
+            }
+            foreach(var label in Field<Canvas>(settings,"canvas").GetComponentsInChildren<Text>()){
+                var expected=roles.Settings(label.name);bool supported=label.text.All(c=>char.IsControl(c)||expected.HasCharacter(c));
+                if(supported)Check(label.font==expected,"Settings font role mismatch: "+label.name);
+                Check(!label.supportRichText&&!label.raycastTarget,"Settings text captures input or parses markup: "+label.name);
+                if(label.name=="page-title"||label.name=="return-label"||label.name=="save-progress-label")
+                    Check(label.preferredWidth<=label.rectTransform.rect.width+2&&label.preferredHeight<=label.rectTransform.rect.height+2&&label.fontSize>=10,
+                        "Settings action/title does not fit: "+label.name+" / "+label.text);
+            }
+        }
+        static void Capture(string file){Directory.CreateDirectory(Output);typeof(HomeLevelButtonReview).GetMethod("Capture",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{home,Path.Combine(Output,file)});report.frames.Add(file);}
         static void Tick(){try{
             if(EditorApplication.timeSinceStartup-began>240)throw new TimeoutException("Account native review timeout");if(!string.IsNullOrEmpty(report.error))throw new Exception(report.error);
             if(!EditorApplication.isPlaying||EditorApplication.isCompiling||EditorApplication.isUpdating||EditorApplication.timeSinceStartup<next)return;
@@ -87,7 +109,7 @@ namespace HeartOfTheRain.Verification {
                 LayoutChecks();Capture(index==33?"Offline.png":"Linked_"+source.status.sync+".png");settings.AccountView.Hide();settings.Hide();phase=0;index++;if(index==34){Finish(0);return;}next=EditorApplication.timeSinceStartup+.1;return;
             }
             int dim=index/5,lang=index%5;if(Screen.width!=Sizes[dim].x||Screen.height!=Sizes[dim].y)return;preferences.Write(GameLocale.PreferenceKey,lang);GameLocale.Select(lang);
-            if(phase==0){settings.Show();var scroll=Field<ScrollRect>(settings,"scroll");scroll.verticalNormalizedPosition=1;Capture($"Settings_{GameLocale.Codes[lang]}_{Screen.width}x{Screen.height}.png");settings.Request("save-progress");phase=1;next=EditorApplication.timeSinceStartup+.15;return;}
+            if(phase==0){settings.Show();SettingsTypography();var scroll=Field<ScrollRect>(settings,"scroll");scroll.verticalNormalizedPosition=1;Capture($"Settings_{GameLocale.Codes[lang]}_{Screen.width}x{Screen.height}.png");settings.Request("save-progress");phase=1;next=EditorApplication.timeSinceStartup+.15;return;}
             LayoutChecks();Capture($"Guest_{GameLocale.Codes[lang]}_{Screen.width}x{Screen.height}.png");
             if(dim==1&&lang==0){var sc=Field<ScrollRect>(settings.AccountView,"scroll");var foot=Field<RectTransform>(settings.AccountView,"footer");var position=foot.position;sc.verticalNormalizedPosition=0;Canvas.ForceUpdateCanvases();Check(sc.content.rect.height>sc.viewport.rect.height&&sc.verticalNormalizedPosition<.01f,"Compact account content scrolls to bottom");Check(foot.position==position,"Footer remains fixed while body scrolls");Capture("Compact_Scrolled.png");}
             settings.AccountView.Hide();settings.Hide();phase=0;index++;

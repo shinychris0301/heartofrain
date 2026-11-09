@@ -28,14 +28,22 @@ class VkConfiguration:
     enabled: bool = False
     client_id: str = ''
     redirect_uri: str = ''
+    mode: str = 'web'
 
     def __post_init__(self):
         if type(self.enabled) is not bool:
             raise ValueError('Invalid VK configuration')
+        if self.mode not in ('web', 'android'):
+            raise ValueError('Invalid VK authorization mode')
         if self.enabled:
+            if not re.fullmatch(r'[1-9][0-9]{0,19}', self.client_id):
+                raise ValueError('Explicit VK client ID required')
+            if self.mode == 'android':
+                if self.redirect_uri:
+                    raise ValueError('Android VK ID cannot use the web callback')
+                return
             parsed = urlsplit(self.redirect_uri)
-            if (not re.fullmatch(r'[1-9][0-9]{0,19}', self.client_id)
-                    or parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password
+            if (parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password
                     or parsed.port not in (None, 443) or parsed.query or parsed.fragment
                     or parsed.path != '/v1/identity/vk/callback'
                     or parsed.hostname.lower() in ('localhost', '127.0.0.1', '::1')
@@ -44,7 +52,15 @@ class VkConfiguration:
 
     @property
     def fingerprint(self):
-        return hashlib.sha256((self.client_id + '\n' + self.redirect_uri).encode()).hexdigest()
+        # Preserve existing Web flow fingerprints during a staged migration.
+        prefix = '' if self.mode == 'web' else 'android\n'
+        return hashlib.sha256((prefix + self.client_id + '\n' + self.redirect_uri).encode()).hexdigest()
+
+    @property
+    def exchange_redirect(self):
+        # VK's Android SDK 2.7.3 builds this URI from its manifest placeholders.
+        # It is not the game's HTTPS OAuth callback.
+        return f'vk{self.client_id}://vk.ru/blank.html' if self.mode == 'android' else self.redirect_uri
 
 
 class VkProvider:
@@ -55,6 +71,8 @@ class VkProvider:
         self.monotonic = monotonic or time.monotonic
 
     def authorize_url(self, state, verifier):
+        if self.configuration.mode != 'web':
+            raise ValueError('Android VK ID authorization must use the native SDK')
         import base64
         challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode('ascii')).digest()).decode().rstrip('=')
         return VK_ORIGIN + '/authorize?' + urlencode({
@@ -63,6 +81,11 @@ class VkProvider:
             'code_challenge': challenge, 'code_challenge_method': 's256', 'scope': '',
             'prompt': 'login',
         })
+
+    @staticmethod
+    def challenge(verifier):
+        import base64
+        return base64.urlsafe_b64encode(hashlib.sha256(verifier.encode('ascii')).digest()).decode().rstrip('=')
 
     def _remaining(self, deadline):
         remaining = deadline - self.monotonic()
@@ -110,11 +133,14 @@ class VkProvider:
         # hold a backend worker indefinitely. The shared monotonic checks also
         # guard each delivered chunk and the transition to user_info.
         async with asyncio.timeout(EXCHANGE_SECONDS), httpx.AsyncClient(timeout=httpx.Timeout(10, connect=5), follow_redirects=False, transport=self.transport, trust_env=False) as client:
-            token = await self._post(client, '/oauth2/auth', {
+            # Match VK ID's Web SDK: exchange context in the URL query,
+            # authorization code alone in the form body.
+            exchange = '/oauth2/auth?' + urlencode({
                 'grant_type': 'authorization_code', 'client_id': self.configuration.client_id,
-                'redirect_uri': self.configuration.redirect_uri, 'code_verifier': verifier,
-                'device_id': device_id, 'state': state, 'code': code,
-            }, deadline)
+                'redirect_uri': self.configuration.exchange_redirect, 'code_verifier': verifier,
+                'device_id': device_id, 'state': state,
+            })
+            token = await self._post(client, exchange, {'code': code}, deadline)
             import hmac
             access = token.get('access_token')
             subject = token.get('user_id')
