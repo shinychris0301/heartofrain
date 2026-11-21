@@ -44,6 +44,8 @@ namespace HeartOfTheRain.App.PreLevel.Editor
             t.sRGBTexture=true;t.mipmapEnabled=false;t.alphaIsTransparency=true;t.textureCompression=TextureImporterCompression.Uncompressed;t.crunchedCompression=false;
             t.npotScale=TextureImporterNPOTScale.None;t.maxTextureSize=2048;t.filterMode=FilterMode.Bilinear;t.wrapMode=TextureWrapMode.Clamp;
             foreach(string name in new[]{"Android","iPhone","Standalone"}){var p=t.GetPlatformTextureSettings(name);p.overridden=false;t.SetPlatformTextureSettings(p);}
+            // Owner-approved Android ASTC for the textures listed in AndroidArtCompression.json (review 291 step 4).
+            HeartOfTheRain.App.UIClarity.AndroidArtCompression.Apply(t,assetPath);
         }
     }
     [CustomEditor(typeof(HomeLevelFlow))]

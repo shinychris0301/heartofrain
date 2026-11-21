@@ -9,6 +9,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
+using HeartOfTheRain.App.Advertising;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.FirstStart;
 using HeartOfTheRain.App.PreLevel;
@@ -34,6 +35,15 @@ namespace HeartOfTheRain.Verification {
  public sealed class NoMovesReviewProbe:MonoBehaviour {
   [Serializable] public sealed class Report {public string status="RUNNING",utc,error,scope="Native Editor live connected GameplayScreen, isolated memory profile, synthetic one-move budget, modal/shop/continue/restart/confirmed-loss routing and native camera+UGUI composites. Timed card rendering uses an explicit simulated foreground in the offscreen Editor. Not owner save, physical input, IAP or device certification.";public int checks,layouts;public List<string> frames=new List<string>(),flow=new List<string>();}
   public Action<int> SetSize,Finished;Report report;HomePage home;HomeLevelFlow flow;PlayerProfileHost host;GameplayScreen game;NoMovesController controller;double deadline;int oldLocale;
+  sealed class ScriptedRewardedAd:IRewardedAdsProvider85 {
+   public bool Installed=>true;
+   public Action<bool,string> Loaded;
+   public Action<RewardedSignal85> Signal;
+   public bool Disposed;
+   public void Load(Action<bool,string> complete){Loaded=complete;}
+   public void Show(Action<RewardedSignal85> signal){Signal=signal;}
+   public void Dispose(){Disposed=true;}
+  }
   // Exact approved copy, independently checked against the rendered R3 labels;
   // glyph-presence checks alone cannot catch literal question-mark corruption.
   static readonly string[] ExpectedLoading={"Loading offer...","Cargando oferta...","Chargement de l\u2019offre...","Angebot wird geladen...","\u0417\u0430\u0433\u0440\u0443\u0437\u043a\u0430 \u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u0438\u044f..."};
@@ -51,7 +61,18 @@ namespace HeartOfTheRain.Verification {
   void Swap(){var p=game.Model.LegalSwaps().First();typeof(GameplayScreen).GetMethod("PlayerSwap",Private).Invoke(game,new object[]{p[0].x,p[0].y,p[1].x,p[1].y});}
   IEnumerator Run(){
    SetSize(0);yield return null;var first=UnityEngine.Object.FindFirstObjectByType<FirstStartPage>();while(!first||!first.Initialized){first=UnityEngine.Object.FindFirstObjectByType<FirstStartPage>();yield return null;}
-   first.Request("skip");first.Request("skip");home=UnityEngine.Object.FindFirstObjectByType<HomePage>();flow=home.GetComponent<HomeLevelFlow>();host=home.GetComponent<PlayerProfileHost>();flow.Open(1);home.GetComponent<PreLevelModal>().Requested("play");yield return WaitReady();
+   first.Request("skip");first.Request("skip");home=UnityEngine.Object.FindFirstObjectByType<HomePage>();flow=home.GetComponent<HomeLevelFlow>();host=home.GetComponent<PlayerProfileHost>();
+   var appearance=home.GetComponent<ProfilePage>();appearance.Show();
+   appearance.GetComponentsInChildren<Button>().Single(button=>button.name=="Choice Dariya").onClick.Invoke();
+   appearance.Hide();
+   var chosenAvatar=home.PlayerAvatar;
+   Check(chosenAvatar&&appearance.Snapshot.avatarId=="Dariya","Daria uses the saved appearance ID");
+   flow.Open(1);home.GetComponent<PreLevelModal>().Requested("play");yield return WaitReady();
+   bool rewardedReview=Environment.GetEnvironmentVariable("HOTR_NO_MOVES_REWARDED_REVIEW")=="1";
+   var ads=new List<ScriptedRewardedAd>();
+   if(rewardedReview)game.GetComponent<NoMovesController>().VerificationRewardedProviderFactory=()=>{
+    var ad=new ScriptedRewardedAd();ads.Add(ad);return ad;
+   };
    host.Service.Change(p=>{p.coins=1600;return true;});host.Refresh();BudgetOne();Swap();while(game.Busy)yield return null;controller=game.GetComponent<NoMovesController>();while(!controller.Active)yield return null;
    Check(controller.Page.Screen=="notice"&&controller.Page.Visible,"The zero-move turn shows one out-of-moves notice first");
    var noticeBand=controller.Page.Nodes["Notice band"].GetComponent<Image>();
@@ -68,6 +89,25 @@ namespace HeartOfTheRain.Verification {
    }
    Check(game.Model.Status=="Out of moves"&&!game.GetComponent<GameplayHUD>().LossPending,"Zero-move turn is intercepted before old loss settlement");Check(controller.Page.Screen=="offer"&&host.Service.Read().lives==5,"The notice transitions to the Continue offer without a life debit");Check(firstOverlay==null||firstOverlay==controller.Page.R3,"Resolved offer reuses the same loading prefab");Check(!Field<Canvas>(controller.Page,"canvas").gameObject.activeSelf,"Continue does not draw the notice canvas underneath its panel");
    string attempt=Field<string>(flow,"attemptId");var beforeBoard=game.Model;string checkpoint=JsonUtility.ToJson(beforeBoard.Checkpoint());Check(host.Service.Read().attempts.Last().state=="Started","Attempt remains started");Capture("Connected_Offer_EN.png");
+   if(rewardedReview){
+    report.scope="Native Unity gameplay and Out of Moves UI with a transient profile and scripted rewarded-ad provider. No real ad request or device check.";
+    yield return ReviewRewardedContinue(ads,attempt,checkpoint);
+    Finish(null);yield break;
+   }
+   if(Environment.GetEnvironmentVariable("HOTR_MUROM_AVATAR_RESTORE_ONLY")=="1"){
+    report.scope="Native Unity reconstruction of an exhausted attempt with a selected Daria avatar and an in-memory profile.";
+    Set(flow,"gameplay",null);game.gameObject.SetActive(false);Destroy(game.gameObject);
+    host.Service.RecoverInterrupted();
+    var restoreAttempt=(IEnumerator)typeof(HomeLevelFlow).GetMethod("RestoreContinueAttempt",Private).Invoke(flow,null);
+    flow.StartCoroutine(restoreAttempt);yield return null;
+    while(!(game=UnityEngine.Object.FindFirstObjectByType<GameplayScreen>())||!game.Ready)yield return null;
+    while(!(controller=game.GetComponent<NoMovesController>())||controller.Page.Screen!="offer")yield return null;
+    Check(JsonUtility.ToJson(game.Model.Checkpoint())==checkpoint,"Restoration preserves the exact board checkpoint");
+    Check(game.GetComponent<GameplayHUD>().GetComponentsInChildren<Image>().Single(image=>image.name=="Player avatar").sprite==chosenAvatar,
+     "A restored game renders the selected Daria portrait");
+    report.flow.Add("Daria remains selected after the gameplay screen is restored");
+    Finish(null);yield break;
+   }
    if(Environment.GetEnvironmentVariable("HOTR_NO_MOVES_NOTICE_ONLY")=="1"){
     report.scope="Native Editor connected GameplayScreen, one-move exhaustion, original single-band notice, safe-area layout, input blocking, minimum display duration and transition to one Continue offer. No purchase or Android claim.";
     report.flow.Add("Live zero-move turn / single-band notice / one Continue offer / no life loss");Finish(null);yield break;
@@ -132,6 +172,8 @@ namespace HeartOfTheRain.Verification {
    // repository is intentionally memory-only; disk crashes are covered separately.
    string continued=JsonUtility.ToJson(game.Model.Checkpoint());Set(flow,"gameplay",null);game.gameObject.SetActive(false);Destroy(game.gameObject);host.Service.RecoverInterrupted();var restore=(IEnumerator)typeof(HomeLevelFlow).GetMethod("RestoreContinueAttempt",Private).Invoke(flow,null);flow.StartCoroutine(restore);yield return null;
    while(!(game=UnityEngine.Object.FindFirstObjectByType<GameplayScreen>())||!game.Ready)yield return null;controller=game.GetComponent<NoMovesController>();while(!controller||controller.Active||game.ReviewInputBlocked){controller=game.GetComponent<NoMovesController>();yield return null;}
+   Check(game.GetComponent<GameplayHUD>().GetComponentsInChildren<Image>().Single(image=>image.name=="Player avatar").sprite==chosenAvatar,
+    "Restored gameplay uses the current Daria portrait");
    Check(!home.PresentationVisible,"Home remains hidden after paid restoration");Check(JsonUtility.ToJson(game.Model.Checkpoint())==continued&&host.Service.Read().coins==1100&&host.Service.Read().lives==5,"Reopening restores committed unused moves and exact RNG");report.flow.Add("Live board reconstruction / pending paid checkpoint reconciliation");
    var firstReceipt=host.Service.Read().attempts.Last().continuation.receipts.Last(r=>r.outcome=="Applied");
    for(int purchase=2;purchase<=3;purchase++){
@@ -153,6 +195,86 @@ namespace HeartOfTheRain.Verification {
    // A natural one-move model fixture proves win priority without changing a level asset.
    var win=WinningFixture();var wb=new BoardModel(win);var won=wb.Swap(1,1,1,0);Check(won.accepted&&wb.Moves==0&&wb.Status=="Won","Final-move clear wins before out-of-moves offer");
    Finish(null);
+  }
+  Button WatchAdButton()=>controller.Page.Nodes["Watch ad"].GetComponent<Button>();
+  IEnumerator WaitFor(Func<bool> ready,string description){
+   float until=Time.realtimeSinceStartup+10;
+   while(!ready()&&Time.realtimeSinceStartup<until)yield return null;
+   Check(ready(),description);
+  }
+  void CheckNoAdReward(string attempt,string checkpoint,int coins,int lives){
+   var saved=host.Service.Read();
+   Check(game.Model.Moves==0&&game.Model.Status=="Out of moves"&&game.ReviewInputBlocked&&
+    JsonUtility.ToJson(game.Model.Checkpoint())==checkpoint,"An unearned ad leaves the paused board unchanged");
+   Check(saved.coins==coins&&saved.lives==lives&&saved.attempts.Single(a=>a.id==attempt).continuation.receipts.Count==0,
+    "An unearned ad changes neither the wallet nor the attempt ledger");
+  }
+  IEnumerator ReviewRewardedContinue(List<ScriptedRewardedAd> ads,string attempt,string checkpoint){
+   var profile=host.Service.Read();int coins=profile.coins,lives=profile.lives;
+   var exhausted=game.Model;
+   Check(!ads.Any(a=>a.Loaded!=null),"Opening Out of Moves does not load an ad");
+   Check(WatchAdButton().IsInteractable()&&controller.Page.R3.PlayButton.IsInteractable(),"The offer presents both the ad and coin options");
+   int language=GameLocale.Current;
+   GameLocale.Select(4);yield return null;yield return null;
+   Capture("Rewarded_Offer_RU.png");
+   var videoIcon=WatchAdButton().transform.Find("Video icon").GetComponent<Image>();
+   var videoMesh=videoIcon.canvasRenderer.GetMesh();
+   Check(videoMesh&&videoMesh.vertexCount>4,"The filled clapperboard renders on the live ad button");
+   GameLocale.Select(language);yield return null;yield return null;
+
+   WatchAdButton().onClick.Invoke();
+   yield return WaitFor(()=>ads.Any(a=>a.Loaded!=null),"The Watch Ad button starts provider loading");
+   var loadFailure=ads.Last(a=>a.Loaded!=null);
+   Check(!WatchAdButton().IsInteractable()&&!controller.Page.R3.PlayButton.IsInteractable(),"Ad loading locks competing actions");
+   loadFailure.Loaded(false,"fixture_no_fill");
+   yield return WaitFor(()=>loadFailure.Disposed&&WatchAdButton().IsInteractable(),"No fill returns to both continue choices");
+   CheckNoAdReward(attempt,checkpoint,coins,lives);
+
+   WatchAdButton().onClick.Invoke();
+   yield return WaitFor(()=>ads.Any(a=>a!=loadFailure&&a.Loaded!=null),"The offer remains usable after no fill");
+   var skipped=ads.Last(a=>a!=loadFailure&&a.Loaded!=null);
+   skipped.Loaded(true,null);
+   yield return WaitFor(()=>skipped.Signal!=null,"A loaded ad reaches provider presentation");
+   skipped.Signal(RewardedSignal85.Shown);
+   skipped.Signal(RewardedSignal85.Closed);
+   yield return WaitFor(()=>skipped.Disposed&&WatchAdButton().IsInteractable(),"Closing a skipped ad returns to the offer");
+   skipped.Signal(RewardedSignal85.CompletedInfoOnly);
+   yield return null;
+   CheckNoAdReward(attempt,checkpoint,coins,lives);
+
+   WatchAdButton().onClick.Invoke();
+   yield return WaitFor(()=>ads.Any(a=>a!=loadFailure&&a!=skipped&&a.Loaded!=null),"The offer remains usable after a skipped ad");
+   var completed=ads.Last(a=>a!=loadFailure&&a!=skipped&&a.Loaded!=null);
+   completed.Loaded(true,null);
+   yield return WaitFor(()=>completed.Signal!=null,"The successful ad reaches provider presentation");
+   completed.Signal(RewardedSignal85.Shown);
+   CheckNoAdReward(attempt,checkpoint,coins,lives);
+   completed.Signal(RewardedSignal85.CompletedInfoOnly);
+   completed.Signal(RewardedSignal85.CompletedInfoOnly);
+   completed.Signal(RewardedSignal85.Closed);
+   yield return WaitFor(()=>completed.Disposed&&!controller.Active&&!game.ReviewInputBlocked,"Completing the ad dismisses Continue and resumes gameplay");
+   completed.Signal(RewardedSignal85.CompletedInfoOnly);
+   yield return null;
+   var saved=host.Service.Read();var journal=saved.attempts.Single(a=>a.id==attempt).continuation;
+   Check(ReferenceEquals(game.Model,exhausted)&&game.Model.Moves==5&&game.Model.Status=="Playing"&&!game.Paused,
+    "A completed ad adds five moves to the same board");
+   Check(saved.coins==coins&&saved.lives==lives&&journal.count==1&&journal.receipts.Count==1,
+    "The completed and repeated callbacks commit exactly one transaction without spending coins or a life");
+   var receipt=journal.receipts.Single();
+   Check(receipt.rewarded&&receipt.cost==0&&receipt.movesAfter==5&&receipt.beforeHash==ProfileJson.Hash(checkpoint)&&
+    receipt.afterCheckpoint==JsonUtility.ToJson(game.Model.Checkpoint()),"The durable ad receipt binds both board checkpoints");
+   Capture("Rewarded_Resumed.png");
+
+   Set(flow,"gameplay",null);game.gameObject.SetActive(false);Destroy(game.gameObject);
+   host.Service.RecoverInterrupted();
+   var restore=(IEnumerator)typeof(HomeLevelFlow).GetMethod("RestoreContinueAttempt",Private).Invoke(flow,null);
+   flow.StartCoroutine(restore);yield return null;
+   yield return WaitReady();
+   saved=host.Service.Read();
+   Check(JsonUtility.ToJson(game.Model.Checkpoint())==receipt.afterCheckpoint&&game.Model.Moves==5&&
+    saved.coins==coins&&saved.lives==lives&&saved.attempts.Single(a=>a.id==attempt).continuation.receipts.Count==1,
+    "Reloading an unused ad continuation restores the exact checkpoint and original wallet");
+   report.flow.Add("Normal move exhaustion, ad no-fill, skipped ad, late and duplicate callbacks, exact five-move grant, and restoration");
   }
   void InspectText(GameObject content=null){var texts=content?content.GetComponentsInChildren<Text>():controller.Page.GetComponentsInChildren<Text>();foreach(var t in texts){
     if(!t.isActiveAndEnabled||string.IsNullOrWhiteSpace(t.text))continue;var r=t.rectTransform.rect;var g=new TextGenerator();var settings=t.GetGenerationSettings(r.size);settings.resizeTextForBestFit=false;settings.fontSize=t.resizeTextForBestFit?t.resizeTextMinSize:t.fontSize;settings.verticalOverflow=VerticalWrapMode.Overflow;

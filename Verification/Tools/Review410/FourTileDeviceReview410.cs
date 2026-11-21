@@ -1,0 +1,55 @@
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using HeartOfTheRain.M46;
+using HeartOfTheRain.M47;
+using UnityEngine;
+namespace HeartOfTheRain.Verification {
+    public sealed class FourTileDeviceReview410:MonoBehaviour {
+        public GameplayUIAssets uiAssets;public TextAsset checkedRoutes;
+        [Serializable] public sealed class Move {public string kind;public int ax,ay,bx,by;}
+        [Serializable] public sealed class Route {public int level,seed;public Move[] actions;}
+        [Serializable] public sealed class Routes {public Route[] levels;}
+        [Serializable] public sealed class ActionRow {public int action,moves,unpainted,covered,newlyCovered;public string input;}
+        [Serializable] public sealed class Report {
+            public string status="INITIALIZING",device,unity,mode,error="",scope="Level 5 only; real GameplayScreen, no main profile/economy/server. Auto checks a separate Android OS square swipe and seeker tap, explicitly resets, then plays a native-checked handler route at normal speed. Manual mode has no automatic moves or timeout.";
+            public int errors,exceptions,frames,forbiddenDraws,invalidFloorFrames,floorMismatchFrames,hudMismatchFrames,firstFromX,firstFromY,firstToX,firstToY,seekerTapX,seekerTapY,firstPower;public bool finalWon;public ActionRow referenceFirst,referenceSecond;public List<ActionRow> actions=new List<ActionRow>();public List<string> screenshots=new List<string>();
+        }
+        const BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+        static readonly MethodInfo Tap=typeof(GameplayScreen).GetMethod("PlayerTap",Private),Swap=typeof(GameplayScreen).GetMethod("PlayerSwap",Private),Position=typeof(GameplayScreen).GetMethod("Position",Private);
+        GameplayScreen game;Report report;bool manual,opening,referenceCase;int beforeCovered=1;
+        string FileAt(string name)=>Path.Combine(Application.persistentDataPath,name);
+        void Save()=>File.WriteAllText(FileAt(manual?"Review410_Manual.json":"Review410_Device.json"),JsonUtility.ToJson(report,true));
+        void OnEnable()=>Application.logMessageReceived+=Log;void OnDisable()=>Application.logMessageReceived-=Log;
+        void Log(string message,string stack,LogType kind){if(report==null)return;if(kind==LogType.Exception)report.exceptions++;else if(kind==LogType.Error||kind==LogType.Assert)report.errors++;else return;if(report.error.Length==0)report.error=kind+": "+message;report.status="FAIL_LEVEL5_DEVICE410";Save();}
+        void Need(bool yes,string why){if(!yes&&report.error.Length==0)report.error=why;}
+        void Shot(string name){if(manual)return;ScreenCapture.CaptureScreenshot(name);if(!report.screenshots.Contains(name))report.screenshots.Add(name);Save();}
+        void Accepted(TurnResult turn){var row=new ActionRow{action=referenceCase?(report.referenceFirst==null?1:2):report.actions.Count+1,moves=game.Model.Moves,unpainted=game.Model.Goals["floor"],covered=game.Model.CoveredFloor.Count,newlyCovered=game.Model.CoveredFloor.Count-beforeCovered,input=referenceCase?"Android OS touch":manual?"Manual user input":"GameplayScreen checked handler"};beforeCovered=game.Model.CoveredFloor.Count;
+            foreach(var phase in turn.steps){Need(phase.after.coveredFloorCells.Length>=phase.before.coveredFloorCells.Length,"Covered floor regressed");Need(phase.after.goals.Single(g=>g.family=="floor").count==59-phase.after.coveredFloorCells.Length,"Floor/goal count mismatch");Need(phase.after.pieces.All(p=>game.Model.Inside(p.x,p.y)),"Piece outside active mask");}game.Model.Validate();
+            if(referenceCase){if(report.referenceFirst==null){report.referenceFirst=row;report.firstPower=game.Model.At(4,4)?.power??-1;}else report.referenceSecond=row;}else report.actions.Add(row);Save();
+        }
+        IEnumerator Ready(bool input=true){float end=Time.realtimeSinceStartup+100;bool Busy()=>game==null||game.Model==null||!game.InitializationComplete||game.Busy||input&&!game.ReviewInputBlocked&&game.Model.Status=="Playing"&&!game.CanAct;while(report.error.Length==0&&Busy()&&Time.realtimeSinceStartup<end)yield return null;Need(!Busy(),"Level 5 readiness timeout");}
+        IEnumerator Open(int seed){opening=true;if(game!=null){Destroy(game.gameObject);game=null;yield return null;yield return null;}beforeCovered=1;
+            game=new GameObject("Level 5 floor and seeker review").AddComponent<GameplayScreen>();game.enabled=false;game.uiAssets=uiAssets;game.initialLevel=5;game.initialSeed=(uint)seed;game.showLevelIntro=false;game.HintsEnabled=manual;game.DeferTerminalPresentation=true;game.ReviewInputBlocked=true;game.playbackSpeed=1;game.ModelTurnAccepted+=Accepted;game.enabled=true;yield return Ready(false);
+            if(report.error.Length>0){opening=false;yield break;}Need(game.CurrentLevel==5&&game.Model.Active.Count==59&&game.Model.Level.floorTransportVersion==1,"Only current Level 5 may run");yield return new WaitForEndOfFrame();HeartOfTheRain.App.Launch.StartupMilestones99.SubmitLogoFrame();yield return null;game.ReviewInputBlocked=false;yield return Ready();yield return new WaitForEndOfFrame();opening=false;
+        }
+        void LateUpdate(){if(game==null||!game.InitializationComplete||report==null||report.error.Length>0)return;report.frames++;var view=(BoardPresentation)typeof(GameplayScreen).GetField("presentation",Private).GetValue(game);var step=(BoardStep)typeof(GameplayScreen).GetField("current",Private).GetValue(game);var idle=(BoardSnapshot)typeof(GameplayScreen).GetField("idle",Private).GetValue(game);float clock=(float)typeof(GameplayScreen).GetField("clock",Private).GetValue(game),start=(float)typeof(GameplayScreen).GetField("started",Private).GetValue(game);report.forbiddenDraws+=view.Sample(step,idle,clock,start).Count(d=>d.key=="tile0"||d.key=="tile3");if(game.Model.CoveredFloor.Any(k=>!game.Model.Active.Contains(k)))report.invalidFloorFrames++;
+            if(step?.floorChanges==null||step.floorChanges.Count==0)return;var expected=new HashSet<int>((step.before.coveredFloorCells??Array.Empty<Cell>()).Select(c=>game.Model.Key(c.x,c.y)));foreach(var c in step.floorChanges)if(c.time<=clock-start+.00001f)expected.Add(game.Model.Key(c.x,c.y));var region=(ConnectedFloorSurface407)typeof(GameplayScreen).GetField("connectedFloor",Private).GetValue(game);if(region.ActiveCellCount!=expected.Count)report.floorMismatchFrames++;var counters=(List<UnityEngine.UI.Text>)typeof(GameplayHUD).GetField("goalCounters",Private).GetValue(game.GetComponent<GameplayHUD>());int shown;if(counters.Count==1&&int.TryParse(counters[0].text,out shown)&&shown!=59-expected.Count)report.hudMismatchFrames++;
+        }
+        void OnGUI(){if(!manual||game==null||report==null)return;float top=Screen.height-Screen.safeArea.yMax+10;GUI.skin.button.fontSize=20;GUI.skin.label.fontSize=18;GUI.Label(new Rect(12,top,260,38),"Тест · Уровень 5");GUI.enabled=!opening&&!game.Busy;if(GUI.Button(new Rect(Screen.width-232,top,220,44),"Начать заново"))StartCoroutine(Restart());GUI.enabled=true;}
+        IEnumerator Restart(){report=new Report{device=SystemInfo.deviceModel,unity=Application.unityVersion,mode="manual"};yield return Open(4);report.status=report.error.Length==0?"MANUAL_LEVEL5_READY":"FAIL_LEVEL5_DEVICE410";Save();}
+        Vector3 Point(int x,int y){var cam=(Camera)typeof(GameplayScreen).GetField("view",Private).GetValue(game);var root=(Transform)typeof(GameplayScreen).GetField("root",Private).GetValue(game);return cam.WorldToScreenPoint(root.TransformPoint((Vector3)Position.Invoke(game,new object[]{(float)x,(float)y})));}
+        IEnumerator Start(){manual=!File.Exists(FileAt("Mode410.txt"))||File.ReadAllText(FileAt("Mode410.txt")).Trim()!="auto";report=new Report{device=SystemInfo.deviceModel,unity=Application.unityVersion,mode=manual?"manual":"auto"};Save();Application.targetFrameRate=60;var routes=JsonUtility.FromJson<Routes>(checkedRoutes.text);Need(routes.levels.Length==1&&routes.levels[0].level==5,"Exactly Level 5 is configured");if(report.error.Length>0)yield break;var route=routes.levels[0];referenceCase=!manual;yield return Open(route.seed);if(report.error.Length>0)yield break;Shot("Opening.png");
+            if(manual){report.status="MANUAL_LEVEL5_READY";Save();yield break;}
+            var a=Point(4,6);var b=Point(4,5);report.firstFromX=Mathf.RoundToInt(a.x);report.firstFromY=Screen.height-Mathf.RoundToInt(a.y);report.firstToX=Mathf.RoundToInt(b.x);report.firstToY=Screen.height-Mathf.RoundToInt(b.y);report.status="WAITING_ANDROID_SWIPE";Save();float end=Time.realtimeSinceStartup+240;while(report.referenceFirst==null&&report.error.Length==0&&Time.realtimeSinceStartup<end)yield return null;Need(report.referenceFirst!=null,"Reference square swipe missing");yield return Ready();Need(game.Model.Moves==24&&game.Model.Goals["floor"]==55&&report.firstPower==11,"Guided square differs from native 24/55 Rain Seeker result");yield return new WaitForSecondsRealtime(.5f);yield return new WaitForEndOfFrame();Shot("AfterReferenceFirst.png");
+            var p=Point(4,4);report.seekerTapX=Mathf.RoundToInt(p.x);report.seekerTapY=Screen.height-Mathf.RoundToInt(p.y);report.status="WAITING_ANDROID_SEEKER_TAP";Save();end=Time.realtimeSinceStartup+240;while(report.referenceSecond==null&&report.error.Length==0&&Time.realtimeSinceStartup<end)yield return null;Need(report.referenceSecond!=null,"Created seeker tap missing");yield return Ready();yield return new WaitForSecondsRealtime(.5f);yield return new WaitForEndOfFrame();Shot("AfterReferenceSeeker.png");if(report.error.Length>0){report.status="FAIL_LEVEL5_DEVICE410";Save();yield break;}
+            referenceCase=false;yield return Open(route.seed);report.status="PLAYING_LEVEL5";Save();foreach(var move in route.actions){if(report.error.Length>0)break;yield return Ready();int count=report.actions.Count;try{if(move.kind=="tap")Tap.Invoke(game,new object[]{move.ax,move.ay});else Swap.Invoke(game,new object[]{move.ax,move.ay,move.bx,move.by});}catch(Exception e){report.error=e.ToString();}yield return Ready();Need(report.actions.Count==count+1,"Checked action was not accepted once");yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame();if(report.actions.Count<=2||report.actions.Count%4==0)Shot("AfterAction"+report.actions.Count+".png");}
+            yield return new WaitForSecondsRealtime(1);report.finalWon=game.Model.Status=="Won"&&game.Model.Goals["floor"]==0&&game.Model.CoveredFloor.Count==59;Need(report.finalWon,"Checked route did not cover all 59 cells");Need(report.forbiddenDraws==0&&report.invalidFloorFrames==0&&report.floorMismatchFrames==0&&report.hudMismatchFrames==0,"Invalid visual, mask or floor/counter timing");Shot("Final.png");report.status=report.error.Length==0&&report.errors==0&&report.exceptions==0?"PASS_LEVEL5_DEVICE410":"FAIL_LEVEL5_DEVICE410";Save();
+        }
+    }
+}
+#endif

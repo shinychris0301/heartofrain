@@ -14,7 +14,7 @@ Optimize long-run **net contribution per acquired player**, while preserving the
 | Optional ad test | Voluntary rewarded placement outside critical gameplay/cinematics | Measure incremental contribution versus IAP cannibalization and retention |
 | Later scale | Real events, team goals, potentially a pass | Only after cadence, backend and content capacity exist |
 
-Avoid forced interstitials in the initial proposal. A voluntary reward should state the exact benefit before the player opts in; no-fill, cancel and failed validation must be clear. Any rewarded extra-move/continue offer needs a new approved mechanic and unified attempt handling; it does not exist now. Cosmetics or a pass need new design review rather than placeholder products.
+Avoid forced interstitials in the initial proposal. A voluntary ad should state the exact benefit before the player opts in and explain when an ad is unavailable or incomplete. Direct RuStore builds with rewarded ads enabled offer five extra moves on the Out of Moves screen. The game saves the reward against the current attempt after the SDK confirms completion. Managed gameplay continues to use its server-authorized coin offer. Cosmetics and passes require their own design review.
 
 ## Current shop audit
 There are 12 mock offers: three Special, three Mega and six coin packs. These are presentation data, not registered SKUs or validated prices. Important inconsistencies:

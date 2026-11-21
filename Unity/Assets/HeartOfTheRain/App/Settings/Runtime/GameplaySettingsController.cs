@@ -19,13 +19,14 @@ namespace HeartOfTheRain.App.Settings
         {
             if(configured||!screen||!screen.Ready||!assets||!home)throw new InvalidOperationException("Settings require a ready gameplay screen, assets and Home.");
             configured=true;this.home=home;game=screen;hud=screen.GetComponent<GameplayHUD>();feedback=screen.GetComponent<GameplayFeedback>();exitConfirmed=onExit;
-            state=new GameSettingsState(new Preferences());modal=gameObject.AddComponent<GameplaySettingsModal>();modal.assets=assets;modal.home=home;modal.Requested=Handle;
+            state=new GameSettingsState(new Preferences());modal=gameObject.AddComponent<GameplaySettingsModal>();modal.assets=assets;modal.gear=hud.SettingsButton;modal.Requested=Handle;
             if(endAssets){endModal=gameObject.AddComponent<EndLevelModal>();endModal.assets=endAssets;endModal.home=home;endModal.Requested=HandleEndLevel;}
             hud.SettingsRequested=Show;hud.ExternalSettingsVisible=()=>IsVisible;hud.CloseExternalSettings=Hide;
             music=gameObject.AddComponent<AudioSource>();music.playOnAwake=false;music.spatialBlend=0;music.loop=true;music.volume=.17f;music.clip=assets.reviewMusic;
             Apply();if(music.clip)music.Play();
         }
         void Apply(){feedback.SetSoundEnabled(state.Sound);game.HintsEnabled=state.Hints;music.mute=!state.Music;}
+        public void StopMusic(){if(music)music.Stop();}
         public void Show(){if(!configured||leaving||IsEndLevelVisible||(hud.ExternalResultVisible!=null&&hud.ExternalResultVisible()))return;hud.Close(false);game.SetPause(true);feedback.Play("ui_open",.65f);modal.Show(state);}
         void Hide(){if(modal)modal.Hide();if(endModal)endModal.Hide();endSession.Cancel();}
         void Update()
@@ -60,7 +61,7 @@ namespace HeartOfTheRain.App.Settings
         void Handle(string action)
         {
             if(leaving)return;
-            if(action.StartsWith("toggle:",StringComparison.Ordinal))
+            if(action=="toggle:music"||action=="toggle:sound")
             {if(state.Toggle(action.Substring(7))){Apply();feedback.Play("ui_tap",.55f);modal.Show(state);}return;}
             if(action=="resume"){Hide();feedback.Play("ui_tap",.55f);game.SetPause(false);return;}
             if(action=="exit")ShowEndLevel();

@@ -16,6 +16,7 @@ using UnityEditor.Android;
 using UnityEditor.Build;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -26,11 +27,11 @@ namespace HeartOfTheRain.Verification
         const string Key="HOTR.LaunchReview";
         const string BarKey=Key+".LoadingBar";
         static readonly Vector2Int[] Sizes={new Vector2Int(393,852),new Vector2Int(320,480),new Vector2Int(768,1024),new Vector2Int(900,2000),new Vector2Int(320,568)};
-        static int index,scenario=-1,originalLocale;static double started,readyAt,releasedAt;static bool loadingFixture;
+        static int index,scenario=-1,originalLocale;static double started,readyAt,releasedAt;static bool loadingFixture,offlineNoticeDismissed;
         static Report report;static MemorySettings settings;static MemoryProfileRepository repository;static PlayerProfile initial;
         static string ordinaryAppearance;static int ordinaryStage,ordinaryComplete;
         [Serializable] sealed class Report {public string utc,unity,status,error,scope="Native Editor Play Mode; exact imported art, camera-rendered UGUI and actual async scene transitions with isolated memory profiles/tutorial/appearance. Layout progress values are review fixtures. Cutout checks are geometry simulation; not Android/device or measured startup performance.";public int checks;public List<string> frames=new List<string>();public List<Route> routes=new List<Route>();public List<BarState> bars=new List<BarState>();}
-        [Serializable] sealed class Route {public string name,stage;public bool homeVisible,tutorialVisible,launchReleased,artUnloaded,logoUnloaded,loadingSkinsUnloaded,settingsUnchanged,walletUnchanged;}
+        [Serializable] sealed class Route {public string name,stage;public bool homeVisible,tutorialVisible,launchReleased,artUnloaded,logoUnloaded,loadingSkinsUnloaded,settingsUnchanged,walletUnchanged,offlineNoticeDismissed;}
         [Serializable] sealed class BarState {public int width,height;public float progress,fillWidth,expectedWidth,barHeight;public bool visible;}
         sealed class MemorySettings:ISettingsStore {public int stage,complete,writes;public int Read(string key,int fallback)=>key==FirstStartSession.StageKey?stage:key==FirstStartSession.CompleteKey?complete:fallback;public void Write(string key,int value){writes++;if(key==FirstStartSession.StageKey)stage=value;else if(key==FirstStartSession.CompleteKey)complete=value;}public void Flush(){}}
         static string Output=>Path.GetFullPath(Environment.GetEnvironmentVariable("HOTR_LAUNCH80_OUTPUT")??(SessionState.GetBool(BarKey,false)?"../Verification/Evidence/LoadingBar/Native":"../Verification/Evidence/LaunchIntegration"));
@@ -45,9 +46,9 @@ namespace HeartOfTheRain.Verification
         {
             Check(EditorBuildSettings.scenes[0].path==LaunchPage.ScenePath,"Launch is not the first build scene");
             Check(Application.CanStreamedLevelBeLoaded(LaunchPage.GameScenePath),"Target scene unavailable");
-            Check(page.keyArt.width==941&&page.keyArt.height==1672&&page.title.width==1774&&page.title.height==887,"Source texture resolution changed");
-            Check(AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(page.title))=="dbf14ca73e245a739834a16d7faa3b82","Russian opening wordmark is not bound");
-            Check(PlayerSettings.productName=="Сердце дождя","Visible app name changed");
+            Check(page.keyArt&&page.keyArt.width==941&&page.keyArt.height==1672,"Approved loading background is missing or its import resolution changed");
+            Check(page.logoRussian&&page.logoRussian.width==1280&&page.logoRussian.height==640,"Golden Heart launch logo is not bound");
+            Check(PlayerSettings.productName=="Golden Heart: Legend of Murom","Visible app name changed");
             Check(page.font!=null,"Launch font missing");
             var icon=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/HeartOfTheRain/App/Launch/Art/App_Icon_R1.png");
             var slots=PlayerSettings.GetPlatformIcons(NamedBuildTarget.Android,HeartOfTheRain.App.Launch.Editor.LaunchSetup.LegacyIconKind);Check(slots.Length>0&&slots.All(s=>s.GetTexture()==icon),"Android legacy icon slots differ");
@@ -58,7 +59,7 @@ namespace HeartOfTheRain.Verification
             {
                 var safe=new Rect(0,inset,size.x,size.y-inset-32);var f=LaunchLayout.Build(size.x,size.y,safe);
                 foreach(var rect in new[]{f.logo,f.footer,f.track,f.status})Check(rect.xMin>=safe.xMin-.01f&&rect.xMax<=safe.xMax+.01f&&rect.yMin>=safe.yMin-.01f&&rect.yMax<=safe.yMax+.01f,"Simulated safe-area overflow");
-                Check(Mathf.Abs(f.logo.width/f.logo.height-2)<.001f,"Logo aspect changed");
+                Check(f.logo.yMin>f.track.yMax,"Live logo and loading bar overlap");
                 Check(f.uv.xMin>=0&&f.uv.xMax<=1.001f&&f.uv.yMin>=0&&f.uv.yMax<=1.001f,"Invalid art UV crop");
             }
         }
@@ -78,6 +79,8 @@ namespace HeartOfTheRain.Verification
                     foreach(int language in new[]{0,1,2,3,4})
                     {
                         GameLocale.Select(language);page.Reflow();
+                        var visibleLogo=page.GetComponentsInChildren<RawImage>().Single(t=>t.name=="Golden Heart logo");
+                        Check(visibleLogo.texture==page.logoRussian,"Golden Heart launch logo changed while localizing loading text");
                         // Prime the changed native canvas viewport before checking text.
                         Capture(page,Path.GetFullPath("../.verification-cache/Launch_Prime.png"));page.Reflow();Canvas.ForceUpdateCanvases();
                         var text=page.GetComponentsInChildren<Text>().Single(t=>t.name=="Loading status");var generator=new TextGenerator();generator.Populate(text.text,text.GetGenerationSettings(text.rectTransform.rect.size));
@@ -91,14 +94,46 @@ namespace HeartOfTheRain.Verification
                 }
                 if(loadingFixture)return;
                 var launch=UnityEngine.Object.FindFirstObjectByType<LaunchPage>();
-                if(launch){Check(!launch.Failed,"Real async launch failed");return;}
+                if(launch)
+                {
+                    Check(!launch.Failed,"Real async launch failed");
+                    var notice=launch.GetComponentsInChildren<Button>().SingleOrDefault(b=>b.name=="Play offline");
+                    if(notice&&!offlineNoticeDismissed)
+                    {
+                        Check(scenario==0||scenario==2,"Offline notice appeared on a reachable connection");
+                        Check(launch.Progress==1&&notice.IsInteractable(),"Offline notice appeared before normal app initialization");
+                        Check(EventSystem.current&&EventSystem.current.currentSelectedGameObject==notice.gameObject,"Offline acknowledgement did not receive focus");
+                        int language=GameLocale.Current;
+                        foreach(int index in new[]{0,1,2,3,4})
+                        {
+                            GameLocale.Select(index);
+                            launch.Reflow();
+                            Canvas.ForceUpdateCanvases();
+                            var labels=notice.transform.parent.GetComponentsInChildren<Text>();
+                            Check(labels.Length==3,"Offline title, instructions or action missing");
+                            foreach(var label in labels)
+                            {
+                                var generator=new TextGenerator();
+                                generator.Populate(label.text,label.GetGenerationSettings(label.rectTransform.rect.size));
+                                Check(!string.IsNullOrWhiteSpace(label.text)&&generator.characterCountVisible>=label.text.Length,"Localized offline notice clipped");
+                            }
+                            if(index==4)Check(labels.Any(label=>label.text.Contains("перезапустите игру")),"Russian offline notice lacks restart instructions");
+                        }
+                        GameLocale.Select(language);
+                        launch.Reflow();
+                        notice.onClick.Invoke();
+                        offlineNoticeDismissed=true;
+                    }
+                    return;
+                }
+                Check(offlineNoticeDismissed==(scenario==0||scenario==2),"Offline notice did not match device reachability");
                 if(releasedAt==0){releasedAt=EditorApplication.timeSinceStartup;return;}
                 if(EditorApplication.timeSinceStartup-releasedAt<.6)return;
                 var first=UnityEngine.Object.FindFirstObjectByType<FirstStartPage>();if(!first||!first.Initialized)return;
                 var home=first.home;var profile=home.GetComponent<PlayerProfileHost>();Check(profile.Ready,"Profile did not initialize");
                 var snapshot=repository.Read();
                 var route=new Route{name=new[]{"Fresh","ResumeRocket","ReturningProgress","CompletedTutorial"}[scenario],stage=first.Stage.ToString(),homeVisible=home.PresentationVisible,tutorialVisible=first.IsVisible,launchReleased=!launch,
-                    artUnloaded=!Resources.FindObjectsOfTypeAll<Texture2D>().Any(t=>t.name=="Opening_Key_Art_R1"),logoUnloaded=!Resources.FindObjectsOfTypeAll<Texture2D>().Any(t=>t.name=="Title_Logo_R1"||t.name=="Title_Logo_RU_R1"),settingsUnchanged=settings.writes==0,
+                    artUnloaded=!Resources.FindObjectsOfTypeAll<Texture2D>().Any(t=>t.name=="GoldenHeart_Loading"),logoUnloaded=!Resources.FindObjectsOfTypeAll<Texture2D>().Any(t=>t.name=="GoldenHeart_Logo"||t.name=="GoldenHeart_Logo_RU"),settingsUnchanged=settings.writes==0,offlineNoticeDismissed=offlineNoticeDismissed,
                     walletUnchanged=snapshot.coins==initial.coins&&snapshot.lives==initial.lives&&snapshot.stars==initial.stars&&snapshot.completed==initial.completed&&snapshot.starting.SequenceEqual(initial.starting)&&snapshot.tools.SequenceEqual(initial.tools)&&snapshot.attempts.Count==0&&snapshot.rewards.Count==0};
                 Check(route.launchReleased&&route.artUnloaded&&route.logoUnloaded,"Launch textures/root retained after handoff");
                 route.loadingSkinsUnloaded=!Resources.FindObjectsOfTypeAll<Texture2D>().Any(t=>t.name.StartsWith("Loading_"));Check(route.loadingSkinsUnloaded,"Loading skin textures retained");
@@ -115,6 +150,9 @@ namespace HeartOfTheRain.Verification
         static void StartRoute(LaunchPage page)
         {
             settings=new MemorySettings{stage=scenario==1?3:0,complete=scenario==3?1:0};
+            offlineNoticeDismissed=false;
+            page.ReachabilityForReview=scenario==0||scenario==2?NetworkReachability.NotReachable:
+                scenario==1?NetworkReachability.ReachableViaLocalAreaNetwork:NetworkReachability.ReachableViaCarrierDataNetwork;
             releasedAt=0;typeof(LaunchPage).GetProperty("Progress").SetValue(page,0f);Invoke(page,"SetProgress",0f);
             page.HoldForReview=false;page.StartCoroutine("Start");readyAt=EditorApplication.timeSinceStartup;
         }

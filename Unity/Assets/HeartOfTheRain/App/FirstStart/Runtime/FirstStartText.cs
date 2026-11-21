@@ -2,7 +2,6 @@ using System.Collections.Generic;using HeartOfTheRain.App.Localization;
 namespace HeartOfTheRain.App.FirstStart { public static class FirstStartText {
 static readonly Dictionary<string,string[]> Entries=new Dictionary<string,string[]> {
 {"A light worth protecting",new string[]{"A light worth protecting","Una luz que proteger","Une lumière à protéger","Ein Licht, das es zu schützen gilt","Свет, который стоит защитить"}},
-{"Beneath Ancient Moscow, a sacred Heart sends light through the wells, gardens, and protective wards. Far from the city, Ivan returns to the village where his journey began.",new string[]{"Beneath Ancient Moscow, a sacred Heart sends light through the wells, gardens, and protective wards. Far from the city, Ivan returns to the village where his journey began.","Bajo la Antigua Moscú, un Corazón sagrado envía luz a los pozos, jardines y defensas mágicas. Lejos de la ciudad, Ivan regresa a la aldea donde comenzó su viaje.","Sous Moscou l'Ancienne, un Cœur sacré envoie sa lumière vers les puits, les jardins et les protections magiques. Loin de la ville, Ivan revient au village où son voyage a commencé.","Unter dem Alten Moskau sendet ein heiliges Herz Licht zu Brunnen, Gärten und Schutzzaubern. Fern der Stadt kehrt Ivan in das Dorf zurück, in dem seine Reise begann.","Под Древней Москвой священное Сердце посылает свет колодцам, садам и защитным чарам. Вдали от города Иван возвращается в деревню, где начался его путь."}},
 {"PROLOGUE",new string[]{"PROLOGUE","PRÓLOGO","PROLOGUE","PROLOG","ПРОЛОГ"}},
 {"Continue",new string[]{"Continue","Continuar","Continuer","Weiter","Продолжить"}},
 {"Skip intro",new string[]{"Skip intro","Omitir intro","Passer l'intro","Intro überspringen","Пропустить вступление"}},
@@ -17,7 +16,6 @@ static readonly Dictionary<string,string[]> Entries=new Dictionary<string,string
 {"Rocket created!",new string[]{"Rocket created!","¡Cohete creado!","Fusée créée !","Rakete erzeugt!","Ракета создана!"}},
 {"Target cleared!",new string[]{"Target cleared!","¡Objetivo eliminado!","Cible éliminée !","Ziel erreicht!","Цель убрана!"}},
 {"Your journey begins",new string[]{"Your journey begins","Tu viaje comienza","Votre voyage commence","Deine Reise beginnt","Ваше путешествие начинается"}},
-{"Help Ivan restore the village well. Your first level is ready.",new string[]{"Help Ivan restore the village well. Your first level is ready.","Ayuda a Ivan a restaurar el pozo de la aldea. Tu primer nivel está listo.","Aidez Ivan à restaurer le puits du village. Votre premier niveau est prêt.","Hilf Ivan, den Dorfbrunnen wiederherzustellen. Dein erstes Level ist bereit.","Помогите Ивану восстановить деревенский колодец. Первый уровень готов."}},
 {"Start Level 1",new string[]{"Start Level 1","Empezar nivel 1","Jouer au niveau 1","Level 1 starten","Начать уровень 1"}},
 {"Try the move",new string[]{"Try the move","Prueba el movimiento","Essayez le déplacement","Probiere den Zug","Сделайте ход"}},
 {"LESSON {0} / 3",new string[]{"LESSON {0} / 3","LECCIÓN {0} / 3","LEÇON {0} / 3","LEKTION {0} / 3","УРОК {0} / 3"}},
@@ -34,5 +32,10 @@ static readonly Dictionary<string,string[]> Entries=new Dictionary<string,string
 {"Tile {0}, {1}",new string[]{"Tile {0}, {1}","Ficha {0}, {1}","Tuile {0}, {1}","Stein {0}, {1}","Фишка {0}, {1}"}},
 {"Scroll for more",new string[]{"Scroll for more","Desliza para ver más","Faites défiler la suite","Für mehr scrollen","Прокрутите дальше"}},
 };
-public static string T(string source){string[] values;return Entries.TryGetValue(source,out values)?values[GameLocale.Current]:GameLocale.T(source);}
+static readonly Dictionary<string,string[]> MuromEntries=new Dictionary<string,string[]> {
+{"The Heart of Murom",new[]{"The Heart of Murom","El Corazón de Múrom","Le Cœur de Mourom","Das Herz von Murom","Сердце Мурома"}},
+{"In sunlit Murom, the Golden Heart blesses wells, harvests and homes. Prince Peter and Princess Daria work beside their neighbors to share its light.",new[]{"In sunlit Murom, the Golden Heart blesses wells, harvests and homes. Prince Peter and Princess Daria work beside their neighbors to share its light.","En el soleado Múrom, el Corazón Dorado bendice pozos, cosechas y hogares. El príncipe Piotr y la princesa Daria trabajan junto a sus vecinos para compartir su luz.","Dans la ville ensoleillée de Mourom, le Cœur d'or bénit puits, récoltes et foyers. Le prince Pierre et la princesse Daria travaillent avec leurs voisins pour partager sa lumière.","Im sonnigen Murom segnet das Goldene Herz Brunnen, Ernten und Häuser. Fürst Peter und Prinzessin Darja arbeiten mit ihren Nachbarn, damit sein Licht alle erreicht.","В солнечном Муроме Золотое Сердце дарит свет колодцам, урожаю и домам. Князь Пётр и княжна Дарья трудятся вместе с жителями, чтобы его сияние досталось всем."}},
+{"Help Peter and Daria repair the village well. Your first level is ready.",new[]{"Help Peter and Daria repair the village well. Your first level is ready.","Ayuda a Piotr y Daria a reparar el pozo de la aldea. El primer nivel está listo.","Aidez Pierre et Daria à réparer le puits du village. Le premier niveau vous attend.","Hilf Peter und Darja, den Dorfbrunnen zu reparieren. Das erste Level wartet.","Помогите Петру и Дарье починить деревенский колодец. Первый уровень готов."}},
+};
+public static string T(string source){string[] values;return MuromEntries.TryGetValue(source,out values)||Entries.TryGetValue(source,out values)?values[GameLocale.Current]:GameLocale.T(source);}
 } }

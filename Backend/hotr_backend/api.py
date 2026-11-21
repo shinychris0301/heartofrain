@@ -15,7 +15,7 @@ from .storage import Database
 from .commerce import Commerce
 from .commerce_schemas import CreateCommerceOrder, ReconcileCommerceOrder
 from .wallet import Wallet
-from .wallet_schemas import ReserveAttempt, SettleAttempt, SpendTool, WalletCommand
+from .wallet_schemas import ReserveAttempt, ReserveAttemptVersioned, SettleAttempt, SpendTool, WalletCommand
 from .identity import ManagedIdentity
 from .identity_schemas import ChallengeRequest, GuestRequest, SessionRequest, RecoverRequest, LogoutRequest, DeletionRequest
 from .notifications import NotificationInbox, file_key_source
@@ -32,6 +32,7 @@ from .ugc_moderation import UgcModeration
 from .ugc_schemas import UgcReport, UgcModerate
 from .replay_contract import ApprovedWorker
 from .replay_service import ReplayBroker
+from .campaign_versioned_replay273 import CampaignBoundAttempts273
 from .replay_schemas import VerifyReplay, ReplayTool, ReplayContinue, ResumeReplay
 from .social_operations import SocialOperations
 from .newads import RewardedAds
@@ -52,13 +53,18 @@ def create_app(database_path=None, config_path=None, clock=None, commerce_provid
                notification_allowed_networks=None, social_enabled=None, replay_enabled=None, replay_worker=None,
                ads_config_path=None, ads_verifier=None, vk_configuration=None, vk_provider=None,
                trusted_client_header=None, service_runtime=False,
-               _versioned_staging_permit117=None, _production_permit122=None, _staging_sdk_permit126=None):
+               _versioned_staging_permit117=None, _production_permit122=None, _staging_sdk_permit126=None,
+               _campaign_copy_permit273=None, _campaign_owned_permit276=None):
     permit = _versioned_staging_permit117
     production_permit = _production_permit122
     sdk_staging_permit = _staging_sdk_permit126
+    campaign_copy_permit = _campaign_copy_permit273
+    campaign_owned_permit = _campaign_owned_permit276
     if production_permit is not None:
         from .production_runtime122 import _ProductionPermit
-        if type(production_permit) is not _ProductionPermit or permit is not None or sdk_staging_permit is not None:
+        if (type(production_permit) is not _ProductionPermit or permit is not None
+                or sdk_staging_permit is not None or campaign_copy_permit is not None
+                or campaign_owned_permit is not None):
             raise RuntimeError('Explicit owned production permit required')
         production_permit.validate(database_path)
         m = production_permit.manifest
@@ -71,13 +77,45 @@ def create_app(database_path=None, config_path=None, clock=None, commerce_provid
             raise RuntimeError('Production service bindings required')
     if permit is not None:
         from .staging_versioned_runtime117 import _Permit
-        if type(permit) is not _Permit or replay_enabled is not True or replay_worker is not None:
+        if (type(permit) is not _Permit or replay_enabled is not True
+                or replay_worker is not None or campaign_copy_permit is not None
+                or campaign_owned_permit is not None):
             raise RuntimeError('Explicit owned staging replay permit required')
         permit.validate(database_path)
+    if campaign_copy_permit is not None:
+        from .campaign_copy_runtime273 import _Permit as _CampaignCopyPermit
+        if (type(campaign_copy_permit) is not _CampaignCopyPermit or sdk_staging_permit is not None
+                or replay_enabled is not True or replay_worker is not None
+                or identity_enabled is not True or social_enabled is not False
+                or notifications_enabled is not False or service_runtime
+                or campaign_owned_permit is not None):
+            raise RuntimeError('Explicit isolated campaign copy permit required')
+        campaign_copy_permit.validate(database_path)
+    if campaign_owned_permit is not None:
+        from .campaign_owned_runtime276 import _Permit as _CampaignOwnedPermit
+        if (type(campaign_owned_permit) is not _CampaignOwnedPermit
+                or permit is not None or sdk_staging_permit is not None
+                or production_permit is not None or campaign_copy_permit is not None
+                or identity_enabled is not True or social_enabled is not True
+                or notifications_enabled is not False or replay_enabled is not True
+                or replay_worker is not None or not service_runtime):
+            raise RuntimeError('Explicit owned campaign permit required')
+        campaign_owned_permit.validate(database_path)
+        from . import staging105 as _campaign_staging
+        from .staging_sdk126 import CATALOG as _campaign_commerce
+        owner_manifest = campaign_owned_permit.manifest
+        if (config_path is None or Path(config_path).resolve() != _campaign_staging.CONFIG.resolve()
+                or commerce_config_path is None or Path(commerce_config_path).resolve() != owner_manifest.data_directory / _campaign_commerce
+                or ads_config_path is None or Path(ads_config_path).resolve() != owner_manifest.data_directory / _campaign_staging.ADS
+                or trusted_client_header != 'X-Hotr-Verified-Client-IP'
+                or commerce_provider is None):
+            raise RuntimeError('Owned campaign service bindings required')
     if sdk_staging_permit is not None:
         from .staging_sdk126 import _Permit as SdkStagingPermit, CATALOG as SDK_CATALOG126
         from . import staging105 as staging126
-        if type(sdk_staging_permit) is not SdkStagingPermit or permit is not None or production_permit is not None:
+        if (type(sdk_staging_permit) is not SdkStagingPermit or permit is not None
+                or production_permit is not None or campaign_copy_permit is not None
+                or campaign_owned_permit is not None):
             raise RuntimeError('Explicit owned SDK staging126 permit required')
         sdk_staging_permit.validate(database_path)
         sm = sdk_staging_permit.manifest
@@ -93,7 +131,7 @@ def create_app(database_path=None, config_path=None, clock=None, commerce_provid
                        if sdk_staging_permit is not None else os.getenv('HOTR_BACKEND_MODE', 'local'))
     if production_permit is None and configured_mode not in ('local', 'staging'):
         raise RuntimeError('Production activation requires hosting, identity and recovery integration; use local or staging')
-    mode = 'production' if production_permit is not None else 'staging' if permit is not None else configured_mode
+    mode = 'production' if production_permit is not None else 'staging' if permit is not None or campaign_copy_permit is not None or campaign_owned_permit is not None else configured_mode
     root = Path(__file__).resolve().parents[1]
     data = Path(os.getenv('HOTR_BACKEND_DATA_DIR', str(root / '.local')))
     life_rules = TeamLifeRules110.model_validate_json((Path(config_path or root / 'config') / 'team_help.json').read_bytes())
@@ -106,11 +144,19 @@ def create_app(database_path=None, config_path=None, clock=None, commerce_provid
             not sdk_mode or commerce_settings.sandbox is not True
             or commerce_settings.appId != sdk_staging_permit.policy['appId']):
         raise RuntimeError('SDK staging126 catalogue binding required')
+    if campaign_owned_permit is not None and (
+            not sdk_mode or commerce_settings.sandbox is not True
+            or commerce_settings.enabled is not True
+            or commerce_settings.appId != campaign_owned_permit.policy['appId']):
+        raise RuntimeError('Owned campaign commerce binding required')
     if sdk_mode and permit is not None:
         raise RuntimeError('SDK125 is separate from versioned staging117')
+    if (campaign_copy_permit is not None or campaign_owned_permit is not None) and not sdk_mode:
+        raise RuntimeError('Campaign schema requires SDK commerce')
     # An owned SDK launcher has just checked the schema. Whole-file checks belong to deploy and restore.
     authority = Authority(Database(database_path or data / 'authority.sqlite3',
                           _versioned_staging117=permit is not None, _sdk_commerce125=sdk_mode,
+                          _campaign_versioned126=campaign_copy_permit is not None or campaign_owned_permit is not None,
                           _open_integrity_check=sdk_staging_permit is None),
                           config_path or root / 'config', clock)
     if production_permit is not None:
@@ -118,6 +164,10 @@ def create_app(database_path=None, config_path=None, clock=None, commerce_provid
     wallet = Wallet(authority, config_path or root / 'config')
     if permit is not None:
         wallet.catalog = permit.catalog
+    if campaign_copy_permit is not None:
+        wallet.catalog = campaign_copy_permit.catalog
+    if campaign_owned_permit is not None:
+        wallet.catalog = campaign_owned_permit.catalog
     commerce = Commerce(authority, commerce_config_path or root / 'config/commerce.json', commerce_provider)
     if production_permit is not None and (
             not commerce.config.enabled or commerce.config.sandbox
@@ -159,7 +209,7 @@ def create_app(database_path=None, config_path=None, clock=None, commerce_provid
     ugc = UgcModeration(authority, enabled=social_on)
     social_operations = SocialOperations(authority, enabled=social_on)
     replay_on = enabled(replay_enabled, 'HOTR_GAMEPLAY_REPLAY_ENABLED')
-    if replay_on and replay_worker is None and permit is None:
+    if replay_on and replay_worker is None and permit is None and campaign_copy_permit is None and campaign_owned_permit is None:
         values = [os.getenv(name) for name in ('HOTR_REPLAY_BUNDLE', 'HOTR_REPLAY_APPROVAL_FILE', 'HOTR_REPLAY_APPROVAL_SHA256', 'HOTR_REPLAY_JOB_DIR')]
         if not all(values): raise RuntimeError('Explicit approved replay worker configuration required')
         replay_worker = ApprovedWorker(*values, enabled=True)
@@ -168,11 +218,21 @@ def create_app(database_path=None, config_path=None, clock=None, commerce_provid
         from .staging_versioned_replay117 import StagingBoundAttempts, StagingVersionedReplay
         bound_attempts = StagingBoundAttempts(wallet, permit.registry)
         replay = StagingVersionedReplay(bound_attempts)
+    elif campaign_copy_permit is not None or campaign_owned_permit is not None:
+        from .campaign_versioned_replay273 import CampaignVersionedReplay273
+        selected = campaign_owned_permit if campaign_owned_permit is not None else campaign_copy_permit
+        bound_attempts = CampaignBoundAttempts273(wallet, selected.registry,
+            legacy_default=getattr(selected, 'legacy_reserve_default', False),
+            legacy_approval=getattr(getattr(selected, 'manifest', None), 'replay', None).approval_sha256
+                if getattr(selected, 'legacy_reserve_default', False) else None)
+        replay = CampaignVersionedReplay273(bound_attempts, dispatcher=campaign_owned_permit is not None)
     else:
         replay = ReplayBroker(authority, wallet, replay_worker, enabled=replay_on, dispatcher=service_runtime and replay_on)
     ads = RewardedAds(authority, ads_config_path or root / 'config/ads.json', ads_verifier)
     app = FastAPI(title='Heart of the Rain authority', version='1.0.0', docs_url=None, redoc_url=None)
-    active_staging_permit = permit if permit is not None else sdk_staging_permit
+    active_staging_permit = (permit if permit is not None else campaign_copy_permit
+                             if campaign_copy_permit is not None else campaign_owned_permit
+                             if campaign_owned_permit is not None else sdk_staging_permit)
     if active_staging_permit is not None:
         @app.middleware('http')
         async def versioned_owner_gate(request, call_next):
@@ -666,6 +726,12 @@ def create_app(database_path=None, config_path=None, clock=None, commerce_provid
     @app.post('/v1/attempts/reserve')
     def reserve_attempt(request: ReserveAttempt, current=Depends(actor)):
         return bound_attempts.reserve(current, request) if bound_attempts else wallet.reserve(current, request)
+
+    @app.post('/v1/attempts/reserve-versioned')
+    def reserve_versioned_attempt(request: ReserveAttemptVersioned, current=Depends(actor)):
+        if not isinstance(bound_attempts, CampaignBoundAttempts273) or not bound_attempts.legacy_default:
+            raise ServiceError(404, 'versioned_reservation_unavailable')
+        return bound_attempts.reserve_versioned(current, request)
 
     @app.get('/v1/attempts/{attempt_id}')
     def get_attempt(attempt_id: str, current=Depends(actor)):

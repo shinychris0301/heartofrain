@@ -196,10 +196,18 @@ class WalletTests(unittest.TestCase):
     def test_02_all_50_level_contracts_match_approved_source_and_rewards(self):
         catalog = json.loads((CONFIG / 'levels.json').read_text('utf-8-sig'))
         self.assertEqual([r['level'] for r in catalog['levels']], list(range(1, 51)))
+        # Since the review 297 cutover this is the retained catalog for the legacy reserve route; re-authored
+        # levels keep their pinned bytes in the app's HOTR_LegacyLevels archives, so every pin must be playable
+        # from the current source file or from an archived copy with exactly those bytes.
+        archives = {}
+        for archived in (PROJECT / 'Unity/Assets/HeartOfTheRain/Resources').glob('HOTR_LegacyLevels*/C01_L*.json'):
+            archives.setdefault((archived.name, hashlib.sha256(archived.read_bytes()).hexdigest()), archived)
         for row in catalog['levels']:
             source = (PROJECT / row['source']).resolve()
             self.assertTrue(source.is_relative_to(PROJECT))
-            self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), row['sourceSHA256'])
+            if hashlib.sha256(source.read_bytes()).hexdigest() != row['sourceSHA256']:
+                source = archives.get((source.name, row['sourceSHA256']))
+                self.assertIsNotNone(source, 'level %d pin is neither current nor archived' % row['level'])
             self.assertEqual(row['configHash'], row['sourceSHA256'])
             level = json.loads(source.read_text('utf-8-sig'))
             self.assertEqual(row['moves'], level['movesProposal'])

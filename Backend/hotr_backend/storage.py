@@ -195,12 +195,30 @@ class WriterGate:
 
 
 class Database:
-    def __init__(self, path, *, _versioned_staging117=False, _sdk_commerce125=False, _open_integrity_check=True):
+    def __init__(self, path, *, _versioned_staging117=False, _sdk_commerce125=False,
+                 _campaign_versioned126=False, _open_integrity_check=True):
         self.path = Path(path).resolve()
         self.writer_gate = WriterGate()
-        if type(_sdk_commerce125) is not bool or (_sdk_commerce125 and _versioned_staging117):
+        if (type(_sdk_commerce125) is not bool or type(_campaign_versioned126) is not bool
+                or (_sdk_commerce125 and _versioned_staging117)
+                or (_campaign_versioned126 and (not _sdk_commerce125 or _versioned_staging117))):
             raise RuntimeError('Explicit isolated SDK125 storage required')
         self.sdk_commerce125 = _sdk_commerce125
+        self.campaign_versioned126 = _campaign_versioned126
+        if _campaign_versioned126:
+            # No automatic 125->126 migration, creation, or fallback to the
+            # ordinary database path. The stopped owner must prepare it first.
+            if not self.path.is_file() or not self.path.stat().st_size:
+                raise RuntimeError('Prepared campaign authority required')
+            from .campaign_history_migration271 import expected_schema126
+            from .operations import _objects
+            with contextlib.closing(sqlite3.connect(self.path.as_uri() + '?mode=ro', uri=True)) as existing:
+                if (existing.execute('SELECT version FROM schema_info').fetchall() != [(126,)]
+                        or _objects(existing) != expected_schema126()
+                        or existing.execute('PRAGMA foreign_key_check').fetchone() is not None
+                        or (_open_integrity_check and existing.execute('PRAGMA quick_check').fetchone()[0] != 'ok')):
+                    raise RuntimeError('Prepared campaign authority invalid')
+            return
         if _sdk_commerce125 and self.path.is_file() and self.path.stat().st_size:
             from .sdk_schema125 import validate_sdk_database
             # Never turn a live/preexisting ordinary15 root into SDK125 on open.

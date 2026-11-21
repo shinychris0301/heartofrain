@@ -1,0 +1,17 @@
+# Review 354: Level 39 local integration
+
+Level 39 now uses the retained native opening as a reference: a **9×10 / 84-cell** stepped board, 25 moves, 28 Spirit Boxes, 13 cased pillars, four TNT opening powers, and goals of 42 spirits, 13 pillars and 50 Soil cells. The four TNT occupy the only opening action cells. The local model clears the Spirit Box bank on the first TNT contact, as the recorded first-action screenshot shows, then refills the exposed cells. Four extra spawn points at the shoulders of the stepped mask keep all active cells occupied after horizontal pillar destruction.
+
+The previously reused amethyst art made the intact pillars purple. Review 354 adds original steel-gray shaft and cap variants under `Unity/Assets/HeartOfTheRain/Gameplay/Art/Review354/Resources/HOTR_Level39/`; damage reveals the existing green emerald art. Their material was darkened after the first LDPlayer capture. The two transparent sprites were made with the built-in imagegen tool, using the existing amethyst shaft and tip as edit targets. Prompts requested the same silhouette and alpha footprint with brushed silver-gray metal, blue-gray bevels, ivory highlights, no purple/gold/background, and a clean join between shaft and cap. SHA-256: shaft `670a8e71be423236495c0c3f3f430bbf22c999f0414a190bd138c2185c6b6bc9`; cap `28f967702ca28a6a37fa4ba1684a9b52d24817d4f1a37308d920cd076cee39f7`.
+
+The prior Level 39 board and its exact 606×734 surface/mask remain available by hash for in-progress attempts. Its Case obstacles are absent from the active revised campaign; their descriptor remains available for legacy data. The first active Water Spirit Pod is now Level 40.
+
+## Checks
+
+- Unity 2022 candidate: `Verification/Evidence/Review354/Level39Candidate.json` — `PASS_LEVEL39_CANDIDATE`, nine accepted actions, 16 moves left, all goals zero and no terminal vacancies. Opening and move checkpoints restore exactly.
+- Isolated Unity 6 Android GameplayScreen on LDPlayer: `Verification/Evidence/Review354/LDPlayer/Review354_DeviceChecks.json` — `PASS_LEVEL39_ANDROID`, nine accepted actions, 16 moves left, all goals zero, no terminal vacancies, no managed errors or exceptions. The gray opening, spirit release, damaged/cleared pillars, Soil clear and terminal frames were captured and inspected. Final APK SHA-256: `fb78eb0709ec07849e9aab632cf834b1dfc8f731e377ff584c2f45c21addbda3`. The isolated package `com.heartoftherain.integration354` was uninstalled after testing.
+- Integrated Unity 2022 campaign, versioned saved-attempt and legacy graphics checks passed in `Verification/Evidence/Review354/Integrated`. The obstacle-introduction check passed after accounting for the legacy-only Case descriptor; the final focused report has 658 checks.
+
+The local scripted clear takes nine actions, while the native assisted recording takes 23. That gap is substantial and requires human difficulty review. The gray art matches the reference's material role but is not pixel-identical. This is a local gameplay integration; the realme was absent from ADB, and the hosted catalog and signed RuStore release were not changed. Levels 40–50 remain to be adapted; retained native recordings cover through Level 41, and the owner plans to provide Levels 42–50.
+
+Next reference opening: Level 40 has 18 moves, 28 crates, two Laser Locks, a 28-cell Soil goal and a starting multicolor power. The retained native board has 74 active cells and is narrower than the approved nine-column layout; it needs a nine-column adaptation and its own model/Android gates before integration.

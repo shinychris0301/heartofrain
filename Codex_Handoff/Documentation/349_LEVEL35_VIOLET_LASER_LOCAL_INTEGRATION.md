@@ -1,0 +1,14 @@
+# Reviews 349–350: Level 35 violet field and laser locks
+
+The retained Match Villains Level 35 opening shows a 9 by 10 board with 84 active cells, 18 moves, 50 violet positions, two vertical laser locks, and five visible bombs. Its recorded assisted clear used 15 accepted actions and left three moves. The local candidate retains those opening counts and the board footprint. The violet beds use two hits: a dense inner blossom layer disappears after the first hit. This is a local difficulty adaptation, not a verified native hit-point rule. The observed native checkpoint after four actions had 27 violets and one laser remaining; the local checked route had 35 violets and one laser remaining after four actions. The local route cleared in 17 actions with one move left. Human difficulty parity is unverified.
+
+The first Android preview reused the old Level 35 board PNG, which contained a central hole absent from the new active-cell layout. Review 350 corrects the live surface and sprite mask by generating both from the 84 authored active cells. The old board art still binds to old attempt hashes through `HOTR_LegacyLevels349`. The corrected opening and settled captures show no stray central hole or clipped laser sections.
+
+## Verification
+
+- Unity 2022 candidate: `PASS_LEVEL35_VIOLET_LASER_CANDIDATE`, 17 accepted actions, one move left, both goals zero, no settled vacancies, and checkpoint round trips on each action. The candidate also checks the revised 606 by 670 surface and mask dimensions. Report: `Verification/Evidence/Review349/Level35Candidate.json`.
+- Corrected isolated Unity 6 Android preview: `Review350`, package `com.heartoftherain.integration349`, APK SHA-256 `4f49fc3b935c20a2ccba74444e5ba534e999729d10e4286b83f4154b85c21f6e`. LDPlayer GameplayScreen passed the 17-action route, one move left, both goals zero, zero vacancies, and zero managed errors or exceptions. Opening, mid-route, terminal and later settled captures are in `Verification/Evidence/Review350/LDPlayer`. The isolated test app was uninstalled afterward.
+- The previous Level 35 JSON and 606 by 734 graphics remain hash-addressable for in-progress saved attempts. First-appearance cards for cases, gates and stones were moved to the next actual levels in the local catalog.
+- After the board-surface correction, all four Unity 2022 integrated checks passed: campaign logic, 685 versioned-level assertions, 60 graphics-guard assertions and 658 obstacle-introduction assertions. Reports are in `Verification/Evidence/Review350/Integrated`.
+
+The realme remained unavailable through ADB, so this is not a physical-device pass. The hosted catalog and signed release are unchanged. Levels 36–50 still require adaptation; retained native records cover through Level 41 and the owner will provide Levels 42–50.

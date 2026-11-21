@@ -7,6 +7,7 @@ broker before activation. Missing bindings fail closed; no legacy inference.
 """
 import hashlib
 import json
+import threading
 import uuid
 
 from .replay_contract import ReplayError
@@ -137,6 +138,11 @@ class _BoundReplayBroker(ReplayBroker):
         self.attempts, self.approval = attempts, approval
         self.authority, self.wallet = attempts.authority, attempts.wallet
         self.database, self.worker, self.enabled, self.checkpoint = self.wallet.database, worker, True, None
+        self.dispatcher = False
+        self._queue_lock = threading.Lock()
+        self._waiting = {}
+        self._draining = self._stopped = False
+        self._successes = 0
         _, self.pins, self.pins_hash = worker._verify_bundle()
         if self.pins_hash != pins_sha or worker.approval_sha256 != approval:
             raise ReplayError('attempt_version_mismatch')

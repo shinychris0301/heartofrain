@@ -14,7 +14,9 @@ namespace HeartOfTheRain.App.Settings.Editor
   {
    var a=AssetDatabase.LoadAssetAtPath<GameplaySettingsAssets>(Root+"/GameplaySettingsAssets.asset");
    if(!a||!a.approvedUI||!a.approvedUI.home||!a.approvedUI.home.boldFont||!a.reviewMusic)throw new System.Exception("Incomplete M57 settings assets.");
-   foreach(string id in new[]{"ModalShell_R2","R4_Start","Close","ExitButton","ToggleOn","ToggleOff","MusicGlyph","SoundGlyph","HintGlyph","OffSlash"})if(!a.Find(id))throw new System.Exception("Missing settings sprite "+id);
+   if(!a.exitButtonMaterial||!a.exitButtonMaterial.HasProperty("_GreenFaceToRed")||a.exitButtonMaterial.GetFloat("_GreenFaceToRed")!=1)
+      throw new System.Exception("Missing red gameplay exit button material.");
+   foreach(string id in new[]{"ToggleOn","ToggleOff","MusicGlyph","SoundGlyph","OffSlash"})if(!a.Find(id))throw new System.Exception("Missing settings sprite "+id);
    foreach(string guid in AssetDatabase.FindAssets("t:Texture2D",new[]{Root+"/Art"})){var t=(TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(guid));if(!t.sRGBTexture||t.mipmapEnabled||t.textureCompression!=TextureImporterCompression.Uncompressed)throw new System.Exception("Unexpected settings import policy");}
    Debug.Log("M57 settings bindings and imports pass. Play Mode, sound and device behavior must be checked separately.");
   }

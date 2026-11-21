@@ -1,0 +1,25 @@
+# Backgrounds and audio refresh
+
+The supplied `chapter 1.jpg`, `home page.jpg`, and `loading page.jpg` now feed the Chapter 1 story art, Home background, and app startup loading page. Chapter 1 also supplies its existing onboarding and celebration art. The source Chapter 1 and loading images retain their decoded pixels. The Home background uses a 720 × 1600 portrait canvas so the 720 × 1600 realme can display the painting's full width. All three image bindings retain their Unity GUIDs.
+
+The built-in image generation tool extended the Home canvas above and below. The prompt requested continuation of the blue sky and side trees into the top band and the grass and meadow flowers into the bottom band, with the original framing, characters, well and landscape preserved and no new subjects or text. The final composite uses the supplied central painting with a 48-pixel blend at each vertical seam. The resulting asset is `Unity/Assets/HeartOfTheRain/App/Home/Art/HomeChapter01_Portrait.png`.
+
+Home and onboarding use the supplied Home track. Gameplay uses the supplied gameplay track. The current victory paths use the supplied level-completion cue. The two long tracks use streaming imports and the short cue is preloaded. Music and sound follow their respective existing settings.
+
+Unity 2022.3.62f3 passed 1,812 native asset, scene, layout, audio import and localized story checks. [Unity report](../../Verification/Evidence/GoldenHeart/Review471/NativeMedia.json)
+
+The signed Android gameplay test APK built with zero errors or warnings. It installed in place as Golden Heart Campaign Test on the realme RMX3938. The installed APK hash matches the build receipt. [Test APK](E:/HOTR_BuildTemp/Review470/GoldenHeart_CampaignReview470MediaFinal.apk) · [Phone install receipt](../../Verification/Evidence/GoldenHeart/Review471/Phone/InstalledReceipt.json)
+
+LDPlayer passed the onboarding, navigation, and first Level 1 swipe checks. The Android observer recorded the Home and gameplay tracks playing in their respective screens. Unity Play Mode verified the one-shot victory cue and its Sound setting. [Home capture](../../Verification/Evidence/GoldenHeart/Review471/LDPlayer/Frontend_Home.png) · [Chapter 1 capture](../../Verification/Evidence/GoldenHeart/Review471/LDPlayer/Frontend_journey.png) · [Android audio report](../../Verification/Evidence/GoldenHeart/Review471/LDPlayer/MediaAudio.json) · [Victory playback checks](../../Verification/Evidence/GoldenHeart/Review471/M68_Play_Smoke.json)
+
+## Corrected chapter artwork
+
+Review 473 imports the owner's corrected `chapter1.jpg` (village well) and `chapter2.jpg` (royal courtyard) into their shared chapter sprites, preserving the source pixels and Unity GUIDs. The existing full-width Home portrait already contains the corrected Chapter 1 composition. Home switches to the Chapter 2 sprite after the first Level 50 clear and keeps it while Chapter 2 is active. Chapter 2 has playable content pending, and the campaign frontier currently opens its completion notice from Level 51. Unity verified the sprite bindings and the frontier and rendered both backgrounds at three phone sizes. [Chapter 1 Home](../../Verification/Evidence/GoldenHeart/Review473/Home/Home_720x1600.png) · [Chapter 2 Home](../../Verification/Evidence/GoldenHeart/Review473/Home/Chapter2_Home_720x1600.png) · [Frontier checks](../../Verification/Evidence/GoldenHeart/Review473/CampaignFrontier.json)
+
+## Supplied gameplay effects
+
+Review 475 uses 20 clips from the supplied Sound Effects folder for gameplay UI, swaps, matches, power creation and activation, Hammer, Atlas shuffle, obstacle hits, goal completion and terminal loss. The replacements use the existing cue IDs, GUIDs and animation timing. The clips retain their 48 kHz mono format and were attenuated to suit the existing mix. The rocket cue has a short endpoint fade. The previously selected Home music, gameplay music and victory cue retain their original bindings. Original source credits are included in Assets/StreamingAssets/ThirdPartyNotices/GoldenHeartAudio.txt.
+
+Unity 2022.3.62f3 verified both gameplay asset bindings for all 20 imported clips. During a normal Level 1 move, AudioSource reported playback of the updated swap, match, power formation and wood-break clips. Sound off stopped the effect and suppressed subsequent cues without muting the gameplay music. [Native playback checks](../../Verification/Evidence/GoldenHeart/Review475/NativeSoundCheck.json) · [Cue mapping and level adjustments](../../Verification/Evidence/GoldenHeart/Review475/SoundEffectImports.json)
+
+The signed offline Campaign Test APK includes the new village gameplay background, updated effects and packaged audio credits. Android accepted the in-place update on the realme RMX3938. The installed APK matches the build hash and launched successfully. [Build receipt](../../Verification/Evidence/GoldenHeart/Review470/BuildBackdropAudio/BuildReceipt.json) · [Phone receipt](../../Verification/Evidence/GoldenHeart/Review475/Phone/InstalledReceipt.json)

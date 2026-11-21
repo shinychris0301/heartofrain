@@ -1,0 +1,21 @@
+from pathlib import Path
+root=Path(__file__).resolve().parents[3]
+s=(root/'Verification/Tools/Review427/FourTileDeviceReview427.cs').read_text(encoding='utf-8')
+s=s.replace('427','436').replace('LEVEL18','LEVEL27').replace('Level18','Level27').replace('Level 18','Level 27').replace('Уровень 18','Уровень 27')
+s=s.replace('game.initialLevel=18','game.initialLevel=27').replace('game.CurrentLevel==18&&game.Model.Active.Count==75','game.CurrentLevel==27&&game.Model.Active.Count==99').replace('routes.levels[0].level==18','routes.levels[0].level==27').replace('game.Model.Level,17,false,false','game.Model.Level,26,false,false')
+s=s.replace('HashSet<string>();','HashSet<string>();readonly Queue<string> captures=new Queue<string>();')
+a=s.index('  void Shot(');b=s.index('  bool Stock(',a)
+q=(root/'Verification/Tools/Review434/FourTileDeviceReview434.cs').read_text(encoding='utf-8')
+qa=q.index('  void Shot(');qb=q.index('  bool Stock(',qa)
+s=s[:a]+q[qa:qb]+s[b:]
+s=s.replace('if(manual||routePhase)report.actions.Add(row);else report.firstOrdinary=row;','if(report.actions.Count==0)report.firstOrdinary=row;report.actions.Add(row);')
+s=s.replace('game.Model.Pieces.Count==75','game.Model.Pieces.Count==99').replace('All 75 cells settle','All99 cells settle').replace('row.boxes==20','row.boxes==14')
+s=s.replace('report.released==35&&report.boxesRemoved==20&&report.bedsRemoved==45','report.released==45&&report.boxesRemoved==14&&report.bedsRemoved==54')
+s=s.replace('game.Model.Moves==30&&game.Model.Goals["ghost"]==35&&game.Model.Goals["violet"]==45','game.Model.Moves==16&&game.Model.Goals["ghost"]==45&&game.Model.Goals["violet"]==54').replace('family=="ghostbox")==20','family=="ghostbox")==14')
+s=s.replace('route=routes.levels[0];yield return Open();','route=routes.levels[0];routePhase=!manual;yield return Open();')
+s=s.replace('Save();Application.targetFrameRate=60;','Save();StartCoroutine(CaptureShots());Application.targetFrameRate=60;')
+s=s.replace('routePhase=true;yield return Open();report.status="PLAYING_LEVEL27";Save();foreach(var move in route.actions)','report.status="PLAYING_LEVEL27";Save();foreach(var move in route.actions.Skip(1))')
+s=s.replace('report.status=report.error.Length==0?"PASS_LEVEL27_DEVICE436":"FAIL_LEVEL27_DEVICE436";Save();','while(captures.Count>0)yield return new WaitForEndOfFrame();report.status=report.error.Length==0?"PASS_LEVEL27_DEVICE436":"FAIL_LEVEL27_DEVICE436";Save();game.ReviewInputBlocked=true;')
+s=s.replace('Shot("RisingSpirits.png");','if(spirits.Any(d=>d.sx>1))Shot("RisingSpirits.png");')
+(root/'Verification/Tools/Review436/FourTileDeviceReview436.cs').write_text(s,encoding='utf-8')
+print('Prepared separate manual/automatic Level27 host with queued physical captures.')

@@ -1,0 +1,24 @@
+# Level 45 — eggs, Guardian Seals and purple floor
+
+Level 45 — falling eggs, Guardian Seals and purple floor
+
+Level 44 is approved. Level 45 retains its existing 9-column/11-row, 85-cell mask, 20 moves, seed 361045, 63 one-hit eggs, two three-hit 1×2 seals and 81 floor targets. The native reference has 8 columns and 83 cells; the local adaptation retains two extra covered top cells. No board mask or obstacle anchor has been changed in this review.
+
+Fourteen native corridor colors were recovered before the five SkyDrop seekers arrive: top row blue/yellow alternating, lower row the inverse. Two extra adaptation cells retain their approved colors. The default opening now has 16 ordinary gems and no powers. The two bottom-left purple seeds correctly start empty. Event bonuses are excluded; no owned tools, Continue or economic grant is used.
+
+Eggs now fall through opened lanes instead of remaining fixed. Tiles enter above their authored column spawn points instead of appearing below obstacles. The two historical Guardian Seals use the previously approved strong red rightward threads. A falling power crossing a ray is absorbed without activating or damaging the seal; ordinary tiles and eggs pass. Adjacent matches do not damage seals. Each seal takes three direct contacts, retires independently and releases both occupied cells. The existing absorption burst, brief impact pause and moving retirement shards are retained.
+
+The purple floor spreads from covered matches and power contacts. Version 3 timing keeps each newly covered cell visible once, with the mesh and objective counter advancing together. The header order is eggs, seals, floor. The native seed-contact screenshots show floor 81→79 without changing the egg/seal goals. The local ordinary opening leaves 58 eggs and 81 floor targets; it is not compared with the native aided opening.
+
+Approved eggs, six shell-fragment resources, seals, effects, purple floor, materials and GUIDs are preserved. Shell fragments rotate, move to both sides, descend and fade later; mean travel between 0.12 and 0.86 seconds is 2.22 cells. Destruction and absorption effects remain board-masked and retire. Known obstacle families do not repeat tutorials. The exact previous Level 45 definition still recovers its five starters, fixed eggs, inert seals and older floor/refill behavior. Older pre-integration attempts also recover. Approved Level 44 is unchanged.
+
+Verification: 6100 native Unity 2022 checks, three actual GPU seal stages, zero engine errors and 32 passing regression suites. Android build: zero errors and warnings. Physical realme: 3081 audited frames; actual OS tap in an inactive corner and first ordinary vertical swipe, followed by normal-speed GameplayScreen handlers. The route clears in 12 moves with 8 left. All 63 eggs, two seals/six direct hits and 81 new floor cells settle once. There are 3 power absorptions, 101 absorption frames, 35 impact-pause frames, 281 retirement frames, 1038 floor-change frames, 1102 shell frames and 257 late-shell frames. Retry passes. Zero audited runtime, HUD, terrain-mesh, bounds, material or text faults. Installed APK hash and untouched manual Level 45 opening are verified. The approved Level 44 QA report is archived and its package removed. Main app 337 / 0.9.170 and its saved progress remain intact; backend and catalog are untouched.
+
+Reference limits: there is no canonical reviewed L045 campaign ledger. This review verifies 59 raw captures and 48 finalized source video segments. The last observed native board has no eggs/seals and one floor cell remaining; subsequent captures show Home Level 46. No accepted native move count or final remainder is inferred from ADB completion. The native run uses five entry seekers and an 8-column board. Exact later random refill, power targeting, sound and human difficulty remain unproven. Automated solvability does not establish human balance. Source checks use Unity 2022; Android uses the existing qualified Unity 6 clone. Main-app integration and earlier Review 426 tutorial gaps remain open. Level 45 is ready for owner review; Level 46 has not started.
+
+APK: E:\HOTR_BuildTemp\Review457\GoldenHeart_GameplayReview457A.apk
+SHA256: 67027400e829bd6fd3118d0bd4250a7b0f07aa143df7b18d73b357c59461b72e
+
+Changed source: `M47/Data/Levels/C01_L045.json`, `App/Profile/Runtime/VersionedLevel117.cs`, `Verification/Editor/VersionedLevel117Verification.cs`, `M46/Runtime/BoardModel.cs`, `M46/Runtime/BoardPresentation.cs`, `M47/Runtime/GameplayScreen.cs`; new exact predecessor resource/metas, `LevelFortyFive457Verification.cs`/meta and `Verification/Tools/Review457`. Existing artwork/GUIDs retained.
+
+Evidence: [Comparison](../../Verification/Evidence/GoldenHeart/Review457/Comparison.html), `ReferenceReview.json`, `NativeChecks.json`, `RegressionSummary.json`, `SourceCloneParity.json`, `DefinitionDiff.json`, source patch and phone/build receipts.

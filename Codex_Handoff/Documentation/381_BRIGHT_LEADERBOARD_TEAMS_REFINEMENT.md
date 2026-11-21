@@ -1,0 +1,19 @@
+# Review 381 — brighter Leaderboard and Teams concept
+
+## Owner feedback and source comparison
+
+The owner rejected Review 380's dark blue panel treatment, oversized apparent row gaps, and avatars that visually crowded the panel bounds. Scope remains **Leaderboard and Teams only**. The existing village header/title and painted page background are retained; a translucent light wash in the content area brightens them without replacing the artwork. The shared bottom dock remains unchanged in this pass. The Journey page remains out of scope.
+
+The local [Match Villains ranking capture](../../Verification/Evidence/MatchVillains237/Windows/Screens/20261108T181914_598484900_Checkpoint010_Leaderboard_Players_after.png) shows a connected category bar with a clearly raised active tab, a separate world selector, and densely packed result rows. Its page field is dark purple, yet high-value information sits on bright lilac/cream surfaces and character portraits, creating the brighter reading. The earlier [Review 380 preview](380_LEADERBOARD_TEAMS_GAME_UI_REDESIGN.md) instead used thick dark blue lower panel edges and source-art transparent margins that made the apparent gaps much larger. This is a visual inference from the local capture, not a claim about the reference's implementation internals. No reference art or proprietary layout asset was copied.
+
+## Applied concept changes
+
+- [Interactive concept](../../Verification/Evidence/Visual380/LeaderboardTeamsGameConcept.html) and [comparison including reference](../../Verification/Evidence/Visual380/Comparison.html) now show a bright ivory, seafoam and warm-gold palette. The selected ranking tab is light turquoise with dark navy text; inactive tabs are ivory. The selected segment remains raised within one connected bar, and the world selector is separate.
+- Ranking rows now occupy their full 58 px height, with **5 px list gaps** instead of the old art's large transparent visual gaps. The first row is 62 px. Portraits are 34×34 px, centered and clipped within rounded panel bounds. Long names use a bounded text region and ellipsis. Medal, avatar, name, level, and score have separate spaces.
+- Teams discovery rows are 54–60 px high with 5 px gaps. Team crests are capped at 32–38 px and contained inside the panels. Search and Create use the same lighter material family. The Teams page still has no redundant segmented page tabs.
+- Teams chat uses compact ivory/sky message bubbles with small tails and 27×27 px sample avatars contained inside peer bubbles, a light help-request panel, and a fixed composer. On the narrow preview, the scrollable message area ends above the composer. Text and icons remain separate from the surfaces for localization and service data.
+- The active label color changed from white on mid-cyan to dark navy on light turquoise. The calculated contrast against the selected tab's main face is about **6.8:1**; dark navy on the light panels is about **7.9:1**. This check covers the intended flat color stops, not the entire rendered artwork.
+
+## Verification and limits
+
+Edge rendered all four states at 360×640 and 390×844. The [360 px populated ranking](../../Verification/Evidence/Visual380/LeaderboardRows_360x640.png), [390 px ranking](../../Verification/Evidence/Visual380/LeaderboardRows_390x844.png), [Teams discovery](../../Verification/Evidence/Visual380/TeamsDiscovery_360x640.png), and [Teams member chat](../../Verification/Evidence/Visual380/TeamsMember_360x640.png) were visually inspected for spacing and avatar/crest containment. The preview uses local illustrative ranking and team names, not live user data. These are browser-rendered review images, **not a Unity build or a physical-device test**. Before a live app implementation, approved assets and layout values need to be applied in the active `LeaderboardR3Layout118` and `TeamsSocialLayout110` paths, preserving ranking consent, chat behavior, localization, and the shared dock.

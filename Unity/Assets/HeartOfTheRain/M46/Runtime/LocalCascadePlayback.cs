@@ -124,7 +124,7 @@ namespace HeartOfTheRain.M46 {
             var goals=b.goals.ToDictionary(g=>g.family,g=>g.count);foreach(var g in a.goals){int count;if(!goals.TryGetValue(g.family,out count)||count!=g.count)return false;}return true;
         }
         static bool SamePiece(Piece a,Piece b)=>a.id==b.id&&a.x==b.x&&a.y==b.y&&a.family==b.family&&a.color==b.color&&a.hp==b.hp&&a.power==b.power&&a.ownerId==b.ownerId;
-        static BoardStep Copy(BoardStep s)=>new BoardStep{kind=s.kind,label=s.label,duration=s.duration,triggerTime=s.triggerTime,triggerOriginId=s.triggerOriginId,before=s.before,after=s.after,powerPlan=s.powerPlan,booster=s.booster,playbackTracks=s.playbackTracks,damage=s.damage,removed=s.removed,motion=s.motion,created=s.created,collections=s.collections};
+        static BoardStep Copy(BoardStep s)=>new BoardStep{kind=s.kind,label=s.label,duration=s.duration,triggerTime=s.triggerTime,triggerOriginId=s.triggerOriginId,before=s.before,after=s.after,powerPlan=s.powerPlan,booster=s.booster,playbackTracks=s.playbackTracks,damage=s.damage,removed=s.removed,motion=s.motion,created=s.created,collections=s.collections,laserInterceptions=s.laserInterceptions,floorChanges=s.floorChanges};
         static Motion Shift(Motion m,float offset)=>new Motion{id=m.id,fromX=m.fromX,fromY=m.fromY,toX=m.toX,toY=m.toY,delay=m.delay+offset,seconds=m.seconds,landing=m.landing,spawnTop=m.spawnTop,spawned=m.spawned,clipSpawn=m.clipSpawn,path=m.path==null?null:m.path.Select(l=>new FallLeg{fromX=l.fromX,fromY=l.fromY,toX=l.toX,toY=l.toY,delay=l.delay+offset,seconds=l.seconds,distance=l.distance}).ToList()};
     }
 }

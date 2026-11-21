@@ -78,15 +78,21 @@ namespace HeartOfTheRain.App.EndLevel
                 }
                 else
                 {
+                    if(e.id=="player-avatar")
+                    {
+                        AddPlayerAvatar(rt,home.PlayerAvatar?home.PlayerAvatar:assets.Find(e.asset));
+                        continue;
+                    }
                     var im=rt.gameObject.AddComponent<Image>();im.sprite=assets.Find(e.asset);im.color=ColorOf(e.color);im.raycastTarget=false;
                     im.type=e.sliced?Image.Type.Sliced:Image.Type.Simple;im.preserveAspect=e.preserveAspect;SpriteFit.Center(im);im.pixelsPerUnitMultiplier=e.sliced?4:1;
+                    if(e.id=="exit-art")im.material=assets.approvedSettings.exitButtonMaterial;
                 }
             }
             // This is the live Settings > End Level confirmation, separate
             // from the out-of-moves confirmation owned by NoMovesPage.
             OutlinedUiText.ApplyActionLabels(nodes);
             OutlinedUiText.ApplyNamedModal(nodes,"title");
-            OutlinedUiText.ApplyNamedSoftAction(nodes,"keep-text","exit-text");
+            OutlinedUiText.ApplyNamedSoftAction(nodes,"exit-text");
             // Art and labels deliberately stay siblings so they can share exported geometry.
             foreach(var e in frame.elements)if(!string.IsNullOrEmpty(e.action))
             {
@@ -96,8 +102,23 @@ namespace HeartOfTheRain.App.EndLevel
                 nodes[e.id].gameObject.AddComponent<PreLevelButtonFeedback>().Configure(visuals.ToArray(),home.State.reduceMotion);
             }
             panelOrigin=nodes["panel"].anchoredPosition;
-            if(EventSystem.current)EventSystem.current.SetSelectedGameObject(nodes["keep"].gameObject);
+            if(EventSystem.current)EventSystem.current.SetSelectedGameObject(nodes["close"].gameObject);
             lastSize=new Vector2Int(Screen.width,Screen.height);lastSafe=Screen.safeArea;lastScale=scale;
+        }
+        void AddPlayerAvatar(RectTransform host,Sprite portrait)
+        {
+            var mask=host.gameObject.AddComponent<Image>();
+            mask.sprite=assets.Find("PlayerAvatarMask");
+            mask.raycastTarget=false;
+            host.gameObject.AddComponent<Mask>().showMaskGraphic=false;
+            var imageNode=Rect("Player avatar",host);
+            float side=host.sizeDelta.x;
+            float cover=side/Mathf.Min(portrait.rect.width,portrait.rect.height);
+            float w=portrait.rect.width*cover,h=portrait.rect.height*cover;
+            Place(imageNode,(side-w)*.5f,(side-h)*.5f,w,h);
+            var image=imageNode.gameObject.AddComponent<Image>();
+            image.sprite=portrait;
+            image.raycastTarget=false;
         }
         static Color ColorOf(string value){Color c;return ColorUtility.TryParseHtmlString(value,out c)?c:Color.white;}
         static RectTransform Rect(string name,Transform parent){var g=new GameObject(name,typeof(RectTransform));g.transform.SetParent(parent,false);return (RectTransform)g.transform;}

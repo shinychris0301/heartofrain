@@ -12,3 +12,4 @@ Scope: the extracted Heart_of_the_Rain project and its documentation.
 - Use narrow diffs; preserve .meta files. Add meaningful tests for state/transaction bugs and native evidence for rendering fixes. Do not label fake-host/source checks as Unity/device tests.
 - Report changed files, behavior, tests and material remaining limitations. Update current docs when a documented gap is actually closed.
 - Future design changes are reviewed with the user one page/component at a time. Continue defined engineering work without inventing unresolved art/mechanic choices.
+- Regular gameplay uses only Leaf (1), Heart (2), Sun (4), and Water Drop (5). Lantern (0) and Amethyst (3) regular-tile IDs are reserved for historical data migration; do not reintroduce them into active levels or visual bindings. Preserve obstacle color variants independently.

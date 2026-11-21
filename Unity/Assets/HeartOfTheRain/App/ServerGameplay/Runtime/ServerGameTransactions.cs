@@ -8,23 +8,26 @@ using HeartOfTheRain.App.RuStore;
 namespace HeartOfTheRain.App.ServerGameplay {
     public sealed partial class ServerGameSession {
         [Serializable] class WalletRequest{public string commandId;public long expectedRevision;}
-        [Serializable] sealed class ReserveRequest:WalletRequest{public int level;public int[] starting;}
+        [Serializable] sealed class ReserveRequest:WalletRequest{public int level;public int[] starting;public string configHash;public bool legacyRoute;}
         [Serializable] sealed class BuyToolRequest:WalletRequest{public int tool;}
-        public void Reserve(int level,int[] selected,Action<bool,string> done,bool settled=false){
-            if(selected==null||selected.Length!=4||selected.Any(v=>v<0||v>1)||level<1||level>50){Deliver(done,false,"InvalidServerReservation");return;}
-            if(busy&&Ready&&!closed&&journal!=null){StartCoroutine(AfterGate(()=>Reserve(level,selected,done),done));return;}
+        public void Reserve(int level,int[] selected,Action<bool,string> done,bool settled=false)=>Reserve(level,selected,null,done,settled);
+        public void Reserve(int level,int[] selected,string configHash,Action<bool,string> done,bool settled=false){
+            if(selected==null||selected.Length!=4||selected.Any(v=>v<0||v>1)||level<1||level>50||
+                (configHash!=null&&!IdentityProtocol82.Digest(configHash))){Deliver(done,false,"InvalidServerReservation");return;}
+            if(busy&&Ready&&!closed&&journal!=null){StartCoroutine(AfterGate(()=>Reserve(level,selected,configHash,done),done));return;}
             // A forfeit that failed at launch has nothing else to retry it. Finish it before starting
             // the next level, or every Play fails against the attempt the server still holds.
-            if(document?.hasPending==true&&document.pending.operation!="Reserve"){Reconcile((ok,why)=>{if(ok)Reserve(level,selected,done);else Deliver(done,false,why);});return;}
+            if(document?.hasPending==true&&document.pending.operation!="Reserve"){Reconcile((ok,why)=>{if(ok)Reserve(level,selected,configHash,done);else Deliver(done,false,why);});return;}
             if(!settled&&document?.hasPending!=true&&Ready&&wallet?.activeAttempt!=null&&!HasRestorableContinue){
                 try{if(document.attemptId!=wallet.activeAttempt.attemptId)BindActiveAttempt();}catch(Exception){Deliver(done,false,"ServerIntentSaveUnconfirmed");return;}
-                Quit((ok,why)=>{if(ok)Reserve(level,selected,done,true);else Deliver(done,false,why);});return;
+                Quit((ok,why)=>{if(ok)Reserve(level,selected,configHash,done,true);else Deliver(done,false,why);});return;
             }
             if(document?.hasPending==true&&document.pending.operation=="Reserve"){
                 var prior=JsonUtility.FromJson<ReserveRequest>(document.pending.payload);
-                if(prior.level!=level||prior.starting==null||!prior.starting.SequenceEqual(selected)){Deliver(done,false,"PendingServerReservationChanged");return;}
+                if(prior.level!=level||prior.starting==null||!prior.starting.SequenceEqual(selected)||
+                    (prior.configHash!=null&&configHash!=null&&prior.configHash!=configHash)){Deliver(done,false,"PendingServerReservationChanged");return;}
             }
-            BeginFinancial("Reserve",()=>new ReserveRequest{commandId=NewId(),expectedRevision=wallet.revision,level=level,starting=(int[])selected.Clone()},done);
+            BeginFinancial("Reserve",()=>new ReserveRequest{commandId=NewId(),expectedRevision=wallet.revision,level=level,starting=(int[])selected.Clone(),configHash=configHash},done);
         }
         public void StartAttempt(Action<bool,string> done)=>BeginFinancial("Start",()=>new WalletRequest{commandId=NewId(),expectedRevision=wallet.revision},done);
         public void Quit(Action<bool,string> done){
@@ -87,7 +90,10 @@ namespace HeartOfTheRain.App.ServerGameplay {
             var pending=Copy(document.pending);var request=JsonUtility.FromJson<WalletRequest>(pending.payload);PayReply<RuStoreWalletMutation> reply=null;
             try{
                 switch(operation){
-                    case "Reserve":var reserve=JsonUtility.FromJson<ReserveRequest>(pending.payload);walletClient.Reserve(reserve.commandId,reserve.expectedRevision,reserve.level,reserve.starting,r=>reply=r);break;
+                    case "Reserve":var reserve=JsonUtility.FromJson<ReserveRequest>(pending.payload);
+                        if(!reserve.legacyRoute&&!string.IsNullOrEmpty(reserve.configHash))
+                            walletClient.ReserveVersioned(reserve.commandId,reserve.expectedRevision,reserve.level,reserve.starting,reserve.configHash,r=>reply=r);
+                        else walletClient.Reserve(reserve.commandId,reserve.expectedRevision,reserve.level,reserve.starting,r=>reply=r);break;
                     case "Start":walletClient.Start(request.commandId,request.expectedRevision,pending.attemptId,r=>reply=r);break;
                     case "Quit":walletClient.Quit(request.commandId,request.expectedRevision,pending.attemptId,r=>reply=r);break;
                     case "Refill":walletClient.Refill(request.commandId,request.expectedRevision,r=>reply=r);break;
@@ -97,6 +103,18 @@ namespace HeartOfTheRain.App.ServerGameplay {
             }catch(Exception){done(false,"ServerDispatchUnavailable");yield break;}
             float limit=Time.unscaledTime+StallSeconds;while(reply==null&&!closed&&Time.unscaledTime<limit)yield return null;
             if(closed){done(false,"ServerSessionClosed");yield break;}
+            if(operation=="Reserve"&&reply?.error?.code=="StagingHttp404"){
+                var reserve=JsonUtility.FromJson<ReserveRequest>(pending.payload);
+                if(!reserve.legacyRoute&&!string.IsNullOrEmpty(reserve.configHash)){
+                    // The selected route is part of the durable intent. A retry after
+                    // the server upgrades must continue to use the same old route.
+                    try{reserve.legacyRoute=true;document.pending.payload=JsonUtility.ToJson(reserve);Save();}
+                    catch(Exception){done(false,"ServerIntentSaveUnconfirmed");yield break;}
+                    reply=null;walletClient.Reserve(reserve.commandId,reserve.expectedRevision,reserve.level,reserve.starting,r=>reply=r);
+                    limit=Time.unscaledTime+StallSeconds;while(reply==null&&!closed&&Time.unscaledTime<limit)yield return null;
+                    if(closed){done(false,"ServerSessionClosed");yield break;}
+                }
+            }
             if(reply==null||!reply.Succeeded){
                 string code=reply?.error?.code??"ServerCommandUnknown";
                 // Cached successes are returned before revision/rule checks.

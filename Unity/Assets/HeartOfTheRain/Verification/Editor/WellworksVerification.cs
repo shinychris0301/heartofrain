@@ -43,6 +43,13 @@ namespace HeartOfTheRain.Verification {
             Case("Existing profile schema, Daily Gift and campaign rewards remain compatible",()=>{
                 var s=Memory(10);var w=new WellworksService(s,schedule,true);s.Grant("daily/control","daily",new RewardGrant{coins=50});w.Claim(10);Check(s.Read().coins==1400&&s.Read().schemaVersion==1&&s.Read().giftClaims==0,"Reward journals coexist without migration");Check(ProfileJson.Copy(s.Read()).rewards.Count==2,"Receipts survive native JsonUtility roundtrip");
             });
+            Case("Only Wellworks preview fixtures show test reward copy",()=>{
+                var view=new WellworksView{schedule=schedule,player=Memory(10).Read(),enabled=true};
+                var ordinary=WellworksLayout.Build(393,640,view);
+                Check(ordinary.elements.Any(e=>e.id=="claim-0")&&!ordinary.elements.Any(e=>e.id=="preview"),"Claimable Wellworks has no test label");
+                view.preview=true;
+                Check(WellworksLayout.Build(393,640,view).elements.Any(e=>e.id=="preview"),"Design review retains the preview label");
+            });
             Case("Native assets, text bounds and glyphs across all locales and states",()=>{
                 var assets=AssetDatabase.LoadAssetAtPath<PreLevelAssets>("Assets/HeartOfTheRain/App/PreLevel/PreLevelAssets.asset");var go=new GameObject("Wellworks font verification",typeof(RectTransform),typeof(Text));var text=go.GetComponent<Text>();text.font=assets.home.boldFont;text.verticalOverflow=VerticalWrapMode.Truncate;text.supportRichText=false;int old=GameLocale.Current;
                 try{for(int locale=0;locale<5;locale++){GameLocale.Select(locale);foreach(int width in new[]{320,393,768})foreach(int state in Enumerable.Range(0,8)){
@@ -56,7 +63,7 @@ namespace HeartOfTheRain.Verification {
                         text.horizontalOverflow=claimLabel?HorizontalWrapMode.Overflow:HorizontalWrapMode.Wrap;if(claimLabel){while(text.fontSize>12&&text.preferredWidth>e.width+.01f)text.fontSize--;}else while(text.fontSize>9&&text.preferredHeight>e.height+.01f)text.fontSize--;bool paragraph=!claimLabel;text.font.RequestCharactersInTexture(text.text,text.fontSize);Check((paragraph||text.preferredWidth<=e.width+.5f)&&text.preferredHeight<=e.height+.5f,"Native text bounds "+locale+"/"+width+"/"+state+"/"+e.id);Check(e.text.All(c=>char.IsWhiteSpace(c)||text.font.HasCharacter(c)),"Glyphs "+e.id);}
                 }}}finally{GameLocale.Select(old);UnityEngine.Object.DestroyImmediate(go);}
             });
-            report.status=report.failures.Count==0?"PASS_NATIVE_WELLWORKS":"FAIL_NATIVE_WELLWORKS";string output=Path.GetFullPath("../Verification/Evidence/Wellworks");Directory.CreateDirectory(output);File.WriteAllText(Path.Combine(output,"Native_Checks.json"),JsonUtility.ToJson(report,true));EditorApplication.Exit(report.failures.Count==0?0:1);
+            report.status=report.failures.Count==0?"PASS_NATIVE_WELLWORKS":"FAIL_NATIVE_WELLWORKS";string output=Path.GetFullPath(Environment.GetEnvironmentVariable("HOTR_REVIEW93_OUT")??"../Verification/Evidence/Wellworks");Directory.CreateDirectory(output);File.WriteAllText(Path.Combine(output,"Native_Checks.json"),JsonUtility.ToJson(report,true));EditorApplication.Exit(report.failures.Count==0?0:1);
         }
     }
 }

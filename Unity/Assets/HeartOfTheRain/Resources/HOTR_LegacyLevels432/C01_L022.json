@@ -1,0 +1,929 @@
+{
+    "schemaVersion":  5,
+    "revision":  "Review331 isolated Level 22 crate and lantern-cabinet candidate",
+    "id":  "C01_L022",
+    "chapter":  1,
+    "levelInChapter":  22,
+    "globalLevel":  22,
+    "name":  "Recessed Square",
+    "storyBeat":  "Brace the well",
+    "columns":  9,
+    "rows":  11,
+    "coordinateSystem":  "bottom_left_y_up",
+    "activeCells":  [
+                        {
+                            "y":  0,
+                            "x":  2
+                        },
+                        {
+                            "y":  0,
+                            "x":  3
+                        },
+                        {
+                            "y":  0,
+                            "x":  5
+                        },
+                        {
+                            "y":  0,
+                            "x":  6
+                        },
+                        {
+                            "y":  1,
+                            "x":  2
+                        },
+                        {
+                            "y":  1,
+                            "x":  3
+                        },
+                        {
+                            "y":  1,
+                            "x":  5
+                        },
+                        {
+                            "y":  1,
+                            "x":  6
+                        },
+                        {
+                            "y":  2,
+                            "x":  0
+                        },
+                        {
+                            "y":  2,
+                            "x":  1
+                        },
+                        {
+                            "y":  2,
+                            "x":  2
+                        },
+                        {
+                            "y":  2,
+                            "x":  3
+                        },
+                        {
+                            "y":  2,
+                            "x":  4
+                        },
+                        {
+                            "y":  2,
+                            "x":  5
+                        },
+                        {
+                            "y":  2,
+                            "x":  6
+                        },
+                        {
+                            "y":  2,
+                            "x":  7
+                        },
+                        {
+                            "y":  2,
+                            "x":  8
+                        },
+                        {
+                            "y":  3,
+                            "x":  0
+                        },
+                        {
+                            "y":  3,
+                            "x":  1
+                        },
+                        {
+                            "y":  3,
+                            "x":  2
+                        },
+                        {
+                            "y":  3,
+                            "x":  3
+                        },
+                        {
+                            "y":  3,
+                            "x":  4
+                        },
+                        {
+                            "y":  3,
+                            "x":  5
+                        },
+                        {
+                            "y":  3,
+                            "x":  6
+                        },
+                        {
+                            "y":  3,
+                            "x":  7
+                        },
+                        {
+                            "y":  3,
+                            "x":  8
+                        },
+                        {
+                            "y":  4,
+                            "x":  0
+                        },
+                        {
+                            "y":  4,
+                            "x":  1
+                        },
+                        {
+                            "y":  4,
+                            "x":  2
+                        },
+                        {
+                            "y":  4,
+                            "x":  3
+                        },
+                        {
+                            "y":  4,
+                            "x":  4
+                        },
+                        {
+                            "y":  4,
+                            "x":  5
+                        },
+                        {
+                            "y":  4,
+                            "x":  6
+                        },
+                        {
+                            "y":  4,
+                            "x":  7
+                        },
+                        {
+                            "y":  4,
+                            "x":  8
+                        },
+                        {
+                            "y":  5,
+                            "x":  0
+                        },
+                        {
+                            "y":  5,
+                            "x":  1
+                        },
+                        {
+                            "y":  5,
+                            "x":  2
+                        },
+                        {
+                            "y":  5,
+                            "x":  3
+                        },
+                        {
+                            "y":  5,
+                            "x":  4
+                        },
+                        {
+                            "y":  5,
+                            "x":  5
+                        },
+                        {
+                            "y":  5,
+                            "x":  6
+                        },
+                        {
+                            "y":  5,
+                            "x":  7
+                        },
+                        {
+                            "y":  5,
+                            "x":  8
+                        },
+                        {
+                            "y":  6,
+                            "x":  0
+                        },
+                        {
+                            "y":  6,
+                            "x":  1
+                        },
+                        {
+                            "y":  6,
+                            "x":  2
+                        },
+                        {
+                            "y":  6,
+                            "x":  3
+                        },
+                        {
+                            "y":  6,
+                            "x":  4
+                        },
+                        {
+                            "y":  6,
+                            "x":  5
+                        },
+                        {
+                            "y":  6,
+                            "x":  6
+                        },
+                        {
+                            "y":  6,
+                            "x":  7
+                        },
+                        {
+                            "y":  6,
+                            "x":  8
+                        },
+                        {
+                            "y":  7,
+                            "x":  0
+                        },
+                        {
+                            "y":  7,
+                            "x":  1
+                        },
+                        {
+                            "y":  7,
+                            "x":  2
+                        },
+                        {
+                            "y":  7,
+                            "x":  3
+                        },
+                        {
+                            "y":  7,
+                            "x":  4
+                        },
+                        {
+                            "y":  7,
+                            "x":  5
+                        },
+                        {
+                            "y":  7,
+                            "x":  6
+                        },
+                        {
+                            "y":  7,
+                            "x":  7
+                        },
+                        {
+                            "y":  7,
+                            "x":  8
+                        },
+                        {
+                            "y":  8,
+                            "x":  0
+                        },
+                        {
+                            "y":  8,
+                            "x":  1
+                        },
+                        {
+                            "y":  8,
+                            "x":  2
+                        },
+                        {
+                            "y":  8,
+                            "x":  3
+                        },
+                        {
+                            "y":  8,
+                            "x":  4
+                        },
+                        {
+                            "y":  8,
+                            "x":  5
+                        },
+                        {
+                            "y":  8,
+                            "x":  6
+                        },
+                        {
+                            "y":  8,
+                            "x":  7
+                        },
+                        {
+                            "y":  8,
+                            "x":  8
+                        },
+                        {
+                            "y":  9,
+                            "x":  0
+                        },
+                        {
+                            "y":  9,
+                            "x":  1
+                        },
+                        {
+                            "y":  9,
+                            "x":  2
+                        },
+                        {
+                            "y":  9,
+                            "x":  3
+                        },
+                        {
+                            "y":  9,
+                            "x":  4
+                        },
+                        {
+                            "y":  9,
+                            "x":  5
+                        },
+                        {
+                            "y":  9,
+                            "x":  6
+                        },
+                        {
+                            "y":  9,
+                            "x":  7
+                        },
+                        {
+                            "y":  9,
+                            "x":  8
+                        },
+                        {
+                            "y":  10,
+                            "x":  0
+                        },
+                        {
+                            "y":  10,
+                            "x":  1
+                        },
+                        {
+                            "y":  10,
+                            "x":  2
+                        },
+                        {
+                            "y":  10,
+                            "x":  3
+                        },
+                        {
+                            "y":  10,
+                            "x":  4
+                        },
+                        {
+                            "y":  10,
+                            "x":  5
+                        },
+                        {
+                            "y":  10,
+                            "x":  6
+                        },
+                        {
+                            "y":  10,
+                            "x":  7
+                        },
+                        {
+                            "y":  10,
+                            "x":  8
+                        }
+                    ],
+    "initialTiles":  [
+                         {
+                             "y":  10,
+                             "color":  1,
+                             "x":  0
+                         },
+                         {
+                             "y":  10,
+                             "color":  1,
+                             "x":  1
+                         },
+                         {
+                             "y":  10,
+                             "color":  4,
+                             "x":  2
+                         },
+                         {
+                             "y":  10,
+                             "color":  1,
+                             "x":  3
+                         },
+                         {
+                             "y":  10,
+                             "color":  2,
+                             "x":  5
+                         },
+                         {
+                             "y":  10,
+                             "color":  4,
+                             "x":  6
+                         },
+                         {
+                             "y":  10,
+                             "color":  4,
+                             "x":  7
+                         },
+                         {
+                             "y":  10,
+                             "color":  2,
+                             "x":  8
+                         },
+                         {
+                             "y":  9,
+                             "color":  2,
+                             "x":  0
+                         },
+                         {
+                             "y":  9,
+                             "color":  1,
+                             "x":  1
+                         },
+                         {
+                             "y":  9,
+                             "color":  2,
+                             "x":  2
+                         },
+                         {
+                             "y":  9,
+                             "color":  2,
+                             "x":  6
+                         },
+                         {
+                             "y":  9,
+                             "color":  4,
+                             "x":  7
+                         },
+                         {
+                             "y":  9,
+                             "color":  2,
+                             "x":  8
+                         },
+                         {
+                             "y":  8,
+                             "color":  1,
+                             "x":  0
+                         },
+                         {
+                             "y":  8,
+                             "color":  2,
+                             "x":  1
+                         },
+                         {
+                             "y":  8,
+                             "color":  2,
+                             "x":  7
+                         },
+                         {
+                             "y":  8,
+                             "color":  4,
+                             "x":  8
+                         },
+                         {
+                             "y":  7,
+                             "color":  4,
+                             "x":  0
+                         },
+                         {
+                             "y":  7,
+                             "color":  1,
+                             "x":  8
+                         }
+                     ],
+    "obstacles":  [
+                      {
+                          "y":  2,
+                          "family":  "cabinet",
+                          "hp":  5,
+                          "x":  0
+                      },
+                      {
+                          "y":  2,
+                          "family":  "cabinet",
+                          "hp":  5,
+                          "x":  7
+                      },
+                      {
+                          "y":  0,
+                          "family":  "cabinet",
+                          "hp":  5,
+                          "x":  2
+                      },
+                      {
+                          "y":  0,
+                          "family":  "cabinet",
+                          "hp":  5,
+                          "x":  5
+                      },
+                      {
+                          "y":  2,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  2
+                      },
+                      {
+                          "y":  2,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  3
+                      },
+                      {
+                          "y":  2,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  4
+                      },
+                      {
+                          "y":  2,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  5
+                      },
+                      {
+                          "y":  2,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  6
+                      },
+                      {
+                          "y":  3,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  2
+                      },
+                      {
+                          "y":  3,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  3
+                      },
+                      {
+                          "y":  3,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  4
+                      },
+                      {
+                          "y":  3,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  5
+                      },
+                      {
+                          "y":  3,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  6
+                      },
+                      {
+                          "y":  4,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  0
+                      },
+                      {
+                          "y":  4,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  1
+                      },
+                      {
+                          "y":  4,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  2
+                      },
+                      {
+                          "y":  4,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  3
+                      },
+                      {
+                          "y":  4,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  4
+                      },
+                      {
+                          "y":  4,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  5
+                      },
+                      {
+                          "y":  4,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  6
+                      },
+                      {
+                          "y":  4,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  7
+                      },
+                      {
+                          "y":  4,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  8
+                      },
+                      {
+                          "y":  5,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  0
+                      },
+                      {
+                          "y":  5,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  1
+                      },
+                      {
+                          "y":  5,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  2
+                      },
+                      {
+                          "y":  5,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  3
+                      },
+                      {
+                          "y":  5,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  4
+                      },
+                      {
+                          "y":  5,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  5
+                      },
+                      {
+                          "y":  5,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  6
+                      },
+                      {
+                          "y":  5,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  7
+                      },
+                      {
+                          "y":  5,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  8
+                      },
+                      {
+                          "y":  6,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  0
+                      },
+                      {
+                          "y":  6,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  1
+                      },
+                      {
+                          "y":  6,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  2
+                      },
+                      {
+                          "y":  6,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  3
+                      },
+                      {
+                          "y":  6,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  4
+                      },
+                      {
+                          "y":  6,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  5
+                      },
+                      {
+                          "y":  6,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  6
+                      },
+                      {
+                          "y":  6,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  7
+                      },
+                      {
+                          "y":  6,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  8
+                      },
+                      {
+                          "y":  7,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  1
+                      },
+                      {
+                          "y":  7,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  2
+                      },
+                      {
+                          "y":  7,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  3
+                      },
+                      {
+                          "y":  7,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  4
+                      },
+                      {
+                          "y":  7,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  5
+                      },
+                      {
+                          "y":  7,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  6
+                      },
+                      {
+                          "y":  7,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  7
+                      },
+                      {
+                          "y":  8,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  2
+                      },
+                      {
+                          "y":  8,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  3
+                      },
+                      {
+                          "y":  8,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  4
+                      },
+                      {
+                          "y":  8,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  5
+                      },
+                      {
+                          "y":  8,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  6
+                      },
+                      {
+                          "y":  9,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  3
+                      },
+                      {
+                          "y":  9,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  4
+                      },
+                      {
+                          "y":  9,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  5
+                      },
+                      {
+                          "y":  10,
+                          "family":  "crate",
+                          "hp":  1,
+                          "x":  4
+                      }
+                  ],
+    "initialPowerUps":  [
+
+                        ],
+    "activeColors":  [
+                         1,
+                         2,
+                         4,
+                         5
+                     ],
+    "tileSeed":  58222,
+    "spawnPoints":  [
+                        {
+                            "y":  10,
+                            "x":  0
+                        },
+                        {
+                            "y":  10,
+                            "x":  1
+                        },
+                        {
+                            "y":  10,
+                            "x":  2
+                        },
+                        {
+                            "y":  10,
+                            "x":  3
+                        },
+                        {
+                            "y":  10,
+                            "x":  4
+                        },
+                        {
+                            "y":  10,
+                            "x":  5
+                        },
+                        {
+                            "y":  10,
+                            "x":  6
+                        },
+                        {
+                            "y":  10,
+                            "x":  7
+                        },
+                        {
+                            "y":  10,
+                            "x":  8
+                        }
+                    ],
+    "gravity":  "down_per_vertical_active_segment; fixed bodies block fall",
+    "obstaclePlacement":  "Authored contiguous banks and reserved multi-cell anchors; no randomized obstacle positions.",
+    "cellOccupancy":  "One gem or one reserved obstacle cell; no overlays or underlays.",
+    "deliveryExits":  [
+
+                      ],
+    "deliveryRoutes":  [
+
+                       ],
+    "introducesVariant":  null,
+    "mossRegrowth":  null,
+    "movesProposal":  27,
+    "difficultyIntent":  "Dense obstacle field with a free opening column clear",
+    "introduces":  "freeOpeningAxe",
+    "introducedFamilies":  [
+
+                           ],
+    "familiesPresent":  [
+                            "crate",
+                            "cabinet"
+                        ],
+    "targetTypeCount":  3,
+    "targetTypeLimit":  4,
+    "objectivePolicy":  "2 introductory/easy/relief; 3 standard; 4 hard/super-hard/finale. Obstacle and delivery goals only; no extra color goal.",
+    "lesson":  "The opening Axe clears the center column for free. Then open cabinets and collect all lantern lights.",
+    "goals":  [
+                  {
+                      "count":  53,
+                      "family":  "crate"
+                  },
+                  {
+                      "count":  16,
+                      "family":  "rainlight"
+                  }
+              ],
+    "formations":  [
+
+                   ],
+    "metrics":  {
+                    "status":  "REVIEW331_MODEL_CHECK_PENDING",
+                    "activeCells":  89,
+                    "occupiedObstacleCells":  69,
+                    "coveragePercent":  77.53,
+                    "coverageCapPercent":  43.0
+                },
+    "validation":  {
+                       "status":  "REVIEW331_NOT_VALIDATED"
+                   },
+    "introductionTitle":  "Free Axe",
+    "introductionInstruction":  "The opening Axe clears the center column for free. Then open cabinets and collect all lantern lights.",
+    "integrationNotes":  [
+                             "Board mask, dimensions, approved sprite art and palette are preserved.",
+                             "Move budgets are proposals; natural-play balance requires playtesting."
+                         ],
+    "balancePass":  {
+                        "status":  "REVIEW331_NOT_VALIDATED",
+                        "scope":  "Observed 9x11/27/53 crates/16 bulbs/4 shutters; local Axe substitutes reference Cannon. No human balance claim."
+                    },
+    "refillBelowFixedObstacles":  true,
+    "cabinetHitLimitPerTurn":  2,
+    "anchoredCrates":  true,
+    "freeOpeningAxe":  true,
+    "freeOpeningAxeColumn":  4,
+    "tilePaletteVersion":  1
+}

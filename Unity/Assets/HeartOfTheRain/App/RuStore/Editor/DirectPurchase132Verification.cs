@@ -1,7 +1,10 @@
 #if UNITY_EDITOR
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
+using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.Profile;
 using HeartOfTheRain.App.Localization;
 using HeartOfTheRain.App.ShopCheckout86;
@@ -9,7 +12,9 @@ using HeartOfTheRain.App.Shop;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace HeartOfTheRain.App.RuStore.Editor {
     public static class DirectPurchase132Verification {
@@ -423,6 +428,177 @@ namespace HeartOfTheRain.App.RuStore.Editor {
             }finally{if(Directory.Exists(root))Directory.Delete(root,true);}
         }
         [Serializable] sealed class Result {public string status;public int checks;}
+
+        const string ShopOpenKey = "HOTR.Verification.ShopOpen";
+        const BindingFlags ShopFixtureFields = BindingFlags.Instance | BindingFlags.NonPublic;
+
+        [Serializable] sealed class ShopOpenResult {
+            public string status, unity, error;
+            public string scope = "Unity Play Mode, actual Shop page and checkout callbacks with a scripted store. Timings measure Editor main-thread work and canvas updates.";
+            public bool baseline, firstOpenNotificationRetained, unchangedReopenRetained, offerOpenRetained, offerCloseRetained;
+            public bool scrollRetained, localeUpdated, quoteApplied, quoteEnabledBuy;
+            public double firstShowMs, firstNotifyAndLateUpdateMs, reopenMs, offerOpenMs, offerCloseMs;
+            public float scrollBefore, scrollAfter;
+            public int firstNodeCount, catalogReads;
+            public List<string> observedErrors = new List<string>();
+        }
+
+        static ShopOpenResult shopOpen;
+
+        public static void RunShopOpen(){
+            if(!Application.isBatchMode)throw new InvalidOperationException("Use the batch runner to isolate the Shop opening test.");
+            if(string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("HOTR_SHOP_OPEN_OUTPUT")))
+                throw new InvalidOperationException("Set HOTR_SHOP_OPEN_OUTPUT to the report directory.");
+            EditorSceneManager.OpenScene("Assets/HeartOfTheRain/App/Shop/Scenes/M63_Shop_Review.unity");
+            var page=UnityEngine.Object.FindFirstObjectByType<ShopPage>();
+            if(!page)throw new InvalidOperationException("The review scene is missing its Shop page.");
+            page.openOnStart=false;
+            SessionState.SetBool(ShopOpenKey,true);
+            SessionState.SetFloat(ShopOpenKey+".started",(float)EditorApplication.timeSinceStartup);
+            AttachShopOpen();
+            EditorApplication.isPlaying=true;
+        }
+
+        [InitializeOnLoadMethod]
+        static void AttachShopOpen(){
+            if(!SessionState.GetBool(ShopOpenKey,false))return;
+            shopOpen=new ShopOpenResult{
+                unity=Application.unityVersion,baseline=Environment.GetEnvironmentVariable("HOTR_SHOP_OPEN_BASELINE")=="1"
+            };
+            Application.logMessageReceived-=ShopOpenLog;
+            Application.logMessageReceived+=ShopOpenLog;
+            EditorApplication.update-=RunReadyShopOpen;
+            EditorApplication.update+=RunReadyShopOpen;
+        }
+
+        static void ShopOpenLog(string message,string stack,LogType type){
+            if(type==LogType.Error||type==LogType.Exception||type==LogType.Assert)
+                shopOpen.observedErrors.Add(message);
+        }
+
+        static void RunReadyShopOpen(){
+            try{
+                if(EditorApplication.timeSinceStartup-SessionState.GetFloat(ShopOpenKey+".started",0)>45)
+                    throw new TimeoutException("Shop review scene did not initialize.");
+                if(!EditorApplication.isPlaying||EditorApplication.isCompiling||EditorApplication.isUpdating)return;
+                var page=UnityEngine.Object.FindFirstObjectByType<ShopPage>();
+                if(!page||page.ReviewSession==null)return;
+                VerifyShopOpen(page);
+                RequireShop(shopOpen.observedErrors.Count==0,"Unity logged an error during the Shop review.");
+                shopOpen.status=shopOpen.baseline?"OBSERVED_NATIVE_SHOP_OPEN_BASELINE":"PASS_NATIVE_SHOP_OPEN";
+                FinishShopOpen(0);
+            }catch(Exception error){
+                shopOpen.status="FAIL_NATIVE_SHOP_OPEN";
+                shopOpen.error=error.ToString();
+                FinishShopOpen(1);
+            }
+        }
+
+        static void VerifyShopOpen(ShopPage page){
+            RequireShop(!page.IsVisible,"Expected Shop to open from Home during the test.");
+            const string bodyId="offer-coins-1000-view";
+            const string labelId="offer-coins-1000-view-label";
+            var pageType=typeof(ShopPage);
+            var lateUpdate=pageType.GetMethod("LateUpdate",ShopFixtureFields);
+            var nodes=(Dictionary<string,RectTransform>)pageType.GetField("nodes",ShopFixtureFields).GetValue(page);
+            RequireShop(lateUpdate!=null&&nodes!=null,"Shop lifecycle fixture seam is missing.");
+            var store=new FakeStore();
+            var ledger=new DirectPurchaseLedger(new ProfileService(new MemoryProfileRepository(PlayerProfile.New(new[]{5,5,3,2}))));
+            var direct=page.gameObject.AddComponent<DirectShopCheckoutHost132>();
+            typeof(DirectShopCheckoutHost132).GetField("flow",ShopFixtureFields)
+                .SetValue(direct,new DirectPurchaseCoordinator(ledger,store,false));
+            pageType.GetField("directCheckout",ShopFixtureFields).SetValue(page,direct);
+            var checkoutChanged=pageType.GetMethod("CheckoutChanged",ShopFixtureFields);
+            direct.Changed+=(Action)Delegate.CreateDelegate(typeof(Action),page,checkoutChanged);
+
+            int previousLocale=GameLocale.Current;
+            try{
+                GameLocale.Select(4);
+                shopOpen.firstShowMs=TimeShop(page.Show);
+                RequireShop(page.IsVisible&&nodes.ContainsKey(bodyId),"The first Shop entry did not build the offer controls.");
+                var firstBody=nodes[bodyId];
+                var firstHeader=nodes["title"];
+                shopOpen.firstNodeCount=nodes.Count;
+                // Emit the real host's opening state event even if production schedules it after the first paint.
+                shopOpen.firstNotifyAndLateUpdateMs=TimeShop(()=>{direct.Show();lateUpdate.Invoke(page,null);});
+                shopOpen.firstOpenNotificationRetained=firstBody==nodes[bodyId]&&firstHeader==nodes["title"];
+                var scroll=(ScrollRect)pageType.GetField("scroll",ShopFixtureFields).GetValue(page);
+                scroll.verticalNormalizedPosition=.41f;
+                shopOpen.scrollBefore=scroll.verticalNormalizedPosition;
+                var beforeHide=nodes[bodyId];
+                var headerBeforeHide=nodes["title"];
+                page.Hide();
+                RequireShop(!page.IsVisible&&page.home.PresentationInteractable,"Closing Shop did not restore Home.");
+                shopOpen.reopenMs=TimeShop(()=>{page.Show();lateUpdate.Invoke(page,null);});
+                shopOpen.unchangedReopenRetained=beforeHide==nodes[bodyId]&&headerBeforeHide==nodes["title"];
+                shopOpen.scrollAfter=scroll.verticalNormalizedPosition;
+                shopOpen.scrollRetained=Mathf.Abs(shopOpen.scrollAfter-shopOpen.scrollBefore)<.015f;
+                RequireShop(shopOpen.scrollRetained,"Reopening Shop changed the saved scroll position.");
+                RequireShop(store.productReads==0,"Shop navigation fetched the catalogue.");
+
+                var beforeOpen=nodes[bodyId];
+                var headerBeforeOpen=nodes["title"];
+                shopOpen.offerOpenMs=TimeShop(()=>page.Request("offer:coins-1000"));
+                RequireShop(page.ReviewSession.OpenOfferId=="coins-1000"&&nodes.ContainsKey("detail-close")&&!scroll.enabled,
+                    "Opening an offer did not show and focus its modal.");
+                shopOpen.offerOpenRetained=beforeOpen==nodes[bodyId]&&headerBeforeOpen==nodes["title"];
+                RequireShop(nodes["detail-back"].GetComponent<HomeControlLabel>().action=="checkout:retry",
+                    "An offer without a provider quote authorized purchase.");
+                direct.Prewarm();
+                lateUpdate.Invoke(page,null);
+                Canvas.ForceUpdateCanvases();
+                string price=direct.Price("coins-1000");
+                shopOpen.quoteApplied=!string.IsNullOrEmpty(price)&&nodes[labelId].GetComponent<Text>().text==price&&
+                    nodes["detail-price"].GetComponent<Text>().text==price;
+                shopOpen.quoteEnabledBuy=nodes["detail-back"].GetComponent<HomeControlLabel>().action=="checkout:buy:coins-1000"&&
+                    nodes["detail-back"].GetComponent<Button>().interactable;
+                RequireShop(shopOpen.quoteApplied&&shopOpen.quoteEnabledBuy,"A newly validated quote did not update the offer and its action.");
+
+                var beforeClose=nodes[bodyId];
+                var headerBeforeClose=nodes["title"];
+                shopOpen.offerCloseMs=TimeShop(()=>page.Request("close"));
+                RequireShop(!page.ReviewSession.Modal&&!nodes.ContainsKey("detail-close")&&scroll.enabled,
+                    "Closing the offer did not restore scrolling.");
+                shopOpen.offerCloseRetained=beforeClose==nodes[bodyId]&&headerBeforeClose==nodes["title"];
+                RequireShop(Mathf.Abs(scroll.verticalNormalizedPosition-shopOpen.scrollBefore)<.015f,
+                    "Opening and closing an offer changed the scroll position.");
+                GameLocale.Select(0);
+                page.Hide();
+                page.Show();
+                lateUpdate.Invoke(page,null);
+                var title=nodes["title"].GetComponent<TMPro.TMP_Text>();
+                shopOpen.localeUpdated=title?title.text=="Shop":nodes["title"].GetComponent<Text>().text=="Shop";
+                RequireShop(shopOpen.localeUpdated,"Reopening Shop used the previous language.");
+                shopOpen.catalogReads=store.productReads;
+                RequireShop(store.productReads==1&&store.purchaseCalls==0,"Only the explicit fixture prewarm may contact its scripted store.");
+                if(!shopOpen.baseline){
+                    RequireShop(shopOpen.firstOpenNotificationRetained,"An unchanged checkout notification rebuilt the first Shop panel.");
+                    RequireShop(shopOpen.unchangedReopenRetained,"An unchanged reopen rebuilt the Shop panel.");
+                    RequireShop(shopOpen.offerOpenRetained&&shopOpen.offerCloseRetained,"An offer detail transition rebuilt the Shop panel.");
+                }
+            }finally{
+                page.Hide();
+                GameLocale.Select(previousLocale);
+            }
+        }
+        static double TimeShop(Action action){
+            var watch=System.Diagnostics.Stopwatch.StartNew();
+            action();
+            Canvas.ForceUpdateCanvases();
+            return watch.Elapsed.TotalMilliseconds;
+        }
+        static void RequireShop(bool condition,string message){
+            if(!condition)throw new InvalidOperationException(message);
+        }
+        static void FinishShopOpen(int code){
+            EditorApplication.update-=RunReadyShopOpen;
+            Application.logMessageReceived-=ShopOpenLog;
+            SessionState.EraseBool(ShopOpenKey);
+            string directory=Path.GetFullPath(Environment.GetEnvironmentVariable("HOTR_SHOP_OPEN_OUTPUT"));
+            Directory.CreateDirectory(directory);
+            File.WriteAllText(Path.Combine(directory,"ShopOpen.json"),JsonUtility.ToJson(shopOpen,true));
+            EditorApplication.Exit(code);
+        }
     }
 }
 #endif

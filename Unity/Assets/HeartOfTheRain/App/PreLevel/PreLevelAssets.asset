@@ -19,6 +19,10 @@ MonoBehaviour:
   rewardStars: 1
   retryLifeIcon: {fileID: 21300000, guid: ae5b452b0a6d5243858333fd6e28c726, type: 3}
   sprites:
+  - id: coin_1
+    sprite: {fileID: 21300000, guid: 06e18e3a281a4e7784ac2bd268902395, type: 3}
+  - id: emeraldIcon
+    sprite: {fileID: 21300000, guid: eaa563212acf4d498cb346912c68f674, type: 3}
   - id: Bomb
     sprite: {fileID: 21300000, guid: e009a279259b587a97217bd9741a8b3b, type: 3}
   - id: BoosterSelected

@@ -14,7 +14,7 @@ namespace HeartOfTheRain.App.Profile {
         public static string T(string key){string[] values;return Text.TryGetValue(key,out values)?values[GameLocale.Current]:DailyGiftText.T(key);}
     }
     public sealed class WellworksView {
-        public WellworksSchedule schedule;public PlayerProfile player;public bool enabled,received,error,claimError;
+        public WellworksSchedule schedule;public PlayerProfile player;public bool enabled,received,error,claimError,preview;
     }
     public static class WellworksLayout {
         public static HomeFrame Build(float width,float height,WellworksView view)=>WellworksDesignLayout.Build(width,height,view);

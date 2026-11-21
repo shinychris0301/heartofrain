@@ -33,9 +33,10 @@ namespace HeartOfTheRain.Branding.Fonts.Editor {
                                 role=="helper"?assets.regular:assets.bold;
                             Check(t.font==expected,"Font or missing-glyph fallback for "+role+" in "+GameLocale.Codes[locale]);
                             Check(t.font==candidate,"Option F source font renders "+role+" in "+GameLocale.Codes[locale]);
-                            Check(t.alignment==TextAnchor.MiddleCenter && t.resizeTextForBestFit &&
+                            var alignment=role=="goal-count"?TextAnchor.MiddleRight:TextAnchor.MiddleCenter;
+                            Check(t.alignment==alignment && t.resizeTextForBestFit &&
                                   t.rectTransform.rect.width>0 && t.rectTransform.rect.height>0,
-                                  "HUD text remains centered in a bounded box: "+role);
+                                  "HUD text keeps its alignment and bounded box: "+role);
                             checks+=3;
                         }
                         goals[0].count=0;hud.UpdateState(12,5,goals,new BoosterInventory{hammer=0,axe=3,ram=3,atlas=3},-1,false,"");

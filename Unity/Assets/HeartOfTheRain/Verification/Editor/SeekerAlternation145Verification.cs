@@ -58,8 +58,22 @@ namespace HeartOfTheRain.Verification {
                 Check(ui!=null&&ui.boards!=null&&ui.boards.levels.Length==50,"Authored Chapter 1 boards missing",report);
                 foreach(var source in ui.boards.levels) {
                     var campaign=new BoardModel(JsonUtility.FromJson<LevelData>(source.text));
-                    var swap=campaign.LegalSwaps().First();
-                    var result=campaign.Swap(swap[0].x,swap[0].y,swap[1].x,swap[1].y);
+                    TurnResult result;
+                    if(campaign.OpeningHammerPending)
+                        result=campaign.UseFreeOpeningHammer(campaign.Level.freeOpeningHammerX,campaign.Level.freeOpeningHammerY);
+                    else if(campaign.OpeningRamPending)result=campaign.UseFreeOpeningRam();
+                    else if(campaign.OpeningAxePending)result=campaign.UseFreeOpeningAxe();
+                    else if(campaign.OpeningAtlasPending)result=campaign.UseFreeOpeningAtlas();
+                    else {
+                        var swap=campaign.LegalSwaps().FirstOrDefault(pair=>!campaign.LaserOpeningPending442||
+                            campaign.IsLaserOpeningSwap442(pair[0].x,pair[0].y,pair[1].x,pair[1].y));
+                        if(swap!=null)result=campaign.Swap(swap[0].x,swap[0].y,swap[1].x,swap[1].y);
+                        else {
+                            var power=campaign.Pieces.Values.FirstOrDefault(piece=>piece.family=="power");
+                            Check(power!=null,"No allowed opening action on "+campaign.Level.id,report);
+                            result=campaign.Tap(power.x,power.y);
+                        }
+                    }
                     Check(result.accepted&&campaign.Status!="Resolution limit"&&campaign.Status!="Engine fault","Authored board did not settle "+campaign.Level.id,report);
                     campaign.Validate();report.levelsChecked++;
                 }

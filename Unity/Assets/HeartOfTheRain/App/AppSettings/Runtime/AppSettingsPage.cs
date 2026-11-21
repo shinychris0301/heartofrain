@@ -60,7 +60,10 @@ namespace HeartOfTheRain.App.AppSettings
    if(action=="shop"&&session.Page=="inventory"){Hide(false);home.NavigationRequested.Invoke("shop");return;}
    float position=scroll.verticalNormalizedPosition;string focus="";
    if(action=="back"){session.Back();position=1;focus=session.Page=="main"?lastSection:"return";}
-   else if(action.StartsWith("toggle:",StringComparison.Ordinal)){if(!session.Toggle(action.Substring(7)))return;focus="preference-"+action.Substring(7);}
+   else if(action.StartsWith("toggle:",StringComparison.Ordinal)){
+    string preference=action.Substring(7);if(!session.Toggle(preference))return;focus="preference-"+preference;
+    if(preference=="music"){var music=home.GetComponent<HomeMusicPlayer>();if(music)music.SetMusicEnabled(session.Preferences.Music);}
+   }
    else if(action.StartsWith("language:",StringComparison.Ordinal)){int i;if(!int.TryParse(action.Substring(9),out i)||!session.ChooseLanguage(i))return;focus="language-"+i;}
    else if(action.StartsWith("faq:",StringComparison.Ordinal)){int i;if(!int.TryParse(action.Substring(4),out i)||!session.ToggleHelp(i))return;focus="help-"+i;}
    else if(action.StartsWith("link:",StringComparison.Ordinal))

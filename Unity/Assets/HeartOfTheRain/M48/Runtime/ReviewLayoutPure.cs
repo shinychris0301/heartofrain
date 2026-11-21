@@ -24,6 +24,11 @@ namespace HeartOfTheRain.M48 {
     }
     public struct ReviewLayout {
         public float height,cell;
+        // A narrower mask must not enlarge the shared gameplay artwork.
+        public static ReviewLayout ComputeForGameplay(float width,float height,int columns,int rows) {
+            if(columns<1)throw new ArgumentOutOfRangeException("Invalid board columns");
+            return Compute(width,height,Math.Max(9,columns),rows);
+        }
         public static ReviewLayout Compute(float width,float height,int columns,int rows) {
             if(width<=0||height<=0||columns<1||rows<1)throw new ArgumentOutOfRangeException("Invalid safe area or board dimensions");
             float logicalHeight=height*720/width;

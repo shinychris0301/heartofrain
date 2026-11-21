@@ -15,7 +15,7 @@ namespace HeartOfTheRain.App.EndLevel.Editor
   {
    var a=AssetDatabase.LoadAssetAtPath<EndLevelAssets>(Root+"/EndLevelAssets.asset");
    if(!a||!a.approvedSettings||!a.approvedSettings.approvedUI||!a.approvedSettings.approvedUI.home)throw new System.Exception("Incomplete M58 asset bindings");
-   foreach(string id in new[]{"ModalShell_R2","R4_Start","Close","ExitButton","Avatar_Ivan_Home","QuantityBadge_R2","LifeLostHeart"})if(!a.Find(id))throw new System.Exception("Missing M58 sprite: "+id);
+   foreach(string id in new[]{"ModalShell_R2","R4_Start","Close","ExitButton","Avatar_Ivan_Home","PlayerAvatarMask","QuantityBadge_R2","LifeLostHeart"})if(!a.Find(id))throw new System.Exception("Missing M58 sprite: "+id);
    var t=(TextureImporter)AssetImporter.GetAtPath(Root+"/Art/LifeLostHeart.png");
    if(!t.sRGBTexture||t.mipmapEnabled||t.textureCompression!=TextureImporterCompression.Uncompressed)throw new System.Exception("Unexpected M58 heart import policy");
    Debug.Log("M58 asset references and import policy pass. Run Play Mode to verify native rendering and behavior.");

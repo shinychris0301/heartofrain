@@ -33,7 +33,7 @@ namespace HeartOfTheRain.App.Profile {
             home.ShowEvents(false);Open();if(ServerMode&&!serverBusy)BeginServer(0);}
         void LoadView(){
             if(ServerMode){serverRewards=ServerRewardsSession.Select(profile.ServerSession);var state=serverRewards.Coordinator;var data=state.PlayerId==profile.ServerSession.PlayerId?state.Wellworks:null;view=data==null?new WellworksView{schedule=profile.Wellworks.Schedule}:ServerRewardProjection.Wellworks(data,state.PlayerId);view.error=serverError&&data==null;view.claimError=serverError&&data!=null;view.received=serverReceived;view.enabled=view.enabled&&!serverBusy;return;}
-            view=new WellworksView();
+            view=new WellworksView{preview=profile.IsTransient};
             try{if(!profile.Ready&&!profile.Refresh())throw new InvalidOperationException("Save unavailable");view.schedule=profile.Wellworks.Schedule;view.enabled=profile.Wellworks.Enabled;view.player=profile.Service.Read();}catch(Exception){view.error=true;retry=()=>{profile.Refresh();Show();};}
         }
         void Open(){Build();canvas.gameObject.SetActive(true);home.SetPresentation(!view.error||home.PresentationVisible,false);Render();Focus(view.error?"retry":"close");if(!home.State.reduceMotion)opening=StartCoroutine(OpenMotion());}

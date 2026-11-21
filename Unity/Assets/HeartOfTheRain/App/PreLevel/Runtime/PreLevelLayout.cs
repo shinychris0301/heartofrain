@@ -1,44 +1,49 @@
 using HeartOfTheRain.App.Localization;
 using System;
 using HeartOfTheRain.App.Home;
+using HeartOfTheRain.M47;
+using UnityEngine;
 namespace HeartOfTheRain.App.PreLevel
 {
     // One geometry definition for the Unity view and the offline design review.
     public static class PreLevelLayout
     {
         const string Ink="#17354E", Secondary="#526777";
+        internal const int VisibleGoalSlots=4;
         static HomeElement Add(HomeFrame f,string id,string kind,float x,float y,float w,float h,string parent="panel")
         {var e=new HomeElement{id=id,kind=kind,parent=parent,x=x,y=y,width=w,height=h};f.elements.Add(e);return e;}
-        static void Art(HomeFrame f,string id,string asset,float x,float y,float w,float h,bool sliced=false,string color="#FFFFFF")
-        {var e=Add(f,id,"sprite",x,y,w,h);e.asset=asset;e.sliced=sliced;e.color=color;e.preserveAspect=!sliced;}
-        static void Label(HomeFrame f,string id,string text,float x,float y,float w,float h,int size,string color=Ink,bool shadow=false)
-        {var e=Add(f,id,"text",x,y,w,h);e.text=GameLocale.Element(id,text);e.fontSize=size;e.color=color;e.shadow=shadow;}
+        static void Art(HomeFrame f,string id,string asset,float x,float y,float w,float h,bool sliced=false,string color="#FFFFFF",string parent="panel")
+        {var e=Add(f,id,"sprite",x,y,w,h,parent);e.asset=asset;e.sliced=sliced;e.color=color;e.preserveAspect=!sliced;}
+        static void Label(HomeFrame f,string id,string text,float x,float y,float w,float h,int size,string color=Ink,bool shadow=false,string parent="panel")
+        {var e=Add(f,id,"text",x,y,w,h,parent);e.text=GameLocale.Element(id,text);e.fontSize=size;e.color=color;e.shadow=shadow;}
         static void Hit(HomeFrame f,string id,string action,string label,float x,float y,float w,float h)
         {var e=Add(f,id,"group",x,y,w,h);e.action=action;e.label=GameLocale.T(label);}
         static string Clock(int seconds){seconds=Math.Max(0,seconds);return (seconds/60).ToString("00")+":"+(seconds%60).ToString("00");}
-        static string Target(string family)
-        {switch(family){case "crystal":return "crystalIcon";case "pod":return "waterSpirit";case "rainlight":return "rainlight";case "crate":return "crate_1";case "moss":return "moss_1";case "stone":return "stone_1";case "pail":return "pail_Full";case "case":return "case_1";default:return "gate_1";}}
         static void Goals(HomeFrame f,PreLevelViewData s,float x,float y,float w)
         {
-            Label(f,"targets-label","Targets",x,y,w,21,16);
-            int n=Math.Min(4,s.goals.Length);float span=Math.Min(w,n*67),cell=span/Math.Max(1,n);
+            Label(f,"targets-label","Targets",x,y,w,22,18);
+            int n=Math.Min(VisibleGoalSlots,s.goals.Length);float span=Math.Min(w,n*80),cell=span/Math.Max(1,n);
+            var artwork=GoalIconLayout106.Artwork(cell);
+            var count=GoalIconLayout106.Counter(cell,artwork,artwork.size-Vector2.one*2);
             for(int i=0;i<n;i++)
             {
-                float gx=x+(w-span)/2+i*cell;string family=s.goals[i].family;
-                float size=family=="gate"||family=="rainlight"||family=="pod"?44:40;
-                Art(f,"target-"+i,Target(family),gx+(cell-size)/2,y+27+(44-size)/2,size,size);
-                Label(f,"target-count-"+i,s.goals[i].count.ToString(),gx,y+72,cell,24,20);
+                var goal=s.goals[i];string slot="target-slot-"+i;
+                Add(f,slot,"group",x+(w-span)/2+i*cell,y+25,cell,GoalIconLayout106.GoalHeight);
+                Art(f,"target-"+i,GameplayHUD.GoalSprite(goal.family),artwork.x,artwork.y,artwork.width,artwork.height,parent:slot);
+                Label(f,"target-count-"+i,goal.count.ToString(),count.x,count.y,count.width,count.height,
+                    GoalIconLayout106.CounterFontSize(artwork.width),"#FFFFFF",parent:slot);
             }
         }
         static void Rewards(HomeFrame f,PreLevelViewData s,float x,float y,float w)
         {
             if(!string.IsNullOrEmpty(s.message)){Label(f,"feedback",s.message,x,y,w,28,11,"#8B3430");return;}
-            float start=x+(w-226)/2;
-            Label(f,"reward-label","Rewards",start,y,85,25,12,Secondary);
-            Art(f,"reward-coin","RewardCoin",start+92,y+1,23,23);
-            Label(f,"reward-coins",s.rewardCoins.ToString(),start+118,y,34,25,17);
-            Art(f,"reward-star","RewardStar_R2",start+160,y+1,23,23);
-            Label(f,"reward-stars",s.rewardStars.ToString(),start+186,y,32,25,17);
+            float rowWidth=Math.Min(w,244),start=x+(w-rowWidth)/2,labelWidth=rowWidth-152;
+            float coinX=start+labelWidth+6,starX=coinX+83;
+            Label(f,"reward-label","Rewards",start,y,labelWidth,36,14,Secondary);
+            Art(f,"reward-coin","RewardCoin",coinX,y+2,32,32);
+            Label(f,"reward-coins",s.rewardCoins.ToString(),coinX+34,y,40,36,22);
+            Art(f,"reward-star","RewardStar_R2",starX,y+2,32,32);
+            Label(f,"reward-stars",s.rewardStars.ToString(),starX+34,y,29,36,22);
         }
         static void Boosters(HomeFrame f,PreLevelViewData s,float x,float y,float w)
         {
@@ -60,7 +65,7 @@ namespace HeartOfTheRain.App.PreLevel
         {
             if(s.livesOnly)return Lives(width,height,s);
             float w=Math.Max(320,width),h=Math.Max(320,height);bool wide=w>=640&&w/h>=1.35f;
-            float pw=wide?556:Math.Min(344,w-24),ph=wide?316:452;
+            float pw=wide?556:Math.Min(344,w-24),ph=wide?352:488;
             var f=new HomeFrame{width=w,height=Math.Max(h,ph+24),landscape=wide,compact=!wide&&h<570};
             Add(f,"panel","group",(w-pw)/2,(f.height-ph)/2,pw,ph,"");
             Art(f,"panel-art","ModalShell_R2",0,0,pw,ph,true);
@@ -73,14 +78,14 @@ namespace HeartOfTheRain.App.PreLevel
             }
             if(wide)
             {
-                Goals(f,s,25,80,222);Rewards(f,s,23,185,226);
-                Boosters(f,s,275,81,256);
+                Goals(f,s,25,80,222);Rewards(f,s,23,201,226);
+                Boosters(f,s,275,115,256);
             }
             else
             {
-                Goals(f,s,24,80,pw-48);Rewards(f,s,24,181,pw-48);
-                Art(f,"section-divider","SectionDivider_R2",(pw-250)/2,210,250,2);
-                Boosters(f,s,24,217,pw-48);
+                Goals(f,s,24,80,pw-48);Rewards(f,s,24,201,pw-48);
+                Art(f,"section-divider","SectionDivider_R2",(pw-250)/2,245,250,2);
+                Boosters(f,s,24,253,pw-48);
             }
             float playY=ph-72;bool noLives=s.lives<=0;
             Art(f,"play-art","R4_Start",(pw-228)/2,playY,228,66,false,s.lives>0||s.canRefill?"#FFFFFF":"#89969F");

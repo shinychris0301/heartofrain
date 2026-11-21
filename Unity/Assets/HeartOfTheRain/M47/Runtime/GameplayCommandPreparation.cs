@@ -62,10 +62,13 @@ namespace HeartOfTheRain.M47 {
             if(typed.obstacleFamilies.Contains("crystal"))foreach(string key in new[]{"crystalBase","crystalMiddle","crystalTop","crystalBaseDamaged","crystalMiddleDamaged","crystalTopDamaged"}){
                 string path;if(metadata.Bodies.TryGetValue(key,out path)&&!string.IsNullOrEmpty(path))paths.Add(path);
             }
+            if(typed.obstacleFamilies.Contains("emerald"))foreach(string key in new[]{"emeraldMiddle","emeraldTop","emeraldSocket","amethystMiddle","amethystTop","steelMiddle354","steelTop354"}){
+                string path;if(metadata.Bodies.TryGetValue(key,out path)&&!string.IsNullOrEmpty(path))paths.Add(path);
+            }
             return paths;
         }
         string BodyKey(Piece piece){
-            if(piece.family=="crystal")return "crystalIcon";if(piece.family=="gem")return TileKeys[piece.color];if(piece.family=="pail")return "pail_Full";
+            if(piece.family=="crystal")return "crystalIcon";if(piece.family=="emerald")return "emeraldIcon";if(piece.family=="gem")return TileKeys[piece.color];if(piece.family=="pail")return "pail_Full";
             string[] keys;if(!bodyKeys.TryGetValue(piece.family,out keys)){keys=new string[16];for(int i=0;i<keys.Length;i++)keys[i]=piece.family+"_"+i;bodyKeys.Add(piece.family,keys);}
             return piece.hp>=0&&piece.hp<keys.Length?keys[piece.hp]:piece.family+"_"+piece.hp;
         }

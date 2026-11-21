@@ -1,0 +1,889 @@
+{
+    "schemaVersion":  5,
+    "revision":  "Review366 reference-informed Level 50 egg/safe/floor candidate; not active",
+    "id":  "C01_L050",
+    "chapter":  1,
+    "levelInChapter":  50,
+    "globalLevel":  50,
+    "name":  "Chapter One Finale",
+    "storyBeat":  "Restore the well",
+    "columns":  9,
+    "rows":  11,
+    "coordinateSystem":  "bottom_left_y_up",
+    "activeCells":  [
+                        {
+                            "x":  3,
+                            "y":  0
+                        },
+                        {
+                            "x":  4,
+                            "y":  0
+                        },
+                        {
+                            "x":  5,
+                            "y":  0
+                        },
+                        {
+                            "x":  6,
+                            "y":  0
+                        },
+                        {
+                            "x":  7,
+                            "y":  0
+                        },
+                        {
+                            "x":  8,
+                            "y":  0
+                        },
+                        {
+                            "x":  2,
+                            "y":  1
+                        },
+                        {
+                            "x":  3,
+                            "y":  1
+                        },
+                        {
+                            "x":  4,
+                            "y":  1
+                        },
+                        {
+                            "x":  5,
+                            "y":  1
+                        },
+                        {
+                            "x":  6,
+                            "y":  1
+                        },
+                        {
+                            "x":  7,
+                            "y":  1
+                        },
+                        {
+                            "x":  8,
+                            "y":  1
+                        },
+                        {
+                            "x":  1,
+                            "y":  2
+                        },
+                        {
+                            "x":  2,
+                            "y":  2
+                        },
+                        {
+                            "x":  3,
+                            "y":  2
+                        },
+                        {
+                            "x":  4,
+                            "y":  2
+                        },
+                        {
+                            "x":  5,
+                            "y":  2
+                        },
+                        {
+                            "x":  6,
+                            "y":  2
+                        },
+                        {
+                            "x":  7,
+                            "y":  2
+                        },
+                        {
+                            "x":  8,
+                            "y":  2
+                        },
+                        {
+                            "x":  0,
+                            "y":  3
+                        },
+                        {
+                            "x":  1,
+                            "y":  3
+                        },
+                        {
+                            "x":  2,
+                            "y":  3
+                        },
+                        {
+                            "x":  3,
+                            "y":  3
+                        },
+                        {
+                            "x":  4,
+                            "y":  3
+                        },
+                        {
+                            "x":  5,
+                            "y":  3
+                        },
+                        {
+                            "x":  6,
+                            "y":  3
+                        },
+                        {
+                            "x":  7,
+                            "y":  3
+                        },
+                        {
+                            "x":  8,
+                            "y":  3
+                        },
+                        {
+                            "x":  0,
+                            "y":  4
+                        },
+                        {
+                            "x":  1,
+                            "y":  4
+                        },
+                        {
+                            "x":  2,
+                            "y":  4
+                        },
+                        {
+                            "x":  3,
+                            "y":  4
+                        },
+                        {
+                            "x":  4,
+                            "y":  4
+                        },
+                        {
+                            "x":  5,
+                            "y":  4
+                        },
+                        {
+                            "x":  6,
+                            "y":  4
+                        },
+                        {
+                            "x":  7,
+                            "y":  4
+                        },
+                        {
+                            "x":  8,
+                            "y":  4
+                        },
+                        {
+                            "x":  0,
+                            "y":  5
+                        },
+                        {
+                            "x":  1,
+                            "y":  5
+                        },
+                        {
+                            "x":  2,
+                            "y":  5
+                        },
+                        {
+                            "x":  3,
+                            "y":  5
+                        },
+                        {
+                            "x":  4,
+                            "y":  5
+                        },
+                        {
+                            "x":  5,
+                            "y":  5
+                        },
+                        {
+                            "x":  6,
+                            "y":  5
+                        },
+                        {
+                            "x":  7,
+                            "y":  5
+                        },
+                        {
+                            "x":  8,
+                            "y":  5
+                        },
+                        {
+                            "x":  0,
+                            "y":  6
+                        },
+                        {
+                            "x":  1,
+                            "y":  6
+                        },
+                        {
+                            "x":  2,
+                            "y":  6
+                        },
+                        {
+                            "x":  3,
+                            "y":  6
+                        },
+                        {
+                            "x":  4,
+                            "y":  6
+                        },
+                        {
+                            "x":  5,
+                            "y":  6
+                        },
+                        {
+                            "x":  6,
+                            "y":  6
+                        },
+                        {
+                            "x":  7,
+                            "y":  6
+                        },
+                        {
+                            "x":  8,
+                            "y":  6
+                        },
+                        {
+                            "x":  0,
+                            "y":  7
+                        },
+                        {
+                            "x":  1,
+                            "y":  7
+                        },
+                        {
+                            "x":  2,
+                            "y":  7
+                        },
+                        {
+                            "x":  3,
+                            "y":  7
+                        },
+                        {
+                            "x":  4,
+                            "y":  7
+                        },
+                        {
+                            "x":  5,
+                            "y":  7
+                        },
+                        {
+                            "x":  6,
+                            "y":  7
+                        },
+                        {
+                            "x":  7,
+                            "y":  7
+                        },
+                        {
+                            "x":  0,
+                            "y":  8
+                        },
+                        {
+                            "x":  1,
+                            "y":  8
+                        },
+                        {
+                            "x":  2,
+                            "y":  8
+                        },
+                        {
+                            "x":  3,
+                            "y":  8
+                        },
+                        {
+                            "x":  4,
+                            "y":  8
+                        },
+                        {
+                            "x":  5,
+                            "y":  8
+                        },
+                        {
+                            "x":  6,
+                            "y":  8
+                        },
+                        {
+                            "x":  0,
+                            "y":  9
+                        },
+                        {
+                            "x":  1,
+                            "y":  9
+                        },
+                        {
+                            "x":  2,
+                            "y":  9
+                        },
+                        {
+                            "x":  3,
+                            "y":  9
+                        },
+                        {
+                            "x":  4,
+                            "y":  9
+                        },
+                        {
+                            "x":  5,
+                            "y":  9
+                        },
+                        {
+                            "x":  0,
+                            "y":  10
+                        },
+                        {
+                            "x":  1,
+                            "y":  10
+                        },
+                        {
+                            "x":  2,
+                            "y":  10
+                        },
+                        {
+                            "x":  3,
+                            "y":  10
+                        },
+                        {
+                            "x":  4,
+                            "y":  10
+                        }
+                    ],
+    "initialTiles":  [
+                         {
+                             "x":  0,
+                             "y":  7,
+                             "color":  2
+                         },
+                         {
+                             "x":  1,
+                             "y":  7,
+                             "color":  3
+                         },
+                         {
+                             "x":  2,
+                             "y":  7,
+                             "color":  4
+                         },
+                         {
+                             "x":  0,
+                             "y":  8,
+                             "color":  4
+                         },
+                         {
+                             "x":  1,
+                             "y":  8,
+                             "color":  5
+                         },
+                         {
+                             "x":  2,
+                             "y":  8,
+                             "color":  0
+                         },
+                         {
+                             "x":  0,
+                             "y":  9,
+                             "color":  0
+                         },
+                         {
+                             "x":  1,
+                             "y":  9,
+                             "color":  2
+                         },
+                         {
+                             "x":  2,
+                             "y":  9,
+                             "color":  2
+                         },
+                         {
+                             "x":  0,
+                             "y":  10,
+                             "color":  2
+                         },
+                         {
+                             "x":  1,
+                             "y":  10,
+                             "color":  5
+                         },
+                         {
+                             "x":  2,
+                             "y":  10,
+                             "color":  2
+                         }
+                     ],
+    "obstacles":  [
+                      {
+                          "x":  3,
+                          "y":  0,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  4,
+                          "y":  0,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  2,
+                          "y":  1,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  3,
+                          "y":  1,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  4,
+                          "y":  1,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  1,
+                          "y":  2,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  2,
+                          "y":  2,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  3,
+                          "y":  2,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  4,
+                          "y":  2,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  0,
+                          "y":  3,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  1,
+                          "y":  3,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  2,
+                          "y":  3,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  3,
+                          "y":  3,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  4,
+                          "y":  3,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  0,
+                          "y":  4,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  1,
+                          "y":  4,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  2,
+                          "y":  4,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  3,
+                          "y":  4,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  4,
+                          "y":  4,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  5,
+                          "y":  4,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  6,
+                          "y":  4,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  7,
+                          "y":  4,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  8,
+                          "y":  4,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  0,
+                          "y":  5,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  1,
+                          "y":  5,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  2,
+                          "y":  5,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  3,
+                          "y":  5,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  4,
+                          "y":  5,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  5,
+                          "y":  5,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  6,
+                          "y":  5,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  7,
+                          "y":  5,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  8,
+                          "y":  5,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  0,
+                          "y":  6,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  1,
+                          "y":  6,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  2,
+                          "y":  6,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  3,
+                          "y":  6,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  4,
+                          "y":  6,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  5,
+                          "y":  6,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  6,
+                          "y":  6,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  7,
+                          "y":  6,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  8,
+                          "y":  6,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  3,
+                          "y":  7,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  4,
+                          "y":  7,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  5,
+                          "y":  7,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  6,
+                          "y":  7,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  7,
+                          "y":  7,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  3,
+                          "y":  8,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  4,
+                          "y":  8,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  5,
+                          "y":  8,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  6,
+                          "y":  8,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  3,
+                          "y":  9,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  4,
+                          "y":  9,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  5,
+                          "y":  9,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  3,
+                          "y":  10,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  4,
+                          "y":  10,
+                          "family":  "egg",
+                          "hp":  1
+                      },
+                      {
+                          "x":  5,
+                          "y":  0,
+                          "family":  "safe",
+                          "hp":  10,
+                          "color":  2,
+                          "safeWidth":  4,
+                          "safeCoinCount":  12
+                      }
+                  ],
+    "initialPowerUps":  [
+
+                        ],
+    "activeColors":  [
+                         0,
+                         1,
+                         2,
+                         3,
+                         4,
+                         5
+                     ],
+    "tileSeed":  366050,
+    "spawnPoints":  [
+                        {
+                            "x":  0,
+                            "y":  10
+                        },
+                        {
+                            "x":  1,
+                            "y":  10
+                        },
+                        {
+                            "x":  2,
+                            "y":  10
+                        },
+                        {
+                            "x":  3,
+                            "y":  10
+                        },
+                        {
+                            "x":  4,
+                            "y":  10
+                        },
+                        {
+                            "x":  5,
+                            "y":  9
+                        },
+                        {
+                            "x":  6,
+                            "y":  8
+                        },
+                        {
+                            "x":  7,
+                            "y":  7
+                        },
+                        {
+                            "x":  8,
+                            "y":  6
+                        }
+                    ],
+    "gravity":  "down_per_vertical_active_segment; fixed bodies block fall",
+    "obstaclePlacement":  "55 Rainstone Eggs surround a lower-right four-column Safe, which hides 12 coins and a four-bulb cabinet.",
+    "cellOccupancy":  "83 active cells in the retained stair-step Chapter finale geometry.",
+    "deliveryExits":  [
+
+                      ],
+    "deliveryRoutes":  [
+
+                       ],
+    "introducesVariant":  "Combined obstacle finale",
+    "mossRegrowth":  {
+                         "enabled":  false
+                     },
+    "movesProposal":  22,
+    "difficultyIntent":  "Reference-informed opening only; model, Android and human difficulty pending.",
+    "introduces":  null,
+    "introducedFamilies":  [
+
+                           ],
+    "familiesPresent":  [
+                            "egg",
+                            "safe",
+                            "cabinet"
+                        ],
+    "targetTypeCount":  4,
+    "targetTypeLimit":  4,
+    "objectivePolicy":  "2 introductory/easy/relief; 3 standard; 4 hard/super-hard/finale. Obstacle and delivery goals only; no extra color goal.",
+    "lesson":  "Clear the eggs, open the color Safe, collect its coins and bulbs, then spread floor rainlight.",
+    "goals":  [
+                  {
+                      "family":  "egg",
+                      "count":  55
+                  },
+                  {
+                      "family":  "coin",
+                      "count":  12
+                  },
+                  {
+                      "family":  "rainlight",
+                      "count":  4
+                  },
+                  {
+                      "family":  "floor",
+                      "count":  79
+                  }
+              ],
+    "formations":  [
+
+                   ],
+    "metrics":  {
+                    "activeCells":  83,
+                    "occupiedObstacleCells":  71,
+                    "coveragePercent":  85.54,
+                    "targetTypes":  4,
+                    "goalUnits":  150
+                },
+    "validation":  "Candidate only. Retained native opening shows 22 moves, 55 eggs, 12 coins, four bulbs and 79 floor targets; exact native power timing and full route remain unreconciled.",
+    "integrationNotes":  [
+                             "Crystal introduced at Level 21, pod at 28, cabinet at 36.",
+                             "Level 50 gameplay configuration is unchanged from M48 R2.",
+                             "44 moves is a proposal; balance is not yet verified."
+                         ],
+    "introductionTitle":  "",
+    "introductionInstruction":  "",
+    "balancePass":  {
+                        "status":  "DRAFT_NOT_VALIDATED",
+                        "scope":  "Model and device route pending; chapter finale human difficulty unverified"
+                    },
+    "refillBelowFixedObstacles":  true,
+    "coveredFloorCells":  [
+                              {
+                                  "x":  0,
+                                  "y":  10
+                              },
+                              {
+                                  "x":  1,
+                                  "y":  10
+                              },
+                              {
+                                  "x":  2,
+                                  "y":  10
+                              },
+                              {
+                                  "x":  0,
+                                  "y":  9
+                              }
+                          ],
+    "soilMode":  false,
+    "soilStartsBare":  false
+}

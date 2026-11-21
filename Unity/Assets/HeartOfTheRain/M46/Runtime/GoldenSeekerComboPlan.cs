@@ -100,23 +100,25 @@ namespace HeartOfTheRain.M46
             void ExcludeCross(HashSet<int> cells,int x,int y)
             {foreach(var d in CrossOffsets)if(Inside(x+d.x,y+d.y))cells.Add(Key(x+d.x,y+d.y));}
 
-            // Reserve before launch. Obstacle priority, target spread, distance, then row/column provide stable ties.
+            // Reserve before launch. Live target priority, spread, distance, then row/column provide stable ties.
             List<Vector2Int> Select(HashSet<int> available,int count,float fromX,float fromY,bool differentLines=false,bool honorOverride=false)
             {
                 var result=new List<Vector2Int>();
                 if(honorOverride&&Inside(requested.x,requested.y)&&available.Remove(Key(requested.x,requested.y)))result.Add(requested);
                 while(result.Count<count)
                 {
-                    int best=-1;bool bestWood=false;float bestSpread=-1,bestDistance=-1;
+                    int best=-1,bestPriority=0;float bestSpread=-1,bestDistance=-1;
                     for(int y=0;y<r;y++)for(int x=0;x<c;x++)
                     {
                         int key=Key(x,y);if(!available.Contains(key))continue;
                         bool same=false;foreach(var q in result)if(differentLines&&(vertical?q.x==x:q.y==y))same=true;if(same)continue;
-                        bool wood=covered.Contains(key);float spread=result.Count==0?0:float.MaxValue;
+                        int priority=live?.SeekerTargetPriority(x,y,combo==3?color:-1)??(covered.Contains(key)?3:1);
+                        if(priority==0||priority<bestPriority)continue;
+                        float spread=result.Count==0?0:float.MaxValue;
                         foreach(var q in result)spread=Mathf.Min(spread,(x-q.x)*(x-q.x)+(y-q.y)*(y-q.y));
                         float distance=(x-fromX)*(x-fromX)+(y-fromY)*(y-fromY);
-                        if(best<0||(wood&&!bestWood)||(wood==bestWood&&(spread>bestSpread||(spread==bestSpread&&distance>bestDistance))))
-                        {best=key;bestWood=wood;bestSpread=spread;bestDistance=distance;}
+                        if(priority>bestPriority||spread>bestSpread||spread==bestSpread&&distance>bestDistance)
+                        {best=key;bestPriority=priority;bestSpread=spread;bestDistance=distance;}
                     }
                     if(best<0)break;available.Remove(best);result.Add(new Vector2Int(best%c,best/c));
                 }

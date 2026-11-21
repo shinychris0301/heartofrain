@@ -1,0 +1,117 @@
+#if HOTR_INTERNAL_LEVEL_PREVIEW264
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using HeartOfTheRain.M46;
+using HeartOfTheRain.M47;
+using UnityEngine;
+
+namespace HeartOfTheRain.Verification {
+    // This component is copied only into an isolated Android preview project.
+    public sealed class CandidateDeviceHarness264 : MonoBehaviour {
+        public GameplayUIAssets uiAssets;
+        [Serializable] sealed class Turn { public string action,status; public int moves,crates,ghosts,vacant; public bool accepted; }
+        [Serializable] sealed class Report {
+            public string status="INCOMPLETE",error="",scope="Isolated Level 17 Android GameplayScreen; no production profile, hosted worker or release claim.";
+            public string device,unityVersion;
+            public int openingMoves,openingCrates,openingBoxes,openingVacant,afterRamMoves,afterRamCrates,afterRamGhosts,afterRamVacant;
+            public int acceptedActions,terminalMoves,terminalCrates,terminalGhosts,terminalVacant,errors,exceptions;
+            public bool freeRamAnimated,stockUntouched;
+            public List<Turn> turns=new List<Turn>();
+        }
+        struct Move { public int ax,ay,bx,by; public bool tap;
+            public override string ToString()=>tap?"tap "+ax+"/"+ay:"swap "+ax+"/"+ay+" to "+bx+"/"+by; }
+        static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+        static readonly MethodInfo PlayerSwap=typeof(GameplayScreen).GetMethod("PlayerSwap",Private);
+        static readonly MethodInfo PlayerTap=typeof(GameplayScreen).GetMethod("PlayerTap",Private);
+        static readonly Move[] Path={
+            new Move{ax=6,ay=5,bx=6,by=6},new Move{ax=6,ay=5,bx=7,by=5},
+            new Move{ax=6,ay=5,bx=7,by=5},new Move{ax=1,ay=7,bx=2,by=7},
+            new Move{ax=0,ay=3,tap=true},new Move{ax=7,ay=5,bx=7,by=6},
+            new Move{ax=6,ay=5,bx=6,by=6},new Move{ax=1,ay=7,bx=1,by=8},
+            new Move{ax=0,ay=7,bx=1,by=7},new Move{ax=8,ay=0,bx=8,by=1},
+            new Move{ax=6,ay=0,bx=6,by=1},new Move{ax=8,ay=2,bx=8,by=3}
+        };
+        GameplayScreen game;Report report;int freeRamSteps;BoosterInventory previewInventory;
+        void OnEnable(){Application.logMessageReceived+=OnLog;}
+        void OnDisable(){Application.logMessageReceived-=OnLog;}
+        void OnLog(string message,string stack,LogType type){if(report==null)return;
+            if(type==LogType.Exception)report.exceptions++;if(type==LogType.Error||type==LogType.Assert)report.errors++;}
+        static void Need(bool okay,string why){if(!okay)throw new InvalidOperationException(why);}
+        IEnumerator Start(){
+            report=new Report{device=SystemInfo.deviceModel,unityVersion=Application.unityVersion};
+            try{
+                Need(uiAssets&&uiAssets.boards&&uiAssets.boards.levels.Length==50,"Campaign bank missing");
+                Need(PlayerSwap!=null&&PlayerTap!=null,"GameplayScreen command missing");
+                var level=JsonUtility.FromJson<LevelData>(uiAssets.boards.levels[16].text);
+                Need(level.globalLevel==17&&level.columns==9&&level.rows==10&&level.freeOpeningRam&&
+                    level.obstacles.Count(o=>o.family=="ghostbox")==25,"Level 17 preview missing");
+                var node=new GameObject("Review323 Level 17 gameplay");game=node.AddComponent<GameplayScreen>();game.enabled=false;
+                previewInventory=new BoosterInventory();game.SharedToolInventory=previewInventory;
+                game.uiAssets=uiAssets;game.initialLevel=17;game.showLevelIntro=false;game.HintsEnabled=false;
+                game.DeferTerminalPresentation=true;game.ReviewInputBlocked=true;
+                game.ModelTurnAccepted+=result=>{if(result.steps.Any(s=>s.booster!=null&&s.booster.kind==BoosterKind.Ram))freeRamSteps++;};
+                game.enabled=true;
+            }catch(Exception ex){Finish(ex.ToString());yield break;}
+            yield return WaitReady(90,false);if(report.error.Length>0){Finish(report.error);yield break;}
+            try{
+                var b=game.Model;report.openingMoves=b.Moves;report.openingCrates=b.Goals["crate"];
+                report.openingBoxes=b.Pieces.Values.Count(p=>p.family=="ghostbox");report.openingVacant=b.Active.Count-b.Pieces.Count;
+                Need(b.OpeningRamPending&&report.openingMoves==30&&report.openingCrates==29&&
+                    report.openingBoxes==25&&report.openingVacant==18,"Opening does not match candidate");
+                Capture("opening.png");game.ReviewInputBlocked=false;
+            }catch(Exception ex){Finish(ex.ToString());yield break;}
+            yield return WaitReady(90,true);if(report.error.Length>0){Finish(report.error);yield break;}
+            try{
+                var b=game.Model;report.afterRamMoves=b.Moves;report.afterRamCrates=b.Goals["crate"];
+                report.afterRamGhosts=b.Goals["ghost"];report.afterRamVacant=b.Active.Count-b.Pieces.Count;
+                report.freeRamAnimated=freeRamSteps==1;report.stockUntouched=previewInventory.ram==3;
+                Need(!b.OpeningRamPending&&report.afterRamMoves==30&&report.afterRamCrates==20&&
+                    report.afterRamGhosts==36&&report.afterRamVacant==0&&report.freeRamAnimated&&report.stockUntouched,
+                    "Free Ram did not open the expected board");
+                Capture("after_free_ram.png");
+            }catch(Exception ex){Finish(ex.ToString());yield break;}
+            for(int i=0;i<Path.Length;i++){
+                yield return DoAction(Path[i],90);if(report.error.Length>0){Finish(report.error);yield break;}
+                if(i==5)Capture("midgame.png");
+            }
+            var end=game.Model;report.acceptedActions=report.turns.Count(t=>t.accepted);
+            report.terminalMoves=end.Moves;report.terminalCrates=end.Goals["crate"];
+            report.terminalGhosts=end.Goals["ghost"];report.terminalVacant=end.Active.Count-end.Pieces.Count;
+            Capture("terminal.png");
+            Finish(end.Status=="Won"&&report.acceptedActions==12&&report.terminalMoves==18&&
+                report.terminalCrates==0&&report.terminalGhosts==0&&report.terminalVacant==0?
+                "":"Level 17 did not clear on the actual Android gameplay screen");
+        }
+        IEnumerator WaitReady(float seconds,bool requireCanAct){float until=Time.realtimeSinceStartup+seconds;
+            while(game!=null&&(game.Model==null||game.Busy||!game.InitializationComplete||
+                requireCanAct&&game.Model.Status=="Playing"&&!game.CanAct||
+                requireCanAct&&game.Model.OpeningRamPending)&&Time.realtimeSinceStartup<until)yield return null;
+            if(game==null||game.Model==null||game.Busy||!game.InitializationComplete||
+                requireCanAct&&game.Model.Status=="Playing"&&!game.CanAct||
+                requireCanAct&&game.Model.OpeningRamPending)report.error="Gameplay did not become ready";
+        }
+        IEnumerator DoAction(Move move,float seconds){int before=game.Model.Moves;
+            try{if(move.tap)PlayerTap.Invoke(game,new object[]{move.ax,move.ay});
+                else PlayerSwap.Invoke(game,new object[]{move.ax,move.ay,move.bx,move.by});}
+            catch(Exception ex){report.error="Player command threw: "+ex;yield break;}
+            yield return WaitReady(seconds,true);if(report.error.Length>0)yield break;
+            var b=game.Model;var turn=new Turn{action=move.ToString(),accepted=b.Moves==before-1,
+                status=b.Status,moves=b.Moves,crates=b.Goals["crate"],ghosts=b.Goals["ghost"],
+                vacant=b.Active.Count-b.Pieces.Count};report.turns.Add(turn);
+            if(!turn.accepted||turn.vacant!=0||b.Status=="Engine fault"||b.Status=="Resolution limit"||
+                b.Status=="No legal moves")report.error="Unexpected board after "+move+": "+b.Status;
+            Debug.Log("HOTR323 "+turn.action+" "+turn.status+" "+turn.moves+" C"+turn.crates+" G"+turn.ghosts);
+        }
+        static void Capture(string file){ScreenCapture.CaptureScreenshot("Review323_"+file);}
+        void Finish(string error){report.error=error??"";
+            report.status=report.error.Length==0&&report.errors==0&&report.exceptions==0?"PASS_LEVEL17_ANDROID":"FAIL_ANDROID_RUNTIME";
+            File.WriteAllText(System.IO.Path.Combine(Application.persistentDataPath,"Review323_DeviceChecks.json"),JsonUtility.ToJson(report,true)+"\n");
+            Debug.Log("HOTR323 REPORT "+report.status+" "+report.error);
+        }
+    }
+}
+#endif

@@ -21,6 +21,8 @@ namespace HeartOfTheRain.App.Home.Editor
             {
                 var p=t.GetPlatformTextureSettings(platform);p.overridden=false;t.SetPlatformTextureSettings(p);
             }
+            // Owner-approved Android ASTC for the textures listed in AndroidArtCompression.json (review 291 step 4).
+            HeartOfTheRain.App.UIClarity.AndroidArtCompression.Apply(t,assetPath);
         }
         [MenuItem("Heart of the Rain/App/M55/Report Home Color Settings")]
         public static void Report()

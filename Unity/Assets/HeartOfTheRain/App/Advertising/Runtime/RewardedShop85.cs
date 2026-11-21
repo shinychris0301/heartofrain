@@ -16,21 +16,31 @@ namespace HeartOfTheRain.App.Advertising {
         PlayerProfileHost localProfile;IRewardedAdsProvider85 localProvider;AdStatus85 localStatus;
         bool localBusy,localLoading,localLoadCancel,localRewarded;string localError;
         readonly ConcurrentQueue<Action> callbacks=new ConcurrentQueue<Action>();string player,origin;bool visible;
-        public event Action Changed;public bool ConsentOpen{get;private set;}
+        public event Action Changed;
+#if UNITY_EDITOR
+        [NonSerialized] public Func<AdPrivacy85,Action,IRewardedAdsProvider85> VerificationProviderFactory;
+#endif
         bool Local=>localProfile&&localProfile.LocalEconomyMode;
         public bool Busy=>Local?localBusy:flow!=null&&flow.Busy;public bool Reading=>!Local&&flow!=null&&flow.Reading;public bool HasPending=>!Local&&flow!=null&&flow.Pending;
         public bool Ready=>Configured&&(Local?localProfile.Ready&&!localBusy:session&&session.Ready&&flow!=null&&!Busy);
         public AdStatus85 Status=>Local?localStatus:flow?.Status;public string Error=>Local?localError:flow?.Error;
-        public bool Rewarded=>Local?localRewarded:flow?.Receipt!=null;
-        public bool Configured=>config!=null&&config.enabled;
-        bool? installed;public bool ProviderInstalled{get{if(config==null||!config.enabled)return false;if(installed==null)using(var p=new YandexRewardedAdsProvider85(config.rewardedUnitId,new AdPrivacy85(false),Post))installed=p.Installed;return installed.Value;}}
+        public int ReceivedCoins=>Local?(localRewarded?LocalRewardedPolicy143.RewardCoins:0):(flow?.Receipt?.coins??0);
+        public bool Rewarded=>ReceivedCoins>0;
+        public bool Configured=>config?.AllowsRewarded==true;
+        bool? installed;public bool ProviderInstalled{get{if(!Configured)return false;if(installed==null)using(var p=CreateProvider(new AdPrivacy85(false)))installed=p.Installed;return installed.Value;}}
         public bool LoadingAd=>Local?localLoading:flow!=null&&flow.LoadingAd;public bool ReadFailed=>!Local&&flow!=null&&flow.ReadFailed;
         public long ServerNow=>Local?DateTimeOffset.UtcNow.ToUnixTimeSeconds():session?session.ServerTimeNow:0;public void CancelLoad(){if(Local){if(localLoading)localLoadCancel=true;}else flow?.CancelLoad();}
-        public AdCardState85 Card()=>new AdCardState85{present=true,local=Local,consent=ConsentOpen,pending=HasPending,installed=ProviderInstalled,busy=Busy,reading=Reading,loading=LoadingAd,ready=Ready,idle=Free(),readFailed=ReadFailed,rewarded=Rewarded,error=Error,status=Status,now=ServerNow};
+        public AdCardState85 Card()=>new AdCardState85{present=true,local=Local,pending=HasPending,installed=ProviderInstalled,busy=Busy,reading=Reading,loading=LoadingAd,ready=Ready,idle=Free(),readFailed=ReadFailed,rewarded=Rewarded,receivedCoins=ReceivedCoins,error=Error,status=Status,now=ServerNow};
         public static string JournalPath(string origin,string player)=>Path.Combine(Application.persistentDataPath,"ServerReview","Advertising",IdentityProtocol82.Sha(origin),player,"intent.json");
         public static bool PendingOnDisk(string origin,string player){var journal=new RewardedAdsJournal85(JournalPath(origin,player));AdIntent85 intent;string error;return journal.TryLoad(origin,player,out intent,out error)?intent!=null:error!=null;}
         public void Configure(HomePage value){home=value;localProfile=home?home.GetComponent<PlayerProfileHost>():null;installed=null;RewardedAdsConfiguration85.TryRead(out config);}
         void Post(Action action){if(action!=null)callbacks.Enqueue(action);}
+        IRewardedAdsProvider85 CreateProvider(AdPrivacy85 privacy,Action nativeCompletion=null){
+#if UNITY_EDITOR
+            if(VerificationProviderFactory!=null)return VerificationProviderFactory(privacy,nativeCompletion);
+#endif
+            return new YandexRewardedAdsProvider85(config?.rewardedUnitId,privacy,Post,nativeCompletion:nativeCompletion);
+        }
         float nextTick,nextLocalRead,firstRead,nextRead;long lastLocalDisplaySecond;bool readForHome,firstReadDone;
         void Update(){int count=0;Action callback;while(count++<32&&callbacks.TryDequeue(out callback))callback();if(Time.unscaledTime>=nextTick){nextTick=Time.unscaledTime+1;Tick();}}
         // Keeps the card and the Home plate true over time when a session becomes ready.
@@ -68,9 +78,9 @@ namespace HeartOfTheRain.App.Advertising {
             flow?.Dispose();flow=null;session=current;player=origin=null;
             if(!session||!session.Ready)return;
             player=session.PlayerId;origin=session.Origin;session.IdentityChanged+=IdentityChanged;
-            flow=new RewardedAdsFlow85(new RewardedAdsClient85(),new RewardedAdsJournal85(JournalPath(origin,player)),Authorize,RefreshWallet,p=>new YandexRewardedAdsProvider85(config?.rewardedUnitId,p,Post),()=>Application.isFocused);flow.Changed+=Publish;
+            flow=new RewardedAdsFlow85(new RewardedAdsClient85(),new RewardedAdsJournal85(JournalPath(origin,player)),Authorize,RefreshWallet,p=>CreateProvider(p),()=>Application.isFocused);flow.Changed+=Publish;
         }
-        void IdentityChanged(){if(!session||session.AccountBlocked||session.PlayerId!=player||session.Origin!=origin){ConsentOpen=false;flow?.Invalidate();Publish();}}
+        void IdentityChanged(){if(!session||session.AccountBlocked||session.PlayerId!=player||session.Origin!=origin){flow?.Invalidate();Publish();}}
         bool Idle(){return (visible||readForHome)&&Free();}
         bool Free(){var level=home?home.GetComponent<HomeLevelFlow>():null;var pre=home?home.GetComponent<PreLevelModal>():null;return home&&!(level&&level.Playing)&&!(pre&&pre.IsVisible)&&(Local?localProfile.Ready:session&&session.Ready&&!session.HasPending&&!session.HasActiveServerAttempt);}
         IEnumerator Authorize(Action<ServerAuthorizedContext,string> done){
@@ -82,32 +92,34 @@ namespace HeartOfTheRain.App.Advertising {
             if(!session||session.PlayerId!=player||session.Origin!=origin){done(false,"AdsOwnerChanged");yield break;}
             session.Refresh((ok,why)=>{success=ok;error=why;finished=true;});while(!finished&&session)yield return null;done(success,error);
         }
-        public void Show(){visible=true;if(Local){localStatus=ReadLocalStatus(localProfile.Ready,()=>localProfile.Service.Read(),DateTimeOffset.UtcNow);Publish();return;}Bind();if(flow!=null&&!Busy)StartCoroutine(flow.Guard(flow.Refresh()));Publish();}
-        public void Hide(){if(Busy&&!Reading)return;visible=false;ConsentOpen=false;}
-        public void Request(string action){if(!visible||Busy)return;
+        public void Show(){
+            visible=true;
+            if(Configured){
+                if(Local)localStatus=ReadLocalStatus(localProfile.Ready,()=>localProfile.Service.Read(),DateTimeOffset.UtcNow);
+                else{Bind();if(flow!=null&&!Busy)StartCoroutine(flow.Guard(flow.Refresh()));}
+            }
+            Publish();
+        }
+        public void Hide(){if(Busy&&!Reading)return;visible=false;}
+        public void Request(string action){if(!visible||!Configured||Busy||(action!="ad:watch"&&action!="ad:retry"))return;
             if(Local){RequestLocal(action);return;}Bind();
-            if(action=="ad:close"){ConsentOpen=false;Publish();return;}
-            if(action=="ad:privacy"){if(config!=null)Application.OpenURL(config.privacyUrl);return;}
-            if(action=="ad:retry"){ConsentOpen=false;if(flow!=null&&Idle())StartCoroutine(flow.Guard(flow.Pending?flow.Recover():flow.Refresh()));return;}
-            if(action=="ad:watch"){if(Ready&&ProviderInstalled&&Idle()){ConsentOpen=true;Publish();}return;}
-            // A fresh explicit decision for each video. No silent SDK request
-            // from opening Shop and no reuse of another feature's consent.
-            if(action=="ad:accept"&&ConsentOpen&&Ready&&ProviderInstalled&&Idle()){ConsentOpen=false;StartCoroutine(flow.Guard(flow.Watch(new AdPrivacy85(true,false,true))));}
+            if(action=="ad:retry"){if(flow!=null&&Idle())StartCoroutine(flow.Guard(flow.Pending?flow.Recover():flow.Refresh()));return;}
+            // The Watch video tap is the explicit request for this non-personalized ad.
+            if(Ready&&ProviderInstalled&&Idle())StartCoroutine(flow.Guard(flow.Watch(new AdPrivacy85(true,false,true))));
         }
         void RequestLocal(string action){
-            if(action=="ad:close"){ConsentOpen=false;Publish();return;}
-            if(action=="ad:privacy"){if(config!=null)Application.OpenURL(config.privacyUrl);return;}
             if(action=="ad:retry"){if(!localProfile.Ready)localProfile.Refresh();localStatus=ReadLocalStatus(localProfile.Ready,()=>localProfile.Service.Read(),DateTimeOffset.UtcNow);Publish();return;}
-            if(action=="ad:watch"&&Ready&&ProviderInstalled&&Free()&&localStatus!=null&&localStatus.available){ConsentOpen=true;Publish();return;}
-            if(action=="ad:accept"&&ConsentOpen&&Ready&&ProviderInstalled&&Free()&&localStatus!=null&&localStatus.available){ConsentOpen=false;StartCoroutine(WatchLocal());}
+            if(Ready&&ProviderInstalled&&Free()&&localStatus!=null&&localStatus.available)StartCoroutine(WatchLocal());
         }
         IEnumerator WatchLocal(){
             localBusy=localLoading=true;localLoadCancel=localRewarded=false;localError=null;Publish();
-            var now=DateTimeOffset.UtcNow;localStatus=LocalRewardedPolicy143.Status(localProfile.Service.Read(),now);
-            if(!localStatus.available){localBusy=localLoading=false;Publish();yield break;}
-            string claim=Guid.NewGuid().ToString("N");bool loaded=false,finished=false,shown=false,completed=false,closed=false;
-            localProvider=new YandexRewardedAdsProvider85(config.rewardedUnitId,new AdPrivacy85(true,false,true),Post);
             try{
+                var owner=localProfile.Service.Read();
+                localStatus=LocalRewardedPolicy143.Status(owner,DateTimeOffset.UtcNow);
+                if(!localStatus.available)yield break;
+                string claim=Guid.NewGuid().ToString("N");bool loaded=false,finished=false,shown=false,completed=false,closed=false;
+                var earned=localProfile.RewardedInbox?.PrepareCoins(owner.playerId,claim);
+                localProvider=CreateProvider(new AdPrivacy85(true,false,true),earned==null?null:(Action)earned.Capture);
                 localProvider.Load((ok,why)=>{loaded=ok;localError=ok?null:why;finished=true;});
                 float deadline=Time.unscaledTime+50;
                 while(!finished&&!localLoadCancel&&Time.unscaledTime<deadline)yield return null;
@@ -118,7 +130,15 @@ namespace HeartOfTheRain.App.Advertising {
                     if(signal==RewardedSignal85.Shown)shown=true;
                     else if(signal==RewardedSignal85.CompletedInfoOnly&&shown&&!completed){
                         completed=true;
-                        try{localRewarded=LocalRewardedPolicy143.Claim(localProfile.Service,claim,DateTimeOffset.UtcNow);localProfile.Refresh();localStatus=LocalRewardedPolicy143.Status(localProfile.Service.Read(),DateTimeOffset.UtcNow);}
+                        try{
+                            // Startup or focus recovery may already have
+                            // committed this exact SDK completion.
+                            LocalRewardedPolicy143.Claim(localProfile.Service,claim,DateTimeOffset.UtcNow,owner.playerId);
+                            earned?.Acknowledge();
+                            localRewarded=localProfile.Refresh();
+                            if(!localRewarded)localError="AdsRewardSaveFailed";
+                            localStatus=LocalRewardedPolicy143.Status(localProfile.Service.Read(),DateTimeOffset.UtcNow);
+                        }
                         catch{localError="AdsRewardSaveFailed";}
                         Publish();
                     }else if(signal==RewardedSignal85.Closed||signal==RewardedSignal85.Failed)closed=true;
@@ -164,17 +184,19 @@ namespace HeartOfTheRain.App.Advertising {
     // Direct-wallet builds use the SDK completion callback as client evidence.
     // Each distinct completion has a durable, idempotent receipt.
     public static class LocalRewardedPolicy143 {
-        const string Source="yandex-local";const int Coins=400;
+        const string Source="yandex-local";
+        public const int RewardCoins=50;
         public static AdStatus85 Status(PlayerProfile p,DateTimeOffset now){
             long seconds=now.ToUnixTimeSeconds();
-            return new AdStatus85{enabled=true,available=true,rewardCoins=Coins,dailyLimit=0,claimedToday=0,remainingToday=0,cooldownSeconds=0,nextEligibleAt=seconds,serverUtc=seconds};
+            return new AdStatus85{enabled=true,available=true,rewardCoins=RewardCoins,dailyLimit=0,claimedToday=0,remainingToday=0,cooldownSeconds=0,nextEligibleAt=seconds,serverUtc=seconds};
         }
-        public static bool Claim(ProfileService service,string claim,DateTimeOffset now){
+        public static bool Claim(ProfileService service,string claim,DateTimeOffset now,string owner=null){
             Guid id;if(!Guid.TryParseExact(claim,"N",out id))throw new ArgumentException("Invalid ad claim");
             string key=Source+":"+now.ToUnixTimeSeconds()+":"+claim;
             return service.Change(p=>{
+                if(owner!=null&&p.playerId!=owner)throw new InvalidOperationException("Rewarded profile changed");
                 if(p.rewards.Any(r=>r.source==Source&&r.key!=null&&r.key.EndsWith(":"+claim,StringComparison.Ordinal)))return false;
-                return ProfileService.ApplyGrant(p,key,Source,new RewardGrant{coins=Coins});
+                return ProfileService.ApplyGrant(p,key,Source,new RewardGrant{coins=RewardCoins});
             });
         }
     }

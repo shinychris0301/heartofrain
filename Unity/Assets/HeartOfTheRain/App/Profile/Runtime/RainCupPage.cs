@@ -54,7 +54,7 @@ namespace HeartOfTheRain.App.Profile {
             if(action=="retry"&&ServerMode){if(!serverBusy)BeginServer("refresh");return;}
             if(action=="retry"){profile.Refresh();LoadView();Render();Focus(view.error?"primary":"close");return;}
             if(action=="standings"||action=="rewards"){view.showPrizes=action=="rewards";Render(false);Focus(action);return;}
-            if(action=="play"){LoadView();if(!view.error&&RainCupDesignLayout.Action(view)=="play"){Hide();home.GetComponent<HomeLevelFlow>().Open(home.State.currentLevel);}else Render();return;}
+            if(action=="play"){LoadView();if(!view.error&&RainCupDesignLayout.Action(view)=="play"){Hide();home.GetComponent<HomeLevelFlow>().OpenCurrent();}else Render();return;}
             if(action!="join"&&action!="claim")return;if(ServerMode){if(!serverBusy)BeginServer(action);return;}busy=true;
             try{
                 RewardGrant grant=null;

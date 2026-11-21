@@ -52,7 +52,6 @@ namespace HeartOfTheRain.Verification {
    }
    return v;
   }
-  static void Prepare(OnlineTeamsPage82 page,Vector2Int size){var canvas=page.VerificationCanvas;canvas.renderMode=RenderMode.WorldSpace;canvas.GetComponent<CanvasScaler>().enabled=false;float scale=canvas.scaleFactor;var rect=(RectTransform)canvas.transform;rect.anchorMin=rect.anchorMax=rect.pivot=Vector2.one*.5f;rect.localPosition=Vector3.zero;rect.localScale=Vector3.one;rect.sizeDelta=new Vector2(size.x/scale,size.y/scale);}
   static void Capture(OnlineTeamsPage82 page,Vector2Int size,string state){
    var canvas=page.VerificationCanvas;float scale=canvas.scaleFactor;var cameraRoot=new GameObject("Teams118 offscreen camera");var camera=cameraRoot.AddComponent<Camera>();camera.enabled=false;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.magenta;camera.orthographic=true;camera.orthographicSize=size.y/(2*scale);camera.aspect=size.x/(float)size.y;camera.transform.position=canvas.transform.position-new Vector3(0,0,10);
    var target=new RenderTexture(size.x,size.y,24);target.Create();var prior=RenderTexture.active;var oldCamera=canvas.worldCamera;Texture2D image=null;
@@ -61,7 +60,7 @@ namespace HeartOfTheRain.Verification {
   }
   static void Case(TeamsAssets assets,string state,Vector2Int size){
    var root=new GameObject("Teams118 fixture "+state);var page=root.AddComponent<OnlineTeamsPage82>();page.enabled=false;
-   try{var view=View(state);page.ConfigureViewForVerification(assets,view);page.VerificationViewport(size.x,size.y);page.VerificationSafeArea(state=="InviteSafe"||state=="LeaveSafe"?new Rect(0,0,size.x,size.y-28):new Rect(0,0,size.x,size.y));page.Show();Prepare(page,size);page.VerificationViewport(size.x,size.y);Canvas.ForceUpdateCanvases();var frame=page.VerificationFrame;var nodes=page.VerificationNodes;
+   try{var view=View(state);page.ConfigureViewForVerification(assets,view);page.VerificationViewport(size.x,size.y);page.VerificationSafeArea(state=="InviteSafe"||state=="LeaveSafe"?new Rect(0,0,size.x,size.y-28):new Rect(0,0,size.x,size.y));page.Show();TeamsInvites112FunctionalVerification.PrepareCanvas(page,size);page.VerificationViewport(size.x,size.y);Canvas.ForceUpdateCanvases();var frame=page.VerificationFrame;var nodes=page.VerificationNodes;
     Check(page.VerificationCanvas.GetComponent<CanvasScaler>().uiScaleMode==CanvasScaler.ScaleMode.ConstantPixelSize,"Single constant-pixel CanvasScaler");
     if(state=="Reward"){
      Check(Element(frame.overlay,"mail-detail-frame").parent=="mail-detail-root118","Reward panel grouped with header and footer");Check(Element(frame.overlay,"mail-detail-action").parent=="mail-detail-root118","Reward action fixed in modal root");Check(Element(frame.overlay,"mail-detail-scroll").parent=="mail-detail-root118","Only reward body scrolls");Check(nodes["mail-detail-scroll"].GetComponent<ScrollRect>()&&nodes["mail-detail-action"].GetComponent<Button>(),"Native reward scroll and action");

@@ -1,11 +1,17 @@
 # Rewarded video setup
 
-The current approved placement is a voluntary **Shop video for 400 coins per
-completed video**, with no daily claim limit or cooldown. The Shop note reflects
-that rule. Cancellation, no fill and incomplete videos do not grant coins.
+The direct-wallet placement is a voluntary **Shop video for 50 coins per
+completed video**, with no daily claim limit or cooldown. Tapping **Watch video**
+on the Shop card requests the ad and displays it as soon as it loads.
+Cancellation, no fill and incomplete videos do not grant coins.
 Distinct completed videos use distinct durable reward IDs; retrying the same
 completion cannot grant twice. See review208 for the signed Android/device
 checks and the remaining provider-verification limitation.
+
+For the build 344 native dismissal incident, see the [diagnosis and recovery
+procedure](REWARDED_DISMISSAL.md). In a new version 2 packaged advertising
+configuration, `"rewardedEnabled": false` disables rewarded video independently
+of interstitials. Omitting the field preserves the existing configuration.
 
 The following timezone/quota notes describe the earlier capped policy and
 remain relevant only to older clients or a future configurable capped offer:
@@ -31,11 +37,11 @@ current window completes before the new local calendar takes effect.
 
 The ordinary SDK-free game shows an unavailable placement. The configured
 rewarded unit is `R-M-20291714-1` and interstitial unit is `R-M-20291714-2`.
-On the connected phone, the owner observed a real advertiser creative for
-each format, and the rewarded claim credited 400 coins. Revenue/impression
-reporting was not independently audited. The player must
-choose the video, review the explanation/privacy link and explicitly start it.
-The first integration requests non-personalized, age-restricted ads, disables
+In the earlier 400-coin phone test, the owner observed a real advertiser
+creative for each format and received the then-current reward. Revenue/impression
+reporting was not independently audited. The Watch video button is the player's
+opt-in for each video. The Privacy Policy remains available in Settings.
+The integration requests non-personalized, age-restricted ads and disables
 location tracking and AppMetrica ad analytics reporting. Required native
 AppMetrica/identifier/referrer components remain packaged in the SDK profile;
 these settings do not establish zero collection or zero pre-consent traffic.
@@ -44,8 +50,8 @@ these settings do not establish zero collection or zero pre-consent traffic.
 
 | Format | Public ID | Current behavior |
 | --- | --- | --- |
-| Rewarded video | `R-M-20291714-1` | Voluntary Shop/Home offer; explicit prompt, SDK completion callback and local idempotent wallet grant in the current build. |
-| Interstitial | `R-M-20291714-2` | Preloaded for a milestone level and displayed after the celebration for its first clear (levels 5, 10, 15, ...). If no ad is ready, Home opens without waiting. The earlier production build showed a commercial creative before Level 1. |
+| Rewarded video | `R-M-20291714-1` | Watch video on the Shop card starts the ad. The SDK completion callback triggers the local idempotent wallet grant. |
+| Interstitial | `R-M-20291714-2` | Preloaded before play and displayed after the celebration on the first clear of levels 2, 4, 6, and so on. If no ad is ready, Home opens without waiting. |
 
 The backend `config/ads.json` remains `enabled: false`; the current signed game
 uses its direct local reward path. Its published privacy URL and Yandex

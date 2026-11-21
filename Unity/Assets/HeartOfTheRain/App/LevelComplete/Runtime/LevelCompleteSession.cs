@@ -19,7 +19,7 @@ namespace HeartOfTheRain.App.LevelComplete {
    int completed=Math.Min(available,Math.Max(home.currentLevel-1,(home.chapterNumber-1)*50+home.completedLevelsInChapter));
    if(number>completed+1)return false;
    bool first=number==completed+1;int after=first?completed+1:completed;
-   View=new LevelCompleteViewData{level=number,chapter=(number-1)/50+1,coins=first?Math.Max(0,coins):0,stars=first?Math.Max(0,stars):0,completedBefore=completed,completedAfter=after,total=50,nextLevel=Math.Min(available,after+1),firstClear=first,chapterComplete=number%50==0&&after>=((number-1)/50+1)*50,hasNext=after<available};
+   View=new LevelCompleteViewData{level=number,chapter=(number-1)/50+1,coins=first?Math.Max(0,coins):0,stars=first?Math.Max(0,stars):0,completedBefore=completed,completedAfter=after,total=50,nextLevel=after>=available?available+1:after+1,firstClear=first,chapterComplete=number%50==0&&after>=((number-1)/50+1)*50,hasNext=after<available};
    if(first) {
     home.coins=(int)Math.Min(int.MaxValue,(long)Math.Max(0,home.coins)+View.coins);
     home.stars=(int)Math.Min(int.MaxValue,(long)Math.Max(0,home.stars)+View.stars);
@@ -32,7 +32,7 @@ namespace HeartOfTheRain.App.LevelComplete {
   public bool Close(){if(!IsOpen)return false;IsOpen=false;return true;}
   public bool PresentReceipt(int number,HeartOfTheRain.App.Profile.AttemptRecord receipt,int available){
    if(receipt==null||receipt.state!="Won"||receipt.level!=number||attempt<=0||settledAttempt==attempt||IsOpen||number!=level)return false;
-   int after=receipt.completedAfter;View=new LevelCompleteViewData{level=number,chapter=(number-1)/50+1,coins=receipt.awardedCoins,stars=receipt.awardedStars,completedBefore=receipt.completedBefore,completedAfter=after,total=50,nextLevel=Math.Min(available,after+1),firstClear=receipt.firstClear,chapterComplete=number%50==0&&after>=number,hasNext=after<available};
+   int after=receipt.completedAfter;View=new LevelCompleteViewData{level=number,chapter=(number-1)/50+1,coins=receipt.awardedCoins,stars=receipt.awardedStars,completedBefore=receipt.completedBefore,completedAfter=after,total=50,nextLevel=after>=available?available+1:after+1,firstClear=receipt.firstClear,chapterComplete=number%50==0&&after>=number,hasNext=after<available};
    settledAttempt=attempt;IsOpen=true;return true;
   }
  }

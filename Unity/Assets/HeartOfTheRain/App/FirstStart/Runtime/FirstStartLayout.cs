@@ -8,11 +8,13 @@ namespace HeartOfTheRain.App.FirstStart {
   static void Label(HomeFrame f,string id,string text,float x,float y,float w,float h,int size,string color="#17354E"){var e=Add(f,id,"text",x,y,w,h);e.text=FirstStartText.T(text);e.fontSize=size;e.color=color;}
   static float Paragraph(HomeFrame f,string id,string text,float x,float y,float w,int size,bool bold=false){string wrapped=JourneyText.Wrap(text,w-4,size,bold);float step=size+(bold?6:8),h=wrapped.Split('\n').Length*step;var e=Add(f,id,bold?"heading":"paragraph",x,y,w,h);e.text=wrapped;e.fontSize=size;e.color="#17354E";return h;}
   static void Hit(HomeFrame f,string id,string action,float x,float y,float w,float h,string label){var e=Add(f,id,"group",x,y,w,h);e.action=action;e.label=FirstStartText.T(label);}
-  public static FirstStartFrame Build(float width,float height,FirstStartSession session,string chapterOpening,bool music=true,bool languages=false,string status=""){
+  public static FirstStartFrame Build(float width,float height,FirstStartSession session,string chapterOpening,bool music=true,bool languages=false,string status="")
+   =>Build(width,height,session,new JourneyChapter{number=1,title="Two Voices by the Well",opening=chapterOpening},music,languages,status);
+  public static FirstStartFrame Build(float width,float height,FirstStartSession session,JourneyChapter chapter,bool music=true,bool languages=false,string status=""){
    var r=new FirstStartFrame{width=Math.Max(320,width),height=Math.Max(360,height)};float w=r.width,h=r.height;bool wide=w>=660&&w/h>1.25f;var f=r.chrome;f.width=w;f.height=h;r.overlay.width=w;r.overlay.height=h;
-   bool practice=session.Practice;var stage=session.Stage;string art=stage==FirstStartStage.Prologue?"Chapter02_Chamber":"Chapter01_VillageWell";
+   bool practice=session.Practice;var stage=session.Stage;string art=stage==FirstStartStage.Prologue?"Chapter02_GoldenHeart":"Chapter01_GoldenHeart";
    var bg=Add(f,"scene-art","cover",0,0,w,h);bg.asset=art;
-   if(practice){var shade=Add(f,"scene-shade","color",0,0,w,h);shade.color="#102B4290";}
+   if(practice){var shade=Add(f,"scene-shade","color",0,0,w,h);shade.color="#102B4250";}
    float panelW=wide?w*.52f-18:Math.Min(540,w-28),panelX=wide?w*.48f:(w-panelW)/2;
    float panelY=wide||practice?76:Math.Min(h*.40f,340);float panelH=h-panelY-14;
    Sprite(f,"story-shell","FS_Panel",panelX,panelY,panelW,panelH,true);
@@ -21,11 +23,11 @@ namespace HeartOfTheRain.App.FirstStart {
    Sprite(f,"skip-pill","FS_Chip",w-86,12,72,44,true);Label(f,"skip-label","Skip",w-83,16,66,36,14,"#FFF4DB");Hit(f,"skip","skip",w-86,12,72,44,stage<FirstStartStage.Match?"Skip intro":"Skip tutorial");
    r.viewportX=panelX+18;r.viewportY=panelY+20;r.viewportWidth=panelW-36;r.viewportHeight=Math.Max(80,panelH-102);var c=r.content;c.width=r.viewportWidth;float cw=c.width,y=0;
    string eyebrow=stage==FirstStartStage.Prologue?FirstStartText.T("PROLOGUE"):stage==FirstStartStage.Chapter?GameLocale.Format("CHAPTER {0}",1)+" · "+GameLocale.T("OPENING"):practice?string.Format(FirstStartText.T("LESSON {0} / 3"),(int)stage-1):FirstStartText.T("Ready for Level 1");Label(c,"eyebrow",eyebrow,0,y,cw,22,12,"#8A6A32");y+=29;
-   string heading=stage==FirstStartStage.Prologue?"A light worth protecting":stage==FirstStartStage.Chapter?StoryLocale.Title(1,"The Village Well"):stage==FirstStartStage.Match?"Match three":stage==FirstStartStage.Rocket?"Make a Rocket":stage==FirstStartStage.Clear?"Clear the target":"Your journey begins";
-   y+=Paragraph(c,"heading",FirstStartText.T(heading),0,y,cw,24,true)+12;
+   string heading=stage==FirstStartStage.Prologue?"The Heart of Murom":stage==FirstStartStage.Match?"Match three":stage==FirstStartStage.Rocket?"Make a Rocket":stage==FirstStartStage.Clear?"Clear the target":"Your journey begins";
+   y+=Paragraph(c,"heading",stage==FirstStartStage.Chapter?StoryLocale.Title(chapter):FirstStartText.T(heading),0,y,cw,24,true)+12;
    if(stage==FirstStartStage.Chapter){Label(c,"chapter-range",CelebrationText.Format("Levels {0}–{1}",1,50),0,y,cw,22,12,"#8A6A32");y+=30;}
-   string copy=stage==FirstStartStage.Prologue?"Beneath Ancient Moscow, a sacred Heart sends light through the wells, gardens, and protective wards. Far from the city, Ivan returns to the village where his journey began.":stage==FirstStartStage.Chapter?StoryLocale.Opening(1,chapterOpening):stage==FirstStartStage.Match?"Swap the highlighted tiles to match three of the same color.":stage==FirstStartStage.Rocket?"Match four in a line to create a Rocket. Try the highlighted swap.":stage==FirstStartStage.Clear?"Tap the Rocket to clear its row and break the crate. Clear all targets before your moves run out.":"Help Ivan restore the village well. Your first level is ready.";
-   y+=Paragraph(c,"copy",FirstStartText.T(copy),0,y,cw,16)+14;
+   string copy=stage==FirstStartStage.Prologue?"In sunlit Murom, the Golden Heart blesses wells, harvests and homes. Prince Peter and Princess Daria work beside their neighbors to share its light.":stage==FirstStartStage.Match?"Swap the highlighted tiles to match three of the same color.":stage==FirstStartStage.Rocket?"Match four in a line to create a Rocket. Try the highlighted swap.":stage==FirstStartStage.Clear?"Tap the Rocket to clear its row and break the crate. Clear all targets before your moves run out.":"Help Peter and Daria repair the village well. Your first level is ready.";
+   y+=Paragraph(c,"copy",stage==FirstStartStage.Chapter?StoryLocale.Opening(chapter):FirstStartText.T(copy),0,y,cw,16)+14;
    if(practice){string message=status!=""?status:session.Solved?(stage==FirstStartStage.Match?"Nice match!":stage==FirstStartStage.Rocket?"Rocket created!":"Target cleared!"):stage==FirstStartStage.Clear?GameLocale.T("Targets")+": 1":"Try the move";
     string wrapped=JourneyText.Wrap(FirstStartText.T(message),cw-4,17,true);float statusH=Math.Max(26,wrapped.Split('\n').Length*23);
     string note=FirstStartText.T("No lives or boosters are used here.");float noteH=JourneyText.Wrap(note,cw-4,12,false).Split('\n').Length*20;

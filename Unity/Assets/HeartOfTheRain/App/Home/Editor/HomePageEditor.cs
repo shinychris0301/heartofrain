@@ -25,7 +25,10 @@ namespace HeartOfTheRain.App.Home.Editor
             asset.boldFont = AssetDatabase.LoadAssetAtPath<Font>(Root + "/Fonts/HomeRounded-Black.ttf");
             asset.regularFont = AssetDatabase.LoadAssetAtPath<Font>(Root + "/Fonts/HomeRounded-ExtraBold.ttf");
             asset.sprites = AssetDatabase.FindAssets("t:Sprite", new[]{Root+"/Art"}).Select(g => AssetDatabase.GUIDToAssetPath(g)).Distinct().Where(p=>System.IO.Path.GetFileName(p).StartsWith("R4_")||System.IO.Path.GetFileName(p).StartsWith("Chapter01_")||System.IO.Path.GetFileName(p)=="R3_Header.png"||NavigationSprites.Contains(System.IO.Path.GetFileNameWithoutExtension(p))).OrderBy(p=>p).Select(p => new HomeSprite { id=System.IO.Path.GetFileNameWithoutExtension(p), sprite=AssetDatabase.LoadAssetAtPath<Sprite>(p) }).ToArray();
-            asset.chapterBackground = asset.Find("Chapter01_VillageWell");
+            // Home needs a taller composition than the shared Journey/story image.
+            asset.chapterBackground = AssetDatabase.LoadAssetAtPath<Sprite>(
+                Root + "/Art/HomeChapter01_Portrait.png");
+            asset.chapterTwoBackground = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/App/Journey/Art/Chapter02_GoldenHeart.png");
             EditorUtility.SetDirty(asset); AssetDatabase.SaveAssets();
             Selection.activeObject = asset;
         }

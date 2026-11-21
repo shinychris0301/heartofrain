@@ -116,7 +116,6 @@ namespace HeartOfTheRain.App.Shop
     }
 
    }
-   if(advertising!=null&&advertising.consent)HeartOfTheRain.App.Advertising.RewardedAdsLayout85.AddConsent(r.overlay,w,h);
    return r;
   }
  }

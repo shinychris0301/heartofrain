@@ -1,0 +1,7 @@
+# Level 19 Ghost and Emerald study candidate — review 327
+
+The retained `Verification/Evidence/MatchVillains237/ADBBlueStacks/NativeCampaign/Levels/L019.json` opening shows a 9x11 board with 95 active cells, 29 moves, 33 Spirit Boxes and five tall gray pillars. Its goals are 30 spirits and five emeralds. The bottom row has holes in odd columns. The recorded study cleared in 11 accepted actions; this is a single assisted run, not a human difficulty sample.
+
+`Unity/Assets/HeartOfTheRain/Verification/Candidates/Level19_GhostEmerald327.json` is a **review-only candidate**. It transcribes the opening mask and visible ordinary gems, positions the Spirit Boxes, and uses the existing seven-cell Emerald actor for each pillar. Unity 2022 model verification at `Verification/Evidence/Review327/Level19Candidate.json` passed: 13 legal opening swaps, a 13-action unaided simulated win, both goals cleared and zero vacant active cells. The existing 50-level campaign regression also passed after narrowing Emerald footprint validation to the pillar's occupied cells; a Spirit Box above a pillar is now valid.
+
+Follow-up review328 implemented a distinct dark slate/amethyst casing that becomes green after the first hit, tested the candidate in an isolated LDPlayer GameplayScreen, and activated it in the local campaign. See `328_LEVEL19_LOCAL_INTEGRATION.md`. The reference opens neutral gray, so color parity is still approximate. The hosted catalog and signed release are unchanged.

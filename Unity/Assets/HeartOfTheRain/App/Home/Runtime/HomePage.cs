@@ -164,9 +164,10 @@ namespace HeartOfTheRain.App.Home
 #endif
             }
             LifeFeedback=gameObject.AddComponent<HomeLivesFeedback>();LifeFeedback.Configure(this,assets.fontRoles&&assets.fontRoles.primaryAction?assets.fontRoles.primaryAction:assets.boldFont,canvasRect);
-            Reflow();
             HeartOfTheRain.App.Profile.ProfilePage.Attach(this);
+            Reflow();
         }
+        public Sprite PlayerAvatar=>profileAvatar;
         public void SetProfileAvatar(Sprite portrait,Sprite frameSprite,Sprite maskSprite)
         {
             if(profileAvatar==portrait&&profileFrame==frameSprite&&profileMask==maskSprite)return;
@@ -193,7 +194,13 @@ namespace HeartOfTheRain.App.Home
             state.rewardedVisible=visible;state.rewardedEligible=eligible;state.rewardedStatus=status;
             if(canvas){if(canvas.gameObject.activeInHierarchy)Reflow();else reflowPending=true;}
         }
-        public Sprite ProfileBackground => backgroundOverride ? backgroundOverride : assets.chapterBackground;
+        // Chapter 2's representative scene becomes the Home artwork after the
+        // durable Chapter 1 completion is applied to HomeState.
+        Sprite CurrentChapterBackground =>
+            assets.chapterTwoBackground &&
+            (state.chapterNumber > 1 || state.completedLevelsInChapter >= state.levelsPerChapter)
+                ? assets.chapterTwoBackground : assets.chapterBackground;
+        public Sprite ProfileBackground => backgroundOverride ? backgroundOverride : CurrentChapterBackground;
         public void SetChapterBackground(Sprite sprite)
         { backgroundOverride=sprite; if(canvas)Reflow(); }
         public void SetUIScale(float scale)
@@ -367,7 +374,8 @@ namespace HeartOfTheRain.App.Home
                 {
                     var im=r.gameObject.AddComponent<Image>();im.raycastTarget=false;im.color=Parse(e.color);
                     if(e.kind=="sprite")
-                    {im.sprite=e.asset=="HomeHeaderPanel"?headerSprites.Panel:e.asset=="HomeHeaderDefaultAvatar"?headerSprites.DefaultAvatar:e.asset=="HomeHeaderConnector"?headerSprites.Connector:assets.Find(e.asset);im.type=e.sliced?Image.Type.Sliced:Image.Type.Simple;im.preserveAspect=e.preserveAspect;if(e.bottomFill>0){im.type=Image.Type.Filled;im.fillMethod=Image.FillMethod.Vertical;im.fillOrigin=(int)Image.OriginVertical.Bottom;im.fillAmount=e.bottomFill;}if(e.asset=="HomeHeaderConnector")r.sizeDelta+=new Vector2(2/scale,0); // Cover the shared edge beneath the wallet in framebuffer pixels.
+                    {im.sprite=e.asset=="HomeHeaderPanel"?headerSprites.Panel:e.asset=="HomeHeaderConnector"?headerSprites.Connector:assets.Find(e.asset);im.type=e.sliced?Image.Type.Sliced:Image.Type.Simple;im.preserveAspect=e.preserveAspect;if(e.bottomFill>0){im.type=Image.Type.Filled;im.fillMethod=Image.FillMethod.Vertical;im.fillOrigin=(int)Image.OriginVertical.Bottom;im.fillAmount=e.bottomFill;}if(e.asset=="HomeHeaderConnector")r.sizeDelta+=new Vector2(2/scale,0); // Cover the shared edge beneath the wallet in framebuffer pixels.
+                        if(e.id=="header-panel"||e.id=="header-connector"||e.id=="avatar-default")im.material=UiToneMaterial.Header;
                         SpriteFit.Center(im);im.pixelsPerUnitMultiplier=e.sliced?(e.asset.StartsWith("Nav_",StringComparison.Ordinal)?4:e.height>100?3:im.sprite.rect.height/Mathf.Max(1,e.height)):1;}
                 }
             }
@@ -378,8 +386,10 @@ namespace HeartOfTheRain.App.Home
             // Shared button feedback transforms only child visuals, leaving anchors and touch bounds fixed.
             foreach(var button in actions.Values)button.GetComponent<HomeButtonFeedback>().CaptureVisuals();
             MainNavigationFeedback.Bind(nodes,state.reduceMotion);
-            // All portrait viewports share the approved Chapter 1 artwork and cover crop.
-            Sprite art=backgroundOverride?backgroundOverride:assets.Find(frame.landscape?(sw/sh>2?"Chapter01_VillageWell_Ultrawide":"Chapter01_VillageWell_Landscape"):"Chapter01_VillageWell");
+            // The next chapter's scene appears after Chapter 1 is complete.
+            // Home's Chapter 1 variant extends the shared painting vertically
+            // so portrait phones show both sides of the original composition.
+            Sprite art=backgroundOverride?backgroundOverride:CurrentChapterBackground;
             if(art)
             {
                 background.texture=art.texture;
@@ -388,8 +398,8 @@ namespace HeartOfTheRain.App.Home
                 float cover=Mathf.Max(bw/art.rect.width,bh/art.rect.height);
                 float artW=art.rect.width*cover,artH=art.rect.height*cover;
                 Rect tr=art.textureRect;
-                // The revised portrait composition keeps the face below the HUD when top-aligned.
-                float verticalAnchor=!frame.landscape&&!backgroundOverride?1f:.5f;
+                // Keep the well and characters central in both chapter scenes.
+                float verticalAnchor=.5f;
                 background.uvRect=new Rect((tr.x+(1-bw/artW)*tr.width/2)/art.texture.width,
                     (tr.y+(1-bh/artH)*tr.height*verticalAnchor)/art.texture.height,
                     bw/artW*tr.width/art.texture.width,bh/artH*tr.height/art.texture.height);
@@ -417,7 +427,7 @@ namespace HeartOfTheRain.App.Home
             var portrait=Rect("Portrait",crop);Place(portrait,(cropW-portraitW)/2,(cropH-portraitH)/2,portraitW,portraitH);
             var image=portrait.gameObject.AddComponent<Image>();image.sprite=profileAvatar;image.raycastTarget=false;
             var top=Rect("Profile frame",selectedAvatar);top.anchorMin=Vector2.zero;top.anchorMax=Vector2.one;top.offsetMin=Vector2.zero;top.offsetMax=Vector2.zero;
-            var frameImage=top.gameObject.AddComponent<Image>();frameImage.sprite=profileFrame;frameImage.raycastTarget=false;
+            var frameImage=top.gameObject.AddComponent<Image>();frameImage.sprite=profileFrame;frameImage.material=UiToneMaterial.Header;frameImage.raycastTarget=false;
         }
         private void Focus(string id)
         {Button b;if(EventSystem.current && actions.TryGetValue(id,out b)&&b.interactable)EventSystem.current.SetSelectedGameObject(b.gameObject);}

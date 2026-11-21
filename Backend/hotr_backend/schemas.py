@@ -96,7 +96,7 @@ class AuditEvent(Model):
     kind: Literal['attempt_reserved', 'attempt_started', 'attempt_cancelled', 'attempt_won',
                   'attempt_lost', 'attempt_interrupted', 'tool_spent', 'level_completed',
                   'reward_granted', 'cup_joined', 'cup_point', 'cup_finished', 'cup_claimed',
-                  'lives_regenerated', 'lives_refilled', 'attempt_released']
+                  'lives_regenerated', 'lives_refilled', 'attempt_released', 'prize_wheel_spun']
     receipt: Digest
     aggregate: Digest
     category: Literal['campaign', 'daily_gift', 'wellworks', 'rain_cup', 'other']
@@ -110,6 +110,7 @@ class AuditEvent(Model):
         expected = hashlib.sha256(f'hotr-event-v1|{self.stream}|{self.kind}|{self.receipt}'.encode()).hexdigest()
         if self.id != expected:
             raise ValueError('Event ID does not match schema')
+        wheel_spin = self.kind == 'prize_wheel_spun'
         for index, value in enumerate(self.delta):
             allowed = value == 0
             if self.kind == 'attempt_started' and 4 <= index < 8:
@@ -130,6 +131,12 @@ class AuditEvent(Model):
                 allowed = -INT_MAX <= value < 0
             if self.kind == 'lives_refilled' and index == 2:
                 allowed = 1 <= value <= INT_MAX
+            if wheel_spin and index == 0:
+                allowed = -INT_MAX <= value <= INT_MAX
+            if wheel_spin and index == 2:
+                allowed = value in (0, 1)
+            if wheel_spin and index >= 4:
+                allowed = 0 <= value <= 3
             if not allowed:
                 raise ValueError('Invalid event delta')
         if self.kind == 'tool_spent' and sum(self.delta) != -1:
@@ -144,6 +151,10 @@ class AuditEvent(Model):
         if self.kind.startswith('cup_'):
             if self.category != 'rain_cup':
                 raise ValueError('Invalid event category')
+        elif wheel_spin:
+            reward_slots = int(self.delta[2] > 0) + sum(value > 0 for value in self.delta[4:])
+            if self.category != 'other' or reward_slots > 1 or (reward_slots > 0 and self.delta[0] > 0):
+                raise ValueError('Invalid Prize Wheel audit reward')
         elif self.kind != 'reward_granted' and self.category != 'campaign':
             raise ValueError('Invalid event category')
         if self.kind == 'reward_granted' and ((self.category == 'campaign') != (self.level > 0)):

@@ -13,7 +13,11 @@ namespace HeartOfTheRain.App.Launch.Editor
     public static class LaunchSetup
     {
         public const string Art="Assets/HeartOfTheRain/App/Launch/Art/";
+        public const string LoadingPath=Art+"GoldenHeart_Loading.png";
+        // Retained for archived Russian launch verification; not bound in this scene.
         public const string TitlePath=Art+"Title_Logo_RU_R1.png";
+        public const string LogoEnglishPath=Art+"GoldenHeart_Logo.png";
+        public const string LogoRussianPath=Art+"GoldenHeart_Logo_RU.png";
         // Unity 6 marks these slots obsolete, but they remain part of the
         // approved Android launcher configuration. Keep their existing values.
 #pragma warning disable CS0618
@@ -21,21 +25,38 @@ namespace HeartOfTheRain.App.Launch.Editor
 #pragma warning restore CS0618
         public static void Configure()
         {
-            foreach(var name in new[]{"App_Icon_R1","App_Icon_Adaptive_Foreground_R6","App_Icon_Adaptive_Background_R6","Opening_Key_Art_R1","Title_Logo_R1"})
+            foreach(var name in new[]{"App_Icon_R1","App_Icon_Adaptive_Foreground_R6","App_Icon_Adaptive_Background_R6","GoldenHeart_Loading","GoldenHeart_Logo","GoldenHeart_Logo_RU"})
             {
                 var importer=(TextureImporter)AssetImporter.GetAtPath(Art+name+".png");
                 importer.textureType=TextureImporterType.Default;importer.sRGBTexture=true;importer.mipmapEnabled=false;importer.isReadable=false;
                 importer.npotScale=TextureImporterNPOTScale.None;importer.maxTextureSize=2048;importer.wrapMode=TextureWrapMode.Clamp;importer.filterMode=FilterMode.Bilinear;
-                importer.textureCompression=TextureImporterCompression.Uncompressed;importer.alphaIsTransparency=name=="Title_Logo_R1"||name=="App_Icon_Adaptive_Foreground_R6";importer.SaveAndReimport();
+                importer.textureCompression=TextureImporterCompression.Uncompressed;importer.alphaIsTransparency=name=="App_Icon_Adaptive_Foreground_R6"||name.StartsWith("GoldenHeart_Logo");
+                if(name=="GoldenHeart_Loading")
+                {
+                    // The opaque painting fills the screen. Preserve its source pixels on Android.
+                    var android=importer.GetPlatformTextureSettings("Android");
+                    android.overridden=true;
+                    android.maxTextureSize=importer.maxTextureSize;
+                    android.format=TextureImporterFormat.RGB24;
+                    android.textureCompression=TextureImporterCompression.Uncompressed;
+                    android.compressionQuality=100;
+                    android.crunchedCompression=false;
+                    importer.SetPlatformTextureSettings(android);
+                }
+                importer.SaveAndReimport();
             }
             ConfigureIcons();
             // No scene or first-run routing change is required for a launcher icon.
             Directory.CreateDirectory(Path.GetDirectoryName(LaunchPage.ScenePath));
             var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
             var camera=new GameObject("Launch camera").AddComponent<Camera>();camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.035f,.085f,.16f);camera.orthographic=true;
-            var launch=new GameObject("Heart of the Rain Launch").AddComponent<LaunchPage>();
-            launch.keyArt=AssetDatabase.LoadAssetAtPath<Texture2D>(Art+"Opening_Key_Art_R1.png");
-            launch.title=AssetDatabase.LoadAssetAtPath<Texture2D>(TitlePath);
+            var launch=new GameObject("Golden Heart Launch").AddComponent<LaunchPage>();
+            launch.keyArt=AssetDatabase.LoadAssetAtPath<Texture2D>(LoadingPath);
+            // Binding both localized 1280x640 marks in the first scene stalled
+            // Unity's Android async scene reader before Awake on realme and LDPlayer.
+            // The Russian release mark is sufficient for this RuStore launch.
+            launch.logoEnglish=null;
+            launch.logoRussian=AssetDatabase.LoadAssetAtPath<Texture2D>(LogoRussianPath);
             launch.font=AssetDatabase.LoadAssetAtPath<Font>("Assets/HeartOfTheRain/App/Profile/Art/ProfileBlack.ttf");
             BindLoadingBar(launch);
             EditorSceneManager.SaveScene(scene,LaunchPage.ScenePath);

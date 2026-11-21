@@ -52,7 +52,7 @@ namespace HeartOfTheRain.App.OnlineSocial
                     var ph=Rect("Placeholder",rt);Place(ph,0,0,e.width,e.height);var placeholder=ph.gameObject.AddComponent<Text>();placeholder.font=inputFont;placeholder.fontSize=e.fontSize;placeholder.text=e.label;placeholder.alignment=code?TextAnchor.MiddleLeft:TextAnchor.UpperLeft;placeholder.color=ColorOf("#73818B");placeholder.supportRichText=false;placeholder.raycastTarget=false;input.placeholder=placeholder;input.text=draft(e.id);input.onValueChanged.AddListener(value=>changed(e.id,value));}
                 else if(e.kind=="text"||e.kind=="lefttext"||e.kind=="rankname115"||e.kind=="ranknameleft115"||e.kind=="paragraph") {
                     if(optionFLeaderboard&&e.id=="online-players-title"&&fontRoles&&fontRoles.majorHeadingTmp){
-                        var heading=rt.gameObject.AddComponent<TextMeshProUGUI>();heading.font=fontRoles.majorHeadingTmp;heading.text=e.text;heading.color=ColorOf(e.color);heading.fontSize=e.fontSize;heading.enableAutoSizing=true;heading.fontSizeMin=Mathf.Min(11,e.fontSize);heading.fontSizeMax=e.fontSize;heading.alignment=TextAlignmentOptions.Center;OptionFFontRoles.SetNoWrap(heading);heading.overflowMode=TextOverflowModes.Ellipsis;heading.richText=false;heading.raycastTarget=false;heading.fontStyle=FontStyles.Normal;OptionFFontRoles.ApplyPageHeader(heading,fontRoles);continue;
+                        var heading=rt.gameObject.AddComponent<TextMeshProUGUI>();heading.font=fontRoles.majorHeadingTmp;heading.text=e.text;heading.color=ColorOf(e.color);heading.fontSize=e.fontSize;heading.enableAutoSizing=true;heading.fontSizeMin=Mathf.Min(11,e.fontSize);heading.fontSizeMax=e.fontSize;heading.alignment=TextAlignmentOptions.Center;OptionFFontRoles.SetNoWrap(heading);heading.overflowMode=TextOverflowModes.Ellipsis;heading.richText=false;heading.raycastTarget=false;heading.fontStyle=FontStyles.Normal;OptionFFontRoles.ApplyMainPageHeader(heading,fontRoles);continue;
                     }
                     var text=rt.gameObject.AddComponent<Text>();text.font=optionFLeaderboard&&fontRoles?fontRoles.Leaderboard(e.id,e.kind):null;if(!text.font)text.font=e.kind=="paragraph"?regular:bold;text.fontSize=e.fontSize;text.text=e.text;text.color=ColorOf(e.color);text.supportRichText=false;text.raycastTarget=false;text.horizontalOverflow=HorizontalWrapMode.Overflow;text.verticalOverflow=VerticalWrapMode.Truncate;text.alignment=e.kind=="paragraph"?TextAnchor.UpperLeft:(e.kind=="lefttext"||e.kind=="ranknameleft115")?TextAnchor.MiddleLeft:TextAnchor.MiddleCenter;
                     // This empty-state paragraph is a leaf, with no bubble or
@@ -68,7 +68,10 @@ namespace HeartOfTheRain.App.OnlineSocial
             }
             foreach(var e in model.elements)if(e.kind=="rankbody115"){RectTransform inner;if(nodes.TryGetValue(e.label,out inner))nodes[e.id].GetComponent<ScrollRect>().content=inner;}
             HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyActionLabels(nodes);
-            foreach(var e in model.elements)if(e.id=="online-players-background"||e.id=="online-player-modal-shade"||e.id=="country-shade")PageBackdrop90.Fill(nodes[e.id].GetComponent<MaskableGraphic>(),canvas);
+            foreach(var e in model.elements)if(e.id=="online-players-background"||e.id=="online-player-modal-shade"||e.id=="country-shade"){
+                var backdrop=nodes[e.id].GetComponent<MaskableGraphic>();PageBackdrop90.Fill(backdrop,canvas);
+                if(e.id=="online-players-background")PageBackdrop90.Sky(backdrop);
+            }
             foreach(var e in model.elements)if(!string.IsNullOrEmpty(e.action)&&e.action!="disabled"&&!e.id.StartsWith("nav-",StringComparison.Ordinal)){var graphics=nodes.Where(pair=>pair.Key.StartsWith(e.id+"-",StringComparison.Ordinal)).Select(pair=>pair.Value.GetComponent<Graphic>()).Where(value=>value).ToArray();nodes[e.id].gameObject.AddComponent<PreLevelButtonFeedback>().Configure(graphics,reduced);}
         }
         // Limit untrusted names to their visual cell while retaining the full name in the action label.

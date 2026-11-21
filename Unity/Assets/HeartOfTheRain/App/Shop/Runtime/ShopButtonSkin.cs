@@ -1,4 +1,5 @@
 using UnityEngine;
+using HeartOfTheRain.App.Home;
 
 namespace HeartOfTheRain.App.Shop
 {
@@ -29,8 +30,8 @@ namespace HeartOfTheRain.App.Shop
 
         static Sprite Create(int index)
         {
-            Color top = Hex(index == 0 ? "#32A69A" : index == 1 ? "#397DA9" : "#89959B");
-            Color bottom = Hex(index == 0 ? "#0B5964" : index == 1 ? "#16486A" : "#5C6870");
+            Color top = index == 2 ? Color.Lerp(BlueSwatch395.Top,Hex("#89959B"),.6f) : BlueSwatch395.Top;
+            Color bottom = index == 2 ? Color.Lerp(BlueSwatch395.Bottom,Hex("#5C6870"),.6f) : BlueSwatch395.Bottom;
             Color rimTop = Hex(index == 2 ? "#BCC0B9" : "#EACB8C");
             Color rimBottom = Hex(index == 2 ? "#777E7B" : "#A4773B");
             Color innerRim = Hex(index == 2 ? "#D0D1C8" : "#F5E5BB");

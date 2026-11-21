@@ -22,6 +22,10 @@ namespace HeartOfTheRain.App.UIClarity
         public int width, height;
         public bool mipmaps;
         public bool optional;
+        // Optional Android baseline (review 291): a power-of-two size and an ASTC format for large
+        // mipmapped artwork whose RGBA32 import cost megabytes of APK. Empty means lossless RGBA32.
+        public int androidMax;
+        public string androidFormat;
     }
     [Serializable] public class ClarityRegistry { public ClarityEntry[] assets; }
 
@@ -111,6 +115,13 @@ namespace HeartOfTheRain.App.UIClarity
                 foreach (string platform in Platforms)
                 {
                     var ps = platform == "DefaultTexturePlatform" ? ti.GetDefaultPlatformTextureSettings() : ti.GetPlatformTextureSettings(platform);
+                    if (platform == "Android" && e.androidMax > 0)
+                    {
+                        if (!AndroidBaseline(e, w, h, out var wanted) || !ps.overridden || ps.maxTextureSize != e.androidMax || ps.format != wanted ||
+                            ps.crunchedCompression || ps.allowsAlphaSplitting)
+                            problems.Add(p + ": Android does not match the registered compressed baseline (" + e.androidMax + " " + e.androidFormat + ")");
+                        continue;
+                    }
                     if ((platform != "DefaultTexturePlatform" && !ps.overridden) || ps.maxTextureSize < Math.Max(w, h) ||
                         ps.format != TextureImporterFormat.RGBA32 || ps.crunchedCompression || ps.allowsAlphaSplitting)
                         problems.Add(p + ": " + platform + " does not match the lossless reference baseline");
@@ -120,6 +131,16 @@ namespace HeartOfTheRain.App.UIClarity
             foreach (string p in problems) log.AppendLine("ERROR " + p);
             log.AppendLine("This checks registered imports, not live pixel budgets, layout, fonts, render targets or all project assets.");
             return problems;
+        }
+
+        // A registered Android baseline must be a power of two no larger than the source, an ASTC format, on mipmapped art.
+        static bool AndroidBaseline(ClarityEntry e, int w, int h, out TextureImporterFormat format)
+        {
+            format = TextureImporterFormat.RGBA32;
+            if (e.androidMax <= 0 || (e.androidMax & (e.androidMax - 1)) != 0 || e.androidMax > Math.Max(w, h) || !e.mipmaps) return false;
+            if (string.IsNullOrEmpty(e.androidFormat) || !e.androidFormat.StartsWith("ASTC_", StringComparison.Ordinal)) return false;
+            try { format = (TextureImporterFormat)Enum.Parse(typeof(TextureImporterFormat), e.androidFormat); } catch (ArgumentException) { return false; }
+            return true;
         }
 
         [MenuItem(Menu + "1 Audit registered imports")]
@@ -158,6 +179,11 @@ namespace HeartOfTheRain.App.UIClarity
                     ps.name = platform; ps.overridden = platform != "DefaultTexturePlatform";
                     ps.maxTextureSize = ti.maxTextureSize; ps.format = TextureImporterFormat.RGBA32;
                     ps.textureCompression = TextureImporterCompression.Uncompressed; ps.crunchedCompression = false; ps.allowsAlphaSplitting = false;
+                    if (platform == "Android" && e.androidMax > 0)
+                    {
+                        if (!AndroidBaseline(e, w, h, out var wanted)) throw new InvalidOperationException("Invalid Android baseline in the clarity registry: " + p);
+                        ps.maxTextureSize = e.androidMax; ps.format = wanted; ps.textureCompression = TextureImporterCompression.Compressed; ps.compressionQuality = 50;
+                    }
                     ti.SetPlatformTextureSettings(ps);
                 }
                 ti.SaveAndReimport();

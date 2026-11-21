@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 4,
-  "revision": "DRAFT Review228 nine-column layout; not approved for release",
+  "schemaVersion": 5,
+  "revision": "Review463 Level 48: cased emerald and delayed floor",
   "id": "C01_L048",
   "chapter": 1,
   "levelInChapter": 48,
   "globalLevel": 48,
-  "name": "Full Restoration",
+  "name": "Violet Lantern Court",
   "storyBeat": "Restore the well",
   "columns": 9,
-  "rows": 9,
+  "rows": 11,
   "coordinateSystem": "bottom_left_y_up",
   "activeCells": [
     {
@@ -16,72 +16,296 @@
       "y": 0
     },
     {
+      "x": 1,
+      "y": 0
+    },
+    {
+      "x": 2,
+      "y": 0
+    },
+    {
+      "x": 3,
+      "y": 0
+    },
+    {
+      "x": 4,
+      "y": 0
+    },
+    {
+      "x": 5,
+      "y": 0
+    },
+    {
+      "x": 6,
+      "y": 0
+    },
+    {
+      "x": 7,
+      "y": 0
+    },
+    {
+      "x": 8,
+      "y": 0
+    },
+    {
       "x": 0,
       "y": 1
     },
     {
+      "x": 1,
+      "y": 1
+    },
+    {
+      "x": 2,
+      "y": 1
+    },
+    {
+      "x": 3,
+      "y": 1
+    },
+    {
+      "x": 4,
+      "y": 1
+    },
+    {
+      "x": 5,
+      "y": 1
+    },
+    {
+      "x": 6,
+      "y": 1
+    },
+    {
+      "x": 7,
+      "y": 1
+    },
+    {
+      "x": 8,
+      "y": 1
+    },
+    {
+      "x": 0,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 2,
+      "y": 2
+    },
+    {
+      "x": 3,
+      "y": 2
+    },
+    {
+      "x": 4,
+      "y": 2
+    },
+    {
+      "x": 5,
+      "y": 2
+    },
+    {
+      "x": 6,
+      "y": 2
+    },
+    {
+      "x": 7,
+      "y": 2
+    },
+    {
+      "x": 8,
+      "y": 2
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 1,
+      "y": 3
+    },
+    {
+      "x": 2,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 4,
+      "y": 3
+    },
+    {
+      "x": 5,
+      "y": 3
+    },
+    {
+      "x": 6,
+      "y": 3
+    },
+    {
+      "x": 7,
+      "y": 3
+    },
+    {
+      "x": 8,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 2,
+      "y": 4
+    },
+    {
+      "x": 3,
+      "y": 4
+    },
+    {
+      "x": 4,
+      "y": 4
+    },
+    {
+      "x": 5,
+      "y": 4
+    },
+    {
+      "x": 6,
+      "y": 4
+    },
+    {
+      "x": 7,
+      "y": 4
+    },
+    {
+      "x": 8,
+      "y": 4
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 5
+    },
+    {
+      "x": 4,
+      "y": 5
+    },
+    {
+      "x": 5,
+      "y": 5
+    },
+    {
+      "x": 6,
+      "y": 5
+    },
+    {
+      "x": 7,
+      "y": 5
+    },
+    {
+      "x": 8,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 6
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 3,
+      "y": 6
+    },
+    {
+      "x": 4,
+      "y": 6
+    },
+    {
+      "x": 5,
+      "y": 6
+    },
+    {
+      "x": 6,
+      "y": 6
+    },
+    {
+      "x": 7,
+      "y": 6
+    },
+    {
+      "x": 8,
+      "y": 6
+    },
+    {
       "x": 0,
       "y": 7
     },
     {
+      "x": 1,
+      "y": 7
+    },
+    {
+      "x": 2,
+      "y": 7
+    },
+    {
+      "x": 3,
+      "y": 7
+    },
+    {
+      "x": 4,
+      "y": 7
+    },
+    {
+      "x": 5,
+      "y": 7
+    },
+    {
+      "x": 6,
+      "y": 7
+    },
+    {
+      "x": 7,
+      "y": 7
+    },
+    {
+      "x": 8,
+      "y": 7
+    },
+    {
       "x": 0,
       "y": 8
     },
     {
       "x": 1,
-      "y": 0
-    },
-    {
-      "x": 1,
-      "y": 1
-    },
-    {
-      "x": 1,
-      "y": 2
-    },
-    {
-      "x": 1,
-      "y": 6
-    },
-    {
-      "x": 1,
-      "y": 7
-    },
-    {
-      "x": 1,
       "y": 8
-    },
-    {
-      "x": 2,
-      "y": 0
-    },
-    {
-      "x": 2,
-      "y": 1
-    },
-    {
-      "x": 2,
-      "y": 2
-    },
-    {
-      "x": 2,
-      "y": 3
-    },
-    {
-      "x": 2,
-      "y": 4
-    },
-    {
-      "x": 2,
-      "y": 5
-    },
-    {
-      "x": 2,
-      "y": 6
-    },
-    {
-      "x": 2,
-      "y": 7
     },
     {
       "x": 2,
@@ -89,71 +313,7 @@
     },
     {
       "x": 3,
-      "y": 0
-    },
-    {
-      "x": 3,
-      "y": 1
-    },
-    {
-      "x": 3,
-      "y": 2
-    },
-    {
-      "x": 3,
-      "y": 3
-    },
-    {
-      "x": 3,
-      "y": 4
-    },
-    {
-      "x": 3,
-      "y": 5
-    },
-    {
-      "x": 3,
-      "y": 6
-    },
-    {
-      "x": 3,
-      "y": 7
-    },
-    {
-      "x": 3,
       "y": 8
-    },
-    {
-      "x": 4,
-      "y": 0
-    },
-    {
-      "x": 4,
-      "y": 1
-    },
-    {
-      "x": 4,
-      "y": 2
-    },
-    {
-      "x": 4,
-      "y": 3
-    },
-    {
-      "x": 4,
-      "y": 4
-    },
-    {
-      "x": 4,
-      "y": 5
-    },
-    {
-      "x": 4,
-      "y": 6
-    },
-    {
-      "x": 4,
-      "y": 7
     },
     {
       "x": 4,
@@ -161,95 +321,11 @@
     },
     {
       "x": 5,
-      "y": 0
-    },
-    {
-      "x": 5,
-      "y": 1
-    },
-    {
-      "x": 5,
-      "y": 2
-    },
-    {
-      "x": 5,
-      "y": 3
-    },
-    {
-      "x": 5,
-      "y": 4
-    },
-    {
-      "x": 5,
-      "y": 5
-    },
-    {
-      "x": 5,
-      "y": 6
-    },
-    {
-      "x": 5,
-      "y": 7
-    },
-    {
-      "x": 5,
       "y": 8
     },
     {
       "x": 6,
-      "y": 0
-    },
-    {
-      "x": 6,
-      "y": 1
-    },
-    {
-      "x": 6,
-      "y": 2
-    },
-    {
-      "x": 6,
-      "y": 3
-    },
-    {
-      "x": 6,
-      "y": 4
-    },
-    {
-      "x": 6,
-      "y": 5
-    },
-    {
-      "x": 6,
-      "y": 6
-    },
-    {
-      "x": 6,
-      "y": 7
-    },
-    {
-      "x": 6,
       "y": 8
-    },
-    {
-      "x": 7,
-      "y": 0
-    },
-    {
-      "x": 7,
-      "y": 1
-    },
-    {
-      "x": 7,
-      "y": 2
-    },
-    {
-      "x": 7,
-      "y": 6
-    },
-    {
-      "x": 7,
-      "y": 7
     },
     {
       "x": 7,
@@ -257,587 +333,638 @@
     },
     {
       "x": 8,
-      "y": 0
-    },
-    {
-      "x": 8,
-      "y": 1
-    },
-    {
-      "x": 8,
-      "y": 7
-    },
-    {
-      "x": 8,
       "y": 8
+    },
+    {
+      "x": 0,
+      "y": 9
+    },
+    {
+      "x": 1,
+      "y": 9
+    },
+    {
+      "x": 2,
+      "y": 9
+    },
+    {
+      "x": 3,
+      "y": 9
+    },
+    {
+      "x": 4,
+      "y": 9
+    },
+    {
+      "x": 5,
+      "y": 9
+    },
+    {
+      "x": 6,
+      "y": 9
+    },
+    {
+      "x": 7,
+      "y": 9
+    },
+    {
+      "x": 8,
+      "y": 9
+    },
+    {
+      "x": 0,
+      "y": 10
+    },
+    {
+      "x": 1,
+      "y": 10
+    },
+    {
+      "x": 2,
+      "y": 10
+    },
+    {
+      "x": 3,
+      "y": 10
+    },
+    {
+      "x": 4,
+      "y": 10
+    },
+    {
+      "x": 5,
+      "y": 10
+    },
+    {
+      "x": 6,
+      "y": 10
+    },
+    {
+      "x": 7,
+      "y": 10
+    },
+    {
+      "x": 8,
+      "y": 10
     }
   ],
   "initialTiles": [
     {
+      "x": 0,
+      "y": 0,
+      "color": 4
+    },
+    {
       "x": 1,
+      "y": 0,
+      "color": 1
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "color": 4
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "color": 5
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "color": 1
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "color": 2
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "color": 5
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "color": 4
+    },
+    {
+      "x": 0,
       "y": 1,
       "color": 5
     },
     {
       "x": 1,
-      "y": 2,
-      "color": 2
-    },
-    {
-      "x": 2,
-      "y": 2,
-      "color": 5
-    },
-    {
-      "x": 2,
-      "y": 3,
-      "color": 0
-    },
-    {
-      "x": 3,
-      "y": 3,
-      "color": 3
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "color": 3
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 2,
-      "y": 5,
-      "color": 0
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "color": 4
-    },
-    {
-      "x": 4,
-      "y": 5,
+      "y": 1,
       "color": 4
     },
     {
       "x": 2,
-      "y": 6,
-      "color": 2
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "color": 4
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "color": 2
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "color": 3
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "color": 4
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "color": 4
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "color": 3
-    },
-    {
-      "x": 3,
-      "y": 7,
+      "y": 1,
       "color": 1
     },
     {
-      "x": 4,
-      "y": 7,
-      "color": 4
+      "x": 3,
+      "y": 1,
+      "color": 2
     },
     {
       "x": 5,
-      "y": 7,
+      "y": 1,
+      "color": 4
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "color": 1
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "color": 2
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "color": 5
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "color": 2
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "color": 5
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "color": 4
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "color": 1
+    },
+    {
+      "x": 5,
+      "y": 2,
       "color": 5
     },
     {
       "x": 6,
-      "y": 7,
-      "color": 0
+      "y": 2,
+      "color": 4
     },
     {
       "x": 7,
-      "y": 7,
+      "y": 2,
+      "color": 1
+    },
+    {
+      "x": 8,
+      "y": 2,
       "color": 2
     },
     {
       "x": 0,
-      "y": 8,
-      "color": 3
+      "y": 3,
+      "color": 1
     },
     {
       "x": 1,
-      "y": 8,
+      "y": 3,
       "color": 2
     },
     {
       "x": 2,
-      "y": 8,
-      "color": 3
+      "y": 3,
+      "color": 5
     },
     {
       "x": 3,
-      "y": 8,
-      "color": 1
-    },
-    {
-      "x": 4,
-      "y": 8,
-      "color": 1
+      "y": 3,
+      "color": 4
     },
     {
       "x": 5,
-      "y": 8,
+      "y": 3,
       "color": 2
     },
     {
       "x": 6,
-      "y": 8,
-      "color": 1
+      "y": 3,
+      "color": 5
     },
     {
       "x": 7,
-      "y": 8,
-      "color": 3
+      "y": 3,
+      "color": 4
     },
     {
       "x": 8,
-      "y": 8,
-      "color": 0
+      "y": 3,
+      "color": 1
     }
   ],
   "obstacles": [
     {
-      "instanceId": "C01_L048_moss_2_0",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 2,
-      "y": 0,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L048_moss_1_3",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 1,
-      "y": 0,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L048_moss_2_1",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 3,
-      "y": 0,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L048_moss_4_2",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
       "x": 4,
-      "y": 0,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
+      "y": 10,
+      "family": "emerald",
+      "hp": 11,
+      "color": 3,
+      "reverse": true
     },
     {
-      "instanceId": "C01_L048_moss_2_2",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 1,
-      "y": 6,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L048_moss_3_3",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 5,
-      "y": 0,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L048_gate_6_4",
-      "family": "gate",
-      "layer": "body",
-      "hp": 1,
-      "x": 6,
-      "y": 0,
-      "art": "OB_GATE_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L048_moss_2_4",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
       "x": 0,
-      "y": 7,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L048_gate_4_4",
-      "family": "gate",
-      "layer": "body",
-      "hp": 1,
-      "x": 7,
-      "y": 6,
-      "art": "OB_GATE_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L048_gate_4_5",
-      "family": "gate",
-      "layer": "body",
-      "hp": 1,
-      "x": 7,
-      "y": 0,
-      "art": "OB_GATE_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L048_moss_2_6",
-      "family": "moss",
-      "layer": "body",
-      "hp": 1,
-      "x": 0,
-      "y": 0,
-      "art": "OB_MOSS_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L048_gate_5_5",
-      "family": "gate",
-      "layer": "body",
-      "hp": 1,
-      "x": 8,
-      "y": 7,
-      "art": "OB_GATE_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L048_gate_7_5",
-      "family": "gate",
-      "layer": "body",
-      "hp": 1,
-      "x": 8,
-      "y": 0,
-      "art": "OB_GATE_HP1",
-      "motion": "anchored"
-    },
-    {
-      "instanceId": "C01_L048_crate_0_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 0,
-      "y": 1,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L048_crate_3_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 2,
-      "y": 1,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L048_crate_4_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 3,
-      "y": 1,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L048_crate_6_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 5,
-      "y": 1,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L048_crate_7_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 6,
-      "y": 1,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L048_crate_9_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 7,
-      "y": 1,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L048_crate_10_0",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 8,
-      "y": 1,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L048_crate_4_1",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 3,
-      "y": 2,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L048_crate_5_1",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 4,
-      "y": 1,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L048_crate_7_1",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 6,
-      "y": 2,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L048_crate_9_1",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 7,
-      "y": 2,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L048_crate_10_1",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 5,
-      "y": 2,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L048_crate_6_2",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 4,
-      "y": 2,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L048_crate_7_2",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 6,
-      "y": 3,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L048_crate_9_2",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 5,
-      "y": 3,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L048_crate_5_3",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 4,
-      "y": 3,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
-    },
-    {
-      "instanceId": "C01_L048_crate_7_3",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 6,
       "y": 4,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
+      "family": "violet",
+      "hp": 1
     },
     {
-      "instanceId": "C01_L048_crate_8_3",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
+      "x": 1,
+      "y": 4,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "family": "violet",
+      "hp": 1
+    },
+    {
       "x": 5,
       "y": 4,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
+      "family": "violet",
+      "hp": 1
     },
     {
-      "instanceId": "C01_L048_crate_7_4",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
       "x": 6,
+      "y": 4,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 0,
       "y": 5,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
+      "family": "violet",
+      "hp": 1
     },
     {
-      "instanceId": "C01_L048_crate_8_4",
-      "family": "crate",
-      "layer": "body",
-      "hp": 2,
-      "x": 4,
-      "y": 4,
-      "art": "OB_CRATE_HP2",
-      "motion": "falls"
+      "x": 1,
+      "y": 5,
+      "family": "violet",
+      "hp": 1
     },
     {
-      "instanceId": "C01_L048_crate_8_6",
-      "family": "crate",
-      "layer": "body",
-      "hp": 1,
+      "x": 2,
+      "y": 5,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "family": "violet",
+      "hp": 1
+    },
+    {
       "x": 5,
       "y": 5,
-      "art": "OB_CRATE_HP1",
-      "motion": "falls"
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 8,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 8,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 8,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 8,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 8,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 9,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 9,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 9,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 9,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 9,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 9,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 9,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 10,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 10,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 10,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 10,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 10,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 10,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 10,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 10,
+      "family": "violet",
+      "hp": 1
     }
   ],
   "initialPowerUps": [],
   "activeColors": [
-    0,
+    4,
     1,
     2,
-    3,
-    4,
     5
   ],
-  "tileSeed": 36048,
+  "tileSeed": 364048,
   "spawnPoints": [
     {
       "x": 0,
-      "y": 1
-    },
-    {
-      "x": 0,
-      "y": 8
+      "y": 10
     },
     {
       "x": 1,
-      "y": 2
-    },
-    {
-      "x": 1,
-      "y": 8
+      "y": 10
     },
     {
       "x": 2,
-      "y": 8
+      "y": 10
     },
     {
       "x": 3,
-      "y": 8
+      "y": 10
     },
     {
       "x": 4,
-      "y": 8
+      "y": 10
     },
     {
       "x": 5,
-      "y": 8
+      "y": 10
     },
     {
       "x": 6,
-      "y": 8
+      "y": 10
     },
     {
       "x": 7,
-      "y": 2
-    },
-    {
-      "x": 7,
-      "y": 8
+      "y": 10
     },
     {
       "x": 8,
-      "y": 1
-    },
-    {
-      "x": 8,
-      "y": 8
+      "y": 10
     }
   ],
   "gravity": "down_per_vertical_active_segment; fixed bodies block fall",
-  "obstaclePlacement": "authored_connected_patches_and_banks",
-  "cellOccupancy": "exactly one gem OR one standalone obstacle/target; no overlays or underlays",
+  "obstaclePlacement": "Two Violet banks flank a cased, top-anchored eleven-section Emerald pillar.",
+  "cellOccupancy": "99 active cells on the full 9-column, 11-row Golden Heart board.",
   "deliveryExits": [],
   "deliveryRoutes": [],
   "introducesVariant": null,
@@ -852,49 +979,91 @@
     "exclude": "power-ups, obstacles, delivery targets and exit cells",
     "goal": "remaining moss counter increases by one; all moss must be cleared"
   },
-  "movesProposal": 44,
-  "difficultyIntent": "Standard",
+  "movesProposal": 22,
+  "difficultyIntent": "Use the ordinary opening to reveal the pillar, then spread floor coverage within 22 moves.",
   "introduces": null,
   "introducedFamilies": [],
   "familiesPresent": [
-    "crate",
-    "moss",
-    "gate"
+    "emerald",
+    "violet"
   ],
   "targetTypeCount": 3,
   "targetTypeLimit": 3,
   "objectivePolicy": "2 introductory/easy/relief; 3 standard; 4 hard/super-hard/finale. Obstacle and delivery goals only; no extra color goal.",
-  "lesson": "Open the banks while matching blue drops beside the sluices.",
+  "lesson": "Open the Violet banks and shorten the Emerald pillar to reveal the spreading floor.",
   "goals": [
     {
-      "type": "clear_obstacle",
-      "family": "crate",
-      "count": 21
+      "family": "emerald",
+      "count": 1
     },
     {
-      "type": "clear_obstacle",
-      "family": "moss",
-      "count": 8
+      "family": "violet",
+      "count": 56
     },
     {
-      "type": "clear_obstacle",
-      "family": "gate",
-      "count": 5
+      "family": "floor",
+      "count": 89
     }
   ],
   "formations": [],
   "metrics": {
-    "status": "DRAFT_RECALCULATION_REQUIRED",
-    "activeCells": 65,
-    "occupiedObstacleCells": 34,
-    "coveragePercent": 52.31,
-    "coverageCapPercent": 56.0
+    "activeCells": 99,
+    "occupiedObstacleCells": 67,
+    "coveragePercent": 67.68,
+    "targetTypes": 3,
+    "goalUnits": 146
   },
-  "validation": {
-    "status": "DRAFT_NOT_VALIDATED"
-  },
+  "validation": "Local 22-move opening with one cased Emerald pillar, 56 Violets and 89 floor targets.",
   "balancePass": {
-    "status": "DRAFT_NOT_VALIDATED",
-    "scope": "Single bottom fixed obstacle per segment; provisional count rebalance, not playtest approval"
-  }
+    "status": "IN_REVIEW",
+    "scope": "Review463 model and device playability checks."
+  },
+  "refillBelowFixedObstacles": false,
+  "coveredFloorCells": [
+    {
+      "x": 4,
+      "y": 1
+    },
+    {
+      "x": 4,
+      "y": 2
+    },
+    {
+      "x": 4,
+      "y": 3
+    },
+    {
+      "x": 4,
+      "y": 4
+    },
+    {
+      "x": 4,
+      "y": 5
+    },
+    {
+      "x": 4,
+      "y": 6
+    },
+    {
+      "x": 4,
+      "y": 7
+    },
+    {
+      "x": 4,
+      "y": 8
+    },
+    {
+      "x": 4,
+      "y": 9
+    },
+    {
+      "x": 4,
+      "y": 10
+    }
+  ],
+  "soilMode": false,
+  "soilStartsBare": false,
+  "tilePaletteVersion": 1,
+  "emeraldSleeveLayers": 1,
+  "floorTransportVersion": 3
 }

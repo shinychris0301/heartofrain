@@ -1,0 +1,15 @@
+# Review 345: Level 33 Spirit Boxes and Soil
+
+The retained native Level 33 record shows a 9 by 10 full board, 20 moves, 45 Spirit Boxes over Soil, a 100-spirit objective, and 45 Soil targets. Its first accepted action released ten spirits; an assisted run cleared in 18 actions with two moves left. The local board keeps the observed opening geometry, counts and six power bodies. Their timing is authored at opening because the native Sky Drop event timing is not available as an app mechanic.
+
+The prior shared Spirit Box rule limited a command to six releases, so the first candidate ran out of moves with two Soil targets left. `ghostReleaseLimitPerTurn` now permits exactly ten releases on Level 33; zero retains six on every other level. A focused Unity Editor contact check confirms that an eleventh hit in one command releases no extra spirit and that the 45 boxes remain until the shared quota is exhausted. Soil uses the Level 31 underlay art. A subsequent checkpoint review found the native Soil counter stayed at 45 until the boxes released. The model now blocks Soil clearing through intact obstacle bodies. The old Level 33 JSON and 606 by 734 graphics are retained under `HOTR_LegacyLevels345` for exact-hash saved attempts.
+
+## Verification
+
+- Unity 2022 candidate: `PASS_LEVEL33_SPIRIT_SOIL_CANDIDATE`, 14 accepted actions, six moves left, both objectives zero, no vacancies; report at `Verification/Evidence/Review345/Level33Candidate.json`.
+- The final isolated Unity 6 Android preview for the corrected Soil rule is `Review347`, package `com.heartoftherain.integration347`, APK SHA-256 `31c29077bc757f00541395c7aed3830481a8188a5eba6994ca291f91be928e7a`. The earlier `Review345` preview is superseded.
+- LDPlayer GameplayScreen: `PASS_LEVEL33_ANDROID`, 14 accepted actions, six moves left, 100 spirits and 45 Soil cleared, zero vacancies and zero managed errors or exceptions. Soil stayed at 45 through the first 11 actions while spirits remained; the final three actions cleared it after the boxes released. Opening, first contact, final release, terminal and later settled captures are in `Verification/Evidence/Review347/LDPlayer`. The later settled capture has no lingering fragments. Both isolated test apps were uninstalled.
+- Integrated Unity 2022 checks: 50 campaign openings and five replay contracts passed; 673 versioned-level checks, 56 graphics-guard checks and 658 introduction checks passed. Gate and Stone introductions move to their next actual appearance, Level 35.
+- Focused Level 31 and Level 32 model routes were rerun after the shared Soil blocking correction and still pass in seven and four actions respectively.
+
+The realme remained offline in ADB, so this is not a physical-device pass. The 14-action automated route does not establish human difficulty parity with the native 18-action assisted run. The hosted catalog and signed release are unchanged. Levels 34–50 still need reference-informed integration; retained native records currently cover through Level 41.

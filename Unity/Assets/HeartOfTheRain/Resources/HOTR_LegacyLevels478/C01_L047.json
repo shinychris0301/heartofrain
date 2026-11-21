@@ -1,0 +1,1148 @@
+{
+  "schemaVersion": 5,
+  "revision": "Review462 Level 47: 40-box opening",
+  "id": "C01_L047",
+  "chapter": 1,
+  "levelInChapter": 47,
+  "globalLevel": 47,
+  "name": "Lantern Passage",
+  "storyBeat": "Restore the well",
+  "columns": 9,
+  "rows": 10,
+  "coordinateSystem": "bottom_left_y_up",
+  "activeCells": [
+    {
+      "x": 0,
+      "y": 0
+    },
+    {
+      "x": 1,
+      "y": 0
+    },
+    {
+      "x": 2,
+      "y": 0
+    },
+    {
+      "x": 3,
+      "y": 0
+    },
+    {
+      "x": 4,
+      "y": 0
+    },
+    {
+      "x": 5,
+      "y": 0
+    },
+    {
+      "x": 6,
+      "y": 0
+    },
+    {
+      "x": 7,
+      "y": 0
+    },
+    {
+      "x": 8,
+      "y": 0
+    },
+    {
+      "x": 0,
+      "y": 1
+    },
+    {
+      "x": 1,
+      "y": 1
+    },
+    {
+      "x": 2,
+      "y": 1
+    },
+    {
+      "x": 3,
+      "y": 1
+    },
+    {
+      "x": 4,
+      "y": 1
+    },
+    {
+      "x": 5,
+      "y": 1
+    },
+    {
+      "x": 6,
+      "y": 1
+    },
+    {
+      "x": 7,
+      "y": 1
+    },
+    {
+      "x": 8,
+      "y": 1
+    },
+    {
+      "x": 0,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 2,
+      "y": 2
+    },
+    {
+      "x": 3,
+      "y": 2
+    },
+    {
+      "x": 4,
+      "y": 2
+    },
+    {
+      "x": 5,
+      "y": 2
+    },
+    {
+      "x": 6,
+      "y": 2
+    },
+    {
+      "x": 7,
+      "y": 2
+    },
+    {
+      "x": 8,
+      "y": 2
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 1,
+      "y": 3
+    },
+    {
+      "x": 2,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 4,
+      "y": 3
+    },
+    {
+      "x": 5,
+      "y": 3
+    },
+    {
+      "x": 6,
+      "y": 3
+    },
+    {
+      "x": 7,
+      "y": 3
+    },
+    {
+      "x": 8,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 2,
+      "y": 4
+    },
+    {
+      "x": 3,
+      "y": 4
+    },
+    {
+      "x": 4,
+      "y": 4
+    },
+    {
+      "x": 5,
+      "y": 4
+    },
+    {
+      "x": 6,
+      "y": 4
+    },
+    {
+      "x": 7,
+      "y": 4
+    },
+    {
+      "x": 8,
+      "y": 4
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 5
+    },
+    {
+      "x": 4,
+      "y": 5
+    },
+    {
+      "x": 5,
+      "y": 5
+    },
+    {
+      "x": 6,
+      "y": 5
+    },
+    {
+      "x": 7,
+      "y": 5
+    },
+    {
+      "x": 8,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 6
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 3,
+      "y": 6
+    },
+    {
+      "x": 5,
+      "y": 6
+    },
+    {
+      "x": 6,
+      "y": 6
+    },
+    {
+      "x": 7,
+      "y": 6
+    },
+    {
+      "x": 8,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 7
+    },
+    {
+      "x": 1,
+      "y": 7
+    },
+    {
+      "x": 2,
+      "y": 7
+    },
+    {
+      "x": 3,
+      "y": 7
+    },
+    {
+      "x": 5,
+      "y": 7
+    },
+    {
+      "x": 6,
+      "y": 7
+    },
+    {
+      "x": 7,
+      "y": 7
+    },
+    {
+      "x": 8,
+      "y": 7
+    },
+    {
+      "x": 0,
+      "y": 8
+    },
+    {
+      "x": 1,
+      "y": 8
+    },
+    {
+      "x": 2,
+      "y": 8
+    },
+    {
+      "x": 3,
+      "y": 8
+    },
+    {
+      "x": 5,
+      "y": 8
+    },
+    {
+      "x": 6,
+      "y": 8
+    },
+    {
+      "x": 7,
+      "y": 8
+    },
+    {
+      "x": 8,
+      "y": 8
+    },
+    {
+      "x": 0,
+      "y": 9
+    },
+    {
+      "x": 1,
+      "y": 9
+    },
+    {
+      "x": 2,
+      "y": 9
+    },
+    {
+      "x": 3,
+      "y": 9
+    },
+    {
+      "x": 6,
+      "y": 9
+    },
+    {
+      "x": 7,
+      "y": 9
+    },
+    {
+      "x": 8,
+      "y": 9
+    }
+  ],
+  "initialTiles": [
+    {
+      "x": 3,
+      "y": 6,
+      "color": 5
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "color": 4
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "color": 4
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "color": 1
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "color": 4
+    },
+    {
+      "x": 0,
+      "y": 8,
+      "color": 5
+    },
+    {
+      "x": 1,
+      "y": 8,
+      "color": 1
+    },
+    {
+      "x": 2,
+      "y": 8,
+      "color": 4
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "color": 2
+    },
+    {
+      "x": 0,
+      "y": 9,
+      "color": 2
+    },
+    {
+      "x": 1,
+      "y": 9,
+      "color": 5
+    },
+    {
+      "x": 2,
+      "y": 9,
+      "color": 4
+    },
+    {
+      "x": 3,
+      "y": 9,
+      "color": 1
+    }
+  ],
+  "obstacles": [
+    {
+      "x": 0,
+      "y": 0,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 8,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 8,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 9,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 9,
+      "family": "ghostbox",
+      "hp": 1
+    }
+  ],
+  "initialPowerUps": [],
+  "activeColors": [
+    4,
+    1,
+    2,
+    5
+  ],
+  "tileSeed": 363047,
+  "spawnPoints": [
+    {
+      "x": 0,
+      "y": 9
+    },
+    {
+      "x": 1,
+      "y": 9
+    },
+    {
+      "x": 2,
+      "y": 9
+    },
+    {
+      "x": 3,
+      "y": 9
+    },
+    {
+      "x": 4,
+      "y": 5
+    },
+    {
+      "x": 5,
+      "y": 8
+    },
+    {
+      "x": 6,
+      "y": 9
+    },
+    {
+      "x": 7,
+      "y": 9
+    },
+    {
+      "x": 8,
+      "y": 9
+    }
+  ],
+  "gravity": "down_per_vertical_active_segment; fixed bodies block fall",
+  "obstaclePlacement": "32 anchored two-hit crates and 40 Spirit Boxes in staggered banks. Each Spirit Box opens over one soil cell.",
+  "cellOccupancy": "85 active cells, with a stepped cutout and an uneven entry into the Spirit Box bank.",
+  "deliveryExits": [],
+  "deliveryRoutes": [],
+  "introducesVariant": null,
+  "mossRegrowth": {
+    "enabled": false,
+    "undamagedMoves": 2,
+    "maxNewClumps": 3
+  },
+  "movesProposal": 20,
+  "difficultyIntent": "20 moves. Use the upper ledge to create a power-up and open both sides.",
+  "introduces": null,
+  "introducedFamilies": [],
+  "familiesPresent": [
+    "crate",
+    "ghostbox"
+  ],
+  "targetTypeCount": 3,
+  "targetTypeLimit": 3,
+  "objectivePolicy": "2 introductory/easy/relief; 3 standard; 4 hard/super-hard/finale. Obstacle and delivery goals only; no extra color goal.",
+  "lesson": "Break the crates, release spirits and clear the soil beneath the tiles.",
+  "goals": [
+    {
+      "family": "crate",
+      "count": 32
+    },
+    {
+      "family": "ghost",
+      "count": 30
+    },
+    {
+      "family": "floor",
+      "count": 40
+    }
+  ],
+  "formations": [],
+  "metrics": {
+    "activeCells": 85,
+    "occupiedObstacleCells": 72,
+    "coveragePercent": 84.71,
+    "targetTypes": 3,
+    "goalUnits": 102
+  },
+  "validation": "20 moves, 32 crates, 40 Spirit Boxes, 30 spirit releases and 40 soil cells.",
+  "introductionTitle": "",
+  "introductionInstruction": "",
+  "integrationNotes": [
+    "Original Level 47 layout and existing Golden Heart artwork.",
+    "Natural-play balance requires playtesting."
+  ],
+  "balancePass": {
+    "status": "IN_REVIEW",
+    "scope": "Review462 validation of the original 40-box clearable-soil board."
+  },
+  "refillBelowFixedObstacles": false,
+  "anchoredCrates": true,
+  "coveredFloorCells": [
+    {
+      "x": 0,
+      "y": 0
+    },
+    {
+      "x": 1,
+      "y": 0
+    },
+    {
+      "x": 2,
+      "y": 0
+    },
+    {
+      "x": 3,
+      "y": 0
+    },
+    {
+      "x": 4,
+      "y": 0
+    },
+    {
+      "x": 0,
+      "y": 1
+    },
+    {
+      "x": 1,
+      "y": 1
+    },
+    {
+      "x": 2,
+      "y": 1
+    },
+    {
+      "x": 3,
+      "y": 1
+    },
+    {
+      "x": 4,
+      "y": 1
+    },
+    {
+      "x": 0,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 2,
+      "y": 2
+    },
+    {
+      "x": 3,
+      "y": 2
+    },
+    {
+      "x": 4,
+      "y": 2
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 1,
+      "y": 3
+    },
+    {
+      "x": 2,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 2,
+      "y": 4
+    },
+    {
+      "x": 3,
+      "y": 4
+    },
+    {
+      "x": 4,
+      "y": 4
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 5
+    },
+    {
+      "x": 4,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 6
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 3,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 7
+    },
+    {
+      "x": 1,
+      "y": 7
+    },
+    {
+      "x": 2,
+      "y": 7
+    },
+    {
+      "x": 3,
+      "y": 7
+    },
+    {
+      "x": 0,
+      "y": 8
+    },
+    {
+      "x": 1,
+      "y": 8
+    },
+    {
+      "x": 2,
+      "y": 8
+    },
+    {
+      "x": 3,
+      "y": 8
+    },
+    {
+      "x": 0,
+      "y": 9
+    },
+    {
+      "x": 1,
+      "y": 9
+    },
+    {
+      "x": 2,
+      "y": 9
+    },
+    {
+      "x": 3,
+      "y": 9
+    }
+  ],
+  "soilMode": true,
+  "soilStartsBare": false,
+  "tilePaletteVersion": 1,
+  "floorTransportVersion": 0,
+  "ghostReleaseLimitPerTurn": -1,
+  "soilClearVersion443": 1
+}

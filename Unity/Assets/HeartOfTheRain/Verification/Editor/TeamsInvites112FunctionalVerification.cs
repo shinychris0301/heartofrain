@@ -58,7 +58,21 @@ namespace HeartOfTheRain.Verification {
   static void CompleteScripted(SocialBackendClient82 client,IEnumerator exchange,string json,string error=null,bool unknown=false){
    Check(exchange.GetType().Name.StartsWith("<Exchange>",StringComparison.Ordinal),"Only explicit scripted HTTP iterator boundary is intercepted");var pending=typeof(SocialBackendClient82).GetField("active",Private).GetValue(client);Check(pending!=null,"Actual social client owns the scripted pending request");typeof(SocialBackendClient82).GetMethod("Complete",Private).Invoke(client,new[]{pending,json,error,(object)unknown});pending.GetType().GetMethod("Release",BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic).Invoke(pending,null);(exchange as IDisposable)?.Dispose();report.scriptedExchanges++;
   }
-        static void PrepareCanvas(OnlineTeamsPage82 page,Vector2Int size){var canvas=page.VerificationCanvas;canvas.renderMode=RenderMode.WorldSpace;canvas.GetComponent<CanvasScaler>().enabled=false;float scale=canvas.scaleFactor;var rect=(RectTransform)canvas.transform;rect.anchorMin=rect.anchorMax=rect.pivot=Vector2.one*.5f;rect.localPosition=Vector3.zero;rect.localScale=Vector3.one;rect.sizeDelta=new Vector2(size.x/scale,size.y/scale);}
+        internal static void PrepareCanvas(OnlineTeamsPage82 page,Vector2Int size){
+            var canvas=page.VerificationCanvas;
+            var rect=(RectTransform)canvas.transform;
+            var dimensions=new Vector2(size.x/canvas.scaleFactor,size.y/canvas.scaleFactor);
+            bool resized=canvas.renderMode!=RenderMode.WorldSpace||rect.sizeDelta!=dimensions;
+            canvas.renderMode=RenderMode.WorldSpace;
+            canvas.GetComponent<CanvasScaler>().enabled=false;
+            rect.anchorMin=rect.anchorMax=rect.pivot=Vector2.one*.5f;
+            rect.localPosition=Vector3.zero;
+            rect.localScale=Vector3.one;
+            rect.sizeDelta=dimensions;
+            // Changing the fixture camera canvas does not change the team's viewport cache key.
+            // Give the live renderer a distinct viewport before restoring the exact capture size.
+            if(resized)page.VerificationViewport(size.x,size.y+1);
+        }
         static void Capture(OnlineTeamsPage82 page,Vector2Int size,string name){
             var canvas=page.VerificationCanvas;var rect=(RectTransform)canvas.transform;float scale=canvas.scaleFactor;rect.sizeDelta=new Vector2(size.x/scale,size.y/scale);Canvas.ForceUpdateCanvases();
             var background=page.VerificationNodes["online-teams-background"];Check(!background.GetComponent<RawImage>().maskable,"Full R4 background bypasses safe-content clipping");var corners=new Vector3[4];rect.GetWorldCorners(corners);foreach(var corner in corners){var p=background.InverseTransformPoint(corner);Check(p.x>=background.rect.xMin-.1f&&p.x<=background.rect.xMax+.1f&&p.y>=background.rect.yMin-.1f&&p.y<=background.rect.yMax+.1f,"Actual R4 background covers fixed capture canvas corners");}

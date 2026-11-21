@@ -1,762 +1,560 @@
 {
-  "schemaVersion": 5,
-  "revision": "DRAFT Review228 nine-column layout; not approved for release",
   "id": "C01_L028",
   "chapter": 1,
   "levelInChapter": 28,
   "globalLevel": 28,
   "name": "Five-Cell Passage",
   "storyBeat": "Brace the well",
-  "columns": 9,
-  "rows": 9,
   "coordinateSystem": "bottom_left_y_up",
+  "gravity": "down_per_vertical_active_segment; fixed bodies block fall",
+  "obstaclePlacement": "Authored contiguous banks and reserved multi-cell anchors; no randomized obstacle positions.",
+  "cellOccupancy": "One gem or one reserved obstacle cell; no overlays or underlays.",
+  "deliveryRoutes": [],
+  "targetTypeLimit": 4,
+  "objectivePolicy": "2 introductory/easy/relief; 3 standard; 4 hard/super-hard/finale. Obstacle and delivery goals only; no extra color goal.",
+  "formations": [],
+  "introductionTitle": "Water Spirit Pod",
+  "introductionInstruction": "Match beside a pod or use power-ups. Three hits release the water spirit inside.",
+  "schemaVersion": 5,
+  "revision": "Review440 Level28 pre-streak ordinary opening; right grinders and reinforced crates",
+  "columns": 9,
+  "rows": 10,
   "activeCells": [
     {
       "x": 0,
-      "y": 3
+      "y": 9
+    },
+    {
+      "x": 1,
+      "y": 9
+    },
+    {
+      "x": 0,
+      "y": 8
+    },
+    {
+      "x": 1,
+      "y": 8
+    },
+    {
+      "x": 2,
+      "y": 8
+    },
+    {
+      "x": 3,
+      "y": 8
+    },
+    {
+      "x": 4,
+      "y": 8
+    },
+    {
+      "x": 5,
+      "y": 8
+    },
+    {
+      "x": 6,
+      "y": 8
+    },
+    {
+      "x": 7,
+      "y": 8
+    },
+    {
+      "x": 0,
+      "y": 7
+    },
+    {
+      "x": 1,
+      "y": 7
+    },
+    {
+      "x": 2,
+      "y": 7
+    },
+    {
+      "x": 3,
+      "y": 7
+    },
+    {
+      "x": 4,
+      "y": 7
+    },
+    {
+      "x": 5,
+      "y": 7
+    },
+    {
+      "x": 6,
+      "y": 7
+    },
+    {
+      "x": 0,
+      "y": 6
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 3,
+      "y": 6
+    },
+    {
+      "x": 4,
+      "y": 6
+    },
+    {
+      "x": 5,
+      "y": 6
+    },
+    {
+      "x": 6,
+      "y": 6
+    },
+    {
+      "x": 7,
+      "y": 6
+    },
+    {
+      "x": 8,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 5
+    },
+    {
+      "x": 4,
+      "y": 5
+    },
+    {
+      "x": 5,
+      "y": 5
+    },
+    {
+      "x": 6,
+      "y": 5
+    },
+    {
+      "x": 7,
+      "y": 5
+    },
+    {
+      "x": 8,
+      "y": 5
     },
     {
       "x": 0,
       "y": 4
     },
     {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 2,
+      "y": 4
+    },
+    {
+      "x": 3,
+      "y": 4
+    },
+    {
+      "x": 4,
+      "y": 4
+    },
+    {
+      "x": 5,
+      "y": 4
+    },
+    {
+      "x": 6,
+      "y": 4
+    },
+    {
+      "x": 7,
+      "y": 4
+    },
+    {
+      "x": 8,
+      "y": 4
+    },
+    {
       "x": 0,
-      "y": 5
-    },
-    {
-      "x": 1,
-      "y": 2
-    },
-    {
-      "x": 1,
       "y": 3
     },
     {
       "x": 1,
-      "y": 4
-    },
-    {
-      "x": 1,
-      "y": 5
-    },
-    {
-      "x": 1,
-      "y": 6
-    },
-    {
-      "x": 2,
-      "y": 0
-    },
-    {
-      "x": 2,
-      "y": 1
-    },
-    {
-      "x": 2,
-      "y": 2
+      "y": 3
     },
     {
       "x": 2,
       "y": 3
     },
     {
-      "x": 2,
-      "y": 4
-    },
-    {
-      "x": 2,
-      "y": 5
-    },
-    {
-      "x": 2,
-      "y": 6
-    },
-    {
-      "x": 2,
-      "y": 7
-    },
-    {
-      "x": 2,
-      "y": 8
-    },
-    {
-      "x": 3,
-      "y": 0
-    },
-    {
-      "x": 3,
-      "y": 1
-    },
-    {
-      "x": 3,
-      "y": 2
-    },
-    {
       "x": 3,
       "y": 3
-    },
-    {
-      "x": 3,
-      "y": 4
-    },
-    {
-      "x": 3,
-      "y": 5
-    },
-    {
-      "x": 3,
-      "y": 6
-    },
-    {
-      "x": 3,
-      "y": 7
-    },
-    {
-      "x": 3,
-      "y": 8
-    },
-    {
-      "x": 4,
-      "y": 0
-    },
-    {
-      "x": 4,
-      "y": 1
-    },
-    {
-      "x": 4,
-      "y": 2
     },
     {
       "x": 4,
       "y": 3
     },
     {
-      "x": 4,
-      "y": 4
-    },
-    {
-      "x": 4,
-      "y": 5
-    },
-    {
-      "x": 4,
-      "y": 6
-    },
-    {
-      "x": 4,
-      "y": 7
-    },
-    {
-      "x": 4,
-      "y": 8
-    },
-    {
-      "x": 5,
-      "y": 0
-    },
-    {
-      "x": 5,
-      "y": 1
-    },
-    {
-      "x": 5,
-      "y": 2
-    },
-    {
       "x": 5,
       "y": 3
     },
     {
-      "x": 5,
-      "y": 4
-    },
-    {
-      "x": 5,
-      "y": 5
-    },
-    {
-      "x": 5,
-      "y": 6
-    },
-    {
-      "x": 5,
-      "y": 7
-    },
-    {
-      "x": 5,
-      "y": 8
-    },
-    {
       "x": 6,
-      "y": 0
-    },
-    {
-      "x": 6,
-      "y": 1
-    },
-    {
-      "x": 6,
-      "y": 2
-    },
-    {
-      "x": 6,
-      "y": 3
-    },
-    {
-      "x": 6,
-      "y": 4
-    },
-    {
-      "x": 6,
-      "y": 5
-    },
-    {
-      "x": 6,
-      "y": 6
-    },
-    {
-      "x": 6,
-      "y": 7
-    },
-    {
-      "x": 6,
-      "y": 8
-    },
-    {
-      "x": 7,
-      "y": 2
-    },
-    {
-      "x": 7,
       "y": 3
     },
     {
       "x": 7,
-      "y": 4
-    },
-    {
-      "x": 7,
-      "y": 5
-    },
-    {
-      "x": 7,
-      "y": 6
+      "y": 3
     },
     {
       "x": 8,
       "y": 3
     },
     {
-      "x": 8,
-      "y": 4
+      "x": 0,
+      "y": 2
     },
     {
-      "x": 8,
-      "y": 5
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 2,
+      "y": 2
+    },
+    {
+      "x": 3,
+      "y": 2
+    },
+    {
+      "x": 4,
+      "y": 2
+    },
+    {
+      "x": 5,
+      "y": 2
+    },
+    {
+      "x": 6,
+      "y": 2
+    },
+    {
+      "x": 0,
+      "y": 1
+    },
+    {
+      "x": 1,
+      "y": 1
+    },
+    {
+      "x": 2,
+      "y": 1
+    },
+    {
+      "x": 3,
+      "y": 1
+    },
+    {
+      "x": 4,
+      "y": 1
+    },
+    {
+      "x": 5,
+      "y": 1
+    },
+    {
+      "x": 6,
+      "y": 1
+    },
+    {
+      "x": 7,
+      "y": 1
+    },
+    {
+      "x": 0,
+      "y": 0
+    },
+    {
+      "x": 1,
+      "y": 0
     }
   ],
   "initialTiles": [
     {
-      "x": 6,
-      "y": 0,
-      "color": 4
-    },
-    {
-      "x": 3,
-      "y": 1,
-      "color": 5
-    },
-    {
-      "x": 2,
-      "y": 2,
-      "color": 1
-    },
-    {
-      "x": 3,
-      "y": 2,
-      "color": 3
-    },
-    {
-      "x": 4,
-      "y": 2,
-      "color": 3
-    },
-    {
-      "x": 5,
-      "y": 2,
+      "x": 0,
+      "y": 9,
       "color": 2
-    },
-    {
-      "x": 7,
-      "y": 2,
-      "color": 3
     },
     {
       "x": 1,
-      "y": 3,
+      "y": 9,
       "color": 2
-    },
-    {
-      "x": 2,
-      "y": 3,
-      "color": 1
-    },
-    {
-      "x": 3,
-      "y": 3,
-      "color": 2
-    },
-    {
-      "x": 4,
-      "y": 3,
-      "color": 3
-    },
-    {
-      "x": 5,
-      "y": 3,
-      "color": 2
-    },
-    {
-      "x": 6,
-      "y": 3,
-      "color": 5
-    },
-    {
-      "x": 7,
-      "y": 3,
-      "color": 2
-    },
-    {
-      "x": 8,
-      "y": 3,
-      "color": 5
     },
     {
       "x": 0,
-      "y": 4,
-      "color": 3
+      "y": 8,
+      "color": 4
     },
     {
       "x": 1,
-      "y": 4,
+      "y": 8,
+      "color": 2
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "color": 2
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "color": 4
+    },
+    {
+      "x": 0,
+      "y": 6,
       "color": 1
     },
     {
-      "x": 2,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "color": 1
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "color": 3
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "color": 3
-    },
-    {
-      "x": 8,
-      "y": 4,
+      "x": 1,
+      "y": 6,
       "color": 1
     },
     {
       "x": 0,
       "y": 5,
-      "color": 3
-    },
-    {
-      "x": 4,
-      "y": 5,
-      "color": 5
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "color": 2
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "color": 3
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "color": 2
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "color": 2
-    },
-    {
-      "x": 4,
-      "y": 7,
       "color": 4
     },
     {
-      "x": 5,
-      "y": 7,
-      "color": 4
-    },
-    {
-      "x": 3,
-      "y": 8,
+      "x": 1,
+      "y": 5,
       "color": 1
     },
     {
-      "x": 4,
-      "y": 8,
+      "x": 0,
+      "y": 4,
       "color": 5
     },
     {
-      "x": 5,
-      "y": 8,
+      "x": 1,
+      "y": 4,
+      "color": 5
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "color": 5
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "color": 1
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "color": 2
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "color": 5
+    },
+    {
+      "x": 0,
+      "y": 1,
       "color": 4
     },
     {
-      "x": 6,
-      "y": 8,
-      "color": 5
-    }
-  ],
-  "obstacles": [
+      "x": 1,
+      "y": 1,
+      "color": 2
+    },
     {
-      "instanceId": "C01_L028_pod_4_4",
-      "family": "pod",
       "x": 0,
-      "y": 3,
-      "hp": 3,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_pod_5_4",
-      "family": "pod",
-      "x": 4,
       "y": 0,
-      "hp": 3,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "color": 5
     },
     {
-      "instanceId": "C01_L028_pod_4_5",
-      "family": "pod",
       "x": 1,
-      "y": 2,
-      "hp": 3,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_pod_5_5",
-      "family": "pod",
-      "x": 3,
       "y": 0,
-      "hp": 3,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_pod_6_5",
-      "family": "pod",
-      "x": 5,
-      "y": 0,
-      "hp": 3,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_2_1",
-      "family": "crate",
-      "x": 2,
-      "y": 1,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_3_1",
-      "family": "crate",
-      "x": 2,
-      "y": 0,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_5_1",
-      "family": "crate",
-      "x": 4,
-      "y": 1,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_6_1",
-      "family": "crate",
-      "x": 5,
-      "y": 1,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_7_1",
-      "family": "crate",
-      "x": 6,
-      "y": 1,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_8_1",
-      "family": "crate",
-      "x": 6,
-      "y": 2,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_2_6",
-      "family": "crate",
-      "x": 2,
-      "y": 5,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_3_6",
-      "family": "crate",
-      "x": 3,
-      "y": 5,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_7_6",
-      "family": "crate",
-      "x": 6,
-      "y": 5,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_8_6",
-      "family": "crate",
-      "x": 5,
-      "y": 5,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_1_7",
-      "family": "crate",
-      "x": 1,
-      "y": 6,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_2_7",
-      "family": "crate",
-      "x": 2,
-      "y": 6,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_3_7",
-      "family": "crate",
-      "x": 2,
-      "y": 7,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_7_7",
-      "family": "crate",
-      "x": 6,
-      "y": 6,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_9_7",
-      "family": "crate",
-      "x": 7,
-      "y": 6,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_1_8",
-      "family": "crate",
-      "x": 1,
-      "y": 5,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_2_8",
-      "family": "crate",
-      "x": 3,
-      "y": 6,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_3_8",
-      "family": "crate",
-      "x": 2,
-      "y": 8,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_8_8",
-      "family": "crate",
-      "x": 6,
-      "y": 7,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L028_crate_9_8",
-      "family": "crate",
-      "x": 7,
-      "y": 5,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "color": 2
     }
   ],
   "initialPowerUps": [],
-  "activeColors": [
-    5,
-    2,
-    1,
-    4,
-    3
-  ],
-  "tileSeed": 518000,
-  "spawnPoints": [
+  "obstacles": [
     {
-      "x": 0,
+      "x": 7,
+      "y": 8,
+      "family": "emerald",
+      "hp": 6,
+      "horizontal": true,
+      "reverse": true
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "family": "emerald",
+      "hp": 5,
+      "horizontal": true,
+      "reverse": true
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "family": "emerald",
+      "hp": 4,
+      "horizontal": true,
+      "reverse": true
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "family": "emerald",
+      "hp": 4,
+      "horizontal": true,
+      "reverse": true
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "family": "emerald",
+      "hp": 4,
+      "horizontal": true,
+      "reverse": true
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "family": "emerald",
+      "hp": 4,
+      "horizontal": true,
+      "reverse": true
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "family": "emerald",
+      "hp": 5,
+      "horizontal": true,
+      "reverse": true
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "family": "emerald",
+      "hp": 6,
+      "horizontal": true,
+      "reverse": true
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "family": "crate",
+      "hp": 2
+    }
+  ],
+  "coveredFloorCells": [
+    {
+      "x": 7,
       "y": 5
     },
     {
+      "x": 7,
+      "y": 4
+    }
+  ],
+  "activeColors": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "tileSeed": 58228,
+  "spawnPoints": [
+    {
+      "x": 0,
+      "y": 9
+    },
+    {
       "x": 1,
-      "y": 6
+      "y": 9
     },
     {
       "x": 2,
@@ -780,69 +578,68 @@
     },
     {
       "x": 7,
-      "y": 6
+      "y": 8
     },
     {
       "x": 8,
-      "y": 5
+      "y": 6
     }
   ],
-  "gravity": "down_per_vertical_active_segment; fixed bodies block fall",
-  "obstaclePlacement": "Authored contiguous banks and reserved multi-cell anchors; no randomized obstacle positions.",
-  "cellOccupancy": "One gem or one reserved obstacle cell; no overlays or underlays.",
   "deliveryExits": [],
-  "deliveryRoutes": [],
-  "introducesVariant": null,
-  "mossRegrowth": {
-    "enabled": false,
-    "undamagedMoves": 2,
-    "maxNewClumps": 3
-  },
-  "movesProposal": 32,
-  "difficultyIntent": "Introduction",
-  "introduces": "pod",
-  "introducedFamilies": [
-    "pod"
-  ],
-  "familiesPresent": [
-    "crate",
-    "pod"
-  ],
-  "targetTypeCount": 2,
-  "targetTypeLimit": 4,
-  "objectivePolicy": "2 introductory/easy/relief; 3 standard; 4 hard/super-hard/finale. Obstacle and delivery goals only; no extra color goal.",
-  "lesson": "Match beside a pod or use power-ups. Three hits release the water spirit inside.",
+  "movesProposal": 26,
   "goals": [
     {
-      "type": "clear_obstacle",
-      "family": "crate",
-      "count": 20
+      "family": "emerald",
+      "count": 8
     },
     {
-      "type": "release_spirit",
-      "family": "pod",
-      "count": 5
+      "family": "crate",
+      "count": 10
+    },
+    {
+      "family": "floor",
+      "count": 68
     }
   ],
-  "formations": [],
+  "familiesPresent": [
+    "emerald",
+    "crate"
+  ],
+  "introducedFamilies": [],
+  "introduces": null,
+  "introducesVariant": null,
+  "targetTypeCount": 3,
+  "difficultyIntent": "Ordinary matches create power-ups to retract horizontal Emerald bars before the reinforced crate ring and floor spread",
+  "lesson": "Create power-ups through matches, retract the Emerald bars, then clear crates and spread the rainlight floor.",
   "metrics": {
-    "status": "DRAFT_RECALCULATION_REQUIRED",
-    "activeCells": 61,
-    "occupiedObstacleCells": 25,
-    "coveragePercent": 40.98,
-    "coverageCapPercent": 42.0
+    "status": "REFERENCE_ADAPTED_CANDIDATE",
+    "activeCells": 70,
+    "occupiedObstacleCells": 48,
+    "coveragePercent": 68.57,
+    "coverageCapPercent": 70
   },
-  "validation": {
-    "status": "DRAFT_NOT_VALIDATED"
-  },
-  "introductionTitle": "Water Spirit Pod",
-  "introductionInstruction": "Match beside a pod or use power-ups. Three hits release the water spirit inside.",
   "integrationNotes": [
-    "Board mask, dimensions, approved sprite art and palette are preserved.",
-    "Move budgets are proposals; natural-play balance requires playtesting."
+    "The native 26-move attempt used an owned Cannon. The local 26-move budget is provisional until unaided human playtest; Emerald hit behavior and syrup spread use HOTR rules.",
+    "Review440: right-hand fixed grinders and all20 pre-bonus ordinary colors match the reference; ten crates begin reinforced. Authored top-edge spawns replace internal refill so the two sealed floor cells stay vacant until an entry opens. No automatic streak powers are granted.",
+    "Owner removed all five automatic opening powers. All20 ordinary colors match decoded native frame838 before Sky Drop. Streak-bonus eligibility is not implemented."
   ],
   "balancePass": {
-    "status": "DRAFT_NOT_VALIDATED",
-    "scope": "Single bottom fixed obstacle per segment; provisional count rebalance, not playtest approval"
-  }
+    "status": "REVIEW340_NOT_HUMAN_VALIDATED",
+    "scope": "One reference assisted clear; local deterministic model and device test required."
+  },
+  "validation": {
+    "status": "REVIEW340_NOT_VALIDATED"
+  },
+  "mossRegrowth": {
+    "enabled": false,
+    "interval": 2,
+    "limit": 0
+  },
+  "refillBelowFixedObstacles": false,
+  "anchoredCrates": true,
+  "cabinetHitLimitPerTurn": 0,
+  "freeOpeningRam": false,
+  "freeOpeningAxe": false,
+  "tilePaletteVersion": 1,
+  "floorTransportVersion": 2
 }

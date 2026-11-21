@@ -6,6 +6,7 @@ using System.Linq;
 using UnityEngine;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.Settings;
+using HeartOfTheRain.App.FirstStart;
 using HeartOfTheRain.App.EndLevel;
 using HeartOfTheRain.App.LevelComplete;
 using HeartOfTheRain.App.Journey;
@@ -18,7 +19,7 @@ namespace HeartOfTheRain.App.PreLevel
     public sealed partial class HomeLevelFlow:MonoBehaviour
     {
         public HomePage home;public PreLevelAssets assets;public GameplaySettingsAssets settingsAssets;public EndLevelAssets endLevelAssets;
-        PreLevelSession session;PreLevelModal modal;GameplayScreen gameplay;readonly LevelCompleteSession completion=new LevelCompleteSession();
+        PreLevelSession session;PreLevelModal modal;CampaignFrontierNotice frontierNotice;GameplayScreen gameplay;readonly LevelCompleteSession completion=new LevelCompleteSession();
         readonly BoosterInventory tools=new BoosterInventory();bool failureSettled;int completionSerial;
         PlayerProfileHost profile;string attemptId;readonly ToolSpendReconciliation toolSpend=new ToolSpendReconciliation();bool finishingLaunch;
         string refillKey;float nextLifeTick;
@@ -38,8 +39,17 @@ namespace HeartOfTheRain.App.PreLevel
             if(!home||!assets||!assets.home||!assets.gameplay){Debug.LogError("Assign Home and PreLevelAssets.",this);enabled=false;return;}
             home.Build();profile=home.GetComponent<PlayerProfileHost>();if(!profile)profile=home.gameObject.AddComponent<PlayerProfileHost>();profile.Initialize(home,assets);
             session=new PreLevelSession(profile.Ready?profile.Service.Read().starting:assets.initialStock);SyncTools();modal=gameObject.AddComponent<PreLevelModal>();modal.home=home;modal.assets=assets;modal.Requested=Handle;
+            frontierNotice=gameObject.AddComponent<CampaignFrontierNotice>();frontierNotice.home=home;frontierNotice.assets=assets;
             loading=gameObject.AddComponent<GameplayLoadingPage>();loading.home=home;loading.font=assets.home.boldFont;loading.fontRoles=assets.home.fontRoles;loading.RetryRequested=RetryLoading;loading.BackRequested=BackFromLoading;loading.Prepare();
-            home.PreLevelRequested.AddListener(Open);home.NavigationRequested.AddListener(OpenLives);
+            if(settingsAssets&&settingsAssets.menuMusic){
+                var firstStart=FindFirstObjectByType<FirstStartPage>();
+                var music=home.gameObject.GetComponent<HomeMusicPlayer>();
+                if(!music)music=home.gameObject.AddComponent<HomeMusicPlayer>();
+                music.Configure(settingsAssets.menuMusic,()=>this&&!gameplay&&!completion.IsOpen&&
+                    (!firstStart||firstStart.Initialized&&!firstStart.IsVisible)&&
+                    !VictoryCelebrationPlayer.HasSoundTail(home));
+            }
+            home.PreLevelRequested.AddListener(OpenHomeLevel);home.NavigationRequested.AddListener(OpenLives);
             StartCoroutine(M68CelebrationAssets.Warmup());
             if(Server)StartCoroutine(AwaitServerRestore());
             else if(profile.Ready&&profile.Service.Read().attempts.Any(a=>a.state=="Started"&&ContinueJournal.Restorable(a)))StartCoroutine(RestoreContinueAttempt());
@@ -51,9 +61,11 @@ namespace HeartOfTheRain.App.PreLevel
             if(!profile.Refresh()){profile.ShowHomeError(()=>OpenLives(action),AccountSettled);return;}
             home.ShowEvents(false);session.OpenLives(home.State.lives,home.State.maxLives);SyncLifeTimer();home.SetPresentation(true,false);modal.Show(session.View);
         }
-        public void Open(int level){
-            // Until the wallet answers, Home's level is only a placeholder.
-            if(WaitingForAccount){AfterAccount(()=>Open(home.State.currentLevel));return;}
+        void OpenHomeLevel(int ignored)=>OpenCurrent();
+        public void OpenCurrent()=>OpenRequested(null);
+        public void Open(int level)=>OpenRequested(level);
+        void OpenRequested(int? level){
+            if(WaitingForAccount){AfterAccount(()=>OpenRequested(level));return;}
             OpenPreview(level,false);
         }
         bool WaitingForAccount=>Server&&(!Server.Ready||home.State.walletUnavailable);
@@ -70,20 +82,33 @@ namespace HeartOfTheRain.App.PreLevel
         }
         // A wallet read or authorization is brief: honour the player's tap once it ends.
         bool openQueued;
-        System.Collections.IEnumerator OpenWhenServerIdle(int level,bool retry){
+        System.Collections.IEnumerator OpenWhenServerIdle(int? level,bool retry){
             float deadline=Time.unscaledTime+20;while(Server&&Server.Busy&&Time.unscaledTime<deadline)yield return null;
             openQueued=false;if(Server&&!Server.Busy&&home.PresentationInteractable)OpenPreview(level,retry);
         }
-        void OpenPreview(int level,bool retry)
+        void OpenPreview(int? requestedLevel,bool retry)
         {
             if(session==null||gameplay||session.View.busy||completion.IsOpen||(loading&&loading.IsVisible))return;
-            if(Server&&Server.Busy){if(!openQueued){openQueued=true;StartCoroutine(OpenWhenServerIdle(level,retry));}return;}
-            if(!profile.Refresh()){if(home.PresentationInteractable)profile.ShowHomeError(()=>OpenPreview(level,retry),AccountSettled);else profile.ShowSaveError(()=>OpenPreview(level,retry));return;}
+            if(Server&&Server.Busy){if(!openQueued){openQueued=true;StartCoroutine(OpenWhenServerIdle(requestedLevel,retry));}return;}
+            if(!profile.Refresh()){if(home.PresentationInteractable)profile.ShowHomeError(()=>OpenPreview(requestedLevel,retry),AccountSettled);else profile.ShowSaveError(()=>OpenPreview(requestedLevel,retry));return;}
+            // Home follows the latest progress. A retry or selected replay keeps its explicit level.
+            int level=requestedLevel??home.State.currentLevel;
+            int available=assets.gameplay.boards.levels.Length;
+            if(level>available){
+                if(CampaignFrontier.IsBeyondAvailable(level,home.State.completedLevelsInChapter,available))frontierNotice.Show();
+                return;
+            }
+            if(level<1)return;
+            var asset=assets.gameplay.boards.levels[level-1];
+            var data=asset?JsonUtility.FromJson<LevelData>(asset.text):null;
+            if(!VersionedLevel117.MatchesNumber(data,level)){
+                profile.ShowHomeError(()=>OpenPreview(requestedLevel,retry));
+                return;
+            }
             session.RefreshStock(profile.Service.Read().starting);SyncTools();
-            int index=Mathf.Clamp(level-1,0,assets.gameplay.boards.levels.Length-1);
-            var data=JsonUtility.FromJson<LevelData>(assets.gameplay.boards.levels[index].text);
-            int completed=CompletedLevels();bool rewardEligible=index+1==completed+1;
-            session.Open(index+1,home.State.lives,data.goals.Select(g=>new PreLevelGoal{family=g.family,count=g.count}).ToArray(),rewardEligible?assets.rewardCoins:0,rewardEligible?assets.rewardStars:0,retry:retry);
+            int completed=CompletedLevels();bool rewardEligible=level==completed+1;
+            session.Open(level,home.State.lives,data.goals.Select(g=>new PreLevelGoal{family=g.family,count=g.count}).ToArray(),rewardEligible?assets.rewardCoins:0,rewardEligible?assets.rewardStars:0,retry:retry);
+            session.View.definition=data;
             SyncLifeTimer();home.SetPresentation(true,false);modal.Show(session.View);EnsureLoadingArt();
         }
         int CompletedLevels()=>Math.Max(home.State.currentLevel-1,(home.State.chapterNumber-1)*50+home.State.completedLevelsInChapter);
@@ -182,9 +207,16 @@ namespace HeartOfTheRain.App.PreLevel
         {
             if(!CurrentLaunch(ticket,generation))yield break;
             var go=new GameObject("Level "+ticket.level);gameplay=go.AddComponent<GameplayScreen>();
-            gameplay.uiAssets=assets.gameplay;gameplay.initialLevel=ticket.level;gameplay.initialSeed=Server?(uint)Server.Attempt.seed:ProfileService.AttemptSeed(attemptId);gameplay.showLevelIntro=false;gameplay.SharedToolInventory=tools;failureSettled=false;
+            gameplay.PlayerAvatar=home.PlayerAvatar;
+            gameplay.uiAssets=assets.gameplay;gameplay.initialLevel=ticket.level;gameplay.initialSeed=Server?(uint)Server.Attempt.seed:ProfileService.AttemptSeed(attemptId);gameplay.showLevelIntro=false;gameplay.SharedToolInventory=tools;gameplay.OpeningRamReducedMotion425=()=>home.State.reduceMotion;failureSettled=false;
             gameplay.pendingStartingPowers=(int[])ticket.powerKinds.Clone();gameplay.ReviewInputBlocked=true;gameplay.SettingsBlocked=()=>launchTicket!=null||serverToolPending;gameplay.RecoverFirstPresentationFault=Server;
-            if(Server)gameplay.RestoredLevelConfiguration=RetainedLevel(ticket.level,Server.Attempt.configHash);
+            if(Server){
+                // The attempt is already reserved: a version this app cannot resolve must fail the launch cleanly, not kill the coroutine.
+                try{
+                    gameplay.RestoredLevelConfiguration=RetainedLevel(ticket.level,Server.Attempt.configHash);
+                    gameplay.RestoredLevelGraphics=VersionedLevel117.ResolveGraphics(assets.gameplay.boards,ticket.level,Server.Attempt.configHash);
+                }catch(Exception){FailLaunch(ticket,generation);yield break;}
+            }
             var source=gameplay;gameplay.ModelTurnAccepted+=turn=>CommitWonModel(source);
             gameplay.CommitToolSpend=CommitTool;ObserveServerActions(source);
             gameplay.ToolPurchaseRequested=kind=>OfferTool(source,kind);
@@ -195,6 +227,11 @@ namespace HeartOfTheRain.App.PreLevel
             // Readiness includes all resources and the one-shot model grant, not hidden creation playback.
             if(!gameplay||!gameplay.InitializationComplete||!gameplay.HasStartedWithPowers||!string.IsNullOrEmpty(gameplay.StartingPowerError))
             {FailLaunch(ticket,generation);yield break;}
+            if(gameplay.CurrentLevel!=ticket.level||!VersionedLevel117.MatchesNumber(gameplay.Model?.Level,ticket.level))
+            {FailLaunch(ticket,generation);yield break;}
+            // The hosted replay worker does not yet recognize free opening
+            // tutorial commands. Do not start an attempt it cannot reproduce.
+            if(Server&&(gameplay.Model.LaserOpeningPending442||gameplay.Model.OpeningAtlasPending||gameplay.Model.OpeningRamPending||gameplay.Model.OpeningAxePending)){FailLaunch(ticket,generation);yield break;}
             // Introductions use the ready board and existing HUD, while the attempt
             // is still only Reserved. Closing the app here cannot charge a started loss.
             var introductions=ObstacleIntroductionRules.Plan(gameplay.Model.Level,home.State.completedLevelsInChapter,session.View.retry,false);
@@ -207,7 +244,7 @@ namespace HeartOfTheRain.App.PreLevel
                 modal.Hide();home.SetPresentation(false,false);loading.Hide();ReleaseLoadingArt();
                 var hud=gameplay.GetComponent<GameplayHUD>();
                 foreach(var card in introductions){
-                    bool dismissed=false;hud.ShowObstacleIntroduction(card,()=>dismissed=true,gameplay.ObstacleIntroductionSprite(card.ArtKey));
+                    bool dismissed=false;hud.ShowObstacleIntroduction(card,()=>dismissed=true,gameplay.ObstacleIntroductionSprite(card.ArtKey),home.State.reduceMotion);
                     while(CurrentLaunch(ticket,generation)&&gameplay&&!dismissed)yield return null;
                     if(!CurrentLaunch(ticket,generation)||!gameplay)yield break;
                 }
@@ -378,6 +415,7 @@ namespace HeartOfTheRain.App.PreLevel
             if(!completion.PresentReceipt(number,receipt,Math.Min(50,assets.gameplay.boards.levels.Length)))return false;
             profile.Refresh();
             source.ReviewInputBlocked=true;source.SetPause(true);source.GetComponent<GameplayHUD>().Close(false);
+            var settings=source.GetComponent<GameplaySettingsController>();if(settings)settings.StopMusic();
             var journey=home.GetComponent<JourneyPage>();if(journey)journey.UseHomeProgress();
             if(CelebrationMotion.ShouldPlayFinale(number,completion.View.firstClear,completion.View.completedAfter)&&ChapterCelebrationPlayer.TryPlay(home,completion.View.chapter,()=>FinishCompletion("home"))){ShowHomeUnderCelebration(source);return true;}
             if(!VictoryCelebrationPlayer.TryPlay(home,number,()=>FinishCompletion("home"),()=>ShowHomeUnderCelebration(source)))FinishCompletion("home");
@@ -391,20 +429,29 @@ namespace HeartOfTheRain.App.PreLevel
         void FinishCompletion(string action)
         {
             if(action!="continue"&&action!="home")return;if(!completion.IsOpen)return;var result=completion.View;if(!completion.Close())return;
-            if(gameplay){gameplay.gameObject.SetActive(false);Destroy(gameplay.gameObject);gameplay=null;}modal.Hide();home.ApplyState(home.State);
-            var ads=HeartOfTheRain.App.Advertising.InterstitialAds129.Instance;
-            if(result.firstClear&&ads&&ads.Due(result.level,result.completedBefore)){
-                home.SetPresentation(true,false);
-                ads.ShowPreparedForLevel(result.level,result.completedBefore,()=>RevealCompletedRewards(result));
-            }else{
-                home.SetPresentation(true,true);
-                home.PlayRewardReveal(result.coins,result.stars,result.completedBefore);
+            try{
+                if(gameplay){gameplay.gameObject.SetActive(false);Destroy(gameplay.gameObject);gameplay=null;}modal.Hide();home.ApplyState(home.State);
+                var ads=HeartOfTheRain.App.Advertising.InterstitialAds129.Instance;
+                if(result.firstClear&&ads&&ads.Due(result.level,result.completedBefore)){
+                    home.SetPresentation(true,false);
+                    ads.ShowPreparedForLevel(result.level,result.completedBefore,()=>RevealCompletedRewards(result));
+                }else RevealCompletedRewards(result);
+            }catch(Exception error){
+                // The win is already settled. A presentation failure must release Home input.
+                Debug.LogException(error,this);
+                if(home)home.SetPresentation(true,true);
             }
         }
         void RevealCompletedRewards(LevelCompleteViewData result){
             if(!home)return;
             home.SetPresentation(true,true);
             home.PlayRewardReveal(result.coins,result.stars,result.completedBefore);
+            if(result.firstClear&&result.level==assets.gameplay.boards.levels.Length)
+                StartCoroutine(ShowFrontierAfterReward());
+        }
+        IEnumerator ShowFrontierAfterReward(){
+            while(home&&home.RewardRevealPlaying)yield return null;
+            if(home&&home.PresentationInteractable&&frontierNotice)frontierNotice.Show();
         }
         void ConfirmExit(GameplayScreen source,EndLevelDecision decision)
         {
@@ -431,6 +478,6 @@ namespace HeartOfTheRain.App.PreLevel
             if(gameplay){gameplay.gameObject.SetActive(false);Destroy(gameplay.gameObject);gameplay=null;}
             if(completion.IsOpen)completion.Close();if(loading)loading.Hide();launchGeneration++;launchTicket=null;modal.Hide();home.SetPresentation(true,true);
         }
-        void OnDestroy(){launchGeneration++;launchTicket=null;if(loading)Destroy(loading);if(home){var v=home.GetComponent<VictoryCelebrationPlayer>();if(v&&v.IsVisible)v.Cancel();var c=home.GetComponent<ChapterCelebrationPlayer>();if(c&&c.IsVisible)c.Cancel();home.PreLevelRequested.RemoveListener(Open);home.NavigationRequested.RemoveListener(OpenLives);}if(gameplay)Destroy(gameplay.gameObject);}
+        void OnDestroy(){launchGeneration++;launchTicket=null;if(loading)Destroy(loading);if(home){var v=home.GetComponent<VictoryCelebrationPlayer>();if(v&&v.IsVisible)v.Cancel();var c=home.GetComponent<ChapterCelebrationPlayer>();if(c&&c.IsVisible)c.Cancel();home.PreLevelRequested.RemoveListener(OpenHomeLevel);home.NavigationRequested.RemoveListener(OpenLives);}if(gameplay)Destroy(gameplay.gameObject);}
     }
 }

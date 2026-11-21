@@ -16,6 +16,8 @@ MonoBehaviour:
   preLevel: {fileID: 11400000, guid: 84c5dbb2a9485613b5887742448dbe32, type: 2}
   catalog: {fileID: 4900000, guid: 74a9f46863ef5f1e8e8bb432412f9f38, type: 3}
   sprites:
+  - id: Chapter02_GoldenHeart
+    sprite: {fileID: 21300000, guid: 9f44d1169fff47b89d6cc307f1dd7700, type: 3}
   - id: ArchiveBackdrop
     sprite: {fileID: 21300000, guid: cb37493608c2556b8006f28c99a261d0, type: 3}
   - id: TA_Background

@@ -1,0 +1,22 @@
+{
+  "apkSha256": "7ea410bf5605c43f477c963f5a24147ce4abf163fa5264516f269497a50fd78d",
+  "archiveIntact": true,
+  "il2cppChanged": true,
+  "unchangedPriorInputs": 132,
+  "unchangedBoards": 50,
+  "stagedSeekerSources": {
+    "HeartOfTheRain/M46/Runtime/BoardModel.cs": "7a5ec8ce23f7f46a2d700b9337f53e31abbaf5f970fa7ca87784969ce94f6a9e",
+    "HeartOfTheRain/M46/Runtime/GoldenSeekerComboPlan.cs": "8be4ba10dc850e04a0fe308f5006ce4a988e4092d2ac135b87298efdc47996da",
+    "HeartOfTheRain/M46/Runtime/LivePowerPlan.cs": "0bd7ff1ebcda6d753827399bf15e945cc24c1941caee9e2aa2222016a4113932",
+    "HeartOfTheRain/M46/Runtime/ReviewPlan.cs": "e1e98a6b01eb2dc1b116e39f9c626e955cfb10584a1998ed14401394cf6db327",
+    "HeartOfTheRain/M48/Runtime/AdvancedObstacleRulesPure.cs": "86b63cf3ab3340d665b4ed29058ef2b36fb747c144d4c6f515c71fc91aef67c1"
+  },
+  "packagedMethodMarkers": [
+    "SeekerTargetPriority",
+    "CanDamageSeekerObstacle",
+    "BestSeekerTargets",
+    "PowerAlreadyQueued",
+    "get_GhostReleaseLimit",
+    "get_CanHitLegacyCabinet"
+  ]
+}

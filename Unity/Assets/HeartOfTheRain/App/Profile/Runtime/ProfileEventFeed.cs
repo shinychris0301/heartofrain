@@ -12,8 +12,9 @@ namespace HeartOfTheRain.App.Profile {
         public long[] delta=new long[12];
         public void Validate(){
             if(schema!=1||!ProfileEventFeed.Digest(stream)||!ProfileEventFeed.Digest(receipt)||!ProfileEventFeed.Digest(aggregate)||id!=ProfileEventFeed.EventId(stream,kind,receipt)||delta==null||delta.Length!=12||level<0||level>50||rank<0||rank>5||points<0||points>1)throw new InvalidOperationException("Invalid audit event");
-            var allowed=new HashSet<string>{"attempt_reserved","attempt_started","attempt_cancelled","attempt_won","attempt_lost","attempt_interrupted","tool_spent","level_completed","reward_granted","cup_joined","cup_point","cup_finished","cup_claimed","lives_regenerated","lives_refilled","attempt_released"};
+            var allowed=new HashSet<string>{"attempt_reserved","attempt_started","attempt_cancelled","attempt_won","attempt_lost","attempt_interrupted","tool_spent","level_completed","reward_granted","cup_joined","cup_point","cup_finished","cup_claimed","lives_regenerated","lives_refilled","attempt_released","prize_wheel_spun"};
             if(!allowed.Contains(kind)||!new[]{"campaign","daily_gift","wellworks","rain_cup","other"}.Contains(category))throw new InvalidOperationException("Unknown audit schema value");
+            bool wheelSpin=kind=="prize_wheel_spun";
             for(int i=0;i<12;i++){
                 long n=delta[i];bool valid=n==0;
                 if(kind=="attempt_started"&&i>=4&&i<8)valid=n==0||n==-1;
@@ -25,12 +26,18 @@ namespace HeartOfTheRain.App.Profile {
                 if(kind=="lives_regenerated"&&i==2)valid=n>=1&&n<=int.MaxValue;
                 if(kind=="lives_refilled"&&i==0)valid=n<0&&n>=-int.MaxValue;
                 if(kind=="lives_refilled"&&i==2)valid=n>=1&&n<=int.MaxValue;
+                if(wheelSpin&&i==0)valid=n>=-int.MaxValue&&n<=int.MaxValue;
+                if(wheelSpin&&i==2)valid=n==0||n==1;
+                if(wheelSpin&&i>=4)valid=n>=0&&n<=3;
                 if(!valid)throw new InvalidOperationException("Invalid audit delta");
             }
             if(kind=="tool_spent"&&delta.Sum()!=-1||kind=="cup_point"&&points!=1||kind!="cup_point"&&points!=0)throw new InvalidOperationException("Invalid audit quantity");
             bool attempt=kind.StartsWith("attempt_",StringComparison.Ordinal)||kind=="tool_spent"||kind=="level_completed"||kind=="cup_point";
             if(attempt&&level==0||!attempt&&kind!="reward_granted"&&level!=0)throw new InvalidOperationException("Invalid audit level");
-            if(kind.StartsWith("cup_",StringComparison.Ordinal)?category!="rain_cup":kind!="reward_granted"&&category!="campaign")throw new InvalidOperationException("Invalid audit category");
+            if(wheelSpin){
+                int rewardSlots=(delta[2]>0?1:0)+delta.Skip(4).Count(n=>n>0);
+                if(category!="other"||rewardSlots>1||rewardSlots>0&&delta[0]>0)throw new InvalidOperationException("Invalid Prize Wheel audit reward");
+            } else if(kind.StartsWith("cup_",StringComparison.Ordinal)?category!="rain_cup":kind!="reward_granted"&&category!="campaign")throw new InvalidOperationException("Invalid audit category");
             if(kind=="reward_granted"&&((category=="campaign")!=(level>0)))throw new InvalidOperationException("Invalid reward origin");
             if((kind=="cup_finished"||kind=="cup_claimed")!=(rank>0))throw new InvalidOperationException("Invalid audit rank");
         }
@@ -81,6 +88,10 @@ namespace HeartOfTheRain.App.Profile {
                 string category=r.source.StartsWith("daily/",StringComparison.Ordinal)?"daily_gift":r.source=="wellworks"?"wellworks":r.source=="rain-cup"?"rain_cup":"other";
                 var credit=new long[12];credit[0]=r.grant.coins;credit[1]=r.grant.stars;for(int i=0;i<4;i++){credit[4+i]=r.grant.starting[i];credit[8+i]=r.grant.tools[i];}
                 add("reward_granted","reward/"+r.key,"reward/"+r.key,category,0,0,0,credit);
+            }
+            foreach(var spin in p.prizeWheelSpins){
+                string key="prize-wheel/"+spin.CommandId;
+                add("prize_wheel_spun",key,key,"other",0,0,0,PrizeWheelService.Delta(spin));
             }
             // Timer credits and paid refills are campaign life receipts; without
             // them the inferred opening balance would exceed maxLives.

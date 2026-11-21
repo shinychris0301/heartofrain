@@ -23,7 +23,7 @@ namespace HeartOfTheRain.M47 {
         [NonSerialized] public Action<PlaybackPreparationJob79.WorkStage> VerificationStartupWorkHook;
         [Serializable] public struct StartupTrace79 {
             public long generation;
-            public bool eligible,pending,resumed,held,cancelled,workerFailed;
+            public bool eligible,pending,resumed,held,cancelled,workerFailed,startedWithoutCameraWitness;
             public string reason,error;
             public int acceptedFrame,headSubmittedFrame,cameraWitnessFrame,jobStartedFrame,jobCompletedFrame,tailInstalledFrame,headEndedFrame,holdFrames,callerThreadId,workerThreadId;
             public long acceptedTicks,headSubmittedTicks,cameraWitnessTicks,jobStartedTicks,jobCompletedTicks,tailInstalledTicks,headEndedTicks,workerQueuedTicks,workerStartedTicks,workerFinishedTicks;
@@ -110,6 +110,13 @@ namespace HeartOfTheRain.M47 {
             if(rendered!=view||!isActiveAndEnabled||!StartupPending79||startupJob79==null||startupJob79.Started||startupSubmitted79!=Time.frameCount)return;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             startupTrace79.cameraWitnessFrame=Time.frameCount;startupTrace79.cameraWitnessTicks=StartupStamp79();startupTrace79.cameraWitnessWall=Time.realtimeSinceStartupAsDouble;
+#endif
+            StartStartupJob79(true);
+        }
+        void StartStartupJob79(bool cameraWitnessed){
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            startupTrace79.startedWithoutCameraWitness=!cameraWitnessed;
+            if(!cameraWitnessed){startupTrace79.cameraWitnessFrame=0;startupTrace79.cameraWitnessTicks=0;startupTrace79.cameraWitnessWall=0;}
             startupTrace79.jobStartedFrame=Time.frameCount;startupTrace79.jobStartedTicks=StartupStamp79();startupTrace79.jobStartedWall=Time.realtimeSinceStartupAsDouble;
 #endif
             startupJob79.Start();
@@ -127,6 +134,9 @@ namespace HeartOfTheRain.M47 {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if(startupHolding79)startupTrace79.holdFrames++;
 #endif
+            // A missing camera callback must not strand a completed swap.
+            // Give normal rendering the entire swap to witness the submitted pose.
+            if(startupHolding79&&startupSubmitted79>=0&&!startupJob79.Started)StartStartupJob79(false);
             PlaybackPreparationJob79.Result result;Exception error;if(!startupJob79.TryTake(out result,out error))return;
             if(startupRequest79.board!=board||startupRequest79.bank!=bank||startupJob79.Generation!=startupGeneration79){CancelStartup79(true);return;}
             if(error!=null){FailStartup79(error);return;}

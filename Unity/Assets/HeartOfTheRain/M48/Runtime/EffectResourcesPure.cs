@@ -27,8 +27,21 @@ namespace HeartOfTheRain.M48 {
                 if(s.removed.Any(r=>r.piece.family=="gem")){n.powers.UnionWith(new[]{2,3,4,12});}
                 if(s.created.Count>0)n.powers.Add(12);
                 if(s.created.Any(p=>p.family=="power"))n.originalPowers.Add(12);
-                foreach(var d in s.damage){n.obstacleFamilies.Add(d.family);if(d.family=="pod"||d.family=="cabinet")for(int hp=Math.Max(1,d.afterHP);hp<=d.beforeHP;hp++)n.bodies.Add(d.family+"_"+hp);}
-                if(s.collections.Count>0){n.bodies.Add("collectionGlint");foreach(var c in s.collections)n.bodies.Add(c.family=="pod"?"waterSpirit":"rainlight");}
+                foreach(var d in s.damage){
+                    n.obstacleFamilies.Add(d.family);
+                    if(d.family=="pod"||d.family=="cabinet")for(int hp=Math.Max(1,d.afterHP);hp<=d.beforeHP;hp++)n.bodies.Add(d.family+"_"+hp);
+                    if(d.family=="crate"&&d.beforeHP==1)n.bodies.Add("crateBurst325");
+                    if(d.family=="emerald"){n.bodies.Add("emeraldShatter324");n.bodies.Add("amethystShatter324");}
+                    if(d.family=="ghostbox")n.bodies.Add("ghostbox_open");
+                }
+                if(s.damage.Any(d=>d.family=="egg")){
+                    n.bodies.Add("eggCracked");n.bodies.Add("collectionGlint");
+                    n.bodies.UnionWith(BoardPresentation.EggShellKeys);
+                }
+                if(s.removed.Any(r=>r.cause=="ghost_release"))n.bodies.Add("ghostBoxBurst325");
+                if(s.removed.Any(r=>r.cause=="safe_open"))n.bodies.Add("collectionGlint");
+                if(s.collections.Count>0){n.bodies.Add("collectionGlint");foreach(var c in s.collections)n.bodies.Add(c.family=="ghost"?"ghostSpirit325":c.family=="pod"?"waterSpirit":"rainlight");}
+                if(s.laserInterceptions.Count>0)n.bodies.Add("collectionGlint");
                 if(s.kind=="grow")n.obstacleFamilies.Add("moss");
                 // Most refills contain no jar. Check the few jar occupants first,
                 // instead of scanning the entire snapshot for every moving gem.

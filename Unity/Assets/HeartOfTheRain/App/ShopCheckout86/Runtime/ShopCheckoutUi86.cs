@@ -58,7 +58,17 @@ namespace HeartOfTheRain.App.ShopCheckout86 {
             error=="CheckoutResolvedWithoutDelivery"||error=="PurchaseNotCompleted"?CheckoutText86.T("closed"):error!=null?CheckoutText86.T("unavailable"):hasDeferred?CheckoutText86.DeferredNote():CheckoutText86.T("ready");
         public string StatusForOffer(string id)=>credited&&!string.Equals(creditedOfferId,id,StringComparison.Ordinal)?CheckoutText86.T("ready"):Status;
         public static CheckoutUiState86 From(ShopCheckoutHost86 host)=>host?new CheckoutUiState86{configured=host.Configured,sandbox=host.Sandbox,busy=host.Busy,reading=host.Reading,pending=host.Pending,credited=host.Credited,pendingProduct=host.PendingProduct,error=host.Error,price=host.Price,eligibility=host.Eligibility,canBuy=host.CanBuy}:null;
-        public static CheckoutUiState86 From(DirectShopCheckoutHost132 host)=>host?new CheckoutUiState86{configured=host.Configured,sandbox=DirectSandbox132,deviceOnly=true,busy=host.Busy,reading=host.Reading,pending=host.Pending,credited=host.Credited,creditedOfferId=host.CreditedOfferId,canDefer=host.CanDefer,hasDeferred=host.HasDeferred,pendingProduct=host.PendingProduct,error=host.Error,price=host.Price,eligibility=host.Eligibility,canBuy=host.CanBuy}:null;
+        public static CheckoutUiState86 From(DirectShopCheckoutHost132 host,bool includeOfferDetails=true){
+            if(!host)return null;
+            var state=new CheckoutUiState86{configured=host.Configured,sandbox=DirectSandbox132,deviceOnly=true,reading=host.Reading,price=host.Price};
+            if(includeOfferDetails){
+                state.busy=host.Busy;state.credited=host.Credited;state.creditedOfferId=host.CreditedOfferId;
+                state.pendingProduct=host.PendingProduct;state.pending=state.pendingProduct!=null;
+                state.canDefer=host.CanDefer;state.hasDeferred=host.HasDeferred;state.error=host.Error;
+                state.eligibility=host.Eligibility;state.canBuy=host.CanBuy;
+            }
+            return state;
+        }
         static bool DirectSandbox132 {
             get {
 #if HOTR_DIRECT_SANDBOX132
@@ -89,6 +99,11 @@ namespace HeartOfTheRain.App.ShopCheckout86 {
             var selected=session.OpenOffer;if(selected==null||!CheckoutCatalogRules86.Known(selected.id))return;
             string amount=state.price?.Invoke(selected.id),eligibility=state.eligibility?.Invoke(selected.id);
             bool dailyBlocked=state.deviceOnly&&(eligibility=="PurchasedToday"||eligibility=="PendingEarlierPurchase");
+            bool retry=state.pending&&state.pendingProduct==selected.id;bool defer=retry&&state.canDefer;
+            bool deferredCheck=state.deviceOnly&&eligibility=="PendingEarlierPurchase"&&!state.pending;
+            bool reload=!retry&&!dailyBlocked&&!state.busy&&amount==null;bool eligible=state.canBuy?.Invoke(selected.id)==true;
+            bool enabled=!state.busy&&(retry||deferredCheck||reload||!dailyBlocked&&amount!=null&&eligible);
+            string actionLabel=defer?CheckoutText86.ContinueShopping():retry?(state.deviceOnly?CheckoutText86.CheckStatus():CheckoutText86.T("retry")):dailyBlocked?(eligibility=="PendingEarlierPurchase"?CheckoutText86.CheckStatus():CheckoutText86.SpecialDailyLimit()):reload?CheckoutText86.T("reload"):amount==null?state.PriceOrState(selected.id):!eligible?CheckoutText86.T("unavailable"):CheckoutText86.Buy(amount);
             foreach(var element in frame.overlay.elements){
                 if(element.id=="detail-price")element.text=DisplayPrice(state,selected);
                 if(element.id=="detail-price-note")element.text=state.deviceOnly&&amount==null?CheckoutText86.BundledPriceNote():state.sandbox?CheckoutText86.SandboxCaution():"";
@@ -97,13 +112,8 @@ namespace HeartOfTheRain.App.ShopCheckout86 {
                     eligibility=="Purchased"&&!state.pending&&!state.busy?CheckoutText86.T("purchased"):
                     state.deviceOnly&&selected.section=="special"&&eligibility=="Available"&&!state.pending&&!state.busy&&state.error==null?CheckoutText86.SpecialDailyNote():state.StatusForOffer(selected.id);
                 if(element.id=="detail-status-2")element.text=state.deviceOnly?CheckoutText86.DeviceOnly():selected.section=="special"?CheckoutText86.T("once"):"";
-                bool retry=state.pending&&state.pendingProduct==selected.id;bool defer=retry&&state.canDefer;
-                bool deferredCheck=state.deviceOnly&&eligibility=="PendingEarlierPurchase"&&!state.pending;
-                bool reload=!retry&&!dailyBlocked&&!state.busy&&amount==null;bool eligible=state.canBuy?.Invoke(selected.id)==true;
-                bool enabled=!state.busy&&(retry||deferredCheck||reload||!dailyBlocked&&amount!=null&&eligible);
-                string label=defer?CheckoutText86.ContinueShopping():retry?(state.deviceOnly?CheckoutText86.CheckStatus():CheckoutText86.T("retry")):dailyBlocked?(eligibility=="PendingEarlierPurchase"?CheckoutText86.CheckStatus():CheckoutText86.SpecialDailyLimit()):reload?CheckoutText86.T("reload"):amount==null?state.PriceOrState(selected.id):!eligible?CheckoutText86.T("unavailable"):CheckoutText86.Buy(amount);
-                if(element.id=="detail-back"){element.action=enabled?(defer?"checkout:defer":retry||deferredCheck||reload?"checkout:retry":"checkout:buy:"+selected.id):"disabled";element.label=label;}
-                if(element.id=="detail-back-label")element.text=label;
+                if(element.id=="detail-back"){element.action=enabled?(defer?"checkout:defer":retry||deferredCheck||reload?"checkout:retry":"checkout:buy:"+selected.id):"disabled";element.label=actionLabel;}
+                if(element.id=="detail-back-label")element.text=actionLabel;
             }
             var detailAction=frame.overlay.elements.First(e=>e.id=="detail-back").action;
             frame.overlay.elements.First(e=>e.id=="detail-back-art").asset=detailAction=="disabled"?ShopButtonStyle.Disabled:

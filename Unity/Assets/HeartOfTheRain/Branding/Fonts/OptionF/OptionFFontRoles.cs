@@ -16,6 +16,9 @@ namespace HeartOfTheRain.Branding.Fonts {
         public TMP_FontAsset supportingLabelTmp;
         public TMP_FontAsset bodyTmp;
         public Material pageHeaderTextMaterial;
+        static Material mainPageHeaderMaterial;
+        static Material mainPageHeaderSource;
+        static Texture mainPageHeaderAtlas;
 
         public static void ApplyPageHeader(TMP_Text label,OptionFFontRoles roles) {
             if(!label||!roles||!roles.pageHeaderTextMaterial||!label.font||
@@ -30,6 +33,33 @@ namespace HeartOfTheRain.Branding.Fonts {
             label.colorGradient=new VertexGradient(Color.white,Color.white,
                 new Color32(232,216,179,255),new Color32(232,216,179,255));
             label.color=Color.white;
+        }
+
+        // Keep the existing preset for event/dialog headings. The four main
+        // page titles get more room for their blue outline and lower navy shadow.
+        public static void ApplyMainPageHeader(TMP_Text label,OptionFFontRoles roles) {
+            ApplyPageHeader(label,roles);
+            if(!label||!roles||!roles.pageHeaderTextMaterial||!label.font||
+               roles.pageHeaderTextMaterial.mainTexture!=label.font.atlasTexture)return;
+            if(!mainPageHeaderMaterial||mainPageHeaderSource!=roles.pageHeaderTextMaterial||
+               mainPageHeaderAtlas!=label.font.atlasTexture) {
+                mainPageHeaderSource=roles.pageHeaderTextMaterial;
+                mainPageHeaderAtlas=label.font.atlasTexture;
+                mainPageHeaderMaterial=new Material(mainPageHeaderSource) {
+                    name="Main Page Header Rubik 800",
+                    hideFlags=HideFlags.HideAndDontSave
+                };
+                // With TMP's built-in 1 px margin, the 8 px quad padding plus
+                // the 6.5 px sample radius stays inside the 18 px glyph gap.
+                mainPageHeaderMaterial.SetFloat("_Padding",7f);
+                mainPageHeaderMaterial.SetFloat("_OutlinePixels",6.5f);
+                mainPageHeaderMaterial.SetColor("_OutlineColor",new Color32(3,64,139,255));
+                mainPageHeaderMaterial.SetFloat("_ShadowX",1.5f);
+                mainPageHeaderMaterial.SetFloat("_ShadowY",4.5f);
+                mainPageHeaderMaterial.SetColor("_ShadowColor",new Color32(2,18,30,255));
+            }
+            label.extraPadding=false;
+            label.fontSharedMaterial=mainPageHeaderMaterial;
         }
 
         public static void SetNoWrap(TMP_Text label) {

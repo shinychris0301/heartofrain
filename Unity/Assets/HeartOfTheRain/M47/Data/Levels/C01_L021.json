@@ -1,1036 +1,797 @@
 {
-  "schemaVersion": 5,
-  "revision": "DRAFT Review228 nine-column layout; not approved for release",
-  "id": "C01_L021",
-  "chapter": 1,
-  "levelInChapter": 21,
-  "globalLevel": 21,
-  "name": "Deep Foundation",
-  "storyBeat": "Brace the well",
-  "columns": 9,
-  "rows": 9,
-  "coordinateSystem": "bottom_left_y_up",
-  "activeCells": [
-    {
-      "x": 0,
-      "y": 0
-    },
-    {
-      "x": 0,
-      "y": 1
-    },
-    {
-      "x": 0,
-      "y": 2
-    },
-    {
-      "x": 0,
-      "y": 3
-    },
-    {
-      "x": 0,
-      "y": 4
-    },
-    {
-      "x": 0,
-      "y": 5
-    },
-    {
-      "x": 0,
-      "y": 6
-    },
-    {
-      "x": 0,
-      "y": 7
-    },
-    {
-      "x": 0,
-      "y": 8
-    },
-    {
-      "x": 1,
-      "y": 0
-    },
-    {
-      "x": 1,
-      "y": 1
-    },
-    {
-      "x": 1,
-      "y": 2
-    },
-    {
-      "x": 1,
-      "y": 3
-    },
-    {
-      "x": 1,
-      "y": 4
-    },
-    {
-      "x": 1,
-      "y": 5
-    },
-    {
-      "x": 1,
-      "y": 6
-    },
-    {
-      "x": 1,
-      "y": 7
-    },
-    {
-      "x": 1,
-      "y": 8
-    },
-    {
-      "x": 2,
-      "y": 0
-    },
-    {
-      "x": 2,
-      "y": 1
-    },
-    {
-      "x": 2,
-      "y": 2
-    },
-    {
-      "x": 2,
-      "y": 3
-    },
-    {
-      "x": 2,
-      "y": 4
-    },
-    {
-      "x": 2,
-      "y": 5
-    },
-    {
-      "x": 2,
-      "y": 6
-    },
-    {
-      "x": 2,
-      "y": 7
-    },
-    {
-      "x": 2,
-      "y": 8
-    },
-    {
-      "x": 3,
-      "y": 0
-    },
-    {
-      "x": 3,
-      "y": 1
-    },
-    {
-      "x": 3,
-      "y": 2
-    },
-    {
-      "x": 3,
-      "y": 3
-    },
-    {
-      "x": 3,
-      "y": 4
-    },
-    {
-      "x": 3,
-      "y": 5
-    },
-    {
-      "x": 3,
-      "y": 6
-    },
-    {
-      "x": 3,
-      "y": 7
-    },
-    {
-      "x": 3,
-      "y": 8
-    },
-    {
-      "x": 4,
-      "y": 0
-    },
-    {
-      "x": 4,
-      "y": 1
-    },
-    {
-      "x": 4,
-      "y": 2
-    },
-    {
-      "x": 4,
-      "y": 3
-    },
-    {
-      "x": 4,
-      "y": 4
-    },
-    {
-      "x": 4,
-      "y": 5
-    },
-    {
-      "x": 4,
-      "y": 6
-    },
-    {
-      "x": 4,
-      "y": 7
-    },
-    {
-      "x": 4,
-      "y": 8
-    },
-    {
-      "x": 5,
-      "y": 0
-    },
-    {
-      "x": 5,
-      "y": 1
-    },
-    {
-      "x": 5,
-      "y": 2
-    },
-    {
-      "x": 5,
-      "y": 3
-    },
-    {
-      "x": 5,
-      "y": 4
-    },
-    {
-      "x": 5,
-      "y": 5
-    },
-    {
-      "x": 5,
-      "y": 6
-    },
-    {
-      "x": 5,
-      "y": 7
-    },
-    {
-      "x": 5,
-      "y": 8
-    },
-    {
-      "x": 6,
-      "y": 0
-    },
-    {
-      "x": 6,
-      "y": 1
-    },
-    {
-      "x": 6,
-      "y": 2
-    },
-    {
-      "x": 6,
-      "y": 3
-    },
-    {
-      "x": 6,
-      "y": 4
-    },
-    {
-      "x": 6,
-      "y": 5
-    },
-    {
-      "x": 6,
-      "y": 6
-    },
-    {
-      "x": 6,
-      "y": 7
-    },
-    {
-      "x": 6,
-      "y": 8
-    },
-    {
-      "x": 7,
-      "y": 0
-    },
-    {
-      "x": 7,
-      "y": 1
-    },
-    {
-      "x": 7,
-      "y": 2
-    },
-    {
-      "x": 7,
-      "y": 3
-    },
-    {
-      "x": 7,
-      "y": 4
-    },
-    {
-      "x": 7,
-      "y": 5
-    },
-    {
-      "x": 7,
-      "y": 6
-    },
-    {
-      "x": 7,
-      "y": 7
-    },
-    {
-      "x": 7,
-      "y": 8
-    },
-    {
-      "x": 8,
-      "y": 0
-    },
-    {
-      "x": 8,
-      "y": 1
-    },
-    {
-      "x": 8,
-      "y": 2
-    },
-    {
-      "x": 8,
-      "y": 3
-    },
-    {
-      "x": 8,
-      "y": 4
-    },
-    {
-      "x": 8,
-      "y": 5
-    },
-    {
-      "x": 8,
-      "y": 6
-    },
-    {
-      "x": 8,
-      "y": 7
-    },
-    {
-      "x": 8,
-      "y": 8
-    }
-  ],
-  "initialTiles": [
-    {
-      "x": 1,
-      "y": 0,
-      "color": 4
-    },
-    {
-      "x": 2,
-      "y": 0,
-      "color": 2
-    },
-    {
-      "x": 3,
-      "y": 0,
-      "color": 2
-    },
-    {
-      "x": 4,
-      "y": 0,
-      "color": 3
-    },
-    {
-      "x": 5,
-      "y": 0,
-      "color": 1
-    },
-    {
-      "x": 6,
-      "y": 0,
-      "color": 1
-    },
-    {
-      "x": 7,
-      "y": 0,
-      "color": 2
-    },
-    {
-      "x": 8,
-      "y": 0,
-      "color": 2
-    },
-    {
-      "x": 1,
-      "y": 1,
-      "color": 4
-    },
-    {
-      "x": 2,
-      "y": 1,
-      "color": 1
-    },
-    {
-      "x": 3,
-      "y": 1,
-      "color": 3
-    },
-    {
-      "x": 4,
-      "y": 1,
-      "color": 1
-    },
-    {
-      "x": 5,
-      "y": 1,
-      "color": 4
-    },
-    {
-      "x": 6,
-      "y": 1,
-      "color": 2
-    },
-    {
-      "x": 7,
-      "y": 1,
-      "color": 1
-    },
-    {
-      "x": 8,
-      "y": 1,
-      "color": 5
-    },
-    {
-      "x": 1,
-      "y": 2,
-      "color": 3
-    },
-    {
-      "x": 2,
-      "y": 2,
-      "color": 5
-    },
-    {
-      "x": 3,
-      "y": 2,
-      "color": 1
-    },
-    {
-      "x": 4,
-      "y": 2,
-      "color": 5
-    },
-    {
-      "x": 5,
-      "y": 2,
-      "color": 3
-    },
-    {
-      "x": 6,
-      "y": 2,
-      "color": 3
-    },
-    {
-      "x": 7,
-      "y": 2,
-      "color": 1
-    },
-    {
-      "x": 8,
-      "y": 2,
-      "color": 3
-    },
-    {
-      "x": 1,
-      "y": 3,
-      "color": 2
-    },
-    {
-      "x": 2,
-      "y": 3,
-      "color": 1
-    },
-    {
-      "x": 3,
-      "y": 3,
-      "color": 1
-    },
-    {
-      "x": 4,
-      "y": 3,
-      "color": 2
-    },
-    {
-      "x": 5,
-      "y": 3,
-      "color": 5
-    },
-    {
-      "x": 6,
-      "y": 3,
-      "color": 5
-    },
-    {
-      "x": 7,
-      "y": 3,
-      "color": 4
-    },
-    {
-      "x": 8,
-      "y": 3,
-      "color": 3
-    },
-    {
-      "x": 1,
-      "y": 4,
-      "color": 1
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "color": 3
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "color": 3
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "color": 1
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "color": 4
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "color": 3
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "color": 4
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "color": 5
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "color": 3
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "color": 5
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "color": 5
-    },
-    {
-      "x": 0,
-      "y": 8,
-      "color": 1
-    },
-    {
-      "x": 1,
-      "y": 8,
-      "color": 3
-    },
-    {
-      "x": 2,
-      "y": 8,
-      "color": 5
-    }
-  ],
-  "obstacles": [
-    {
-      "instanceId": "C01_L021_crystal_0_0",
-      "family": "crystal",
-      "x": 0,
-      "y": 0,
-      "hp": 5,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 5
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_3_6",
-      "family": "crate",
-      "x": 2,
-      "y": 5,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_4_6",
-      "family": "crate",
-      "x": 3,
-      "y": 5,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_5_6",
-      "family": "crate",
-      "x": 4,
-      "y": 5,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_6_6",
-      "family": "crate",
-      "x": 5,
-      "y": 5,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_7_6",
-      "family": "crate",
-      "x": 6,
-      "y": 5,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_8_6",
-      "family": "crate",
-      "x": 6,
-      "y": 6,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_9_6",
-      "family": "crate",
-      "x": 7,
-      "y": 5,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_3_7",
-      "family": "crate",
-      "x": 2,
-      "y": 6,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_4_7",
-      "family": "crate",
-      "x": 3,
-      "y": 6,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_5_7",
-      "family": "crate",
-      "x": 4,
-      "y": 6,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_6_7",
-      "family": "crate",
-      "x": 5,
-      "y": 6,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_7_7",
-      "family": "crate",
-      "x": 6,
-      "y": 7,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_8_7",
-      "family": "crate",
-      "x": 7,
-      "y": 6,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_9_7",
-      "family": "crate",
-      "x": 7,
-      "y": 7,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_3_8",
-      "family": "crate",
-      "x": 1,
-      "y": 6,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_4_8",
-      "family": "crate",
-      "x": 3,
-      "y": 7,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_5_8",
-      "family": "crate",
-      "x": 4,
-      "y": 7,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_6_8",
-      "family": "crate",
-      "x": 5,
-      "y": 7,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_7_8",
-      "family": "crate",
-      "x": 8,
-      "y": 6,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_8_8",
-      "family": "crate",
-      "x": 6,
-      "y": 8,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_9_8",
-      "family": "crate",
-      "x": 7,
-      "y": 4,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_3_9",
-      "family": "crate",
-      "x": 2,
-      "y": 7,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_4_9",
-      "family": "crate",
-      "x": 3,
-      "y": 8,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_5_9",
-      "family": "crate",
-      "x": 4,
-      "y": 8,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_6_9",
-      "family": "crate",
-      "x": 5,
-      "y": 8,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_7_9",
-      "family": "crate",
-      "x": 8,
-      "y": 7,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_8_9",
-      "family": "crate",
-      "x": 7,
-      "y": 8,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L021_crate_9_9",
-      "family": "crate",
-      "x": 8,
-      "y": 8,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    }
-  ],
-  "initialPowerUps": [],
-  "activeColors": [
-    5,
-    2,
-    1,
-    4,
-    3
-  ],
-  "tileSeed": 511000,
-  "spawnPoints": [
-    {
-      "x": 0,
-      "y": 8
-    },
-    {
-      "x": 1,
-      "y": 8
-    },
-    {
-      "x": 2,
-      "y": 8
-    },
-    {
-      "x": 3,
-      "y": 8
-    },
-    {
-      "x": 4,
-      "y": 8
-    },
-    {
-      "x": 5,
-      "y": 8
-    },
-    {
-      "x": 6,
-      "y": 8
-    },
-    {
-      "x": 7,
-      "y": 8
-    },
-    {
-      "x": 8,
-      "y": 8
-    }
-  ],
-  "gravity": "down_per_vertical_active_segment; fixed bodies block fall",
-  "obstaclePlacement": "Authored contiguous banks and reserved multi-cell anchors; no randomized obstacle positions.",
-  "cellOccupancy": "One gem or one reserved obstacle cell; no overlays or underlays.",
-  "deliveryExits": [],
-  "deliveryRoutes": [],
-  "introducesVariant": null,
-  "mossRegrowth": {
-    "enabled": false,
-    "undamagedMoves": 2,
-    "maxNewClumps": 3
-  },
-  "movesProposal": 30,
-  "difficultyIntent": "Introduction",
-  "introduces": "crystal",
-  "introducedFamilies": [
-    "crystal"
-  ],
-  "familiesPresent": [
-    "crate",
-    "crystal"
-  ],
-  "targetTypeCount": 2,
-  "targetTypeLimit": 4,
-  "objectivePolicy": "2 introductory/easy/relief; 3 standard; 4 hard/super-hard/finale. Obstacle and delivery goals only; no extra color goal.",
-  "lesson": "Match beside the crystal or hit it with a power-up. Clear every segment to remove the column.",
-  "goals": [
-    {
-      "type": "clear_obstacle",
-      "family": "crate",
-      "count": 28
-    },
-    {
-      "type": "clear_column",
-      "family": "crystal",
-      "count": 1
-    }
-  ],
-  "formations": [],
-  "metrics": {
-    "status": "DRAFT_RECALCULATION_REQUIRED",
-    "activeCells": 81,
-    "occupiedObstacleCells": 33,
-    "coveragePercent": 40.74,
-    "coverageCapPercent": 42.0
-  },
-  "validation": {
-    "status": "DRAFT_NOT_VALIDATED"
-  },
-  "introductionTitle": "Storm Crystal",
-  "introductionInstruction": "Match beside the crystal or hit it with a power-up. Clear every segment to remove the column.",
-  "integrationNotes": [
-    "Board mask, dimensions, approved sprite art and palette are preserved.",
-    "Move budgets are proposals; natural-play balance requires playtesting."
-  ],
-  "balancePass": {
-    "status": "DRAFT_NOT_VALIDATED",
-    "scope": "Single bottom fixed obstacle per segment; provisional count rebalance, not playtest approval"
-  }
+    "schemaVersion":  5,
+    "revision":  "Review431 Level21 color-selective lantern cabinets",
+    "id":  "C01_L021",
+    "chapter":  1,
+    "levelInChapter":  21,
+    "globalLevel":  21,
+    "name":  "Deep Foundation",
+    "storyBeat":  "Brace the well",
+    "columns":  9,
+    "rows":  9,
+    "coordinateSystem":  "bottom_left_y_up",
+    "activeCells":  [
+                        {
+                            "y":  0,
+                            "x":  0
+                        },
+                        {
+                            "y":  0,
+                            "x":  1
+                        },
+                        {
+                            "y":  0,
+                            "x":  2
+                        },
+                        {
+                            "y":  0,
+                            "x":  3
+                        },
+                        {
+                            "y":  0,
+                            "x":  4
+                        },
+                        {
+                            "y":  0,
+                            "x":  5
+                        },
+                        {
+                            "y":  0,
+                            "x":  6
+                        },
+                        {
+                            "y":  0,
+                            "x":  7
+                        },
+                        {
+                            "y":  0,
+                            "x":  8
+                        },
+                        {
+                            "y":  1,
+                            "x":  0
+                        },
+                        {
+                            "y":  1,
+                            "x":  1
+                        },
+                        {
+                            "y":  1,
+                            "x":  2
+                        },
+                        {
+                            "y":  1,
+                            "x":  3
+                        },
+                        {
+                            "y":  1,
+                            "x":  4
+                        },
+                        {
+                            "y":  1,
+                            "x":  5
+                        },
+                        {
+                            "y":  1,
+                            "x":  6
+                        },
+                        {
+                            "y":  1,
+                            "x":  7
+                        },
+                        {
+                            "y":  1,
+                            "x":  8
+                        },
+                        {
+                            "y":  2,
+                            "x":  0
+                        },
+                        {
+                            "y":  2,
+                            "x":  1
+                        },
+                        {
+                            "y":  2,
+                            "x":  2
+                        },
+                        {
+                            "y":  2,
+                            "x":  3
+                        },
+                        {
+                            "y":  2,
+                            "x":  4
+                        },
+                        {
+                            "y":  2,
+                            "x":  5
+                        },
+                        {
+                            "y":  2,
+                            "x":  6
+                        },
+                        {
+                            "y":  2,
+                            "x":  7
+                        },
+                        {
+                            "y":  2,
+                            "x":  8
+                        },
+                        {
+                            "y":  3,
+                            "x":  0
+                        },
+                        {
+                            "y":  3,
+                            "x":  1
+                        },
+                        {
+                            "y":  3,
+                            "x":  2
+                        },
+                        {
+                            "y":  3,
+                            "x":  3
+                        },
+                        {
+                            "y":  3,
+                            "x":  4
+                        },
+                        {
+                            "y":  3,
+                            "x":  5
+                        },
+                        {
+                            "y":  3,
+                            "x":  6
+                        },
+                        {
+                            "y":  3,
+                            "x":  7
+                        },
+                        {
+                            "y":  3,
+                            "x":  8
+                        },
+                        {
+                            "y":  4,
+                            "x":  0
+                        },
+                        {
+                            "y":  4,
+                            "x":  1
+                        },
+                        {
+                            "y":  4,
+                            "x":  2
+                        },
+                        {
+                            "y":  4,
+                            "x":  3
+                        },
+                        {
+                            "y":  4,
+                            "x":  4
+                        },
+                        {
+                            "y":  4,
+                            "x":  5
+                        },
+                        {
+                            "y":  4,
+                            "x":  6
+                        },
+                        {
+                            "y":  4,
+                            "x":  7
+                        },
+                        {
+                            "y":  4,
+                            "x":  8
+                        },
+                        {
+                            "y":  5,
+                            "x":  0
+                        },
+                        {
+                            "y":  5,
+                            "x":  1
+                        },
+                        {
+                            "y":  5,
+                            "x":  2
+                        },
+                        {
+                            "y":  5,
+                            "x":  3
+                        },
+                        {
+                            "y":  5,
+                            "x":  4
+                        },
+                        {
+                            "y":  5,
+                            "x":  5
+                        },
+                        {
+                            "y":  5,
+                            "x":  6
+                        },
+                        {
+                            "y":  5,
+                            "x":  7
+                        },
+                        {
+                            "y":  5,
+                            "x":  8
+                        },
+                        {
+                            "y":  6,
+                            "x":  0
+                        },
+                        {
+                            "y":  6,
+                            "x":  1
+                        },
+                        {
+                            "y":  6,
+                            "x":  2
+                        },
+                        {
+                            "y":  6,
+                            "x":  3
+                        },
+                        {
+                            "y":  6,
+                            "x":  4
+                        },
+                        {
+                            "y":  6,
+                            "x":  5
+                        },
+                        {
+                            "y":  6,
+                            "x":  6
+                        },
+                        {
+                            "y":  6,
+                            "x":  7
+                        },
+                        {
+                            "y":  6,
+                            "x":  8
+                        },
+                        {
+                            "y":  7,
+                            "x":  0
+                        },
+                        {
+                            "y":  7,
+                            "x":  1
+                        },
+                        {
+                            "y":  7,
+                            "x":  2
+                        },
+                        {
+                            "y":  7,
+                            "x":  3
+                        },
+                        {
+                            "y":  7,
+                            "x":  4
+                        },
+                        {
+                            "y":  7,
+                            "x":  5
+                        },
+                        {
+                            "y":  7,
+                            "x":  6
+                        },
+                        {
+                            "y":  7,
+                            "x":  7
+                        },
+                        {
+                            "y":  7,
+                            "x":  8
+                        },
+                        {
+                            "y":  8,
+                            "x":  0
+                        },
+                        {
+                            "y":  8,
+                            "x":  1
+                        },
+                        {
+                            "y":  8,
+                            "x":  2
+                        },
+                        {
+                            "y":  8,
+                            "x":  3
+                        },
+                        {
+                            "y":  8,
+                            "x":  4
+                        },
+                        {
+                            "y":  8,
+                            "x":  5
+                        },
+                        {
+                            "y":  8,
+                            "x":  6
+                        },
+                        {
+                            "y":  8,
+                            "x":  7
+                        },
+                        {
+                            "y":  8,
+                            "x":  8
+                        }
+                    ],
+    "initialTiles":  [
+                         {
+                             "y":  8,
+                             "color":  2,
+                             "x":  0
+                         },
+                         {
+                             "y":  8,
+                             "color":  2,
+                             "x":  1
+                         },
+                         {
+                             "y":  8,
+                             "color":  1,
+                             "x":  2
+                         },
+                         {
+                             "y":  8,
+                             "color":  4,
+                             "x":  3
+                         },
+                         {
+                             "y":  8,
+                             "color":  4,
+                             "x":  4
+                         },
+                         {
+                             "y":  8,
+                             "color":  2,
+                             "x":  5
+                         },
+                         {
+                             "y":  8,
+                             "color":  1,
+                             "x":  6
+                         },
+                         {
+                             "y":  8,
+                             "color":  4,
+                             "x":  7
+                         },
+                         {
+                             "y":  8,
+                             "color":  2,
+                             "x":  8
+                         },
+                         {
+                             "y":  7,
+                             "color":  4,
+                             "x":  0
+                         },
+                         {
+                             "y":  7,
+                             "color":  1,
+                             "x":  1
+                         },
+                         {
+                             "y":  7,
+                             "color":  2,
+                             "x":  4
+                         },
+                         {
+                             "y":  7,
+                             "color":  1,
+                             "x":  7
+                         },
+                         {
+                             "y":  7,
+                             "color":  4,
+                             "x":  8
+                         },
+                         {
+                             "y":  6,
+                             "color":  1,
+                             "x":  0
+                         },
+                         {
+                             "y":  6,
+                             "color":  4,
+                             "x":  1
+                         },
+                         {
+                             "y":  6,
+                             "color":  2,
+                             "x":  4
+                         },
+                         {
+                             "y":  6,
+                             "color":  1,
+                             "x":  7
+                         },
+                         {
+                             "y":  6,
+                             "color":  1,
+                             "x":  8
+                         },
+                         {
+                             "y":  5,
+                             "color":  1,
+                             "x":  0
+                         },
+                         {
+                             "y":  5,
+                             "color":  5,
+                             "x":  1
+                         },
+                         {
+                             "y":  5,
+                             "color":  1,
+                             "x":  2
+                         },
+                         {
+                             "y":  5,
+                             "color":  2,
+                             "x":  3
+                         },
+                         {
+                             "y":  5,
+                             "color":  4,
+                             "x":  4
+                         },
+                         {
+                             "y":  5,
+                             "color":  1,
+                             "x":  5
+                         },
+                         {
+                             "y":  5,
+                             "color":  5,
+                             "x":  6
+                         },
+                         {
+                             "y":  5,
+                             "color":  2,
+                             "x":  7
+                         },
+                         {
+                             "y":  5,
+                             "color":  5,
+                             "x":  8
+                         },
+                         {
+                             "y":  4,
+                             "color":  5,
+                             "x":  0
+                         },
+                         {
+                             "y":  4,
+                             "color":  4,
+                             "x":  1
+                         },
+                         {
+                             "y":  4,
+                             "color":  1,
+                             "x":  2
+                         },
+                         {
+                             "y":  4,
+                             "color":  5,
+                             "x":  3
+                         },
+                         {
+                             "y":  4,
+                             "color":  4,
+                             "x":  4
+                         },
+                         {
+                             "y":  4,
+                             "color":  2,
+                             "x":  5
+                         },
+                         {
+                             "y":  4,
+                             "color":  4,
+                             "x":  6
+                         },
+                         {
+                             "y":  4,
+                             "color":  2,
+                             "x":  7
+                         },
+                         {
+                             "y":  4,
+                             "color":  1,
+                             "x":  8
+                         },
+                         {
+                             "y":  3,
+                             "color":  2,
+                             "x":  0
+                         },
+                         {
+                             "y":  3,
+                             "color":  2,
+                             "x":  1
+                         },
+                         {
+                             "y":  3,
+                             "color":  5,
+                             "x":  2
+                         },
+                         {
+                             "y":  3,
+                             "color":  4,
+                             "x":  3
+                         },
+                         {
+                             "y":  3,
+                             "color":  1,
+                             "x":  4
+                         },
+                         {
+                             "y":  3,
+                             "color":  5,
+                             "x":  5
+                         },
+                         {
+                             "y":  3,
+                             "color":  2,
+                             "x":  6
+                         },
+                         {
+                             "y":  3,
+                             "color":  4,
+                             "x":  7
+                         },
+                         {
+                             "y":  3,
+                             "color":  1,
+                             "x":  8
+                         },
+                         {
+                             "y":  2,
+                             "color":  4,
+                             "x":  0
+                         },
+                         {
+                             "y":  2,
+                             "color":  1,
+                             "x":  1
+                         },
+                         {
+                             "y":  2,
+                             "color":  2,
+                             "x":  4
+                         },
+                         {
+                             "y":  2,
+                             "color":  4,
+                             "x":  7
+                         },
+                         {
+                             "y":  2,
+                             "color":  5,
+                             "x":  8
+                         },
+                         {
+                             "y":  1,
+                             "color":  4,
+                             "x":  0
+                         },
+                         {
+                             "y":  1,
+                             "color":  1,
+                             "x":  1
+                         },
+                         {
+                             "y":  1,
+                             "color":  2,
+                             "x":  4
+                         },
+                         {
+                             "y":  1,
+                             "color":  1,
+                             "x":  7
+                         },
+                         {
+                             "y":  1,
+                             "color":  2,
+                             "x":  8
+                         },
+                         {
+                             "y":  0,
+                             "color":  2,
+                             "x":  0
+                         },
+                         {
+                             "y":  0,
+                             "color":  2,
+                             "x":  1
+                         },
+                         {
+                             "y":  0,
+                             "color":  4,
+                             "x":  2
+                         },
+                         {
+                             "y":  0,
+                             "color":  2,
+                             "x":  3
+                         },
+                         {
+                             "y":  0,
+                             "color":  4,
+                             "x":  4
+                         },
+                         {
+                             "y":  0,
+                             "color":  2,
+                             "x":  5
+                         },
+                         {
+                             "y":  0,
+                             "color":  1,
+                             "x":  6
+                         },
+                         {
+                             "y":  0,
+                             "color":  2,
+                             "x":  7
+                         },
+                         {
+                             "y":  0,
+                             "color":  4,
+                             "x":  8
+                         }
+                     ],
+    "obstacles":  [
+                      {
+                          "y":  6,
+                          "family":  "cabinet",
+                          "hp":  5,
+                          "x":  2
+                      },
+                      {
+                          "y":  6,
+                          "family":  "cabinet",
+                          "hp":  5,
+                          "x":  5
+                      },
+                      {
+                          "y":  1,
+                          "family":  "cabinet",
+                          "hp":  5,
+                          "x":  2
+                      },
+                      {
+                          "y":  1,
+                          "family":  "cabinet",
+                          "hp":  5,
+                          "x":  5
+                      }
+                  ],
+    "initialPowerUps":  [
+
+                        ],
+    "activeColors":  [
+                         1,
+                         2,
+                         4,
+                         5
+                     ],
+    "tileSeed":  58221,
+    "spawnPoints":  [
+                        {
+                            "y":  8,
+                            "x":  0
+                        },
+                        {
+                            "y":  8,
+                            "x":  1
+                        },
+                        {
+                            "y":  8,
+                            "x":  2
+                        },
+                        {
+                            "y":  8,
+                            "x":  3
+                        },
+                        {
+                            "y":  8,
+                            "x":  4
+                        },
+                        {
+                            "y":  8,
+                            "x":  5
+                        },
+                        {
+                            "y":  8,
+                            "x":  6
+                        },
+                        {
+                            "y":  8,
+                            "x":  7
+                        },
+                        {
+                            "y":  8,
+                            "x":  8
+                        }
+                    ],
+    "gravity":  "down_per_vertical_active_segment; fixed bodies block fall",
+    "obstaclePlacement":  "Authored contiguous banks and reserved multi-cell anchors; no randomized obstacle positions.",
+    "cellOccupancy":  "One gem or one reserved obstacle cell; no overlays or underlays.",
+    "deliveryExits":  [
+
+                      ],
+    "deliveryRoutes":  [
+
+                       ],
+    "introducesVariant":  null,
+    "mossRegrowth":  null,
+    "movesProposal":  27,
+    "difficultyIntent":  "Introduction",
+    "introduces":  "cabinet",
+    "introducedFamilies":  [
+                               "cabinet"
+                           ],
+    "familiesPresent":  [
+                            "cabinet"
+                        ],
+    "targetTypeCount":  2,
+    "targetTypeLimit":  4,
+    "objectivePolicy":  "2 introductory/easy/relief; 3 standard; 4 hard/super-hard/finale. Obstacle and delivery goals only; no extra color goal.",
+    "lesson":  "Match beside a cabinet to open it, then collect the four lantern lights inside.",
+    "goals":  [
+                  {
+                      "count":  16,
+                      "family":  "rainlight"
+                  }
+              ],
+    "formations":  [
+
+                   ],
+    "metrics":  {
+                    "status":  "REVIEW330_MODEL_CHECK_PENDING",
+                    "activeCells":  81,
+                    "occupiedObstacleCells":  16,
+                    "coveragePercent":  19.75,
+                    "coverageCapPercent":  42.0
+                },
+    "validation":  {
+                       "status":  "REVIEW330_NOT_VALIDATED"
+                   },
+    "introductionTitle":  "Lantern cabinets",
+    "introductionInstruction":  "Match beside a cabinet to open it, then collect the four lantern lights inside.",
+    "integrationNotes":  [
+                             "Board mask, dimensions, approved sprite art and palette are preserved.",
+                             "Move budgets are proposals; natural-play balance requires playtesting."
+                         ],
+    "balancePass":  {
+                        "status":  "REVIEW330_NOT_VALIDATED",
+                        "scope":  "Observed 9x8/27/16 reference adapted to approved nine-row minimum; no human balance claim."
+                    },
+    "refillBelowFixedObstacles":  true,
+    "cabinetHitLimitPerTurn":  0,
+    "tilePaletteVersion": 1,
+    "cabinetColorVersion": 1
 }

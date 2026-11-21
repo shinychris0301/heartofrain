@@ -1,0 +1,8 @@
+$ErrorActionPreference='Stop';$root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'));$out=Join-Path $root 'Verification\Evidence\GoldenHeart\Review419';$work='E:\HOTR_BuildTemp\Review419\Native';$env:TEMP=$work+'\Temp';$env:TMP=$env:TEMP
+$env:HOTR_REVIEW409_OUTPUT=Join-Path $out 'Regression409';$env:HOTR_VERSIONED_LEVEL_OUTPUT=Join-Path $out 'SavedVersions';New-Item -ItemType Directory -Force -Path $env:HOTR_REVIEW409_OUTPUT,$env:HOTR_VERSIONED_LEVEL_OUTPUT|Out-Null
+$env:HOTR_REVIEW417_NATIVE_OUTPUT=Join-Path $out 'Regression417';New-Item -ItemType Directory -Force -Path $env:HOTR_REVIEW417_NATIVE_OUTPUT|Out-Null
+Copy-Item -LiteralPath (Join-Path $root 'Verification\Evidence\GoldenHeart\Review409\PriorRoute.json') -Destination (Join-Path $env:HOTR_REVIEW409_OUTPUT 'PriorRoute.json') -Force
+foreach($case in @(@{method='FloorPropagation409Verification.Run';out=$env:HOTR_REVIEW409_OUTPUT;report='NativeChecks.json'},@{method='VersionedLevel117Verification.Run';out=$env:HOTR_VERSIONED_LEVEL_OUTPUT;report='VersionedLevels117.json'},@{method='LevelElevenEmerald417Verification.Run';out=$env:HOTR_REVIEW417_NATIVE_OUTPUT;report='NativeChecks.json';gpu=$true})){
+ $a='-batchmode '+$(if(!$case.gpu){'-nographics '})+'-quit -projectPath "'+$root+'\Unity" -giCustomCacheLocation "'+$work+'\GiCache" -executeMethod HeartOfTheRain.Verification.'+$case.method+' -logFile "'+$case.out+'\Checks.log"';$p=Start-Process 'C:\Program Files\Unity\Hub\Editor\2022.3.62f3\Editor\Unity.exe' -ArgumentList $a -PassThru -Wait -WindowStyle Hidden
+ if($p.ExitCode -ne 0){throw ('Regression failed: '+$case.method)};$r=Get-Content (Join-Path $case.out $case.report) -Raw|ConvertFrom-Json;$r|Select-Object status,checks,error
+}

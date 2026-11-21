@@ -1,0 +1,34 @@
+[
+  {
+    "suite": "TargetPriority",
+    "exitCode": 0,
+    "seconds": 14.1
+  },
+  {
+    "suite": "MixedPower",
+    "exitCode": 0,
+    "seconds": 11
+  },
+  {
+    "suite": "Bounds",
+    "exitCode": 0,
+    "seconds": 13
+  },
+  {
+    "suite": "Alternation",
+    "exitCode": 0,
+    "seconds": 14.2,
+    "retry": true,
+    "initialExitCode": 1
+  },
+  {
+    "suite": "FloorTransport",
+    "exitCode": 0,
+    "seconds": 8
+  },
+  {
+    "suite": "Campaign",
+    "exitCode": 0,
+    "seconds": 20
+  }
+]

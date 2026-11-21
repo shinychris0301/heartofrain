@@ -216,7 +216,7 @@ GameObject:
   - component: {fileID: 1479002584}
   - component: {fileID: 1479002583}
   m_Layer: 0
-  m_Name: Heart of the Rain Launch
+  m_Name: Golden Heart Launch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -234,8 +234,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcdbf6d0435148c8a488dd015bee3750, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  keyArt: {fileID: 2800000, guid: 2d6fb840b36a74842b3187caadf0dda4, type: 3}
-  title: {fileID: 2800000, guid: dbf14ca73e245a739834a16d7faa3b82, type: 3}
+  keyArt: {fileID: 2800000, guid: 515ce3fd3f0149a78167d51dcb6f2a5c, type: 3}
+  logoRussian: {fileID: 2800000, guid: 0922207419af4e7b814f79f07ca1d030, type: 3}
   loadingTrack: {fileID: 21300000, guid: 597174fcc9725bf7b8b59de6e6833e67, type: 3}
   loadingFill: {fileID: 21300000, guid: 72d3b4d54aca5bc4b997e2f4cad72598, type: 3}
   loadingFrame: {fileID: 21300000, guid: 9b58c89b124f57379b1188ff3374a5fd, type: 3}

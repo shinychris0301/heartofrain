@@ -1,0 +1,11 @@
+# Review 286: texture optimization rollback
+
+On 11 November 2026, the 20-sprite Android import reduction trial was rejected after installed LDPlayer builds v306 and v307 broke Profile artwork. Seven Profile sprites had been reduced from their 1254 x 1254 source size to a 1024 x 1024 import, while `ProfileAssets` creates sprites using source-pixel rectangles. Unity logged `Could not create sprite` for the undersized textures. A v307 crop-scaling attempt also clipped larger avatar frames. Neither v306 nor v307 was installed on the realme; v308 was built but not installed.
+
+The trial was rolled back in both the main Unity project and the isolated release project. The seven Profile import settings and original `ProfileAssets.cs` were restored. The thirteen other sprites were returned to the v305 import settings, including the five decorative imports retained from Review 284. The trial editor scripts and build wrappers were removed. No profile data was cleared.
+
+Recovery build `Release/RuStore/Builds/HeartOfTheRain_DirectLive309.apk` uses the restored v305 artwork and behavior with Android version code 309 and version name 0.9.142 so it can update devices that received the bad test builds. It is signed with the existing release certificate. Its 331,950,184-byte size is four bytes larger than v305's 331,950,180 bytes. Build receipt and signature checks passed with zero Unity build errors or warnings.
+
+The APK was installed in place on LDPlayer over v307 and on the realme over v305. LDPlayer retained Level 8 and 300 coins; Home, Profile avatars, banners, frames, stats, Shop, and Rankings were inspected. The realme retained 1,700 coins and Level 1. Its Home, Profile avatars, frames, and stats PNG captures match the pre-optimization v305 captures byte for byte. Filtered post-install logs showed no Unity exceptions, AndroidRuntime fatal errors, or sprite-creation errors during those checks. Evidence is in `Verification/Evidence/Review286` and `Verification/Evidence/Release309`.
+
+Builds v306, v307, and v308 are rejected and must not be uploaded. Their APK files remain under `Release/RuStore/Builds` because automatic approval review blocked deletion of generated APKs. This rollback verifies the affected artwork and saved profiles; it is not a complete regression test of every game screen or service.

@@ -35,8 +35,8 @@ namespace HeartOfTheRain.Verification {
             foreach(var p in b.Pieces.Values.Where(p=>p.family=="power"))value-=p.power==7?55:p.power==21?32:20;
             return value;
         }
-        static CampaignReplay Search(LevelData level,uint seed,string strategy,int maxCandidates,Trial trial){
-            var b=new BoardModel(level,seed);var random=new System.Random((int)(seed%int.MaxValue));var moves=new List<ReplayMove>();
+        static CampaignReplay Search(LevelData level,uint seed,string strategy,int maxCandidates,Trial trial,int trialOffset=0){
+            var b=new BoardModel(level,seed);var random=new System.Random(unchecked((int)(seed%int.MaxValue)+trialOffset*7919));var moves=new List<ReplayMove>();
             while(b.Status=="Playing"&&b.Moves>0&&moves.Count<level.movesProposal+10){
                 var choices=Actions(b);if(choices.Count==0)throw new InvalidOperationException("Playing board has no legal action");ReplayMove chosen=null;BoardModel chosenModel=null;
                 if(strategy=="random"){
@@ -88,15 +88,21 @@ namespace HeartOfTheRain.Verification {
             int attempts=Number("HOTR_CAMPAIGN117_ATTEMPTS",8,3,30),maxCandidates=Number("HOTR_CAMPAIGN117_CANDIDATES",8,1,30);
             bool exhaustive=Environment.GetEnvironmentVariable("HOTR_CAMPAIGN117_EXHAUSTIVE")=="1";
             var wanted=Environment.GetEnvironmentVariable("HOTR_CAMPAIGN117_LEVELS");var levels=string.IsNullOrEmpty(wanted)?Enumerable.Range(11,40).ToArray():wanted.Split(',').Select(int.Parse).Where(x=>x>=1&&x<=50).Distinct().OrderBy(x=>x).ToArray();
+            var seedText=Environment.GetEnvironmentVariable("HOTR_CAMPAIGN117_EXACT_SEED");
+            bool exactSeed=!string.IsNullOrEmpty(seedText);uint fixedSeed=0;
             try {
+                if(exactSeed)Need(uint.TryParse(seedText,out fixedSeed)&&fixedSeed!=0&&levels.Length==1&&(levels[0]==1||levels[0]==2),
+                    "Exact-seed diagnostics require one opening level (1 or 2) and a nonzero unsigned seed");
                 foreach(int n in levels){
                     var row=new Row{level=n,status="NOT_SOLVED_WITHIN_BUDGET"};report.levels.Add(row);
                     try {
                         string path=Path.Combine(input,"C01_L"+n.ToString("000")+".json");row.levelSHA256=Sha(path);var level=JsonUtility.FromJson<LevelData>(File.ReadAllText(path));
                         Need(level!=null&&level.globalLevel==n,"Wrong level file");new BoardModel(level).ValidateCampaignOpening();
                         for(int a=0;a<attempts&&(row.replay==null||exhaustive);a++){
-                            uint seed=(uint)(level.tileSeed+a*7919);var trial=new Trial{seed=seed,strategy=a<3?"random":"objective"};row.trials.Add(trial);
-                            try{var found=Search(level,seed,trial.strategy,maxCandidates,trial);if(row.replay==null)row.replay=found;}
+                            // Keep the attempt seed fixed and vary the search policy's tie breaks only.
+                            uint seed=exactSeed?fixedSeed:(uint)(level.tileSeed+a*7919);
+                            var trial=new Trial{seed=seed,strategy=exactSeed?(a%4==3?"random":"objective"):(a<3?"random":"objective")};row.trials.Add(trial);
+                            try{var found=Search(level,seed,trial.strategy,maxCandidates,trial,exactSeed?a:0);if(row.replay==null)row.replay=found;}
                             catch(Exception e){trial.status="ERROR";trial.error=e.ToString();}
                             report.discardedHazards+=trial.discardedHazards;
                             if(trial.status=="ERROR"){row.error=trial.error;break;}
@@ -110,7 +116,7 @@ namespace HeartOfTheRain.Verification {
                 report.status=report.errors>0?"ERROR":report.notSolved>0?"BOUNDED_SEARCH_INCOMPLETE":"ALL_REPLAYS_VERIFIED";
             }catch(Exception e){report.errors++;report.status="ERROR";Debug.LogError(e);}
             File.WriteAllText(Path.Combine(output,"CampaignSolver117.json"),JsonUtility.ToJson(report,true));
-            EditorApplication.Exit(report.errors==0?0:1);
+            EditorApplication.Exit(report.errors==0&&(!exactSeed||report.notSolved==0)?0:1);
         }
     }
 }

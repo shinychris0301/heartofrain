@@ -1,0 +1,22 @@
+# Level43 — eggs and covered grass transit
+
+Level 43 — falling eggs and covered grass transit
+
+Level 42 is approved. Level 43 retains the full 9-column × 11-row board, 99 cells, 16 moves, 36 one-hit eggs, 36 one-hit beds, 27 ordinary tiles and seed 359043. All 27 opening colors now match the saved reference. No starting powers or owned Book are granted.
+
+The reference recording shows existing eggs and tiles descending behind intact bed rows into lower vacancies. Our earlier definition treated beds as solid ceilings and created replacement gems below them. The new opt-in eggBedTransportVersion455=1 uses the existing top-fed covered-lane compaction, keeps bed cells fixed, and retains the identity of each falling egg. New IDs enter only above the top edge. Moving egg and tile bodies render beneath the connected grass surface. A controlled test verifies an existing egg descending from row 7 to row 2 behind four unchanged bed cells without a move debit. All 99 cells remain occupied after settlement.
+
+Approved joined green beds replace the old separated purple cut-outs for this new definition. The grass mesh has exactly 36 cells/144 vertices and no gaps at shared cell boundaries. Beds clear only when hit, not when a body passes behind them. Egg shells use the approved wider bilateral scatter, independent rotation and later fade. Leaves travel in separate arcs and tumble downward. The mean shell fall is 2.22 cells between 0.12 and 0.86 seconds; leaves descend 1.13 cells between 0.12 and 0.72 seconds. Both fade, retire completely and retain board masks. Contact glints do not linger. Original art, shaders, palettes and GUIDs are retained.
+
+Known eggs and beds do not repeat a tutorial. The exact previous definition still resolves its fixed eggs, solid bed behavior, old art and internal refill; the older pre-integration definition also remains recoverable. Approved Level 42 is unchanged. The new transport revision rejects unsupported versions and other level geometries.
+
+Verification: 4235 native Unity2022 checks, four actual GPU stages and zero engine errors. All 30 regression suites pass, including Levels 41/42, Level 27 transport and saved definitions. Android build: zero errors and warnings. Physical realme: 5230 audited frames, actual OS outside-board rejection and first vertical swipe, then normal-speed GameplayScreen handlers for the remaining checked route. The board cleared in 14 moves with 2 left; all 36 eggs and 36 beds collected once, with stock 3 for each tool preserved. Retry passed. The phone recorded 42 egg motions, 20 covered egg paths, 69 frames of bodies under the beds, 554 leaf frames and 752 shell frames. Zero audited runtime, mesh, HUD, bounds, material or text faults. Installed APK, source/clone resources and fresh manual 43 opening were verified. The approved Level 42 QA app was archived and removed. Main app 337 / 0.9.170, its profile and backend catalog remain untouched.
+
+Reference qualification: the first damage wave clears three beds and no eggs, matching native 36/33. After later refill, the reference settles at 35 eggs/32 beds; ours settles at36/33. Exact random refill, later cascade/contact priorities and power births remain open. The native win took 16 board moves with one owned Book and zero moves left; our 14-move no-stock route is automated. These do not prove human difficulty parity. Audio and main-app integration remain unverified. Source checks use Unity2022; Android uses the previously qualified Unity6 clone. Earlier Review 426 tutorial gaps remain open. Level 43 awaits review; Level 44 has not started.
+
+APK: E:\HOTR_BuildTemp\Review455\GoldenHeart_GameplayReview455A.apk
+SHA256: b5d53427cd3af96573889f2a464c1d5514eec314cf62c644a18c25c90e460e08
+
+Changed files: `M47/Data/Levels/C01_L043.json`, `App/Profile/Runtime/VersionedLevel117.cs`, `Verification/Editor/VersionedLevel117Verification.cs`, `M46/Runtime/BoardModel.cs`, `M46/Runtime/BoardPresentation.cs`, `M46/Runtime/SpiritRefill439.cs`, `M47/Runtime/GameplayScreen.cs`, `M47/Runtime/ConnectedGrassBed413.cs`; new exact predecessor resource/metas, `LevelFortyThree455Verification.cs`/meta and `Verification/Tools/Review455`. No artwork or GUID replacements.
+
+Evidence: [Comparison](../../Verification/Evidence/GoldenHeart/Review455/Comparison.html), `ReferenceReview.json`, `NativeChecks.json`, `RegressionSummary.json`, `SourceCloneParity.json`, `DefinitionDiff.json`, phone/build receipts.

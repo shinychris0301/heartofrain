@@ -1,47 +1,52 @@
 {
-  "schemaVersion": 5,
-  "revision": "DRAFT Review228 nine-column layout; not approved for release",
   "id": "C01_L030",
   "chapter": 1,
   "levelInChapter": 30,
   "globalLevel": 30,
   "name": "Well Ring",
   "storyBeat": "Brace the well",
-  "columns": 9,
-  "rows": 9,
   "coordinateSystem": "bottom_left_y_up",
+  "gravity": "down_per_vertical_active_segment; fixed bodies block fall",
+  "obstaclePlacement": "Authored contiguous banks and reserved multi-cell anchors; no randomized obstacle positions.",
+  "cellOccupancy": "One gem or one reserved obstacle cell; no overlays or underlays.",
+  "deliveryRoutes": [],
+  "targetTypeLimit": 4,
+  "objectivePolicy": "2 introductory/easy/relief; 3 standard; 4 hard/super-hard/finale. Obstacle and delivery goals only; no extra color goal.",
+  "formations": [],
+  "introductionTitle": "Guardian Seal",
+  "introductionInstruction": "Break each seal with three direct power-up hits. Its magical thread intercepts falling power-ups.",
+  "schemaVersion": 5,
+  "revision": "Review442 Level30 guided Rocket and laser interception; no streak bonus",
+  "columns": 9,
+  "rows": 10,
   "activeCells": [
     {
       "x": 0,
-      "y": 0
+      "y": 9
     },
     {
-      "x": 0,
-      "y": 1
+      "x": 1,
+      "y": 9
     },
     {
-      "x": 0,
-      "y": 2
+      "x": 2,
+      "y": 9
     },
     {
-      "x": 0,
-      "y": 3
+      "x": 3,
+      "y": 9
     },
     {
-      "x": 0,
-      "y": 4
+      "x": 4,
+      "y": 9
     },
     {
-      "x": 0,
-      "y": 5
+      "x": 5,
+      "y": 9
     },
     {
-      "x": 0,
-      "y": 6
-    },
-    {
-      "x": 0,
-      "y": 7
+      "x": 6,
+      "y": 9
     },
     {
       "x": 0,
@@ -49,71 +54,7 @@
     },
     {
       "x": 1,
-      "y": 0
-    },
-    {
-      "x": 1,
-      "y": 1
-    },
-    {
-      "x": 1,
-      "y": 2
-    },
-    {
-      "x": 1,
-      "y": 3
-    },
-    {
-      "x": 1,
-      "y": 4
-    },
-    {
-      "x": 1,
-      "y": 5
-    },
-    {
-      "x": 1,
-      "y": 6
-    },
-    {
-      "x": 1,
-      "y": 7
-    },
-    {
-      "x": 1,
       "y": 8
-    },
-    {
-      "x": 2,
-      "y": 0
-    },
-    {
-      "x": 2,
-      "y": 1
-    },
-    {
-      "x": 2,
-      "y": 2
-    },
-    {
-      "x": 2,
-      "y": 3
-    },
-    {
-      "x": 2,
-      "y": 4
-    },
-    {
-      "x": 2,
-      "y": 5
-    },
-    {
-      "x": 2,
-      "y": 6
-    },
-    {
-      "x": 2,
-      "y": 7
     },
     {
       "x": 2,
@@ -121,47 +62,7 @@
     },
     {
       "x": 3,
-      "y": 0
-    },
-    {
-      "x": 3,
-      "y": 1
-    },
-    {
-      "x": 3,
-      "y": 2
-    },
-    {
-      "x": 3,
-      "y": 6
-    },
-    {
-      "x": 3,
-      "y": 7
-    },
-    {
-      "x": 3,
       "y": 8
-    },
-    {
-      "x": 4,
-      "y": 0
-    },
-    {
-      "x": 4,
-      "y": 1
-    },
-    {
-      "x": 4,
-      "y": 2
-    },
-    {
-      "x": 4,
-      "y": 6
-    },
-    {
-      "x": 4,
-      "y": 7
     },
     {
       "x": 4,
@@ -169,282 +70,336 @@
     },
     {
       "x": 5,
-      "y": 0
+      "y": 8
     },
     {
-      "x": 5,
-      "y": 1
+      "x": 6,
+      "y": 8
     },
     {
-      "x": 5,
-      "y": 2
+      "x": 7,
+      "y": 8
     },
     {
-      "x": 5,
-      "y": 6
+      "x": 8,
+      "y": 8
+    },
+    {
+      "x": 0,
+      "y": 7
+    },
+    {
+      "x": 1,
+      "y": 7
+    },
+    {
+      "x": 2,
+      "y": 7
+    },
+    {
+      "x": 3,
+      "y": 7
+    },
+    {
+      "x": 4,
+      "y": 7
     },
     {
       "x": 5,
       "y": 7
     },
     {
+      "x": 6,
+      "y": 7
+    },
+    {
+      "x": 7,
+      "y": 7
+    },
+    {
+      "x": 8,
+      "y": 7
+    },
+    {
+      "x": 0,
+      "y": 6
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 3,
+      "y": 6
+    },
+    {
+      "x": 4,
+      "y": 6
+    },
+    {
       "x": 5,
-      "y": 8
+      "y": 6
     },
     {
       "x": 6,
-      "y": 0
+      "y": 6
     },
     {
-      "x": 6,
-      "y": 1
+      "x": 7,
+      "y": 6
     },
     {
-      "x": 6,
-      "y": 2
+      "x": 8,
+      "y": 6
     },
     {
-      "x": 6,
-      "y": 3
+      "x": 0,
+      "y": 5
     },
     {
-      "x": 6,
-      "y": 4
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 5
+    },
+    {
+      "x": 4,
+      "y": 5
+    },
+    {
+      "x": 5,
+      "y": 5
     },
     {
       "x": 6,
       "y": 5
     },
     {
-      "x": 6,
-      "y": 6
-    },
-    {
-      "x": 6,
-      "y": 7
-    },
-    {
-      "x": 6,
-      "y": 8
-    },
-    {
-      "x": 7,
-      "y": 0
-    },
-    {
-      "x": 7,
-      "y": 1
-    },
-    {
-      "x": 7,
-      "y": 2
-    },
-    {
-      "x": 7,
-      "y": 3
-    },
-    {
-      "x": 7,
-      "y": 4
-    },
-    {
       "x": 7,
       "y": 5
-    },
-    {
-      "x": 7,
-      "y": 6
-    },
-    {
-      "x": 7,
-      "y": 7
-    },
-    {
-      "x": 7,
-      "y": 8
-    },
-    {
-      "x": 8,
-      "y": 0
-    },
-    {
-      "x": 8,
-      "y": 1
-    },
-    {
-      "x": 8,
-      "y": 2
-    },
-    {
-      "x": 8,
-      "y": 3
-    },
-    {
-      "x": 8,
-      "y": 4
     },
     {
       "x": 8,
       "y": 5
     },
     {
-      "x": 8,
-      "y": 6
+      "x": 0,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 2,
+      "y": 4
+    },
+    {
+      "x": 3,
+      "y": 4
+    },
+    {
+      "x": 4,
+      "y": 4
+    },
+    {
+      "x": 5,
+      "y": 4
+    },
+    {
+      "x": 6,
+      "y": 4
+    },
+    {
+      "x": 7,
+      "y": 4
     },
     {
       "x": 8,
-      "y": 7
+      "y": 4
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 1,
+      "y": 3
+    },
+    {
+      "x": 2,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 4,
+      "y": 3
+    },
+    {
+      "x": 5,
+      "y": 3
+    },
+    {
+      "x": 6,
+      "y": 3
+    },
+    {
+      "x": 7,
+      "y": 3
     },
     {
       "x": 8,
-      "y": 8
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 2,
+      "y": 2
+    },
+    {
+      "x": 3,
+      "y": 2
+    },
+    {
+      "x": 4,
+      "y": 2
+    },
+    {
+      "x": 5,
+      "y": 2
+    },
+    {
+      "x": 6,
+      "y": 2
+    },
+    {
+      "x": 7,
+      "y": 2
+    },
+    {
+      "x": 8,
+      "y": 2
+    },
+    {
+      "x": 0,
+      "y": 1
+    },
+    {
+      "x": 1,
+      "y": 1
+    },
+    {
+      "x": 2,
+      "y": 1
+    },
+    {
+      "x": 3,
+      "y": 1
+    },
+    {
+      "x": 4,
+      "y": 1
+    },
+    {
+      "x": 5,
+      "y": 1
+    },
+    {
+      "x": 6,
+      "y": 1
+    },
+    {
+      "x": 7,
+      "y": 1
+    },
+    {
+      "x": 8,
+      "y": 1
+    },
+    {
+      "x": 0,
+      "y": 0
+    },
+    {
+      "x": 1,
+      "y": 0
+    },
+    {
+      "x": 2,
+      "y": 0
+    },
+    {
+      "x": 3,
+      "y": 0
+    },
+    {
+      "x": 4,
+      "y": 0
+    },
+    {
+      "x": 5,
+      "y": 0
+    },
+    {
+      "x": 6,
+      "y": 0
     }
   ],
   "initialTiles": [
     {
+      "x": 0,
+      "y": 9,
+      "color": 2
+    },
+    {
       "x": 1,
-      "y": 1,
-      "color": 1
+      "y": 9,
+      "color": 2
     },
     {
       "x": 2,
-      "y": 1,
+      "y": 9,
       "color": 5
     },
     {
       "x": 3,
-      "y": 1,
+      "y": 9,
       "color": 4
     },
     {
       "x": 4,
-      "y": 1,
-      "color": 1
+      "y": 9,
+      "color": 2
     },
     {
       "x": 5,
-      "y": 1,
-      "color": 4
-    },
-    {
-      "x": 6,
-      "y": 1,
-      "color": 1
-    },
-    {
-      "x": 7,
-      "y": 1,
-      "color": 4
-    },
-    {
-      "x": 1,
-      "y": 2,
-      "color": 2
-    },
-    {
-      "x": 2,
-      "y": 2,
-      "color": 5
-    },
-    {
-      "x": 3,
-      "y": 2,
-      "color": 1
-    },
-    {
-      "x": 4,
-      "y": 2,
-      "color": 4
-    },
-    {
-      "x": 5,
-      "y": 2,
+      "y": 9,
       "color": 2
     },
     {
       "x": 6,
-      "y": 2,
-      "color": 1
-    },
-    {
-      "x": 7,
-      "y": 2,
+      "y": 9,
       "color": 4
-    },
-    {
-      "x": 1,
-      "y": 3,
-      "color": 3
-    },
-    {
-      "x": 2,
-      "y": 3,
-      "color": 1
-    },
-    {
-      "x": 6,
-      "y": 3,
-      "color": 3
-    },
-    {
-      "x": 7,
-      "y": 3,
-      "color": 5
-    },
-    {
-      "x": 1,
-      "y": 4,
-      "color": 1
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "color": 5
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "color": 1
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "color": 3
-    },
-    {
-      "x": 2,
-      "y": 5,
-      "color": 4
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "color": 1
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "color": 2
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "color": 2
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "color": 3
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "color": 1
     },
     {
       "x": 0,
@@ -452,379 +407,395 @@
       "color": 1
     },
     {
+      "x": 1,
+      "y": 8,
+      "color": 4
+    },
+    {
+      "x": 2,
+      "y": 8,
+      "color": 4
+    },
+    {
       "x": 3,
+      "y": 8,
+      "color": 1
+    },
+    {
+      "x": 4,
+      "y": 8,
+      "color": 4
+    },
+    {
+      "x": 5,
       "y": 8,
       "color": 5
     },
     {
-      "x": 8,
+      "x": 6,
       "y": 8,
       "color": 1
-    }
-  ],
-  "obstacles": [
+    },
     {
-      "instanceId": "C01_L030_crystal_0_0",
-      "family": "crystal",
+      "x": 0,
+      "y": 7,
+      "color": 1
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "color": 4
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "color": 1
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "color": 5
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "color": 2
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "color": 2
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "color": 5
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "color": 2
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "color": 5
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "color": 1
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "color": 4
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "color": 5
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "color": 4
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "color": 2
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "color": 1
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "color": 4
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "color": 2
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "color": 1
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "color": 2
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "color": 5
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "color": 5
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "color": 2
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "color": 1
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "color": 4
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "color": 5
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "color": 2
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "color": 5
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "color": 2
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "color": 5
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "color": 1
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "color": 1
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "color": 2
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "color": 4
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "color": 5
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "color": 5
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "color": 4
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "color": 5
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "color": 5
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "color": 4
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "color": 4
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "color": 2
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "color": 4
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "color": 4
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "color": 2
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "color": 2
+    },
+    {
       "x": 0,
       "y": 0,
-      "hp": 8,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 8
-      }
+      "color": 1
     },
     {
-      "instanceId": "C01_L030_crystal_10_0",
-      "family": "crystal",
-      "x": 8,
-      "y": 0,
-      "hp": 8,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 8
-      }
-    },
-    {
-      "instanceId": "C01_L030_stone_7_3",
-      "family": "stone",
-      "x": 6,
-      "y": 0,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_stone_3_3",
-      "family": "stone",
       "x": 1,
       "y": 0,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "color": 4
     },
     {
-      "instanceId": "C01_L030_stone_5_3",
-      "family": "stone",
-      "x": 3,
-      "y": 0,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_stone_5_2",
-      "family": "stone",
-      "x": 4,
-      "y": 0,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_stone_7_2",
-      "family": "stone",
-      "x": 5,
-      "y": 0,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_pod_2_4",
-      "family": "pod",
       "x": 2,
       "y": 0,
-      "hp": 3,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "color": 4
     },
     {
-      "instanceId": "C01_L030_pod_2_5",
-      "family": "pod",
       "x": 3,
-      "y": 6,
-      "hp": 3,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_pod_7_5",
-      "family": "pod",
-      "x": 5,
-      "y": 6,
-      "hp": 3,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_pod_3_6",
-      "family": "pod",
-      "x": 4,
-      "y": 6,
-      "hp": 3,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_pod_8_6",
-      "family": "pod",
-      "x": 7,
       "y": 0,
-      "hp": 3,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "color": 2
     },
     {
-      "instanceId": "C01_L030_crate_1_8",
-      "family": "crate",
-      "x": 1,
-      "y": 6,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_crate_3_8",
-      "family": "crate",
-      "x": 2,
-      "y": 6,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_crate_5_8",
-      "family": "crate",
       "x": 4,
-      "y": 7,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "y": 0,
+      "color": 4
     },
     {
-      "instanceId": "C01_L030_crate_7_8",
-      "family": "crate",
+      "x": 5,
+      "y": 0,
+      "color": 5
+    },
+    {
       "x": 6,
-      "y": 7,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_crate_9_8",
-      "family": "crate",
-      "x": 7,
-      "y": 6,
-      "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_crate_2_9",
-      "family": "crate",
-      "x": 2,
-      "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_crate_4_9",
-      "family": "crate",
-      "x": 3,
-      "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_crate_6_9",
-      "family": "crate",
-      "x": 5,
-      "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_crate_8_9",
-      "family": "crate",
-      "x": 6,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_crate_1_10",
-      "family": "crate",
-      "x": 1,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_crate_3_10",
-      "family": "crate",
-      "x": 2,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_crate_5_10",
-      "family": "crate",
-      "x": 4,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_crate_7_10",
-      "family": "crate",
-      "x": 5,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L030_crate_9_10",
-      "family": "crate",
-      "x": 7,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "y": 0,
+      "color": 5
     }
   ],
   "initialPowerUps": [],
-  "activeColors": [
-    5,
-    2,
-    1,
-    4,
-    3
-  ],
-  "tileSeed": 520000,
-  "spawnPoints": [
+  "obstacles": [
     {
-      "x": 0,
-      "y": 8
+      "x": 7,
+      "y": 7,
+      "family": "cabinet",
+      "hp": 5,
+      "footprint": {
+        "width": 2,
+        "height": 2
+      }
     },
     {
-      "x": 1,
-      "y": 8
+      "x": 7,
+      "y": 5,
+      "family": "cabinet",
+      "hp": 5,
+      "footprint": {
+        "width": 2,
+        "height": 2
+      }
     },
     {
-      "x": 2,
-      "y": 8
+      "x": 7,
+      "y": 3,
+      "family": "cabinet",
+      "hp": 5,
+      "footprint": {
+        "width": 2,
+        "height": 2
+      }
     },
     {
-      "x": 3,
-      "y": 2
-    },
-    {
-      "x": 3,
-      "y": 8
-    },
-    {
-      "x": 4,
-      "y": 2
-    },
-    {
-      "x": 4,
-      "y": 8
-    },
-    {
-      "x": 5,
-      "y": 2
-    },
-    {
-      "x": 5,
-      "y": 8
+      "x": 7,
+      "y": 1,
+      "family": "cabinet",
+      "hp": 5,
+      "footprint": {
+        "width": 2,
+        "height": 2
+      }
     },
     {
       "x": 6,
-      "y": 8
+      "y": 6,
+      "family": "laser",
+      "hp": 3,
+      "footprint": {
+        "width": 1,
+        "height": 2
+      }
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "family": "laser",
+      "hp": 3,
+      "footprint": {
+        "width": 1,
+        "height": 2
+      }
+    }
+  ],
+  "coveredFloorCells": [],
+  "activeColors": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "tileSeed": 58230,
+  "spawnPoints": [
+    {
+      "x": 0,
+      "y": 9
+    },
+    {
+      "x": 1,
+      "y": 9
+    },
+    {
+      "x": 2,
+      "y": 9
+    },
+    {
+      "x": 3,
+      "y": 9
+    },
+    {
+      "x": 4,
+      "y": 9
+    },
+    {
+      "x": 5,
+      "y": 9
+    },
+    {
+      "x": 6,
+      "y": 9
     },
     {
       "x": 7,
@@ -835,72 +806,63 @@
       "y": 8
     }
   ],
-  "gravity": "down_per_vertical_active_segment; fixed bodies block fall",
-  "obstaclePlacement": "Authored contiguous banks and reserved multi-cell anchors; no randomized obstacle positions.",
-  "cellOccupancy": "One gem or one reserved obstacle cell; no overlays or underlays.",
   "deliveryExits": [],
-  "deliveryRoutes": [],
-  "introducesVariant": null,
-  "mossRegrowth": {
-    "enabled": false,
-    "undamagedMoves": 2,
-    "maxNewClumps": 3
-  },
-  "movesProposal": 44,
-  "difficultyIntent": "Hard",
-  "introduces": null,
-  "introducedFamilies": [],
-  "familiesPresent": [
-    "crate",
-    "crystal",
-    "pod",
-    "stone"
-  ],
-  "targetTypeCount": 4,
-  "targetTypeLimit": 4,
-  "objectivePolicy": "2 introductory/easy/relief; 3 standard; 4 hard/super-hard/finale. Obstacle and delivery goals only; no extra color goal.",
-  "lesson": "Work through the clustered obstacle banks; use power-up combinations to reach protected targets.",
+  "movesProposal": 30,
   "goals": [
     {
-      "type": "clear_obstacle",
-      "family": "crate",
-      "count": 14
+      "family": "rainlight",
+      "count": 16
     },
     {
-      "type": "clear_column",
-      "family": "crystal",
+      "family": "laser",
       "count": 2
-    },
-    {
-      "type": "release_spirit",
-      "family": "pod",
-      "count": 5
-    },
-    {
-      "type": "clear_obstacle",
-      "family": "stone",
-      "count": 5
     }
   ],
-  "formations": [],
+  "familiesPresent": [
+    "cabinet",
+    "laser"
+  ],
+  "introducedFamilies": [
+    "laser"
+  ],
+  "introduces": "laser",
+  "introducesVariant": "laser_3",
+  "targetTypeCount": 2,
+  "difficultyIntent": "Two three-hit Laser locks beside four shutter cabinets",
+  "lesson": "Make the highlighted Rocket,then match below it to see the laser intercept it. Break each laser with three direct power-up hits and collect16 cabinet lights.",
   "metrics": {
-    "status": "DRAFT_RECALCULATION_REQUIRED",
-    "activeCells": 72,
-    "occupiedObstacleCells": 40,
-    "coveragePercent": 55.56,
-    "coverageCapPercent": 60.0
+    "status": "REFERENCE_ADAPTED_CANDIDATE",
+    "activeCells": 86,
+    "occupiedObstacleCells": 20,
+    "coveragePercent": 23.26,
+    "coverageCapPercent": 70
   },
-  "validation": {
-    "status": "DRAFT_NOT_VALIDATED"
-  },
-  "introductionTitle": "",
-  "introductionInstruction": "",
   "integrationNotes": [
-    "Board mask, dimensions, approved sprite art and palette are preserved.",
-    "Move budgets are proposals; natural-play balance requires playtesting."
+    "Native opening is8x10/76 cells. Preserve the approved9x10/86-cell adaptation,right-edge four cabinets and two1x2 lasers;30 moves,16 lights,two laser goals.",
+    "All56 native ordinary colors are verified from the clean pre-intro52.5-second decoded frame. Ten extra-column cells retain nine colors;one is changed to Leaf to prevent an unrequested opening match.",
+    "Removed five copied streak powers. SkyDrop arrives after two guided moves in the reference;its eligibility and rewards are not implemented.",
+    "Two player-controlled swaps create a Rocket then demonstrate its falling interception. Existing staged laser art/debris and approved centered colored cabinets are reused. Exact later refill/RNG and human balance remain unverified."
   ],
   "balancePass": {
-    "status": "DRAFT_NOT_VALIDATED",
-    "scope": "Single bottom fixed obstacle per segment; provisional count rebalance, not playtest approval"
-  }
+    "status": "REVIEW342_NOT_HUMAN_VALIDATED",
+    "scope": "Reference assisted clear; local model and device testing required."
+  },
+  "validation": {
+    "status": "REVIEW342_NOT_VALIDATED"
+  },
+  "mossRegrowth": {
+    "enabled": false,
+    "interval": 2,
+    "limit": 0
+  },
+  "refillBelowFixedObstacles": true,
+  "anchoredCrates": false,
+  "cabinetHitLimitPerTurn": 0,
+  "freeOpeningRam": false,
+  "freeOpeningAxe": false,
+  "tilePaletteVersion": 1,
+  "cabinetColorVersion": 1,
+  "laserPowerBarriers": true,
+  "guidedLaserOpening442": true,
+  "guardianSealVersion442": 1
 }

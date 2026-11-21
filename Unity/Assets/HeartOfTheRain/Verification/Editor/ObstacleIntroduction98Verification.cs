@@ -31,13 +31,19 @@ namespace HeartOfTheRain.Verification
             var levels=ui.boards.levels.Select(a=>JsonUtility.FromJson<LevelData>(a.text)).ToArray();
             Check(levels.Length==50&&levels.Select(l=>l.globalLevel).OrderBy(n=>n).SequenceEqual(Enumerable.Range(1,50)),"Actual referenced campaign has fifty unique ordered level numbers");
             var all=ObstacleIntroductionRules.All;report.levels=levels.Length;report.descriptors=all.Length;
-            Check(all.Length==9&&all.Select(c=>c.Family).Distinct().Count()==9,"Nine unique live obstacle families have descriptors");
+            Check(all.Length==17&&all.Select(c=>c.Family).Distinct().Count()==17,"Obstacle and floor families have unique descriptors, including Floor, Violet and Safe");
             foreach(var card in all)
             {
-                int first=levels.Where(l=>l.obstacles.Any(o=>o.family==card.Family)).Min(l=>l.globalLevel);
-                Check(card.FirstLevel==first,"Runtime index agrees with actual first appearance: "+card.Family);
+                var appearances=levels.Where(l=>card.Family=="soil"?l.soilMode:card.Family=="floor"?!l.soilMode&&l.coveredFloorCells!=null&&l.coveredFloorCells.Length>0:l.obstacles.Any(o=>o.family==card.Family)).ToArray();
+                // Keep descriptors for saved old attempts, although the
+                // revised active campaign no longer introduces these families.
+                if(appearances.Length==0)Check(card.Family=="case"||card.Family=="stone"||card.Family=="pail"||card.Family=="gate"||card.Family=="moss"||card.Family=="crystal"||card.Family=="pod","Only retained legacy obstacle families may be absent from active levels");
+                else Check(card.FirstLevel==appearances.Min(l=>l.globalLevel),"Runtime index agrees with actual first appearance: "+card.Family+" configured="+card.FirstLevel+" actual="+appearances.Min(l=>l.globalLevel));
                 var body=ui.boards.bodies.FirstOrDefault(b=>b.key==card.ArtKey);
-                Check(body!=null&&(body.texture||!string.IsNullOrEmpty(body.resource)),"Existing approved board obstacle binding exists: "+card.Family);
+                if(card.Family=="floor"){
+                    var floor=Resources.Load<Sprite>("HOTR_GameplayR2/Obstacles/Obstacle_CoveredFloor_RainSeal_R1");
+                    Check(floor&&floor.texture.width==64&&floor.texture.height==64,"Spreading-floor introduction uses the actual floor sprite");
+                }else if(card.ArtKey=="guardian_3"){using(var bank=new M46AtlasBank(ui.boards))Check(bank.Get(new DrawSprite{bank="body",key=card.ArtKey})!=null,"Guardian introduction uses the live custom body binding");}else Check(body!=null&&(body.texture||!string.IsNullOrEmpty(body.resource)),"Existing approved board obstacle binding exists: "+card.Family);
                 for(int locale=0;locale<5;locale++)
                 {
                     string title=card.Title(locale),instruction=card.Instruction(locale);report.localeCases++;
@@ -51,7 +57,10 @@ namespace HeartOfTheRain.Verification
             foreach(var level in levels)
             {
                 string before=JsonUtility.ToJson(level);
-                var expected=all.Where(c=>c.Family!="crate"&&c.Family!="moss"&&c.FirstLevel==level.globalLevel).Select(c=>c.Family).ToArray();
+                var expected=all.Where(c=>c.Family!="crate"&&c.Family!="moss"&&c.FirstLevel==level.globalLevel&&
+                    (c.Family=="soil"?level.soilMode:c.Family=="floor"?!level.soilMode&&level.coveredFloorCells!=null&&level.coveredFloorCells.Length>0:level.obstacles.Any(o=>o.family==c.Family))).Select(c=>c.Family).ToArray();
+                if((level.globalLevel==13||level.globalLevel==14)&&level.emeraldSleeveLayers==2)expected=expected.Concat(new[]{"emeraldSleeve"}).ToArray();
+                if(level.globalLevel==15&&level.safeLockVersion==1)expected=expected.Concat(new[]{"safeVault"}).ToArray();
                 Check(Families(ObstacleIntroductionRules.Plan(level,level.globalLevel-1,false,false)).SequenceEqual(expected),"Exact newcomer queue on actual level "+level.globalLevel);
                 Check(Families(ObstacleIntroductionRules.Plan(level,levels,level.globalLevel-1,false,false)).SequenceEqual(expected),"Actual-data-derived first appearance agrees on level "+level.globalLevel);
                 Check(Families(ObstacleIntroductionRules.Plan(level,levels.Reverse(),level.globalLevel-1,false,false)).SequenceEqual(expected),"Campaign enumeration order cannot change queue "+level.globalLevel);
@@ -61,10 +70,13 @@ namespace HeartOfTheRain.Verification
                 Check(JsonUtility.ToJson(level)==before,"Selection never mutates actual level data "+level.globalLevel);
             }
             Check(ObstacleIntroductionRules.Plan(null,0,false,false).Length==0,"Missing current level does not block launch");
+            foreach(int level in new[]{4,7,10})Check(ObstacleIntroductionRules.Plan(levels[level-1],level-1,false,false).Length==1,"First encounter is taught at level "+level);
+            Check(ObstacleIntroductionRules.Plan(new LevelData{globalLevel=4,goals=new[]{new Goal{family="floor",count=20}}},3,false,false).Length==0,"A floor target without actual covered cells cannot invent a spreading-floor lesson");
+            Check(ObstacleIntroductionRules.Plan(new LevelData{globalLevel=4,soilMode=true,coveredFloorCells=new[]{new Cell(0,0)}},3,false,false).Length==0,"Soil cannot be described as spreading floor");
             Check(ObstacleIntroductionRules.Plan(levels[6],null,0,false,false).Length==0,"Missing campaign cannot invent a data-derived introduction");
             Check(ObstacleIntroductionRules.Plan(new LevelData{globalLevel=7,obstacles=new[]{new ObstacleCell{family="crate"}}},0,false,false).Length==0,"Introduction requires actual obstacle occupancy, not scheduled level alone");
             Check(ObstacleIntroductionRules.Plan(new LevelData{globalLevel=36,goals=new[]{new Goal{family="rainlight",count=4}}},0,false,false).Length==0,"Goal-only family does not invent an absent cabinet");
-            Check(ObstacleIntroductionRules.Plan(new LevelData{globalLevel=7,obstacles=new[]{new ObstacleCell{family="stone"},new ObstacleCell{family="stone"},new ObstacleCell{family="unknown"},null}},0,false,false).Length==1,"Duplicate cells and unknown families cannot duplicate or invent cards");
+              Check(ObstacleIntroductionRules.Plan(new LevelData{globalLevel=40,obstacles=new[]{new ObstacleCell{family="stone"},new ObstacleCell{family="stone"},new ObstacleCell{family="unknown"},null}},0,false,false).Length==1,"Duplicate cells and unknown families cannot duplicate or invent cards");
             var returned=ObstacleIntroductionRules.All;returned[0]=null;
             Check(ObstacleIntroductionRules.All[0]!=null,"Caller cannot replace registry entries through returned array");
             report.status="PASS_NATIVE_OBSTACLE_INTRODUCTION98_RULES";

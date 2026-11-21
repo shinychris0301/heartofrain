@@ -58,6 +58,14 @@ namespace HeartOfTheRain.Verification {
         static void Capture(string file){Directory.CreateDirectory(Output);typeof(HomeLevelButtonReview).GetMethod("Capture",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{home,Path.Combine(Output,file)});report.frames.Add(file);}
         static void Rules(){
             Check(host.IsTransient,"Review uses isolated in-memory campaign");Check(authority!=null,"Explicit local test authority injected");
+            Check(Nodes.ContainsKey("preview"),"Development gift fixture retains its preview label");
+            var economy=typeof(PlayerProfileHost).GetProperty(nameof(PlayerProfileHost.LocalEconomyMode));
+            bool previousMode=host.LocalEconomyMode;
+            try{
+                economy.SetValue(host,true);
+                page.Show();
+                Check(!Nodes.ContainsKey("preview")&&Nodes["claim"].GetComponent<Button>().interactable,"Direct local gifts show a claimable reward without preview copy");
+            }finally{economy.SetValue(host,previousMode);}
             var before=host.Service.Read();page.Show();page.Request("claim");page.Request("claim");var after=host.Service.Read();Check(after.coins==before.coins+50&&after.giftClaims==1,"Double claim credits exactly 50 coins once");Check(Nodes["claim"].GetComponent<Button>().interactable&&Nodes["claim-label"].GetComponent<Text>().text==DailyGiftDesignText.T("done"),"Confirmed gift offers Done");Check(!Nodes["hero"].Find("Collection effects"),"Reduced motion has no transient effects");Nodes["claim"].GetComponent<Button>().onClick.Invoke();Check(!page.IsVisible,"Done returns to Home");
             day++;authority.Offline=true;page.Show();Check(!Nodes["claim"].GetComponent<Button>().interactable,"Unavailable offer cannot claim");page.Request("claim");Check(host.Service.Read().giftClaims==1&&host.Service.Read().pendingGift==null,"Failed confirmation cannot advance or grant");authority.Offline=false;page.Request("claim");Check(host.Service.Read().giftClaims==2&&host.Service.Read().starting[0]==before.starting[0]+1,"Retry grants actual next reward");
             page.Hide();for(int i=2;i<7;i++){day++;page.Show();page.Request("claim");page.Hide();}

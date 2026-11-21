@@ -1,5 +1,5 @@
 {
-  "revision": "M47 R1",
+  "revision": "M47 R1, supplied effects 475",
   "masterGain": 0.75,
   "maxVoices": 8,
   "sameCueCooldownSeconds": 0.045,
@@ -8,23 +8,23 @@
       "id": "ui_tap",
       "file": "Audio/ui_tap.wav",
       "bus": "UI",
-      "seconds": 0.1,
+      "seconds": 0.07,
       "peakDbFS": -11.33,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/button.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "ui_open",
       "file": "Audio/ui_open.wav",
       "bus": "UI",
-      "seconds": 0.4,
+      "seconds": 0.22,
       "peakDbFS": -13.33,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/modal.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "ui_close",
@@ -41,12 +41,12 @@
       "id": "ui_select",
       "file": "Audio/ui_select.wav",
       "bus": "UI",
-      "seconds": 0.24,
+      "seconds": 0.1364,
       "peakDbFS": -13.15,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/toggle.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "ui_invalid",
@@ -57,29 +57,29 @@
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/reject.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "tile_swap",
       "file": "Audio/tile_swap.wav",
       "bus": "Board",
-      "seconds": 0.15,
+      "seconds": 0.13,
       "peakDbFS": -8.69,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/swap.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "tile_match",
       "file": "Audio/tile_match.wav",
       "bus": "Board",
-      "seconds": 0.2,
+      "seconds": 0.36,
       "peakDbFS": -8.48,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/tile_match_03.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "tile_land",
@@ -96,23 +96,23 @@
       "id": "power_create",
       "file": "Audio/power_create.wav",
       "bus": "Power",
-      "seconds": 0.8,
+      "seconds": 0.45,
       "peakDbFS": -5.36,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/formation.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "rocket_launch",
       "file": "Audio/rocket_launch.wav",
       "bus": "Power",
-      "seconds": 0.65,
-      "peakDbFS": -4.1,
+      "seconds": 0.865,
+      "peakDbFS": -4.50,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/rocket.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "rocket_pass",
@@ -140,12 +140,12 @@
       "id": "bomb_blast",
       "file": "Audio/bomb_blast.wav",
       "bus": "Power",
-      "seconds": 0.95,
+      "seconds": 0.92,
       "peakDbFS": -6.16,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/bomb.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "combo_merge",
@@ -173,12 +173,12 @@
       "id": "orb_spin",
       "file": "Audio/orb_spin.wav",
       "bus": "Power",
-      "seconds": 1.2,
-      "peakDbFS": -4.1,
+      "seconds": 0.66,
+      "peakDbFS": -4.50,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/prism_formation.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "orb_beam",
@@ -217,45 +217,45 @@
       "id": "seeker_hit",
       "file": "Audio/seeker_hit.wav",
       "bus": "Power",
-      "seconds": 0.35,
+      "seconds": 0.22,
       "peakDbFS": -6.01,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/pulse_hit.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "golden_split",
       "file": "Audio/golden_split.wav",
       "bus": "Power",
-      "seconds": 0.65,
+      "seconds": 0.48,
       "peakDbFS": -5.72,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/golden_relay.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "hammer_swing",
       "file": "Audio/hammer_swing.wav",
       "bus": "Booster",
-      "seconds": 0.23,
-      "peakDbFS": -4.1,
+      "seconds": 0.26,
+      "peakDbFS": -4.50,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/hammer_swing.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "hammer_hit",
       "file": "Audio/hammer_hit.wav",
       "bus": "Booster",
-      "seconds": 0.6,
-      "peakDbFS": -4.1,
+      "seconds": 0.52,
+      "peakDbFS": -5.28,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/hammer.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "axe_sweep",
@@ -305,23 +305,23 @@
       "id": "atlas_shuffle",
       "file": "Audio/atlas_shuffle.wav",
       "bus": "Booster",
-      "seconds": 1.4,
-      "peakDbFS": -4.1,
+      "seconds": 0.99,
+      "peakDbFS": -4.50,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/reorder.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "wood_break",
       "file": "Audio/wood_break.wav",
       "bus": "Obstacle",
-      "seconds": 0.55,
+      "seconds": 0.43,
       "peakDbFS": -8.28,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/crate_shell.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "stone_break",
@@ -338,12 +338,12 @@
       "id": "foliage_clear",
       "file": "Audio/foliage_clear.wav",
       "bus": "Obstacle",
-      "seconds": 0.42,
-      "peakDbFS": -4.1,
+      "seconds": 0.6,
+      "peakDbFS": -4.50,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/petals.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "metal_break",
@@ -360,12 +360,12 @@
       "id": "obstacle_crack",
       "file": "Audio/obstacle_crack.wav",
       "bus": "Obstacle",
-      "seconds": 0.17,
+      "seconds": 0.34,
       "peakDbFS": -7.23,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/obstacle.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "jar_collect",
@@ -382,12 +382,12 @@
       "id": "goal_complete",
       "file": "Audio/goal_complete.wav",
       "bus": "Goal",
-      "seconds": 0.7,
-      "peakDbFS": -5.99,
+      "seconds": 0.4904,
+      "peakDbFS": -6.02,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/reward_reveal.wav; level matched. See bundled GoldenHeartAudio.txt."
     },
     {
       "id": "moves_low",
@@ -415,12 +415,12 @@
       "id": "level_lose",
       "file": "Audio/level_lose.wav",
       "bus": "Result",
-      "seconds": 1.3,
-      "peakDbFS": -4.28,
+      "seconds": 1.3753,
+      "peakDbFS": -4.50,
       "sampleRate": 48000,
       "channels": 1,
       "bits": 16,
-      "authorship": "Original deterministic synthesis; first listening review"
+      "authorship": "Supplied Sound Effects/fail.wav; level matched. See bundled GoldenHeartAudio.txt."
     }
   ]
 }

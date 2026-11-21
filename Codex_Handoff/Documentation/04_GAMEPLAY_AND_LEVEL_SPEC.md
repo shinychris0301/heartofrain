@@ -23,7 +23,7 @@ Only match groups involving moved/refilled/swapped piece IDs are newly resolved;
 | 16 | Golden Seeker | Creates two Golden Seeker children, each with its own destination/hit |
 | 21 | Bomb | Local area explosion; direct-contact helper uses a five-by-five footprint |
 
-Seeker target selection prioritizes damageable obstacles, then distant eligible pieces, with deterministic tie-breaking. Delivery jars are not valid seeker targets. If too few valid targets exist, excess seekers dissolve without inventing damage. ReviewPlan contains exact standalone timing/footprints; do not substitute competitor mechanics for these values.
+Live Rain and Golden Seeker flights prioritize obstacles the impact can damage, then exposed soil the impact can clear. They then seek a power-up they can trigger, followed by an eligible regular tile. The same order applies to combination flights, using the existing deterministic ties. Takeoff hits still cover their own cells, and each flight reserves a distinct eligible landing cell. Delivery jars and obstacles immune to the incoming hit are ineligible. Excess seekers dissolve when the candidate pool runs out. `ReviewPlan` retains the authored timing and footprints.
 
 ## Combination registry
 | Pair | ID | Intent |

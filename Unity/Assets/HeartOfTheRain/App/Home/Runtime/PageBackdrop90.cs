@@ -10,6 +10,22 @@ namespace HeartOfTheRain.App.Home
     public static class PageBackdrop90
     {
         static readonly Vector3[] Corners = new Vector3[4];
+        static Material skyMaterial;
+        // Recolor the open blue field of the shared painted backdrop while
+        // retaining the village scene and floral details in the source art.
+        public static void Sky(MaskableGraphic graphic)
+        {
+            if (!graphic) throw new ArgumentNullException("graphic");
+            if (!skyMaterial)
+            {
+                var shader = Resources.Load<Shader>("HOTR_PageBackdropSky");
+                if (!shader) throw new InvalidOperationException("Missing HOTR_PageBackdropSky shader resource.");
+                skyMaterial = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
+                skyMaterial.SetColor("_SkyTop", new Color32(0x58, 0xA4, 0xFF, 0xFF));
+                skyMaterial.SetColor("_SkyBottom", new Color32(0x60, 0xAC, 0xFF, 0xFF));
+            }
+            graphic.material = skyMaterial;
+        }
 
         public static void Fill(MaskableGraphic graphic, Canvas canvas)
         {

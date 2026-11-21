@@ -1,14 +1,14 @@
 {
   "schemaVersion": 5,
-  "revision": "DRAFT Review228 nine-column layout; not approved for release",
+  "revision": "Review484 Level 47: crate and Spirit Box placements",
   "id": "C01_L047",
   "chapter": 1,
   "levelInChapter": 47,
   "globalLevel": 47,
-  "name": "Three Channels",
+  "name": "Lantern Passage",
   "storyBeat": "Restore the well",
   "columns": 9,
-  "rows": 9,
+  "rows": 10,
   "coordinateSystem": "bottom_left_y_up",
   "activeCells": [
     {
@@ -16,44 +16,220 @@
       "y": 0
     },
     {
+      "x": 1,
+      "y": 0
+    },
+    {
+      "x": 2,
+      "y": 0
+    },
+    {
+      "x": 3,
+      "y": 0
+    },
+    {
+      "x": 4,
+      "y": 0
+    },
+    {
+      "x": 5,
+      "y": 0
+    },
+    {
+      "x": 6,
+      "y": 0
+    },
+    {
+      "x": 7,
+      "y": 0
+    },
+    {
+      "x": 8,
+      "y": 0
+    },
+    {
       "x": 0,
       "y": 1
     },
     {
+      "x": 1,
+      "y": 1
+    },
+    {
+      "x": 2,
+      "y": 1
+    },
+    {
+      "x": 3,
+      "y": 1
+    },
+    {
+      "x": 4,
+      "y": 1
+    },
+    {
+      "x": 5,
+      "y": 1
+    },
+    {
+      "x": 6,
+      "y": 1
+    },
+    {
+      "x": 7,
+      "y": 1
+    },
+    {
+      "x": 8,
+      "y": 1
+    },
+    {
       "x": 0,
       "y": 2
     },
     {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 2,
+      "y": 2
+    },
+    {
+      "x": 3,
+      "y": 2
+    },
+    {
+      "x": 4,
+      "y": 2
+    },
+    {
+      "x": 5,
+      "y": 2
+    },
+    {
+      "x": 6,
+      "y": 2
+    },
+    {
+      "x": 7,
+      "y": 2
+    },
+    {
+      "x": 8,
+      "y": 2
+    },
+    {
       "x": 0,
       "y": 3
     },
     {
+      "x": 1,
+      "y": 3
+    },
+    {
+      "x": 2,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 4,
+      "y": 3
+    },
+    {
+      "x": 5,
+      "y": 3
+    },
+    {
+      "x": 6,
+      "y": 3
+    },
+    {
+      "x": 7,
+      "y": 3
+    },
+    {
+      "x": 8,
+      "y": 3
+    },
+    {
       "x": 0,
       "y": 4
     },
     {
       "x": 1,
-      "y": 0
-    },
-    {
-      "x": 1,
-      "y": 1
-    },
-    {
-      "x": 1,
-      "y": 2
-    },
-    {
-      "x": 1,
-      "y": 3
-    },
-    {
-      "x": 1,
       "y": 4
+    },
+    {
+      "x": 2,
+      "y": 4
+    },
+    {
+      "x": 3,
+      "y": 4
+    },
+    {
+      "x": 4,
+      "y": 4
+    },
+    {
+      "x": 5,
+      "y": 4
+    },
+    {
+      "x": 6,
+      "y": 4
+    },
+    {
+      "x": 7,
+      "y": 4
+    },
+    {
+      "x": 8,
+      "y": 4
+    },
+    {
+      "x": 0,
+      "y": 5
     },
     {
       "x": 1,
       "y": 5
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 5
+    },
+    {
+      "x": 4,
+      "y": 5
+    },
+    {
+      "x": 5,
+      "y": 5
+    },
+    {
+      "x": 6,
+      "y": 5
+    },
+    {
+      "x": 7,
+      "y": 5
+    },
+    {
+      "x": 8,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 6
     },
     {
       "x": 1,
@@ -61,207 +237,19 @@
     },
     {
       "x": 2,
-      "y": 0
-    },
-    {
-      "x": 2,
-      "y": 1
-    },
-    {
-      "x": 2,
-      "y": 2
-    },
-    {
-      "x": 2,
-      "y": 3
-    },
-    {
-      "x": 2,
-      "y": 4
-    },
-    {
-      "x": 2,
-      "y": 5
-    },
-    {
-      "x": 2,
       "y": 6
-    },
-    {
-      "x": 2,
-      "y": 7
-    },
-    {
-      "x": 2,
-      "y": 8
-    },
-    {
-      "x": 3,
-      "y": 0
-    },
-    {
-      "x": 3,
-      "y": 1
-    },
-    {
-      "x": 3,
-      "y": 2
-    },
-    {
-      "x": 3,
-      "y": 3
-    },
-    {
-      "x": 3,
-      "y": 4
-    },
-    {
-      "x": 3,
-      "y": 5
     },
     {
       "x": 3,
       "y": 6
     },
     {
-      "x": 3,
-      "y": 7
-    },
-    {
-      "x": 3,
-      "y": 8
-    },
-    {
-      "x": 4,
-      "y": 0
-    },
-    {
-      "x": 4,
-      "y": 1
-    },
-    {
-      "x": 4,
-      "y": 2
-    },
-    {
-      "x": 4,
-      "y": 3
-    },
-    {
-      "x": 4,
-      "y": 4
-    },
-    {
-      "x": 4,
-      "y": 5
-    },
-    {
-      "x": 4,
-      "y": 6
-    },
-    {
-      "x": 4,
-      "y": 7
-    },
-    {
-      "x": 4,
-      "y": 8
-    },
-    {
-      "x": 5,
-      "y": 0
-    },
-    {
-      "x": 5,
-      "y": 1
-    },
-    {
-      "x": 5,
-      "y": 2
-    },
-    {
-      "x": 5,
-      "y": 3
-    },
-    {
-      "x": 5,
-      "y": 4
-    },
-    {
-      "x": 5,
-      "y": 5
-    },
-    {
       "x": 5,
       "y": 6
     },
     {
-      "x": 5,
-      "y": 7
-    },
-    {
-      "x": 5,
-      "y": 8
-    },
-    {
-      "x": 6,
-      "y": 0
-    },
-    {
-      "x": 6,
-      "y": 1
-    },
-    {
-      "x": 6,
-      "y": 2
-    },
-    {
-      "x": 6,
-      "y": 3
-    },
-    {
-      "x": 6,
-      "y": 4
-    },
-    {
-      "x": 6,
-      "y": 5
-    },
-    {
       "x": 6,
       "y": 6
-    },
-    {
-      "x": 6,
-      "y": 7
-    },
-    {
-      "x": 6,
-      "y": 8
-    },
-    {
-      "x": 7,
-      "y": 0
-    },
-    {
-      "x": 7,
-      "y": 1
-    },
-    {
-      "x": 7,
-      "y": 2
-    },
-    {
-      "x": 7,
-      "y": 3
-    },
-    {
-      "x": 7,
-      "y": 4
-    },
-    {
-      "x": 7,
-      "y": 5
     },
     {
       "x": 7,
@@ -269,542 +257,662 @@
     },
     {
       "x": 8,
-      "y": 0
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 7
+    },
+    {
+      "x": 1,
+      "y": 7
+    },
+    {
+      "x": 2,
+      "y": 7
+    },
+    {
+      "x": 3,
+      "y": 7
+    },
+    {
+      "x": 5,
+      "y": 7
+    },
+    {
+      "x": 6,
+      "y": 7
+    },
+    {
+      "x": 7,
+      "y": 7
     },
     {
       "x": 8,
-      "y": 1
+      "y": 7
+    },
+    {
+      "x": 0,
+      "y": 8
+    },
+    {
+      "x": 1,
+      "y": 8
+    },
+    {
+      "x": 2,
+      "y": 8
+    },
+    {
+      "x": 3,
+      "y": 8
+    },
+    {
+      "x": 5,
+      "y": 8
+    },
+    {
+      "x": 6,
+      "y": 8
+    },
+    {
+      "x": 7,
+      "y": 8
     },
     {
       "x": 8,
-      "y": 2
+      "y": 8
+    },
+    {
+      "x": 0,
+      "y": 9
+    },
+    {
+      "x": 1,
+      "y": 9
+    },
+    {
+      "x": 2,
+      "y": 9
+    },
+    {
+      "x": 3,
+      "y": 9
+    },
+    {
+      "x": 5,
+      "y": 9
+    },
+    {
+      "x": 6,
+      "y": 9
+    },
+    {
+      "x": 7,
+      "y": 9
     },
     {
       "x": 8,
-      "y": 3
-    },
-    {
-      "x": 8,
-      "y": 4
+      "y": 9
     }
   ],
   "initialTiles": [
     {
       "x": 0,
-      "y": 1,
-      "color": 2
-    },
-    {
-      "x": 1,
-      "y": 1,
-      "color": 1
-    },
-    {
-      "x": 4,
-      "y": 1,
-      "color": 3
-    },
-    {
-      "x": 5,
-      "y": 1,
-      "color": 2
-    },
-    {
-      "x": 8,
-      "y": 1,
-      "color": 5
-    },
-    {
-      "x": 0,
-      "y": 2,
-      "color": 3
-    },
-    {
-      "x": 1,
-      "y": 2,
-      "color": 3
-    },
-    {
-      "x": 2,
-      "y": 2,
-      "color": 2
-    },
-    {
-      "x": 3,
-      "y": 2,
-      "color": 2
-    },
-    {
-      "x": 4,
-      "y": 2,
-      "color": 5
-    },
-    {
-      "x": 5,
-      "y": 2,
-      "color": 5
-    },
-    {
-      "x": 6,
-      "y": 2,
+      "y": 7,
       "color": 4
     },
     {
-      "x": 7,
-      "y": 2,
+      "x": 1,
+      "y": 7,
+      "color": 4
+    },
+    {
+      "x": 2,
+      "y": 7,
       "color": 1
     },
     {
-      "x": 8,
-      "y": 2,
+      "x": 3,
+      "y": 7,
       "color": 4
     },
     {
       "x": 0,
-      "y": 3,
-      "color": 3
-    },
-    {
-      "x": 1,
-      "y": 3,
-      "color": 4
-    },
-    {
-      "x": 2,
-      "y": 3,
-      "color": 1
-    },
-    {
-      "x": 3,
-      "y": 3,
-      "color": 3
-    },
-    {
-      "x": 4,
-      "y": 3,
-      "color": 4
-    },
-    {
-      "x": 5,
-      "y": 3,
+      "y": 8,
       "color": 5
     },
     {
-      "x": 6,
-      "y": 3,
+      "x": 1,
+      "y": 8,
+      "color": 1
+    },
+    {
+      "x": 2,
+      "y": 8,
       "color": 4
     },
     {
-      "x": 7,
-      "y": 3,
+      "x": 3,
+      "y": 8,
       "color": 2
-    },
-    {
-      "x": 8,
-      "y": 3,
-      "color": 4
     },
     {
       "x": 0,
-      "y": 4,
+      "y": 9,
       "color": 2
     },
     {
       "x": 1,
-      "y": 4,
-      "color": 1
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "color": 0
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "color": 0
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "color": 3
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "color": 3
-    },
-    {
-      "x": 8,
-      "y": 4,
+      "y": 9,
       "color": 5
     },
     {
-      "x": 1,
-      "y": 5,
-      "color": 0
-    },
-    {
       "x": 2,
-      "y": 5,
-      "color": 2
+      "y": 9,
+      "color": 4
     },
     {
       "x": 3,
-      "y": 5,
-      "color": 3
-    },
-    {
-      "x": 4,
-      "y": 5,
-      "color": 1
-    },
-    {
-      "x": 5,
-      "y": 5,
-      "color": 0
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "color": 3
-    },
-    {
-      "x": 3,
-      "y": 8,
-      "color": 5
-    },
-    {
-      "x": 4,
-      "y": 8,
-      "color": 2
-    },
-    {
-      "x": 5,
-      "y": 8,
-      "color": 1
-    },
-    {
-      "x": 6,
-      "y": 8,
+      "y": 9,
       "color": 1
     }
   ],
   "obstacles": [
     {
-      "instanceId": "C01_L047_cabinet_2_3",
-      "family": "cabinet",
-      "x": 2,
-      "y": 0,
-      "hp": 5,
-      "motion": "anchored",
-      "footprint": {
-        "width": 2,
-        "height": 2
-      }
-    },
-    {
-      "instanceId": "C01_L047_cabinet_7_3",
-      "family": "cabinet",
-      "x": 6,
-      "y": 0,
-      "hp": 5,
-      "motion": "anchored",
-      "footprint": {
-        "width": 2,
-        "height": 2
-      }
-    },
-    {
-      "instanceId": "C01_L047_gate_4_1",
-      "family": "gate",
-      "x": 4,
-      "y": 0,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L047_gate_6_1",
-      "family": "gate",
-      "x": 5,
-      "y": 0,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L047_gate_6_2",
-      "family": "gate",
-      "x": 8,
-      "y": 0,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L047_gate_6_3",
-      "family": "gate",
-      "x": 1,
-      "y": 0,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L047_gate_4_3",
-      "family": "gate",
       "x": 0,
       "y": 0,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "family": "crate",
+      "hp": 2
     },
     {
-      "instanceId": "C01_L047_crate_2_7",
-      "family": "crate",
-      "x": 2,
-      "y": 6,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L047_crate_4_7",
-      "family": "crate",
-      "x": 3,
-      "y": 6,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L047_crate_5_7",
-      "family": "crate",
-      "x": 4,
-      "y": 6,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L047_crate_7_7",
-      "family": "crate",
-      "x": 6,
-      "y": 6,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L047_crate_8_7",
-      "family": "crate",
-      "x": 7,
-      "y": 6,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L047_crate_3_8",
-      "family": "crate",
       "x": 1,
-      "y": 6,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "y": 0,
+      "family": "crate",
+      "hp": 2
     },
     {
-      "instanceId": "C01_L047_crate_4_8",
+      "x": 2,
+      "y": 0,
       "family": "crate",
+      "hp": 2
+    },
+    {
       "x": 3,
-      "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "y": 0,
+      "family": "crate",
+      "hp": 2
     },
     {
-      "instanceId": "C01_L047_crate_6_8",
+      "x": 4,
+      "y": 0,
       "family": "crate",
+      "hp": 2
+    },
+    {
       "x": 5,
-      "y": 6,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "y": 0,
+      "family": "ghostbox",
+      "hp": 1
     },
     {
-      "instanceId": "C01_L047_crate_7_8",
+      "x": 6,
+      "y": 0,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 1,
       "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
       "x": 6,
       "y": 5,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "family": "ghostbox",
+      "hp": 1
     },
     {
-      "instanceId": "C01_L047_crate_2_9",
+      "x": 7,
+      "y": 5,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 6,
       "family": "crate",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "family": "crate",
+      "hp": 2
+    },
+    {
       "x": 2,
-      "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "y": 6,
+      "family": "crate",
+      "hp": 2
     },
     {
-      "instanceId": "C01_L047_crate_3_9",
+      "x": 3,
+      "y": 6,
       "family": "crate",
-      "x": 2,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "hp": 2
     },
     {
-      "instanceId": "C01_L047_crate_5_9",
-      "family": "crate",
-      "x": 4,
-      "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "x": 5,
+      "y": 6,
+      "family": "ghostbox",
+      "hp": 1
     },
     {
-      "instanceId": "C01_L047_crate_6_9",
-      "family": "crate",
+      "x": 6,
+      "y": 6,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
       "x": 5,
       "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "family": "ghostbox",
+      "hp": 1
     },
     {
-      "instanceId": "C01_L047_crate_8_9",
-      "family": "crate",
       "x": 6,
       "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 8,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 8,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 9,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 9,
+      "family": "ghostbox",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 9,
+      "family": "ghostbox",
+      "hp": 1
     }
   ],
   "initialPowerUps": [],
   "activeColors": [
-    0,
+    4,
     1,
     2,
-    3,
-    4,
     5
   ],
-  "tileSeed": 537001,
+  "tileSeed": 363047,
   "spawnPoints": [
     {
       "x": 0,
-      "y": 4
+      "y": 9
     },
     {
       "x": 1,
-      "y": 6
+      "y": 9
     },
     {
       "x": 2,
-      "y": 8
+      "y": 9
     },
     {
       "x": 3,
-      "y": 8
+      "y": 9
     },
     {
       "x": 4,
-      "y": 8
+      "y": 5
     },
     {
       "x": 5,
-      "y": 8
+      "y": 9
     },
     {
       "x": 6,
-      "y": 8
+      "y": 9
     },
     {
       "x": 7,
-      "y": 6
+      "y": 9
     },
     {
       "x": 8,
-      "y": 4
+      "y": 9
     }
   ],
   "gravity": "down_per_vertical_active_segment; fixed bodies block fall",
-  "obstaclePlacement": "Authored contiguous banks and reserved multi-cell anchors; no randomized obstacle positions.",
-  "cellOccupancy": "One gem or one reserved obstacle cell; no overlays or underlays.",
+  "obstaclePlacement": "34 anchored two-hit crates and 40 Spirit Boxes. Each Spirit Box opens over one soil cell.",
+  "cellOccupancy": "86 active cells, with a stepped cutout between the upper groups.",
   "deliveryExits": [],
   "deliveryRoutes": [],
   "introducesVariant": null,
@@ -813,55 +921,243 @@
     "undamagedMoves": 2,
     "maxNewClumps": 3
   },
-  "movesProposal": 36,
-  "difficultyIntent": "Standard",
+  "movesProposal": 24,
+  "difficultyIntent": "24 moves. Use the upper ledge to break into the crate bank and build power-ups to reach the spirits.",
   "introduces": null,
   "introducedFamilies": [],
   "familiesPresent": [
     "crate",
-    "cabinet",
-    "gate"
+    "ghostbox"
   ],
   "targetTypeCount": 3,
-  "targetTypeLimit": 4,
+  "targetTypeLimit": 3,
   "objectivePolicy": "2 introductory/easy/relief; 3 standard; 4 hard/super-hard/finale. Obstacle and delivery goals only; no extra color goal.",
-  "lesson": "Work through the clustered obstacle banks; use power-up combinations to reach protected targets.",
+  "lesson": "Break the crates, release spirits and clear the soil beneath the tiles.",
   "goals": [
     {
-      "type": "clear_obstacle",
       "family": "crate",
-      "count": 14
+      "count": 34
     },
     {
-      "type": "collect_rainlight",
-      "family": "rainlight",
-      "count": 8
+      "family": "ghost",
+      "count": 30
     },
     {
-      "type": "clear_obstacle",
-      "family": "gate",
-      "count": 5
+      "family": "floor",
+      "count": 40
     }
   ],
   "formations": [],
   "metrics": {
-    "status": "DRAFT_RECALCULATION_REQUIRED",
-    "activeCells": 69,
-    "occupiedObstacleCells": 27,
-    "coveragePercent": 39.13,
-    "coverageCapPercent": 42.0
+    "activeCells": 86,
+    "occupiedObstacleCells": 74,
+    "coveragePercent": 86.05,
+    "targetTypes": 3,
+    "goalUnits": 104
   },
-  "validation": {
-    "status": "DRAFT_NOT_VALIDATED"
-  },
+  "validation": "24 moves, 34 crates, 40 Spirit Boxes, 30 spirit releases and 40 soil cells.",
   "introductionTitle": "",
   "introductionInstruction": "",
   "integrationNotes": [
-    "Board mask, dimensions, approved sprite art and palette are preserved.",
-    "Move budgets are proposals; natural-play balance requires playtesting."
+    "Original Level 47 layout and existing Golden Heart artwork.",
+    "Natural-play balance requires playtesting."
   ],
   "balancePass": {
-    "status": "DRAFT_NOT_VALIDATED",
-    "scope": "Single bottom fixed obstacle per segment; provisional count rebalance, not playtest approval"
-  }
+    "status": "IN_REVIEW",
+    "scope": "Review484 validation of the row 1 and row 4 through 7 placements."
+  },
+  "refillBelowFixedObstacles": false,
+  "anchoredCrates": true,
+  "coveredFloorCells": [
+    {
+      "x": 0,
+      "y": 0
+    },
+    {
+      "x": 1,
+      "y": 0
+    },
+    {
+      "x": 2,
+      "y": 0
+    },
+    {
+      "x": 3,
+      "y": 0
+    },
+    {
+      "x": 4,
+      "y": 0
+    },
+    {
+      "x": 0,
+      "y": 1
+    },
+    {
+      "x": 1,
+      "y": 1
+    },
+    {
+      "x": 2,
+      "y": 1
+    },
+    {
+      "x": 3,
+      "y": 1
+    },
+    {
+      "x": 4,
+      "y": 1
+    },
+    {
+      "x": 0,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 2,
+      "y": 2
+    },
+    {
+      "x": 3,
+      "y": 2
+    },
+    {
+      "x": 4,
+      "y": 2
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 1,
+      "y": 3
+    },
+    {
+      "x": 2,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 4,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 2,
+      "y": 4
+    },
+    {
+      "x": 3,
+      "y": 4
+    },
+    {
+      "x": 4,
+      "y": 4
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 5
+    },
+    {
+      "x": 4,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 6
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 3,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 7
+    },
+    {
+      "x": 1,
+      "y": 7
+    },
+    {
+      "x": 2,
+      "y": 7
+    },
+    {
+      "x": 3,
+      "y": 7
+    },
+    {
+      "x": 0,
+      "y": 8
+    },
+    {
+      "x": 1,
+      "y": 8
+    },
+    {
+      "x": 2,
+      "y": 8
+    },
+    {
+      "x": 3,
+      "y": 8
+    },
+    {
+      "x": 0,
+      "y": 9
+    },
+    {
+      "x": 1,
+      "y": 9
+    },
+    {
+      "x": 2,
+      "y": 9
+    },
+    {
+      "x": 3,
+      "y": 9
+    }
+  ],
+  "soilMode": true,
+  "soilStartsBare": false,
+  "tilePaletteVersion": 1,
+  "floorTransportVersion": 0,
+  "ghostReleaseLimitPerTurn": -1,
+  "soilClearVersion443": 1
 }

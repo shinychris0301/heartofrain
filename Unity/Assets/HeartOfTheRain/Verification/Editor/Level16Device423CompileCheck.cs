@@ -1,0 +1,74 @@
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections;
+using System.Collections.Generic;
+using System.Reflection;
+using UnityEngine;
+using HeartOfTheRain.M46;
+using HeartOfTheRain.M47;
+using HeartOfTheRain.App.PreLevel;
+
+namespace HeartOfTheRain.Verification {
+ public sealed class FourTileDeviceReview423:MonoBehaviour {
+  public GameplayUIAssets uiAssets;public TextAsset checkedRoutes;
+  [Serializable] public sealed class Move {public string kind;public int ax,ay,bx,by;}
+  [Serializable] public sealed class Row {public int moves,ghosts,boxes;}
+  [Serializable] public sealed class Route {public int level,seed,movesLeft;public Move[] actions;public Row expectedFirst;}
+  [Serializable] public sealed class Routes {public Route[] levels;}
+  [Serializable] public sealed class Report {
+   public string status="INITIALIZING",mode,device,unity,error="",scope="Separate Level 16: ordinary Android gesture, fresh checked-handler clear at normal speed, emitter opening/rising spirits/goal flights/retirement and retry. Main app/profile, wallet, tools and hosted catalog are untouched. Manual mode has no automatic input or timeout.";
+   public int errors,exceptions,frames,forbiddenDraws,legacyFrames,hudMismatchFrames,boundsViolations,openFrames,spiritFrames,retireFrames,released,boxesRemoved,maxGhostsInTurn,firstFromX,firstFromY,firstToX,firstToY;
+   public float largestSpirit;public string firstKind;public bool finalWon,retryPassed,introPassed;public Row firstOrdinary;public List<Row> actions=new List<Row>();public List<string> screenshots=new List<string>();
+  }
+  const BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+  static readonly MethodInfo Tap=typeof(GameplayScreen).GetMethod("PlayerTap",Private),Swap=typeof(GameplayScreen).GetMethod("PlayerSwap",Private),Position=typeof(GameplayScreen).GetMethod("Position",Private);
+  GameplayScreen game;Report report;Route route;bool manual,opening,routePhase;readonly HashSet<string> shots=new HashSet<string>();
+  string At(string name)=>Path.Combine(Application.persistentDataPath,name);
+  void Save()=>File.WriteAllText(At(manual?"Review423_Manual.json":"Review423_Device.json"),JsonUtility.ToJson(report,true));
+  void Need(bool good,string why){if(!good&&report.error.Length==0)report.error=why;}
+  void OnEnable()=>Application.logMessageReceived+=Log;void OnDisable()=>Application.logMessageReceived-=Log;
+  void Log(string message,string stack,LogType type){if(report==null)return;if(type==LogType.Exception)report.exceptions++;else if(type==LogType.Error||type==LogType.Assert)report.errors++;else return;if(report.error.Length==0)report.error=message;report.status="FAIL_LEVEL16_DEVICE423";Save();}
+  void Shot(string name){if(manual||!shots.Add(name))return;ScreenCapture.CaptureScreenshot(name);report.screenshots.Add(name);Save();}
+  bool Stock(){var s=(BoosterInventory)typeof(GameplayScreen).GetField("inventory",Private).GetValue(game);return s.hammer==3&&s.axe==3&&s.ram==3&&s.atlas==3;}
+  Row State()=>new Row{moves=game.Model.Moves,ghosts=game.Model.Goals["ghost"],boxes=game.Model.Pieces.Values.Count(p=>p.family=="ghostbox")};
+  void Accepted(TurnResult turn){
+   var row=State();if(manual||routePhase)report.actions.Add(row);else report.firstOrdinary=row;
+   game.Model.Validate();Need(game.Model.Pieces.Count==79&&game.Model.Pieces.Values.All(p=>game.Model.Inside(p.x,p.y)),"Empty or outside active cell after settlement");
+   if(routePhase){int count=turn.steps.Sum(s=>s.collections.Where(c=>c.family=="ghost").Sum(c=>c.amount));report.released+=count;report.maxGhostsInTurn=Math.Max(report.maxGhostsInTurn,count);report.boxesRemoved+=turn.steps.Sum(s=>s.removed.Count(v=>v.cause=="ghost_release"));Need(row.ghosts==0?row.boxes==0:row.boxes==23,"Emitters retired at an incorrect quota");}Save();
+  }
+  IEnumerator Ready(){float end=Time.realtimeSinceStartup+100;bool Busy()=>!game||game.Model==null||!game.InitializationComplete||game.Busy||!game.ReviewInputBlocked&&game.Model.Status=="Playing"&&!game.CanAct;while(report.error.Length==0&&Busy()&&Time.realtimeSinceStartup<end)yield return null;Need(!Busy(),"Level 16 readiness timeout");}
+  IEnumerator Open(){
+   opening=true;if(game){Destroy(game.gameObject);game=null;yield return null;yield return null;}
+   game=new GameObject("Level 16 Spirit Boxes").AddComponent<GameplayScreen>();game.enabled=false;game.uiAssets=uiAssets;game.initialLevel=16;game.initialSeed=(uint)route.seed;game.showLevelIntro=false;game.HintsEnabled=manual;game.DeferTerminalPresentation=true;game.ReviewInputBlocked=true;game.playbackSpeed=1;game.ModelTurnAccepted+=Accepted;game.enabled=true;yield return Ready();if(report.error.Length>0)yield break;
+   Need(game.CurrentLevel==16&&game.Model.Active.Count==79,"Exactly reviewed Level 16 configured");Need(game.Model.Level.initialTiles.All(t=>game.Model.At(t.x,t.y).family=="gem"&&game.Model.At(t.x,t.y).color==t.color),"Authored opening was recolored by palette repair");yield return new WaitForEndOfFrame();HeartOfTheRain.App.Launch.StartupMilestones99.SubmitLogoFrame();yield return null;game.ReviewInputBlocked=false;yield return Ready();opening=false;yield return null;
+  }
+  IEnumerator Introduction(){var hud=game.GetComponent<GameplayHUD>();bool ended=false;var card=ObstacleIntroductionRules.Plan(game.Model.Level,15,false,false).Single(c=>c.Family=="ghostbox");hud.ShowObstacleIntroduction(card,()=>ended=true,game.ObstacleIntroductionSprite(card.ArtKey));yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame();Shot("Introduction.png");float end=Time.realtimeSinceStartup+12;while(!ended&&report.error.Length==0&&Time.realtimeSinceStartup<end)yield return null;report.introPassed=ended&&hud.LastObstacleIntroductionVisibleSeconds>=7;Need(report.introPassed,"Spirit explanation did not stay readable");hud.PauseChanged?.Invoke(false);yield return Ready();}
+  Vector3 Point(int x,int y){var cam=(Camera)typeof(GameplayScreen).GetField("view",Private).GetValue(game);var root=(Transform)typeof(GameplayScreen).GetField("root",Private).GetValue(game);return cam.WorldToScreenPoint(root.TransformPoint((Vector3)Position.Invoke(game,new object[]{(float)x,(float)y})));}
+  void LateUpdate(){
+   if(!game||!game.InitializationComplete||report==null||report.error.Length>0)return;report.frames++;var hud=game.GetComponent<GameplayHUD>();if(hud.IsBlocking)return;
+   var view=(BoardPresentation)typeof(GameplayScreen).GetField("presentation",Private).GetValue(game);var step=(BoardStep)typeof(GameplayScreen).GetField("current",Private).GetValue(game);var idle=(BoardSnapshot)typeof(GameplayScreen).GetField("idle",Private).GetValue(game);float clock=(float)typeof(GameplayScreen).GetField("clock",Private).GetValue(game),start=(float)typeof(GameplayScreen).GetField("started",Private).GetValue(game);var draws=view.Sample(step,idle,clock,start);
+   report.forbiddenDraws+=draws.Count(d=>d.key=="tile0"||d.key=="tile3");report.legacyFrames+=draws.Count(d=>d.key=="ghostBoxBurst324"||d.key=="waterSpirit");
+   foreach(var d in draws.Where(d=>d.bank=="body"&&(d.key=="ghostbox_1"||d.key=="ghostbox_open")&&d.order==10))if(d.x<0||d.x>8||d.y<0||d.y>8)report.boundsViolations++;
+   if(draws.Any(d=>d.key=="ghostbox_open"&&d.order==10)){report.openFrames++;Shot("OpenBoxes.png");}
+   var spirits=draws.Where(d=>d.key=="ghostSpirit325"&&d.alpha>0).ToArray();if(spirits.Length>0){report.spiritFrames++;report.largestSpirit=Math.Max(report.largestSpirit,spirits.Max(d=>d.sx));Shot("RisingSpirits.png");}
+   if(draws.Any(d=>d.key=="ghostbox_open"&&d.order==42)){report.retireFrames++;Shot("RetiringBoxes.png");}
+   var goals=view.DisplayGoalsLive(step,idle,clock-start,clock);var counters=(List<UnityEngine.UI.Text>)typeof(GameplayHUD).GetField("goalCounters",Private).GetValue(hud);if(counters.Count!=1||goals.Length!=1||counters[0].text!=(goals[0].count==0?"\u2713":goals[0].count.ToString()))report.hudMismatchFrames++;
+  }
+  void OnGUI(){if(!manual||!game||report==null)return;float top=Screen.height-Screen.safeArea.yMax+10;GUI.skin.button.fontSize=20;GUI.skin.label.fontSize=18;GUI.Label(new Rect(12,top,260,38),"Тест · Уровень 16");GUI.enabled=!opening&&!game.Busy&&!game.GetComponent<GameplayHUD>().IsBlocking;if(GUI.Button(new Rect(Screen.width-232,top,220,44),"Начать заново"))StartCoroutine(Restart());GUI.enabled=true;}
+  IEnumerator Restart(){report=new Report{mode="manual",device=SystemInfo.deviceModel,unity=Application.unityVersion};yield return Open();report.status=report.error.Length==0?"MANUAL_LEVEL16_READY":"FAIL_LEVEL16_DEVICE423";Save();}
+  IEnumerator Start(){
+   manual=!File.Exists(At("Mode423.txt"))||File.ReadAllText(At("Mode423.txt")).Trim()!="auto";report=new Report{mode=manual?"manual":"auto",device=SystemInfo.deviceModel,unity=Application.unityVersion};Save();Application.targetFrameRate=60;if(!manual)Screen.sleepTimeout=SleepTimeout.NeverSleep;
+   var routes=JsonUtility.FromJson<Routes>(checkedRoutes.text);Need(routes.levels.Length==1&&routes.levels[0].level==16,"Exactly Level 16 in build");route=routes.levels[0];yield return Open();if(report.error.Length>0)yield break;if(manual){yield return Introduction();report.status=report.error.Length==0?"MANUAL_LEVEL16_READY":"FAIL_LEVEL16_DEVICE423";Save();yield break;}
+   yield return Introduction();yield return new WaitForEndOfFrame();Shot("Opening.png");var first=route.actions[0];var a=Point(first.ax,first.ay);var b=Point(first.bx,first.by);report.firstKind=first.kind;report.firstFromX=Mathf.RoundToInt(a.x);report.firstFromY=Screen.height-Mathf.RoundToInt(a.y);report.firstToX=Mathf.RoundToInt(b.x);report.firstToY=Screen.height-Mathf.RoundToInt(b.y);report.status="WAITING_ANDROID_FIRST";Save();
+   float end=Time.realtimeSinceStartup+180;while(report.firstOrdinary==null&&report.error.Length==0&&Time.realtimeSinceStartup<end)yield return null;yield return Ready();Need(report.firstOrdinary!=null&&JsonUtility.ToJson(report.firstOrdinary)==JsonUtility.ToJson(route.expectedFirst),"Android gesture differs from native model");yield return new WaitForSecondsRealtime(.3f);yield return new WaitForEndOfFrame();Shot("AfterAndroidFirst.png");yield return null;
+   routePhase=true;yield return Open();report.status="PLAYING_LEVEL16";Save();foreach(var move in route.actions){if(report.error.Length>0)break;yield return Ready();int before=report.actions.Count;try{if(move.kind=="tap")Tap.Invoke(game,new object[]{move.ax,move.ay});else Swap.Invoke(game,new object[]{move.ax,move.ay,move.bx,move.by});}catch(Exception e){report.error=e.ToString();}yield return Ready();Need(report.actions.Count==before+1,"Checked input accepted once");yield return new WaitForSecondsRealtime(.35f);yield return new WaitForEndOfFrame();Shot("AfterAction"+report.actions.Count+".png");}
+   yield return new WaitForSecondsRealtime(1);report.finalWon=game.Model.Status=="Won"&&game.Model.Goals["ghost"]==0&&game.Model.Pieces.Count==79&&game.Model.Moves==route.movesLeft;
+   Need(report.finalWon&&report.released==55&&report.boxesRemoved==23&&report.maxGhostsInTurn>6,"Exact quota, final retirement and uncapped ordinary chain");Need(Stock(),"Ordinary play changed tool stock");Need(report.openFrames>0&&report.spiritFrames>0&&report.retireFrames>0&&report.largestSpirit>1,"A required box reaction or prominent spirit phase was absent");Need(report.errors==0&&report.exceptions==0&&report.forbiddenDraws==0&&report.legacyFrames==0&&report.hudMismatchFrames==0&&report.boundsViolations==0,"Runtime, obsolete artwork, bounds or goal mismatch");yield return new WaitForEndOfFrame();Shot("Final.png");yield return null;yield return new WaitForSecondsRealtime(.25f);
+   if(report.error.Length==0){game.GetComponent<GameplayHUD>().RetryPressed();yield return Ready();yield return new WaitForEndOfFrame();report.retryPassed=game.Model.Moves==25&&game.Model.Goals["ghost"]==55&&game.Model.Pieces.Values.Count(p=>p.family=="ghostbox")==23&&Stock();Need(report.retryPassed,"Retry did not restore the complete Spirit Box opening");Shot("RetryOpening.png");}
+   report.status=report.error.Length==0?"PASS_LEVEL16_DEVICE423":"FAIL_LEVEL16_DEVICE423";Save();
+  }
+ }
+}
+#endif

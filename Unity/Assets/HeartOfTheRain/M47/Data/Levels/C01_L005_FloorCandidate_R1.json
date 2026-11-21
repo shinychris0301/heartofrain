@@ -1,0 +1,616 @@
+{
+    "schemaVersion":  4,
+    "revision":  "Isolated Level 5 covered-floor candidate R1; not active",
+    "id":  "C01_L005_FLOOR_CANDIDATE_R1",
+    "chapter":  1,
+    "levelInChapter":  5,
+    "globalLevel":  5,
+    "name":  "Well Approach",
+    "columns":  9,
+    "rows":  11,
+    "coordinateSystem":  "bottom_left_y_up",
+    "movesProposal":  25,
+    "tileSeed":  4,
+    "activeColors":  [
+                         1,
+                         2,
+                         4,
+                         5
+                     ],
+    "activeCells":  [
+                        {
+                            "x":  4,
+                            "y":  10
+                        },
+                        {
+                            "x":  3,
+                            "y":  9
+                        },
+                        {
+                            "x":  4,
+                            "y":  9
+                        },
+                        {
+                            "x":  5,
+                            "y":  9
+                        },
+                        {
+                            "x":  2,
+                            "y":  8
+                        },
+                        {
+                            "x":  3,
+                            "y":  8
+                        },
+                        {
+                            "x":  4,
+                            "y":  8
+                        },
+                        {
+                            "x":  5,
+                            "y":  8
+                        },
+                        {
+                            "x":  6,
+                            "y":  8
+                        },
+                        {
+                            "x":  1,
+                            "y":  7
+                        },
+                        {
+                            "x":  2,
+                            "y":  7
+                        },
+                        {
+                            "x":  3,
+                            "y":  7
+                        },
+                        {
+                            "x":  4,
+                            "y":  7
+                        },
+                        {
+                            "x":  5,
+                            "y":  7
+                        },
+                        {
+                            "x":  6,
+                            "y":  7
+                        },
+                        {
+                            "x":  7,
+                            "y":  7
+                        },
+                        {
+                            "x":  0,
+                            "y":  6
+                        },
+                        {
+                            "x":  1,
+                            "y":  6
+                        },
+                        {
+                            "x":  2,
+                            "y":  6
+                        },
+                        {
+                            "x":  3,
+                            "y":  6
+                        },
+                        {
+                            "x":  4,
+                            "y":  6
+                        },
+                        {
+                            "x":  5,
+                            "y":  6
+                        },
+                        {
+                            "x":  6,
+                            "y":  6
+                        },
+                        {
+                            "x":  7,
+                            "y":  6
+                        },
+                        {
+                            "x":  8,
+                            "y":  6
+                        },
+                        {
+                            "x":  0,
+                            "y":  5
+                        },
+                        {
+                            "x":  1,
+                            "y":  5
+                        },
+                        {
+                            "x":  2,
+                            "y":  5
+                        },
+                        {
+                            "x":  3,
+                            "y":  5
+                        },
+                        {
+                            "x":  4,
+                            "y":  5
+                        },
+                        {
+                            "x":  5,
+                            "y":  5
+                        },
+                        {
+                            "x":  6,
+                            "y":  5
+                        },
+                        {
+                            "x":  7,
+                            "y":  5
+                        },
+                        {
+                            "x":  8,
+                            "y":  5
+                        },
+                        {
+                            "x":  0,
+                            "y":  4
+                        },
+                        {
+                            "x":  1,
+                            "y":  4
+                        },
+                        {
+                            "x":  2,
+                            "y":  4
+                        },
+                        {
+                            "x":  3,
+                            "y":  4
+                        },
+                        {
+                            "x":  4,
+                            "y":  4
+                        },
+                        {
+                            "x":  5,
+                            "y":  4
+                        },
+                        {
+                            "x":  6,
+                            "y":  4
+                        },
+                        {
+                            "x":  7,
+                            "y":  4
+                        },
+                        {
+                            "x":  8,
+                            "y":  4
+                        },
+                        {
+                            "x":  1,
+                            "y":  3
+                        },
+                        {
+                            "x":  2,
+                            "y":  3
+                        },
+                        {
+                            "x":  3,
+                            "y":  3
+                        },
+                        {
+                            "x":  4,
+                            "y":  3
+                        },
+                        {
+                            "x":  5,
+                            "y":  3
+                        },
+                        {
+                            "x":  6,
+                            "y":  3
+                        },
+                        {
+                            "x":  7,
+                            "y":  3
+                        },
+                        {
+                            "x":  2,
+                            "y":  2
+                        },
+                        {
+                            "x":  3,
+                            "y":  2
+                        },
+                        {
+                            "x":  4,
+                            "y":  2
+                        },
+                        {
+                            "x":  5,
+                            "y":  2
+                        },
+                        {
+                            "x":  6,
+                            "y":  2
+                        },
+                        {
+                            "x":  3,
+                            "y":  1
+                        },
+                        {
+                            "x":  4,
+                            "y":  1
+                        },
+                        {
+                            "x":  5,
+                            "y":  1
+                        },
+                        {
+                            "x":  4,
+                            "y":  0
+                        }
+                    ],
+    "spawnPoints":  [
+                        {
+                            "x":  0,
+                            "y":  6
+                        },
+                        {
+                            "x":  1,
+                            "y":  7
+                        },
+                        {
+                            "x":  2,
+                            "y":  8
+                        },
+                        {
+                            "x":  3,
+                            "y":  9
+                        },
+                        {
+                            "x":  4,
+                            "y":  10
+                        },
+                        {
+                            "x":  5,
+                            "y":  9
+                        },
+                        {
+                            "x":  6,
+                            "y":  8
+                        },
+                        {
+                            "x":  7,
+                            "y":  7
+                        },
+                        {
+                            "x":  8,
+                            "y":  6
+                        }
+                    ],
+    "initialTiles":  [
+                         {
+                             "x":  4,
+                             "y":  10,
+                             "color":  2
+                         },
+                         {
+                             "x":  3,
+                             "y":  9,
+                             "color":  2
+                         },
+                         {
+                             "x":  4,
+                             "y":  9,
+                             "color":  4
+                         },
+                         {
+                             "x":  5,
+                             "y":  9,
+                             "color":  2
+                         },
+                         {
+                             "x":  2,
+                             "y":  8,
+                             "color":  5
+                         },
+                         {
+                             "x":  3,
+                             "y":  8,
+                             "color":  4
+                         },
+                         {
+                             "x":  4,
+                             "y":  8,
+                             "color":  4
+                         },
+                         {
+                             "x":  5,
+                             "y":  8,
+                             "color":  5
+                         },
+                         {
+                             "x":  6,
+                             "y":  8,
+                             "color":  5
+                         },
+                         {
+                             "x":  1,
+                             "y":  7,
+                             "color":  5
+                         },
+                         {
+                             "x":  2,
+                             "y":  7,
+                             "color":  5
+                         },
+                         {
+                             "x":  3,
+                             "y":  7,
+                             "color":  1
+                         },
+                         {
+                             "x":  4,
+                             "y":  7,
+                             "color":  1
+                         },
+                         {
+                             "x":  5,
+                             "y":  7,
+                             "color":  2
+                         },
+                         {
+                             "x":  6,
+                             "y":  7,
+                             "color":  5
+                         },
+                         {
+                             "x":  7,
+                             "y":  7,
+                             "color":  2
+                         },
+                         {
+                             "x":  0,
+                             "y":  6,
+                             "color":  4
+                         },
+                         {
+                             "x":  1,
+                             "y":  6,
+                             "color":  4
+                         },
+                         {
+                             "x":  2,
+                             "y":  6,
+                             "color":  1
+                         },
+                         {
+                             "x":  3,
+                             "y":  6,
+                             "color":  2
+                         },
+                         {
+                             "x":  4,
+                             "y":  6,
+                             "color":  1
+                         },
+                         {
+                             "x":  5,
+                             "y":  6,
+                             "color":  2
+                         },
+                         {
+                             "x":  6,
+                             "y":  6,
+                             "color":  1
+                         },
+                         {
+                             "x":  7,
+                             "y":  6,
+                             "color":  4
+                         },
+                         {
+                             "x":  8,
+                             "y":  6,
+                             "color":  5
+                         },
+                         {
+                             "x":  0,
+                             "y":  5,
+                             "color":  2
+                         },
+                         {
+                             "x":  1,
+                             "y":  5,
+                             "color":  1
+                         },
+                         {
+                             "x":  2,
+                             "y":  5,
+                             "color":  4
+                         },
+                         {
+                             "x":  3,
+                             "y":  5,
+                             "color":  5
+                         },
+                         {
+                             "x":  4,
+                             "y":  5,
+                             "color":  5
+                         },
+                         {
+                             "x":  5,
+                             "y":  5,
+                             "color":  1
+                         },
+                         {
+                             "x":  6,
+                             "y":  5,
+                             "color":  4
+                         },
+                         {
+                             "x":  7,
+                             "y":  5,
+                             "color":  2
+                         },
+                         {
+                             "x":  8,
+                             "y":  5,
+                             "color":  4
+                         },
+                         {
+                             "x":  0,
+                             "y":  4,
+                             "color":  2
+                         },
+                         {
+                             "x":  1,
+                             "y":  4,
+                             "color":  4
+                         },
+                         {
+                             "x":  2,
+                             "y":  4,
+                             "color":  5
+                         },
+                         {
+                             "x":  3,
+                             "y":  4,
+                             "color":  4
+                         },
+                         {
+                             "x":  4,
+                             "y":  4,
+                             "color":  1
+                         },
+                         {
+                             "x":  5,
+                             "y":  4,
+                             "color":  1
+                         },
+                         {
+                             "x":  6,
+                             "y":  4,
+                             "color":  5
+                         },
+                         {
+                             "x":  7,
+                             "y":  4,
+                             "color":  5
+                         },
+                         {
+                             "x":  8,
+                             "y":  4,
+                             "color":  2
+                         },
+                         {
+                             "x":  1,
+                             "y":  3,
+                             "color":  1
+                         },
+                         {
+                             "x":  2,
+                             "y":  3,
+                             "color":  2
+                         },
+                         {
+                             "x":  3,
+                             "y":  3,
+                             "color":  2
+                         },
+                         {
+                             "x":  4,
+                             "y":  3,
+                             "color":  5
+                         },
+                         {
+                             "x":  5,
+                             "y":  3,
+                             "color":  4
+                         },
+                         {
+                             "x":  6,
+                             "y":  3,
+                             "color":  1
+                         },
+                         {
+                             "x":  7,
+                             "y":  3,
+                             "color":  4
+                         },
+                         {
+                             "x":  2,
+                             "y":  2,
+                             "color":  1
+                         },
+                         {
+                             "x":  3,
+                             "y":  2,
+                             "color":  2
+                         },
+                         {
+                             "x":  4,
+                             "y":  2,
+                             "color":  2
+                         },
+                         {
+                             "x":  5,
+                             "y":  2,
+                             "color":  1
+                         },
+                         {
+                             "x":  6,
+                             "y":  2,
+                             "color":  5
+                         },
+                         {
+                             "x":  3,
+                             "y":  1,
+                             "color":  4
+                         },
+                         {
+                             "x":  4,
+                             "y":  1,
+                             "color":  1
+                         },
+                         {
+                             "x":  5,
+                             "y":  1,
+                             "color":  2
+                         },
+                         {
+                             "x":  4,
+                             "y":  0,
+                             "color":  5
+                         }
+                     ],
+    "obstacles":  [
+
+                  ],
+    "coveredFloorCells":  [
+                              {
+                                  "x":  4,
+                                  "y":  4
+                              }
+                          ],
+    "goals":  [
+                  {
+                      "family":  "floor",
+                      "count":  58
+                  }
+              ],
+    "introductionTitle":  "Spread the rain seal",
+    "introductionInstruction":  "Match on the marked floor to spread the rain seal.",
+    "observation":  {
+                        "scope":  "Reference-observed geometry, move budget, floor seed and guided 2x2 square; other tile colors are original candidates.",
+                        "reference":  "Verification/Evidence/MatchVillains237/ADBBlueStacks/NativeCampaign/Levels/L005.json",
+                        "firstAction":  "swap (4,6) with (4,5); expect 25/58 to 24/55 and a seeker",
+                        "limitation":  "Lucky Snitch behavior, later refill and exact visual parity remain unverified."
+                    }
+}

@@ -17,11 +17,20 @@ namespace HeartOfTheRain.App.FirstStart.Editor {
     Check(report,assets&&assets.Home&&assets.Home.fontRoles,"First Start has assigned Option F roles");
     if(!assets||!assets.Home||!assets.Home.fontRoles)throw new InvalidOperationException("First Start font assets missing");
     var roles=assets.Home.fontRoles;var lessons=assets.lessons.Select(v=>JsonUtility.FromJson<LevelData>(v.text)).ToArray();
-    string opening=JsonUtility.FromJson<JourneyCatalog>(assets.shared.shop.teams.leaderboard.journey.catalog.text).chapters[0].opening;
+    var firstChapter=JsonUtility.FromJson<JourneyCatalog>(assets.shared.shop.teams.leaderboard.journey.catalog.text).chapters[0];
     foreach(int locale in new[]{0,1,2,3,4})foreach(var size in new[]{new Vector2(320,480),new Vector2(360,640),new Vector2(393,852),new Vector2(720,1024)})foreach(int state in new[]{0,1,2})
     {
      GameLocale.Select(locale);var session=new FirstStartSession(new Memory(),lessons);if(state>0)session.Next();
-     var frame=FirstStartLayout.Build(size.x,size.y,session,opening,true,state==2);
+     var frame=FirstStartLayout.Build(size.x,size.y,session,firstChapter,true,state==2);
+     if(session.Stage==FirstStartStage.Chapter&&(locale==0||locale==4))
+     {
+      var chapterTitle=frame.content.elements.Single(e=>e.id=="heading");
+      var chapterCopy=frame.content.elements.Single(e=>e.id=="copy");
+      Check(report,chapterTitle.text==JourneyText.Wrap(locale==4?firstChapter.russianTitle:firstChapter.title,chapterTitle.width-4,chapterTitle.fontSize,true),
+       "First Start chapter title follows Journey catalog locale "+locale+" "+size);
+      Check(report,chapterCopy.text==JourneyText.Wrap(locale==4?firstChapter.russianOpening:firstChapter.opening,chapterCopy.width-4,chapterCopy.fontSize),
+       "First Start opening follows Journey catalog locale "+locale+" "+size);
+     }
      var owner=new GameObject("First Start font fixture");
      try
      {
@@ -65,7 +74,20 @@ namespace HeartOfTheRain.App.FirstStart.Editor {
   [MenuItem("Heart of the Rain/App/M65/Open First Run Entry")]
   public static void Entry(){if(EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())EditorSceneManager.OpenScene(Root+"Scenes/M65_First_Start.unity");}
   [MenuItem("Heart of the Rain/App/M65/Validate First Start Assets")]
-  public static void Validate(){var a=AssetDatabase.LoadAssetAtPath<FirstStartAssets>(Root+"FirstStartAssets.asset");if(!a||!a.shared||!a.Home||!a.Gameplay||a.lessons==null||a.lessons.Length!=3||a.lessons.Any(v=>!v))throw new Exception("Missing First Start binding");foreach(string k in new[]{"FS_Panel","FS_Chip","FS_CellLight","FS_CellSlate","Chapter01_VillageWell","Chapter02_Chamber","AS_Globe","MusicGlyph","OffSlash","R4_Start","SelectionTick_R2"})if(!a.Find(k))throw new Exception("Missing "+k);if(!a.shared.gameplaySettings.reviewMusic)throw new Exception("Missing review music");Debug.Log("First Start bindings verified. Use both scenes to check replay and saved completion separately.");}
+  public static void Validate(){var a=AssetDatabase.LoadAssetAtPath<FirstStartAssets>(Root+"FirstStartAssets.asset");if(!a||!a.shared||!a.Home||!a.Gameplay||a.lessons==null||a.lessons.Length!=3||a.lessons.Any(v=>!v))throw new Exception("Missing First Start binding");foreach(string k in new[]{"FS_Panel","FS_Chip","FS_CellLight","FS_CellSlate","Chapter01_GoldenHeart","Chapter02_GoldenHeart","AS_Globe","MusicGlyph","OffSlash","R4_Start","SelectionTick_R2"})if(!a.Find(k))throw new Exception("Missing "+k);if(!a.shared.gameplaySettings.reviewMusic)throw new Exception("Missing review music");ValidateBackdrop(a.Find("Chapter01_GoldenHeart"));ValidateBackdrop(a.Find("Chapter02_GoldenHeart"));Debug.Log("First Start bindings and Android backdrop imports verified. Use both scenes to check replay and saved completion separately.");}
+
+  static void ValidateBackdrop(Sprite sprite)
+  {
+   string path=AssetDatabase.GetAssetPath(sprite);
+   var importer=(TextureImporter)AssetImporter.GetAtPath(path);
+   var platform=importer.GetPlatformTextureSettings("Android");
+   if(!platform.overridden)platform=importer.GetDefaultPlatformTextureSettings();
+   importer.GetSourceTextureWidthAndHeight(out var width,out var height);
+   if(platform.maxTextureSize<Mathf.Max(width,height)||importer.npotScale!=TextureImporterNPOTScale.None||
+      platform.textureCompression!=TextureImporterCompression.Uncompressed||
+      (platform.format!=TextureImporterFormat.Automatic&&platform.format!=TextureImporterFormat.RGB24))
+    throw new InvalidOperationException("First Start Android backdrop must retain source dimensions and colors: "+path);
+  }
   [MenuItem("Heart of the Rain/App/M65/Capture Actual First Start Game View")]
   public static void Capture(){var p=UnityEngine.Object.FindFirstObjectByType<FirstStartPage>();if(!Application.isPlaying||!p||!p.IsVisible){Debug.LogWarning("Open First Start in Play Mode first.");return;}string d=Path.GetFullPath("../ReviewCaptures");Directory.CreateDirectory(d);ScreenCapture.CaptureScreenshot(Path.Combine(d,"M65_"+p.Stage+"_"+DateTime.Now.ToString("yyyyMMdd_HHmmss")+".png"));}
  }

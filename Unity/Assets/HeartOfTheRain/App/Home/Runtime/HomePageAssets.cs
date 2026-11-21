@@ -8,6 +8,7 @@ namespace HeartOfTheRain.App.Home
     public sealed class HomePageAssets : ScriptableObject
     {
         public Sprite chapterBackground;
+        public Sprite chapterTwoBackground;
         public Font regularFont;
         public Font boldFont;
         public HeartOfTheRain.Branding.Fonts.OptionFFontRoles fontRoles;

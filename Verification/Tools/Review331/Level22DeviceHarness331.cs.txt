@@ -1,0 +1,127 @@
+#if HOTR_INTERNAL_LEVEL_PREVIEW264
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using HeartOfTheRain.M46;
+using HeartOfTheRain.M47;
+using UnityEngine;
+
+namespace HeartOfTheRain.Verification {
+    public sealed class Level22DeviceHarness331:MonoBehaviour {
+        public GameplayUIAssets uiAssets;
+        [Serializable] sealed class Turn {
+            public string action,status;public int moves,crates,lights,vacant;public bool accepted;
+        }
+        [Serializable] sealed class Report {
+            public string status="INCOMPLETE",error="",scope="Isolated Level 22 Android GameplayScreen; no signed release, hosted catalog or human difficulty claim.";
+            public string device,unityVersion;
+            public int openingMoves,openingCrates,openingLights,openingCabinets,openingVacant;
+            public int postAxeMoves,postAxeCrates,postAxeLights,postAxeVacant;
+            public int acceptedActions,terminalMoves,terminalCrates,terminalLights,terminalVacant,errors,exceptions;
+            public bool sawOpenedCabinet,sawHalfCrates,sawHalfLights;
+            public List<Turn> turns=new List<Turn>();
+        }
+        struct Move {public int ax,ay,bx,by;public override string ToString()=>"swap "+ax+"/"+ay+" to "+bx+"/"+by;}
+        static readonly MethodInfo PlayerSwap=typeof(GameplayScreen).GetMethod("PlayerSwap",BindingFlags.Instance|BindingFlags.NonPublic);
+        static readonly Move[] Path={
+            new Move{ax=1,ay=10,bx=2,by=10},new Move{ax=3,ay=8,bx=4,by=8},
+            new Move{ax=2,ay=6,bx=3,by=6},new Move{ax=0,ay=9,bx=0,by=10},
+            new Move{ax=4,ay=4,bx=5,by=4},new Move{ax=2,ay=3,bx=3,by=3},
+            new Move{ax=5,ay=2,bx=6,by=2},new Move{ax=4,ay=2,bx=4,by=3},
+            new Move{ax=2,ay=4,bx=2,by=5},new Move{ax=2,ay=0,bx=2,by=1},
+            new Move{ax=3,ay=6,bx=4,by=6},new Move{ax=0,ay=4,bx=0,by=5}
+        };
+        GameplayScreen game;Report report;
+        void OnEnable(){Application.logMessageReceived+=OnLog;}
+        void OnDisable(){Application.logMessageReceived-=OnLog;}
+        void OnLog(string m,string s,LogType t){if(report==null)return;if(t==LogType.Exception)report.exceptions++;if(t==LogType.Error||t==LogType.Assert)report.errors++;}
+        static void Need(bool okay,string message){if(!okay)throw new InvalidOperationException(message);}
+        IEnumerator Start(){
+            report=new Report{device=SystemInfo.deviceModel,unityVersion=Application.unityVersion};
+            try{
+                Need(uiAssets&&uiAssets.boards&&uiAssets.boards.levels.Length==50,"Campaign bank missing");
+                Need(PlayerSwap!=null,"GameplayScreen swap command missing");
+                var level=JsonUtility.FromJson<LevelData>(uiAssets.boards.levels[21].text);
+                Need(level.globalLevel==22&&level.columns==9&&level.rows==11&&level.activeCells.Length==89&&
+                    level.obstacles.Count(o=>o.family=="crate")==53&&
+                    level.obstacles.Count(o=>o.family=="cabinet"&&o.hp==5)==4&&
+                    level.freeOpeningAxe&&level.freeOpeningAxeColumn==4,"Level 22 candidate not in isolated clone");
+                var node=new GameObject("Review331 Level 22 gameplay");game=node.AddComponent<GameplayScreen>();game.enabled=false;
+                game.uiAssets=uiAssets;game.initialLevel=22;game.showLevelIntro=false;game.HintsEnabled=false;
+                game.DeferTerminalPresentation=true;game.ReviewInputBlocked=true;game.enabled=true;
+            }catch(Exception e){Finish(e.ToString());yield break;}
+            yield return WaitReady(90,false);if(report.error.Length>0){Finish(report.error);yield break;}
+            try{
+                var b=game.Model;report.openingMoves=b.Moves;report.openingCrates=b.Goals["crate"];
+                report.openingLights=b.Goals["rainlight"];
+                report.openingCabinets=b.Pieces.Values.Count(p=>p.family=="cabinet"&&p.IsAnchor);
+                report.openingVacant=b.Active.Count-b.Pieces.Count;
+                Need(b.OpeningAxePending&&report.openingMoves==27&&report.openingCrates==53&&
+                    report.openingLights==16&&report.openingCabinets==4&&report.openingVacant==0,
+                    "Android opening differs from candidate");
+                ScreenCapture.CaptureScreenshot("Review331_opening.png");game.ReviewInputBlocked=false;
+            }catch(Exception e){Finish(e.ToString());yield break;}
+            yield return WaitOpeningAxe(90);if(report.error.Length>0){Finish(report.error);yield break;}
+            try{
+                var b=game.Model;report.postAxeMoves=b.Moves;report.postAxeCrates=b.Goals["crate"];
+                report.postAxeLights=b.Goals["rainlight"];
+                report.postAxeVacant=b.Active.Count-b.Pieces.Count;
+                Need(report.postAxeMoves==27&&report.postAxeCrates==44&&report.postAxeLights==16&&
+                    report.postAxeVacant==0&&!b.OpeningAxePending,"Free Axe did not settle as authored");
+                ScreenCapture.CaptureScreenshot("Review331_after_axe.png");
+            }catch(Exception e){Finish(e.ToString());yield break;}
+            for(int i=0;i<Path.Length;i++){
+                yield return DoAction(Path[i],90);if(report.error.Length>0){Finish(report.error);yield break;}
+                var b=game.Model;
+                if(!report.sawOpenedCabinet&&b.Pieces.Values.Any(p=>p.family=="cabinet"&&p.IsAnchor&&p.hp<5)){
+                    report.sawOpenedCabinet=true;ScreenCapture.CaptureScreenshot("Review331_cabinet_open.png");
+                }
+                if(!report.sawHalfCrates&&b.Goals["crate"]<=26){
+                    report.sawHalfCrates=true;ScreenCapture.CaptureScreenshot("Review331_half_crates.png");
+                }
+                if(!report.sawHalfLights&&b.Goals["rainlight"]<=8){
+                    report.sawHalfLights=true;ScreenCapture.CaptureScreenshot("Review331_half_lights.png");
+                }
+            }
+            var end=game.Model;report.acceptedActions=report.turns.Count(t=>t.accepted);
+            report.terminalMoves=end.Moves;report.terminalCrates=end.Goals["crate"];
+            report.terminalLights=end.Goals["rainlight"];
+            report.terminalVacant=end.Active.Count-end.Pieces.Count;
+            ScreenCapture.CaptureScreenshot("Review331_terminal.png");
+            Finish(end.Status=="Won"&&report.acceptedActions==12&&report.terminalMoves==15&&
+                report.terminalCrates==0&&report.terminalLights==0&&report.terminalVacant==0&&
+                report.sawOpenedCabinet&&report.sawHalfCrates&&report.sawHalfLights?"":"Level 22 did not clear on Android GameplayScreen");
+        }
+        IEnumerator WaitReady(float seconds,bool requireCanAct=true){float until=Time.realtimeSinceStartup+seconds;
+            while(game!=null&&(game.Model==null||game.Busy||!game.InitializationComplete||
+                requireCanAct&&game.Model.Status=="Playing"&&!game.CanAct)&&Time.realtimeSinceStartup<until)yield return null;
+            if(game==null||game.Model==null||game.Busy||!game.InitializationComplete||
+                requireCanAct&&game.Model.Status=="Playing"&&!game.CanAct)report.error="Gameplay did not become ready";
+        }
+        IEnumerator WaitOpeningAxe(float seconds){float until=Time.realtimeSinceStartup+seconds;
+            while(game!=null&&(game.Model==null||game.Model.OpeningAxePending||game.Busy||!game.CanAct)&&
+                Time.realtimeSinceStartup<until)yield return null;
+            if(game==null||game.Model==null||game.Model.OpeningAxePending||game.Busy||!game.CanAct)
+                report.error="Free opening Axe did not settle";
+        }
+        IEnumerator DoAction(Move move,float seconds){int before=game.Model.Moves;
+            try{PlayerSwap.Invoke(game,new object[]{move.ax,move.ay,move.bx,move.by});}
+            catch(Exception e){report.error="Player command threw: "+e;yield break;}
+            yield return WaitReady(seconds);if(report.error.Length>0)yield break;
+            var b=game.Model;var turn=new Turn{action=move.ToString(),accepted=b.Moves==before-1,status=b.Status,
+                moves=b.Moves,crates=b.Goals["crate"],lights=b.Goals["rainlight"],vacant=b.Active.Count-b.Pieces.Count};
+            report.turns.Add(turn);
+            if(!turn.accepted||turn.vacant!=0||b.Status=="Engine fault"||b.Status=="Resolution limit"||b.Status=="No legal moves")
+                report.error="Unexpected board after "+move+": "+b.Status+" vacant="+turn.vacant;
+        }
+        void Finish(string error){report.error=error??"";
+            report.status=report.error.Length==0&&report.errors==0&&report.exceptions==0?"PASS_LEVEL22_ANDROID":"FAIL_LEVEL22_ANDROID";
+            File.WriteAllText(System.IO.Path.Combine(Application.persistentDataPath,"Review331_DeviceChecks.json"),JsonUtility.ToJson(report,true)+"\n");
+            Debug.Log("HOTR331 REPORT "+report.status+" "+report.error);
+        }
+    }
+}
+#endif

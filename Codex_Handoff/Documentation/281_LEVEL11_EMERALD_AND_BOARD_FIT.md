@@ -1,0 +1,28 @@
+# Review 281 — Level 11 Emerald integration and board fit
+
+10 November 2026. The local Unity campaign now uses a reference-informed Level 11 Emerald opening. This changes neither the hosted catalog and replay worker nor the production APK or VPS.
+
+## Reference and authored rule
+
+The retained Match Villains Level 11 recording shows nine columns, ten rows, 86 active cells, 30 moves, and five tall Emerald columns. The recording does not isolate exact Emerald damage, starter-aid placement, or refill rules. HOTR's distinct Emerald family uses five ten-section columns. Adjacent matches and power-ups remove sections from the top; clearing a column advances the objective. This is an authored local adaptation, not a claim of identical reference mechanics. Storm Crystal remains separate. The model candidate won in nine accepted actions without starters and 21 moves left; that proves a playable path, not human balance.
+
+The previous Level 11 configuration is archived byte-for-byte in `Unity/Assets/HeartOfTheRain/Resources/HOTR_LegacyLevels281/C01_L011.json` (SHA-256 `92b9e8428ec065c6f3713c22de9fca6a6121faac8a9ec4e2a2cb9caf84ad0064`). Its original 606×734 board surface and mask are hash-pinned in `Graphics.json`. `VersionedLevel117` loads that source and art for saved attempts with the old hash, while new attempts use the unchanged Level 11 TextAsset GUID and new configuration. Unknown hashes still fail closed.
+
+## Visual defect and correction
+
+The first preview stretched a square, diagonally faceted sprite across ten cells. This distorted its facets. Repeated square sections showed seams. A second preview used continuous vertical facets but reused a **606×606, nine-row mask** for the new ten-row level, cutting the first row and Emerald tips. The square import textures also had large transparent margins: their opaque shapes occupied roughly 60–77% of their source width.
+
+The final gameplay pillar uses a vertical-facet shaft and a plain pointed cap. The separate decorative Emerald icon remains in the objective panel. The shaft and tip are sized to about 92% of a cell's width without crossing neighboring cells; the unused prototype middle/base sprites and preload entries were removed. The active Level 11 board surface and mask are now created once from its exact 86-cell shape at **606×670**, using the approved R2 dark checker and rim colors. Earlier saved attempts still use their archived board PNGs. All six R2 tile bindings were enlarged proportionally; their visible alpha-128 bounds stay within each cell, and each shape reaches about 98% of a cell along its longest axis. Narrow leaves and drops keep their authored proportions.
+
+The built-in image generator edited the provisional `EmeraldMiddle.png` into `EmeraldShaft.png` with continuous vertical facets and edited `EmeraldTop.png` into `EmeraldColumnCap.png` without the gold ornament. Both are transparent project sprites under `Unity/Assets/HeartOfTheRain/Gameplay/Art/Review281/Resources/HOTR_Level11/`. These were the final prompt constraints: preserve emerald glass and transparent margins; remove diagonal and horizontal bands from the shaft; preserve a pointed crystal silhouette, remove gold ornament, and join the cap to the shaft. The original decorative `EmeraldTop.png` stays for the small goal icon.
+
+## Verification
+
+- [Final visual comparison](../../Verification/Evidence/Review281/Comparison.html) uses equal-size LDPlayer captures. The [opening](../../Verification/Evidence/Review281/AndroidBuildG/Opening.png) has complete top-row tiles, visible tips and the correct stepped board frame. The [shortened-column capture](../../Verification/Evidence/Review281/AndroidBuildG/Shortened.png) checks the pillar during play.
+- [Final Android build](../../Verification/Evidence/Review281/AndroidBuildG/BuildReceipt.json) is a separate development package `com.heartoftherain.integration281`, built from the cleaned E: source with zero Unity build errors or warnings. [LDPlayer GameplayScreen run](../../Verification/Evidence/Review281/AndroidBuildG/DeviceChecks.json) finished in nine accepted actions with zero remaining Emerald goals, zero empty active cells, and zero Unity errors/exceptions. This is an emulator run, not a physical-phone or full app flow.
+- [Integrated Unity model](../../Verification/Evidence/Review281/Level11IntegratedModelFinal.json) passes the active bank binding, 9×10/86-cell/30-move opening, 606×670 generated art geometry, nine checkpoint restores and a bounded win. [All-campaign validation](../../Verification/Evidence/Review281/CampaignLogic.json) passes all 50 openings and five existing replays. [Versioned-attempt checks](../../Verification/Evidence/Review281/Versioned/VersionedLevels117.json) pass 539 checks; [graphics guard](../../Verification/Evidence/Review281/GraphicsGuard/GraphicsGuard117.json) passes 28 checks, including archived Level 11 data/art corruption probes.
+- [Visible sprite bounds](../../Verification/Evidence/Review281/SpriteCellBounds.json) check the six imported tile PNGs at alpha ≥128 against the active atlas sizes and pivots. The repeatable check is `Verification/Tools/Review281/CheckSpriteCellBounds.ps1`.
+
+## Remaining gates
+
+The hosted catalog and worker still serve the old Level 11 and must be changed through the planned schema126 historical-attempt cutover, with an approved new worker and fresh VPS backup. The preview did not exercise a physical phone, Home-to-Home profile settlement, commerce, ads, or human difficulty. The visual comparison is a local Android development-package check. Levels 12–41 still need reference-informed work; the owner plans to provide Levels 42–50.

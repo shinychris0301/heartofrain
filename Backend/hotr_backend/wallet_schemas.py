@@ -14,6 +14,11 @@ class ReserveAttempt(WalletCommand):
     starting: list[Annotated[int, Field(ge=0, le=1)]] = Field(min_length=4, max_length=4)
 
 
+class ReserveAttemptVersioned(ReserveAttempt):
+    """Explicit opt-in for a client that includes the selected board version."""
+    configHash: Digest
+
+
 class SpendTool(WalletCommand):
     tool: int = Field(ge=0, le=3)
 

@@ -40,7 +40,7 @@ namespace HeartOfTheRain.Verification {
     Check(Advance(delayed,.5f,0)==.5f,"Unrelated anticipation is not slowed");Check(Advance(delayed,3,0)<=2.04f,"Late frame stops inside the future fall");
     Check(Advance(new BoardStep{kind="powerFall",duration=4},.5f,0)==.5f,"VFX-only tails retain original clock");
    }catch(Exception e){r.failures.Add(e.ToString());}
-   r.status=r.failures.Count==0?"PASS_NATIVE_OBSTACLE_FALL":"FAIL_NATIVE_OBSTACLE_FALL";string folder=Path.GetFullPath("../Verification/Evidence/ObstacleFall");Directory.CreateDirectory(folder);File.WriteAllText(Path.Combine(folder,baseline?"Recorded_Before.json":"Native_Checks.json"),JsonUtility.ToJson(r,true));EditorApplication.Exit(baseline?0:r.failures.Count==0?0:1);
+   r.status=r.failures.Count==0?"PASS_NATIVE_OBSTACLE_FALL":"FAIL_NATIVE_OBSTACLE_FALL";string folder=Environment.GetEnvironmentVariable("HOTR_OBSTACLE_FALL_OUTPUT")??Path.GetFullPath("../Verification/Evidence/ObstacleFall");Directory.CreateDirectory(folder);File.WriteAllText(Path.Combine(folder,baseline?"Recorded_Before.json":"Native_Checks.json"),JsonUtility.ToJson(r,true));EditorApplication.Exit(baseline?0:r.failures.Count==0?0:1);
   }
  }
 }

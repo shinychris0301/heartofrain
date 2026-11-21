@@ -143,7 +143,7 @@ namespace HeartOfTheRain.App.Advertising.Editor {
         static void CheckRuntimeAds(Report r,RewardedAdsConfiguration85 expected){
             RewardedAdsConfiguration85 actual;string error;bool available=RewardedAdsConfiguration85.TryRead(out actual,out error);
             Check(r,available==expected.enabled,"ActualAdsRuntimeReaderAvailability");
-            if(expected.enabled)Check(r,actual!=null&&error==null&&actual.version==expected.version&&actual.enabled&&actual.rewardedUnitId==expected.rewardedUnitId&&actual.interstitialUnitId==expected.interstitialUnitId&&actual.privacyUrl==expected.privacyUrl&&actual.privacyVersion==expected.privacyVersion,"ActualAdsRuntimeResourceFieldsMatchCanonicalOwnerPayload");
+            if(expected.enabled)Check(r,actual!=null&&error==null&&actual.version==expected.version&&actual.enabled&&actual.RewardedEnabled==expected.RewardedEnabled&&actual.rewardedUnitId==expected.rewardedUnitId&&actual.interstitialUnitId==expected.interstitialUnitId&&actual.privacyUrl==expected.privacyUrl&&actual.privacyVersion==expected.privacyVersion,"ActualAdsRuntimeResourceFieldsMatchCanonicalOwnerPayload");
             else Check(r,actual==null&&error=="AdsDisabled","ActualAdsRuntimeReaderDisabled");
         }
         static void Run(bool build,bool packaging){var r=new Report{operation=build?"Build":"Packaging",unity=Application.unityVersion};string oldServerOverride=Environment.GetEnvironmentVariable("HOTR_SERVER_GAMEPLAY_CONFIG");

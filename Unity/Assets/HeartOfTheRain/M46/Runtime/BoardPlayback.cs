@@ -28,6 +28,25 @@ namespace HeartOfTheRain.M46
         struct PowerClock {public float model,start,leadIn;}
         static long Key(int x,int y)=>((long)x<<32)|(uint)y;
         static float Local(float time,float leadIn)=>Math.Max(0,time-leadIn);
+        internal static float MatchContact(BoardStep step)
+        {
+            float contact=float.PositiveInfinity;
+            foreach(var removal in step.removed)
+                if(removal.cause=="match")contact=Math.Min(contact,removal.time);
+            return float.IsPositiveInfinity(contact)?0:contact;
+        }
+        internal static float RemovalBodyHold(Removed removal)
+        {
+            switch(removal.cause){
+                case "match":case "delivery":return 0;
+                case "obstacle":
+                    if(removal.piece.family=="cabinet")return .8f;
+                    if(removal.piece.family=="emerald")return .36f;
+                    return .24f;
+                case "safe_open":return .24f;
+                default:return .035f;
+            }
+        }
         static float LeadIn(BoardStep s,bool hit){
             if(s.powerPlan==null)return 0;
             switch(s.powerPlan.kind){
@@ -66,19 +85,28 @@ namespace HeartOfTheRain.M46
         // Stitch only consecutive gravity snapshots. Delivery, matches and new
         // power contacts remain boundaries owned by the model.
         static void ThrowIfCancelled(Func<bool> cancelled){if(cancelled!=null&&cancelled())throw new OperationCanceledException("Playback preparation cancelled");}
+        // Model transit routes can turn into a covered lane before continuing
+        // down behind beds. Preserve that elbow when scheduling the fall.
+        static IEnumerable<Motion> ModelFallLegs(BoardStep step){
+            foreach(var raw in step.motion){
+                if(raw.path==null||raw.path.Count==0){yield return raw;continue;}
+                for(int i=0;i<raw.path.Count;i++){var leg=raw.path[i];yield return new Motion{id=raw.id,fromX=leg.fromX,fromY=leg.fromY,toX=leg.toX,toY=leg.toY,spawned=raw.spawned&&i==0};}
+            }
+        }
         static void Fall(BoardStep output,List<BoardStep> falls,Dictionary<long,float> released,LevelData geometry,ref HashSet<long> authoredActive,float firstStart=0,Func<bool> cancelled=null){
             var first=falls[0];var last=falls[falls.Count-1];output.after=last.after;
             if(geometry!=null&&authoredActive==null)authoredActive=new HashSet<long>(geometry.activeCells.Select(p=>Key(p.x,p.y)));
             var active=geometry==null?new HashSet<long>(first.before.pieces.Concat(last.after.pieces).Select(p=>Key(p.x,p.y))):authoredActive;
-            var blockers=new HashSet<long>(last.after.pieces.Where(p=>!p.Movable).Select(p=>Key(p.x,p.y)));
+            var blockers=new HashSet<long>(last.after.pieces.Where(p=>!p.FallsIn(geometry)).Select(p=>Key(p.x,p.y)));
             var routes=new List<Motion>();var byId=new Dictionary<int,Motion>();
             // Preserve first-seen route/leg order without a GroupBy, a second
             // per-owner leg list and another route dictionary traversal.
-            foreach(var fall in falls)foreach(var raw in fall.motion){
+            foreach(var fall in falls)foreach(var raw in ModelFallLegs(fall)){
                 ThrowIfCancelled(cancelled);
                 Motion move;
                 if(!byId.TryGetValue(raw.id,out move)){
                     int top=(int)raw.toY,x=(int)raw.toX;while(active.Contains(Key(x,top+1))&&!blockers.Contains(Key(x,top+1)))top++;
+                    if(raw.spawned&&geometry!=null&&geometry.spiritRefillVersion==1)top=geometry.rows-1;
                     move=new Motion{id=raw.id,fromX=raw.fromX,fromY=raw.fromY,toX=raw.toX,toY=raw.toY,spawned=raw.spawned,clipSpawn=raw.spawned,spawnTop=top,landing=TileFall.LandingSeconds};
                     byId.Add(raw.id,move);routes.Add(move);
                 }else{
@@ -88,7 +116,7 @@ namespace HeartOfTheRain.M46
             }
             var tails=new Dictionary<int,FallLeg>();var indices=new Dictionary<int,int>();
             var vacated=new Dictionary<long,float>();var previous=new Dictionary<long,FallLeg>();
-            foreach(var fall in falls)foreach(var raw in fall.motion){
+            foreach(var fall in falls)foreach(var raw in ModelFallLegs(fall)){
                 ThrowIfCancelled(cancelled);
                 var move=byId[raw.id];int index;indices.TryGetValue(raw.id,out index);indices[raw.id]=index+1;
                 var leg=move.path==null?new FallLeg{fromX=raw.fromX,fromY=raw.fromY,toX=raw.toX,toY=raw.toY}:move.path[index];
@@ -112,6 +140,16 @@ namespace HeartOfTheRain.M46
             }
             // Landing squash continues in presentation history. A new match
             // can react at contact, without a board-wide decorative pause.
+            // Gravity removals are timed at the beam crossing after route
+            // stitching, rather than disappearing at the beginning of a fall.
+            output.removed=output.removed.Where(r=>r.cause!="laser_intercept").ToList();
+            foreach(var fall in falls)foreach(var hit in fall.laserInterceptions){
+                var move=byId[hit.powerId];move.landing=0;float contact=move.delay+move.seconds;
+                output.laserInterceptions.Add(new LaserInterception{powerId=hit.powerId,laserId=hit.laserId,x=hit.x,y=hit.y,time=contact});
+                var raw=fall.removed.First(r=>r.piece.id==hit.powerId&&r.cause=="laser_intercept");
+                output.removed.Add(new Removed{piece=raw.piece,time=contact,cause=raw.cause});
+            }
+            if(output.laserInterceptions.Count>0&&output.playbackTracks!=null)output.playbackTracks.Add(new PlaybackTrack{step=new BoardStep{kind="laserIntercept",before=output.before,after=output.after,laserInterceptions=output.laserInterceptions,duration=output.laserInterceptions.Max(h=>h.time)+.18f}});
             foreach(var move in routes){output.motion.Add(move);output.duration=Math.Max(output.duration,move.delay+move.seconds);}
             output.duration=Math.Max(.08f,output.duration);
         }
@@ -143,26 +181,42 @@ namespace HeartOfTheRain.M46
             for(int i=0;i<steps.Count;i++){
                 ThrowIfCancelled(cancelled);
                 bool tool=steps[i].booster!=null&&steps[i].booster.kind!=BoosterKind.Atlas;
-                // A basic obstacle can still occupy its cell after the short
-                // match beat. Let unrelated columns refill while only paths
-                // through that obstacle wait for its authored clear marker.
-                // Hit-body animation continues independently through history.
-                if(steps[i].kind=="match"&&steps[i].duration<=.28f&&i+1<steps.Count&&steps[i+1].kind=="gravity"){
-                    var s=steps[i];var matched=new BoardStep{kind="powerFall",label="Match and refill",duration=.09f,before=s.before,after=s.after,removed=s.removed,damage=s.damage,created=s.created,collections=s.collections,playbackTracks=new List<PlaybackTrack>{new PlaybackTrack{step=s,start=0}}};
+                if(steps[i].kind=="match"&&i+1<steps.Count&&steps[i+1].kind=="gravity"){
+                    var s=steps[i];
+                    // Keep extended obstacle state transitions on their original
+                    // clock while open lanes refill at the match contact.
+                    var matched=new BoardStep{kind="powerFall",label="Match and refill",duration=s.duration>.28f?s.duration:0,before=s.before,after=s.after,removed=s.removed,damage=s.damage,created=s.created,collections=s.collections,floorChanges=s.floorChanges,playbackTracks=new List<PlaybackTrack>{new PlaybackTrack{step=s,start=0}}};
                     var matchReleased=new Dictionary<long,float>();
                     void ReserveMatch(int x,int y,float time){long key=Key(x,y);float prior;matchReleased.TryGetValue(key,out prior);matchReleased[key]=Math.Max(prior,time);}
-                    foreach(var r in s.removed){float release=r.time+(r.cause=="obstacle"?.24f:.04f);ReserveMatch(r.piece.x,r.piece.y,release);matched.duration=Math.Max(matched.duration,release);}
-                    foreach(var d in s.damage)ReserveMatch(d.x,d.y,d.time+.12f);
-                    i++;Fall(matched,GravityRun(steps,ref i),matchReleased,geometry,ref authoredActive,.09f,cancelled);output.Add(matched);continue;
+                    foreach(var r in s.removed){
+                        float release=r.time+RemovalBodyHold(r);
+                        ReserveMatch(r.piece.x,r.piece.y,release);
+                        if(r.piece.ownerId!=0)foreach(var member in s.before.pieces)
+                            if(member.ownerId==r.piece.id)ReserveMatch(member.x,member.y,release);
+                        matched.duration=Math.Max(matched.duration,release);
+                    }
+                    foreach(var d in s.damage){
+                        matched.duration=Math.Max(matched.duration,d.time);
+                        ReserveMatch(d.x,d.y,d.time+.12f);
+                        // A partial pillar hit releases its outer segment only
+                        // after that segment has retracted into the next cell.
+                        if(d.afterHP>0&&d.afterHP<d.beforeHP&&(d.family=="crystal"||d.family=="emerald")){
+                            var owner=s.before.pieces.First(p=>p.id==d.id);
+                            int direction=owner.reverse?-1:1;
+                            int dx=owner.horizontal?direction:0,dy=owner.horizontal?0:direction;
+                            ReserveMatch(owner.x+dx*d.afterHP,owner.y+dy*d.afterHP,d.time+.24f);
+                        }
+                    }
+                    i++;Fall(matched,GravityRun(steps,ref i),matchReleased,geometry,ref authoredActive,MatchContact(s),cancelled);output.Add(matched);continue;
                 }
                 if(steps[i].kind!="power"&&!tool){
-                    var s=steps[i];var copy=new BoardStep{kind=s.kind,label=s.label,duration=s.kind=="swap"?.12f:s.kind=="gravity"?0:s.kind=="match"?(s.duration>.28f?s.duration:.16f):s.duration,before=s.before,after=s.after,powerPlan=s.powerPlan,booster=s.booster,removed=s.removed,damage=s.damage,created=s.created,collections=s.collections};
+                    var s=steps[i];var copy=new BoardStep{kind=s.kind,label=s.label,duration=s.kind=="swap"?.12f:s.kind=="gravity"?0:s.kind=="match"?(s.duration>.28f?s.duration:.16f):s.duration,before=s.before,after=s.after,powerPlan=s.powerPlan,booster=s.booster,removed=s.removed,damage=s.damage,created=s.created,collections=s.collections,floorChanges=s.floorChanges};
                     if(s.kind=="gravity")Fall(copy,GravityRun(steps,ref i),new Dictionary<long,float>(),geometry,ref authoredActive,0,cancelled);else copy.motion=s.motion;
                     if(s.kind=="match")foreach(var r in s.removed)if(r.cause=="obstacle")copy.duration=Math.Max(copy.duration,r.time+.24f);
                     output.Add(copy);continue;
                 }
                 var first=steps[i];var merged=new BoardStep{kind="powerFall",label="Power chain and refill",before=first.before,after=first.after,booster=first.booster,playbackTracks=new List<PlaybackTrack>()};
-                var released=new Dictionary<long,float>();var lastDamage=new Dictionary<int,float>();var parents=new Dictionary<int,PowerClock>();float end=0;
+                var released=new Dictionary<long,float>();var lastDamage=new Dictionary<int,float>();var coverReady=new Dictionary<int,float>();var parents=new Dictionary<int,PowerClock>();float end=0;
                 void Reserve(int x,int y,float time){long key=Key(x,y);float old;released.TryGetValue(key,out old);released[key]=Math.Max(old,time);end=Math.Max(end,time);}
                 void ReserveOwner(int id,int x,int y,float time){Reserve(x,y,time);foreach(var member in first.before.pieces)if(member.ownerId==id)Reserve(member.x,member.y,time);}
                 do{
@@ -170,12 +224,17 @@ namespace HeartOfTheRain.M46
                     var s=steps[i];PowerClock parent;bool child=s.kind=="power"&&(s.triggerOriginId!=0||s.triggerTime>0);
                     float lead=LeadIn(s,child),at=parents.TryGetValue(s.triggerOriginId,out parent)?parent.start+Local(s.triggerTime-parent.model,parent.leadIn):s.triggerTime;
                     // Shared-obstacle damage and all descendant triggers remain causal.
-                    foreach(var d in s.damage){float previous;if(lastDamage.TryGetValue(d.id,out previous))at=Math.Max(at,previous-Local(d.time,lead)+.001f);}
+                    foreach(var d in s.damage){float previous;if(lastDamage.TryGetValue(d.id,out previous))at=Math.Max(at,previous-Local(d.time,lead)+.001f);if(coverReady.TryGetValue(d.id,out previous))at=Math.Max(at,previous-Local(d.time,lead));}
                     foreach(var r in s.removed)if(r.cause=="source")parents[r.piece.id]=new PowerClock{model=s.triggerTime,start=at,leadIn=lead};
                     merged.playbackTracks.Add(new PlaybackTrack{step=s,start=at,leadIn=lead});merged.after=s.after;
                     foreach(var r in s.removed){var copy=new Removed{piece=r.piece,time=at+Local(r.time,lead),cause=r.cause};merged.removed.Add(copy);float clearance=r.cause!="obstacle"?.04f:r.piece.family=="cabinet"?.8f:.24f;ReserveOwner(r.piece.id,r.piece.x,r.piece.y,copy.time+clearance);}
-                    foreach(var d in s.damage){float time=at+Local(d.time,lead);merged.damage.Add(new Damage{x=d.x,y=d.y,id=d.id,family=d.family,beforeHP=d.beforeHP,afterHP=d.afterHP,time=time,activation=d.activation});lastDamage[d.id]=time;ReserveOwner(d.id,d.x,d.y,time+(d.family=="crystal"?.24f:.12f));}
-                    foreach(var c in s.collections){var copy=new GoalCollection{x=c.x,y=c.y,family=c.family,amount=c.amount,launch=at+Local(c.launch,lead),arrival=at+Local(c.arrival,lead),offsetX=c.offsetX,offsetY=c.offsetY};merged.collections.Add(copy);}
+                    foreach(var d in s.damage){float time=at+Local(d.time,lead);merged.damage.Add(new Damage{x=d.x,y=d.y,id=d.id,family=d.family,beforeHP=d.beforeHP,afterHP=d.afterHP,beforeCoverHP=d.beforeCoverHP,afterCoverHP=d.afterCoverHP,beforeColor=d.beforeColor,afterColor=d.afterColor,time=time,activation=d.activation});lastDamage[d.id]=time;ReserveOwner(d.id,d.x,d.y,time+(d.family=="crystal"?.24f:.12f));
+                        // Preserve this actor's crack/reveal reaction across child
+                        // powers. Other casings keep their independent clocks.
+                        if(d.beforeCoverHP>0){coverReady[d.id]=time+.8f;end=Math.Max(end,time+.8f);}
+                    }
+                    foreach(var c in s.collections){var copy=new GoalCollection{x=c.x,y=c.y,family=c.family,amount=c.amount,color=c.color,launch=at+Local(c.launch,lead),arrival=at+Local(c.arrival,lead),offsetX=c.offsetX,offsetY=c.offsetY};merged.collections.Add(copy);}
+                    if(s.floorChanges!=null)foreach(var c in s.floorChanges)merged.floorChanges.Add(new FloorCover{x=c.x,y=c.y,time=at+Local(c.time,lead)});
                     if(s.powerPlan!=null){var plan=s.powerPlan;foreach(var p in plan.powers??new ReviewPower[0])Reserve(p.x,p.y,at+Local(p.end,lead)+.025f);
                         // Orbs/seeker origins have authored bodies but no ReviewPower carrier.
                         if(plan.kind==7)Reserve(plan.originX,plan.originY,at+Local(plan.primary,lead)+8f/60);

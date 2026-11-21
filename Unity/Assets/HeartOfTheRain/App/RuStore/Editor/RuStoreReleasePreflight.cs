@@ -165,8 +165,8 @@ namespace HeartOfTheRain.App.RuStore.Editor
             errors.AddRange(CampaignDimensionBlockers());
             return errors.Distinct().ToList();
         }
-        // The approved board orientation is nine columns across and nine to
-        // eleven rows down. Check the bound assets, not an unrelated JSON copy.
+        // Check the campaign assets bound to the app, including the approved
+        // eight-column Level 45 layout.
         public static List<string> CampaignDimensionBlockers()
         {
             var errors=new List<string>();
@@ -179,7 +179,8 @@ namespace HeartOfTheRain.App.RuStore.Editor
                 try { if(text!=null)level=JsonUtility.FromJson<LevelData>(text.text); }
                 catch(Exception) { /* Invalid bound data is reported below. */ }
                 if(level==null||level.globalLevel!=i+1){errors.Add("campaign_level_binding_invalid_"+(i+1));continue;}
-                if(level.columns!=9||level.rows<9||level.rows>11)
+                bool approvedLevel45=level.globalLevel==45&&level.columns==8&&level.rows==11&&level.activeCells?.Length==83;
+                if((level.columns!=9&&!approvedLevel45)||level.rows<9||level.rows>11)
                     errors.Add("campaign_dimensions_invalid_"+(i+1));
             }
             return errors;

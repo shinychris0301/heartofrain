@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 using HeartOfTheRain.App.Home;
+using HeartOfTheRain.App.Advertising;
 using HeartOfTheRain.App.FirstStart;
 using HeartOfTheRain.App.PreLevel;
 using HeartOfTheRain.App.ServerGameplay;
@@ -13,7 +14,9 @@ namespace HeartOfTheRain.App.Profile {
         public ServerGameSession ServerSession {get;private set;}
         public bool LocalEconomyMode {get;private set;}
         public ProfileEventFeed Events {get;private set;}
+        public CampaignEventService CampaignEvents {get;private set;}
         public DailyGiftService Gifts {get;private set;}
+        public PrizeWheelService PrizeWheel {get;private set;}
         public BackendGiftSession BackendGifts {get;private set;}
         public GiftSchedule Schedule {get;private set;}
         public WellworksService Wellworks {get;private set;}
@@ -23,6 +26,15 @@ namespace HeartOfTheRain.App.Profile {
         public bool ApplyingView {get;private set;}
         public string LastError {get;private set;}
         HomePage home;PreLevelAssets assets;long displayedDay;int displayedLocale;bool refreshOnHome,startupRecovered;
+        LocalRewardedInbox rewardedInbox;
+        bool recoverRewardedAds=true;
+        internal LocalRewardedInbox RewardedInbox {
+            get {
+                if(!LocalEconomyMode)return null;
+                try { return rewardedInbox??(rewardedInbox=LocalRewardedInbox.OpenAndroid()); }
+                catch(Exception) { return null; }
+            }
+        }
         RainCupSnapshot cupSnapshot;float nextCupTick;long nextLifeDue;int displayedLives,displayedMaxLives;float nextLifeRead,lifeReadDelay=5;string walletShown;
         ServerRewardsSession serverRewards;float nextServerBadgeTick,nextServerStart,serverStartDelay=10;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -62,12 +74,20 @@ namespace HeartOfTheRain.App.Profile {
 #endif
             if(ServerSession&&!LocalEconomyMode){repository=ServerSession.Projection;ServerSession.Changed+=ApplyServerView;serverRewards=ServerRewardsSession.Select(ServerSession);}
             if(repository==null)repository=IsTransient?(IProfileRepository)new MemoryProfileRepository(PlayerProfile.New(assets.initialStock)):new FileProfileRepository(ProfileDirectory(),()=>PlayerProfile.New(assets.initialStock));
-            Service=new ProfileService(repository);if(!ServerSession||LocalEconomyMode)Events=new ProfileEventFeed(Service);
+            Service=new ProfileService(repository,()=>Now());
+            if(!IsTransient&&(!ServerSession||LocalEconomyMode))PrizeWheel=new PrizeWheelService(Service,()=>Now());
+            CampaignEvents=new CampaignEventService(Service,!ServerSession||LocalEconomyMode);
+            if(!ServerSession||LocalEconomyMode)Events=new ProfileEventFeed(Service);
             else{ConfigureServices(Service.Read());Apply(Service.Read());}
             Refresh();
             var page=home.GetComponent<DailyGiftPage>();if(!page)page=home.gameObject.AddComponent<DailyGiftPage>();page.Configure(home,assets,this);
             var works=home.GetComponent<WellworksPage>();if(!works)works=home.gameObject.AddComponent<WellworksPage>();works.Configure(home,assets,this);
             var cup=home.GetComponent<RainCupPage>();if(!cup)cup=home.gameObject.AddComponent<RainCupPage>();cup.Configure(home,assets,this);
+            if(PrizeWheel!=null){
+                var wheel=home.GetComponent<PrizeWheelPage>();
+                if(!wheel)wheel=home.gameObject.AddComponent<PrizeWheelPage>();
+                wheel.Configure(home,assets,this);
+            }
             var receipts=home.GetComponent<RewardReceiptPresenter>();if(!receipts)receipts=home.gameObject.AddComponent<RewardReceiptPresenter>();receipts.Configure(home,this,assets);
         }
         PlayerProfile CreateDirectProfile(){
@@ -125,10 +145,21 @@ namespace HeartOfTheRain.App.Profile {
                 try{var current=Service.Read();if(home.LifeFeedback)home.LifeFeedback.View.Seed(current);ConfigureServices(current);Apply(current);Ready=true;LastError="";return true;}
                 catch(Exception){Ready=false;LastError="Server progress is unavailable. Please try again.";return false;}
             }
-            try{var player=Service.Read();if(home.LifeFeedback)home.LifeFeedback.View.Seed(player);ConfigureServices(player);if(!startupRecovered){Service.RecoverInterrupted();startupRecovered=true;}Service.RegenerateLives(Now());player=Service.Read();Apply(player);Ready=true;LastError="";return true;}catch(Exception){Ready=false;if(home.LifeFeedback)home.LifeFeedback.Unavailable();LastError="Your saved game could not be loaded. Please try again.";return false;}
+            try{var player=Service.Read();if(home.LifeFeedback)home.LifeFeedback.View.Seed(player);ConfigureServices(player);if(!startupRecovered){Service.RecoverInterrupted();startupRecovered=true;}RecoverRewardedCoins(player.playerId);Service.RegenerateLives(Now());player=Service.Read();Apply(player);Ready=true;LastError="";return true;}catch(Exception){Ready=false;if(home.LifeFeedback)home.LifeFeedback.Unavailable();LastError="Your saved game could not be loaded. Please try again.";return false;}
+        }
+        void RecoverRewardedCoins(string owner){
+            if(!recoverRewardedAds||RewardedInbox==null)return;
+            // A receipt stays available for the next profile refresh if a
+            // temporary write failure prevents the grant or acknowledgement.
+            try{rewardedInbox.RecoverCoins(Service,owner,DateTimeOffset.UtcNow);recoverRewardedAds=false;}
+            catch(IOException){}
+            catch(UnauthorizedAccessException){}
+            catch(ProfileConflictException){}
         }
         void Apply(PlayerProfile p){
-            var state=home.State;state.walletUnavailable=ServerSession&&!ServerSession.Ready&&!LocalEconomyMode;state.currentLevel=p.currentLevel;state.coins=p.coins;state.stars=p.stars;state.lives=p.lives;state.maxLives=p.maxLives;state.chapterNumber=1;state.completedLevelsInChapter=p.completed;
+            var state=home.State;state.walletUnavailable=ServerSession&&!ServerSession.Ready&&!LocalEconomyMode;state.currentLevel=HeartOfTheRain.App.PreLevel.CampaignFrontier.DisplayLevel(p.completed,p.currentLevel,50);state.coins=p.coins;state.stars=p.stars;state.lives=p.lives;state.maxLives=p.maxLives;state.chapterNumber=1;state.completedLevelsInChapter=p.completed;
+            state.prizeWheelVisible=PrizeWheel!=null;
+            state.prizeWheelStatus=PrizeWheel!=null&&PrizeWheel.View(p).IsFree?"Ready":"Prizes";
             if(nextLifeDue!=p.livesRefillDueUnix){nextLifeRead=0;lifeReadDelay=5;}nextLifeDue=p.livesRefillDueUnix;displayedLives=p.lives;displayedMaxLives=p.maxLives;
             if(ServerSession&&!LocalEconomyMode){serverRewards.ObserveHomeScope(p.completed,Now()/86400);cupSnapshot=null;state.dailyStatus=serverRewards.HomeDailyBadge;state.wellworksStatus=serverRewards.HomeWellworksBadge;state.cupStatus=serverRewards.HomeCupBadge;}
             else{state.dailyStatus=Gifts==null?"Unavailable":Badge();state.wellworksStatus=Wellworks==null?"Unavailable":Wellworks.Badge(p);try{cupSnapshot=Cup.View();state.cupStatus=RainCupModel.Badge(cupSnapshot,Cup.Remaining(cupSnapshot));}catch(Exception){cupSnapshot=null;state.cupStatus="Unavailable";}}ApplyingView=true;try{home.ApplyState(state);}finally{ApplyingView=false;}
@@ -143,7 +174,7 @@ namespace HeartOfTheRain.App.Profile {
             if(Service==null)return;string shown=ServerSession?ServerSession.WalletDisplaySignature:null;
             if(shown!=null&&shown==walletShown&&Ready)return;walletShown=shown;Refresh();
         }
-        void OnApplicationFocus(bool focused){if(focused){refreshOnHome=true;if(nextServerStart>0)nextServerStart=Time.unscaledTime;}}
+        void OnApplicationFocus(bool focused){if(focused){refreshOnHome=true;recoverRewardedAds=true;if(nextServerStart>0)nextServerStart=Time.unscaledTime;}}
         void ApplyServerRewardBadges(){var state=home.State;PatchServerBadge("daily",serverRewards.HomeDailyBadge,ref state.dailyStatus);PatchServerBadge("wellworks",serverRewards.HomeWellworksBadge,ref state.wellworksStatus);PatchServerBadge("cup",serverRewards.HomeCupBadge,ref state.cupStatus);}
         void PatchServerBadge(string id,string value,ref string current){if(current==value)return;current=value;home.UpdateLabel(id+"-status",value);home.UpdateLabel("drawer-"+id+"-status",value);}
         // A failed start has nothing else to wake it: the failure report arrives while its own

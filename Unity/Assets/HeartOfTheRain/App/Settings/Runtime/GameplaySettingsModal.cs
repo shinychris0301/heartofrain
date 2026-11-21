@@ -1,102 +1,163 @@
 using System;
-using System.Collections.Generic;
+using HeartOfTheRain.App.Home;
+using HeartOfTheRain.App.Localization;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.EventSystems;
-using HeartOfTheRain.App.Home;
-using HeartOfTheRain.App.PreLevel;
+
 namespace HeartOfTheRain.App.Settings
 {
-    public sealed class GameplaySettingsModal:MonoBehaviour
+    public sealed class GameplaySettingsModal : MonoBehaviour
     {
-        public GameplaySettingsAssets assets;public HomePage home;public Action<string> Requested;
-        Canvas canvas;CanvasScaler scaler;RectTransform safe,content;ScrollRect scroll;CanvasGroup fade;
-        GameSettingsState data;Vector2Int lastSize;Rect lastSafe;float lastScale,opened;Vector2 panelOrigin;
-        readonly Dictionary<string,RectTransform> nodes=new Dictionary<string,RectTransform>();
-        public bool IsVisible {get{return canvas&&canvas.gameObject.activeSelf;}}
+        public GameplaySettingsAssets assets;
+        public Button gear;
+        public Action<string> Requested;
+
+        Canvas canvas;
+        Button music, sound, exit, resume;
+        GameObject musicSlash, soundSlash;
+        Rect lastGear, lastSafe;
+
+        public bool IsVisible => canvas && canvas.gameObject.activeSelf;
+
         public void Show(GameSettingsState state)
         {
-            data=state;
-            if(!canvas)
-            {
-                var root=Rect("Gameplay Settings Canvas",transform);canvas=root.gameObject.AddComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=220;
+            if (!canvas) Build();
+            canvas.gameObject.SetActive(true);
+            RefreshToggle(music, musicSlash, "Music", state.Music);
+            RefreshToggle(sound, soundSlash, "Sound", state.Sound);
+            Reflow(true);
+        }
+
+        public void Hide()
+        {
+            if (canvas) canvas.gameObject.SetActive(false);
+        }
+
+        void Build()
+        {
+            var root = Node("Gameplay Settings Canvas", transform);
+            canvas = root.gameObject.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 220;
 #if UNITY_2022_3_OR_NEWER
-                canvas.vertexColorAlwaysGammaSpace=true;
+            canvas.vertexColorAlwaysGammaSpace = true;
 #endif
-                scaler=root.gameObject.AddComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ConstantPixelSize;
-                root.gameObject.AddComponent<GraphicRaycaster>();fade=root.gameObject.AddComponent<CanvasGroup>();
-                var dim=Rect("Modal shade",root);dim.anchorMin=Vector2.zero;dim.anchorMax=Vector2.one;dim.sizeDelta=Vector2.zero;
-                var shade=dim.gameObject.AddComponent<Image>();shade.color=new Color(.02f,.04f,.08f,.74f);shade.raycastTarget=true;
-                safe=Rect("Safe area",root);safe.gameObject.AddComponent<RectMask2D>();scroll=safe.gameObject.AddComponent<ScrollRect>();scroll.viewport=safe;scroll.movementType=ScrollRect.MovementType.Clamped;
-                content=Rect("Modal content",safe);scroll.content=content;
-            }
-            bool wasVisible=canvas.gameObject.activeSelf&&opened>0;canvas.gameObject.SetActive(true);if(!wasVisible)opened=Time.unscaledTime;
-            Reflow();
+            root.gameObject.AddComponent<GraphicRaycaster>();
+            var dim = Node("Settings shade", root);
+            dim.anchorMin = Vector2.zero;
+            dim.anchorMax = Vector2.one;
+            dim.offsetMin = dim.offsetMax = Vector2.zero;
+            var shade = dim.gameObject.AddComponent<Image>();
+            shade.color = new Color(0f, 0f, 0f, .62f);
+            shade.raycastTarget = true;
+
+            var disc = assets.Find("ToggleOn");
+            music = Control(root, "music", "toggle:music", disc);
+            sound = Control(root, "sound", "toggle:sound", disc);
+            exit = Control(root, "exit", "exit", disc, assets.exitButtonMaterial);
+            exit.GetComponent<HomeControlLabel>().label = GameLocale.T("Exit");
+            SpriteIcon(music.transform, "Music icon", assets.Find("MusicGlyph"), .55f);
+            SpriteIcon(sound.transform, "Sound icon", assets.Find("SoundGlyph"), .55f);
+            var slash = assets.Find("OffSlash");
+            musicSlash = SpriteIcon(music.transform, "Music off", slash, .60f).gameObject;
+            soundSlash = SpriteIcon(sound.transform, "Sound off", slash, .60f).gameObject;
+            var exitIcon = Node("Exit icon", exit.transform).gameObject.AddComponent<GameplayExitGlyph>();
+            exitIcon.raycastTarget = false;
+            CenterIcon(exitIcon.rectTransform, .56f);
+
+            // Put a matching gear above the shade so this same location can close the flyout.
+            var originalFace = gear.image;
+            resume = Control(root, "resume", "resume", originalFace.sprite, originalFace.material);
+            resume.image.color = originalFace.color;
+            resume.GetComponent<HomeControlLabel>().label = GameLocale.T("Settings") + " (" + GameLocale.T("Close") + ")";
+            var originalIcon = gear.transform.Find("Icon_Settings").GetComponent<Image>();
+            SpriteIcon(resume.transform, "Settings icon", originalIcon.sprite, .51f).color = originalIcon.color;
         }
-        public void Hide(){if(canvas)canvas.gameObject.SetActive(false);opened=0;}
-        void Update()
+
+        Button Control(Transform parent, string name, string action, Sprite sprite, Material material = null)
         {
-            if(!IsVisible)return;
-            if(lastSize.x!=Screen.width||lastSize.y!=Screen.height||lastSafe!=Screen.safeArea||Mathf.Abs(lastScale-home.CurrentUIScale)>.01f)Reflow();
-            float progress=home.State.reduceMotion?1:Mathf.Clamp01((Time.unscaledTime-opened)/.22f);
-            fade.alpha=Mathf.Min(1,progress*1.5f);
-            RectTransform panel;if(nodes.TryGetValue("panel",out panel))panel.anchoredPosition=panelOrigin+new Vector2(0,-8*Mathf.Pow(1-progress,3));
+            var node = Node(name, parent);
+            var image = node.gameObject.AddComponent<Image>();
+            image.sprite = sprite;
+            image.material = material;
+            image.preserveAspect = true;
+            var button = node.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(() => Requested?.Invoke(action));
+            var label = node.gameObject.AddComponent<HomeControlLabel>();
+            label.action = action;
+            return button;
+        }
+
+        void RefreshToggle(Button button, GameObject slash, string label, bool enabled)
+        {
+            button.image.sprite = assets.Find(enabled ? "ToggleOn" : "ToggleOff");
+            slash.SetActive(!enabled);
+            button.GetComponent<HomeControlLabel>().label =
+                GameLocale.T(label) + " (" + GameLocale.T(enabled ? "On" : "Off") + ")";
+        }
+
+        void LateUpdate()
+        {
+            if (!IsVisible) return;
+            Reflow(false);
 #if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
-            bool back=UnityEngine.InputSystem.Keyboard.current!=null&&UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame;
+            bool back = UnityEngine.InputSystem.Keyboard.current != null &&
+                UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame;
 #else
-            bool back=Input.GetKeyDown(KeyCode.Escape);
+            bool back = Input.GetKeyDown(KeyCode.Escape);
 #endif
-            if(back)Requested?.Invoke("resume");
+            if (back) Requested?.Invoke("resume");
         }
-        void Reflow()
+
+        void Reflow(bool force)
         {
-            foreach(Transform t in content){t.gameObject.SetActive(false);Destroy(t.gameObject);}nodes.Clear();
-            float scale=home.CurrentUIScale;scaler.scaleFactor=scale;canvas.scaleFactor=scale;
-            var r=Screen.safeArea;if(r.width<=0||r.height<=0)r=new Rect(0,0,Screen.width,Screen.height);
-            float w=r.width/scale,h=r.height/scale;Place(safe,r.x/scale,(Screen.height-r.yMax)/scale,w,h);
-            var frame=GameplaySettingsLayout.Build(w,h,data);Place(content,0,0,frame.width,frame.height);
-            scroll.horizontal=frame.width>w+.1f;scroll.vertical=frame.height>h+.1f;scroll.enabled=scroll.horizontal||scroll.vertical;
-            scroll.horizontalNormalizedPosition=0;scroll.verticalNormalizedPosition=1;
-            foreach(var e in frame.elements)
-            {
-                var parent=string.IsNullOrEmpty(e.parent)?content:nodes[e.parent];var rt=Rect(e.id,parent);Place(rt,e.x,e.y,e.width,e.height);nodes.Add(e.id,rt);
-                if(e.kind=="group")
-                {
-                    if(string.IsNullOrEmpty(e.action))continue;
-                    var hit=rt.gameObject.AddComponent<Image>();hit.color=Color.clear;
-                    var b=rt.gameObject.AddComponent<Button>();b.targetGraphic=hit;b.transition=Selectable.Transition.None;b.interactable=true;
-                    string action=e.action;b.onClick.AddListener(()=>Requested?.Invoke(action));
-                    var a=rt.gameObject.AddComponent<HomeControlLabel>();a.action=action;a.label=e.label;
-                }
-                else if(e.kind=="text")
-                {
-                    var t=rt.gameObject.AddComponent<Text>();t.font=assets.approvedUI.home.boldFont;t.text=e.text;t.color=ColorOf(e.color);t.fontSize=e.fontSize;
-                    t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;t.supportRichText=false;t.horizontalOverflow=HorizontalWrapMode.Overflow;t.verticalOverflow=VerticalWrapMode.Truncate;
-                    LabelFit.Apply(t,e.width,e.height);
-                    if(e.shadow){var shadow=rt.gameObject.AddComponent<Shadow>();shadow.effectColor=new Color(0,.025f,.06f,.9f);shadow.effectDistance=new Vector2(0,-1);}
-                }
-                else
-                {
-                    var im=rt.gameObject.AddComponent<Image>();im.sprite=assets.Find(e.asset);im.color=ColorOf(e.color);im.raycastTarget=false;
-                    im.type=e.sliced?Image.Type.Sliced:Image.Type.Simple;im.preserveAspect=e.preserveAspect;SpriteFit.Center(im);im.pixelsPerUnitMultiplier=e.sliced?4:1;
-                }
-            }
-            // Art and labels deliberately stay siblings so they can share exported geometry.
-            HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyNamed(nodes,"title");
-            HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyActionLabels(nodes);
-            HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyNamedSoftAction(nodes,"exit-text","resume-text");
-            foreach(var e in frame.elements)if(!string.IsNullOrEmpty(e.action))
-            {
-                var visuals=new List<Graphic>();
-                foreach(var pair in nodes)if(pair.Key.StartsWith(e.id+"-",StringComparison.Ordinal))
-                {var graphic=pair.Value.GetComponent<Graphic>();if(graphic)visuals.Add(graphic);}
-                nodes[e.id].gameObject.AddComponent<PreLevelButtonFeedback>().Configure(visuals.ToArray(),home.State.reduceMotion);
-            }
-            panelOrigin=nodes["panel"].anchoredPosition;
-            lastSize=new Vector2Int(Screen.width,Screen.height);lastSafe=Screen.safeArea;lastScale=scale;
+            var anchor = (RectTransform)gear.transform;
+            var min = RectTransformUtility.WorldToScreenPoint(null, anchor.TransformPoint(anchor.rect.min));
+            var max = RectTransformUtility.WorldToScreenPoint(null, anchor.TransformPoint(anchor.rect.max));
+            var gearRect = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+            var safe = Screen.safeArea;
+            if (safe.width <= 0 || safe.height <= 0) safe = new Rect(0, 0, Screen.width, Screen.height);
+            if (!force && gearRect == lastGear && safe == lastSafe) return;
+            lastGear = gearRect;
+            lastSafe = safe;
+            Place(resume, gearRect);
+            Place(music, GameplaySettingsLayout.AboveGear(gearRect, safe, 0));
+            Place(sound, GameplaySettingsLayout.AboveGear(gearRect, safe, 1));
+            Place(exit, GameplaySettingsLayout.AboveGear(gearRect, safe, 2));
         }
-        static Color ColorOf(string value){Color c;return ColorUtility.TryParseHtmlString(value,out c)?c:Color.white;}
-        static RectTransform Rect(string name,Transform parent){var g=new GameObject(name,typeof(RectTransform));g.transform.SetParent(parent,false);return (RectTransform)g.transform;}
-        static void Place(RectTransform r,float x,float y,float w,float h){r.anchorMin=r.anchorMax=r.pivot=new Vector2(0,1);r.anchoredPosition=new Vector2(x,-y);r.sizeDelta=new Vector2(w,h);}
+
+        static void Place(Button button, Rect area)
+        {
+            var rect = (RectTransform)button.transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.zero;
+            rect.anchoredPosition = area.position;
+            rect.sizeDelta = area.size;
+        }
+
+        static Image SpriteIcon(Transform parent, string name, Sprite sprite, float size)
+        {
+            var node = Node(name, parent);
+            var image = node.gameObject.AddComponent<Image>();
+            image.sprite = sprite;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            CenterIcon(node, size);
+            return image;
+        }
+
+        static void CenterIcon(RectTransform node, float size)
+        {
+            node.anchorMin = Vector2.one * ((1f - size) * .5f);
+            node.anchorMax = Vector2.one * ((1f + size) * .5f);
+            node.offsetMin = node.offsetMax = Vector2.zero;
+        }
+
+        static RectTransform Node(string name, Transform parent)
+        {
+            var node = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+            node.SetParent(parent, false);
+            return node;
+        }
     }
 }

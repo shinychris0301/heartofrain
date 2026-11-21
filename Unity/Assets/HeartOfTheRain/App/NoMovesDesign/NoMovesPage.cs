@@ -9,9 +9,16 @@ using HeartOfTheRain.App.Profile;
 using HeartOfTheRain.App.Shop;
 using HeartOfTheRain.App.Localization;
 using HeartOfTheRain.App.ShopCheckout86;
+using HeartOfTheRain.NoMovesUI;
 namespace HeartOfTheRain.App.NoMoves {
     public sealed partial class NoMovesPage:MonoBehaviour {
         public HomePage home;public NoMovesAssets art;public Action<string> Requested;public string Status="";
+        public bool RewardedContinueAvailable { get; set; }
+        public string RewardedContinueStatus { get; set; }
+        bool displayedRewarded;
+        string displayedRewardedStatus;
+        bool ShowRewarded => Screen=="offer"&&RewardedContinueAvailable;
+        string AdStatusText => string.IsNullOrEmpty(RewardedContinueStatus)?"":NoMovesText.T(RewardedContinueStatus);
         public string Screen {get;private set;}public bool Visible=>(canvas&&canvas.gameObject.activeSelf)||(r3&&r3.gameObject.activeSelf);
         public readonly Dictionary<string,RectTransform> Nodes=new Dictionary<string,RectTransform>();
         Canvas canvas;CanvasScaler scaler;RectTransform safe,body;ContinueOffer quote;int coins,locale,generation;bool busy;Vector2Int size;Rect safeRect;
@@ -31,7 +38,7 @@ namespace HeartOfTheRain.App.NoMoves {
             if(name=="Continue title")return "continue-title";
             if(name=="End title")return "end-title";
             if(name=="Shop title")return "shop-title";
-            if(name=="Offer description"||name=="Shop availability"||name=="Purchase reconciliation"||name=="Continue status"||name=="Waiting title")return "status";
+            if(name=="Offer description"||name=="Shop availability"||name=="Purchase reconciliation"||name=="Continue status"||name=="Waiting title"||name=="Ad continue status")return "status";
             if(name=="Life loss warning")return "warning";
             return "action";
         }
@@ -55,10 +62,13 @@ namespace HeartOfTheRain.App.NoMoves {
         }
         public void Hide(){noticePending=false;nextScreen=null;if(noticeTimer!=null){StopCoroutine(noticeTimer);noticeTimer=null;}if(canvas)canvas.gameObject.SetActive(false);if(r3)r3.gameObject.SetActive(false);}
         void OnApplicationPause(bool paused){applicationPaused=paused;}
-        public void SetBusy(bool value){busy=value;if(noticePending)nextBusy=value;if(r3&&r3.gameObject.activeSelf){r3.SetTransactionPending(value);return;}if(Visible)foreach(var b in canvas.GetComponentsInChildren<Button>())b.interactable=!value&&b.name!="Unavailable store purchase"&&(Screen!="unknown"||b.name=="Play on");CheckoutButtons86();}
+        public void SetBusy(bool value){busy=value;if(noticePending)nextBusy=value;
+            if(Visible&&Screen=="offer"&&(displayedRewarded!=ShowRewarded||displayedRewardedStatus!=RewardedContinueStatus)){Layout();return;}
+            if(r3&&r3.gameObject.activeSelf){r3.SetTransactionPending(value);return;}if(Visible)foreach(var b in canvas.GetComponentsInChildren<Button>())b.interactable=!value&&b.name!="Unavailable store purchase"&&(Screen!="unknown"||b.name=="Play on");CheckoutButtons86();}
         void Build(){if(canvas)return;var root=R("No Moves Canvas",transform);canvas=root.gameObject.AddComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=200;scaler=root.gameObject.AddComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ConstantPixelSize;root.gameObject.AddComponent<GraphicRaycaster>();
             var shield=R("No Moves shield",root);shield.anchorMin=Vector2.zero;shield.anchorMax=Vector2.one;shield.offsetMin=shield.offsetMax=Vector2.zero;shield.gameObject.AddComponent<Image>().color=new Color(.008f,.039f,.094f,.74f);safe=R("No Moves safe area",root);}
         void Layout(){
+            displayedRewarded=ShowRewarded;displayedRewardedStatus=RewardedContinueStatus;
             generation++;if(UseR3){RenderR3();return;}if(r3)r3.gameObject.SetActive(false);canvas.gameObject.SetActive(true);
             foreach(Transform child in safe){child.gameObject.SetActive(false);Destroy(child.gameObject);}Nodes.Clear();
             var sr=UnityEngine.Screen.safeArea;if(sr.width<=0||sr.height<=0)sr=new Rect(0,0,UnityEngine.Screen.width,UnityEngine.Screen.height);
@@ -76,16 +86,39 @@ namespace HeartOfTheRain.App.NoMoves {
             }else if(Screen=="shop")BuildShop(w,h,pw);
             else if(Screen=="confirm")BuildConfirm(w,h,pw);
             else{
-                float hero=compact?153:196,ph=60+hero+79,total=ph+54,top=Mathf.Max(38,(h-total)/2);Place(body,(w-pw)/2,top,pw,total);
+                string adStatus=Screen=="offer"?AdStatusText:"";
+                float hero=compact?153:196,basePanelHeight=60+hero+79;
+                const float buttonHeight=NoMovesOverlayView.ContinueButtonHeight;
+                float ph=basePanelHeight+(ShowRewarded?buttonHeight+NoMovesOverlayView.RewardedButtonGap:0)
+                    +(!string.IsNullOrEmpty(adStatus)?NoMovesOverlayView.RewardedStatusHeight:0);
+                float total=ph+54,top=Mathf.Max(38,(h-total)/2);Place(body,(w-pw)/2,top,pw,total);
                 Wallet(body,pw,0);var panel=R("Continue panel",body);Place(panel,0,54,pw,ph);Picture(panel,"Continue band",art?art.band:null,0,0,pw,ph,true);
                 Label(panel,"Continue title",NoMovesText.T("continue"),24,4,pw-48,52,30,true,new Color32(255,247,225,255));Close(panel,pw);
                 float left=pw*.46f;Picture(panel,"Dariya",art?art.hero:null,8,60,left-8,hero,false,true);
                 float bw=compact?78:99,bh=compact?88:112,ox=left+(pw-left-bw)/2;Picture(panel,"Offer halo",art?art.halo:null,left,60,pw-left,hero,false,true);Picture(panel,"Moves badge",art?art.badge:null,ox,64,bw,bh,false,true);
-                string moves=quote==null?"\u2014":"+"+quote.moves;Label(panel,"Extra move count",moves,ox,64,bw,bh,compact?36:44,true,Color.white);
-                Label(panel,"Offer description",Screen=="error"?NoMovesText.T("offerError"):Screen=="loading"?NoMovesText.T("loadingOffer"):quote==null?NoMovesText.T("unavailable"):NoMovesText.T("addMoves").Replace("{n}",quote.moves.ToString()),left+4,64+bh,pw-left-8,Mathf.Max(35,hero-bh-8),compact?16:19,false,new Color32(30,54,74,255));
+                int extraMoves=quote!=null?quote.moves:ShowRewarded?5:0;
+                string moves=extraMoves==0?"\u2014":"+"+extraMoves;Label(panel,"Extra move count",moves,ox,64,bw,bh,compact?36:44,true,Color.white);
+                Label(panel,"Offer description",Screen=="error"?NoMovesText.T("offerError"):Screen=="loading"?NoMovesText.T("loadingOffer"):extraMoves==0?NoMovesText.T("unavailable"):NoMovesText.T("addMoves").Replace("{n}",extraMoves.ToString()),left+4,64+bh,pw-left-8,Mathf.Max(35,hero-bh-8),compact?16:19,false,new Color32(30,54,74,255));
                 string key=Screen=="error"?"retry":Screen=="loading"?"loadingOffer":Screen=="unknown"?"check":quote==null?"end":"play";string action=Screen=="error"?"retryQuote":Screen=="unknown"?"check":quote==null?"back":"play";
-                var play=Button(panel,"Play on",action,(key=="retry"?GameLocale.T("Try again"):NoMovesText.T(key)),18,ph-69,pw-36,57,art?art.primary:null,24);if(quote!=null&&Screen!="unknown"){float actionWidth=pw-36;Place(play.transform.Find("Play on label").GetComponent<RectTransform>(),5,0,actionWidth*.61f,57);Picture(play.transform,"Price coin",art?art.coin:null,actionWidth*.65f,17,22,22,false,true);Label(play.transform,"Move price",quote.cost.ToString(),actionWidth*.73f,0,actionWidth*.24f,57,22,true,Color.white);}
-                if(Screen=="unknown")Label(body,"Purchase reconciliation",NoMovesText.T("checking"),4,total+8,pw-8,62,14,false,Color.white);
+                const float buttonInset=18f;
+                float actionWidth=pw-2*buttonInset;
+                var play=Button(panel,"Play on",action,(key=="retry"?GameLocale.T("Try again"):NoMovesText.T(key)),buttonInset,basePanelHeight-69,actionWidth,buttonHeight,art?art.primary:null,24);
+                if(quote!=null&&Screen!="unknown"){Place(play.transform.Find("Play on label").GetComponent<RectTransform>(),5,0,actionWidth*.61f,buttonHeight);Picture(play.transform,"Price coin",art?art.coin:null,actionWidth*.65f,17,22,22,false,true);Label(play.transform,"Move price",quote.cost.ToString(),actionWidth*.73f,0,actionWidth*.24f,buttonHeight,22,true,Color.white);}
+                float adY=basePanelHeight-12;
+                if(ShowRewarded){
+                    adY+=NoMovesOverlayView.RewardedButtonGap;
+                    var watch=Button(panel,"Watch ad","watchAd",NoMovesText.T("watchAd"),buttonInset,adY,actionWidth,buttonHeight,art?art.primary:null,17);
+                    if(watch.image&&watch.image.sprite){
+                        BlueSwatch395.ApplyGreenFaceToBlue(watch.image);
+                        watch.image.pixelsPerUnitMultiplier=play.image.pixelsPerUnitMultiplier;
+                    }
+                    var label=watch.transform.Find("Watch ad label").GetComponent<Text>();
+                    NoMovesOverlayView.LayoutRewardedContents(label,VideoPlayGlyph.AddTo(watch.transform,label.color),actionWidth);
+                    adY+=buttonHeight;
+                }
+                if(!string.IsNullOrEmpty(adStatus))
+                    Label(panel,"Ad continue status",adStatus,24,adY+2,pw-48,NoMovesOverlayView.RewardedStatusHeight,14,false,new Color32(24,59,98,255));
+                if(Screen=="unknown")Label(body,"Purchase reconciliation",string.IsNullOrEmpty(AdStatusText)?NoMovesText.T("checking"):AdStatusText,4,total+8,pw-8,62,14,false,Color.white);
                 if(!string.IsNullOrEmpty(Status))Label(body,"Continue status",Status,4,total+6,pw-8,50,13,false,Color.white);
             }
             SetBusy(busy);Canvas.ForceUpdateCanvases();size=new Vector2Int(UnityEngine.Screen.width,UnityEngine.Screen.height);safeRect=UnityEngine.Screen.safeArea;locale=GameLocale.Revision;
@@ -137,7 +170,7 @@ namespace HeartOfTheRain.App.NoMoves {
                     float density=sprite==art.primary?Mathf.Max(300f/35,(sprite.border.y+sprite.border.w)/Mathf.Max(1,h)):4;
                     graphic.pixelsPerUnitMultiplier=density*canvas.referencePixelsPerUnit/sprite.pixelsPerUnit;
                 }
-                button.targetGraphic=graphic;button.colors=new ColorBlock{normalColor=Color.white,highlightedColor=new Color(1,1,.94f),pressedColor=new Color(.85f,.9f,1),selectedColor=Color.white,disabledColor=new Color(.65f,.65f,.65f),colorMultiplier=1,fadeDuration=.1f};}if(!string.IsNullOrEmpty(text)){var label=Label(r,name+" label",text,5,0,w-10,h,font,true,art&&sprite==art.secondary?new Color32(27,47,66,255):Color.white);if(name=="Play on"||name=="Keep attempt"||name=="End attempt")HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplySoftAction(label);else HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyModal(label);}return button;}
+                button.targetGraphic=graphic;button.colors=new ColorBlock{normalColor=Color.white,highlightedColor=new Color(1,1,.94f),pressedColor=new Color(.85f,.9f,1),selectedColor=Color.white,disabledColor=new Color(.65f,.65f,.65f),colorMultiplier=1,fadeDuration=.1f};}if(!string.IsNullOrEmpty(text)){var label=Label(r,name+" label",text,5,0,w-10,h,font,true,art&&sprite==art.secondary?new Color32(27,47,66,255):Color.white);if(name=="Play on"||name=="Keep attempt"||name=="End attempt"||name=="Watch ad")HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplySoftAction(label);else HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyModal(label);}return button;}
         Text Label(Transform parent,string name,string text,float x,float y,float w,float h,int size,bool title,Color color){var r=R(name,parent);Place(r,x,y,w,h);var t=r.gameObject.AddComponent<Text>();t.font=FontFor(TextRole(name),text,title?Title:Regular);t.text=text;t.fontSize=size;t.color=color;t.raycastTarget=false;t.supportRichText=false;t.alignment=TextAnchor.MiddleCenter;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Truncate;t.resizeTextForBestFit=true;t.resizeTextMinSize=Mathf.Max(11,size-5);t.resizeTextMaxSize=size;if(name=="Notice title"||name=="Continue title"||name=="End title"||name=="Shop title")HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyModal(t);return t;}
         Image Picture(Transform parent,string name,Sprite sprite,float x,float y,float w,float h,bool sliced=false,bool aspect=false,float multiplier=1){var r=R(name,parent);Place(r,x,y,w,h);var im=r.gameObject.AddComponent<Image>();im.sprite=sprite;im.color=sprite?Color.white:Color.clear;im.raycastTarget=false;im.preserveAspect=aspect;im.type=sliced&&sprite&&sprite.border!=Vector4.zero?Image.Type.Sliced:Image.Type.Simple;im.pixelsPerUnitMultiplier=multiplier;return im;}
         RectTransform R(string name,Transform parent){var r=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();r.SetParent(parent,false);r.anchorMin=r.anchorMax=r.pivot=new Vector2(0,1);Nodes[name]=r;return r;}

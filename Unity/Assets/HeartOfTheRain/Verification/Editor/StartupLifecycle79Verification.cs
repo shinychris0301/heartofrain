@@ -16,15 +16,16 @@ namespace HeartOfTheRain.Verification {
     [InitializeOnLoad] public static class StartupLifecycle79Verification {
         const string Key="HOTR.StartupLifecycle79.Native";
         const string ControlledFault="Controlled startup79 lifecycle failure";
+        const string MissingCamera="missing_camera_witness";
         static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
-        static readonly string[] Cases={"pure_swap_hold_rapid_input","reload_discards_stale","disable_resume","pause_worker_install","fault_out_of_moves","fault_won"};
+        static readonly string[] Cases={"pure_swap_hold_rapid_input","reload_discards_stale","disable_resume","pause_worker_install","fault_out_of_moves","fault_won",MissingCamera};
         [Serializable] public sealed class Row {
             public string name,rawHash,expectedQueueHash,installedQueueHash,expectedFinalHash,finalHash,expectedCheckpointHash,checkpointHash,settledStatus;
             public int playerRecords,modelAccepted,settled,authorizations,toolSpends,cameraEvents,expectedFaultLogs;public bool exactQueue,modelPreserved,staleDiscarded,resumed,paused;
             public GameplayScreen.StartupTrace79 trace;public List<string> captures=new List<string>();
         }
         [Serializable] public sealed class Report {
-            public string status,utc,unity,scope="Native Editor Play Mode with actual GameplayScreen, model, worker and camera.Render/onPostRender. Worker-only controlled gates verify a rendered pure swap before build, tail holding/input exclusion, exact queue/final state, reload discard, disable/resume, pause and terminal faults. Won uses an explicit goal-free level fixture; no HomeLevelFlow, real profile, receipt, Android, performance or physical-device claim.";
+            public string status,utc,unity,scope="Native Editor Play Mode with actual GameplayScreen, model, worker and camera.Render/onPostRender. Worker-only controlled gates verify a rendered pure swap before build, tail holding/input exclusion, exact queue/final state, reload discard, disable/resume, pause and terminal faults. The missing-camera case disables the board camera and checks fallback settlement. Won uses an explicit goal-free level fixture; no HomeLevelFlow, real profile, receipt, Android, performance or physical-device claim.";
             public int checks;public List<Row> rows=new List<Row>();public List<string> checksPassed=new List<string>();public List<string> errors=new List<string>();
         }
         sealed class WorkGate {
@@ -61,7 +62,7 @@ namespace HeartOfTheRain.Verification {
         static LevelData Data(string name){
             var value=JsonUtility.FromJson<LevelData>(assets.boards.levels[3].text);
             if(name=="fault_out_of_moves")value.movesProposal=1;
-            if(name=="fault_won"){value.obstacles=Array.Empty<ObstacleCell>();value.goals=Array.Empty<Goal>();}
+            if(name=="fault_won"){value.obstacles=Array.Empty<ObstacleCell>();value.goals=Array.Empty<Goal>();value.coveredFloorCells=Array.Empty<Cell>();}
             return value;
         }
         static void ResetCounters(){playerRecords=modelAccepted=settled=authorizations=toolSpends=cameraEvents=expectedFaultLogs=0;acceptedTurn=null;settledStatus=null;installedChecked=false;oldJob=null;}
@@ -91,6 +92,7 @@ namespace HeartOfTheRain.Verification {
             Check(Field<List<BoardStep>>("queue").Count==1&&!Field<PlaybackPreparationJob79>("startupJob79").Started&&Volatile.Read(ref gate.entered)==0,"Worker is not started by command acceptance");
             Invoke("Render");Check(game.VerificationStartup.headSubmittedFrame==Time.frameCount&&!Field<PlaybackPreparationJob79>("startupJob79").Started,"Submitting the pose alone cannot start managed work");
             WrongCamera();Check(!Field<PlaybackPreparationJob79>("startupJob79").Started&&Volatile.Read(ref gate.entered)==0,"An unrelated actual camera cannot witness the board");
+            if(Cases[index]==MissingCamera){game.SetPause(false);Next(10);return;}
             cameraBefore=cameraEvents;Capture("FirstPose");Check(cameraEvents==cameraBefore+1&&Field<PlaybackPreparationJob79>("startupJob79").Started,"Actual board camera onPostRender starts the worker");
             var trace=game.VerificationStartup;Check(trace.cameraWitnessFrame==Time.frameCount&&trace.headSubmittedTicks<=trace.cameraWitnessTicks&&trace.cameraWitnessTicks<=trace.jobStartedTicks,"Camera witness follows submitted head and precedes worker start");
             PoseAtSource(prefix);camera.enabled=true;Next(1);
@@ -116,7 +118,8 @@ namespace HeartOfTheRain.Verification {
             if(installedChecked)return;Check(!game.VerificationStartupPending&&game.VerificationStartupQueue.Length==expectedQueue.Length,"Worker result installs one complete tail");
             row.installedQueueHash=QueueHash(game.VerificationStartupQueue);row.exactQueue=row.installedQueueHash==row.expectedQueueHash;Check(row.exactQueue,"Installed full queue equals synchronous construction");
             var trace=game.VerificationStartup;Check(trace.workerThreadId!=0&&trace.workerThreadId!=trace.callerThreadId&&trace.callerThreadId==mainThread,"Compilation and dependency planning execute on another managed thread");
-            Check(trace.workerStartedTicks>=trace.cameraWitnessTicks&&trace.tailInstalledTicks>=trace.workerFinishedTicks,"Worker/tail installation chronology preserves the camera witness");installedChecked=true;
+            long startTrigger=trace.startedWithoutCameraWitness?trace.headEndedTicks:trace.cameraWitnessTicks;
+            Check(startTrigger>0&&trace.workerStartedTicks>=startTrigger&&trace.tailInstalledTicks>=trace.workerFinishedTicks,"Worker and tail installation follow the startup trigger");installedChecked=true;
         }
         static void Tick(){try{
             if(finished||!EditorApplication.isPlaying||EditorApplication.isCompiling||EditorApplication.isUpdating)return;if(!launched){Launch();return;}
@@ -141,7 +144,9 @@ namespace HeartOfTheRain.Verification {
                         else{var restored=game.Model.Checkpoint();restored.board.status="Out of moves";Check(game.Model.Status=="Engine fault"&&game.Model.FaultDetail.Contains(ControlledFault)&&JsonHash(restored)==row.expectedCheckpointHash,"Post-model Out of moves becomes Engine fault without changing game state");}
                         Check(!game.Busy&&!game.CanAct&&!Field<BoardGestureBuffer>("pendingGesture").HasPending,"Fault clears pending presentation/input ownership");Next(8);break;
                     }
-                    if(game.VerificationStartupPending)return;Installed();if(game.Busy)return;Check(settled==1&&JsonHash(game.Model.Snapshot())==row.expectedFinalHash&&JsonHash(game.Model.Checkpoint())==row.expectedCheckpointHash,"Released tail finishes the exact solved model once");Next(8);break;
+                    if(game.VerificationStartupPending)return;Installed();if(game.Busy)return;Check(settled==1&&JsonHash(game.Model.Snapshot())==row.expectedFinalHash&&JsonHash(game.Model.Checkpoint())==row.expectedCheckpointHash,"Released tail finishes the exact solved model once");
+                    if(Cases[index]==MissingCamera)Check(game.CanAct&&cameraEvents==0&&Volatile.Read(ref gate.entered)==1,"Missing camera recovers one turn and restores player input");
+                    Next(8);break;
                 case 4:
                     if(!game.CanAct||!oldJob.IsCompleted||elapsed<.25)return;
                     Check(oldJob.Cancelled&&ReferenceEquals(game.Model,reloadedModel)&&JsonHash(game.Model.Checkpoint())==reloadedHash&&game.Model.Turn==0,"Reload discards stale worker success and keeps the replacement model");
@@ -158,6 +163,12 @@ namespace HeartOfTheRain.Verification {
                     if(elapsed<.15)return;Invoke("PollStartup79");Invoke("PollStartup79");Check(playerRecords==1&&modelAccepted==1&&authorizations==1&&toolSpends==0&&settled==(row.staleDiscarded?0:1),"Repeated polls cannot replay accepted actions, inventory charges or settlement");CompleteCase();break;
                 case 9:
                     if(elapsed<.20)return;Check(game.Paused&&Math.Abs(Field<float>("clock")-pauseClock)<.00001f&&settled==0,"Pause remains stable after tail installation");game.SetPause(false);Next(3);break;
+                case 10:
+                    if(elapsed>5)throw new TimeoutException("Camera fallback did not start the worker after the swap");
+                    if(Volatile.Read(ref gate.entered)==0)return;
+                    var fallback=game.VerificationStartup;
+                    Check(fallback.startedWithoutCameraWitness&&fallback.held&&fallback.headEndedFrame>0&&fallback.jobStartedFrame>fallback.headEndedFrame&&fallback.cameraWitnessFrame==0&&cameraEvents==0,"Fallback starts only after the submitted swap finishes without a camera witness");
+                    RapidInput();gate.release.Set();Next(3);break;
             }
         }catch(Exception error){Finish(error.ToString());}}
         static void CompleteCase(){

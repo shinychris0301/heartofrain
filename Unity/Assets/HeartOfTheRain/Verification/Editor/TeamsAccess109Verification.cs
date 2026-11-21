@@ -113,7 +113,7 @@ namespace HeartOfTheRain.Verification {
         }
         static void ImportRoles(){
             Check(assets&&assets.Find("TA_Background")&&assets.access&&assets.access.sprites.Length==37,"Actual lazy Teams lookup resolves the 37 imported R4 roles");
-            string[] all=Directory.GetFiles("Assets/HeartOfTheRain/App/TeamsAccess/Art","*.png");Check(all.Length==69,"All 69 authored R4 PNGs are imported without deletion");
+            string[] all=Directory.GetFiles("Assets/HeartOfTheRain/App/TeamsAccess/Art","TA_*.png");Check(all.Length==69,"All 69 authored R4 PNGs are imported without deletion");
             foreach(string path in all){
                 var importer=AssetImporter.GetAtPath(path) as TextureImporter;var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(path);Check(importer&&sprite&&importer.alphaIsTransparency&&!importer.isReadable,"Actual R4 PNG imports as a non-readable alpha sprite "+Path.GetFileName(path));
                 bool panel=importer.spriteBorder.sqrMagnitude>0;Check(panel?!importer.mipmapEnabled&&importer.filterMode==FilterMode.Bilinear:importer.mipmapEnabled&&importer.filterMode==FilterMode.Trilinear,"All imported roles use border-aware filtering "+Path.GetFileName(path));
@@ -125,7 +125,8 @@ namespace HeartOfTheRain.Verification {
                 Check(importer&&importer.textureType==TextureImporterType.Sprite&&importer.alphaIsTransparency&&!importer.isReadable,"R4 asset is a non-readable alpha sprite "+item.id);
                 byte[] png=File.ReadAllBytes(path);int sourceWidth=png[16]<<24|png[17]<<16|png[18]<<8|png[19],sourceHeight=png[20]<<24|png[21]<<16|png[22]<<8|png[23];
                 Check(importer.maxTextureSize>=Math.Max(sourceWidth,sourceHeight),"R4 import retains its authored PNG pixel budget "+item.id);
-                if(sliced.Contains(item.id))Check(!importer.mipmapEnabled&&importer.filterMode==FilterMode.Bilinear&&item.sprite.border.sqrMagnitude>0,"Sliced R4 chrome keeps no mipmaps, bilinear filtering and nonzero border "+item.id);
+                if(item.id=="TA_Background")Check(assets.leaderboard.journey.Find(item.id)==item.sprite&&!importer.mipmapEnabled&&importer.filterMode==FilterMode.Trilinear,"Teams uses Journey's shared Riverside backdrop with its full-screen import settings");
+                else if(sliced.Contains(item.id))Check(!importer.mipmapEnabled&&importer.filterMode==FilterMode.Bilinear&&item.sprite.border.sqrMagnitude>0,"Sliced R4 chrome keeps no mipmaps, bilinear filtering and nonzero border "+item.id);
                 else Check(importer.mipmapEnabled&&importer.filterMode==FilterMode.Trilinear,"Minified detailed R4 artwork has mipmaps and trilinear filtering "+item.id);
             }
             foreach(string badge in TeamsAccessBadges109.Ids)Check(assets.Find(TeamsAccessBadges109.Asset(badge)),"All twelve durable badge IDs resolve authored sprites");report.cases++;
@@ -155,6 +156,7 @@ namespace HeartOfTheRain.Verification {
                 if(EventSystem.current!=events)typeof(EventSystem).GetMethod("OnEnable",Private).Invoke(events,null);EventSystem.current=events;Check(EventSystem.current==events,"Isolated Editor EventSystem is registered before focus checks");
                 try{
                     var page=owner.AddComponent<OnlineTeamsPage82>();page.enabled=false;page.ConfigureForVerification(assets,fake.session,fake.Dispatch);page.Show();page.VerificationPump();Check(fake.session.Snapshot<SocialTeams82>(SocialPane82.Teams)!=null,"Actual page loads directory through actual session/parser");
+                    CheckMainHeader(page.VerificationNodes["online-teams-title"]);
                     var search=page.VerificationNodes["online-team-search-input"].GetComponent<InputField>();Check(search&&search.textComponent.alignment==TextAnchor.MiddleLeft&&((Text)search.placeholder).alignment==TextAnchor.MiddleLeft,"Team search text and placeholder share the field vertical center");
                     var directory=page.VerificationFrame.content.elements;string rowId="online-directory-"+Team;var panel=directory.Single(e=>e.id==rowId+"-base");foreach(string suffix in new[]{"-name","-count","-type"}){var item=directory.Single(e=>e.id==rowId+suffix);var printed=page.VerificationNodes[item.id].GetComponent<Text>();Check(item.x>=panel.x&&item.y>=panel.y&&item.x+item.width<=panel.x+panel.width&&item.y+item.height<=panel.y+panel.height&&printed.alignment==TextAnchor.MiddleLeft&&printed.preferredWidth<=item.width+1,"Team directory label is centered vertically and contained: "+suffix);}
                     page.Request("access-create");Check(page.VerificationFrame.content.elements.Any(e=>e.id=="online-team-name-input"),"Actual Create tab exposes editable name");
@@ -220,6 +222,23 @@ namespace HeartOfTheRain.Verification {
             }finally{UnityEngine.Object.DestroyImmediate(owner);}
         }
         static void PrepareCanvas(OnlineTeamsPage82 page,Vector2Int size){var canvas=page.VerificationCanvas;canvas.renderMode=RenderMode.WorldSpace;canvas.GetComponent<CanvasScaler>().enabled=false;float scale=canvas.scaleFactor;var rect=(RectTransform)canvas.transform;rect.anchorMin=rect.anchorMax=rect.pivot=Vector2.one*.5f;rect.localPosition=Vector3.zero;rect.localScale=Vector3.one;rect.sizeDelta=new Vector2(size.x/scale,size.y/scale);RectTransform backdrop;if(page.VerificationNodes.TryGetValue("online-teams-background",out backdrop)){var image=backdrop.GetComponent<RawImage>();PageBackdrop90.Fill(image,canvas);PageBackdrop90.MatchRankings(image);}}
+        static void CheckMainHeader(RectTransform node){
+            var heading=node.GetComponent<TMPro.TextMeshProUGUI>();
+            var home=assets.leaderboard.journey.home;
+            Check(heading&&heading.font==home.fontRoles.majorHeadingTmp&&heading.enableAutoSizing&&
+                !heading.richText&&!heading.raycastTarget,"Actual Teams title uses bounded Option F TMP rendering");
+            var material=heading.fontSharedMaterial;
+            Check(material&&material!=home.fontRoles.pageHeaderTextMaterial&&material!=home.startLevelTextMaterial&&
+                material.mainTexture==heading.font.atlasTexture&&material.shader.name=="TextMeshPro/HOTR Bitmap Outline"&&
+                !heading.extraPadding&&heading.enableVertexGradient&&node.parent.name!="HeaderTitle",
+                "Teams title uses a scoped atlas-matched raised text preset directly on TMP");
+            Check(Mathf.Approximately(material.GetFloat("_Padding"),7f)&&
+                Mathf.Approximately(material.GetFloat("_OutlinePixels"),6.5f)&&
+                Mathf.Approximately(material.GetFloat("_ShadowY"),4.5f)&&
+                ((Color32)material.GetColor("_OutlineColor")).Equals(new Color32(3,64,139,255))&&
+                material.GetColor("_ShadowColor").b>material.GetColor("_ShadowColor").r,
+                "Main-page header material uses the stronger blue outline and navy lower edge");
+        }
         static void ValidateGeometry(OnlineTeamsPage82 page,string state,int locale){
             var frame=page.VerificationFrame;Check(frame.width>0&&frame.height>0&&frame.viewportHeight>0,"Actual safe-area frame has positive budget");
             foreach(var layer in new[]{frame.chrome,frame.content,frame.overlay})foreach(var e in layer.elements){
@@ -227,10 +246,7 @@ namespace HeartOfTheRain.Verification {
                 if(!page.VerificationNodes.TryGetValue(e.id,out var node))throw new InvalidOperationException("R4NodeMissing109:"+e.id);
                 if(e.kind=="text"||e.kind=="lefttext"){
                     if(e.id=="online-teams-title"){
-                        var heading=node.GetComponent<TMPro.TextMeshProUGUI>();var home=assets.leaderboard.journey.home;var material=home.fontRoles.pageHeaderTextMaterial;
-                        Check(heading&&heading.font==home.fontRoles.majorHeadingTmp&&heading.enableAutoSizing&&!heading.richText&&!heading.raycastTarget,"Actual Teams title uses bounded Option F TMP rendering");
-                        Check(material&&material!=home.startLevelTextMaterial&&material.mainTexture==heading.font.atlasTexture&&material.shader.name=="TextMeshPro/HOTR Bitmap Outline"&&heading.fontSharedMaterial==material&&heading.extraPadding&&heading.enableVertexGradient&&node.parent.name!="HeaderTitle","Teams title uses the shared atlas-matched raised text preset and face gradient directly on TMP");
-                        Check(Mathf.Abs(material.GetFloat("_Padding")-3f)<.001f&&Mathf.Abs(material.GetFloat("_OutlinePixels")-5f)<.001f&&Mathf.Abs(material.GetFloat("_ShadowY")-8f)<.001f&&material.GetColor("_OutlineColor").r>material.GetColor("_OutlineColor").b&&material.GetColor("_ShadowColor").b>material.GetColor("_ShadowColor").r,"Header material retains padded gold stroke and visible navy lower edge");
+                        CheckMainHeader(node);
                     }else{
                         var text=node.GetComponent<Text>();Check(text&&!text.supportRichText&&text.font&&text.preferredWidth<=text.rectTransform.rect.width+1.5f&&text.preferredHeight<=text.rectTransform.rect.height+1.5f,"Actual localized text fits "+state+"/"+locale+"/"+e.id+" preferred="+text.preferredWidth+"x"+text.preferredHeight+" box="+text.rectTransform.rect.size);
                     }

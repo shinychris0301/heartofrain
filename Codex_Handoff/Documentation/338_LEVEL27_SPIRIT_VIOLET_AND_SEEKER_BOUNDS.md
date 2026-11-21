@@ -1,0 +1,26 @@
+# Review 338/339 - Level 27 and board-bound effects
+
+## Local gameplay change
+
+Level 27 is integrated in the local Unity campaign as a reference-informed full 9-column, 11-row board with 99 active cells, 21 moves, 14 Spirit Boxes, 54 violet obstacles and 31 initial gems. Its targets are 45 spirits and 54 violets. The retained [native Level 27 opening](../../Verification/Evidence/MatchVillains237/ADBBlueStacks/NativeCampaign/Levels/L027.json) shows a full 9x11 board, 16 moves and the same two goal counts; the local 21-move budget is an easier balance choice. The scripted local clear takes 11 accepted actions and leaves 10 moves. This establishes a functioning opening and clear, not identical hidden reference rules or human difficulty.
+
+The displaced Level 27 JSON (`e720a8ede56951421e257fd496163e3dc8580628dc260734af59a2b413ecf838`) and its surface/mask references remain hash-addressable in `Resources/HOTR_LegacyLevels338` for saved attempts. The Android-tested candidate is `87ddb18d5c2d14562bf67a9e5944be7cf31a57fcd30055457f843a28313c5d39`; the integrated definition is `373be5bc71a12783c9c06ec1f0a8c00c6bfb23947a8f15e4946ff7bcc97db13a`. The active definition removes the obsolete moss introduction marker. With Level 27 no longer containing moss or sealed cases, their first appearances are now Levels 31 and 29 respectively; the introduction registry follows the actual campaign.
+
+## Rain Seeker and fragments
+
+The Rain Seeker flight, trail and no-target fallback were sampled outside the authored board without a working mask. The `SpriteMask` front range stopped at sorting order 15 while the flight and fragment effects render at orders 40-50. Destroyed gem fragments and several obstacle fragment/release paths also bypassed the mask. The renderer now clips those board-local visuals to active cells, clamps the Seeker flight center to board coordinates, and extends the mask range through order 60. Collection flights that intentionally travel toward the HUD remain separate. Model targets, contact timing and rewards are unchanged.
+
+The first Seeker replay also exposed black objective icons after reloading the level. The board bank unloaded textures still referenced by serialized HUD sprites. The bank now retains those external textures across its reset and continues to unload its own other resources. Removing the objective slot's UI clipping and suppressing collection sparkles did not correct the artifact in isolated diagnostic builds; both experiments were reverted. The final realme capture shows the objective icons intact during Seeker flight.
+
+The first Level 27 phone preview exposed an older board mask that hid top/bottom active cells. The local screen now chooses the full active-cell surface and mask for this exact Level 27 configuration. No older saved-attempt graphic binding was changed.
+
+## Evidence
+
+- [Level 27 Unity 2022 model](../../Verification/Evidence/Review338/Level27Candidate.json): `PASS_LEVEL27_CANDIDATE`, 39 checks, 11 actions, zero goals or vacancies at the clear.
+- [Realme pre-render-fix route](../../Verification/Evidence/Review338/Realme/DeviceChecks.json): `PASS_LEVEL27_ANDROID` on the 11-action gameplay route, with zero vacancies, managed errors or exceptions. Its opening capture exposed the board-mask defect and is not visual acceptance for the final renderer.
+- [Final realme Android route](../../Verification/Evidence/Review338/RealmeFinal/DeviceChecks.json): `PASS_LEVEL27_ANDROID`, 11 accepted actions, Rain Seeker settled, two flight captures, zero terminal vacancies, errors or exceptions. Equal-size captures show the [opening](../../Verification/Evidence/Review338/RealmeFinal/opening.png), [bounded Seeker flight with intact goal icons](../../Verification/Evidence/Review338/RealmeFinal/seeker_flight_late.png), [tile break](../../Verification/Evidence/Review338/RealmeFinal/violet_clear.png) and [winning board](../../Verification/Evidence/Review338/RealmeFinal/terminal.png). The isolated package `com.heartoftherain.integration338` was uninstalled afterward; `com.heartoftherain.game` remains installed.
+- [LDPlayer Android route](../../Verification/Evidence/Review338/LDPlayerE/DeviceChecks.json): `PASS_LEVEL27_ANDROID`, 11 accepted actions, Rain Seeker settled, two flight captures, zero terminal vacancies, errors or exceptions. The corrected capture harness waits for a rendered frame, so its opening and winning-board images represent the intended states. Later diagnostic builds exposed the HUD texture-lifetime issue that the final phone build resolves.
+- [Unity 2022 bounds test](../../Verification/Evidence/Review339/SeekerBounds.json): `PASS_SEEKER_BOUNDS339`, 239 checks covering moving and no-target Rain Seeker, all Seeker effect clips, trail, bottom-row falling gem debris and top-row Spirit Box release.
+- [Integrated checks](../../Verification/Evidence/Review338/Integrated): 50-level campaign, 637 saved-attempt checks, 44 graphics guard checks and 612 obstacle-introduction checks pass. The first obstacle-introduction run caught stale moss/case indices; the retained final report passes.
+
+The final effect build was installed and checked on the realme. Neither the hosted catalog nor the signed RuStore release was changed. The scripted route and captures do not establish every possible edge position or a human difficulty rating.

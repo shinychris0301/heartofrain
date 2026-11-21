@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
+using System.Collections.Concurrent;
 using System.Linq;
 using UnityEngine;
+using HeartOfTheRain.App.Advertising;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.Profile;
 using HeartOfTheRain.App.ServerGameplay;
@@ -11,6 +13,15 @@ namespace HeartOfTheRain.App.NoMoves {
     public sealed class NoMovesController:MonoBehaviour {
         GameplayScreen game;HomePage home;PlayerProfileHost profile;string attempt;Func<bool> current;Action decline;
         ServerContinueCoordinator server;DevelopmentContinueService service;NoMovesPage page;ResourceRequest request;ContinueOffer quote;bool active,busy;string operation;int balance;float nextWalletCheck;
+        readonly ConcurrentQueue<Action> adCallbacks=new ConcurrentQueue<Action>();
+        RewardedAdsConfiguration85 adConfiguration;
+        IRewardedAdsProvider85 adProvider;
+        RewardedContinueOffer completedAd;
+        LocalRewardedInbox.EarnedReward earnedAd;
+        bool adSupportChecked,adSupported;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        [NonSerialized] public Func<IRewardedAdsProvider85> VerificationRewardedProviderFactory;
+#endif
         public bool Active=>server?server.Active:active;public NoMovesPage Page=>server?server.Page:page;public ContinueOffer Offer=>server?server.Offer:quote;
         public void Configure(GameplayScreen game,HomePage home,PlayerProfileHost profile,string attempt,Func<bool> current,Action decline){
             this.game=game;this.home=home;this.profile=profile;this.attempt=attempt;this.current=current;this.decline=decline;
@@ -21,7 +32,7 @@ namespace HeartOfTheRain.App.NoMoves {
             request=NoMovesAssets.LoadAsync();
         }
         bool Valid=>game&&current!=null&&current();
-        public void Open(bool restoring=false){if(server){server.Open(restoring);return;}if(active||!Valid)return;if(request==null)request=NoMovesAssets.LoadAsync();active=true;busy=true;quote=null;operation=null;page.Status="";game.ReviewInputBlocked=true;game.SetPause(true);StartCoroutine(Begin(restoring));}
+        public void Open(bool restoring=false){if(server){server.Open(restoring);return;}if(active||!Valid)return;if(request==null)request=NoMovesAssets.LoadAsync();active=true;busy=true;quote=null;operation=null;page.Status="";page.RewardedContinueStatus=null;game.ReviewInputBlocked=true;game.SetPause(true);StartCoroutine(Begin(restoring));}
         IEnumerator Begin(bool restoring){
             if(!request.isDone)yield return request;if(!active||!Valid)yield break;
             page.art=request.asset as NoMovesAssets;
@@ -34,7 +45,12 @@ namespace HeartOfTheRain.App.NoMoves {
             page.Show("loading",null,home.State.coins,true);
             service=new DevelopmentContinueService(profile.Service,page.art.rules,profile.Now,n=>JsonUtility.FromJson<LevelData>(game.uiAssets.boards.levels[n-1].text),enabled,a=>VersionedLevel117.Resolve(game.uiAssets.boards,a.level,a.config));
             if(!restoring){if(!Try(()=>service.Capture(attempt,game.Model.Checkpoint()),()=>StartCoroutine(Begin(false))))yield break;}
-            AttemptRecord saved=null;if(!Try(()=>saved=service.Read(attempt),()=>StartCoroutine(Begin(true))))yield break;operation=saved.continuation.pending;
+            AttemptRecord saved=null;
+            if(!Try(()=>{
+                if(restoring)profile.RewardedInbox?.RecoverContinue(service,profile.Service.Read().playerId,attempt);
+                saved=service.Read(attempt);
+            },()=>StartCoroutine(Begin(true))))yield break;
+            operation=saved.continuation.pending;
             if(!string.IsNullOrEmpty(operation)){Reconcile();yield break;}
             if(saved.continuation.phase=="Purchased"){
                 var receipt=saved.continuation.receipts.Last(r=>r.outcome=="Applied");Apply(receipt);yield break;
@@ -45,7 +61,11 @@ namespace HeartOfTheRain.App.NoMoves {
             Show(restoring&&saved.continuation.view=="shop"?"shop":"offer");
         }
         bool Try(Action action,Action retry){try{action();return true;}catch(Exception){page.SetBusy(true);profile.ShowSaveError(()=>{if(!Valid||!active)return;page.SetBusy(false);retry();});return false;}}
-        void Show(string screen){if(!Valid||!active)return;try{balance=profile.Service.Read().coins;page.Show(screen,quote,balance,busy);}catch(Exception){Unknown();}}
+        void Show(string screen){if(!Valid||!active)return;try{
+            balance=profile.Service.Read().coins;
+            page.RewardedContinueAvailable=screen=="offer"&&quote!=null&&RewardedAdSupported();
+            page.Show(screen,quote,balance,busy);
+        }catch(Exception){Unknown();}}
         void RefreshOffer(){if(!Valid||!active||service==null)return;if(!Try(()=>quote=service.Quote(attempt),RefreshOffer))return;profile.Refresh();busy=false;Show("offer");}
         public void Request(string action){if(server){server.Request(action);return;}try{Handle(action);}catch(Exception){Unknown();}}
         void Handle(string action){
@@ -62,7 +82,11 @@ namespace HeartOfTheRain.App.NoMoves {
             if(action=="end"){if(page.Screen!="confirm")return;busy=true;page.SetBusy(true);decline();return;}
             if(action=="shop"){if(Try(()=>service.SetView(attempt,"shop"),()=>Request("shop")))Show("shop");return;}
             if(action=="store"){page.Status=NoMovesText.T("storeUnavailable");Show("shop");return;}
-            if(action=="check"){Reconcile();return;}
+            if(action=="check"){if(completedAd!=null)RecoverRewardedContinue();else Reconcile();return;}
+            if(action=="watchAd"){
+                if(page.Screen=="offer"&&quote!=null&&page.RewardedContinueAvailable)StartRewardedContinue();
+                return;
+            }
             if(action!="play")return;
             if(quote==null){Show("confirm");return;}
             if(profile.Service.Read().coins<quote.cost){Request("shop");return;}
@@ -72,6 +96,119 @@ namespace HeartOfTheRain.App.NoMoves {
             catch(InvalidOperationException){busy=false;page.SetBusy(false);RefreshOffer();return;}
             catch(Exception){Unknown();return;}
             Reconcile();
+        }
+        bool RewardedAdSupported(){
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if(VerificationRewardedProviderFactory!=null)return true;
+#endif
+            if(!adSupportChecked){
+                adSupportChecked=true;
+                if(RewardedAdsConfiguration85.TryRead(out adConfiguration)){
+                    using(var provider=CreateAdProvider())adSupported=provider?.Installed==true;
+                }
+            }
+            return adSupported;
+        }
+        IRewardedAdsProvider85 CreateAdProvider(){
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if(VerificationRewardedProviderFactory!=null)return VerificationRewardedProviderFactory();
+#endif
+            if(adConfiguration?.AllowsRewarded!=true)return null;
+            // The labeled Watch ad choice is explicit opt-in. Match the Shop
+            // provider's non-personalized and age-restricted settings.
+            return new YandexRewardedAdsProvider85(adConfiguration.rewardedUnitId,new AdPrivacy85(true,false,true),adCallbacks.Enqueue,
+                nativeCompletion:earnedAd==null?null:(Action)earnedAd.Capture);
+        }
+        void StartRewardedContinue(){
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if(VerificationRewardedProviderFactory==null)
+#endif
+            if(Application.internetReachability==NetworkReachability.NotReachable){ShowAdFailure("adUnavailable");return;}
+            RewardedContinueOffer watch;
+            try{
+                watch=service.PrepareRewarded(attempt);
+                earnedAd=profile.RewardedInbox?.PrepareContinue(profile.Service.Read().playerId,watch.operation,watch.attempt,watch.beforeHash);
+            }
+            catch(InvalidOperationException){RefreshOffer();return;}
+            busy=true;
+            page.RewardedContinueStatus="adLoading";
+            Show("offer");
+            if(page.Screen=="offer"&&busy)StartCoroutine(WatchRewardedContinue(watch));
+        }
+        IEnumerator WatchRewardedContinue(RewardedContinueOffer watch){
+            bool loaded=false,loadFinished=false,shown=false,finished=false,failed=false;
+            ContinueReceipt receipt=null;
+            try{
+                if(!TryLoadAd((ok,reason)=>{if(!loadFinished){loaded=ok;loadFinished=true;}})){
+                    ShowAdFailure("adUnavailable");yield break;
+                }
+                float deadline=Time.realtimeSinceStartup+50;
+                while(Valid&&active&&!loadFinished&&Time.realtimeSinceStartup<deadline)yield return null;
+                if(!Valid||!active)yield break;
+                if(!loaded){ShowAdFailure("adUnavailable");yield break;}
+                void OnSignal(RewardedSignal85 signal){
+                    if(!Valid||!active||finished)return;
+                    switch(signal){
+                        case RewardedSignal85.Shown:shown=true;break;
+                        case RewardedSignal85.CompletedInfoOnly:
+                            if(!shown||completedAd!=null)return;
+                            // Save on the reward callback, even if the full-screen
+                            // activity is still open. Apply to the live board on return.
+                            completedAd=watch;
+                            receipt=TrySaveRewardedContinue();
+                            if(receipt!=null){page.RewardedContinueStatus="adApplying";page.SetBusy(true);}
+                            break;
+                        case RewardedSignal85.Failed:failed=true;finished=true;break;
+                        case RewardedSignal85.Closed:finished=true;break;
+                    }
+                }
+                try{adProvider.Show(OnSignal);}
+                catch(Exception){OnSignal(RewardedSignal85.Failed);}
+                var presentation=new LocalAdPresentationWait149();
+                while(Valid&&active&&!finished&&!presentation.TimedOut(shown,Application.isFocused,Time.unscaledDeltaTime))
+                    yield return null;
+            }finally{
+                finished=true;
+                adProvider?.Dispose();
+                adProvider=null;
+            }
+            if(!Valid||!active)yield break;
+            if(completedAd==null){earnedAd=null;ShowAdFailure(failed||!shown?"adUnavailable":"adIncomplete");yield break;}
+            FinishRewardedContinue(receipt);
+        }
+        bool TryLoadAd(Action<bool,string> callback){
+            try{
+                adProvider=CreateAdProvider();
+                if(adProvider==null||!adProvider.Installed)return false;
+                adProvider.Load(callback);
+                return true;
+            }catch(Exception){return false;}
+        }
+        ContinueReceipt TrySaveRewardedContinue(){
+            try{
+                var receipt=service.GrantRewarded(completedAd,earnedAd?.Owner);
+                earnedAd?.Acknowledge();
+                return receipt;
+            }
+            catch(Exception){return null;}
+        }
+        void RecoverRewardedContinue(){
+            busy=true;
+            page.SetBusy(true);
+            FinishRewardedContinue(TrySaveRewardedContinue());
+        }
+        void FinishRewardedContinue(ContinueReceipt receipt){
+            if(receipt==null){page.RewardedContinueStatus="adChecking";Unknown();return;}
+            page.RewardedContinueStatus=null;
+            completedAd=null;
+            earnedAd=null;
+            Apply(receipt);
+        }
+        void ShowAdFailure(string status){
+            if(!Valid||!active)return;
+            busy=false;
+            page.RewardedContinueStatus=status;
+            Show("offer");
         }
         void Unknown(){busy=false;page.Status="";page.Show("unknown",quote,balance,false);}
         void Reconcile(){
@@ -97,7 +234,12 @@ namespace HeartOfTheRain.App.NoMoves {
                 active=false;busy=false;operation=null;page.Hide();game.SetPause(false);game.ReviewInputBlocked=false;
             }catch(Exception){Unknown();}
         }
-        void Update(){if(!active||busy||service==null||!Valid||Time.unscaledTime<nextWalletCheck)return;nextWalletCheck=Time.unscaledTime+.5f;try{int coins=profile.Service.Read().coins;if(coins!=balance){balance=coins;Show(page.Screen);}}catch(Exception){Unknown();}}
-        void OnDestroy(){if(page)page.Hide();}
+        void Update(){
+            for(int count=0;count<32&&adCallbacks.TryDequeue(out var callback);count++)callback();
+            if(!active||busy||service==null||!Valid||Time.unscaledTime<nextWalletCheck)return;
+            nextWalletCheck=Time.unscaledTime+.5f;
+            try{int coins=profile.Service.Read().coins;if(coins!=balance){balance=coins;Show(page.Screen);}}catch(Exception){Unknown();}
+        }
+        void OnDestroy(){adProvider?.Dispose();if(page)page.Hide();}
     }
 }

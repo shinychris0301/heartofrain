@@ -1,0 +1,3614 @@
+{
+    "utc": "2026-11-21T20:44:09.9733290Z",
+    "status": "PASS_NATIVE_MIXED_POWER_SWAP",
+    "scope": "Native Unity live-model and playback checks. Device input/rendering/performance evidence is separate.",
+    "checks": 4113,
+    "turns": 360,
+    "chainedBirths": 0,
+    "protectedBirths": 360,
+    "sourceHitBirthCells": 240,
+    "existingChainControls": 4,
+    "failures": [],
+    "cases": [
+        {
+            "name": "4/4/0/False/9x9",
+            "sourcePower": 4,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/4/0/True/9x9",
+            "sourcePower": 4,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/4/1/False/9x9",
+            "sourcePower": 4,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/4/1/True/9x9",
+            "sourcePower": 4,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/4/2/False/9x9",
+            "sourcePower": 4,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/4/2/True/9x9",
+            "sourcePower": 4,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/4/3/False/9x9",
+            "sourcePower": 4,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/4/3/True/9x9",
+            "sourcePower": 4,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/5/0/False/9x9",
+            "sourcePower": 5,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/5/0/True/9x9",
+            "sourcePower": 5,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/5/1/False/9x9",
+            "sourcePower": 5,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/5/1/True/9x9",
+            "sourcePower": 5,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/5/2/False/9x9",
+            "sourcePower": 5,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/5/2/True/9x9",
+            "sourcePower": 5,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/5/3/False/9x9",
+            "sourcePower": 5,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/5/3/True/9x9",
+            "sourcePower": 5,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/21/0/False/9x9",
+            "sourcePower": 21,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/21/0/True/9x9",
+            "sourcePower": 21,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/21/1/False/9x9",
+            "sourcePower": 21,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/21/1/True/9x9",
+            "sourcePower": 21,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/21/2/False/9x9",
+            "sourcePower": 21,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/21/2/True/9x9",
+            "sourcePower": 21,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/21/3/False/9x9",
+            "sourcePower": 21,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/21/3/True/9x9",
+            "sourcePower": 21,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/7/0/False/9x9",
+            "sourcePower": 7,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/7/0/True/9x9",
+            "sourcePower": 7,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/7/1/False/9x9",
+            "sourcePower": 7,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/7/1/True/9x9",
+            "sourcePower": 7,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/7/2/False/9x9",
+            "sourcePower": 7,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/7/2/True/9x9",
+            "sourcePower": 7,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/7/3/False/9x9",
+            "sourcePower": 7,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/7/3/True/9x9",
+            "sourcePower": 7,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/11/0/False/9x9",
+            "sourcePower": 11,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/11/0/True/9x9",
+            "sourcePower": 11,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/11/1/False/9x9",
+            "sourcePower": 11,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/11/1/True/9x9",
+            "sourcePower": 11,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/11/2/False/9x9",
+            "sourcePower": 11,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/11/2/True/9x9",
+            "sourcePower": 11,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/11/3/False/9x9",
+            "sourcePower": 11,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/11/3/True/9x9",
+            "sourcePower": 11,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/16/0/False/9x9",
+            "sourcePower": 16,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/16/0/True/9x9",
+            "sourcePower": 16,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/16/1/False/9x9",
+            "sourcePower": 16,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/16/1/True/9x9",
+            "sourcePower": 16,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/16/2/False/9x9",
+            "sourcePower": 16,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/16/2/True/9x9",
+            "sourcePower": 16,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/16/3/False/9x9",
+            "sourcePower": 16,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/16/3/True/9x9",
+            "sourcePower": 16,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/4/0/False/9x9",
+            "sourcePower": 4,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/4/0/True/9x9",
+            "sourcePower": 4,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/4/1/False/9x9",
+            "sourcePower": 4,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/4/1/True/9x9",
+            "sourcePower": 4,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/4/2/False/9x9",
+            "sourcePower": 4,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/4/2/True/9x9",
+            "sourcePower": 4,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/4/3/False/9x9",
+            "sourcePower": 4,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/4/3/True/9x9",
+            "sourcePower": 4,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/5/0/False/9x9",
+            "sourcePower": 5,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/5/0/True/9x9",
+            "sourcePower": 5,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/5/1/False/9x9",
+            "sourcePower": 5,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/5/1/True/9x9",
+            "sourcePower": 5,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/5/2/False/9x9",
+            "sourcePower": 5,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/5/2/True/9x9",
+            "sourcePower": 5,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/5/3/False/9x9",
+            "sourcePower": 5,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/5/3/True/9x9",
+            "sourcePower": 5,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/21/0/False/9x9",
+            "sourcePower": 21,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/21/0/True/9x9",
+            "sourcePower": 21,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/21/1/False/9x9",
+            "sourcePower": 21,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/21/1/True/9x9",
+            "sourcePower": 21,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/21/2/False/9x9",
+            "sourcePower": 21,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/21/2/True/9x9",
+            "sourcePower": 21,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/21/3/False/9x9",
+            "sourcePower": 21,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/21/3/True/9x9",
+            "sourcePower": 21,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/7/0/False/9x9",
+            "sourcePower": 7,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/7/0/True/9x9",
+            "sourcePower": 7,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/7/1/False/9x9",
+            "sourcePower": 7,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/7/1/True/9x9",
+            "sourcePower": 7,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/7/2/False/9x9",
+            "sourcePower": 7,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/7/2/True/9x9",
+            "sourcePower": 7,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/7/3/False/9x9",
+            "sourcePower": 7,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/7/3/True/9x9",
+            "sourcePower": 7,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/11/0/False/9x9",
+            "sourcePower": 11,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/11/0/True/9x9",
+            "sourcePower": 11,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/11/1/False/9x9",
+            "sourcePower": 11,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/11/1/True/9x9",
+            "sourcePower": 11,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/11/2/False/9x9",
+            "sourcePower": 11,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/11/2/True/9x9",
+            "sourcePower": 11,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/11/3/False/9x9",
+            "sourcePower": 11,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/11/3/True/9x9",
+            "sourcePower": 11,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/16/0/False/9x9",
+            "sourcePower": 16,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/16/0/True/9x9",
+            "sourcePower": 16,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/16/1/False/9x9",
+            "sourcePower": 16,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/16/1/True/9x9",
+            "sourcePower": 16,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/16/2/False/9x9",
+            "sourcePower": 16,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/16/2/True/9x9",
+            "sourcePower": 16,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/16/3/False/9x9",
+            "sourcePower": 16,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/16/3/True/9x9",
+            "sourcePower": 16,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/4/0/False/9x9",
+            "sourcePower": 4,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/4/0/True/9x9",
+            "sourcePower": 4,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/4/1/False/9x9",
+            "sourcePower": 4,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/4/1/True/9x9",
+            "sourcePower": 4,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/4/2/False/9x9",
+            "sourcePower": 4,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/4/2/True/9x9",
+            "sourcePower": 4,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/4/3/False/9x9",
+            "sourcePower": 4,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/4/3/True/9x9",
+            "sourcePower": 4,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/5/0/False/9x9",
+            "sourcePower": 5,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/5/0/True/9x9",
+            "sourcePower": 5,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/5/1/False/9x9",
+            "sourcePower": 5,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/5/1/True/9x9",
+            "sourcePower": 5,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/5/2/False/9x9",
+            "sourcePower": 5,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/5/2/True/9x9",
+            "sourcePower": 5,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/5/3/False/9x9",
+            "sourcePower": 5,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/5/3/True/9x9",
+            "sourcePower": 5,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/21/0/False/9x9",
+            "sourcePower": 21,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/21/0/True/9x9",
+            "sourcePower": 21,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/21/1/False/9x9",
+            "sourcePower": 21,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/21/1/True/9x9",
+            "sourcePower": 21,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/21/2/False/9x9",
+            "sourcePower": 21,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/21/2/True/9x9",
+            "sourcePower": 21,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/21/3/False/9x9",
+            "sourcePower": 21,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/21/3/True/9x9",
+            "sourcePower": 21,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/7/0/False/9x9",
+            "sourcePower": 7,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/7/0/True/9x9",
+            "sourcePower": 7,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/7/1/False/9x9",
+            "sourcePower": 7,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/7/1/True/9x9",
+            "sourcePower": 7,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/7/2/False/9x9",
+            "sourcePower": 7,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/7/2/True/9x9",
+            "sourcePower": 7,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/7/3/False/9x9",
+            "sourcePower": 7,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/7/3/True/9x9",
+            "sourcePower": 7,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/11/0/False/9x9",
+            "sourcePower": 11,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/11/0/True/9x9",
+            "sourcePower": 11,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/11/1/False/9x9",
+            "sourcePower": 11,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/11/1/True/9x9",
+            "sourcePower": 11,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/11/2/False/9x9",
+            "sourcePower": 11,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/11/2/True/9x9",
+            "sourcePower": 11,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/11/3/False/9x9",
+            "sourcePower": 11,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/11/3/True/9x9",
+            "sourcePower": 11,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/16/0/False/9x9",
+            "sourcePower": 16,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/16/0/True/9x9",
+            "sourcePower": 16,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/16/1/False/9x9",
+            "sourcePower": 16,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/16/1/True/9x9",
+            "sourcePower": 16,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/16/2/False/9x9",
+            "sourcePower": 16,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/16/2/True/9x9",
+            "sourcePower": 16,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/16/3/False/9x9",
+            "sourcePower": 16,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/16/3/True/9x9",
+            "sourcePower": 16,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/4/0/False/9x9",
+            "sourcePower": 4,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/4/0/True/9x9",
+            "sourcePower": 4,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/4/1/False/9x9",
+            "sourcePower": 4,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/4/1/True/9x9",
+            "sourcePower": 4,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/4/2/False/9x9",
+            "sourcePower": 4,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/4/2/True/9x9",
+            "sourcePower": 4,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/4/3/False/9x9",
+            "sourcePower": 4,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/4/3/True/9x9",
+            "sourcePower": 4,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/5/0/False/9x9",
+            "sourcePower": 5,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/5/0/True/9x9",
+            "sourcePower": 5,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/5/1/False/9x9",
+            "sourcePower": 5,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/5/1/True/9x9",
+            "sourcePower": 5,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/5/2/False/9x9",
+            "sourcePower": 5,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/5/2/True/9x9",
+            "sourcePower": 5,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/5/3/False/9x9",
+            "sourcePower": 5,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/5/3/True/9x9",
+            "sourcePower": 5,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/21/0/False/9x9",
+            "sourcePower": 21,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/21/0/True/9x9",
+            "sourcePower": 21,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/21/1/False/9x9",
+            "sourcePower": 21,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/21/1/True/9x9",
+            "sourcePower": 21,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/21/2/False/9x9",
+            "sourcePower": 21,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/21/2/True/9x9",
+            "sourcePower": 21,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/21/3/False/9x9",
+            "sourcePower": 21,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/21/3/True/9x9",
+            "sourcePower": 21,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/7/0/False/9x9",
+            "sourcePower": 7,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/7/0/True/9x9",
+            "sourcePower": 7,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/7/1/False/9x9",
+            "sourcePower": 7,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/7/1/True/9x9",
+            "sourcePower": 7,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/7/2/False/9x9",
+            "sourcePower": 7,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/7/2/True/9x9",
+            "sourcePower": 7,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/7/3/False/9x9",
+            "sourcePower": 7,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/7/3/True/9x9",
+            "sourcePower": 7,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/11/0/False/9x9",
+            "sourcePower": 11,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/11/0/True/9x9",
+            "sourcePower": 11,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/11/1/False/9x9",
+            "sourcePower": 11,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/11/1/True/9x9",
+            "sourcePower": 11,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/11/2/False/9x9",
+            "sourcePower": 11,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/11/2/True/9x9",
+            "sourcePower": 11,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/11/3/False/9x9",
+            "sourcePower": 11,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/11/3/True/9x9",
+            "sourcePower": 11,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/16/0/False/9x9",
+            "sourcePower": 16,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/16/0/True/9x9",
+            "sourcePower": 16,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/16/1/False/9x9",
+            "sourcePower": 16,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/16/1/True/9x9",
+            "sourcePower": 16,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/16/2/False/9x9",
+            "sourcePower": 16,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/16/2/True/9x9",
+            "sourcePower": 16,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/16/3/False/9x9",
+            "sourcePower": 16,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/16/3/True/9x9",
+            "sourcePower": 16,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/4/0/False/9x9",
+            "sourcePower": 4,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/4/0/True/9x9",
+            "sourcePower": 4,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/4/1/False/9x9",
+            "sourcePower": 4,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/4/1/True/9x9",
+            "sourcePower": 4,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/4/2/False/9x9",
+            "sourcePower": 4,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/4/2/True/9x9",
+            "sourcePower": 4,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/4/3/False/9x9",
+            "sourcePower": 4,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/4/3/True/9x9",
+            "sourcePower": 4,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/5/0/False/9x9",
+            "sourcePower": 5,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/5/0/True/9x9",
+            "sourcePower": 5,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/5/1/False/9x9",
+            "sourcePower": 5,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/5/1/True/9x9",
+            "sourcePower": 5,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/5/2/False/9x9",
+            "sourcePower": 5,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/5/2/True/9x9",
+            "sourcePower": 5,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/5/3/False/9x9",
+            "sourcePower": 5,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/5/3/True/9x9",
+            "sourcePower": 5,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/21/0/False/9x9",
+            "sourcePower": 21,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/21/0/True/9x9",
+            "sourcePower": 21,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/21/1/False/9x9",
+            "sourcePower": 21,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/21/1/True/9x9",
+            "sourcePower": 21,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/21/2/False/9x9",
+            "sourcePower": 21,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/21/2/True/9x9",
+            "sourcePower": 21,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/21/3/False/9x9",
+            "sourcePower": 21,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/21/3/True/9x9",
+            "sourcePower": 21,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/7/0/False/9x9",
+            "sourcePower": 7,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/7/0/True/9x9",
+            "sourcePower": 7,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/7/1/False/9x9",
+            "sourcePower": 7,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/7/1/True/9x9",
+            "sourcePower": 7,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/7/2/False/9x9",
+            "sourcePower": 7,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/7/2/True/9x9",
+            "sourcePower": 7,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/7/3/False/9x9",
+            "sourcePower": 7,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/7/3/True/9x9",
+            "sourcePower": 7,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/11/0/False/9x9",
+            "sourcePower": 11,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/11/0/True/9x9",
+            "sourcePower": 11,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/11/1/False/9x9",
+            "sourcePower": 11,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/11/1/True/9x9",
+            "sourcePower": 11,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/11/2/False/9x9",
+            "sourcePower": 11,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/11/2/True/9x9",
+            "sourcePower": 11,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/11/3/False/9x9",
+            "sourcePower": 11,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/11/3/True/9x9",
+            "sourcePower": 11,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/16/0/False/9x9",
+            "sourcePower": 16,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/16/0/True/9x9",
+            "sourcePower": 16,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/16/1/False/9x9",
+            "sourcePower": 16,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/16/1/True/9x9",
+            "sourcePower": 16,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/16/2/False/9x9",
+            "sourcePower": 16,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/16/2/True/9x9",
+            "sourcePower": 16,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/16/3/False/9x9",
+            "sourcePower": 16,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/16/3/True/9x9",
+            "sourcePower": 16,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/4/0/False/9x11",
+            "sourcePower": 4,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/4/0/True/9x11",
+            "sourcePower": 4,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/5/0/False/9x11",
+            "sourcePower": 5,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/5/0/True/9x11",
+            "sourcePower": 5,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/21/0/False/9x11",
+            "sourcePower": 21,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/21/0/True/9x11",
+            "sourcePower": 21,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/7/0/False/9x11",
+            "sourcePower": 7,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/7/0/True/9x11",
+            "sourcePower": 7,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/11/0/False/9x11",
+            "sourcePower": 11,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/11/0/True/9x11",
+            "sourcePower": 11,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/16/0/False/9x11",
+            "sourcePower": 16,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/16/0/True/9x11",
+            "sourcePower": 16,
+            "recipe": 4,
+            "createdId": 39,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/4/0/False/9x11",
+            "sourcePower": 4,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/4/0/True/9x11",
+            "sourcePower": 4,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/5/0/False/9x11",
+            "sourcePower": 5,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/5/0/True/9x11",
+            "sourcePower": 5,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/21/0/False/9x11",
+            "sourcePower": 21,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/21/0/True/9x11",
+            "sourcePower": 21,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/7/0/False/9x11",
+            "sourcePower": 7,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/7/0/True/9x11",
+            "sourcePower": 7,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/11/0/False/9x11",
+            "sourcePower": 11,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/11/0/True/9x11",
+            "sourcePower": 11,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/16/0/False/9x11",
+            "sourcePower": 16,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/16/0/True/9x11",
+            "sourcePower": 16,
+            "recipe": 5,
+            "createdId": 31,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/4/0/False/9x11",
+            "sourcePower": 4,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/4/0/True/9x11",
+            "sourcePower": 4,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/5/0/False/9x11",
+            "sourcePower": 5,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/5/0/True/9x11",
+            "sourcePower": 5,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/21/0/False/9x11",
+            "sourcePower": 21,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/21/0/True/9x11",
+            "sourcePower": 21,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/7/0/False/9x11",
+            "sourcePower": 7,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/7/0/True/9x11",
+            "sourcePower": 7,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/11/0/False/9x11",
+            "sourcePower": 11,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/11/0/True/9x11",
+            "sourcePower": 11,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/16/0/False/9x11",
+            "sourcePower": 16,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/16/0/True/9x11",
+            "sourcePower": 16,
+            "recipe": 21,
+            "createdId": 49,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/4/0/False/9x11",
+            "sourcePower": 4,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/4/0/True/9x11",
+            "sourcePower": 4,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/5/0/False/9x11",
+            "sourcePower": 5,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/5/0/True/9x11",
+            "sourcePower": 5,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/21/0/False/9x11",
+            "sourcePower": 21,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/21/0/True/9x11",
+            "sourcePower": 21,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/7/0/False/9x11",
+            "sourcePower": 7,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/7/0/True/9x11",
+            "sourcePower": 7,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/11/0/False/9x11",
+            "sourcePower": 11,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/11/0/True/9x11",
+            "sourcePower": 11,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/16/0/False/9x11",
+            "sourcePower": 16,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/16/0/True/9x11",
+            "sourcePower": 16,
+            "recipe": 7,
+            "createdId": 39,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/4/0/False/9x11",
+            "sourcePower": 4,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/4/0/True/9x11",
+            "sourcePower": 4,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/5/0/False/9x11",
+            "sourcePower": 5,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/5/0/True/9x11",
+            "sourcePower": 5,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/21/0/False/9x11",
+            "sourcePower": 21,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/21/0/True/9x11",
+            "sourcePower": 21,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/7/0/False/9x11",
+            "sourcePower": 7,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/7/0/True/9x11",
+            "sourcePower": 7,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/11/0/False/9x11",
+            "sourcePower": 11,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/11/0/True/9x11",
+            "sourcePower": 11,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/16/0/False/9x11",
+            "sourcePower": 16,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/16/0/True/9x11",
+            "sourcePower": 16,
+            "recipe": 11,
+            "createdId": 41,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/4/0/False/11x11",
+            "sourcePower": 4,
+            "recipe": 4,
+            "createdId": 47,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/4/0/True/11x11",
+            "sourcePower": 4,
+            "recipe": 4,
+            "createdId": 47,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/5/0/False/11x11",
+            "sourcePower": 5,
+            "recipe": 4,
+            "createdId": 47,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/5/0/True/11x11",
+            "sourcePower": 5,
+            "recipe": 4,
+            "createdId": 47,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/21/0/False/11x11",
+            "sourcePower": 21,
+            "recipe": 4,
+            "createdId": 47,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/21/0/True/11x11",
+            "sourcePower": 21,
+            "recipe": 4,
+            "createdId": 47,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/7/0/False/11x11",
+            "sourcePower": 7,
+            "recipe": 4,
+            "createdId": 47,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/7/0/True/11x11",
+            "sourcePower": 7,
+            "recipe": 4,
+            "createdId": 47,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/11/0/False/11x11",
+            "sourcePower": 11,
+            "recipe": 4,
+            "createdId": 47,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/11/0/True/11x11",
+            "sourcePower": 11,
+            "recipe": 4,
+            "createdId": 47,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/16/0/False/11x11",
+            "sourcePower": 16,
+            "recipe": 4,
+            "createdId": 47,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "4/16/0/True/11x11",
+            "sourcePower": 16,
+            "recipe": 4,
+            "createdId": 47,
+            "createdKind": 4,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/4/0/False/11x11",
+            "sourcePower": 4,
+            "recipe": 5,
+            "createdId": 37,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/4/0/True/11x11",
+            "sourcePower": 4,
+            "recipe": 5,
+            "createdId": 37,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/5/0/False/11x11",
+            "sourcePower": 5,
+            "recipe": 5,
+            "createdId": 37,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/5/0/True/11x11",
+            "sourcePower": 5,
+            "recipe": 5,
+            "createdId": 37,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/21/0/False/11x11",
+            "sourcePower": 21,
+            "recipe": 5,
+            "createdId": 37,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/21/0/True/11x11",
+            "sourcePower": 21,
+            "recipe": 5,
+            "createdId": 37,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/7/0/False/11x11",
+            "sourcePower": 7,
+            "recipe": 5,
+            "createdId": 37,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/7/0/True/11x11",
+            "sourcePower": 7,
+            "recipe": 5,
+            "createdId": 37,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/11/0/False/11x11",
+            "sourcePower": 11,
+            "recipe": 5,
+            "createdId": 37,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/11/0/True/11x11",
+            "sourcePower": 11,
+            "recipe": 5,
+            "createdId": 37,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/16/0/False/11x11",
+            "sourcePower": 16,
+            "recipe": 5,
+            "createdId": 37,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "5/16/0/True/11x11",
+            "sourcePower": 16,
+            "recipe": 5,
+            "createdId": 37,
+            "createdKind": 5,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/4/0/False/11x11",
+            "sourcePower": 4,
+            "recipe": 21,
+            "createdId": 59,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/4/0/True/11x11",
+            "sourcePower": 4,
+            "recipe": 21,
+            "createdId": 59,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/5/0/False/11x11",
+            "sourcePower": 5,
+            "recipe": 21,
+            "createdId": 59,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/5/0/True/11x11",
+            "sourcePower": 5,
+            "recipe": 21,
+            "createdId": 59,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/21/0/False/11x11",
+            "sourcePower": 21,
+            "recipe": 21,
+            "createdId": 59,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/21/0/True/11x11",
+            "sourcePower": 21,
+            "recipe": 21,
+            "createdId": 59,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/7/0/False/11x11",
+            "sourcePower": 7,
+            "recipe": 21,
+            "createdId": 59,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/7/0/True/11x11",
+            "sourcePower": 7,
+            "recipe": 21,
+            "createdId": 59,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/11/0/False/11x11",
+            "sourcePower": 11,
+            "recipe": 21,
+            "createdId": 59,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/11/0/True/11x11",
+            "sourcePower": 11,
+            "recipe": 21,
+            "createdId": 59,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/16/0/False/11x11",
+            "sourcePower": 16,
+            "recipe": 21,
+            "createdId": 59,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "21/16/0/True/11x11",
+            "sourcePower": 16,
+            "recipe": 21,
+            "createdId": 59,
+            "createdKind": 21,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/4/0/False/11x11",
+            "sourcePower": 4,
+            "recipe": 7,
+            "createdId": 47,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/4/0/True/11x11",
+            "sourcePower": 4,
+            "recipe": 7,
+            "createdId": 47,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/5/0/False/11x11",
+            "sourcePower": 5,
+            "recipe": 7,
+            "createdId": 47,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/5/0/True/11x11",
+            "sourcePower": 5,
+            "recipe": 7,
+            "createdId": 47,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/21/0/False/11x11",
+            "sourcePower": 21,
+            "recipe": 7,
+            "createdId": 47,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/21/0/True/11x11",
+            "sourcePower": 21,
+            "recipe": 7,
+            "createdId": 47,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/7/0/False/11x11",
+            "sourcePower": 7,
+            "recipe": 7,
+            "createdId": 47,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/7/0/True/11x11",
+            "sourcePower": 7,
+            "recipe": 7,
+            "createdId": 47,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/11/0/False/11x11",
+            "sourcePower": 11,
+            "recipe": 7,
+            "createdId": 47,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/11/0/True/11x11",
+            "sourcePower": 11,
+            "recipe": 7,
+            "createdId": 47,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/16/0/False/11x11",
+            "sourcePower": 16,
+            "recipe": 7,
+            "createdId": 47,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "7/16/0/True/11x11",
+            "sourcePower": 16,
+            "recipe": 7,
+            "createdId": 47,
+            "createdKind": 7,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/4/0/False/11x11",
+            "sourcePower": 4,
+            "recipe": 11,
+            "createdId": 49,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/4/0/True/11x11",
+            "sourcePower": 4,
+            "recipe": 11,
+            "createdId": 49,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/5/0/False/11x11",
+            "sourcePower": 5,
+            "recipe": 11,
+            "createdId": 49,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/5/0/True/11x11",
+            "sourcePower": 5,
+            "recipe": 11,
+            "createdId": 49,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/21/0/False/11x11",
+            "sourcePower": 21,
+            "recipe": 11,
+            "createdId": 49,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/21/0/True/11x11",
+            "sourcePower": 21,
+            "recipe": 11,
+            "createdId": 49,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/7/0/False/11x11",
+            "sourcePower": 7,
+            "recipe": 11,
+            "createdId": 49,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/7/0/True/11x11",
+            "sourcePower": 7,
+            "recipe": 11,
+            "createdId": 49,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": false,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/11/0/False/11x11",
+            "sourcePower": 11,
+            "recipe": 11,
+            "createdId": 49,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/11/0/True/11x11",
+            "sourcePower": 11,
+            "recipe": 11,
+            "createdId": 49,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/16/0/False/11x11",
+            "sourcePower": 16,
+            "recipe": 11,
+            "createdId": 49,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        },
+        {
+            "name": "11/16/0/True/11x11",
+            "sourcePower": 16,
+            "recipe": 11,
+            "createdId": 49,
+            "createdKind": 11,
+            "chained": false,
+            "sourceHitsBirthCell": true,
+            "protectedBirth": true
+        }
+    ]
+}

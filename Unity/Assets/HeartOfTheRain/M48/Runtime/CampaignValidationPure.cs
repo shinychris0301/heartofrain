@@ -9,17 +9,59 @@ namespace HeartOfTheRain.M46 {
         public void ValidateCampaignOpening() {
             Validate();
             if (Moves <= 0) throw new InvalidOperationException("Opening move budget must be positive.");
-            if (Pieces.Count != Active.Count) throw new InvalidOperationException("Opening contains unfilled active cells.");
-            if (Goals.Count < 2 || Goals.Count > 4 || Goals.Any(g => g.Value <= 0))
-                throw new InvalidOperationException("Chapter 1 requires 2–4 positive target counts.");
+            // Authored covered-floor cells may start vacant so that clearing a
+            // blocker opens their refill route. Every other active cell must
+            // already contain a piece.
+            if (OpeningRamPending && (Level.globalLevel != 17 || Level.columns != 9 || Level.rows != 10 ||
+                Active.Count != 90 || Active.Count(key => !Pieces.ContainsKey(key)) != 18 ||
+                Enumerable.Range(0,9).Any(x => At(x,Level.freeOpeningRamRow)?.family != "crate")))
+                throw new InvalidOperationException("Level 17 opening Ram geometry differs.");
+            if (OpeningAxePending) {
+                bool level22=Level.globalLevel==22&&Level.columns==9&&Level.rows==11&&Active.Count==89&&
+                    Level.obstacles.Count(o=>o.family=="crate")==53&&
+                    Level.obstacles.Count(o=>o.family=="cabinet"&&o.hp==5)==4&&
+                    Enumerable.Range(0,Level.rows).Count(y=>Inside(Level.freeOpeningAxeColumn,y)&&
+                        At(Level.freeOpeningAxeColumn,y)?.family=="crate")==9;
+                bool level23=Level.globalLevel==23&&Level.columns==9&&Level.rows==10&&Active.Count==82&&
+                    Level.obstacles.Count(o=>o.family=="violet")==40&&
+                    Level.obstacles.Count(o=>o.family=="cabinet"&&o.hp==5)==6&&
+                    CoveredFloor.Count==8&&
+                    Enumerable.Range(0,Level.rows).Count(y=>Inside(Level.freeOpeningAxeColumn,y)&&
+                        At(Level.freeOpeningAxeColumn,y)?.family=="violet")==10;
+                if(!level22&&!level23)throw new InvalidOperationException("Opening Axe geometry differs.");
+            }
+            if (Active.Any(key => !Pieces.ContainsKey(key) && !CoveredFloor.Contains(key) && !OpeningRamPending && !OpeningAxePending && !Level.soilStartsBare))
+                throw new InvalidOperationException("Opening contains an unfilled uncovered cell.");
+            if(Level.soilStartsBare&&(Level.globalLevel!=32||Level.columns!=9||Level.rows!=9||
+                Active.Count!=81||Active.Count(key=>!Pieces.ContainsKey(key))!=36||
+                Active.Any(key=>!Pieces.ContainsKey(key)&&CoveredFloor.Contains(key))))
+                throw new InvalidOperationException("Level 32 bare Soil geometry differs.");
+            // Introductory encounters may isolate a single obstacle family.
+            bool safeCoinEncounter=Level.globalLevel==10&&Goals.Count==1&&Goals.ContainsKey("coin")&&
+                Level.obstacles!=null&&Level.obstacles.Count(o=>o.family=="safe")==1;
+            bool emeraldEncounter=Level.globalLevel==11&&Goals.Count==1&&Goals.ContainsKey("emerald")&&
+                Level.obstacles!=null&&Level.obstacles.Count(o=>o.family=="emerald")==5;
+            bool ghostEncounter=Level.globalLevel==16&&Goals.Count==1&&Goals.ContainsKey("ghost")&&
+                Level.obstacles!=null&&Level.obstacles.Count(o=>o.family=="ghostbox")==23;
+            bool cabinetEncounter=(Level.globalLevel==21&&Level.obstacles!=null&&Level.obstacles.Count(o=>o.family=="cabinet"&&o.hp==5)==4||
+                Level.globalLevel==29&&Level.obstacles!=null&&Level.obstacles.Count(o=>o.family=="cabinet"&&o.hp==5)==16)&&
+                Goals.Count==1&&Goals.ContainsKey("rainlight");
+            bool soilEncounter=Level.globalLevel==31&&Level.soilMode&&Goals.Count==1&&
+                Goals.ContainsKey("floor")&&Goals["floor"]==45;
+            bool eggEncounter=Level.globalLevel==41&&Goals.Count==1&&Goals.ContainsKey("egg")&&Goals["egg"]==63&&
+                Level.obstacles!=null&&Level.obstacles.Count(o=>o.family=="egg"&&o.hp==1)==63;
+            int minimumTargets=Level.globalLevel>=1&&Level.globalLevel<=7||safeCoinEncounter||emeraldEncounter||ghostEncounter||cabinetEncounter||soilEncounter||eggEncounter?1:2;
+            if (Goals.Count < minimumTargets || Goals.Count > 4 || Goals.Any(g => g.Value <= 0))
+                throw new InvalidOperationException("Chapter 1 target count is outside its level band.");
             if (Pieces.Values.Where(p => p.IsAnchor && p.family != "gem" && p.family != "power").Any(p => !Goals.ContainsKey(GoalFamily(p))))
                 throw new InvalidOperationException("Obstacle family is missing from the targets.");
             if (Level.activeColors == null || Level.activeColors.Length == 0 || Level.activeColors.Distinct().Count() != Level.activeColors.Length || Level.activeColors.Any(c => c < 0 || c > 5))
                 throw new InvalidOperationException("Invalid active color palette.");
+            if(Level.tilePaletteVersion==1&&(Level.activeColors.Length!=4||Level.activeColors.Any(c=>!RegularTiles402.Contains(c))))throw new InvalidOperationException("Gameplay requires the approved four tile types.");
             if (Pieces.Values.Any(p => p.family == "gem" && !Level.activeColors.Contains(p.color)))
                 throw new InvalidOperationException("Opening gem is outside the level palette.");
             if (Matches(null).Count != 0) throw new InvalidOperationException("Opening contains a matching line or square.");
-            if (LegalSwaps().Count == 0 && !Pieces.Values.Any(p => p.family == "power"))
+            if (!OpeningRamPending && !OpeningAxePending && LegalSwaps().Count == 0 && !Pieces.Values.Any(p => p.family == "power"))
                 throw new InvalidOperationException("Opening has no legal action.");
         }
     }

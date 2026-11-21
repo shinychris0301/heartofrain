@@ -1,17 +1,333 @@
 {
   "schemaVersion": 5,
-  "revision": "DRAFT Review228 nine-column layout; not approved for release",
+  "revision": "Review458 Level45: remove the two extra upper-right cells; native83-cell mask",
   "id": "C01_L045",
   "chapter": 1,
   "levelInChapter": 45,
   "globalLevel": 45,
-  "name": "Stone Crescent",
+  "name": "Rainstone Vault",
   "storyBeat": "Restore the well",
-  "columns": 9,
-  "rows": 9,
+  "columns": 8,
+  "rows": 11,
   "coordinateSystem": "bottom_left_y_up",
   "activeCells": [
     {
+      "x": 1,
+      "y": 0
+    },
+    {
+      "x": 2,
+      "y": 0
+    },
+    {
+      "x": 3,
+      "y": 0
+    },
+    {
+      "x": 4,
+      "y": 0
+    },
+    {
+      "x": 5,
+      "y": 0
+    },
+    {
+      "x": 6,
+      "y": 0
+    },
+    {
+      "x": 7,
+      "y": 0
+    },
+    {
+      "x": 1,
+      "y": 1
+    },
+    {
+      "x": 2,
+      "y": 1
+    },
+    {
+      "x": 3,
+      "y": 1
+    },
+    {
+      "x": 4,
+      "y": 1
+    },
+    {
+      "x": 5,
+      "y": 1
+    },
+    {
+      "x": 6,
+      "y": 1
+    },
+    {
+      "x": 7,
+      "y": 1
+    },
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 2,
+      "y": 2
+    },
+    {
+      "x": 3,
+      "y": 2
+    },
+    {
+      "x": 4,
+      "y": 2
+    },
+    {
+      "x": 5,
+      "y": 2
+    },
+    {
+      "x": 6,
+      "y": 2
+    },
+    {
+      "x": 7,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 3
+    },
+    {
+      "x": 2,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 4,
+      "y": 3
+    },
+    {
+      "x": 5,
+      "y": 3
+    },
+    {
+      "x": 6,
+      "y": 3
+    },
+    {
+      "x": 7,
+      "y": 3
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 2,
+      "y": 4
+    },
+    {
+      "x": 3,
+      "y": 4
+    },
+    {
+      "x": 4,
+      "y": 4
+    },
+    {
+      "x": 5,
+      "y": 4
+    },
+    {
+      "x": 6,
+      "y": 4
+    },
+    {
+      "x": 7,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 5
+    },
+    {
+      "x": 4,
+      "y": 5
+    },
+    {
+      "x": 5,
+      "y": 5
+    },
+    {
+      "x": 6,
+      "y": 5
+    },
+    {
+      "x": 7,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 3,
+      "y": 6
+    },
+    {
+      "x": 4,
+      "y": 6
+    },
+    {
+      "x": 5,
+      "y": 6
+    },
+    {
+      "x": 6,
+      "y": 6
+    },
+    {
+      "x": 7,
+      "y": 6
+    },
+    {
+      "x": 1,
+      "y": 7
+    },
+    {
+      "x": 2,
+      "y": 7
+    },
+    {
+      "x": 3,
+      "y": 7
+    },
+    {
+      "x": 4,
+      "y": 7
+    },
+    {
+      "x": 5,
+      "y": 7
+    },
+    {
+      "x": 6,
+      "y": 7
+    },
+    {
+      "x": 7,
+      "y": 7
+    },
+    {
+      "x": 1,
+      "y": 8
+    },
+    {
+      "x": 2,
+      "y": 8
+    },
+    {
+      "x": 3,
+      "y": 8
+    },
+    {
+      "x": 4,
+      "y": 8
+    },
+    {
+      "x": 5,
+      "y": 8
+    },
+    {
+      "x": 6,
+      "y": 8
+    },
+    {
+      "x": 7,
+      "y": 8
+    },
+    {
+      "x": 1,
+      "y": 9
+    },
+    {
+      "x": 2,
+      "y": 9
+    },
+    {
+      "x": 3,
+      "y": 9
+    },
+    {
+      "x": 4,
+      "y": 9
+    },
+    {
+      "x": 5,
+      "y": 9
+    },
+    {
+      "x": 6,
+      "y": 9
+    },
+    {
+      "x": 7,
+      "y": 9
+    },
+    {
+      "x": 1,
+      "y": 10
+    },
+    {
+      "x": 2,
+      "y": 10
+    },
+    {
+      "x": 3,
+      "y": 10
+    },
+    {
+      "x": 4,
+      "y": 10
+    },
+    {
+      "x": 5,
+      "y": 10
+    },
+    {
+      "x": 6,
+      "y": 10
+    },
+    {
+      "x": 7,
+      "y": 10
+    },
+    {
+      "x": 0,
+      "y": 0
+    },
+    {
+      "x": 0,
+      "y": 1
+    },
+    {
       "x": 0,
       "y": 2
     },
@@ -21,763 +337,548 @@
     },
     {
       "x": 0,
-      "y": 4
-    },
-    {
-      "x": 0,
       "y": 5
     },
     {
       "x": 0,
-      "y": 6
-    },
-    {
-      "x": 1,
-      "y": 1
-    },
-    {
-      "x": 1,
-      "y": 2
-    },
-    {
-      "x": 1,
-      "y": 3
-    },
-    {
-      "x": 1,
-      "y": 4
-    },
-    {
-      "x": 1,
-      "y": 5
-    },
-    {
-      "x": 1,
-      "y": 6
-    },
-    {
-      "x": 1,
-      "y": 7
-    },
-    {
-      "x": 2,
-      "y": 0
-    },
-    {
-      "x": 2,
-      "y": 1
-    },
-    {
-      "x": 2,
-      "y": 2
-    },
-    {
-      "x": 2,
-      "y": 3
-    },
-    {
-      "x": 2,
-      "y": 4
-    },
-    {
-      "x": 2,
-      "y": 5
-    },
-    {
-      "x": 2,
-      "y": 6
-    },
-    {
-      "x": 2,
-      "y": 7
-    },
-    {
-      "x": 2,
-      "y": 8
-    },
-    {
-      "x": 3,
-      "y": 0
-    },
-    {
-      "x": 3,
-      "y": 1
-    },
-    {
-      "x": 3,
-      "y": 2
-    },
-    {
-      "x": 3,
-      "y": 3
-    },
-    {
-      "x": 3,
-      "y": 4
-    },
-    {
-      "x": 3,
-      "y": 5
-    },
-    {
-      "x": 3,
-      "y": 6
-    },
-    {
-      "x": 3,
-      "y": 7
-    },
-    {
-      "x": 3,
-      "y": 8
-    },
-    {
-      "x": 4,
-      "y": 0
-    },
-    {
-      "x": 4,
-      "y": 1
-    },
-    {
-      "x": 4,
-      "y": 2
-    },
-    {
-      "x": 4,
-      "y": 3
-    },
-    {
-      "x": 4,
-      "y": 4
-    },
-    {
-      "x": 4,
-      "y": 5
-    },
-    {
-      "x": 4,
-      "y": 6
-    },
-    {
-      "x": 4,
-      "y": 7
-    },
-    {
-      "x": 4,
-      "y": 8
-    },
-    {
-      "x": 5,
-      "y": 0
-    },
-    {
-      "x": 5,
-      "y": 1
-    },
-    {
-      "x": 5,
-      "y": 2
-    },
-    {
-      "x": 5,
-      "y": 3
-    },
-    {
-      "x": 5,
-      "y": 4
-    },
-    {
-      "x": 5,
-      "y": 5
-    },
-    {
-      "x": 5,
-      "y": 6
-    },
-    {
-      "x": 5,
-      "y": 7
-    },
-    {
-      "x": 5,
-      "y": 8
-    },
-    {
-      "x": 6,
-      "y": 0
-    },
-    {
-      "x": 6,
-      "y": 1
-    },
-    {
-      "x": 6,
-      "y": 2
-    },
-    {
-      "x": 6,
-      "y": 3
-    },
-    {
-      "x": 6,
-      "y": 4
-    },
-    {
-      "x": 6,
-      "y": 5
-    },
-    {
-      "x": 6,
-      "y": 6
-    },
-    {
-      "x": 6,
-      "y": 7
-    },
-    {
-      "x": 6,
-      "y": 8
-    },
-    {
-      "x": 7,
-      "y": 1
-    },
-    {
-      "x": 7,
-      "y": 2
-    },
-    {
-      "x": 7,
-      "y": 3
-    },
-    {
-      "x": 7,
-      "y": 4
-    },
-    {
-      "x": 7,
-      "y": 5
-    },
-    {
-      "x": 7,
-      "y": 6
-    },
-    {
-      "x": 7,
-      "y": 7
-    },
-    {
-      "x": 8,
-      "y": 2
-    },
-    {
-      "x": 8,
-      "y": 3
-    },
-    {
-      "x": 8,
-      "y": 4
-    },
-    {
-      "x": 8,
-      "y": 5
-    },
-    {
-      "x": 8,
       "y": 6
     }
   ],
   "initialTiles": [
     {
-      "x": 4,
-      "y": 1,
-      "color": 0
-    },
-    {
       "x": 1,
-      "y": 2,
-      "color": 5
+      "y": 9,
+      "color": 4
     },
     {
       "x": 2,
-      "y": 2,
+      "y": 9,
       "color": 5
     },
     {
       "x": 3,
-      "y": 2,
-      "color": 2
+      "y": 9,
+      "color": 4
     },
     {
       "x": 4,
-      "y": 2,
-      "color": 3
+      "y": 9,
+      "color": 5
     },
     {
       "x": 5,
-      "y": 2,
-      "color": 1
+      "y": 9,
+      "color": 4
     },
     {
       "x": 6,
-      "y": 2,
-      "color": 3
+      "y": 9,
+      "color": 5
     },
     {
       "x": 7,
-      "y": 2,
-      "color": 1
-    },
-    {
-      "x": 0,
-      "y": 3,
-      "color": 5
-    },
-    {
-      "x": 1,
-      "y": 3,
-      "color": 0
-    },
-    {
-      "x": 2,
-      "y": 3,
-      "color": 1
-    },
-    {
-      "x": 3,
-      "y": 3,
+      "y": 9,
       "color": 4
     },
     {
-      "x": 4,
-      "y": 3,
+      "x": 1,
+      "y": 10,
       "color": 5
     },
     {
+      "x": 2,
+      "y": 10,
+      "color": 4
+    },
+    {
+      "x": 3,
+      "y": 10,
+      "color": 5
+    },
+    {
+      "x": 4,
+      "y": 10,
+      "color": 4
+    },
+    {
       "x": 5,
-      "y": 3,
-      "color": 3
+      "y": 10,
+      "color": 5
     },
     {
       "x": 6,
-      "y": 3,
-      "color": 1
+      "y": 10,
+      "color": 4
     },
     {
       "x": 7,
-      "y": 3,
-      "color": 3
-    },
-    {
-      "x": 8,
-      "y": 3,
-      "color": 2
-    },
-    {
-      "x": 0,
-      "y": 4,
-      "color": 0
-    },
-    {
-      "x": 1,
-      "y": 4,
-      "color": 1
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "color": 3
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "color": 1
-    },
-    {
-      "x": 4,
-      "y": 4,
+      "y": 10,
       "color": 5
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "color": 3
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "color": 2
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "color": 0
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "color": 4
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "color": 3
-    },
-    {
-      "x": 2,
-      "y": 5,
-      "color": 4
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "color": 0
-    },
-    {
-      "x": 4,
-      "y": 5,
-      "color": 4
-    },
-    {
-      "x": 5,
-      "y": 5,
-      "color": 0
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "color": 3
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "color": 2
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "color": 3
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "color": 3
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "color": 3
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "color": 5
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "color": 0
-    },
-    {
-      "x": 3,
-      "y": 8,
-      "color": 2
     }
   ],
   "obstacles": [
     {
-      "instanceId": "C01_L045_cabinet_2_4",
-      "family": "cabinet",
-      "x": 2,
-      "y": 0,
-      "hp": 5,
-      "motion": "anchored",
-      "footprint": {
-        "width": 2,
-        "height": 2
-      }
-    },
-    {
-      "instanceId": "C01_L045_cabinet_7_4",
-      "family": "cabinet",
-      "x": 5,
-      "y": 0,
-      "hp": 5,
-      "motion": "anchored",
-      "footprint": {
-        "width": 2,
-        "height": 2
-      }
-    },
-    {
-      "instanceId": "C01_L045_gate_4_1",
-      "family": "gate",
-      "x": 1,
-      "y": 1,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L045_gate_7_1",
-      "family": "gate",
-      "x": 7,
-      "y": 1,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L045_gate_5_2",
-      "family": "gate",
-      "x": 4,
-      "y": 0,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L045_gate_8_3",
-      "family": "gate",
-      "x": 8,
-      "y": 2,
-      "hp": 1,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L045_pod_4_7",
-      "family": "pod",
       "x": 0,
       "y": 2,
-      "hp": 3,
-      "motion": "anchored",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "family": "laser",
+      "hp": 3
     },
     {
-      "instanceId": "C01_L045_crate_1_8",
-      "family": "crate",
+      "x": 0,
+      "y": 5,
+      "family": "laser",
+      "hp": 3
+    },
+    {
       "x": 1,
-      "y": 6,
+      "y": 0,
+      "family": "egg",
       "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "color": -1
     },
     {
-      "instanceId": "C01_L045_crate_3_8",
-      "family": "crate",
       "x": 2,
-      "y": 6,
+      "y": 0,
+      "family": "egg",
       "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "color": -1
     },
     {
-      "instanceId": "C01_L045_crate_4_8",
-      "family": "crate",
       "x": 3,
-      "y": 7,
+      "y": 0,
+      "family": "egg",
       "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "color": -1
     },
     {
-      "instanceId": "C01_L045_crate_6_8",
-      "family": "crate",
+      "x": 4,
+      "y": 0,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
       "x": 5,
-      "y": 7,
+      "y": 0,
+      "family": "egg",
       "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "color": -1
     },
     {
-      "instanceId": "C01_L045_crate_8_8",
-      "family": "crate",
       "x": 6,
-      "y": 6,
+      "y": 0,
+      "family": "egg",
       "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "color": -1
     },
     {
-      "instanceId": "C01_L045_crate_9_8",
-      "family": "crate",
       "x": 7,
-      "y": 6,
+      "y": 0,
+      "family": "egg",
       "hp": 1,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "color": -1
     },
     {
-      "instanceId": "C01_L045_crate_2_9",
-      "family": "crate",
-      "x": 2,
-      "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L045_crate_3_9",
-      "family": "crate",
       "x": 1,
-      "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "y": 1,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
     },
     {
-      "instanceId": "C01_L045_crate_5_9",
-      "family": "crate",
-      "x": 4,
-      "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L045_crate_6_9",
-      "family": "crate",
-      "x": 6,
-      "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L045_crate_8_9",
-      "family": "crate",
-      "x": 6,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L045_crate_9_9",
-      "family": "crate",
-      "x": 7,
-      "y": 7,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
-    },
-    {
-      "instanceId": "C01_L045_crate_3_10",
-      "family": "crate",
       "x": 2,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "y": 1,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
     },
     {
-      "instanceId": "C01_L045_crate_5_10",
-      "family": "crate",
+      "x": 3,
+      "y": 1,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
       "x": 4,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "y": 1,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
     },
     {
-      "instanceId": "C01_L045_crate_6_10",
-      "family": "crate",
       "x": 5,
-      "y": 8,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "y": 1,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
     },
     {
-      "instanceId": "C01_L045_crate_8_10",
-      "family": "crate",
+      "x": 6,
+      "y": 1,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
       "x": 6,
       "y": 5,
-      "hp": 2,
-      "motion": "falling",
-      "footprint": {
-        "width": 1,
-        "height": 1
-      }
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 1,
+      "y": 8,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 2,
+      "y": 8,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 4,
+      "y": 8,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 5,
+      "y": 8,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 6,
+      "y": 8,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "family": "egg",
+      "hp": 1,
+      "color": -1
     }
   ],
   "initialPowerUps": [],
   "activeColors": [
-    0,
+    4,
     1,
     2,
-    3,
-    4,
     5
   ],
-  "tileSeed": 535080,
+  "tileSeed": 361045,
   "spawnPoints": [
     {
       "x": 0,
@@ -785,40 +886,36 @@
     },
     {
       "x": 1,
-      "y": 7
+      "y": 10
     },
     {
       "x": 2,
-      "y": 8
+      "y": 10
     },
     {
       "x": 3,
-      "y": 8
+      "y": 10
     },
     {
       "x": 4,
-      "y": 8
+      "y": 10
     },
     {
       "x": 5,
-      "y": 8
+      "y": 10
     },
     {
       "x": 6,
-      "y": 8
+      "y": 10
     },
     {
       "x": 7,
-      "y": 7
-    },
-    {
-      "x": 8,
-      "y": 6
+      "y": 10
     }
   ],
   "gravity": "down_per_vertical_active_segment; fixed bodies block fall",
-  "obstaclePlacement": "Authored contiguous banks and reserved multi-cell anchors; no randomized obstacle positions.",
-  "cellOccupancy": "One gem or one reserved obstacle cell; no overlays or underlays.",
+  "obstaclePlacement": "63 eggs in seven central columns, two left-edge Laser Locks, five Seekers in the top corridor.",
+  "cellOccupancy": "85 active cells; original eight-column 83-cell opening with two covered ninth-column top cells.",
   "deliveryExits": [],
   "deliveryRoutes": [],
   "introducesVariant": null,
@@ -827,53 +924,41 @@
     "undamagedMoves": 2,
     "maxNewClumps": 3
   },
-  "movesProposal": 44,
-  "difficultyIntent": "Super hard",
+  "movesProposal": 20,
+  "difficultyIntent": "Reference-informed opening; model and isolated Android route passed, human difficulty pending.",
   "introduces": null,
   "introducedFamilies": [],
   "familiesPresent": [
-    "crate",
-    "pod",
-    "cabinet",
-    "gate"
+    "egg",
+    "laser"
   ],
-  "targetTypeCount": 4,
-  "targetTypeLimit": 4,
+  "targetTypeCount": 3,
+  "targetTypeLimit": 3,
   "objectivePolicy": "2 introductory/easy/relief; 3 standard; 4 hard/super-hard/finale. Obstacle and delivery goals only; no extra color goal.",
-  "lesson": "Work through the clustered obstacle banks; use power-up combinations to reach protected targets.",
+  "lesson": "Open the egg bank with ordinary matches, avoid the seals' red threads and spread the purple floor from covered cells.",
   "goals": [
     {
-      "type": "clear_obstacle",
-      "family": "crate",
-      "count": 16
+      "family": "egg",
+      "count": 63
     },
     {
-      "type": "release_spirit",
-      "family": "pod",
-      "count": 1
+      "family": "laser",
+      "count": 2
     },
     {
-      "type": "collect_rainlight",
-      "family": "rainlight",
-      "count": 8
-    },
-    {
-      "type": "clear_obstacle",
-      "family": "gate",
-      "count": 4
+      "family": "floor",
+      "count": 81
     }
   ],
   "formations": [],
   "metrics": {
-    "status": "DRAFT_RECALCULATION_REQUIRED",
-    "activeCells": 69,
-    "occupiedObstacleCells": 29,
-    "coveragePercent": 42.03,
-    "coverageCapPercent": 60.0
+    "activeCells": 85,
+    "occupiedObstacleCells": 67,
+    "coveragePercent": 78.82,
+    "targetTypes": 3,
+    "goalUnits": 146
   },
-  "validation": {
-    "status": "DRAFT_NOT_VALIDATED"
-  },
+  "validation": "Native8-column/11-row83-cell mask,20 moves,63 eggs,two rightward seals,81 uncovered floor targets. Fourteen clean corridor colors;two empty bottom purple seeds. Five native event powers excluded. Exact later refill andhuman balance remain unproven.",
   "introductionTitle": "",
   "introductionInstruction": "",
   "integrationNotes": [
@@ -881,7 +966,26 @@
     "Move budgets are proposals; natural-play balance requires playtesting."
   ],
   "balancePass": {
-    "status": "DRAFT_NOT_VALIDATED",
-    "scope": "Single bottom fixed obstacle per segment; provisional count rebalance, not playtest approval"
-  }
+    "status": "IN_REVIEW",
+    "scope": "Geometry corrected to the reference; automated/native/device qualification is reported separately from human difficulty."
+  },
+  "refillBelowFixedObstacles": false,
+  "coveredFloorCells": [
+    {
+      "x": 0,
+      "y": 0
+    },
+    {
+      "x": 0,
+      "y": 1
+    }
+  ],
+  "soilMode": false,
+  "soilStartsBare": false,
+  "tilePaletteVersion": 1,
+  "fallingEggs": true,
+  "laserPowerBarriers": true,
+  "guardianSealVersion442": 1,
+  "guardianRayDirection452": 1,
+  "floorTransportVersion": 3
 }

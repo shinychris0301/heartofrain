@@ -14,7 +14,7 @@ namespace HeartOfTheRain.App.Launch
         {
             width=Mathf.Max(1,width);height=Mathf.Max(1,height);
             if(safe.width<=0||safe.height<=0)safe=new Rect(0,0,width,height);
-            const float aspect=941f/1672;
+            const float aspect=9f/16;
             var f=new LaunchFrame{contain=width/height>=.68f,uv=new Rect(0,0,1,1)};
             if(f.contain)
             {

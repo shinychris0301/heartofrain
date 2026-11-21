@@ -1,0 +1,7 @@
+$ErrorActionPreference='Stop'
+$root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'));$work='E:\HOTR_BuildTemp\Review430\Native';$env:TEMP=Join-Path $work 'Temp';$env:TMP=$env:TEMP
+foreach($case in @(@{name='Level15';method='LevelFifteenVault422Verification';variable='HOTR_REVIEW422_NATIVE_OUTPUT'},@{name='Level19';method='LevelNineteenPurple429Verification';variable='HOTR_REVIEW429_NATIVE_OUTPUT'},@{name='SavedDefinitions';method='VersionedLevel117Verification';variable='HOTR_VERSIONED_LEVEL_OUTPUT'})){
+ $out=Join-Path $root ('Verification\Evidence\GoldenHeart\Review430\Regressions\'+$case.name);New-Item -ItemType Directory -Force -Path $out|Out-Null;[Environment]::SetEnvironmentVariable($case.variable,$out,'Process')
+ $args='-batchmode -quit -projectPath "'+(Join-Path $root 'Unity')+'" -giCustomCacheLocation "'+(Join-Path $work 'GiCache')+'" -executeMethod HeartOfTheRain.Verification.'+$case.method+'.Run -logFile "'+(Join-Path $out 'Native.log')+'"'
+ $p=Start-Process -FilePath 'C:\Program Files\Unity\Hub\Editor\2022.3.62f3\Editor\Unity.exe' -ArgumentList $args -Wait -PassThru -WindowStyle Hidden;if($p.ExitCode -ne 0){throw ('Regression failed '+$case.name)};'PASS: '+$case.name
+}

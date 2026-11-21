@@ -16,11 +16,18 @@ namespace HeartOfTheRain.App.Home
         public static void Bind(Dictionary<string,RectTransform> nodes,bool reducedMotion)
         {
             FitClippedViewport(nodes);
+            if(nodes.TryGetValue("dock-bg",out var dock))
+            {
+                var background=dock.GetComponent<Image>();
+                if(background)background.material=UiToneMaterial.Dock;
+            }
             foreach(string name in new[]{"journey","leaderboard","home","teams","shop"})
             {
                 string id="nav-"+name;RectTransform hit,p,i;
                 if(!nodes.TryGetValue(id,out hit)||!nodes.TryGetValue(id+"-plate",out p)||
                    !nodes.TryGetValue(id+"-icon",out i))continue;
+                var plateImage=p.GetComponent<Image>();
+                if(plateImage)plateImage.material=UiToneMaterial.Dock;
                 CenterPivot(p);CenterPivot(i);
                 if(nodes.TryGetValue(id+"-label",out var label))FitLabel(label.GetComponent<Text>());
                 var existing=hit.GetComponent<MainNavigationFeedback>();if(existing){existing.reduced=reducedMotion;continue;}

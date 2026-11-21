@@ -1,0 +1,16 @@
+from pathlib import Path
+import hashlib,json,shutil
+ROOT=Path(__file__).resolve().parents[3];REF=ROOT/'Verification/Evidence/MatchVillains237';OUT=ROOT/'Verification/Evidence/GoldenHeart/Review455'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+p=REF/'ADBBlueStacks/NativeCampaign/Levels/L043.json';j=json.loads(p.read_text(encoding='utf-8-sig'))
+screens=[('Opening.png',j['opening']['evidence']),('BeforeFirst.png',j['accepted_actions'][0]['before_evidence']),('AfterFirst.png',j['accepted_actions'][0]['after_evidence']),('BookSelection.png',j['Book_UI']['selection']),('AfterBook.png',j['Book_UI']['after']),('NativeWin.png',j['outcome']['win_frame_evidence'])]
+verified=[]
+for name,item in screens:
+ f=REF/item['file'];assert sha(f)==item['sha256'];shutil.copy2(f,OUT/'Reference'/name);verified.append(dict(name=name,source=item['file'],sha256=sha(f)))
+videos=[]
+for v in j['video_sessions']:
+ for segment in v['segments']:
+  f=REF/segment['file'];assert sha(f)==segment['sha256'];videos.append(dict(source=segment['file'],sha256=sha(f)))
+level=json.loads((ROOT/'Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L043.json').read_text(encoding='utf-8-sig'))
+report=dict(status='REVIEWED_NATIVE_REFERENCE455',level=43,ledgerSHA256=sha(p),screenshots=verified,reviewedVideoSources=videos,native=dict(columns=9,rows=11,activeCells=99,moves=16,eggs=36,beds=36,ordinaryTiles=27,startingPowers=0,firstWave=dict(eggs=36,beds=33),afterFirst=dict(eggs=35,beds=32,moves=15),acceptedBoardMoves=16,movesLeft=0,ownedBookUses=1,continues=0),openingColors=[dict(x=t['x'],referenceRowTopDown=10-t['y'],localY=t['y'],color=t['color']) for t in level['initialTiles']],firstLocalGesture=dict(ax=0,ay=2,bx=0,by=1),observations=['Four full egg rows sit above four connected bed rows, with three gem rows below.','Initial vertical swap creates a three-red horizontal match. First damage wave clears three beds and leaves all36 eggs; later cascades leave35/32.','Existing upper eggs and tiles descend behind intact bed cells into cleared lower slots. Beds remain in place and are not damaged merely by transit.','The first checkpoint visibly contains eggs at the bottom and replacement gems at the top while intervening beds remain. New pieces are supplied from the top, not born beneath the bed.','Egg contact shows a brief crack and independently moving shell pieces; bed contact scatters small plant pieces.','No starting powers or repeated tutorial are visible. One owned Book shuffle is used later at six remaining moves.'],qualifications=['The native sixteen-move win used one owned Book; it is not an unaided or human difficulty measurement.','Book net goal change includes subsequent cascades and is not proof of direct tool damage.','Our approved green-bed and ivory/gold/purple egg artwork are retained; these are original adaptations, not pixel copies of the native purple beds.','Exact later random refill, power births, contact priorities, sound and human balance remain unproven.','Post-win event claims and unrelated economic rules are outside this isolated gameplay review.'])
+(OUT/'ReferenceReview.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print('PASS_REFERENCE455:6 screenshots,video hashes,27 colors and covered-bed transport observations.')

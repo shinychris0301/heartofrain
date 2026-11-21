@@ -66,6 +66,7 @@ namespace HeartOfTheRain.M47 {
         public static LevelData CaptureGeometry(LevelData source){
             if(source==null)return null;
             return new LevelData{columns=source.columns,rows=source.rows,globalLevel=source.globalLevel,
+                anchoredCrates=source.anchoredCrates,fallingEggs=source.fallingEggs,laserPowerBarriers=source.laserPowerBarriers,guardianRayDirection452=source.guardianRayDirection452,
                 activeCells=source.activeCells==null?null:source.activeCells.Select(c=>c==null?null:new Cell(c.x,c.y)).ToArray()};
         }
         public static bool TryCreatePureSwapPrefix(IList<BoardStep> source,out BoardStep head){

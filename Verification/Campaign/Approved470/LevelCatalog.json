@@ -1,0 +1,1144 @@
+{
+  "version": "approved-campaign-470",
+  "scope": "All 50 approved Unity boards, pinned for a coordinated client and replay-worker release.",
+  "rewardSource": "Unity/Assets/HeartOfTheRain/App/PreLevel/PreLevelAssets.asset",
+  "levels": [
+    {
+      "level": 1,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L001.json",
+      "sourceSHA256": "242b2dfc35256c33bff254681145a7d903e511e7ea314e6284b8777a7723f897",
+      "configHash": "242b2dfc35256c33bff254681145a7d903e511e7ea314e6284b8777a7723f897",
+      "moves": 30,
+      "tileSeed": 36001,
+      "goals": [
+        {
+          "type": "clear_obstacle",
+          "family": "crate",
+          "count": 45
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 2,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L002.json",
+      "sourceSHA256": "96bd18cf2387a7f2696b25d4cf455b33fe8d56f011814350d41122ca2e00510d",
+      "configHash": "96bd18cf2387a7f2696b25d4cf455b33fe8d56f011814350d41122ca2e00510d",
+      "moves": 30,
+      "tileSeed": 36002,
+      "goals": [
+        {
+          "type": "clear_obstacle",
+          "family": "crate",
+          "count": 69
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 3,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L003.json",
+      "sourceSHA256": "f3f674680586803a436064c8c73fd353c0ada9efee2c983aa2b5f93ecc7ef20a",
+      "configHash": "f3f674680586803a436064c8c73fd353c0ada9efee2c983aa2b5f93ecc7ef20a",
+      "moves": 30,
+      "tileSeed": 36003,
+      "goals": [
+        {
+          "type": "clear_obstacle",
+          "family": "crate",
+          "count": 40
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 4,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L004.json",
+      "sourceSHA256": "1416301023c349b6ff26049b8e24809da29a007e29d94696777597333cbf45a0",
+      "configHash": "1416301023c349b6ff26049b8e24809da29a007e29d94696777597333cbf45a0",
+      "moves": 30,
+      "tileSeed": 759,
+      "goals": [
+        {
+          "family": "floor",
+          "count": 76
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 5,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L005.json",
+      "sourceSHA256": "a55fb879590e89abbdd65720eed62059c810dbd0504d4768a81134b9224fc2f3",
+      "configHash": "a55fb879590e89abbdd65720eed62059c810dbd0504d4768a81134b9224fc2f3",
+      "moves": 25,
+      "tileSeed": 4,
+      "goals": [
+        {
+          "family": "floor",
+          "count": 58
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 6,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L006.json",
+      "sourceSHA256": "d4550c32cf8842e78152f85960e7065b3a5847cef573ac9be3da89283d00ee55",
+      "configHash": "d4550c32cf8842e78152f85960e7065b3a5847cef573ac9be3da89283d00ee55",
+      "moves": 36,
+      "tileSeed": 268,
+      "goals": [
+        {
+          "type": "clear_obstacle",
+          "family": "crate",
+          "count": 36
+        },
+        {
+          "type": "cover_floor",
+          "family": "floor",
+          "count": 72
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 7,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L007.json",
+      "sourceSHA256": "ba40dc5238ae6fc61fd9e2ec179fa81b1754690089af1d2115859c5baf322856",
+      "configHash": "ba40dc5238ae6fc61fd9e2ec179fa81b1754690089af1d2115859c5baf322856",
+      "moves": 30,
+      "tileSeed": 802403,
+      "goals": [
+        {
+          "count": 63,
+          "family": "violet"
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 8,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L008.json",
+      "sourceSHA256": "f7a58ad794ec1fecac448d2ab4ad4f06adb85ec77a197270d64c1c6956e63cec",
+      "configHash": "f7a58ad794ec1fecac448d2ab4ad4f06adb85ec77a197270d64c1c6956e63cec",
+      "moves": 34,
+      "tileSeed": 277008,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "violet",
+          "count": 40
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 9,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L009.json",
+      "sourceSHA256": "2227ac26911b99fe933185d70fea10c566452db4212cafbb89861352664b0233",
+      "configHash": "2227ac26911b99fe933185d70fea10c566452db4212cafbb89861352664b0233",
+      "moves": 26,
+      "tileSeed": 277009,
+      "goals": [
+        {
+          "family": "violet",
+          "count": 78
+        },
+        {
+          "family": "floor",
+          "count": 86
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 10,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L010.json",
+      "sourceSHA256": "1444b0e3a1631d35d4b0fd30ef15bb12487fa8bea5c85ca0ecda6f92e1b34ad3",
+      "configHash": "1444b0e3a1631d35d4b0fd30ef15bb12487fa8bea5c85ca0ecda6f92e1b34ad3",
+      "moves": 28,
+      "tileSeed": 280010,
+      "goals": [
+        {
+          "family": "coin",
+          "count": 25
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 11,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L011.json",
+      "sourceSHA256": "e9641c512f4019a64e89de1ef28f070f0e355606bec83349676e2f5edfe69d1f",
+      "configHash": "e9641c512f4019a64e89de1ef28f070f0e355606bec83349676e2f5edfe69d1f",
+      "moves": 30,
+      "tileSeed": 281011,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 5
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 12,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L012.json",
+      "sourceSHA256": "5acbadbccf2fdcb95bab4d20741a8e685333ddb8ecccd765858723030937caa4",
+      "configHash": "5acbadbccf2fdcb95bab4d20741a8e685333ddb8ecccd765858723030937caa4",
+      "moves": 30,
+      "tileSeed": 282012,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 4
+        },
+        {
+          "family": "crate",
+          "count": 26
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 13,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L013.json",
+      "sourceSHA256": "0a128385fb943847bd3432b984b19dec932188565e12a62f61a9ee4a4f7f388d",
+      "configHash": "0a128385fb943847bd3432b984b19dec932188565e12a62f61a9ee4a4f7f388d",
+      "moves": 39,
+      "tileSeed": 283013,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 8
+        },
+        {
+          "family": "floor",
+          "count": 95
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 14,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L014.json",
+      "sourceSHA256": "a3f2b14f5f8c2fa9b58fa679efd69f0a1962bff8fe1b831737e5a0b8fe0dbb33",
+      "configHash": "a3f2b14f5f8c2fa9b58fa679efd69f0a1962bff8fe1b831737e5a0b8fe0dbb33",
+      "moves": 27,
+      "tileSeed": 423951,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 2
+        },
+        {
+          "family": "violet",
+          "count": 66
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 15,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L015.json",
+      "sourceSHA256": "a8dcba9d0bbd000922da56b99fbad5234e3ebae69198573da318b4a8c38efb9b",
+      "configHash": "a8dcba9d0bbd000922da56b99fbad5234e3ebae69198573da318b4a8c38efb9b",
+      "moves": 35,
+      "tileSeed": 36015,
+      "goals": [
+        {
+          "count": 3,
+          "family": "emerald"
+        },
+        {
+          "count": 20,
+          "family": "coin"
+        },
+        {
+          "count": 27,
+          "family": "crate"
+        },
+        {
+          "count": 84,
+          "family": "floor"
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 16,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L016.json",
+      "sourceSHA256": "6b6ef7d9c73a51492b1a5da35564879888dbfb7d18e7406629b0959f4cd08b53",
+      "configHash": "6b6ef7d9c73a51492b1a5da35564879888dbfb7d18e7406629b0959f4cd08b53",
+      "moves": 25,
+      "tileSeed": 36016,
+      "goals": [
+        {
+          "family": "ghost",
+          "count": 55
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 17,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L017.json",
+      "sourceSHA256": "c5083656ad0605068f52f59b8c49b37f3bee39e3826c2c9810129ec8708dbc57",
+      "configHash": "c5083656ad0605068f52f59b8c49b37f3bee39e3826c2c9810129ec8708dbc57",
+      "moves": 30,
+      "tileSeed": 36005,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 29
+        },
+        {
+          "family": "ghost",
+          "count": 36
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 18,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L018.json",
+      "sourceSHA256": "725d74b6e654397b585ca2640ed076761c41d5a3d0a024a82913126a95e4bd6f",
+      "configHash": "725d74b6e654397b585ca2640ed076761c41d5a3d0a024a82913126a95e4bd6f",
+      "moves": 30,
+      "tileSeed": 36032,
+      "goals": [
+        {
+          "family": "ghost",
+          "count": 35
+        },
+        {
+          "family": "violet",
+          "count": 45
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 19,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L019.json",
+      "sourceSHA256": "3fafbae38fa002241060e42def7429c2dcf8004423cf934f6698fbaf152f7896",
+      "configHash": "3fafbae38fa002241060e42def7429c2dcf8004423cf934f6698fbaf152f7896",
+      "moves": 29,
+      "tileSeed": 36020,
+      "goals": [
+        {
+          "family": "ghost",
+          "count": 30
+        },
+        {
+          "family": "emerald",
+          "count": 5
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 20,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L020.json",
+      "sourceSHA256": "c09c2327a28631d4b33f86c644bfd62713e68e453eedaeadd1c3df382484d80d",
+      "configHash": "c09c2327a28631d4b33f86c644bfd62713e68e453eedaeadd1c3df382484d80d",
+      "moves": 31,
+      "tileSeed": 36023,
+      "goals": [
+        {
+          "count": 32,
+          "family": "ghost"
+        },
+        {
+          "count": 35,
+          "family": "coin"
+        },
+        {
+          "count": 30,
+          "family": "violet"
+        },
+        {
+          "count": 80,
+          "family": "floor"
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 21,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L021.json",
+      "sourceSHA256": "6ad58308cb9d54268279f17d53107c62ebad6ccf2fb70cb0a78d4eeb94aee0db",
+      "configHash": "6ad58308cb9d54268279f17d53107c62ebad6ccf2fb70cb0a78d4eeb94aee0db",
+      "moves": 27,
+      "tileSeed": 58221,
+      "goals": [
+        {
+          "count": 16,
+          "family": "rainlight"
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 22,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L022.json",
+      "sourceSHA256": "c6202baa57a0892a1f3a62f4f6a272a83e946a256a221c9ba1f1ab3cfa23c8a0",
+      "configHash": "c6202baa57a0892a1f3a62f4f6a272a83e946a256a221c9ba1f1ab3cfa23c8a0",
+      "moves": 27,
+      "tileSeed": 58259,
+      "goals": [
+        {
+          "count": 53,
+          "family": "crate"
+        },
+        {
+          "count": 16,
+          "family": "rainlight"
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 23,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L023.json",
+      "sourceSHA256": "9957ba6bc31078f5366da8d8d719b229b159ff3a5ec3e8f2726e7f1a2b941b46",
+      "configHash": "9957ba6bc31078f5366da8d8d719b229b159ff3a5ec3e8f2726e7f1a2b941b46",
+      "moves": 34,
+      "tileSeed": 58223,
+      "goals": [
+        {
+          "family": "rainlight",
+          "count": 24
+        },
+        {
+          "family": "violet",
+          "count": 40
+        },
+        {
+          "family": "floor",
+          "count": 74
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 24,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L024.json",
+      "sourceSHA256": "efdaddd5c9c253542d8a2dfc9599d684c38cd56235689b4e6c03c2e9a9c96eff",
+      "configHash": "efdaddd5c9c253542d8a2dfc9599d684c38cd56235689b4e6c03c2e9a9c96eff",
+      "moves": 32,
+      "tileSeed": 58224,
+      "goals": [
+        {
+          "family": "ghost",
+          "count": 40
+        },
+        {
+          "family": "rainlight",
+          "count": 32
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 25,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L025.json",
+      "sourceSHA256": "3eb00c0ecf692776159669da0020740a1eac3b792f91f4565a683d644a16d920",
+      "configHash": "3eb00c0ecf692776159669da0020740a1eac3b792f91f4565a683d644a16d920",
+      "moves": 38,
+      "tileSeed": 58358,
+      "goals": [
+        {
+          "family": "coin",
+          "count": 8
+        },
+        {
+          "family": "rainlight",
+          "count": 8
+        },
+        {
+          "family": "violet",
+          "count": 44
+        },
+        {
+          "family": "floor",
+          "count": 72
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 26,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L026.json",
+      "sourceSHA256": "1c401867eb65f952bafbfe38064b57ea957511e2de472e9628e9059f9f34a15d",
+      "configHash": "1c401867eb65f952bafbfe38064b57ea957511e2de472e9628e9059f9f34a15d",
+      "moves": 21,
+      "tileSeed": 58229,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 39
+        },
+        {
+          "family": "emerald",
+          "count": 6
+        },
+        {
+          "family": "floor",
+          "count": 97
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 27,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L027.json",
+      "sourceSHA256": "87f231e1a3855986765dbc84313e04188392216f7d5ca7ddfef993f1b30cfddb",
+      "configHash": "87f231e1a3855986765dbc84313e04188392216f7d5ca7ddfef993f1b30cfddb",
+      "moves": 16,
+      "tileSeed": 58315,
+      "goals": [
+        {
+          "family": "ghost",
+          "count": 45
+        },
+        {
+          "family": "violet",
+          "count": 54
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 28,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L028.json",
+      "sourceSHA256": "7496988dff7f57321089e3720782faf0c707709b7a4774e013e66535b80fa58a",
+      "configHash": "7496988dff7f57321089e3720782faf0c707709b7a4774e013e66535b80fa58a",
+      "moves": 26,
+      "tileSeed": 58228,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 8
+        },
+        {
+          "family": "crate",
+          "count": 10
+        },
+        {
+          "family": "floor",
+          "count": 68
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 29,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L029.json",
+      "sourceSHA256": "80c55aeab1aad2893bfdb74dd0ac6c3305c2cb863d080ce0e356837fe1c72c2c",
+      "configHash": "80c55aeab1aad2893bfdb74dd0ac6c3305c2cb863d080ce0e356837fe1c72c2c",
+      "moves": 35,
+      "tileSeed": 58229,
+      "goals": [
+        {
+          "family": "rainlight",
+          "count": 64
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 30,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L030.json",
+      "sourceSHA256": "a64489b62841004242819fcf755ccd0ee1d4c40d3066dd1bc448ab3b9ff170b5",
+      "configHash": "a64489b62841004242819fcf755ccd0ee1d4c40d3066dd1bc448ab3b9ff170b5",
+      "moves": 30,
+      "tileSeed": 58230,
+      "goals": [
+        {
+          "family": "rainlight",
+          "count": 16
+        },
+        {
+          "family": "laser",
+          "count": 2
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 31,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L031.json",
+      "sourceSHA256": "c73aaa56cb631fd7ff135095ef6738e8f01b09506754ec9558df4e91c552d241",
+      "configHash": "c73aaa56cb631fd7ff135095ef6738e8f01b09506754ec9558df4e91c552d241",
+      "moves": 17,
+      "tileSeed": 58331,
+      "goals": [
+        {
+          "family": "floor",
+          "count": 45
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 32,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L032.json",
+      "sourceSHA256": "03d5701c1a4d950a327210e3783e346a763202bcb94f659e179c611854b7c660",
+      "configHash": "03d5701c1a4d950a327210e3783e346a763202bcb94f659e179c611854b7c660",
+      "moves": 18,
+      "tileSeed": 58332,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 2
+        },
+        {
+          "family": "floor",
+          "count": 36
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 33,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L033.json",
+      "sourceSHA256": "a34864c5fbe11f8859a19f0968f233b22e2e402c7aa42a8706e7fbb8edf35c9e",
+      "configHash": "a34864c5fbe11f8859a19f0968f233b22e2e402c7aa42a8706e7fbb8edf35c9e",
+      "moves": 20,
+      "tileSeed": 58333,
+      "goals": [
+        {
+          "family": "ghost",
+          "count": 100
+        },
+        {
+          "family": "floor",
+          "count": 45
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 34,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L034.json",
+      "sourceSHA256": "f5e2bb73e5c459b98c285568b106886a119fb789d277dddeb17696f1f23b70ec",
+      "configHash": "f5e2bb73e5c459b98c285568b106886a119fb789d277dddeb17696f1f23b70ec",
+      "moves": 26,
+      "tileSeed": 58334,
+      "goals": [
+        {
+          "family": "rainlight",
+          "count": 24
+        },
+        {
+          "family": "crate",
+          "count": 24
+        },
+        {
+          "family": "floor",
+          "count": 24
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 35,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L035.json",
+      "sourceSHA256": "219c6dc95ccd32c7c66dc0d614b66c001263192610a3748f762e8956d85cc91e",
+      "configHash": "219c6dc95ccd32c7c66dc0d614b66c001263192610a3748f762e8956d85cc91e",
+      "moves": 18,
+      "tileSeed": 35035,
+      "goals": [
+        {
+          "family": "violet",
+          "count": 50
+        },
+        {
+          "family": "laser",
+          "count": 2
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 36,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L036.json",
+      "sourceSHA256": "6d306b628575668b1bf7f04e22ee00f5b2775fd5cdbc1caa2ff4e77c80ff8ee4",
+      "configHash": "6d306b628575668b1bf7f04e22ee00f5b2775fd5cdbc1caa2ff4e77c80ff8ee4",
+      "moves": 30,
+      "tileSeed": 35036,
+      "goals": [
+        {
+          "family": "ghost",
+          "count": 24
+        },
+        {
+          "family": "rainlight",
+          "count": 40
+        },
+        {
+          "family": "floor",
+          "count": 79
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 37,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L037.json",
+      "sourceSHA256": "1adfd389b55c758dab2c93f551eabfb4b6069c1d998e4b188e7410992c0c2893",
+      "configHash": "1adfd389b55c758dab2c93f551eabfb4b6069c1d998e4b188e7410992c0c2893",
+      "moves": 17,
+      "tileSeed": 35037,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 15
+        },
+        {
+          "family": "emerald",
+          "count": 5
+        },
+        {
+          "family": "violet",
+          "count": 48
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 38,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L038.json",
+      "sourceSHA256": "9c88e29ad5abce1eb4113aa2aa3bed603d8fac406173151f829432eafc5f44f8",
+      "configHash": "9c88e29ad5abce1eb4113aa2aa3bed603d8fac406173151f829432eafc5f44f8",
+      "moves": 27,
+      "tileSeed": 35038,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 40
+        },
+        {
+          "family": "rainlight",
+          "count": 20
+        },
+        {
+          "family": "floor",
+          "count": 95
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 39,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L039.json",
+      "sourceSHA256": "e389c741d0760dc13db53dde1a5e05b5e6db23b448f7aca9b820c5d6c258fbec",
+      "configHash": "e389c741d0760dc13db53dde1a5e05b5e6db23b448f7aca9b820c5d6c258fbec",
+      "moves": 25,
+      "tileSeed": 35039,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 13
+        },
+        {
+          "family": "ghost",
+          "count": 42
+        },
+        {
+          "family": "floor",
+          "count": 50
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 40,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L040.json",
+      "sourceSHA256": "15cbf25638b53698dc0fddc2634d315190b58a18f3d72c49b73c79ce41ac9eb4",
+      "configHash": "15cbf25638b53698dc0fddc2634d315190b58a18f3d72c49b73c79ce41ac9eb4",
+      "moves": 18,
+      "tileSeed": 355040,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 28
+        },
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "floor",
+          "count": 28
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 41,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L041.json",
+      "sourceSHA256": "da3000b43ccbae6a819d66b463f3e62f4e16fb7a58a7125eb86ccbf08862b579",
+      "configHash": "da3000b43ccbae6a819d66b463f3e62f4e16fb7a58a7125eb86ccbf08862b579",
+      "moves": 18,
+      "tileSeed": 356041,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 63
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 42,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L042.json",
+      "sourceSHA256": "50cafc98083706bde46ceab518927e13ef18d9426fb79d6838b46c81308f34ee",
+      "configHash": "50cafc98083706bde46ceab518927e13ef18d9426fb79d6838b46c81308f34ee",
+      "moves": 16,
+      "tileSeed": 358042,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 40
+        },
+        {
+          "family": "crate",
+          "count": 40
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 43,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L043.json",
+      "sourceSHA256": "4e3e402bdecdec05991945a179b4e1b482557c69a601bff797c2af77041cfd52",
+      "configHash": "4e3e402bdecdec05991945a179b4e1b482557c69a601bff797c2af77041cfd52",
+      "moves": 16,
+      "tileSeed": 359043,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 36
+        },
+        {
+          "family": "violet",
+          "count": 36
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 44,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L044.json",
+      "sourceSHA256": "33558ce8e426b0b20f2bd455903abe205b26bf700642b1ceed397cb0005012e8",
+      "configHash": "33558ce8e426b0b20f2bd455903abe205b26bf700642b1ceed397cb0005012e8",
+      "moves": 19,
+      "tileSeed": 360044,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 48
+        },
+        {
+          "family": "rainlight",
+          "count": 24
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 45,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L045.json",
+      "sourceSHA256": "52fb072774827cf613fc67fd5267f9cef9313e84154aa0a57adca431eee3a5d9",
+      "configHash": "52fb072774827cf613fc67fd5267f9cef9313e84154aa0a57adca431eee3a5d9",
+      "moves": 20,
+      "tileSeed": 361045,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 63
+        },
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "floor",
+          "count": 81
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 46,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L046.json",
+      "sourceSHA256": "54c3b093dc9c59838fb9b87fbacbf07b949dd01cb7606303c0c0040e7de378b2",
+      "configHash": "54c3b093dc9c59838fb9b87fbacbf07b949dd01cb7606303c0c0040e7de378b2",
+      "moves": 24,
+      "tileSeed": 362046,
+      "goals": [
+        {
+          "family": "rainlight",
+          "count": 36
+        },
+        {
+          "family": "emerald",
+          "count": 2
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 47,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L047.json",
+      "sourceSHA256": "3e9cc7666d6ebf7d6738ee8ae15519d27711fbf154cff9c5966eeafb07f526bb",
+      "configHash": "3e9cc7666d6ebf7d6738ee8ae15519d27711fbf154cff9c5966eeafb07f526bb",
+      "moves": 20,
+      "tileSeed": 363047,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 32
+        },
+        {
+          "family": "ghost",
+          "count": 30
+        },
+        {
+          "family": "floor",
+          "count": 40
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 48,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L048.json",
+      "sourceSHA256": "b04295335604687df4b546002c2c1e058fec924a4ed61b2acaad24ef694cb67a",
+      "configHash": "b04295335604687df4b546002c2c1e058fec924a4ed61b2acaad24ef694cb67a",
+      "moves": 22,
+      "tileSeed": 364048,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 1
+        },
+        {
+          "family": "violet",
+          "count": 56
+        },
+        {
+          "family": "floor",
+          "count": 89
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 49,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L049.json",
+      "sourceSHA256": "bc312d0da3eee342ce92c6c4e2b9a425f01d0aeec205856d125efa9a83879bb2",
+      "configHash": "bc312d0da3eee342ce92c6c4e2b9a425f01d0aeec205856d125efa9a83879bb2",
+      "moves": 31,
+      "tileSeed": 365049,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 34
+        },
+        {
+          "family": "egg",
+          "count": 37
+        },
+        {
+          "family": "floor",
+          "count": 87
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    },
+    {
+      "level": 50,
+      "source": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L050.json",
+      "sourceSHA256": "2012315f4dbe012bff4cc8deb4ff98f8bc91af13c2b13b2bc296fd26c02c27a3",
+      "configHash": "2012315f4dbe012bff4cc8deb4ff98f8bc91af13c2b13b2bc296fd26c02c27a3",
+      "moves": 24,
+      "tileSeed": 467050,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 55
+        },
+        {
+          "family": "coin",
+          "count": 12
+        },
+        {
+          "family": "rainlight",
+          "count": 4
+        },
+        {
+          "family": "floor",
+          "count": 79
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "stars": 1
+      }
+    }
+  ]
+}

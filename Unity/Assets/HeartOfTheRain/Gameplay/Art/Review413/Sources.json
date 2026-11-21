@@ -1,0 +1,34 @@
+{
+    "review":  413,
+    "scope":  "Level 7 grass-green flower bed; connected rendering, goal/intro icon and leaf fragments",
+    "body":  {
+                 "file":  "Resources/HOTR_Grass413/Bed.png",
+                 "sha256":  "83586FF6E82F3ED5887E72C448531F02FBA2977A328D0E7E2E413EC8EF6814A0",
+                 "source":  "OpenAI built-in image generation; full-bleed broadleaf grass-green foliage, no purple flowers",
+                 "importMaxSize":  512,
+                 "wrap":  "Mirror"
+             },
+    "leaf":  {
+                 "file":  "Resources/HOTR_Grass413/Leaf.png",
+                 "sha256":  "CCDF31CCBD2921071C0C841124E07F0EEE12384EAD77AB3AFC8A098387B66E66",
+                 "source":  "OpenAI built-in image generation; single green leaf with transparent alpha",
+                 "importMaxSize":  128
+             },
+    "icon":  {
+                 "file":  "Resources/HOTR_Grass413/Icon.png",
+                 "source":  "Native Unity preparation from the same bed texture and production region contour",
+                 "importMaxSize":  128
+             },
+    "reference":  "Review412/Reference/Opening.png is a spacing/composition observation; no reference UI/art extracted into the new texture",
+    "levelData":  {
+                      "file":  "M47/Data/Levels/C01_L007.json",
+                      "sha256":  "BA40DC5238AE6FC61FD9E2EC179FA81B1754690089AF1D2115859C5BAF322856",
+                      "changed":  false
+                  },
+    "palette":  [
+                    "Leaf 1",
+                    "Heart 2",
+                    "Sun 4",
+                    "Drop 5"
+                ]
+}

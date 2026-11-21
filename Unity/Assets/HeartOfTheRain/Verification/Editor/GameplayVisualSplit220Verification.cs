@@ -23,6 +23,18 @@ namespace HeartOfTheRain.Verification {
             try{
                 var ui=AssetDatabase.LoadAssetAtPath<GameplayUIAssets>("Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset");
                 Check(ui!=null&&ui.boards!=null,"Live gameplay asset");var assets=ui.boards;bank=new M46AtlasBank(assets);
+                var empty=new BoardSnapshot{pieces=Array.Empty<Piece>(),goals=Array.Empty<Goal>()};
+                var obstacleWave=new BoardStep{before=empty,after=empty};
+                foreach(string family in new[]{"crate","egg","emerald","ghostbox"})
+                    obstacleWave.damage.Add(new Damage{family=family,beforeHP=1,afterHP=0});
+                obstacleWave.removed.Add(new Removed{cause="ghost_release",piece=new Piece{family="ghostbox"}});
+                obstacleWave.removed.Add(new Removed{cause="safe_open",piece=new Piece{family="safe"}});
+                var preparedWave=new CommandResourcePreparation(assets).Detach().Build(new[]{obstacleWave}).Phase(0);
+                var directWave=bank.RequiredResources(new[]{obstacleWave});
+                foreach(string key in new[]{"crateBurst325","eggCracked","eggShell401_1","emeraldShatter324","amethystShatter324","ghostbox_open","ghostBoxBurst325","collectionGlint"}){
+                    string path=assets.bodies.Single(body=>body.key==key).resource;
+                    Check(preparedWave.Contains(path)&&directWave.Contains(path)&&Resources.Load<Texture2D>(path),"Obstacle effect is resolved before playback: "+key);
+                }
                 var pre=AssetDatabase.LoadAssetAtPath<PreLevelAssets>("Assets/HeartOfTheRain/App/PreLevel/PreLevelAssets.asset");
                 Check(pre!=null,"Starting-power icon asset");
                 string[] startingNames={"Rocket","Bomb","RainbowOrb","GoldenSeeker"};
@@ -130,10 +142,17 @@ namespace HeartOfTheRain.Verification {
                     }
                     report.powerKinds++;
                 }
-                var shapedBoard=new BoardModel(JsonUtility.FromJson<LevelData>(assets.levels[15].text));
+                BoardModel shapedBoard=null;Piece shapedGem=null;
+                foreach(var levelAsset in assets.levels){
+                    var candidate=new BoardModel(JsonUtility.FromJson<LevelData>(levelAsset.text));
+                    int candidateWidth=candidate.Level.columns;
+                    var gem=candidate.Pieces.Values.FirstOrDefault(p=>p.family=="gem"&&
+                        Enumerable.Range(0,candidateWidth).Any(x=>!candidate.Active.Contains(p.y*candidateWidth+x)));
+                    if(gem==null)continue;
+                    shapedBoard=candidate;shapedGem=gem;break;
+                }
+                Check(shapedBoard!=null&&shapedGem!=null,"Live campaign provides a gem on an incomplete board row");
                 int width=shapedBoard.Level.columns;
-                var shapedGem=shapedBoard.Pieces.Values.First(p=>p.family=="gem"&&
-                    Enumerable.Range(0,width).Any(x=>!shapedBoard.Active.Contains(p.y*width+x)));
                 shapedBoard.InjectReviewPower(shapedGem.x,shapedGem.y,4);
                 var shapedTurn=shapedBoard.Tap(shapedGem.x,shapedGem.y);
                 Check(shapedTurn.accepted,"Rocket activates on a shaped board");

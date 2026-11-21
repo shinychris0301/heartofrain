@@ -112,6 +112,7 @@ namespace HeartOfTheRain.App.RuStore
         }
         [Serializable] sealed class WalletCommand { public string commandId; public long expectedRevision; }
         [Serializable] sealed class ReserveCommand { public string commandId; public long expectedRevision; public int level; public int[] starting; }
+        [Serializable] sealed class VersionedReserveCommand { public string commandId, configHash; public long expectedRevision; public int level; public int[] starting; }
         [Serializable] sealed class ToolCommand { public string commandId; public long expectedRevision; public int tool; }
         [Serializable] sealed class CreateCommand { public string commandId, productId; }
         [Serializable] sealed class ReconcileCommand { public string invoiceId; }
@@ -399,6 +400,12 @@ namespace HeartOfTheRain.App.RuStore
         public void Reserve(string commandId, long revision, int level, int[] starting, Action<PayReply<RuStoreWalletMutation>> done) {
             if(!Require(WalletReady && ValidCommand(commandId, revision) && level >= 1 && level <= 50 && Four(starting) && starting.All(v => v <= 1), done)) return;
             Send("POST", "/v1/attempts/reserve", new ReserveCommand { commandId = commandId, expectedRevision = revision, level = level, starting = (int[])starting.Clone() }, json => Mutation(json, "attempt.reserve", null), done);
+        }
+        public void ReserveVersioned(string commandId, long revision, int level, int[] starting, string configHash, Action<PayReply<RuStoreWalletMutation>> done) {
+            if(!Require(WalletReady && ValidCommand(commandId, revision) && level >= 1 && level <= 50 && Four(starting) && starting.All(v => v <= 1) &&
+                configHash != null && Regex.IsMatch(configHash, @"\A[0-9a-f]{64}\z"), done)) return;
+            Send("POST", "/v1/attempts/reserve-versioned", new VersionedReserveCommand { commandId = commandId, expectedRevision = revision,
+                level = level, starting = (int[])starting.Clone(), configHash = configHash }, json => Mutation(json, "attempt.reserve", null), done);
         }
         void AttemptCommand(string operation, string commandId, long revision, string attemptId, Action<PayReply<RuStoreWalletMutation>> done) {
             if(!Require((operation == "quit" || WalletReady) && ValidCommand(commandId, revision) && PayRequest.Hex(attemptId), done)) return;

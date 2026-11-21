@@ -40,7 +40,7 @@ namespace HeartOfTheRain.App.Profile
         }
         public void Initialize(HomePage owner)
         {
-            if(home)return;assets=Resources.Load<ProfileAssets>("HeartOfTheRainProfile/Config");
+            if(home)return;assets=Resources.Load<ProfileAssets>(ProfileAssets.ResourcePath);
             if(!assets||!assets.home){Debug.LogWarning("Profile assets are missing. Import the complete M71 module.",owner);return;}
             home=owner;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -172,7 +172,9 @@ namespace HeartOfTheRain.App.Profile
             SetButton(join,"Join");SetButton(save,"Save");SetButton(cancel,"Cancel");
             string[] names={"Avatars","Banners","Frames","Stats"};for(int i=0;i<4;i++){SetButton(tabs[i],names[i]);tabs[i].transform.GetChild(0).GetComponent<Image>().sprite=assets.Find(tab==i?"TabActive":"TabInactive");tabs[i].GetComponentInChildren<Text>().color=tab==i?new Color32(255,231,121,255):new Color32(185,217,248,255);}
             sectionTitle.text=ProfileText.T(new[]{"Choose your avatar","Choose your banner","Choose your frame","Your journey"}[tab]);
-            status.text=tab==3?(ServerSelected?ServerRecordsSummary():""):selectionError.Length>0?ProfileText.T(selectionError):ProfileText.T(tab==0?d.avatarId:tab==1?d.bannerId:d.frameId)+" "+ProfileText.T("Selected").ToLowerInvariant();
+            var selectedLabel=tab==0?string.Format(ProfileText.T("Selected avatar"),ProfileText.T(d.avatarId)):
+                ProfileText.T(tab==1?d.bannerId:d.frameId)+" "+ProfileText.T("Selected").ToLowerInvariant();
+            status.text=tab==3?(ServerSelected?ServerRecordsSummary():""):selectionError.Length>0?ProfileText.T(selectionError):selectedLabel;
             UpdateFonts(panel);UpdatePortrait(portrait,d.avatarId,d.frameId);Cover(banner,assets.Find("Banner_"+d.bannerId));bool hasCheck=tab!=3&&selectionError.Length==0;statusCheck.transform.parent.gameObject.SetActive(hasCheck);float statusWidth=Mathf.Min(620,status.preferredWidth),checkSpace=hasCheck?73:0;float sx=(800-statusWidth-checkSpace)/2;Place((RectTransform)statusCheck.transform.parent,sx,696,58,59);Place(status.rectTransform,sx+checkSpace,696,statusWidth,65);
             renameTitle.text=ProfileText.T("Change name");renameHint.text=ProfileText.T("Name hint");errorLabel.text=error.Length==0?"":ProfileText.T(error);UpdateFonts(panel);UpdateFonts(renamePanel);
             FitName(nameLabel,d.displayName,44);
@@ -201,8 +203,10 @@ namespace HeartOfTheRain.App.Profile
             }
             else
             {
-                var ids=tab==0?ProfileRules.Avatars:tab==1?ProfileRules.Banners:ProfileRules.Frames;int cols=tab==1?1:3;float cell=(width-gap*(cols-1))/cols;
-                float visual=tab==1?186:230,rowH=tab==1?248:tab==2?328:293;
+                var ids=tab==0?ProfileRules.Avatars:tab==1?ProfileRules.Banners:ProfileRules.Frames;
+                int cols=tab==0?4:tab==1?1:3;
+                float cell=(width-gap*(cols-1))/cols;
+                float visual=tab==0?cell:tab==1?186:230,rowH=tab==0?cell+63:tab==1?248:328;
                 for(int i=0;i<ids.Length;i++)
                 {
                     string id=ids[i];int selectedTab=tab;var tile=R("Choice "+id,content);Place(tile,(i%cols)*(cell+gap),(i/cols)*rowH,cell,rowH-25);
@@ -211,6 +215,7 @@ namespace HeartOfTheRain.App.Profile
                     if(tab==1){var rect=R("Banner choice "+i,tile,false);Place(rect,0,0,cell,visual);var im=rect.gameObject.AddComponent<RawImage>();im.raycastTarget=false;Cover(im,assets.Find("Banner_"+id));}
                     else{var pic=MakePortrait(tile,"Tile portrait "+i,tab==0?id:d.avatarId,tab==2?id:d.frameId,false);Place(pic,0,0,cell,visual);}
                     var label=Label(tile,"Choice label "+i,33,true,Ink);Place(label.rectTransform,0,visual,cell,tab==2?73:38);label.text=ProfileText.T(id);
+                    if(tab==0)LabelFit.Apply(label,cell,38,20);
                     bool active=tab==0?d.avatarId==id:tab==1?d.bannerId==id:d.frameId==id;
                     if(active){var tick=CircleImage(tile,"Selected "+i,"CheckSource");Place((RectTransform)tick.transform.parent,cell-58,visual-56,58,59);}
                 }

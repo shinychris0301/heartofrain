@@ -8,7 +8,10 @@ namespace HeartOfTheRain.App.Settings
     public sealed class GameplaySettingsAssets:ScriptableObject
     {
         public PreLevelAssets approvedUI; public HomeSprite[] sprites;
-        [Tooltip("Original review loop. Replace after music approval.")] public AudioClip reviewMusic;
+        public Material exitButtonMaterial;
+        [Tooltip("Background music played during a level.")] public AudioClip reviewMusic;
+        public AudioClip menuMusic;
+        public AudioClip MenuMusic => menuMusic ? menuMusic : reviewMusic;
         public Sprite Find(string key){var own=Array.Find(sprites,s=>s.id==key);return own!=null?own.sprite:approvedUI.Find(key);}
     }
 }

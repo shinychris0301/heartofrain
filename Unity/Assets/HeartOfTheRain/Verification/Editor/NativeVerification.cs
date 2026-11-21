@@ -9,6 +9,7 @@ using UnityEngine;
 using HeartOfTheRain.M46;
 using HeartOfTheRain.M47;
 using HeartOfTheRain.M48;
+using HeartOfTheRain.App.FirstStart;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.PreLevel;
 using HeartOfTheRain.App.LevelComplete;
@@ -25,6 +26,92 @@ namespace HeartOfTheRain.Verification
             public int stage;
             public int Read(string key,int fallback)=>key==HeartOfTheRain.App.FirstStart.FirstStartSession.StageKey?stage:fallback;
             public void Write(string key,int value){}public void Flush(){}
+        }
+        static void CheckPracticeSprites(BoardPresentation view,M46AtlasBank bank,BoardSnapshot snapshot,
+            BoardStep step=null,float current=0,float started=0)
+        {
+            Require(snapshot.pieces.Where(p=>p.family=="gem").All(p=>RegularTiles402.Contains(p.color)),
+                "An onboarding board contains a retired regular tile.");
+            foreach(var draw in view.Sample(step,snapshot,current,started))
+            {
+                Require(draw.key!="tile0"&&draw.key!="tile3","Onboarding playback requested a retired tile sprite.");
+                var sprite=bank.Get(draw);
+                if(step==null)Require(sprite!=null,"The practice board's current sprite is missing: "+draw.key);
+            }
+        }
+
+        public static void CheckFirstStartPractice()
+        {
+            var assets=AssetDatabase.LoadAssetAtPath<FirstStartAssets>("Assets/HeartOfTheRain/App/FirstStart/FirstStartAssets.asset");
+            Require(assets!=null&&assets.Gameplay!=null&&assets.Gameplay.boards!=null&&assets.lessons.Length==3&&
+                assets.Find("FS_CellLight")!=null&&assets.Find("FS_CellSlate")!=null,"Opening practice assets are missing.");
+            var levels=assets.lessons.Select(a=>JsonUtility.FromJson<LevelData>(a.text)).ToArray();
+            using(var bank=new M46AtlasBank(assets.Gameplay.boards))
+            foreach(bool reverse in new[]{false,true})
+            {
+                var session=new FirstStartSession(new StageStore(),levels);
+                Require(session.Stage==FirstStartStage.Prologue&&session.Next()&&session.Stage==FirstStartStage.Chapter&&
+                    session.Next()&&session.Stage==FirstStartStage.Match,"Welcome must enter the guided Match lesson.");
+                foreach(var lesson in new[]{FirstStartStage.Match,FirstStartStage.Rocket,FirstStartStage.Clear})
+                {
+                    var board=session.Board;
+                    Require(session.Stage==lesson&&session.Practice&&!session.CanContinue&&board.Level.columns==5&&board.Level.rows==5&&
+                        board.Active.Count==25&&board.Pieces.Count==25&&board.Level.activeColors.OrderBy(c=>c).SequenceEqual(new[]{1,2,4,5}),
+                        "Practice opens on a full five-by-five board using the four supported regular tiles: "+lesson);
+                    var opening=JsonUtility.ToJson(board.Checkpoint());
+                    var view=new BoardPresentation{columns=5,rows=5,left=-.9f,right=4.9f,bottom=-.9f};
+                    CheckPracticeSprites(view,bank,board.Snapshot());
+                    Require(!session.Swap(0,0,1,0).accepted&&!session.Tap(0,0).accepted&&opening==JsonUtility.ToJson(board.Checkpoint()),
+                        "Unhighlighted input leaves the practice opening intact: "+lesson);
+                    var hint=session.Hint;
+                    TurnResult result;
+                    if(lesson==FirstStartStage.Clear)
+                    {
+                        Require(hint.Length==1&&hint[0].x==2&&hint[0].y==2&&board.At(2,2)?.power==4,
+                            "Clear must start with the center horizontal Rocket ready to tap.");
+                        result=session.Tap(2,2);
+                        Require(result.steps.SelectMany(s=>s.removed).Any(r=>r.piece.family=="crate"&&r.piece.x==4&&r.piece.y==2),
+                            "The practice Rocket clears the crate in its row.");
+                    }
+                    else
+                    {
+                        Require(hint.Length==2&&hint[0].x==2&&hint[0].y==3&&hint[1].x==2&&hint[1].y==2,
+                            "The first two lessons keep their authored highlighted swap.");
+                        var a=hint[reverse?1:0];var b=hint[reverse?0:1];
+                        result=session.Swap(a.x,a.y,b.x,b.y);
+                        var firstMatch=result.steps.FirstOrDefault(s=>s.kind=="match");
+                        Require(firstMatch!=null,"The highlighted swap must immediately make its teaching match: "+lesson);
+                        if(lesson==FirstStartStage.Match)
+                            Require(firstMatch.removed.Where(r=>r.cause=="match").Select(r=>r.piece.x).OrderBy(x=>x).SequenceEqual(new[]{0,1,2})&&
+                                firstMatch.removed.Where(r=>r.cause=="match").All(r=>r.piece.y==2)&&
+                                firstMatch.created.All(p=>p.family!="power"),"Match lesson teaches a three-tile line without an extra power.");
+                        else
+                            Require(firstMatch.created.Count(p=>p.family=="power"&&(p.power==4||p.power==5))==1,
+                                "The four-tile line creates exactly one Rocket in the first match.");
+                    }
+                    Require(result.accepted&&session.Busy&&!session.Next(),"Practice cannot advance before its accepted animation finishes.");
+                    float clock=0;
+                    foreach(var step in BoardPlayback.Build(result.steps,board.Level))
+                    {
+                        view.Add(step,clock);
+                        CheckPracticeSprites(view,bank,step.before,step,clock,clock);
+                        CheckPracticeSprites(view,bank,step.before,step,clock+step.duration*.6f,clock);
+                        clock+=step.duration;
+                    }
+                    CheckPracticeSprites(new BoardPresentation{columns=5,rows=5},bank,board.Snapshot());
+                    session.FinishAnimation();
+                    Require(session.Solved&&session.CanContinue,"Completing the taught action unlocks the next practice lesson.");
+                    session.Retry();
+                    Require(!session.Solved&&opening==JsonUtility.ToJson(session.Board.Checkpoint()),"Retry restores the exact same practice opening.");
+                    if(lesson==FirstStartStage.Clear)session.Tap(2,2);
+                    else session.Swap(2,3,2,2);
+                    session.FinishAnimation();
+                    Require(session.Next(),"A solved practice lesson advances exactly once.");
+                }
+                Require(session.Stage==FirstStartStage.Ready&&session.Next()&&session.Stage==FirstStartStage.Complete,
+                    "All three practice lessons advance to Ready and complete the onboarding flow.");
+            }
+            Debug.Log("PASS_FIRST_START_FOUR_TILE_PRACTICE");
         }
         [Serializable] sealed class ResourceCatalog { public ResourceSize[] textures; }
         [Serializable] sealed class ResourceSize { public string path; public int width, height; }
@@ -109,6 +196,7 @@ namespace HeartOfTheRain.Verification
             var report = new Report { utc = DateTime.UtcNow.ToString("o"), unity = Application.unityVersion };
             RunCase(report, "Pinned editor", () => Require(Application.unityVersion == "2022.3.62f3", "Use the pinned editor."));
             RunCase(report, "Native effects and glow shaders draw visible pixels", NativeRenderProbe.RunAfter);
+            RunCase(report, "First-start guided practice actions and sprites use the four approved tiles", CheckFirstStartPractice);
             RunCase(report, "Portrait lessons retain result and no-cost note in all five locales", () =>
             {
                 var assets=AssetDatabase.LoadAssetAtPath<HeartOfTheRain.App.FirstStart.FirstStartAssets>("Assets/HeartOfTheRain/App/FirstStart/FirstStartAssets.asset");
@@ -142,10 +230,10 @@ namespace HeartOfTheRain.Verification
                             Require((element.asset=="HomeHeaderPanel"?header.Panel:element.asset=="HomeHeaderDefaultAvatar"?header.DefaultAvatar:element.asset=="HomeHeaderConnector"?header.Connector:assets.Find(element.asset)) != null, "Missing Home sprite: " + element.asset);
                 }finally{UnityEngine.Object.DestroyImmediate(header.Panel);UnityEngine.Object.DestroyImmediate(header.DefaultAvatar);UnityEngine.Object.DestroyImmediate(header.Connector);}
             });
-            RunCase(report, "Pre-level lookup reaches all nine gameplay goal sprites", () =>
+            RunCase(report, "Pre-level lookup reaches gameplay goal sprites", () =>
             {
                 var assets = AssetDatabase.LoadAssetAtPath<PreLevelAssets>("Assets/HeartOfTheRain/App/PreLevel/PreLevelAssets.asset");
-                foreach (string family in new[] { "crate","moss","stone","pail","case","gate","crystal","pod","rainlight" })
+                foreach (string family in new[] { "crate","moss","stone","pail","case","gate","emerald","crystal","pod","rainlight" })
                     Require(assets.Find(GameplayHUD.GoalSprite(family)) != null, "Missing goal fallback: " + family);
                 Require(assets.Find("Rocket") != null && assets.Find("Bomb") != null && assets.Find("R4_Start") != null, "Own/Home lookup regressed.");
             });
@@ -165,7 +253,12 @@ namespace HeartOfTheRain.Verification
             }
             RunCase(report, "Moss honors interval and lifetime growth limit", () =>
             {
-                var data=JsonUtility.FromJson<LevelData>(JsonUtility.ToJson(levels[0]));
+                // The current campaign no longer contains moss. Keep exercising
+                // its supported rules with the exact retained Level 4 fixture.
+                var mossAsset=Resources.Load<TextAsset>("HOTR_LegacyLevels265/C01_L004");
+                Require(mossAsset!=null,"Retained moss fixture is missing.");
+                var data=JsonUtility.FromJson<LevelData>(mossAsset.text);
+                Require(data.globalLevel==4&&data.obstacles.Any(o=>o.family=="moss"),"Retained fixture must contain moss.");
                 data.mossRegrowth=new GrowthRule{enabled=true,undamagedMoves=3,maxNewClumps=1};
                 var board=new BoardModel(data);
                 var method=typeof(BoardModel).GetMethod("Regrow",BindingFlags.Instance|BindingFlags.NonPublic);
@@ -193,7 +286,7 @@ namespace HeartOfTheRain.Verification
                 for(int i=0;i<5;i++)method.Invoke(board,new object[]{turn});
                 Require(board.GrowthUsed==2,"Legacy authored growth names were not honored.");
             });
-            RunCase(report, "Pre-level refill price, timer, compact labels and all five locales", () => { PreLevelChecks98(); });
+            RunCase(report, "Pre-level objective and reward layout, refill controls and all five locales", () => { PreLevelChecks98(); });
             RunCase(report, "Obstacle cards require1.5fully-visible foreground seconds with pause/resume anchors", () => { ObstacleTimingChecks99(); });
             RunCase(report, "Shipping build settings enable only Launch and First Start", () =>
             {
@@ -294,14 +387,21 @@ namespace HeartOfTheRain.Verification
                 {
                     var a = new BoardModel(current);
                     var b = new BoardModel(current);
-                    var move = a.LegalSwaps().First();
+                    CompleteRequiredOpening(a);CompleteRequiredOpening(b);
+                    Require(JsonUtility.ToJson(a.Checkpoint())==JsonUtility.ToJson(b.Checkpoint()),"Required opening actions differ with the same seed.");
+                    var move = a.LegalSwaps().FirstOrDefault();
+                    // Some authored openings consist entirely of powers and
+                    // obstacles. Their legal first action is a power tap.
+                    var power = move==null?a.Pieces.Values.Where(p=>p.family=="power").OrderBy(p=>p.id).FirstOrDefault():null;
+                    Require(move!=null||power!=null,"Playing board has no legal swap or power tap.");
                     int before = a.Moves;
-                    Require(a.Swap(move[0].x, move[0].y, move[1].x, move[1].y).accepted, "Legal move rejected.");
-                    Require(b.Swap(move[0].x, move[0].y, move[1].x, move[1].y).accepted, "Repeated move rejected.");
+                    Require((move!=null?a.Swap(move[0].x,move[0].y,move[1].x,move[1].y):a.Tap(power.x,power.y)).accepted, "Legal action rejected.");
+                    Require((move!=null?b.Swap(move[0].x,move[0].y,move[1].x,move[1].y):b.Tap(power.x,power.y)).accepted, "Repeated action rejected.");
                     a.Validate(); b.Validate();
                     Require(a.Moves == before - 1, "Legal action must cost one move.");
                     Require(a.Status != "Resolution limit", "Resolution guard exhausted.");
                     Require(JsonUtility.ToJson(a.Snapshot()) == JsonUtility.ToJson(b.Snapshot()), "Replay state differs.");
+                    Require(JsonUtility.ToJson(a.Checkpoint()) == JsonUtility.ToJson(b.Checkpoint()), "Replay RNG or continuation state differs.");
                 });
                 foreach (int power in new[] { 4, 5, 7, 11, 16, 21 })
                 {
@@ -309,6 +409,19 @@ namespace HeartOfTheRain.Verification
                     RunCase(report, current.id + " standalone power " + kind, () =>
                     {
                         var board = new BoardModel(current);
+                        CompleteRequiredOpening(board);
+                        // Use authored opening powers normally until a gem can
+                        // host the isolated power under test. Never disable a
+                        // tutorial gate or alter the production definition.
+                        for(int preparation=0;!board.Pieces.Values.Any(p=>p.family=="gem")&&preparation<8;preparation++)
+                        {
+                            var openingPower=board.Pieces.Values.Where(p=>p.family=="power").OrderBy(p=>p.id).FirstOrDefault();
+                            Require(openingPower!=null,"Power-only opening has no activatable power.");
+                            int moves=board.Moves;
+                            Require(board.Tap(openingPower.x,openingPower.y).accepted&&board.Moves==moves-1,"Authored opening power was rejected or charged wrongly.");
+                            board.Validate();
+                            Require(board.Status=="Playing","Authored opening power did not leave a playable staging board: "+board.Status);
+                        }
                         var gem = board.Pieces.Values.First(p => p.family == "gem");
                         Require(board.InjectReviewPower(gem.x, gem.y, kind), "Could not stage power.");
                         int before = board.Moves;
@@ -407,6 +520,28 @@ namespace HeartOfTheRain.Verification
             if (Application.isBatchMode) EditorApplication.Exit(report.failed == 0 ? 0 : 1);
         }
 
+        // Current campaign tutorials are part of the model contract. Complete
+        // them through their legal APIs before checks that require ordinary play.
+        static void CompleteRequiredOpening(BoardModel board)
+        {
+            int moves=board.Moves,turn=board.Turn;
+            if(board.OpeningHammerPending)Require(board.UseFreeOpeningHammer(board.Level.freeOpeningHammerX,board.Level.freeOpeningHammerY).accepted,"Required free Hammer was rejected.");
+            if(board.OpeningRamPending)Require(board.UseFreeOpeningRam().accepted,"Required free Ram was rejected.");
+            if(board.OpeningAxePending)Require(board.UseFreeOpeningAxe().accepted,"Required free Axe was rejected.");
+            if(board.OpeningAtlasPending)Require(board.UseFreeOpeningAtlas().accepted,"Required free Atlas was rejected.");
+            Require(board.Moves==moves&&board.Turn==turn,"Free opening action charged a move or turn.");
+            for(int guided=0;board.LaserOpeningPending442&&guided<2;guided++)
+            {
+                var pair=board.LegalSwaps().FirstOrDefault(p=>board.IsLaserOpeningSwap442(p[0].x,p[0].y,p[1].x,p[1].y));
+                Require(pair!=null,"Required guided swap is not legal.");
+                moves=board.Moves;turn=board.Turn;
+                Require(board.Swap(pair[0].x,pair[0].y,pair[1].x,pair[1].y).accepted&&board.Moves==moves-1&&board.Turn==turn+1,"Required guided swap was rejected or charged wrongly.");
+            }
+            Require(!board.OpeningHammerPending&&!board.OpeningRamPending&&!board.OpeningAxePending&&!board.OpeningAtlasPending&&!board.LaserOpeningPending442,"Required opening did not finish.");
+            board.Validate();
+            Require(board.Status=="Playing","Required opening did not leave ordinary play available: "+board.Status);
+        }
+
         public static int ObstacleTimingChecks99()
         {
             int checks=0;Action<bool,string> check=(ok,message)=>{checks++;Require(ok,message);};
@@ -472,14 +607,57 @@ namespace HeartOfTheRain.Verification
                 for(int locale=0;locale<5;locale++)
                 {
                     HeartOfTheRain.App.Localization.GameLocale.Select(locale);
-                    foreach(var size in new[]{new Vector2(320,568),new Vector2(393,852),new Vector2(430,932),new Vector2(768,1024),new Vector2(844,390)})
+                    foreach(var size in new[]{new Vector2(320,480),new Vector2(320,568),new Vector2(393,852),new Vector2(430,932),new Vector2(768,1024),new Vector2(844,390)})
                         foreach(int state in new[]{0,1,2,3})
                         {
                             bool zero=state<2,affordable=state!=0;
-                            var view=new PreLevelViewData{lives=zero?0:state==2?1:5,nextLifeSeconds=1799,canRefill=zero&&affordable,refillCoins=LifeRules.RefillCoins,retry=state==3};
+                            var goals=new[]{new PreLevelGoal{family="crate",count=7},new PreLevelGoal{family="laser",count=27},
+                                new PreLevelGoal{family="violet",count=88},new PreLevelGoal{family="egg",count=123}}.Take(state+1).ToArray();
+                            var view=new PreLevelViewData{lives=zero?0:state==2?1:5,nextLifeSeconds=1799,canRefill=zero&&affordable,
+                                refillCoins=LifeRules.RefillCoins,retry=state==3,goals=goals};
                             var f=PreLevelLayout.Build(size.x,size.y,view);var panel=f.elements.First(e=>e.id=="panel");var play=f.elements.First(e=>e.id=="play");
-                            check(panel.width<=556&&panel.height==(f.landscape?316:452),"Approved pre-level shell geometry retained "+size);
+                            check(panel.width<=556&&panel.height==(f.landscape?352:488),"Pre-level shell has space for the enlarged sections "+size);
+                            check(panel.y>=12&&panel.y+panel.height<=f.height-12&&f.height==Mathf.Max(size.y,panel.height+24),
+                                "Pre-level remains contained in the safe content and exposes compact-height overflow for scrolling "+size);
                             check(!f.elements.Any(e=>e.id.StartsWith("booster-",StringComparison.Ordinal)&&e.id.EndsWith("-name",StringComparison.Ordinal)),"Booster names are absent "+size);
+                            var targetHeading=f.elements.Single(e=>e.id=="targets-label");
+                            float goalsBottom=targetHeading.y+targetHeading.height;
+                            float lastGoalRight=0;
+                            check(f.elements.Count(e=>e.id.StartsWith("target-slot-",StringComparison.Ordinal))==goals.Length,
+                                "Pre-level shows one slot per objective for one to four goals "+size);
+                            for(int i=0;i<goals.Length;i++)
+                            {
+                                var slot=f.elements.Single(e=>e.id=="target-slot-"+i);
+                                var icon=f.elements.Single(e=>e.id=="target-"+i);
+                                var badge=f.elements.Single(e=>e.id=="target-count-"+i);
+                                check(slot.kind=="group"&&slot.parent=="panel"&&slot.y>=targetHeading.y+targetHeading.height&&slot.x>=lastGoalRight-.01f,
+                                    "Objective slots are below their title and clear their neighbors "+i+" "+size);
+                                check(icon.kind=="sprite"&&icon.parent==slot.id&&icon.width>44&&icon.height>44&&
+                                    icon.asset==GameplayHUD.GoalSprite(goals[i].family),"Each enlarged objective keeps its gameplay art key "+i+" "+size);
+                                check(badge.kind=="text"&&badge.parent==slot.id&&badge.text==goals[i].count.ToString()&&
+                                    badge.x+badge.width>icon.x+icon.width/2&&badge.y+badge.height/2>icon.y+icon.height/2,
+                                    "The correct count, including three digits, sits at the lower right of its own objective "+i+" "+size);
+                                goalsBottom=Math.Max(goalsBottom,slot.y+slot.height);
+                                lastGoalRight=slot.x+slot.width;
+                            }
+                            var rewardLabel=f.elements.Single(e=>e.id=="reward-label");
+                            var rewardCoin=f.elements.Single(e=>e.id=="reward-coin");
+                            var rewardCoins=f.elements.Single(e=>e.id=="reward-coins");
+                            var rewardStar=f.elements.Single(e=>e.id=="reward-star");
+                            var rewardStars=f.elements.Single(e=>e.id=="reward-stars");
+                            check(rewardLabel.fontSize>12&&rewardCoin.asset=="RewardCoin"&&rewardStar.asset=="RewardStar_R2"&&
+                                rewardCoin.width==32&&rewardCoin.height==32&&rewardStar.width==32&&rewardStar.height==32,
+                                "The reward heading and existing coin and star art are enlarged "+size);
+                            check(rewardCoins.text==view.rewardCoins.ToString()&&rewardStars.text==view.rewardStars.ToString()&&
+                                rewardCoins.fontSize==22&&rewardStars.fontSize==22&&rewardCoins.x>=rewardCoin.x+rewardCoin.width&&
+                                rewardStar.x>=rewardCoins.x+rewardCoins.width&&rewardStars.x>=rewardStar.x+rewardStar.width,
+                                "Larger reward amounts keep their original values and separate icon/value order "+size);
+                            var boosterLabel=f.elements.Single(e=>e.id=="booster-label");
+                            float rewardsTop=new[]{rewardLabel.y,rewardCoin.y,rewardCoins.y,rewardStar.y,rewardStars.y}.Min();
+                            float rewardsBottom=new[]{rewardLabel,rewardCoin,rewardCoins,rewardStar,rewardStars}.Max(e=>e.y+e.height);
+                            check(rewardsTop>=goalsBottom&&boosterLabel.y==(f.landscape?115:253)&&
+                                (f.landscape?rewardStars.x+rewardStars.width<=boosterLabel.x:rewardsBottom<=boosterLabel.y),
+                                "Enlarged targets and rewards clear the lowered booster selection "+size);
                             for(int i=0;i<4;i++)
                             {
                                 check(f.elements.Any(e=>e.id=="booster-"+i+"-count")&&f.elements.Any(e=>e.id=="booster-"+i&&e.action=="toggle:"+i&&!string.IsNullOrEmpty(e.label)),"Icons/counts and named selection touch target retained "+i);
@@ -492,9 +670,10 @@ namespace HeartOfTheRain.Verification
                                 check(f.elements.Any(e=>e.id=="refill-unaffordable")==!affordable,"Unavailable wallet has an explicit reason while retaining price "+size);
                             }
                             else check(play.action=="play"&&!f.elements.Any(e=>e.id=="life-timer"||e.id=="refill-unaffordable"),"Existing lives retain ordinary Play/retry without refill copy "+size);
-                            foreach(var e in f.elements.Where(e=>e.parent=="panel"))
+                            foreach(var e in f.elements.Where(e=>!string.IsNullOrEmpty(e.parent)))
                             {
-                                check(e.x>=-.01f&&e.y>=-.01f&&e.x+e.width<=panel.width+.01f&&e.y+e.height<=panel.height+.01f,"Contained pre-level element "+e.id+" "+size);
+                                var parent=e.parent=="panel"?panel:f.elements.Single(node=>node.id==e.parent);
+                                check(e.x>=-.01f&&e.y>=-.01f&&e.x+e.width<=parent.width+.01f&&e.y+e.height<=parent.height+.01f,"Contained pre-level element "+e.id+" "+size);
                                 if(e.kind!="text")continue;
                                 text.text=e.text;text.fontSize=e.fontSize;text.rectTransform.sizeDelta=new Vector2(e.width,e.height);LabelFit.Apply(text,e.width,e.height);
                                 check(text.preferredWidth<=e.width+.5f&&text.preferredHeight<=e.height+.5f,"Native localized font fits "+e.id+" locale"+locale+" "+size);

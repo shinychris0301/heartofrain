@@ -6,7 +6,9 @@ from .storage import SCHEMA_VERSION
 
 def database_write_ready(database):
     expected_version = SCHEMA_VERSION
-    if getattr(database, 'sdk_commerce125', False) is True:
+    if getattr(database, 'campaign_versioned126', False) is True:
+        expected_version = 126
+    elif getattr(database, 'sdk_commerce125', False) is True:
         from .sdk_schema125 import SDK_SCHEMA_VERSION
         expected_version = SDK_SCHEMA_VERSION
     try:

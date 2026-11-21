@@ -18,7 +18,7 @@ namespace HeartOfTheRain.M46
     [Serializable] public class ReviewSeekerLaunch {public int x,y,flightIndex=-1;public float conversion,start;}
     [Serializable] public class ReviewBeam {public float x,y,start,travel,bend,end;public int targetX,targetY;}
     [Serializable] public class ReviewPower {public int atlas,x,y;public float end,charge,begin;}
-    [Serializable] public class ReviewBlast {public int x,y;public float start,scale;public bool affectsCells=true;}
+    [Serializable] public class ReviewBlast {public int x,y,radius=2;public float start,scale;public bool affectsCells=true;}
     [Serializable] public class ReviewPlan
     {
         public int columns,rows,kind,originX,originY;public ReviewFlight flight;public ReviewFlight[] flights;public ReviewSeekerLaunch[] seekerLaunches;public float launchTime;public bool rocketVertical;public int requestedTargetX=-1,requestedTargetY=-1;public float primary,duration=4.1f;
@@ -45,9 +45,20 @@ namespace HeartOfTheRain.M46
             {fx.Add(new ReviewFx{atlas=atlas,clip=clip,start=start,duration=duration,x=x,y=y,order=order,scale=scale,angle=angle,vx=vx,vy=vy,driftX=dx,driftY=dy,gravity=gravity,ramp=ramp});}
             void Power(int atlas,int x,int y,float end,float charge=.18f,float begin=0){powers.Add(new ReviewPower{atlas=atlas,x=x,y=y,end=end,charge=charge,begin=begin});}
             void Touch(int x,int y,float t,float dx,float dy){int key=y*c+x;if(live!=null&&!live.Active.Contains(key))return;if(!hits.ContainsKey(key)||t<hits[key].time)hits[key]=new Hit(t,dx,dy);}
+            List<Vector2Int> BestSeekerTargets(List<Vector2Int> available,int hitColor=-1)
+            {
+                var pool=new List<Vector2Int>();int best=0;
+                foreach(var q in available){
+                    int priority=live?.SeekerTargetPriority(q.x,q.y,hitColor)??(covered.Contains(q.y*c+q.x)?3:1);
+                    if(priority==0||priority<best)continue;
+                    if(priority>best){best=priority;pool.Clear();}
+                    pool.Add(q);
+                }
+                return pool;
+            }
             void Blast(int x,int y,float t,int radius=2,float scale=1,bool affectsCells=true)
             {
-                blasts.Add(new ReviewBlast{x=x,y=y,start=t,scale=scale,affectsCells=affectsCells});Emit(0,"Flash",t,.2f,x,y,26,scale);Emit(0,"Rays",t+.02f,16f/30f,x,y,27,scale);Emit(12,"StarBurst",t+.065f,14f/30f,x,y,45,scale*1.45f);
+                blasts.Add(new ReviewBlast{x=x,y=y,radius=radius,start=t,scale=scale,affectsCells=affectsCells});Emit(0,"Flash",t,.2f,x,y,26,scale);Emit(0,"Rays",t+.02f,16f/30f,x,y,27,scale);Emit(12,"StarBurst",t+.065f,14f/30f,x,y,45,scale*1.45f);
                 if(!affectsCells)return;
                 for(int yy=Mathf.Max(0,y-radius);yy<Mathf.Min(r,y+radius+1);yy++)for(int xx=Mathf.Max(0,x-radius);xx<Mathf.Min(c,x+radius+1);xx++)
                 {float dx=xx-x,dy=yy-y,norm=Mathf.Max(.001f,Mathf.Sqrt(dx*dx+dy*dy));Touch(xx,yy,t+Mathf.Max(Mathf.Abs(dx),Mathf.Abs(dy))/40,dx/norm*.38f,dy/norm*.38f);}
@@ -250,7 +261,7 @@ namespace HeartOfTheRain.M46
                 if(available.Contains(requested)){selected.Add(requested);available.Remove(requested);}
                 while(selected.Count<3&&available.Count>0)
                 {
-                    var pool=available.FindAll(q=>covered.Contains(q.y*c+q.x));if(pool.Count==0)pool=new List<Vector2Int>(available);
+                    var pool=BestSeekerTargets(available);if(pool.Count==0)break;
                     float Spread(Vector2Int q){float best=selected.Count==0?0:float.PositiveInfinity;foreach(var v in selected)best=Mathf.Min(best,(q-v).sqrMagnitude);return best;}
                     pool.Sort((a,b)=>{int order=Spread(b).CompareTo(Spread(a));if(order!=0)return order;float da=(a.x-cx)*(a.x-cx)+(a.y-oy)*(a.y-oy),db=(b.x-cx)*(b.x-cx)+(b.y-oy)*(b.y-oy);order=db.CompareTo(da);return order!=0?order:a.y!=b.y?a.y.CompareTo(b.y):a.x.CompareTo(b.x);});
                     selected.Add(pool[0]);available.Remove(pool[0]);
@@ -313,8 +324,8 @@ namespace HeartOfTheRain.M46
                     Emit(29,"RS_Charge",chargeStart,8f/30f,x,y,22,1.4f);Emit(39,"OS_Launch",launch,.2f,x,y,26,.9f);
                     var record=new ReviewSeekerLaunch{x=x,y=y,conversion=conversion,start=launch};seekerLaunches.Add(record);
                     foreach(var d in offsets){int xx=x+d.x,yy=y+d.y;if(xx>=0&&xx<c&&yy>=0&&yy<r)Touch(xx,yy,launch+.025f*(Mathf.Abs(d.x)+Mathf.Abs(d.y)),d.x*.30f,d.y*.30f);}
-                    if(available.Count==0){Emit(38,"OS_Dissolve",launch,8f/60f,x,y,22,1.4f);primary=Mathf.Max(primary,launch);continue;}
-                    var pool=available.FindAll(q=>covered.Contains(q.y*c+q.x));if(pool.Count==0)pool=new List<Vector2Int>(available);
+                    var pool=BestSeekerTargets(available,targetColor);
+                    if(pool.Count==0){Emit(38,"OS_Dissolve",launch,8f/60f,x,y,22,1.4f);primary=Mathf.Max(primary,launch);continue;}
                     pool.Sort((a,q)=>{int da=(a.x-x)*(a.x-x)+(a.y-y)*(a.y-y),db=(q.x-x)*(q.x-x)+(q.y-y)*(q.y-y);return da!=db?db.CompareTo(da):a.y!=q.y?a.y.CompareTo(q.y):a.x.CompareTo(q.x);});
                     var target=pool[0];available.Remove(target);int tx=target.x,ty=target.y;aimedTargets.Add(ty*c+tx);
                     float start=launch+10f/60f,dx=tx-x,dy=ty-y,distance=Mathf.Sqrt(dx*dx+dy*dy),nx=-dy/distance,ny=dx/distance,mx=(x+tx)/2f,my=(y+ty)/2f;
@@ -344,7 +355,7 @@ namespace HeartOfTheRain.M46
                 if(available.Contains(requested)){selected.Add(requested);available.Remove(requested);}
                 while(selected.Count<2&&available.Count>0)
                 {
-                    var pool=available.FindAll(q=>covered.Contains(q.y*c+q.x));if(pool.Count==0)pool=new List<Vector2Int>(available);
+                    var pool=BestSeekerTargets(available);if(pool.Count==0)break;
                     float Spread(Vector2Int q){float best=selected.Count==0?0:float.PositiveInfinity;foreach(var v in selected)best=Mathf.Min(best,(q-v).sqrMagnitude);return best;}
                     pool.Sort((a,b)=>{int order=Spread(b).CompareTo(Spread(a));if(order!=0)return order;float da=(a.x-cx)*(a.x-cx)+(a.y-oy)*(a.y-oy),db=(b.x-cx)*(b.x-cx)+(b.y-oy)*(b.y-oy);order=db.CompareTo(da);return order!=0?order:a.y!=b.y?a.y.CompareTo(b.y):a.x.CompareTo(b.x);});
                     selected.Add(pool[0]);available.Remove(pool[0]);

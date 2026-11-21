@@ -1,0 +1,69 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using UnityEditor;
+using UnityEditor.Build;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace HeartOfTheRain.Verification {
+    // Copied only into the disposable E-drive clone. Separate package, memory
+    // profile probe, development build, and no production signing.
+    public static class FullFlowBuild279 {
+        [Serializable] sealed class Receipt {
+            public string status="FAIL_ISOLATED_FULL_FLOW_BUILD", error="", package="com.heartoftherain.integration279", sha256="";
+            public int errors=-1,warnings=-1;public long bytes;
+            public bool development=true,customSigning=false;
+        }
+        public static void Run(){
+            var receipt=new Receipt();int exit=1;
+            var apk=Environment.GetEnvironmentVariable("HOTR_REVIEW279_APK");
+            var output=Environment.GetEnvironmentVariable("HOTR_REVIEW279_OUTPUT");
+            try {
+                if(Environment.GetEnvironmentVariable("HOTR_REVIEW279_BUILD")!="1"||
+                   Environment.GetEnvironmentVariable("HOTR_REVIEW268_BUILD")!="1"||
+                   string.IsNullOrEmpty(apk)||string.IsNullOrEmpty(output)||File.Exists(apk)||
+                   !Path.GetFullPath(apk).StartsWith("E:\\HOTR_BuildTemp\\Review279\\",StringComparison.OrdinalIgnoreCase)||
+                   !Path.GetFullPath(output).StartsWith("E:\\HOTR_BuildTemp\\Review279\\",StringComparison.OrdinalIgnoreCase)||
+                   !Path.GetFullPath(Application.dataPath).Replace('/','\\').StartsWith("E:\\HOTR_BuildTemp\\Review268\\Unity\\",StringComparison.OrdinalIgnoreCase))
+                    throw new BuildFailedException("Only isolated E-drive Review279 build is allowed");
+                if(PlayerSettings.GetScriptingDefineSymbols(NamedBuildTarget.Android)!="HOTR_INTERNAL_LEVEL_PREVIEW264")
+                    throw new BuildFailedException("Unexpected Android symbols");
+                PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android,receipt.package);
+                PlayerSettings.bundleVersion="0.9.139-level9-flow";
+                PlayerSettings.Android.bundleVersionCode=1;
+                PlayerSettings.Android.useCustomKeystore=false;
+                PlayerSettings.Android.minSdkVersion=(AndroidSdkVersions)26;
+                PlayerSettings.Android.targetSdkVersion=(AndroidSdkVersions)36;
+                PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);
+                PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{GraphicsDeviceType.OpenGLES3});
+                EditorUserBuildSettings.buildAppBundle=false;
+                var scenes=EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).ToArray();
+                if(scenes.Length!=2||scenes[0]!="Assets/HeartOfTheRain/App/Launch/Scenes/Launch.unity"||
+                   scenes[1]!="Assets/HeartOfTheRain/App/FirstStart/Scenes/M65_First_Start.unity")
+                    throw new BuildFailedException("Full app Launch and Home scenes required");
+                var build=BuildPipeline.BuildPlayer(new BuildPlayerOptions{
+                    scenes=scenes,locationPathName=apk,target=BuildTarget.Android,options=BuildOptions.Development
+                });
+                receipt.errors=(int)build.summary.totalErrors;receipt.warnings=(int)build.summary.totalWarnings;
+                if(build.summary.result!=BuildResult.Succeeded||receipt.errors!=0||!File.Exists(apk))
+                    throw new BuildFailedException("Full flow Android build failed");
+                receipt.bytes=new FileInfo(apk).Length;
+                using(var sha=SHA256.Create())receipt.sha256=BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(apk))).Replace("-","").ToLowerInvariant();
+                receipt.status="PASS_ISOLATED_FULL_FLOW_BUILD";exit=0;
+            }catch(Exception error){receipt.error=error.ToString();}
+            finally{
+                if(!string.IsNullOrEmpty(output)){
+                    Directory.CreateDirectory(output);
+                    File.WriteAllText(Path.Combine(output,"BuildReceipt.json"),JsonUtility.ToJson(receipt,true)+"\n");
+                }
+                Debug.Log("HOTR279 BUILD "+receipt.status+" "+receipt.error);
+                if(Application.isBatchMode)EditorApplication.Exit(exit);
+            }
+        }
+    }
+}
+#endif

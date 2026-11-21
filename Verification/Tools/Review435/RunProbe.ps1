@@ -1,0 +1,4 @@
+$ErrorActionPreference='Stop';$root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'));$work='E:\HOTR_BuildTemp\Review435';$env:TEMP=Join-Path $work 'Temp';$env:TMP=$env:TEMP;$out=Join-Path $root 'Verification\Evidence\GoldenHeart\Review435';$env:HOTR_REVIEW435_PROBE=Join-Path $out 'SeedProbe.json'
+$arguments='-batchmode -quit -projectPath "'+(Join-Path $root 'Unity')+'" -giCustomCacheLocation "'+(Join-Path $work 'GiCache')+'" -executeMethod HeartOfTheRain.Verification.Level25Probe435Verification.Run -logFile "'+(Join-Path $out 'SeedProbe.log')+'"'
+$process=Start-Process -FilePath 'C:\Program Files\Unity\Hub\Editor\2022.3.62f3\Editor\Unity.exe' -ArgumentList $arguments -Wait -PassThru -WindowStyle Hidden
+if($process.ExitCode -ne 0){throw 'Seed probe failed'};Get-Content -LiteralPath $env:HOTR_REVIEW435_PROBE

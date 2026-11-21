@@ -9,6 +9,7 @@ using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.Leaderboard;
 using HeartOfTheRain.App.Localization;
 using HeartOfTheRain.App.OnlineSocial;
+using HeartOfTheRain.App.Profile;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
@@ -53,9 +54,12 @@ namespace HeartOfTheRain.Verification {
    ImportBinding(art,"TA_Field","e4252a5439b850f2846bd370656bf7b2",true);
    ImportBinding(art,"TA_Stat","1e3db83303fa5e99a8218f170edaf339",true);
    ImportBinding(art,"TA_Panel_Inner","d0d0476756095bc0a67b4c38199c1ee4",true);
-   ImportBinding(art,"Portrait_Weaver_R2","8fe6eb19da015963a876cbfe24481399",false);
-   ImportBinding(art,"Portrait_Scholar_R2","757119ee8ad05696930f9d8235d858cc",false);
-   ImportBinding(art,"Portrait_Ivan_R2","cc4d8b06e33b56e69b6ae5a90b0c126d",false);
+   var profiles=Resources.Load<ProfileAssets>(ProfileAssets.ResourcePath);
+   Check(profiles,"Murom profile portraits are available to the rankings review roster");
+   foreach(var pairing in new[]{("Portrait_Weaver_R2","Avatar_Dariya"),("Portrait_Scholar_R2","Avatar_Fevronia"),("Portrait_Ivan_R2","Avatar_Ivan")}){
+    var avatar=profiles.Find(pairing.Item2);
+    Check(avatar&&art.Find(pairing.Item1)==avatar,"R3 review portrait shares the approved Murom avatar "+pairing.Item1);
+   }
   }
   static void RenderBindings(OnlineSocialSurface82 surface,OnlineTeamsFrame82 frame,LeaderboardAssets art){
    foreach(var e in All(frame)){
@@ -196,8 +200,11 @@ namespace HeartOfTheRain.Verification {
    Check(heading&&heading.font==AssetDatabase.LoadAssetAtPath<LeaderboardAssets>("Assets/HeartOfTheRain/App/Leaderboard/LeaderboardAssets.asset").journey.home.fontRoles.majorHeadingTmp,
     "R3 title uses the approved TMP heading role");
    var pageHeader=AssetDatabase.LoadAssetAtPath<LeaderboardAssets>("Assets/HeartOfTheRain/App/Leaderboard/LeaderboardAssets.asset").journey.home.fontRoles.pageHeaderTextMaterial;
-   Check(pageHeader&&heading.fontSharedMaterial==pageHeader&&heading.extraPadding&&heading.enableVertexGradient&&
-    heading.rectTransform.parent.name!="HeaderTitle","Ranking stroke is applied directly to live TMP title text");
+   var mainHeader=heading.fontSharedMaterial;
+   Check(pageHeader&&mainHeader&&mainHeader!=pageHeader&&mainHeader.mainTexture==heading.font.atlasTexture&&
+    Mathf.Abs(mainHeader.GetFloat("_Padding")-7f)<.001f&&Mathf.Abs(mainHeader.GetFloat("_OutlinePixels")-6.5f)<.001f&&
+    !heading.extraPadding&&heading.enableVertexGradient&&heading.rectTransform.parent.name!="HeaderTitle",
+    "Ranking main-page stroke is applied directly to live TMP title text");
    foreach(var id in sliceIds)Check(Mathf.Abs(surface.nodes[id].GetComponent<Image>().pixelsPerUnitMultiplier*frame.artScale-proofPpu[id])<.0005f,"R3 native slice follows authored proof scale "+id);
    foreach(var e in frame.chrome.elements.Concat(frame.content.elements).Where(e=>e.kind=="rankname115"||e.kind=="ranknameleft115"||e.id.StartsWith("online-primary-",StringComparison.Ordinal)&&e.id.EndsWith("-label",StringComparison.Ordinal)||e.id.EndsWith("-score",StringComparison.Ordinal))){var label=surface.nodes[e.id].GetComponent<Text>();Check(label&&label.preferredWidth<=e.width+1&&label.preferredHeight<=e.height+1,"Ranking panel label fits: "+e.id);if(e.id.StartsWith("online-primary-",StringComparison.Ordinal))Check(label.alignment==TextAnchor.MiddleCenter,"Ranking tab caption is centered: "+e.id);}
    RenderBindings(surface,frame,AssetDatabase.LoadAssetAtPath<LeaderboardAssets>("Assets/HeartOfTheRain/App/Leaderboard/LeaderboardAssets.asset"));Canvas.ForceUpdateCanvases();Capture(surface,width,height,name);

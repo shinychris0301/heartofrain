@@ -263,6 +263,18 @@ MonoBehaviour:
   - key: cabinet_5
     canvasCells: 3
     texture: {fileID: 2800000, guid: 5c1b6460550a59d08927285c40252fc8, type: 3}
+  - key: laser_1
+    canvasCells: 1
+    resource: HOTR_Laser342/Laser_HP1
+  - key: laser_2
+    canvasCells: 1
+    resource: HOTR_Laser342/Laser_HP2
+  - key: laser_3
+    canvasCells: 1
+    resource: HOTR_Laser342/Laser_HP3
+  - key: soil_cell
+    canvasCells: 1
+    resource: HOTR_Soil343/Soil_Cell
   - key: crystalIcon
     canvasCells: 1.2
     texture: {fileID: 2800000, guid: c57a5be37b96537d91c620353e3a320e, type: 3}

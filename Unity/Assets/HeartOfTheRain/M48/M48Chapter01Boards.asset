@@ -167,24 +167,138 @@ MonoBehaviour:
   - fileID: 0
   exitMarker: {fileID: 2800000, guid: 4f5372137fc55d3c9d8243c463c7ffb9, type: 3}
   bodies:
+  - key: ghostbox_1
+    texture: {fileID: 0}
+    canvasCells: 1.5
+    resource: HOTR_Obstacles401/SpiritChest_Closed
+    pivotX: 0.5
+    pivotY: 0.43
+  - key: ghostbox_open
+    texture: {fileID: 0}
+    canvasCells: 1.5
+    resource: HOTR_Obstacles401/SpiritChest_Open
+    pivotX: 0.5
+    pivotY: 0.43
+  - key: safeLocked
+    texture: {fileID: 0}
+    canvasCells: 5
+    resource: HOTR_Level10/Safe
+    pivotX: 0.5
+    pivotY: 0.5
+  - key: vaultWideLocked
+    texture: {fileID: 0}
+    canvasCells: 7
+    resource: HOTR_Level15/Vault_7x5
+    pivotX: 0.5
+    pivotY: 0.5
+  - key: coin_1
+    texture: {fileID: 0}
+    canvasCells: 1
+    resource: HOTR_Level10/Coin
+    pivotX: 0.5
+    pivotY: 0.5
   - key: crate_1
     texture: {fileID: 0}
-    canvasCells: 1.1643
-    resource: HOTR_GameplayR2/Obstacles/Obstacle_Crate_HP1
-    pivotX: 0.478
-    pivotY: 0.461
+    canvasCells: 1.16
+    resource: HOTR_Obstacles325/Crate_HP1
+    pivotX: 0.5
+    pivotY: 0.5
+  - key: egg_1
+    texture: {fileID: 0}
+    canvasCells: 1.12
+    resource: HOTR_Level41/Egg_Intact
+    pivotX: 0.5
+    pivotY: 0.5
+  - key: eggShell401_1
+    texture: {fileID: 0}
+    canvasCells: 0.62
+    resource: HOTR_Obstacles401/EggShell_01
+    pivotX: 0.5
+    pivotY: 0.5
+  - key: eggShell401_2
+    texture: {fileID: 0}
+    canvasCells: 0.62
+    resource: HOTR_Obstacles401/EggShell_02
+    pivotX: 0.5
+    pivotY: 0.5
+  - key: eggShell401_3
+    texture: {fileID: 0}
+    canvasCells: 0.62
+    resource: HOTR_Obstacles401/EggShell_03
+    pivotX: 0.5
+    pivotY: 0.5
+  - key: eggShell401_4
+    texture: {fileID: 0}
+    canvasCells: 0.62
+    resource: HOTR_Obstacles401/EggShell_04
+    pivotX: 0.5
+    pivotY: 0.5
+  - key: eggShell401_5
+    texture: {fileID: 0}
+    canvasCells: 0.62
+    resource: HOTR_Obstacles401/EggShell_05
+    pivotX: 0.5
+    pivotY: 0.5
+  - key: eggShell401_6
+    texture: {fileID: 0}
+    canvasCells: 0.62
+    resource: HOTR_Obstacles401/EggShell_06
+    pivotX: 0.5
+    pivotY: 0.5
+  - key: eggCracked
+    texture: {fileID: 0}
+    canvasCells: 1.12
+    resource: HOTR_Level41/Egg_Cracked
+    pivotX: 0.5
+    pivotY: 0.5
   - key: crate_2
     texture: {fileID: 0}
-    canvasCells: 1.1643
-    resource: HOTR_GameplayR2/Obstacles/Obstacle_Crate_HP2
-    pivotX: 0.499
-    pivotY: 0.461
+    canvasCells: 1.16
+    resource: HOTR_Obstacles325/Crate_HP2
+    pivotX: 0.5
+    pivotY: 0.5
   - key: crate_3
     texture: {fileID: 0}
-    canvasCells: 1.1613
-    resource: HOTR_GameplayR2/Obstacles/Obstacle_Crate_HP3
-    pivotX: 0.524
-    pivotY: 0.459
+    canvasCells: 1.16
+    resource: HOTR_Obstacles325/Crate_HP3
+    pivotX: 0.5
+    pivotY: 0.5
+  - key: crateBurst325
+    texture: {fileID: 0}
+    canvasCells: 1.56
+    resource: HOTR_Obstacles325/Crate_Burst
+    pivotX: 0.5
+    pivotY: 0.5
+  - key: ghostBoxBurst325
+    texture: {fileID: 0}
+    canvasCells: 1.56
+    resource: HOTR_Obstacles325/GhostBox_Burst
+    pivotX: 0.5
+    pivotY: 0.5
+  - key: ghostSpirit325
+    texture: {fileID: 0}
+    canvasCells: 1
+    resource: HOTR_Obstacles325/GhostSpirit
+    pivotX: 0.5
+    pivotY: 0.5
+  - key: emeraldShatter324
+    texture: {fileID: 0}
+    canvasCells: 1.45
+    resource: HOTR_Obstacles324/Emerald_Shatter
+    pivotX: 0.5
+    pivotY: 0.5
+  - key: amethystShatter324
+    texture: {fileID: 0}
+    canvasCells: 1.45
+    resource: HOTR_Obstacles324/Amethyst_Shatter
+    pivotX: 0.5
+    pivotY: 0.5
+  - key: violetPetals324
+    texture: {fileID: 0}
+    canvasCells: 1.28
+    resource: HOTR_Obstacles324/Violet_Petals
+    pivotX: 0.5
+    pivotY: 0.5
   - key: moss_1
     texture: {fileID: 0}
     canvasCells: 1.1321
@@ -197,6 +311,12 @@ MonoBehaviour:
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Moss_HP2
     pivotX: 0.554
     pivotY: 0.507
+  - key: violet_1
+    texture: {fileID: 0}
+    canvasCells: 1
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_VioletBell_R1
+    pivotX: 0.5
+    pivotY: 0.5
   - key: stone_1
     texture: {fileID: 0}
     canvasCells: 1.2748
@@ -251,39 +371,27 @@ MonoBehaviour:
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Gate_HP2
     pivotX: 0.539
     pivotY: 0.522
-  - key: tile0
-    texture: {fileID: 0}
-    canvasCells: 1.2010
-    resource: HOTR_GameplayR2/Tiles/Tile_Lantern
-    pivotX: 0.493
-    pivotY: 0.502
   - key: tile1
     texture: {fileID: 0}
-    canvasCells: 1.2432
+    canvasCells: 1.3250
     resource: HOTR_GameplayR2/Tiles/Tile_Leaf
     pivotX: 0.495
     pivotY: 0.495
   - key: tile2
     texture: {fileID: 0}
-    canvasCells: 1.1933
+    canvasCells: 1.2730
     resource: HOTR_GameplayR2/Tiles/Tile_Heart
     pivotX: 0.519
     pivotY: 0.479
-  - key: tile3
-    texture: {fileID: 0}
-    canvasCells: 1.3013
-    resource: HOTR_GameplayR2/Tiles/Tile_Amethyst
-    pivotX: 0.498
-    pivotY: 0.491
   - key: tile4
     texture: {fileID: 0}
-    canvasCells: 1.2105
+    canvasCells: 1.2900
     resource: HOTR_GameplayR2/Tiles/Tile_Sun
     pivotX: 0.499
     pivotY: 0.497
   - key: tile5
     texture: {fileID: 0}
-    canvasCells: 1.1840
+    canvasCells: 1.2630
     resource: HOTR_GameplayR2/Tiles/Tile_WaterDrop
     pivotX: 0.522
     pivotY: 0.494
@@ -324,27 +432,75 @@ MonoBehaviour:
   - key: cabinet_1
     texture: {fileID: 0}
     canvasCells: 2.25
-    resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open0
+    resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open1
   - key: cabinet_2
     texture: {fileID: 0}
     canvasCells: 2.25
-    resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open1
+    resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open2
   - key: cabinet_3
     texture: {fileID: 0}
     canvasCells: 2.25
-    resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open2
+    resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open3
   - key: cabinet_4
     texture: {fileID: 0}
     canvasCells: 2.25
-    resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open3
+    resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open4
   - key: cabinet_5
     texture: {fileID: 0}
     canvasCells: 2.25
-    resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open4
+    resource: HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_Closed
+  - key: laser_1
+    texture: {fileID: 0}
+    canvasCells: 1
+    resource: HOTR_Laser342/Laser_HP1
+  - key: laser_2
+    texture: {fileID: 0}
+    canvasCells: 1
+    resource: HOTR_Laser342/Laser_HP2
+  - key: laser_3
+    texture: {fileID: 0}
+    canvasCells: 1
+    resource: HOTR_Laser342/Laser_HP3
+  - key: soil_cell
+    texture: {fileID: 0}
+    canvasCells: 1
+    resource: HOTR_Soil343/Soil_Cell
   - key: crystalIcon
     texture: {fileID: 0}
     canvasCells: 1.2
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Crystal_Top
+  - key: emeraldIcon
+    texture: {fileID: 0}
+    canvasCells: 1.08
+    resource: HOTR_Level11/EmeraldTop
+  - key: emeraldMiddle
+    texture: {fileID: 0}
+    canvasCells: 1.08
+    resource: HOTR_Level11/EmeraldShaft
+  - key: emeraldTop
+    texture: {fileID: 0}
+    canvasCells: 1.08
+    resource: HOTR_Level11/EmeraldColumnCap
+  - key: emeraldSocket
+    texture: {fileID: 0}
+    canvasCells: 1.02
+    resource: HOTR_Level12/EmeraldBarSocket
+  - key: amethystMiddle
+    texture: {fileID: 0}
+    canvasCells: 1.08
+    resource: HOTR_Level13/AmethystShaft
+  - key: amethystTop
+    texture: {fileID: 0}
+    canvasCells: 1.08
+    resource: HOTR_Level13/AmethystTip
+  - key: steelMiddle354
+    texture: {fileID: 0}
+    canvasCells: 1.08
+    resource: HOTR_Level39/SteelShaft
+  - key: steelTop354
+    texture: {fileID: 0}
+    canvasCells: 1.08
+    resource: HOTR_Level39/SteelCap
   - key: crystalBase
     texture: {fileID: 0}
     canvasCells: 1.2

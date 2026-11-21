@@ -1,0 +1,60 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using HeartOfTheRain.M46;
+using UnityEngine;
+namespace HeartOfTheRain.M47 {
+ // GPU quads keep the shaft's pattern tied to its moving tip: the rod feeds
+ // into its fixed base instead of squeezing the entire bitmap into each HP.
+ public sealed class EmeraldColumnVisual417:IDisposable {
+  public static bool EnabledFor(LevelData l)=>l!=null&&((l.globalLevel==37||l.globalLevel==46)&&l.emeraldVisualVersion449==1||l.globalLevel==11&&l.obstacles.Length==5&&l.obstacles.All(o=>o.family=="emerald"&&!o.horizontal)||l.globalLevel==26&&l.floorTransportVersion==2&&l.obstacles.Count(o=>o.family=="emerald")==6&&l.obstacles.Where(o=>o.family=="emerald").All(o=>!o.horizontal&&(o.hp==8||o.hp==9)));
+  public static bool EnabledSoilBars444(LevelData l)=>l!=null&&l.globalLevel==32&&l.emeraldBarVersion444==1;
+  public static bool EnabledHorizontal418(LevelData l)=>l!=null&&(EnabledSoilBars444(l)||l.globalLevel==12&&l.obstacles.Count(o=>o.family=="emerald")==4&&l.obstacles.Where(o=>o.family=="emerald").All(o=>o.horizontal&&!o.reverse&&o.hp==7)||l.globalLevel==28&&l.floorTransportVersion==2&&l.obstacles.Count(o=>o.family=="emerald")==8&&l.obstacles.Where(o=>o.family=="emerald").All(o=>o.horizontal&&o.reverse&&o.hp>=4&&o.hp<=6));
+  public static bool EnabledBank451(LevelData l)=>l!=null&&l.globalLevel==39&&l.emeraldBankVersion451==1;
+  public static bool EnabledMixed419(LevelData l)=>l!=null&&(EnabledBank451(l)||l.globalLevel==13&&l.emeraldSleeveLayers==2&&l.obstacles.Count(o=>o.family=="emerald")==8);
+  public static bool EnabledVertical421(LevelData l)=>l!=null&&(l.FloorRevealedByEmerald||l.globalLevel==14&&l.emeraldSleeveLayers==2&&l.obstacles.Count(o=>o.family=="emerald")==2);
+  public static bool EnabledPayload422(LevelData l)=>l!=null&&l.globalLevel==15&&l.safeLockVersion==1;
+  public static bool EnabledSlate428(LevelData l)=>l!=null&&l.globalLevel==19&&l.emeraldSleeveLayers==2&&l.obstacles.Count(o=>o.family=="emerald")==5;
+  internal static bool UsesGoalIcon(LevelData level)=>EnabledFor(level)||EnabledHorizontal418(level)||
+      EnabledMixed419(level)||EnabledVertical421(level)||EnabledPayload422(level)||EnabledSlate428(level);
+  static bool HorizontalPose(float angle)=>Mathf.Abs(Mathf.Sin(angle*Mathf.Deg2Rad))>.5f;
+  sealed class Slot {public GameObject node;public Mesh mesh;public readonly Vector3[] v=new Vector3[4];public readonly Vector2[] uv=new Vector2[4];public readonly Color[] colors=new Color[4];public bool shown;public float x,y,w,h,a=-1,angle;public int phase=-1;}
+  static readonly int[] Indices={0,1,2,0,2,3};readonly GameObject root;readonly Texture2D texture,rodTexture;readonly Material material,rodMaterial,sleeveMaterial,slateChipMaterial;readonly Sprite icon,sleeveIcon,sleeveChip;readonly Texture2D sleeveTexture,sleeveChipTexture;readonly Dictionary<string,Slot> slots=new Dictionary<string,Slot>();readonly int columns,rows;readonly bool horizontal,compact451;readonly Dictionary<int,Material> bankMaterials451=new Dictionary<int,Material>();bool disposed;
+  public Material SlateChipMaterial428=>slateChipMaterial;
+  public Sprite Icon=>icon;public Sprite SleeveIcon=>sleeveIcon;public Sprite SleeveChip=>sleeveChip;public int VisibleQuads{get;private set;}public int VisibleBases{get;private set;}public int VisibleSleeves{get;private set;}
+  public static bool MeshKey(string key)=>key=="emeraldRod417"||key=="emeraldBase417"||key=="emeraldSleeve419";
+  public static Rect RodPixels=>new Rect(523,38,99,1296);
+  static Rect PixelRect(string key)=>key=="emeraldShaft417"?new Rect(864,610,238,526):key=="emeraldCap417"?new Rect(155,661,378,360):key=="emeraldBase417"?new Rect(80,123,525,308):new Rect(785,104,379,369);
+  internal static Sprite CreateGoalIcon(){
+   var atlas=Resources.Load<Texture2D>("HOTR_Emerald417/Atlas");
+   if(!atlas||atlas.width!=1312||atlas.height!=1199)throw new InvalidOperationException("Emerald417 atlas dimensions changed");
+   var rect=PixelRect("emeraldChip417");
+   var sprite=Sprite.Create(atlas,rect,new Vector2(.5f,.5f),rect.width,0,SpriteMeshType.FullRect);
+   sprite.name="Emerald417 crystal chip";
+   return sprite;
+  }
+  public EmeraldColumnVisual417(LevelData l,Transform parent,bool horizontal=false,bool mixed=false,bool vertical=false,bool payload=false,bool slate=false){if(!(slate?EnabledSlate428(l):payload?EnabledPayload422(l):vertical?EnabledVertical421(l):mixed?EnabledMixed419(l):horizontal?EnabledHorizontal418(l):EnabledFor(l)))throw new ArgumentException("Reviewed Level 11 required");bool soilBars=EnabledSoilBars444(l);compact451=EnabledBank451(l);this.horizontal=horizontal;columns=l.columns;rows=l.rows;icon=CreateGoalIcon();texture=icon.texture;var shader=Resources.Load<Shader>("HOTR_Emerald417/Crystal");if(!shader)throw new InvalidOperationException("Emerald417 shader missing");rodTexture=Resources.Load<Texture2D>("HOTR_Emerald417/Rod");if(!rodTexture||rodTexture.width!=1145||rodTexture.height!=1374)throw new InvalidOperationException("Full-length rod dimensions changed");rodMaterial=new Material(shader){mainTexture=rodTexture,name="Continuous un-stretched emerald rod",hideFlags=HideFlags.HideAndDontSave};material=new Material(shader){mainTexture=texture,name="Emerald417 components",hideFlags=HideFlags.HideAndDontSave};root=new GameObject("Level 11 emerald rods and grinding bases");root.transform.SetParent(parent,false);
+   if(mixed||vertical||slate||soilBars){sleeveTexture=Resources.Load<Texture2D>("HOTR_Sleeve419/Sleeve");if(!sleeveTexture||sleeveTexture.width!=2172||sleeveTexture.height!=724)throw new InvalidOperationException("Native casing texture dimensions changed");sleeveIcon=Sprite.Create(sleeveTexture,new Rect(26,200,325,325),new Vector2(.5f,.5f),325,0,SpriteMeshType.FullRect);sleeveChipTexture=Resources.Load<Texture2D>("HOTR_Sleeve419/Shard");if(!sleeveChipTexture||sleeveChipTexture.width!=512||sleeveChipTexture.height!=512)throw new InvalidOperationException("Stone chip import dimensions changed");sleeveChip=Sprite.Create(sleeveChipTexture,new Rect(0,0,512,512),new Vector2(.5f,.5f),512,0,SpriteMeshType.FullRect);}
+   // Review429: the Level19 geometry retains its shorter bank, while its
+   // casing and fragments use the owner's approved Level13 purple palette.
+   sleeveMaterial=(mixed||vertical||slate||soilBars)?new Material(Resources.Load<Shader>("HOTR_Sleeve419/Casing")){mainTexture=sleeveTexture,name="Painted violet casing with native endcaps",hideFlags=HideFlags.HideAndDontSave}:null;if(mixed||vertical||slate||soilBars){var crop=EmeraldSleeveGeometry419.Pixels;sleeveMaterial.SetVector("_Rect",new Vector4(crop.x,crop.y,crop.width,crop.height));sleeveMaterial.SetFloat("_Density",EmeraldSleeveGeometry419.PixelsPerCell);sleeveMaterial.SetFloat("_Length",soilBars?8.65f:slate?6.65f:vertical?10.65f:7.65f);sleeveMaterial.SetFloat("_SlateAmount",0);if(slate){slateChipMaterial=new Material(sleeveMaterial){mainTexture=sleeveChipTexture,name="Purple casing chips"};slateChipMaterial.SetFloat("_SpriteMode",1);}}
+   var actors=l.obstacles.Where(o=>o.family=="emerald");if(payload){var safe=l.obstacles.Single(o=>o.family=="safe");actors=actors.Concat(new[]{new ObstacleCell{x=safe.x,y=safe.y,family="emerald",hp=4},new ObstacleCell{x=safe.x+6,y=safe.y,family="emerald",hp=4},new ObstacleCell{x=safe.x,y=safe.y+4,family="emerald",hp=7,horizontal=true}});}
+   if(compact451)CreateBankSlots451(l);else foreach(var obstacle in actors)foreach(var key in (mixed&&obstacle.horizontal||vertical||slate||soilBars)?new[]{"emeraldRod417","emeraldBase417","emeraldSleeve419"}:new[]{"emeraldRod417","emeraldBase417"}){var name=(obstacle.horizontal?"H"+obstacle.y:"V"+obstacle.x)+"/"+key;var node=new GameObject(name);node.transform.SetParent(root.transform,false);var mesh=new Mesh{name=name,hideFlags=HideFlags.HideAndDontSave};mesh.MarkDynamic();node.AddComponent<MeshFilter>().sharedMesh=mesh;var renderer=node.AddComponent<MeshRenderer>();renderer.sharedMaterial=key=="emeraldRod417"?rodMaterial:key=="emeraldSleeve419"?sleeveMaterial:material;renderer.sortingOrder=key=="emeraldRod417"?10:key=="emeraldSleeve419"?12:13;renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;renderer.receiveShadows=false;slots.Add(name,new Slot{node=node,mesh=mesh});node.SetActive(false);}
+  }
+  void CreateBankSlots451(LevelData l){
+   // Opposing rods share a row, so axis-only slot names would alias. Model
+   // actor IDs remain stable in checkpoints and distinguish all13 emitters.
+   foreach(var p in new BoardModel(l).Pieces.Values.Where(p=>p.family=="emerald"&&p.IsAnchor)){
+    Material casing;if(!bankMaterials451.TryGetValue(p.hp,out casing)){casing=new Material(sleeveMaterial){name="Independent purple casing length "+p.hp};casing.SetFloat("_Length",p.hp-.35f);bankMaterials451.Add(p.hp,casing);}
+    foreach(var key in new[]{"emeraldRod417","emeraldBase417","emeraldSleeve419"}){string name="ID"+p.id+"/"+key;var node=new GameObject(name);node.transform.SetParent(root.transform,false);var mesh=new Mesh{name=name,hideFlags=HideFlags.HideAndDontSave};mesh.MarkDynamic();node.AddComponent<MeshFilter>().sharedMesh=mesh;var renderer=node.AddComponent<MeshRenderer>();renderer.sharedMaterial=key=="emeraldRod417"?rodMaterial:key=="emeraldSleeve419"?casing:material;renderer.sortingOrder=key=="emeraldRod417"?10:key=="emeraldSleeve419"?12:13;renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;renderer.receiveShadows=false;slots.Add(name,new Slot{node=node,mesh=mesh});node.SetActive(false);}
+   }
+  }
+  public void SetPoses(IEnumerable<DrawSprite> draws){VisibleQuads=VisibleBases=VisibleSleeves=0;foreach(var s in slots.Values)s.shown=false;foreach(var d in draws){if(d.bank!="body"||!MeshKey(d.key)||d.alpha<=0)continue;Slot s;if(!slots.TryGetValue((compact451?"ID"+d.pieceId:HorizontalPose(d.angle)?"H"+Mathf.RoundToInt(d.y):"V"+Mathf.RoundToInt(d.x))+"/"+d.key,out s))throw new InvalidOperationException("Pillar pose outside authored columns");if(s.shown)throw new InvalidOperationException("Duplicate pillar component");s.shown=true;if(!s.node.activeSelf)s.node.SetActive(true);VisibleQuads++;if(d.key=="emeraldBase417")VisibleBases++;if(d.key=="emeraldSleeve419")VisibleSleeves++;if(s.a==d.alpha&&s.x==d.x&&s.y==d.y&&s.w==d.sx&&s.h==d.sy&&s.phase==d.atlas&&s.angle==d.angle)continue;s.a=d.alpha;s.x=d.x;s.y=d.y;s.w=d.sx;s.h=d.sy;s.phase=d.atlas;s.angle=d.angle;if(d.key=="emeraldSleeve419"){EmeraldSleeveGeometry419.Fill(s.mesh,d,columns,rows);continue;}
+    bool rod=d.key=="emeraldRod417";var rect=rod?RodPixels:PixelRect(d.key);var tex=rod?rodTexture:texture;float u0=rect.x/tex.width,u1=rect.xMax/tex.width,v1=rect.yMax/tex.height,v0=rect.y/tex.height;if(rod)v0=v1-(d.sy/d.sx*rect.width)/tex.height;
+    s.uv[0]=new Vector2(u0,v0);s.uv[1]=new Vector2(u1,v0);s.uv[2]=new Vector2(u1,v1);s.uv[3]=new Vector2(u0,v1);float x=d.x-(columns-1)*.5f,y=d.y-(rows-1)*.5f,w=d.sx*.5f,h=d.sy*.5f;s.v[0]=new Vector3(x-w,y-h,0);s.v[1]=new Vector3(x+w,y-h,0);s.v[2]=new Vector3(x+w,y+h,0);s.v[3]=new Vector3(x-w,y+h,0);if(d.angle!=0)for(int i=0;i<4;i++){float dx=s.v[i].x-x,dy=s.v[i].y-y;float sin=Mathf.Sin(d.angle*Mathf.Deg2Rad),cos=Mathf.Cos(d.angle*Mathf.Deg2Rad);s.v[i]=new Vector3(x+cos*dx-sin*dy,y+sin*dx+cos*dy,0);}for(int i=0;i<4;i++)s.colors[i]=new Color(d.red,d.green,d.blue,d.alpha);s.mesh.Clear();s.mesh.vertices=s.v;s.mesh.uv=s.uv;s.mesh.colors=s.colors;s.mesh.triangles=Indices;s.mesh.RecalculateBounds();
+   }foreach(var s in slots.Values)if(!s.shown)s.node.SetActive(false);
+  }
+  static void Destroy(UnityEngine.Object o){if(!o)return;if(Application.isPlaying)UnityEngine.Object.Destroy(o);else UnityEngine.Object.DestroyImmediate(o);}
+  public void Dispose(){if(disposed)return;disposed=true;foreach(var s in slots.Values)Destroy(s.mesh);Destroy(root);foreach(var m in bankMaterials451.Values)Destroy(m);Destroy(material);Destroy(rodMaterial);Destroy(sleeveMaterial);Destroy(slateChipMaterial);Destroy(sleeveIcon);Destroy(sleeveChip);Destroy(icon);}
+ }
+}

@@ -4,7 +4,7 @@
   "frame_count": 210,
   "duration_seconds": 3.5,
   "vertex_count": 5070,
-  "triangle_count": 6448,
+  "triangle_count": 6698,
   "positions": {
     "file": "Dariya_Positions.f32.bytes",
     "type": "little_endian_float32",
@@ -30,7 +30,7 @@
     "file": "Dariya_Indices.i32.bytes",
     "type": "little_endian_int32",
     "shape": [
-      6448,
+      6698,
       3
     ],
     "winding": "clockwise in XY"

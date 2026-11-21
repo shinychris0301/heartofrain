@@ -1,0 +1,941 @@
+{
+    "id":  "C01_L032",
+    "chapter":  1,
+    "levelInChapter":  32,
+    "globalLevel":  32,
+    "name":  "Terraced Cargo",
+    "storyBeat":  "Open the water route",
+    "coordinateSystem":  "bottom_left_y_up",
+    "gravity":  "down_per_vertical_active_segment; fixed bodies block fall",
+    "obstaclePlacement":  "Authored contiguous banks and reserved multi-cell anchors; no randomized obstacle positions.",
+    "deliveryRoutes":  [
+
+                       ],
+    "targetTypeLimit":  4,
+    "objectivePolicy":  "2 introductory/easy/relief; 3 standard; 4 hard/super-hard/finale. Obstacle and delivery goals only; no extra color goal.",
+    "formations":  [
+                       {
+                           "family":  "crate",
+                           "anchors":  [
+                                           {
+                                               "x":  2,
+                                               "y":  8
+                                           },
+                                           {
+                                               "x":  3,
+                                               "y":  8
+                                           },
+                                           {
+                                               "x":  4,
+                                               "y":  8
+                                           },
+                                           {
+                                               "x":  5,
+                                               "y":  8
+                                           },
+                                           {
+                                               "x":  6,
+                                               "y":  8
+                                           },
+                                           {
+                                               "x":  7,
+                                               "y":  8
+                                           },
+                                           {
+                                               "x":  2,
+                                               "y":  9
+                                           },
+                                           {
+                                               "x":  3,
+                                               "y":  9
+                                           },
+                                           {
+                                               "x":  4,
+                                               "y":  9
+                                           },
+                                           {
+                                               "x":  5,
+                                               "y":  9
+                                           },
+                                           {
+                                               "x":  6,
+                                               "y":  9
+                                           },
+                                           {
+                                               "x":  7,
+                                               "y":  9
+                                           },
+                                           {
+                                               "x":  2,
+                                               "y":  10
+                                           },
+                                           {
+                                               "x":  3,
+                                               "y":  10
+                                           },
+                                           {
+                                               "x":  4,
+                                               "y":  10
+                                           },
+                                           {
+                                               "x":  5,
+                                               "y":  10
+                                           },
+                                           {
+                                               "x":  6,
+                                               "y":  10
+                                           },
+                                           {
+                                               "x":  7,
+                                               "y":  10
+                                           }
+                                       ]
+                       },
+                       {
+                           "family":  "pod",
+                           "anchors":  [
+                                           {
+                                               "x":  2,
+                                               "y":  4
+                                           },
+                                           {
+                                               "x":  3,
+                                               "y":  4
+                                           },
+                                           {
+                                               "x":  2,
+                                               "y":  5
+                                           },
+                                           {
+                                               "x":  3,
+                                               "y":  5
+                                           },
+                                           {
+                                               "x":  2,
+                                               "y":  6
+                                           },
+                                           {
+                                               "x":  3,
+                                               "y":  6
+                                           }
+                                       ]
+                       },
+                       {
+                           "family":  "gate",
+                           "anchors":  [
+                                           {
+                                               "x":  4,
+                                               "y":  2
+                                           },
+                                           {
+                                               "x":  5,
+                                               "y":  2
+                                           },
+                                           {
+                                               "x":  6,
+                                               "y":  2
+                                           },
+                                           {
+                                               "x":  4,
+                                               "y":  3
+                                           },
+                                           {
+                                               "x":  5,
+                                               "y":  3
+                                           },
+                                           {
+                                               "x":  6,
+                                               "y":  3
+                                           },
+                                           {
+                                               "x":  4,
+                                               "y":  4
+                                           },
+                                           {
+                                               "x":  5,
+                                               "y":  4
+                                           },
+                                           {
+                                               "x":  6,
+                                               "y":  4
+                                           }
+                                       ]
+                       }
+                   ],
+    "schemaVersion":  5,
+    "revision":  "Review344 integrated reference-informed Level 32 bare Soil and twin bars",
+    "columns":  9,
+    "rows":  9,
+    "cellOccupancy":  "Upper three rows have one tile or power per cell; two fixed bars occupy the next rows; lower four Soil rows start bare.",
+    "soilMode":  true,
+    "soilStartsBare":  true,
+    "activeCells":  [
+                        {
+                            "x":  0,
+                            "y":  8
+                        },
+                        {
+                            "x":  1,
+                            "y":  8
+                        },
+                        {
+                            "x":  2,
+                            "y":  8
+                        },
+                        {
+                            "x":  3,
+                            "y":  8
+                        },
+                        {
+                            "x":  4,
+                            "y":  8
+                        },
+                        {
+                            "x":  5,
+                            "y":  8
+                        },
+                        {
+                            "x":  6,
+                            "y":  8
+                        },
+                        {
+                            "x":  7,
+                            "y":  8
+                        },
+                        {
+                            "x":  8,
+                            "y":  8
+                        },
+                        {
+                            "x":  0,
+                            "y":  7
+                        },
+                        {
+                            "x":  1,
+                            "y":  7
+                        },
+                        {
+                            "x":  2,
+                            "y":  7
+                        },
+                        {
+                            "x":  3,
+                            "y":  7
+                        },
+                        {
+                            "x":  4,
+                            "y":  7
+                        },
+                        {
+                            "x":  5,
+                            "y":  7
+                        },
+                        {
+                            "x":  6,
+                            "y":  7
+                        },
+                        {
+                            "x":  7,
+                            "y":  7
+                        },
+                        {
+                            "x":  8,
+                            "y":  7
+                        },
+                        {
+                            "x":  0,
+                            "y":  6
+                        },
+                        {
+                            "x":  1,
+                            "y":  6
+                        },
+                        {
+                            "x":  2,
+                            "y":  6
+                        },
+                        {
+                            "x":  3,
+                            "y":  6
+                        },
+                        {
+                            "x":  4,
+                            "y":  6
+                        },
+                        {
+                            "x":  5,
+                            "y":  6
+                        },
+                        {
+                            "x":  6,
+                            "y":  6
+                        },
+                        {
+                            "x":  7,
+                            "y":  6
+                        },
+                        {
+                            "x":  8,
+                            "y":  6
+                        },
+                        {
+                            "x":  0,
+                            "y":  5
+                        },
+                        {
+                            "x":  1,
+                            "y":  5
+                        },
+                        {
+                            "x":  2,
+                            "y":  5
+                        },
+                        {
+                            "x":  3,
+                            "y":  5
+                        },
+                        {
+                            "x":  4,
+                            "y":  5
+                        },
+                        {
+                            "x":  5,
+                            "y":  5
+                        },
+                        {
+                            "x":  6,
+                            "y":  5
+                        },
+                        {
+                            "x":  7,
+                            "y":  5
+                        },
+                        {
+                            "x":  8,
+                            "y":  5
+                        },
+                        {
+                            "x":  0,
+                            "y":  4
+                        },
+                        {
+                            "x":  1,
+                            "y":  4
+                        },
+                        {
+                            "x":  2,
+                            "y":  4
+                        },
+                        {
+                            "x":  3,
+                            "y":  4
+                        },
+                        {
+                            "x":  4,
+                            "y":  4
+                        },
+                        {
+                            "x":  5,
+                            "y":  4
+                        },
+                        {
+                            "x":  6,
+                            "y":  4
+                        },
+                        {
+                            "x":  7,
+                            "y":  4
+                        },
+                        {
+                            "x":  8,
+                            "y":  4
+                        },
+                        {
+                            "x":  0,
+                            "y":  3
+                        },
+                        {
+                            "x":  1,
+                            "y":  3
+                        },
+                        {
+                            "x":  2,
+                            "y":  3
+                        },
+                        {
+                            "x":  3,
+                            "y":  3
+                        },
+                        {
+                            "x":  4,
+                            "y":  3
+                        },
+                        {
+                            "x":  5,
+                            "y":  3
+                        },
+                        {
+                            "x":  6,
+                            "y":  3
+                        },
+                        {
+                            "x":  7,
+                            "y":  3
+                        },
+                        {
+                            "x":  8,
+                            "y":  3
+                        },
+                        {
+                            "x":  0,
+                            "y":  2
+                        },
+                        {
+                            "x":  1,
+                            "y":  2
+                        },
+                        {
+                            "x":  2,
+                            "y":  2
+                        },
+                        {
+                            "x":  3,
+                            "y":  2
+                        },
+                        {
+                            "x":  4,
+                            "y":  2
+                        },
+                        {
+                            "x":  5,
+                            "y":  2
+                        },
+                        {
+                            "x":  6,
+                            "y":  2
+                        },
+                        {
+                            "x":  7,
+                            "y":  2
+                        },
+                        {
+                            "x":  8,
+                            "y":  2
+                        },
+                        {
+                            "x":  0,
+                            "y":  1
+                        },
+                        {
+                            "x":  1,
+                            "y":  1
+                        },
+                        {
+                            "x":  2,
+                            "y":  1
+                        },
+                        {
+                            "x":  3,
+                            "y":  1
+                        },
+                        {
+                            "x":  4,
+                            "y":  1
+                        },
+                        {
+                            "x":  5,
+                            "y":  1
+                        },
+                        {
+                            "x":  6,
+                            "y":  1
+                        },
+                        {
+                            "x":  7,
+                            "y":  1
+                        },
+                        {
+                            "x":  8,
+                            "y":  1
+                        },
+                        {
+                            "x":  0,
+                            "y":  0
+                        },
+                        {
+                            "x":  1,
+                            "y":  0
+                        },
+                        {
+                            "x":  2,
+                            "y":  0
+                        },
+                        {
+                            "x":  3,
+                            "y":  0
+                        },
+                        {
+                            "x":  4,
+                            "y":  0
+                        },
+                        {
+                            "x":  5,
+                            "y":  0
+                        },
+                        {
+                            "x":  6,
+                            "y":  0
+                        },
+                        {
+                            "x":  7,
+                            "y":  0
+                        },
+                        {
+                            "x":  8,
+                            "y":  0
+                        }
+                    ],
+    "coveredFloorCells":  [
+                              {
+                                  "x":  0,
+                                  "y":  8
+                              },
+                              {
+                                  "x":  1,
+                                  "y":  8
+                              },
+                              {
+                                  "x":  2,
+                                  "y":  8
+                              },
+                              {
+                                  "x":  3,
+                                  "y":  8
+                              },
+                              {
+                                  "x":  4,
+                                  "y":  8
+                              },
+                              {
+                                  "x":  5,
+                                  "y":  8
+                              },
+                              {
+                                  "x":  6,
+                                  "y":  8
+                              },
+                              {
+                                  "x":  7,
+                                  "y":  8
+                              },
+                              {
+                                  "x":  8,
+                                  "y":  8
+                              },
+                              {
+                                  "x":  0,
+                                  "y":  7
+                              },
+                              {
+                                  "x":  1,
+                                  "y":  7
+                              },
+                              {
+                                  "x":  2,
+                                  "y":  7
+                              },
+                              {
+                                  "x":  3,
+                                  "y":  7
+                              },
+                              {
+                                  "x":  4,
+                                  "y":  7
+                              },
+                              {
+                                  "x":  5,
+                                  "y":  7
+                              },
+                              {
+                                  "x":  6,
+                                  "y":  7
+                              },
+                              {
+                                  "x":  7,
+                                  "y":  7
+                              },
+                              {
+                                  "x":  8,
+                                  "y":  7
+                              },
+                              {
+                                  "x":  0,
+                                  "y":  6
+                              },
+                              {
+                                  "x":  1,
+                                  "y":  6
+                              },
+                              {
+                                  "x":  2,
+                                  "y":  6
+                              },
+                              {
+                                  "x":  3,
+                                  "y":  6
+                              },
+                              {
+                                  "x":  4,
+                                  "y":  6
+                              },
+                              {
+                                  "x":  5,
+                                  "y":  6
+                              },
+                              {
+                                  "x":  6,
+                                  "y":  6
+                              },
+                              {
+                                  "x":  7,
+                                  "y":  6
+                              },
+                              {
+                                  "x":  8,
+                                  "y":  6
+                              },
+                              {
+                                  "x":  0,
+                                  "y":  5
+                              },
+                              {
+                                  "x":  1,
+                                  "y":  5
+                              },
+                              {
+                                  "x":  2,
+                                  "y":  5
+                              },
+                              {
+                                  "x":  3,
+                                  "y":  5
+                              },
+                              {
+                                  "x":  4,
+                                  "y":  5
+                              },
+                              {
+                                  "x":  5,
+                                  "y":  5
+                              },
+                              {
+                                  "x":  6,
+                                  "y":  5
+                              },
+                              {
+                                  "x":  7,
+                                  "y":  5
+                              },
+                              {
+                                  "x":  8,
+                                  "y":  5
+                              },
+                              {
+                                  "x":  0,
+                                  "y":  4
+                              },
+                              {
+                                  "x":  1,
+                                  "y":  4
+                              },
+                              {
+                                  "x":  2,
+                                  "y":  4
+                              },
+                              {
+                                  "x":  3,
+                                  "y":  4
+                              },
+                              {
+                                  "x":  4,
+                                  "y":  4
+                              },
+                              {
+                                  "x":  5,
+                                  "y":  4
+                              },
+                              {
+                                  "x":  6,
+                                  "y":  4
+                              },
+                              {
+                                  "x":  7,
+                                  "y":  4
+                              },
+                              {
+                                  "x":  8,
+                                  "y":  4
+                              }
+                          ],
+    "initialTiles":  [
+                         {
+                             "x":  0,
+                             "y":  8,
+                             "color":  1
+                         },
+                         {
+                             "x":  1,
+                             "y":  8,
+                             "color":  2
+                         },
+                         {
+                             "x":  3,
+                             "y":  8,
+                             "color":  5
+                         },
+                         {
+                             "x":  4,
+                             "y":  8,
+                             "color":  1
+                         },
+                         {
+                             "x":  5,
+                             "y":  8,
+                             "color":  2
+                         },
+                         {
+                             "x":  6,
+                             "y":  8,
+                             "color":  4
+                         },
+                         {
+                             "x":  7,
+                             "y":  8,
+                             "color":  5
+                         },
+                         {
+                             "x":  8,
+                             "y":  8,
+                             "color":  1
+                         },
+                         {
+                             "x":  0,
+                             "y":  7,
+                             "color":  4
+                         },
+                         {
+                             "x":  1,
+                             "y":  7,
+                             "color":  5
+                         },
+                         {
+                             "x":  2,
+                             "y":  7,
+                             "color":  1
+                         },
+                         {
+                             "x":  3,
+                             "y":  7,
+                             "color":  2
+                         },
+                         {
+                             "x":  4,
+                             "y":  7,
+                             "color":  4
+                         },
+                         {
+                             "x":  6,
+                             "y":  7,
+                             "color":  1
+                         },
+                         {
+                             "x":  7,
+                             "y":  7,
+                             "color":  2
+                         },
+                         {
+                             "x":  8,
+                             "y":  7,
+                             "color":  4
+                         },
+                         {
+                             "x":  1,
+                             "y":  6,
+                             "color":  2
+                         },
+                         {
+                             "x":  2,
+                             "y":  6,
+                             "color":  4
+                         },
+                         {
+                             "x":  4,
+                             "y":  6,
+                             "color":  1
+                         },
+                         {
+                             "x":  6,
+                             "y":  6,
+                             "color":  4
+                         },
+                         {
+                             "x":  7,
+                             "y":  6,
+                             "color":  5
+                         },
+                         {
+                             "x":  8,
+                             "y":  6,
+                             "color":  1
+                         }
+                     ],
+    "initialPowerUps":  [
+                            {
+                                "x":  2,
+                                "y":  8,
+                                "kind":  11
+                            },
+                            {
+                                "x":  5,
+                                "y":  7,
+                                "kind":  16
+                            },
+                            {
+                                "x":  0,
+                                "y":  6,
+                                "kind":  11
+                            },
+                            {
+                                "x":  3,
+                                "y":  6,
+                                "kind":  11
+                            },
+                            {
+                                "x":  5,
+                                "y":  6,
+                                "kind":  16
+                            }
+                        ],
+    "obstacles":  [
+                      {
+                          "x":  0,
+                          "y":  5,
+                          "family":  "emerald",
+                          "hp":  9,
+                          "color":  3,
+                          "horizontal":  true,
+                          "reverse":  false
+                      },
+                      {
+                          "x":  8,
+                          "y":  4,
+                          "family":  "emerald",
+                          "hp":  9,
+                          "color":  3,
+                          "horizontal":  true,
+                          "reverse":  true
+                      }
+                  ],
+    "activeColors":  [
+                         1,
+                         2,
+                         4,
+                         5
+                     ],
+    "tileSeed":  58332,
+    "spawnPoints":  [
+                        {
+                            "x":  0,
+                            "y":  8
+                        },
+                        {
+                            "x":  1,
+                            "y":  8
+                        },
+                        {
+                            "x":  2,
+                            "y":  8
+                        },
+                        {
+                            "x":  3,
+                            "y":  8
+                        },
+                        {
+                            "x":  4,
+                            "y":  8
+                        },
+                        {
+                            "x":  5,
+                            "y":  8
+                        },
+                        {
+                            "x":  6,
+                            "y":  8
+                        },
+                        {
+                            "x":  7,
+                            "y":  8
+                        },
+                        {
+                            "x":  8,
+                            "y":  8
+                        }
+                    ],
+    "deliveryExits":  [
+
+                      ],
+    "movesProposal":  18,
+    "goals":  [
+                  {
+                      "family":  "emerald",
+                      "count":  2
+                  },
+                  {
+                      "family":  "floor",
+                      "count":  36
+                  }
+              ],
+    "familiesPresent":  [
+                            "emerald",
+                            "soil"
+                        ],
+    "introducedFamilies":  [
+
+                           ],
+    "introduces":  "",
+    "introducesVariant":  "bare_soil_below_horizontal_bars",
+    "targetTypeCount":  2,
+    "difficultyIntent":  "Break both horizontal barriers to let tiles enter the bare Soil zone; then clear Soil by matches or power contacts.",
+    "lesson":  "Open the two bars, then match on the soil.",
+    "introductionTitle":  "Open the soil garden",
+    "introductionInstruction":  "Break the bars and match on soil cells to clear them.",
+    "metrics":  {
+                    "status":  "REFERENCE_ADAPTED_CANDIDATE",
+                    "activeCells":  81,
+                    "soilCells":  36,
+                    "bareCells":  36,
+                    "coveragePercent":  44.44
+                },
+    "integrationNotes":  [
+                             "Native Level 32 is 8x9/72 cells with 18 moves, two horizontal bars, 32 initially bare Soil cells, and five Sky Drop power bodies.",
+                             "The app requires nine columns: this candidate extends the full board to 9x9 and bottom Soil to 36 cells. Two nine-section amethyst Emerald bars preserve the blocking structure.",
+                             "Five opening Seekers are a no-inventory adaptation; exact native event timing and human difficulty remain unverified."
+                         ],
+    "balancePass":  {
+                        "status":  "REVIEW344_NOT_HUMAN_VALIDATED",
+                        "scope":  "Native 17-action assisted clear; local model and device testing required."
+                    },
+    "validation":  {
+                       "status":  "REVIEW344_NOT_VALIDATED"
+                   },
+    "mossRegrowth":  {
+                         "enabled":  false,
+                         "interval":  2,
+                         "limit":  0
+                     },
+    "refillBelowFixedObstacles":  false,
+    "anchoredCrates":  false,
+    "cabinetHitLimitPerTurn":  0,
+    "freeOpeningRam":  false,
+    "freeOpeningAxe":  false
+}

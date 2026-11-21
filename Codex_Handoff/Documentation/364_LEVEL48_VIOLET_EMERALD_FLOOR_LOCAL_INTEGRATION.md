@@ -1,0 +1,9 @@
+# Review 364: Level 48 Violet and Emerald banks
+
+Level 48 is integrated in the local Unity campaign as a full 9-column, 11-row board. Two 28-cell Violet banks flank an eleven-section Emerald pillar; 32 lower gem cells provide the opening match area. The goals are 56 Violets, one Emerald, and 89 floor cells in 22 moves. The retained reference opening established those counts and the center-bar composition. The exact gem arrangement is a local adaptation that guarantees a legal move. The active JSON SHA-256 is `d0ce72f6768c450c7b4f8aafa73fbf09d306b2350705303a1749902e604231a3`.
+
+The former Level 48 draft remains in `Unity/Assets/HeartOfTheRain/Resources/HOTR_LegacyLevels364`, keyed by JSON SHA-256 `191bc2caf92c9750fbc14020db140be44066a2f3ca6d9b2f9d15a20332c2a780`. Its original 606×606 board surface and alpha mask are pinned for saved-attempt restoration.
+
+`Verification/Evidence/Review364/Level48Preflight.json` passed a Unity 2022 model route in 11 actions with 11 moves left and no vacancies. The isolated Android build receipt has zero errors. `Verification/Evidence/Review364/Phone/DeviceChecks.json` records a **realme RMX3938** GameplayScreen route with the same 11 accepted actions, all goals cleared, zero vacancies and zero logged managed errors or exceptions. The phone opening capture shows the complete pillar and Violet sprites inside their cells. The separate test package was uninstalled. Campaign, saved-attempt, original-art and obstacle-introduction checks passed in `Verification/Evidence/Review364/Integrated`.
+
+The active campaign no longer uses Gate or Moss; their presentation descriptors and earlier board definitions remain available for saved attempts. This check does not establish exact native turn parity or comfortable human difficulty. The hosted catalog, signed release and ordinary installed app remain unchanged. Levels 49–50 remain older active drafts; inactive candidates are under review.

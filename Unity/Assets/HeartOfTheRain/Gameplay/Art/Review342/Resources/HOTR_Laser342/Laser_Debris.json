@@ -1,0 +1,25 @@
+{
+  "pieces": [
+    {"name":"Laser_Tumble_00","beforeHP":3,"centerX":-0.20,"centerY":1.32,"spinMultiplier":0.8,"scaleMultiplier":0.85,"angleDegrees":155,"launchDelay":0.00},
+    {"name":"Laser_Tumble_01","beforeHP":3,"centerX":0.18,"centerY":1.37,"spinMultiplier":1.0,"scaleMultiplier":0.90,"angleDegrees":30,"launchDelay":0.02},
+    {"name":"Laser_Tumble_02","beforeHP":3,"centerX":0.04,"centerY":0.95,"spinMultiplier":1.1,"scaleMultiplier":0.75,"angleDegrees":85,"launchDelay":0.04},
+    {"name":"Laser_Tumble_03","beforeHP":2,"centerX":-0.20,"centerY":0.87,"spinMultiplier":0.9,"scaleMultiplier":0.90,"angleDegrees":145,"launchDelay":0.00},
+    {"name":"Laser_Tumble_04","beforeHP":2,"centerX":0.20,"centerY":0.83,"spinMultiplier":1.1,"scaleMultiplier":0.95,"angleDegrees":35,"launchDelay":0.02},
+    {"name":"Laser_Tumble_05","beforeHP":2,"centerX":-0.15,"centerY":0.57,"spinMultiplier":1.0,"scaleMultiplier":0.80,"angleDegrees":125,"launchDelay":0.04},
+    {"name":"Laser_Tumble_06","beforeHP":2,"centerX":0.16,"centerY":0.52,"spinMultiplier":1.2,"scaleMultiplier":0.80,"angleDegrees":55,"launchDelay":0.06},
+    {"name":"Laser_Tumble_07","beforeHP":1,"centerX":-0.22,"centerY":1.20,"spinMultiplier":1.0,"scaleMultiplier":1.05,"angleDegrees":155,"launchDelay":0.00},
+    {"name":"Laser_Tumble_08","beforeHP":1,"centerX":0.22,"centerY":1.14,"spinMultiplier":1.2,"scaleMultiplier":1.05,"angleDegrees":25,"launchDelay":0.01},
+    {"name":"Laser_Tumble_09","beforeHP":1,"centerX":-0.16,"centerY":0.77,"spinMultiplier":0.9,"scaleMultiplier":0.95,"angleDegrees":120,"launchDelay":0.03},
+    {"name":"Laser_Tumble_10","beforeHP":1,"centerX":0.18,"centerY":0.68,"spinMultiplier":1.1,"scaleMultiplier":0.95,"angleDegrees":60,"launchDelay":0.04},
+    {"name":"Laser_Tumble_11","beforeHP":1,"centerX":-0.13,"centerY":0.21,"spinMultiplier":1.2,"scaleMultiplier":0.85,"angleDegrees":140,"launchDelay":0.06},
+    {"name":"Laser_Tumble_12","beforeHP":1,"centerX":0.15,"centerY":0.18,"spinMultiplier":1.0,"scaleMultiplier":0.85,"angleDegrees":45,"launchDelay":0.08}
+  ],
+  "gravity": 10.0,
+  "drag": 2.0,
+  "pieceScale": 1.15,
+  "canvasCells": 0.32,
+  "launchSpeed": 2.4,
+  "launchSpeedVariation": 0.15,
+  "lift": 0.65,
+  "finalSpeedMultiplier": 1.15
+}

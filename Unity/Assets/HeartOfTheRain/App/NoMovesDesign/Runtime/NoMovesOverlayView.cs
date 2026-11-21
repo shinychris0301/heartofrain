@@ -5,6 +5,7 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.UI;
 using HeartOfTheRain.ContinueReference;
+using HeartOfTheRain.App.Home;
 using HeartOfTheRain.Branding.Fonts;
 namespace HeartOfTheRain.NoMovesUI
 {
@@ -12,6 +13,7 @@ namespace HeartOfTheRain.NoMovesUI
     {
         public string Title, AddMoves, PlayOn, EndLevel, Loading, Unavailable, Error, Retry;
         public string PackName, PackAmount, PackPrice;
+        public string WatchAd, AdStatus;
     }
     [DisallowMultipleComponent]
     public sealed class NoMovesOverlayView : MonoBehaviour
@@ -24,7 +26,13 @@ namespace HeartOfTheRain.NoMovesUI
         public OptionFFontRoles FontRoles;
         public Font FallbackTitle, FallbackBody;
         public Button PlayButton, CloseButton, WalletButton, PackButton;
-        public event Action PlayRequested, ShopRequested, EndConfirmationRequested, RetryQuoteRequested, PackRequested;
+        public event Action PlayRequested, ShopRequested, EndConfirmationRequested, RetryQuoteRequested, PackRequested, RewardedRequested;
+        public Button RewardedButton { get; private set; }
+        Text rewardedLabel, rewardedStatus;
+        RectTransform rewardedIcon;
+        internal const float ContinueButtonHeight=57f, RewardedButtonGap=8f, RewardedStatusHeight=38f;
+        const float ContinueButtonSliceDensity=300f/35;
+        const float VideoIconWidth=28f, VideoIconHeight=26f, VideoIconGap=8f, ButtonPadding=42f;
         ContinueOfferViewModel model = ContinueOfferViewModel.Loading();
         ContinueLabels labels;
         bool busy, showPack;
@@ -32,6 +40,8 @@ namespace HeartOfTheRain.NoMovesUI
         CultureInfo culture = CultureInfo.InvariantCulture;
         Vector2 lastSize;
         Rect lastSafe;
+        bool ShowRewarded => !string.IsNullOrEmpty(labels?.WatchAd);
+        bool ShowRewardedStatus => !string.IsNullOrEmpty(labels?.AdStatus);
         void Awake()
         {
             PlayButton.onClick.AddListener(OnPlay);
@@ -54,6 +64,7 @@ namespace HeartOfTheRain.NoMovesUI
         void OnClose() { if (!busy && gameObject.activeInHierarchy) EndConfirmationRequested?.Invoke(); }
         void OnShop() { if (!busy && gameObject.activeInHierarchy) ShopRequested?.Invoke(); }
         void OnPack() { if (!busy && showPack && gameObject.activeInHierarchy) PackRequested?.Invoke(); }
+        void OnRewarded() { if (!busy && ShowRewarded && gameObject.activeInHierarchy) RewardedRequested?.Invoke(); }
         // Only pass a pack after the platform store has returned a real localized price.
         // null/empty PackPrice hides the optional card without affecting the move offer.
         public void Render(ContinueOfferViewModel value, int coins, ContinueLabels text, string locale, bool transactionPending = false)
@@ -65,14 +76,16 @@ namespace HeartOfTheRain.NoMovesUI
             Title.text = text.Title; Balance.text = wallet.ToString("N0", culture);
             bool valid = model.Status == ContinueOfferStatus.Available;
             var q = model.Quote;
-            Amount.text = valid ? "+" + q.ExtraMoves.ToString("N0", culture) : "—";
-            Copy.text = valid ? text.AddMoves.Replace("{n}", q.ExtraMoves.ToString("N0", culture)) :
+            int moves = valid ? q.ExtraMoves : ShowRewarded ? 5 : 0;
+            Amount.text = moves > 0 ? "+" + moves.ToString("N0", culture) : "—";
+            Copy.text = moves > 0 ? text.AddMoves.Replace("{n}", moves.ToString("N0", culture)) :
                 model.Status == ContinueOfferStatus.Loading ? text.Loading :
                 model.Status == ContinueOfferStatus.RecoverableError ? text.Error : text.Unavailable;
             PlayLabel.text = valid ? text.PlayOn : model.Status == ContinueOfferStatus.Loading ? text.Loading :
                 model.Status == ContinueOfferStatus.RecoverableError ? text.Retry : text.EndLevel;
             Price.text = valid ? q.CoinCost.ToString("N0", culture) : "";
             PriceGroup.gameObject.SetActive(valid);
+            RenderRewarded();
             showPack = valid && !busy && !string.IsNullOrEmpty(text.PackPrice);
             Pack.gameObject.SetActive(showPack);
             PackName.text = text.PackName; PackAmount.text = text.PackAmount; PackPrice.text = text.PackPrice;
@@ -95,6 +108,45 @@ namespace HeartOfTheRain.NoMovesUI
             CloseButton.interactable = WalletButton.interactable = !busy;
             PackButton.interactable = showPack && !busy;
             Relayout();
+        }
+        void RenderRewarded()
+        {
+            if (!RewardedButton && (ShowRewarded || ShowRewardedStatus))
+            {
+                // Extend the generated prefab only when the current offer has an ad.
+                var node = new GameObject("Watch ad",typeof(RectTransform),typeof(Image),typeof(Button));
+                node.transform.SetParent(Band,false);
+                RewardedButton = node.GetComponent<Button>();
+                RewardedButton.targetGraphic = node.GetComponent<Image>();
+                RewardedButton.image.sprite = PackButtonImage.sprite;
+                BlueSwatch395.ApplyGreenFaceToBlue(RewardedButton.image);
+                RewardedButton.onClick.AddListener(OnRewarded);
+                rewardedLabel = RewardedText("Watch ad label",node.transform);
+                rewardedLabel.color = PackPrice.color;
+                OutlinedUiText.ApplySoftAction(rewardedLabel);
+                rewardedIcon = VideoPlayGlyph.AddTo(node.transform,PackPrice.color);
+                rewardedStatus = RewardedText("Ad continue status",Band);
+                rewardedStatus.color = new Color32(255,247,225,255);
+            }
+            if (!RewardedButton) return;
+            RewardedButton.gameObject.SetActive(ShowRewarded);
+            RewardedButton.interactable = ShowRewarded && !busy;
+            rewardedLabel.text = labels.WatchAd ?? "";
+            ApplyFont(rewardedLabel,"action",true);
+            rewardedStatus.gameObject.SetActive(ShowRewardedStatus);
+            rewardedStatus.text = labels.AdStatus ?? "";
+            ApplyFont(rewardedStatus,"status",false);
+        }
+        static Text RewardedText(string name,Transform parent)
+        {
+            var label = new GameObject(name,typeof(RectTransform),typeof(Text)).GetComponent<Text>();
+            label.transform.SetParent(parent,false);
+            label.color = new Color32(24,59,98,255);
+            label.alignment = TextAnchor.MiddleCenter;
+            label.supportRichText = label.raycastTarget = false;
+            label.horizontalOverflow = HorizontalWrapMode.Wrap;
+            label.verticalOverflow = VerticalWrapMode.Truncate;
+            return label;
         }
         void ApplyFont(Text label,string role,bool bold) {
             if(!label)return;
@@ -129,7 +181,8 @@ namespace HeartOfTheRain.NoMovesUI
             float width = Mathf.Min(land && showPack ? 740 : 430, Viewport.rect.width);
             float top = land || compact ? 0 : 40, walletH = land ? 44 : compact ? 48 : 51;
             float bandWidth = land && showPack ? (width - 12) * 1.8f / 2.8f : width;
-            float bandH = 60 + hero + 79;
+            float bandH = 60 + hero + 79 + (ShowRewarded ? ContinueButtonHeight + RewardedButtonGap : 0)
+                + (ShowRewardedStatus ? RewardedStatusHeight : 0);
             float packH = compact ? 79 : 91, packGap = compact ? 11 : 18;
             float height = top + walletH + (land ? 12 : 0) + bandH + 8;
             if (showPack && !land) height += packGap + packH;
@@ -162,13 +215,48 @@ namespace HeartOfTheRain.NoMovesUI
             Set(Amount.rectTransform, 0, 0, bw, bh - 10);
             FitText(Amount, land ? (shortLand ? 28 : 31) : compact ? 36 : 44, 24);
             Set(Copy.rectTransform, center - copyWidth / 2, oy + bh + 4, copyWidth, copyH);
-            LayoutPlay(bandWidth, 60 + hero + 9, compact ? 22 : 24);
+            float actionTop = 60 + hero + 9;
+            LayoutPlay(bandWidth, actionTop, compact ? 22 : 24);
+            LayoutRewarded(bandWidth, actionTop + ContinueButtonHeight, compact || land);
             if (showPack) LayoutPack(land, compact, width, bandWidth, y, bandH, packGap, packH);
             // Pixel density is derived from each source's import PPU and the actual host Canvas.
-            Slice(BandImage, 4); Slice(Primary, 300f / 35); Slice(WalletImage, 80f / 18);
+            Slice(BandImage, 4); Slice(Primary, ContinueButtonSliceDensity); Slice(WalletImage, 80f / 18);
             Slice(PackImage, 4);
             Slice(PackButtonImage, 300f / 26);
             Scroll.vertical = height > availableH;
+        }
+        void LayoutRewarded(float width,float y,bool compact)
+        {
+            if (ShowRewarded)
+            {
+                y += RewardedButtonGap;
+                FitText(rewardedLabel,compact ? 16 : 18,13);
+                var play = (RectTransform)PlayButton.transform;
+                Set((RectTransform)RewardedButton.transform,play.anchoredPosition.x,y,play.rect.width,play.rect.height);
+                LayoutRewardedContents(rewardedLabel,rewardedIcon,play.rect.width);
+                Slice(RewardedButton.image,ContinueButtonSliceDensity);
+                y += play.rect.height;
+            }
+            if (ShowRewardedStatus)
+            {
+                FitText(rewardedStatus,compact ? 13 : 14,12);
+                Set(rewardedStatus.rectTransform,24,y+2,width-48,RewardedStatusHeight);
+            }
+        }
+        internal static void LayoutRewardedContents(Text label, RectTransform icon, float width)
+        {
+            float iconAndGap = VideoIconWidth+VideoIconGap;
+            float room = width-ButtonPadding-iconAndGap;
+            label.horizontalOverflow = HorizontalWrapMode.Overflow;
+            float preferred = Preferred(label).x;
+            if(preferred>room-2f){
+                int fontSize=Mathf.Max(11,Mathf.FloorToInt(label.resizeTextMaxSize*(room-2f)/preferred));
+                FitText(label,fontSize,Mathf.Min(fontSize,label.resizeTextMinSize));
+            }
+            float textWidth = Mathf.Min(Preferred(label).x+2f,room);
+            float start = (width-textWidth-iconAndGap)/2;
+            Set(icon,start,(ContinueButtonHeight-VideoIconHeight)/2,VideoIconWidth,VideoIconHeight);
+            Set(label.rectTransform,start+iconAndGap,3,textWidth,ContinueButtonHeight-6);
         }
         float WalletWidth() { return Mathf.Max(122, Preferred(Balance).x + 78); }
         void LayoutWallet()
@@ -185,7 +273,7 @@ namespace HeartOfTheRain.NoMovesUI
             float priceW = model.ShowsPrice ? 30 + Preferred(Price).x : 0;
             float contentW = labelW + (model.ShowsPrice ? 8 + priceW : 0);
             float buttonW = Mathf.Clamp(contentW + 42, 185, w - 46);
-            Set(PlayButton.transform as RectTransform, (w - buttonW) / 2, y, buttonW, 57);
+            Set(PlayButton.transform as RectTransform, (w - buttonW) / 2, y, buttonW, ContinueButtonHeight);
             float scale = Mathf.Min(1, (buttonW - 42) / Mathf.Max(1, contentW));
             labelW *= scale; priceW *= scale; contentW *= scale;
             float start = (buttonW - contentW) / 2;

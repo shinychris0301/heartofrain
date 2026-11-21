@@ -17,7 +17,8 @@ namespace HeartOfTheRain.App.PreLevel {
         readonly ServerCapacityGate86 serverCapacity=new ServerCapacityGate86();
         void ShowServerCapacityExit(GameplayScreen source)=>serverCapacity.Show(source,()=>source&&source==gameplay,()=>SettleLoss(source,source.CurrentLevel));
         void ServerReserve(PreLevelTicket ticket,int generation){
-            Server.Reserve(ticket.level,ticket.chosen.Select(v=>v?1:0).ToArray(),(ok,why)=>{
+            Server.Reserve(ticket.level,ticket.chosen.Select(v=>v?1:0).ToArray(),
+                ProfileJson.Hash(assets.gameplay.boards.levels[ticket.level-1].text),(ok,why)=>{
                 if(!CurrentLaunch(ticket,generation))return;
                 if(!ok){
                     if(!Server.HasPending){profile.Refresh();session.Fail(ticket,home.State.lives<=0?"No lives remaining":"Could not start. Please try again.");launchTicket=null;loading.Hide();session.RefreshLives(home.State.lives);session.RefreshStock(profile.Service.Read().starting);modal.Show(session.View);return;}
@@ -29,9 +30,9 @@ namespace HeartOfTheRain.App.PreLevel {
                 StartCoroutine(Launch(ticket,generation));
             });
         }
-        // The server binds an attempt to one exact level version. An app newer than the
-        // server's catalog still plays that version from its retained originals.
-        bool KnownLevelVersion(int level,string config){try{VersionedLevel117.Resolve(assets.gameplay.boards,level,config);return true;}catch(Exception){return false;}}
+        // Exact retained versions remain addressable. A server-bound five/six-
+        // color version cannot be silently recolored under its existing proof.
+        bool KnownLevelVersion(int level,string config){try{return !RegularTiles402.NeedsUpgrade(VersionedLevel117.Resolve(assets.gameplay.boards,level,config));}catch(Exception){return false;}}
         LevelData RetainedLevel(int level,string config)=>ProfileJson.Hash(assets.gameplay.boards.levels[level-1].text)==config?null:VersionedLevel117.Resolve(assets.gameplay.boards,level,config);
         void ServerStart(PreLevelTicket ticket,int generation){
             finishingLaunch=true;Server.StartAttempt((ok,why)=>{

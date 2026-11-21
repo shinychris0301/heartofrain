@@ -246,6 +246,31 @@ class AuthorityTests(unittest.TestCase):
         response = self.post('/v1/daily-gift/claim', {'token': 'SENSITIVE_INPUT_MUST_NOT_ECHO'})
         self.assertNotIn('SENSITIVE_INPUT', response.text)
 
+    def test_prize_wheel_audit_receipt_cannot_change_server_rewards(self):
+        legacy = self.event('prize_wheel_spun')
+        legacy.update(category='other', level=0, delta=[-200, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0])
+        receipt = digest('fixture-catalog-v2-receipt')
+        current = dict(legacy, receipt=receipt, id=digest(f"hotr-event-v1|{legacy['stream']}|prize_wheel_spun|{receipt}"),
+                       delta=[-300, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0])
+        for event in (legacy, current):
+            response = self.post('/v1/audit-events', {'events': [event]})
+            self.assertEqual(response.status_code, 200, response.text)
+            self.assertEqual(response.json(), {'accepted': 1, 'duplicates': 0, 'trust': 'client_reported', 'rewarded': False})
+            self.assertEqual(self.post('/v1/audit-events', {'events': [event]}).json()['duplicates'], 1)
+        self.assertEqual(self.get('/v1/me').json()['rewardTotals'], [0] * 10)
+
+        for delta in (
+            [-300, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0],
+            [-300, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+            [-300, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+            [-300, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [25, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0],
+        ):
+            with self.subTest(delta=delta):
+                invalid = dict(current, delta=delta)
+                self.assertEqual(self.post('/v1/audit-events', {'events': [invalid]}).status_code, 422)
+        self.assertEqual(self.count('audit_events'), 2)
+
     def test_14_oversized_body_including_streaming_is_rejected(self):
         response = self.client.post('/v1/audit-events', headers=self.headers, content=b'x' * (MAX_BODY + 1))
         self.assertEqual(response.status_code, 413)

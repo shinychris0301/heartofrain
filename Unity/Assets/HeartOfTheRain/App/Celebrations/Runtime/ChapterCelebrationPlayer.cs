@@ -14,7 +14,7 @@ namespace HeartOfTheRain.App.Celebrations
         Canvas canvas;CanvasScaler scaler;RectTransform safe,stage,caption;
         RawImage well,hook;Image halo;DariaCelebrationView daria;
         Text title,chapterName,range,speaker,copy,buttonText;Button close;
-        RectTransform[] stars;Image[] starImages;bool refit;AudioSource music;AudioListener ownedListener;
+        RectTransform[] stars;Image[] starImages;bool refit;AudioSource music,completionSound;AudioListener ownedListener;
         Action closed;GameObject previousFocus;readonly CelebrationPlaybackSession playback=new CelebrationPlaybackSession();float elapsed=>playback.Elapsed;int locale=-1;
         bool focused=true,suspended;Vector2Int lastSize;Rect lastSafe;
         float lastScale;CelebrationGeometry geometry;
@@ -40,7 +40,7 @@ namespace HeartOfTheRain.App.Celebrations
             p.playback.Open();p.locale=-1;p.previousFocus=EventSystem.current?EventSystem.current.currentSelectedGameObject:null;
             if(!p.canvas)p.Build();p.canvas.gameObject.SetActive(true);p.Reflow();p.Sample();
             if(EventSystem.current)EventSystem.current.SetSelectedGameObject(p.close.gameObject);
-            p.PlayMusic();return true;
+            p.PlayMusic();p.PlayCompletionSound();return true;
         }
         void Build()
         {
@@ -54,7 +54,7 @@ namespace HeartOfTheRain.App.Celebrations
             var matte=Rect("Input shield",root);matte.anchorMin=Vector2.zero;matte.anchorMax=Vector2.one;matte.offsetMin=matte.offsetMax=Vector2.zero;
             var block=matte.gameObject.AddComponent<Image>();block.color=new Color(.035f,.075f,.12f);block.raycastTarget=true;
             safe=Rect("Safe area",root);safe.gameObject.AddComponent<RectMask2D>();stage=Rect("Story stage",safe);stage.gameObject.AddComponent<RectMask2D>();
-            well=Raw("Restored well",stage);hook=Raw("Messenger arrives",stage);
+            well=Raw("Restored well",stage);hook=Raw("Golden Heart courtyard",stage);
             var dr=Rect("Animated Daria",safe);daria=dr.gameObject.AddComponent<DariaCelebrationView>();daria.Configure(assets);
             stars=new RectTransform[12];starImages=new Image[12];
             for(int i=0;i<stars.Length;i++){var s=Sprite("Celebration mote "+i,safe,assets.ui.Find("RewardStar_R2"),false);stars[i]=s.rectTransform;starImages[i]=s;}
@@ -116,7 +116,7 @@ namespace HeartOfTheRain.App.Celebrations
             float zoom=pose.wellZoom;
             well.uvRect=Cover(well.texture,g.stageW,g.stageH,zoom);hook.uvRect=Cover(hook.texture,g.stageW,g.stageH,pose.hookZoom);
             daria.Sample(Mathf.Max(0,elapsed-2.4f),0,reduced,pose.dariaAlpha);
-            SetText(speaker,CelebrationText.T(beat==0?"Village restored":beat==1?"Daria":"A message from the city"));
+            SetText(speaker,CelebrationText.T(beat==0?"Village restored":beat==1?"Daria":"The Golden Heart"));
             string story=CelebrationText.T(chapter.captions[Mathf.Min(beat,chapter.captions.Length-1)]);
             if(refit||copy.text!=story){copy.text=story;AssignFont(copy,story);copy.fontSize=17;while(copy.fontSize>12&&copy.preferredHeight>copy.rectTransform.rect.height)copy.fontSize--;}
             SetText(buttonText,CelebrationText.T(elapsed>=CelebrationMotion.FinaleDuration?"Continue":"Skip"));refit=false;
@@ -135,23 +135,40 @@ namespace HeartOfTheRain.App.Celebrations
         void PlayMusic()
         {
             if(!assets.music)return;if(!music){music=gameObject.AddComponent<AudioSource>();music.playOnAwake=false;music.spatialBlend=0;}
-            if(FindObjectsByType<AudioListener>(UnityEngine.FindObjectsSortMode.InstanceID).Length==0)ownedListener=gameObject.AddComponent<AudioListener>();
+            EnsureListener();
             music.clip=assets.music;music.loop=false;music.volume=.14f;music.mute=PlayerPrefs.GetInt("HeartOfTheRain.Settings.v1.music",1)==0;music.Play();
+        }
+        void PlayCompletionSound()
+        {
+            if(PlayerPrefs.GetInt("HeartOfTheRain.Settings.v1.sound",1)==0)return;
+            var victory=M68CelebrationAssets.Load();if(!victory||!victory.sound)return;
+            if(!completionSound){completionSound=gameObject.AddComponent<AudioSource>();completionSound.playOnAwake=false;completionSound.spatialBlend=0;completionSound.volume=.60f;}
+            EnsureListener();completionSound.clip=victory.sound;completionSound.Play();
+        }
+        void EnsureListener()
+        {
+            foreach(var listener in FindObjectsByType<AudioListener>(FindObjectsSortMode.None))
+                if(listener.isActiveAndEnabled)return;
+            ownedListener=gameObject.AddComponent<AudioListener>();
         }
         public void Finish()
         {
-            if(!IsVisible||!playback.Close())return;closedFrame=Time.frameCount;if(music)music.Stop();
+            if(!IsVisible||!playback.Close())return;closedFrame=Time.frameCount;
+            if(music)music.Stop();if(completionSound)completionSound.Stop();
             if(ownedListener){Destroy(ownedListener);ownedListener=null;}
             // Complete the Home handoff while the cinematic still covers gameplay.
-            var callback=closed;closed=null;callback?.Invoke();
-            canvas.gameObject.SetActive(false);
-            if(EventSystem.current&&previousFocus&&previousFocus.activeInHierarchy)EventSystem.current.SetSelectedGameObject(previousFocus);
+            var callback=closed;closed=null;
+            try{callback?.Invoke();}
+            finally{
+                if(canvas)canvas.gameObject.SetActive(false);
+                if(EventSystem.current&&previousFocus&&previousFocus.activeInHierarchy)EventSystem.current.SetSelectedGameObject(previousFocus);
+            }
         }
         public void Cancel(){closed=null;Finish();}
         void OnApplicationPause(bool value){suspended=value;AudioFocus();}
         void OnApplicationFocus(bool value){focused=value;AudioFocus();}
-        void AudioFocus(){if(!music)return;if(suspended||!focused)music.Pause();else if(IsVisible)music.UnPause();}
-        void OnDestroy(){playback.Close();closed=null;if(music)music.Stop();if(ownedListener)Destroy(ownedListener);}
+        void AudioFocus(){if(suspended||!focused){if(music)music.Pause();if(completionSound)completionSound.Pause();}else if(IsVisible){if(music)music.UnPause();if(completionSound)completionSound.UnPause();}}
+        void OnDestroy(){playback.Close();closed=null;if(music)music.Stop();if(completionSound)completionSound.Stop();if(ownedListener)Destroy(ownedListener);}
         Text Label(string name,Transform parent,int size,Color color)
         {var t=Rect(name,parent).gameObject.AddComponent<Text>();AssignFont(t,"");t.fontSize=size;t.color=color;t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;t.supportRichText=false;t.horizontalOverflow=HorizontalWrapMode.Overflow;t.verticalOverflow=VerticalWrapMode.Truncate;return t;}
         static void Fit(Text t){int start=t.name=="Chapter title"?24:t.name=="Continue text"?22:t.name=="Chapter name"?16:14;t.fontSize=start;LabelFit.Apply(t,t.rectTransform.rect.width-12,t.rectTransform.rect.height,11);}

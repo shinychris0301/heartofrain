@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using HeartOfTheRain.App.Home;
+using HeartOfTheRain.M47;
 namespace HeartOfTheRain.App.PreLevel
 {
     public sealed class PreLevelModal:MonoBehaviour
@@ -13,10 +14,18 @@ namespace HeartOfTheRain.App.PreLevel
         Canvas canvas;CanvasScaler scaler;RectTransform safe,content;ScrollRect scroll;CanvasGroup fade;
         PreLevelViewData data;Vector2Int lastSize;Rect lastSafe;float lastScale,opened;Vector2 panelOrigin;
         readonly Dictionary<string,RectTransform> nodes=new Dictionary<string,RectTransform>();
+        readonly Dictionary<string,Sprite> goalSprites=new Dictionary<string,Sprite>();
+        readonly List<UnityEngine.Object> ownedGoalArt=new List<UnityEngine.Object>();
         public bool IsVisible {get{return canvas&&canvas.gameObject.activeSelf;}}
         public void Show(PreLevelViewData state)
         {
-            data=state;
+            if(data!=state)
+            {
+                ReleaseGoalArt();
+                data=state;
+                for(int i=0;i<Math.Min(PreLevelLayout.VisibleGoalSlots,state.goals.Length);i++)
+                    goalSprites.Add("target-"+i,assets.GoalSprite(state.definition,state.goals[i].family,ownedGoalArt));
+            }
             if(!canvas)
             {
                 var root=Rect("Pre-level Canvas",transform);canvas=root.gameObject.AddComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=240;
@@ -33,7 +42,15 @@ namespace HeartOfTheRain.App.PreLevel
             bool wasVisible=canvas.gameObject.activeSelf&&opened>0;canvas.gameObject.SetActive(true);if(!wasVisible)opened=Time.unscaledTime;
             Reflow();
         }
-        public void Hide(){if(canvas)canvas.gameObject.SetActive(false);opened=0;}
+        public void Hide(){if(canvas)canvas.gameObject.SetActive(false);opened=0;ReleaseGoalArt();}
+        void OnDestroy()=>ReleaseGoalArt();
+        void ReleaseGoalArt()
+        {
+            data=null;
+            goalSprites.Clear();
+            foreach(var art in ownedGoalArt)if(art)Destroy(art);
+            ownedGoalArt.Clear();
+        }
         void Update()
         {
             if(!IsVisible)return;
@@ -78,10 +95,11 @@ namespace HeartOfTheRain.App.PreLevel
                 }
                 else
                 {
-                    var im=rt.gameObject.AddComponent<Image>();im.sprite=assets.Find(e.asset);im.color=ColorOf(e.color);im.raycastTarget=false;
+                    var im=rt.gameObject.AddComponent<Image>();im.sprite=goalSprites.TryGetValue(e.id,out var goal)?goal:assets.Find(e.asset);im.color=ColorOf(e.color);im.raycastTarget=false;
                     im.type=e.sliced?Image.Type.Sliced:Image.Type.Simple;im.preserveAspect=e.preserveAspect;SpriteFit.Center(im);im.pixelsPerUnitMultiplier=e.sliced?4:1;
                 }
             }
+            if(!data.livesOnly)FitGoals();
             // Art and labels deliberately stay siblings so they can share exported geometry.
             HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyNamed(nodes,"level","play-text");
             HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyActionLabels(nodes);
@@ -94,6 +112,33 @@ namespace HeartOfTheRain.App.PreLevel
             }
             panelOrigin=nodes["panel"].anchoredPosition;
             lastSize=new Vector2Int(Screen.width,Screen.height);lastSafe=Screen.safeArea;lastScale=scale;
+        }
+        void FitGoals()
+        {
+            var gameplay=assets.gameplay;
+            for(int i=0;i<Math.Min(PreLevelLayout.VisibleGoalSlots,data.goals.Length);i++)
+            {
+                float width=nodes["target-slot-"+i].rect.width;
+                var artwork=GoalIconLayout106.Artwork(width);
+                var icon=nodes["target-"+i].GetComponent<Image>();
+                string family=data.goals[i].family,id=GameplayHUD.GoalSprite(family);
+                string artworkId=gameplay&&icon.sprite==gameplay.Get(id)?id:null;
+                if(family=="laser"&&data.definition?.guardianSealVersion442==1)artworkId="guardian_3";
+                var visibleArtwork=GoalIconLayout106.Fit(icon,artworkId,artwork);
+
+                var count=nodes["target-count-"+i].GetComponent<Text>();
+                if(gameplay)
+                {
+                    var roles=gameplay.fontRoles;
+                    var font=roles?roles.GameplayHud("goal-count"):null;
+                    if(font||gameplay.bold)count.font=font?font:gameplay.bold;
+                }
+                count.fontSize=GoalIconLayout106.CounterFontSize(artwork.width);
+                count.resizeTextForBestFit=true;
+                GoalIconLayout106.PlaceCounter(count,GoalIconLayout106.Counter(width,artwork,visibleArtwork));
+                GoalIconLayout106.ApplyCounterOutline(count,GoalIconLayout106.CounterOutline);
+                GoalIconLayout106.FitCount(count);
+            }
         }
         static Color ColorOf(string value){Color c;return ColorUtility.TryParseHtmlString(value,out c)?c:Color.white;}
         static RectTransform Rect(string name,Transform parent){var g=new GameObject(name,typeof(RectTransform));g.transform.SetParent(parent,false);return (RectTransform)g.transform;}

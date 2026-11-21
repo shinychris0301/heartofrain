@@ -47,7 +47,7 @@ namespace HeartOfTheRain.App.Profile {
             if(v.error){Add(f,"retry","footer","group","retry",(bw-170)/2,2,170,44);Add(f,"retry-art","retry","sprite","DG_Primary",0,0,170,44,sliced:true);Add(f,"retry-label","retry","text",WellworksText.T("Please try again"),7,0,156,44,17,"#FFFFFF");}
             else{
                 string status=v.claimError?"error":v.received?"collectedNotice":"persistent";Add(f,"status","footer","text",WellworksDesignText.T(status),5,4,bw-10,42,small?10:11,Muted);
-                Add(f,"preview","footer","text",DailyGiftText.T("Preview rewards"),5,48,bw-10,18,10,Muted);
+                if(v.preview)Add(f,"preview","footer","text",DailyGiftText.T("Preview rewards"),5,48,bw-10,18,10,Muted);
             }
             return f;
         }

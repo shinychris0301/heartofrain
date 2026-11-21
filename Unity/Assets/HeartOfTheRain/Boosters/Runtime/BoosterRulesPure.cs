@@ -21,10 +21,55 @@ namespace HeartOfTheRain.M46 {
         }
     }
     public sealed partial class BoardModel {
+        // This tutorial action is part of the board state, not player stock.
+        // A settled checkpoint records it so a resumed attempt cannot repeat it.
+        public TurnResult UseFreeOpeningAtlas(){
+            if(!OpeningAtlasPending||Turn!=0||Moves!=Level.movesProposal)return new TurnResult{reason="Free Atlas already used or unavailable"};
+            usingOpeningAtlas=true;try{var free=new BoosterInventory{hammer=0,axe=0,ram=0,atlas=1};var result=UseBooster(BoosterKind.Atlas,0,0,free);if(result.accepted)openingAtlasUsed=true;return result;}finally{usingOpeningAtlas=false;}
+        }
+        public TurnResult UseFreeOpeningHammer(int x,int y){
+            if(!OpeningHammerPending||x!=Level.freeOpeningHammerX||y!=Level.freeOpeningHammerY||Turn!=0||Moves!=Level.movesProposal||At(x,y)?.family!="crate"||At(x,y)?.hp!=1)return new TurnResult{reason="Tap the highlighted crate with the free Hammer"};
+            usingOpeningHammer=true;try{var stock=new BoosterInventory{hammer=1,axe=0,ram=0,atlas=0};var result=UseBooster(BoosterKind.Hammer,x,y,stock);if(result.accepted)openingHammerUsed=true;return result;}finally{usingOpeningHammer=false;}
+        }
+        public TurnResult UseFreeOpeningRam(){
+            if(!OpeningRamPending)return new TurnResult{reason="Opening Ram already used"};
+            int row=Level.freeOpeningRamRow;
+            if(Turn!=0||Moves!=Level.movesProposal||
+                Enumerable.Range(0,Level.columns).Any(x=>At(x,row)?.family!="crate"))
+                return new TurnResult{reason="Opening Ram row is unavailable"};
+            usingOpeningRam=true;
+            try{
+                var stock=new BoosterInventory{hammer=0,axe=0,ram=1,atlas=0};
+                var result=UseBooster(BoosterKind.Ram,Level.columns/2,row,stock);
+                if(result.accepted)openingRamUsed=true;
+                return result;
+            }finally{usingOpeningRam=false;}
+        }
+        public TurnResult UseFreeOpeningAxe(){
+            if(!OpeningAxePending)return new TurnResult{reason="Opening Axe already used"};
+            int column=Level.freeOpeningAxeColumn;
+            // Level 23 opens a violet bank; Level 22 opens a crate bank.
+            string openingFamily=Level.globalLevel==23?"violet":"crate";
+            if(Turn!=0||Moves!=Level.movesProposal||
+                Enumerable.Range(0,Level.rows).Where(y=>Inside(column,y)).Any(y=>At(column,y)?.family!=openingFamily))
+                return new TurnResult{reason="Opening Axe column is unavailable"};
+            usingOpeningAxe=true;
+            try{
+                var stock=new BoosterInventory{hammer=0,axe=1,ram=0,atlas=0};
+                var result=UseBooster(BoosterKind.Axe,column,Level.rows/2,stock);
+                if(result.accepted)openingAxeUsed=true;
+                return result;
+            }finally{usingOpeningAxe=false;}
+        }
         // Called only on a stable board. Selection/cancel are presentation-only;
         // inventory is charged exactly once after a valid plan has been accepted.
         public TurnResult UseBooster(BoosterKind kind,int x,int y,BoosterInventory inventory,Func<bool> authorizeSpend=null){
             var result=new TurnResult();
+            if(LaserOpeningPending442){result.reason="Complete the laser tutorial first";return result;}
+            if(OpeningAtlasPending&&!usingOpeningAtlas){result.reason="Use the free Atlas first";return result;}
+            if(OpeningHammerPending&&!usingOpeningHammer){result.reason="Use the free Hammer first";return result;}
+            if(OpeningRamPending&&!usingOpeningRam){result.reason="Use the free Ram first";return result;}
+            if(OpeningAxePending&&!usingOpeningAxe){result.reason="Use the free Axe first";return result;}
             if(!Enum.IsDefined(typeof(BoosterKind),kind)||inventory==null||inventory.Count(kind)<=0){result.reason="No booster available";return result;}
             if(Status!="Playing"){result.reason="The board is not ready";return result;}
             if(kind!=BoosterKind.Atlas&&!Inside(x,y)){result.reason="Choose an active cell";return result;}
@@ -41,9 +86,9 @@ namespace HeartOfTheRain.M46 {
                 result.accepted=true;inventory.Spend(kind);Finish(step,result);return result;
             }
             if(!Authorize(authorizeSpend)){result.reason="Could not save. Please try again.";return result;}
-            activationSerial=0;acceptedDamage.Clear();pending.Clear();queued.Clear();mossHit=false;
+            activationSerial=0;ghostsReleasedThisTurn=0;acceptedDamage.Clear();pending.Clear();queued.Clear();mossHit=false;
             result.accepted=true;inventory.Spend(kind);string id=ActivationId("manual_"+kind);
-            foreach(var c in plan.contacts)Hit(At(c.x,c.y),step,c.time,id,true,-1);
+            foreach(var c in plan.contacts){Hit(At(c.x,c.y),step,c.time,id,true,-1);if(Level.soilClearVersion443>0)CoverFloor(new[]{Key(c.x,c.y)},step,c.time);}
             // A tool does not advance the overgrowth clock, but moss it damaged
             // breaks the quiet streak exactly as a move would.
             Finish(step,result);Settle(result,new HashSet<int>(),false);if(mossHit)QuietMoves=0;return result;

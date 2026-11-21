@@ -66,8 +66,8 @@ namespace HeartOfTheRain.Verification
                     "Shared backdrop is not portrait.");
                 result.pages = pageArt.name;
 
-                var portrait = Load<Sprite>(root + "Profile/Art/Avatar_Dariya_Riverside_R1.png");
-                var profile = Resources.Load<ProfileAssets>("HeartOfTheRainProfile/Config");
+                var portrait = Load<Sprite>(root + "Profile/Art/Avatar_MuromDaria.png");
+                var profile = Resources.Load<ProfileAssets>(ProfileAssets.ResourcePath);
                 Require(profile && profile.Find("Avatar_Dariya").texture == portrait.texture,
                     "Dariya profile binding does not resolve the new portrait.");
                 Require(Mathf.Abs(portrait.rect.width - portrait.rect.height) < 2,

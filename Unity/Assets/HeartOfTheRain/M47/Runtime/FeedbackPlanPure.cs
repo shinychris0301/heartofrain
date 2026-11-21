@@ -7,7 +7,7 @@ namespace HeartOfTheRain.M47 {
    var list=new List<FeedbackCue>();var keys=new HashSet<string>();
    void Add(string id,float t,float gain=1,string haptic=null){t=Math.Max(0,Math.Min(s.duration,t));var key=id+"/"+(int)(t/.045f);if(keys.Add(key))list.Add(new FeedbackCue{id=id,time=t,gain=gain,haptic=haptic});}
    if(s.kind=="swap")Add("tile_swap",0,.75f);
-   if(s.kind=="match")Add("tile_match",.08f,.8f);
+   if(s.kind=="match")Add("tile_match",BoardPlayback.MatchContact(s),.8f);
    if(s.kind=="gravity")foreach(var m in s.motion)foreach(float time in LocalCascadeContinuation.LandingContacts(m))Add("tile_land",time,.5f);
    if(s.kind=="deliver")Add("jar_collect",.7f,1,"success");
    if(s.kind=="grow")Add("foliage_clear",.18f,.4f);

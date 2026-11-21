@@ -1,0 +1,91 @@
+{
+    "seed": 802403,
+    "policy": "visible",
+    "status": "Won",
+    "error": "",
+    "actions": 11,
+    "remainingGoals": 0,
+    "remainingMoves": 19,
+    "turnsWithoutProgress": 0,
+    "maxVacancies": 0,
+    "checkpointChecks": 3,
+    "path": [
+        {
+            "kind": "swap",
+            "ax": 5,
+            "ay": 1,
+            "bx": 5,
+            "by": 2
+        },
+        {
+            "kind": "swap",
+            "ax": 6,
+            "ay": 1,
+            "bx": 7,
+            "by": 1
+        },
+        {
+            "kind": "swap",
+            "ax": 6,
+            "ay": 2,
+            "bx": 6,
+            "by": 3
+        },
+        {
+            "kind": "tap",
+            "ax": 7,
+            "ay": 0,
+            "bx": 0,
+            "by": 0
+        },
+        {
+            "kind": "swap",
+            "ax": 6,
+            "ay": 3,
+            "bx": 6,
+            "by": 4
+        },
+        {
+            "kind": "swap",
+            "ax": 4,
+            "ay": 5,
+            "bx": 5,
+            "by": 5
+        },
+        {
+            "kind": "swap",
+            "ax": 3,
+            "ay": 7,
+            "bx": 4,
+            "by": 7
+        },
+        {
+            "kind": "swap",
+            "ax": 4,
+            "ay": 4,
+            "bx": 4,
+            "by": 5
+        },
+        {
+            "kind": "swap",
+            "ax": 7,
+            "ay": 2,
+            "bx": 7,
+            "by": 3
+        },
+        {
+            "kind": "swap",
+            "ax": 2,
+            "ay": 6,
+            "bx": 3,
+            "by": 6
+        },
+        {
+            "kind": "swap",
+            "ax": 3,
+            "ay": 4,
+            "bx": 3,
+            "by": 5
+        }
+    ]
+}

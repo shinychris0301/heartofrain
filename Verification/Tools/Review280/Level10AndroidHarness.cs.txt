@@ -1,0 +1,134 @@
+#if HOTR_INTERNAL_LEVEL_PREVIEW264
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using HeartOfTheRain.M46;
+using HeartOfTheRain.M47;
+using HeartOfTheRain.App.Launch;
+using UnityEngine;
+
+namespace HeartOfTheRain.Verification {
+    // Isolated E: development-package probe, never part of the release app.
+    public sealed class CandidateDeviceHarness264 : MonoBehaviour {
+        public GameplayUIAssets uiAssets;
+        [Serializable] sealed class Turn {public string action,status,phase;public bool accepted;public int moves,coins,safeCount,coinBodies,empty;}
+        [Serializable] sealed class Report {
+            public string status="INCOMPLETE",error="",scope="Local Level 10 Safe candidate through real GameplayScreen on Android; no Home or hosted service.";
+            public string device,unityVersion;
+            public int openingMoves,openingCells,openingGems,openingSafe,openingCoinGoal;
+            public int acceptedActions,terminalMoves,terminalCoins,terminalEmpty,errors,exceptions;
+            public bool redPhase,greenPhase,coinReveal;
+            public List<Turn> turns=new List<Turn>();
+        }
+        struct Move {public bool tap;public int ax,ay,bx,by;
+            public override string ToString()=>tap?"tap "+ax+"/"+ay:"swap "+ax+"/"+ay+" to "+bx+"/"+by;}
+        static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+        static readonly MethodInfo PlayerSwap=typeof(GameplayScreen).GetMethod("PlayerSwap",Private);
+        static readonly MethodInfo PlayerTap=typeof(GameplayScreen).GetMethod("PlayerTap",Private);
+        readonly System.Random random=new System.Random(280010);
+        GameplayScreen game;Report report;
+        void OnEnable(){Application.logMessageReceived+=OnLog;}
+        void OnDisable(){Application.logMessageReceived-=OnLog;}
+        void OnLog(string message,string stack,LogType type){
+            if(report==null)return;if(type==LogType.Exception)report.exceptions++;
+            if(type==LogType.Error||type==LogType.Assert)report.errors++;
+        }
+        static void Need(bool yes,string why){if(!yes)throw new InvalidOperationException(why);}
+        static Piece Safe(BoardModel b)=>b.Pieces.Values.FirstOrDefault(p=>p.family=="safe"&&p.IsAnchor);
+        static Move[] Moves(BoardModel b)=>b.Pieces.Values.Where(p=>p.family=="power")
+            .OrderBy(p=>p.id).Select(p=>new Move{tap=true,ax=p.x,ay=p.y})
+            .Concat(b.LegalSwaps().Select(pair=>new Move{ax=pair[0].x,ay=pair[0].y,bx=pair[1].x,by=pair[1].y})).ToArray();
+        static double Score(BoardModel before,BoardModel after,System.Random rng){
+            var safe=Safe(after);int phase=safe==null?2:safe.color==1?1:0;
+            double progress=phase==2?40:phase==1?20+(20-safe.hp):20-safe.hp;
+            return (before.Goals["coin"]-after.Goals["coin"])*1000+progress*45+
+                after.Pieces.Values.Count(p=>p.family=="power")*7+rng.NextDouble();
+        }
+        IEnumerator Start(){
+            report=new Report{device=SystemInfo.deviceModel,unityVersion=Application.unityVersion};
+            try{
+                Need(uiAssets&&uiAssets.boards&&uiAssets.boards.levels.Length==50,"campaign bank missing");
+                Need(PlayerSwap!=null&&PlayerTap!=null,"GameplayScreen player commands missing");
+                var level=JsonUtility.FromJson<LevelData>(uiAssets.boards.levels[9].text);
+                Need(level.globalLevel==10&&level.columns==9&&level.rows==10&&level.movesProposal==28,"candidate Level 10 missing");
+                var node=new GameObject("Review280 Safe gameplay");
+                game=node.AddComponent<GameplayScreen>();game.enabled=false;game.uiAssets=uiAssets;
+                game.initialLevel=10;game.showLevelIntro=false;game.HintsEnabled=false;
+                game.DeferTerminalPresentation=true;game.enabled=true;
+            }catch(Exception ex){Finish(ex.ToString());yield break;}
+            yield return WaitReady(90);
+            if(report.error.Length>0){Finish(report.error);yield break;}
+            yield return new WaitForSecondsRealtime(3);
+            try{
+                var b=game.Model;report.openingMoves=b.Moves;report.openingCells=b.Active.Count;
+                report.openingGems=b.Pieces.Values.Count(p=>p.family=="gem");
+                report.openingSafe=b.Pieces.Values.Count(p=>p.family=="safe");report.openingCoinGoal=b.Goals["coin"];
+                Need(report.openingMoves==28&&report.openingCells==86&&report.openingGems==61&&
+                    report.openingSafe==25&&report.openingCoinGoal==25&&game.GetComponent<GameplayHUD>(),
+                    "Android opening differs from candidate");
+                Capture("opening.png");
+            }catch(Exception ex){Finish(ex.ToString());yield break;}
+            int budget=28;
+            while(game.Model.Status=="Playing"&&budget-->0){
+                Move move;try{move=BestAction(game.Model);}catch(Exception ex){Finish(ex.ToString());yield break;}
+                yield return DoAction(move,90);
+                if(report.error.Length>0){Finish(report.error);yield break;}
+                var b=game.Model;var safe=Safe(b);
+                if(safe!=null&&safe.color==2&&!report.redPhase){report.redPhase=true;Capture("red.png");}
+                if(safe!=null&&safe.color==1&&!report.greenPhase){report.greenPhase=true;Capture("green.png");}
+                if(safe==null&&!report.coinReveal){report.coinReveal=true;Capture("coins.png");}
+            }
+            var end=game.Model;report.acceptedActions=report.turns.Count(t=>t.accepted);
+            report.terminalMoves=end.Moves;report.terminalCoins=end.Goals["coin"];
+            report.terminalEmpty=end.Active.Count-end.Pieces.Count;Capture("terminal.png");
+            Finish(end.Status=="Won"&&report.terminalCoins==0&&report.terminalEmpty==0&&
+                report.redPhase&&report.greenPhase&&report.coinReveal?"":"candidate did not clear or phase evidence missing");
+        }
+        IEnumerator WaitReady(float seconds){
+            float end=Time.realtimeSinceStartup+seconds;
+            while(game!=null&&(game.Model==null||game.Busy||game.Model.Status=="Playing"&&!game.CanAct)&&Time.realtimeSinceStartup<end)yield return null;
+            if(game==null||game.Model==null||game.Busy||game.Model.Status=="Playing"&&!game.CanAct)
+                report.error="Gameplay presentation did not become ready";
+        }
+        IEnumerator DoAction(Move move,float seconds){
+            int before=game.Model.Moves;
+            try{if(move.tap)PlayerTap.Invoke(game,new object[]{move.ax,move.ay});
+                else PlayerSwap.Invoke(game,new object[]{move.ax,move.ay,move.bx,move.by});}
+            catch(Exception ex){report.error="Player command threw: "+ex;yield break;}
+            yield return WaitReady(seconds);if(report.error.Length>0)yield break;
+            var board=game.Model;var safe=Safe(board);
+            var turn=new Turn{action=move.ToString(),accepted=board.Moves==before-1,
+                status=board.Status,phase=safe==null?"coins":safe.color==2?"red":"green",
+                moves=board.Moves,coins=board.Goals["coin"],safeCount=safe==null?0:safe.hp,
+                coinBodies=board.Pieces.Values.Count(p=>p.family=="coin"),empty=board.Active.Count-board.Pieces.Count};
+            report.turns.Add(turn);
+            if(!turn.accepted||board.Status=="Engine fault"||board.Status=="Resolution limit"||board.Status=="No legal moves")
+                report.error="Rejected or faulted action: "+move;
+            Debug.Log("HOTR280 "+turn.action+" "+turn.status+" "+turn.moves+"/"+turn.coins+"/"+turn.phase);
+        }
+        Move BestAction(BoardModel board){
+            var cp=board.Checkpoint();Move best=default;double high=double.NegativeInfinity;bool found=false;
+            foreach(var move in Moves(board).OrderBy(_=>random.Next()).Take(90)){
+                var projected=BoardModel.FromCheckpoint(board.Level,cp);
+                var turn=move.tap?projected.Tap(move.ax,move.ay):projected.Swap(move.ax,move.ay,move.bx,move.by);
+                if(!turn.accepted||projected.Status=="Engine fault"||projected.Status=="Resolution limit"||projected.Status=="No legal moves")continue;
+                double score=Score(board,projected,random);if(projected.Status=="Won")score+=1000000;
+                if(score>high){high=score;best=move;found=true;}
+            }
+            Need(found,"No playable action");return best;
+        }
+        static void Capture(string file){ScreenCapture.CaptureScreenshot("Review280_"+file);}
+        void Finish(string error){
+            report.error=error??"";
+            report.status=report.error.Length==0&&report.errors==0&&report.exceptions==0?
+                "PASS_LEVEL10_SAFE_ANDROID":"FAIL_ANDROID_RUNTIME";
+            File.WriteAllText(Path.Combine(Application.persistentDataPath,"Review280_DeviceChecks.json"),
+                JsonUtility.ToJson(report,true)+"\n");
+            Debug.Log("HOTR280 REPORT "+report.status+" "+report.error);
+        }
+    }
+}
+#endif

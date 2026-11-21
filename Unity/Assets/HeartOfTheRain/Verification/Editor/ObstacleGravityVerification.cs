@@ -19,7 +19,7 @@ namespace HeartOfTheRain.Verification
         public static void Run(){Run(false);}
         static void Run(bool baseline)
         {
-            string output=Path.GetFullPath("../Verification/Evidence/ObstacleGravity");Directory.CreateDirectory(output);var r=new Report{utc=DateTime.UtcNow.ToString("o")};var failures=new List<string>();
+            string output=Environment.GetEnvironmentVariable("HOTR_OBSTACLE_GRAVITY_OUTPUT")??Path.GetFullPath("../Verification/Evidence/ObstacleGravity");Directory.CreateDirectory(output);var r=new Report{utc=DateTime.UtcNow.ToString("o")};var failures=new List<string>();
             void Check(bool ok,string name){r.checks++;if(!ok)failures.Add(name);}
             try{
                 var b=new BoardModel(PlaybackFixtures.StackedStones());var turn=b.UseBooster(BoosterKind.Hammer,4,2,new BoosterInventory());

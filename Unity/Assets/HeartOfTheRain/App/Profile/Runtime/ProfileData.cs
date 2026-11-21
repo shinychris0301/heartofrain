@@ -11,7 +11,8 @@ namespace HeartOfTheRain.App.Profile
     }
     public static class ProfileRules
     {
-        public static readonly string[] Avatars={"Ivan","Dariya","Raindrop","Lantern","Heart","Compass"};
+        // The first two IDs are persisted player choices. Their story names are localized in ProfileText.
+        public static readonly string[] Avatars={"Ivan","Dariya","Fevronia","Raindrop","Lantern","Heart","Compass"};
         public static readonly string[] Banners={"Village","Twilight","Lantern"};
         public static readonly string[] Frames={"Gold","Sapphire","Ivory","RainkeeperGold","LanternSapphire","GardenIvory"};
         public static bool Contains(string[] values,string id)=>Array.IndexOf(values,id)>=0;

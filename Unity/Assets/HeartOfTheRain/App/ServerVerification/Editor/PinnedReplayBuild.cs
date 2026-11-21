@@ -20,6 +20,7 @@ namespace HeartOfTheRain.App.ServerVerification.Editor {
             "Unity/Assets/HeartOfTheRain/M46/Runtime/BoardContinuation.cs",
             "Unity/Assets/HeartOfTheRain/M46/Runtime/StartingPowersPure.cs",
             "Unity/Assets/HeartOfTheRain/M48/Runtime/AdvancedObstacleRulesPure.cs",
+            "Unity/Assets/HeartOfTheRain/M48/Runtime/SafeCoinRules280.cs",
             "Unity/Assets/HeartOfTheRain/Boosters/Runtime/BoosterRulesPure.cs",
             "Unity/Assets/HeartOfTheRain/M46/Runtime/ReviewPlan.cs",
             "Unity/Assets/HeartOfTheRain/M46/Runtime/LivePowerPlan.cs",

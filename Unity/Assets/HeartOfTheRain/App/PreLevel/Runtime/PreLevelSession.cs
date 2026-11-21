@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using HeartOfTheRain.M46;
 namespace HeartOfTheRain.App.PreLevel
 {
     [Serializable] public sealed class PreLevelGoal { public string family;public int count; }
@@ -9,6 +10,7 @@ namespace HeartOfTheRain.App.PreLevel
         public string difficulty="",message="";public bool busy,retry,livesOnly;
         public int maxLives=5;
         public PreLevelGoal[] goals=new PreLevelGoal[0];
+        [NonSerialized] internal LevelData definition;
         public int[] stock={5,5,3,2};public bool[] selected=new bool[4];
         // Life timer: seconds until the next life (-1 = none running) and
         // whether the wallet can afford the displayed zero-life refill.

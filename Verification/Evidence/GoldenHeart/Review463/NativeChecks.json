@@ -1,0 +1,88 @@
+{
+    "status": "PASS_LEVEL48_NATIVE463",
+    "error": "",
+    "checks": 979,
+    "trials": 1,
+    "movesUsed": 7,
+    "movesLeft": 15,
+    "firstEmeralds": 1,
+    "firstViolets": 52,
+    "firstFloor": 89,
+    "firstSections": 10,
+    "firstSleeves": 0,
+    "sleeves": 1,
+    "sections": 11,
+    "emeralds": 1,
+    "violets": 56,
+    "floor": 89,
+    "spawns": 682,
+    "movesWithVacanciesBeforeRelease": 1,
+    "maxPreReleaseVacancies": 1,
+    "centerSideFeeds": 40,
+    "finalVacancies": 0,
+    "path": [
+        {
+            "kind": "swap",
+            "before": "",
+            "after": "",
+            "ax": 1,
+            "ay": 0,
+            "bx": 1,
+            "by": 1
+        },
+        {
+            "kind": "swap",
+            "before": "",
+            "after": "",
+            "ax": 2,
+            "ay": 1,
+            "bx": 3,
+            "by": 1
+        },
+        {
+            "kind": "swap",
+            "before": "",
+            "after": "",
+            "ax": 0,
+            "ay": 2,
+            "bx": 1,
+            "by": 2
+        },
+        {
+            "kind": "swap",
+            "before": "",
+            "after": "",
+            "ax": 2,
+            "ay": 2,
+            "bx": 2,
+            "by": 3
+        },
+        {
+            "kind": "swap",
+            "before": "",
+            "after": "",
+            "ax": 4,
+            "ay": 2,
+            "bx": 4,
+            "by": 3
+        },
+        {
+            "kind": "swap",
+            "before": "",
+            "after": "",
+            "ax": 0,
+            "ay": 8,
+            "bx": 0,
+            "by": 9
+        },
+        {
+            "kind": "swap",
+            "before": "",
+            "after": "",
+            "ax": 2,
+            "ay": 2,
+            "bx": 3,
+            "by": 2
+        }
+    ]
+}

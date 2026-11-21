@@ -1,0 +1,114 @@
+#if HOTR_INTERNAL_LEVEL_PREVIEW264
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using HeartOfTheRain.M46;
+using HeartOfTheRain.M47;
+using UnityEngine;
+
+namespace HeartOfTheRain.Verification {
+    // Compiles only inside the isolated development-package preview scene.
+    public sealed class CandidateDeviceHarness264 : MonoBehaviour {
+        public GameplayUIAssets uiAssets;
+        [Serializable] sealed class Turn {public string action,status;public bool accepted;public int moves,emeraldGoal,segments,empty;}
+        [Serializable] sealed class Report {
+            public string status="INCOMPLETE",error="",scope="Level 11 local Emerald candidate on Android GameplayScreen; no Home, hosted service or human difficulty claim.";
+            public string device,unityVersion;public int openingMoves,openingCells,openingGems,openingEmeraldBodies,openingGoal;
+            public int acceptedActions,terminalMoves,terminalGoal,terminalEmpty,errors,exceptions;
+            public bool firstHit,shortenedColumns,allCleared;
+            public List<Turn> turns=new List<Turn>();
+        }
+        struct Move {public bool tap;public int ax,ay,bx,by;
+            public override string ToString()=>tap?"tap "+ax+"/"+ay:"swap "+ax+"/"+ay+" to "+bx+"/"+by;}
+        static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+        static readonly MethodInfo PlayerSwap=typeof(GameplayScreen).GetMethod("PlayerSwap",Private);
+        static readonly MethodInfo PlayerTap=typeof(GameplayScreen).GetMethod("PlayerTap",Private);
+        readonly System.Random random=new System.Random(281011);GameplayScreen game;Report report;
+        void OnEnable(){Application.logMessageReceived+=OnLog;}
+        void OnDisable(){Application.logMessageReceived-=OnLog;}
+        void OnLog(string message,string stack,LogType type){if(report==null)return;
+            if(type==LogType.Exception)report.exceptions++;if(type==LogType.Error||type==LogType.Assert)report.errors++;}
+        static void Need(bool yes,string why){if(!yes)throw new InvalidOperationException(why);}
+        static int Segments(BoardModel board)=>board.Pieces.Values.Where(p=>p.family=="emerald"&&p.IsAnchor).Sum(p=>p.hp);
+        static Move[] Moves(BoardModel board)=>board.Pieces.Values.Where(p=>p.family=="power")
+            .OrderBy(p=>p.id).Select(p=>new Move{tap=true,ax=p.x,ay=p.y})
+            .Concat(board.LegalSwaps().Select(pair=>new Move{ax=pair[0].x,ay=pair[0].y,bx=pair[1].x,by=pair[1].y})).ToArray();
+        IEnumerator Start(){
+            report=new Report{device=SystemInfo.deviceModel,unityVersion=Application.unityVersion};
+            try{
+                Need(uiAssets&&uiAssets.boards&&uiAssets.boards.levels.Length==50,"campaign bank missing");
+                Need(PlayerSwap!=null&&PlayerTap!=null,"GameplayScreen commands missing");
+                var level=JsonUtility.FromJson<LevelData>(uiAssets.boards.levels[10].text);
+                Need(level.globalLevel==11&&level.columns==9&&level.rows==10&&level.movesProposal==30,"candidate L11 missing");
+                var node=new GameObject("Review281 Emerald gameplay");game=node.AddComponent<GameplayScreen>();game.enabled=false;
+                game.uiAssets=uiAssets;game.initialLevel=11;game.showLevelIntro=false;game.HintsEnabled=false;
+                game.DeferTerminalPresentation=true;game.enabled=true;
+            }catch(Exception ex){Finish(ex.ToString());yield break;}
+            yield return WaitReady(90);if(report.error.Length>0){Finish(report.error);yield break;}
+            yield return new WaitForSecondsRealtime(3);
+            try{
+                var b=game.Model;report.openingMoves=b.Moves;report.openingCells=b.Active.Count;
+                report.openingGems=b.Pieces.Values.Count(p=>p.family=="gem");
+                report.openingEmeraldBodies=b.Pieces.Values.Count(p=>p.family=="emerald");
+                report.openingGoal=b.Goals["emerald"];
+                Need(report.openingMoves==30&&report.openingCells==86&&report.openingGems==36&&
+                    report.openingEmeraldBodies==50&&report.openingGoal==5&&game.GetComponent<GameplayHUD>(),
+                    "Android opening differs from candidate");Capture("opening.png");
+            }catch(Exception ex){Finish(ex.ToString());yield break;}
+            int budget=30;
+            while(game.Model.Status=="Playing"&&budget-->0){
+                Move move;try{move=BestAction(game.Model);}catch(Exception ex){Finish(ex.ToString());yield break;}
+                yield return DoAction(move,90);if(report.error.Length>0){Finish(report.error);yield break;}
+                var b=game.Model;int segments=Segments(b);
+                if(segments<50&&!report.firstHit){report.firstHit=true;Capture("first_hit.png");}
+                if(segments<35&&!report.shortenedColumns){report.shortenedColumns=true;Capture("shortened.png");}
+                if(segments==0&&!report.allCleared){report.allCleared=true;Capture("cleared.png");}
+            }
+            var end=game.Model;report.acceptedActions=report.turns.Count(t=>t.accepted);
+            report.terminalMoves=end.Moves;report.terminalGoal=end.Goals["emerald"];
+            report.terminalEmpty=end.Active.Count-end.Pieces.Count;Capture("terminal.png");
+            Finish(end.Status=="Won"&&report.terminalGoal==0&&report.terminalEmpty==0&&
+                report.firstHit&&report.shortenedColumns&&report.allCleared?"":"Emerald candidate did not clear or render all phases");
+        }
+        IEnumerator WaitReady(float seconds){float end=Time.realtimeSinceStartup+seconds;
+            while(game!=null&&(game.Model==null||game.Busy||game.Model.Status=="Playing"&&!game.CanAct)&&Time.realtimeSinceStartup<end)yield return null;
+            if(game==null||game.Model==null||game.Busy||game.Model.Status=="Playing"&&!game.CanAct)
+                report.error="Gameplay presentation did not become ready";}
+        IEnumerator DoAction(Move move,float seconds){int before=game.Model.Moves;
+            try{if(move.tap)PlayerTap.Invoke(game,new object[]{move.ax,move.ay});
+                else PlayerSwap.Invoke(game,new object[]{move.ax,move.ay,move.bx,move.by});}
+            catch(Exception ex){report.error="Player command threw: "+ex;yield break;}
+            yield return WaitReady(seconds);if(report.error.Length>0)yield break;
+            var b=game.Model;var turn=new Turn{action=move.ToString(),accepted=b.Moves==before-1,
+                status=b.Status,moves=b.Moves,emeraldGoal=b.Goals["emerald"],segments=Segments(b),empty=b.Active.Count-b.Pieces.Count};
+            report.turns.Add(turn);
+            if(!turn.accepted||b.Status=="Engine fault"||b.Status=="Resolution limit"||b.Status=="No legal moves")
+                report.error="Rejected or faulted action: "+move;
+            Debug.Log("HOTR281 "+turn.action+" "+turn.status+" "+turn.moves+"/"+turn.emeraldGoal+"/"+turn.segments);
+        }
+        Move BestAction(BoardModel board){var cp=board.Checkpoint();Move best=default;double high=double.NegativeInfinity;bool found=false;
+            foreach(var move in Moves(board).OrderBy(_=>random.Next()).Take(90)){
+                var projected=BoardModel.FromCheckpoint(board.Level,cp);
+                var turn=move.tap?projected.Tap(move.ax,move.ay):projected.Swap(move.ax,move.ay,move.bx,move.by);
+                if(!turn.accepted||projected.Status=="Engine fault"||projected.Status=="Resolution limit"||projected.Status=="No legal moves")continue;
+                double score=(Segments(board)-Segments(projected))*100+(board.Goals["emerald"]-projected.Goals["emerald"])*300+
+                    projected.Pieces.Values.Count(p=>p.family=="power")*12+random.NextDouble();
+                if(projected.Status=="Won")score+=1000000;
+                if(score>high){high=score;best=move;found=true;}
+            }
+            Need(found,"No playable action");return best;
+        }
+        static void Capture(string file){ScreenCapture.CaptureScreenshot("Review281_"+file);}
+        void Finish(string error){report.error=error??"";
+            report.status=report.error.Length==0&&report.errors==0&&report.exceptions==0?
+                "PASS_LEVEL11_EMERALD_ANDROID":"FAIL_ANDROID_RUNTIME";
+            File.WriteAllText(Path.Combine(Application.persistentDataPath,"Review281_DeviceChecks.json"),
+                JsonUtility.ToJson(report,true)+"\n");
+            Debug.Log("HOTR281 REPORT "+report.status+" "+report.error);
+        }
+    }
+}
+#endif

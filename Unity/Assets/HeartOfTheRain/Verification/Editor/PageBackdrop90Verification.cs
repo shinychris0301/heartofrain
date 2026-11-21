@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -122,8 +123,8 @@ namespace HeartOfTheRain.Verification
             try{
                 var c=new Geometry("nativeEditorScreen",Screen.width,Screen.height,1,new Rect(0,0,Screen.width,Screen.height));var frame=Frame(family,Mathf.Max(320,Screen.width),Mathf.Max(568,Screen.height),0);
                 if(family=="OnlinePlayers"){
-                    var surface=new OnlineSocialSurface82(node.transform,rankAssets.Find,journeyAssets.home.regularFont,journeyAssets.home.boldFont,_=>{},_=>"",(_,__)=>{});page=surface;canvas=surface.canvas;
-                    var native=(OnlineTeamsFrame82)frame;surface.Apply(native.width,native.height,1,c.safe,c.height,native.viewportY,native.viewportHeight,native.chrome,native.content,native.overlay,false,true);
+                    var surface=new OnlineSocialSurface82(node.transform,rankAssets.Find,journeyAssets.home.regularFont,journeyAssets.home.boldFont,_=>{},_=>"",(_,__)=>{},journeyAssets.home.fontRoles);page=surface;canvas=surface.canvas;
+                    var native=(OnlineTeamsFrame82)frame;surface.Apply(native.width,native.height,1,c.safe,c.height,native.viewportY,native.viewportHeight,native.chrome,native.content,native.overlay,false,true,artScale:native.artScale,r3SliceScale118:native.r3SliceScale118,optionFLeaderboard:true);
                 }else{page=Page(family,node);canvas=Field<Canvas>(page,"canvas");LayoutParents(page,frame,c);RenderBlocks(page,frame);}
                 // No externally forced layout occurred between Build and Render.
                 Canvas.ForceUpdateCanvases();InspectDecorations(Elements(page),canvas,family+" initial Overlay",false);
@@ -134,14 +135,31 @@ namespace HeartOfTheRain.Verification
             try{
                 object frame=Frame(family,c.safe.width/c.scale,c.safe.height/c.scale,state);
                 if(family=="OnlinePlayers"){
-                    var surface=new OnlineSocialSurface82(node.transform,rankAssets.Find,journeyAssets.home.regularFont,journeyAssets.home.boldFont,_=>{},_=>"",(_,__)=>{});page=surface;canvas=surface.canvas;ConfigureCanvas(canvas,c);
-                    var f=(OnlineTeamsFrame82)frame;surface.Apply(f.width,f.height,c.scale,c.safe,c.height,f.viewportY,f.viewportHeight,f.chrome,f.content,f.overlay,state==1,true,false);
+                    var surface=new OnlineSocialSurface82(node.transform,rankAssets.Find,journeyAssets.home.regularFont,journeyAssets.home.boldFont,_=>{},_=>"",(_,__)=>{},journeyAssets.home.fontRoles);page=surface;canvas=surface.canvas;ConfigureCanvas(canvas,c);
+                    var f=(OnlineTeamsFrame82)frame;surface.Apply(f.width,f.height,c.scale,c.safe,c.height,f.viewportY,f.viewportHeight,f.chrome,f.content,f.overlay,state==1,true,false,artScale:f.artScale,r3SliceScale118:f.r3SliceScale118,optionFLeaderboard:true);
                 }else{page=Page(family,node);canvas=Field<Canvas>(page,"canvas");ConfigureCanvas(canvas,c);LayoutParents(page,frame,c);RenderBlocks(page,frame);}
                 Canvas.ForceUpdateCanvases();var nodes=Elements(page);row.decorations=InspectDecorations(nodes,canvas,family+" "+c.name+" state"+state,true);
+                if(state==0)CheckMainPageTitle(family,Block(frame,"chrome"),nodes);
                 foreach(string blockName in new[]{"chrome","content","overlay"}){var block=Block(frame,blockName);if(block==null)continue;foreach(var element in block.elements.Where(e=>!string.IsNullOrEmpty(e.action))){RectTransform control;if(!nodes.TryGetValue(element.id,out control)||!control.GetComponent<Button>())continue;row.controls++;Check(Vector2.Distance(control.anchoredPosition,new Vector2(element.x,-element.y))<.02f&&Vector2.Distance(control.sizeDelta,new Vector2(element.width,element.height))<.02f,family+" "+c.name+": control layout changed "+element.id);var graphic=control.GetComponent<MaskableGraphic>();Check(!graphic||graphic.maskable,family+": interactive control lost masking "+element.id);}}
                 Check(row.controls>0,family+" actual controls exist");
                 if(c.name=="Realme_top64"&&state==0)Capture(canvas,c,family+"_Native_Top64.png");completed=true;
             }finally{row.passed=completed&&before==report.failures.Count;report.surfaces.Add(row);report.cases++;UnityEngine.Object.DestroyImmediate(node);}
+        }
+        static void CheckMainPageTitle(string family,HomeFrame chrome,Dictionary<string,RectTransform> nodes){
+            string id;
+            switch(family){
+                case "Journey":case "Shop":id="title";break;
+                case "OnlinePlayers":
+                    id="online-players-title";
+                    // Rankings omits the title in its compact layout.
+                    if(!chrome.elements.Any(element=>element.id==id))return;
+                    break;
+                case "OnlineTeams":id="online-teams-title";break;
+                default:return;
+            }
+            var title=nodes.TryGetValue(id,out var node)?node.GetComponent<TMP_Text>():null;
+            var material=title?title.fontSharedMaterial:null;
+            Check(material&&((Color32)material.GetColor("_OutlineColor")).Equals(new Color32(3,64,139,255)),family+": live title binds the exact blue outline");
         }
         static bool Decoration(string id)=>new[]{"background","backdrop","online-teams-background","online-players-background","scene-art","scene-shade","language-shade","modal-shade","country-shade","online-modal-shade","online-player-modal-shade","ad-shade"}.Contains(id);
         static int InspectDecorations(Dictionary<string,RectTransform> nodes,Canvas canvas,string scope,bool controls){
@@ -255,7 +273,7 @@ namespace HeartOfTheRain.Verification
             Audit("Home","Assets/HeartOfTheRain/App/Home/Runtime/HomePage.cs",new[]{"background=","canvasRect","Cover"});
             Audit("Profile","Assets/HeartOfTheRain/App/Profile/Runtime/ProfilePage.cs",new[]{"Profile backdrop","Stretch(bg)","Profile Safe Area"});
             Audit("PreLevel","Assets/HeartOfTheRain/App/PreLevel/Runtime/PreLevelModal.cs",new[]{"Modal shade","dim.anchorMax=Vector2.one","Safe area"});
-            Audit("GameplaySettings","Assets/HeartOfTheRain/App/Settings/Runtime/GameplaySettingsModal.cs",new[]{"Modal shade","dim.anchorMax=Vector2.one","Safe area"});
+            Audit("GameplaySettings","Assets/HeartOfTheRain/App/Settings/Runtime/GameplaySettingsModal.cs",new[]{"Settings shade","dim.anchorMax = Vector2.one","Screen.safeArea"});
             Audit("EndLevel","Assets/HeartOfTheRain/App/EndLevel/Runtime/EndLevelModal.cs",new[]{"Modal shade","dim.anchorMax=Vector2.one","Safe area"});
             Audit("Launch","Assets/HeartOfTheRain/App/Launch/Runtime/LaunchPage.cs",new[]{"Launch matte and input shield","matte.anchorMax=Vector2.one","LaunchLayout.Build(Screen.width,Screen.height,safe)"});
             Audit("Gameplay","Assets/HeartOfTheRain/M47/Runtime/GameplayScreen.cs",new[]{"FullDisplayBoardView"});

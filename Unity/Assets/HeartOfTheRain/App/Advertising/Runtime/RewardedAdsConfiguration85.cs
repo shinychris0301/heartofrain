@@ -7,7 +7,10 @@ using HeartOfTheRain.App.OnlineSocial;
 
 namespace HeartOfTheRain.App.Advertising {
     [Serializable] public sealed class RewardedAdsConfiguration85 {
+        const string RewardedEnabledKey="rewardedEnabled";
         public int version;public bool enabled;public string rewardedUnitId,interstitialUnitId,privacyUrl,privacyVersion;
+        public bool RewardedEnabled { get; private set; } = true;
+        public bool AllowsRewarded => enabled && RewardedEnabled;
         public static string FilePath=>Path.Combine(Application.persistentDataPath,"HOTR_Advertising.json");
         static bool Unit(string value)=>value!=null&&Regex.IsMatch(value,@"\AR-M-[1-9][0-9]{0,18}-[1-9][0-9]{0,18}\z");
         static bool Privacy(string value){
@@ -23,9 +26,14 @@ namespace HeartOfTheRain.App.Advertising {
                 if(json==null||new UTF8Encoding(false,true).GetByteCount(json)<2||new UTF8Encoding(false,true).GetByteCount(json)>4096)throw new FormatException();
                 var fields=SocialJson82.Read(json);int version=(int)SocialJson82.Number(fields,"version",1,2);
                 if(version==1&&!legacy)throw new FormatException();
-                foreach(string key in fields.Keys)if(key!="version"&&key!="enabled"&&key!="rewardedUnitId"&&key!="privacyUrl"&&key!="privacyVersion"&&(version!=2||key!="interstitialUnitId"))throw new FormatException();
+                foreach(string key in fields.Keys){
+                    if(key=="version"||key=="enabled"||key=="rewardedUnitId"||key=="privacyUrl"||key=="privacyVersion")continue;
+                    if(version==2&&(key=="interstitialUnitId"||key==RewardedEnabledKey))continue;
+                    throw new FormatException();
+                }
                 var value=new RewardedAdsConfiguration85{version=version,enabled=SocialJson82.Flag(fields,"enabled"),rewardedUnitId=SocialJson82.Text(fields,"rewardedUnitId",64,true),
                     interstitialUnitId=version==2?SocialJson82.Text(fields,"interstitialUnitId",64):"",privacyUrl=SocialJson82.Text(fields,"privacyUrl",500,true),privacyVersion=SocialJson82.Text(fields,"privacyVersion",64)};
+                if(fields.ContainsKey(RewardedEnabledKey))value.RewardedEnabled=SocialJson82.Flag(fields,RewardedEnabledKey);
                 if(!Regex.IsMatch(value.privacyVersion,@"\A[A-Za-z0-9_.-]{1,64}\z")||!Unit(value.rewardedUnitId)&&!(version==1&&!value.enabled&&value.rewardedUnitId==""))throw new FormatException();
                 if(version==2&&!Unit(value.interstitialUnitId)||value.privacyUrl!=""&&!Privacy(value.privacyUrl)||value.enabled&&!Privacy(value.privacyUrl))throw new FormatException();
                 return value;
@@ -37,7 +45,9 @@ namespace HeartOfTheRain.App.Advertising {
         }
         public static string CanonicalPackagedJson(RewardedAdsConfiguration85 value){
             if(value==null)throw new FormatException(AdvertisingConfiguration107.InvalidError);
-            return JsonUtility.ToJson(Parse(JsonUtility.ToJson(value),false));
+            // Preserve the original six-field representation for enabled rewarded ads.
+            string canonical=JsonUtility.ToJson(Parse(JsonUtility.ToJson(value),false));
+            return value.RewardedEnabled?canonical:canonical.Insert(canonical.Length-1,",\""+RewardedEnabledKey+"\":false");
         }
         public static bool TryRead(out RewardedAdsConfiguration85 value){
             string error;return TryRead(out value,out error);

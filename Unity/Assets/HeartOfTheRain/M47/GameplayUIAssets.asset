@@ -17,7 +17,7 @@ MonoBehaviour:
   - id: Avatar_Frame
     sprite: {fileID: 21300000, guid: 1e3de811f0df54618da50e01c13dff20, type: 3}
   - id: Avatar_Ivan
-    sprite: {fileID: 21300000, guid: e1194156fef15034b7180a72c0b507f5, type: 3}
+    sprite: {fileID: 21300000, guid: 1fd5a0f8ebe9446fb6fdaf9d070b1fee, type: 3}
   - id: Avatar_Mask
     sprite: {fileID: 21300000, guid: 406083e088c6500681762d7a66c0d7ef, type: 3}
   - id: Badge_Count
@@ -32,10 +32,14 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: b3c708037fd252bc82ef8042683cff2e, type: 3}
   - id: case_1
     sprite: {fileID: 21300000, guid: 963481479be050c48b46a8f7e3dd3002, type: 3}
+  - id: laser_3
+    sprite: {fileID: 21300000, guid: 782ce84313c14af49871a6082eb34213, type: 3}
   - id: case_2
     sprite: {fileID: 21300000, guid: d1e1498987555af8809ea84b46291f14, type: 3}
   - id: crate_1
     sprite: {fileID: 21300000, guid: e5c57717f00d54869feec418d786f6e1, type: 3}
+  - id: egg_1
+    sprite: {fileID: 21300000, guid: 23635922e2d74ae8a017f08c2aedb53c, type: 3}
   - id: crate_2
     sprite: {fileID: 21300000, guid: c48c4875f68452aca3bd293fb46c26b4, type: 3}
   - id: crate_3
@@ -76,6 +80,8 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: fbe967dee60b5f7bbecc2fbd6a636f09, type: 3}
   - id: Booster_Outline
     sprite: {fileID: 21300000, guid: 6f84d2011e165ed88853388afe9830fc, type: 3}
+  - id: Booster_JadeBrass
+    sprite: {fileID: 21300000, guid: 3dee94045aab47be83fccb01e4872cd4, type: 3}
   - id: Booster_Selected
     sprite: {fileID: 21300000, guid: 7694833242ec5a1d9b0a34860fbf5ebd, type: 3}
   - id: Button_Burgundy
@@ -84,6 +90,8 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 42157812b7f950ed8025176c4afc72f9, type: 3}
   - id: Button_Settings
     sprite: {fileID: 21300000, guid: f88b9752098f5c7786f78745b1d820e2, type: 3}
+  - id: Settings_Disc
+    sprite: {fileID: 21300000, guid: 98174fdf0f9d5e84bdcb997b1beeb889, type: 3}
   - id: Button_Teal
     sprite: {fileID: 21300000, guid: a81a423df39456c8bef6e0712dcd87db, type: 3}
   - id: Focus_Cell
@@ -91,7 +99,7 @@ MonoBehaviour:
   - id: Focus_Ring
     sprite: {fileID: 21300000, guid: edab2e881067542ea3f2556b43c0fb69, type: 3}
   - id: Gameplay_Backdrop
-    sprite: {fileID: 21300000, guid: b6ccdf929e865e099d8f5f24467bdcce, type: 3}
+    sprite: {fileID: 21300000, guid: 905f414e3f7e484faacb103db002b72a, type: 3}
   - id: HeartEmblem
     sprite: {fileID: 21300000, guid: 21b2378a606a51de95bf9730741cb022, type: 3}
   - id: Icon_Arrow
@@ -225,4 +233,8 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: f13ad058058059c89e9874adcc8d6a92, type: 3}
   regular: {fileID: 12800000, guid: 49ab05f8909a57c3b6660b58e113e0a3, type: 3}
   bold: {fileID: 12800000, guid: 2ef4875515745c2c983e417fa9d63dfe, type: 3}
+  boardSurfaceShader: {fileID: 4800000, guid: cc611d4bfdb4462c8eab4aba3588f352, type: 3}
+  headerChromeShader: {fileID: 4800000, guid: 320cb1e3dc2840e6908f556acc0a1403, type: 3}
+  footerControlsShader: {fileID: 4800000, guid: 58a02ce38f2b4c17886972fe69bbc415, type: 3}
+  backdropShader: {fileID: 4800000, guid: 3df641632be842ada830f0537dc5a98c, type: 3}
   fontRoles: {fileID: 11400000, guid: c982de0c40c3d9f49ae7b32ece11ad36, type: 2}

@@ -1,0 +1,107 @@
+#if HOTR_INTERNAL_LEVEL_PREVIEW264
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using HeartOfTheRain.M46;
+using HeartOfTheRain.M47;
+using UnityEngine;
+
+namespace HeartOfTheRain.Verification {
+    // Copied only into the isolated Android preview, never the release app.
+    public sealed class CandidateDeviceHarness264 : MonoBehaviour {
+        public GameplayUIAssets uiAssets;
+        [Serializable] sealed class Turn {public string action,status;public int moves,ghosts,boxes,empty,flights;public bool accepted;}
+        [Serializable] sealed class Report {
+            public string status="INCOMPLETE",error="",scope="Isolated Level 16 Android GameplayScreen; no production profile or release claim.";
+            public string device,unityVersion;
+            public int openingMoves,openingCells,openingBoxes,openingGhosts,openingLegalSwaps,acceptedActions,terminalMoves,terminalGhosts,terminalBoxes,terminalEmpty,errors,exceptions;
+            public List<Turn> turns=new List<Turn>();
+        }
+        struct Move {public int ax,ay,bx,by;public bool tap;
+            public override string ToString()=>tap?"tap "+ax+"/"+ay:"swap "+ax+"/"+ay+" to "+bx+"/"+by;}
+        static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+        static readonly MethodInfo PlayerSwap=typeof(GameplayScreen).GetMethod("PlayerSwap",Private);
+        static readonly MethodInfo PlayerTap=typeof(GameplayScreen).GetMethod("PlayerTap",Private);
+        static readonly Move[] Path={
+            new Move{ax=5,ay=1,bx=5,by=2},new Move{ax=1,ay=1,bx=1,by=2},
+            new Move{ax=1,ay=8,bx=2,by=8},new Move{ax=4,ay=2,bx=5,by=2},
+            new Move{ax=1,ay=6,bx=2,by=6},new Move{ax=5,ay=5,bx=6,by=5},
+            new Move{ax=1,ay=6,bx=2,by=6},new Move{ax=2,ay=6,tap=true},
+            new Move{ax=5,ay=3,bx=6,by=3},new Move{ax=5,ay=6,bx=6,by=6}
+        };
+        static readonly int[] ExpectedGhosts={49,43,37,31,25,19,13,7,1,0};
+        GameplayScreen game;Report report;int lastFlights;
+        void OnEnable(){Application.logMessageReceived+=OnLog;}
+        void OnDisable(){Application.logMessageReceived-=OnLog;}
+        void OnLog(string message,string stack,LogType type){if(report==null)return;
+            if(type==LogType.Exception)report.exceptions++;if(type==LogType.Error||type==LogType.Assert)report.errors++;}
+        static void Need(bool okay,string why){if(!okay)throw new InvalidOperationException(why);}
+        IEnumerator Start(){
+            report=new Report{device=SystemInfo.deviceModel,unityVersion=Application.unityVersion};
+            try{
+                Need(uiAssets&&uiAssets.boards&&uiAssets.boards.levels.Length==50,"Campaign bank missing");
+                Need(PlayerSwap!=null&&PlayerTap!=null,"GameplayScreen command missing");
+                var level=JsonUtility.FromJson<LevelData>(uiAssets.boards.levels[15].text);
+                Need(level.globalLevel==16&&level.columns==9&&level.rows==9&&level.movesProposal==25&&
+                    level.obstacles.Count(o=>o.family=="ghostbox")==23,"Level 16 preview missing");
+                var node=new GameObject("Review322 Level 16 gameplay");game=node.AddComponent<GameplayScreen>();game.enabled=false;
+                game.uiAssets=uiAssets;game.initialLevel=16;game.showLevelIntro=false;game.HintsEnabled=false;
+                game.DeferTerminalPresentation=true;
+                game.ModelTurnAccepted+=result=>lastFlights=result.steps.SelectMany(s=>s.collections).Count(c=>c.family=="ghost");
+                game.enabled=true;
+            }catch(Exception ex){Finish(ex.ToString());yield break;}
+            yield return WaitReady(90);if(report.error.Length>0){Finish(report.error);yield break;}
+            yield return new WaitForSecondsRealtime(2);
+            try{
+                var b=game.Model;report.openingMoves=b.Moves;report.openingCells=b.Active.Count;
+                report.openingBoxes=b.Pieces.Values.Count(p=>p.family=="ghostbox");report.openingGhosts=b.Goals["ghost"];
+                report.openingLegalSwaps=b.LegalSwaps().Count;
+                Need(report.openingMoves==25&&report.openingCells==79&&report.openingBoxes==23&&
+                    report.openingGhosts==55&&report.openingLegalSwaps>=6&&game.GetComponent<GameplayHUD>(),"Opening does not match candidate");
+                Capture("opening.png");
+            }catch(Exception ex){Finish(ex.ToString());yield break;}
+            for(int i=0;i<Path.Length;i++){
+                yield return DoAction(Path[i],ExpectedGhosts[i],90);
+                if(report.error.Length>0){Finish(report.error);yield break;}
+                if(i==0)Capture("first_contact.png");
+                if(i==8)Capture("before_release.png");
+            }
+            var end=game.Model;report.acceptedActions=report.turns.Count(t=>t.accepted);
+            report.terminalMoves=end.Moves;report.terminalGhosts=end.Goals["ghost"];
+            report.terminalBoxes=end.Pieces.Values.Count(p=>p.family=="ghostbox");
+            report.terminalEmpty=end.Active.Count-end.Pieces.Count;Capture("terminal.png");
+            Finish(end.Status=="Won"&&report.acceptedActions==10&&report.terminalMoves==15&&
+                report.terminalGhosts==0&&report.terminalBoxes==0&&report.terminalEmpty==0?
+                "":"Level 16 did not clear with full board refill");
+        }
+        IEnumerator WaitReady(float seconds){float until=Time.realtimeSinceStartup+seconds;
+            while(game!=null&&(game.Model==null||game.Busy||game.Model.Status=="Playing"&&!game.CanAct)&&Time.realtimeSinceStartup<until)yield return null;
+            if(game==null||game.Model==null||game.Busy||game.Model.Status=="Playing"&&!game.CanAct)
+                report.error="Gameplay presentation did not become ready";}
+        IEnumerator DoAction(Move move,int expected,float seconds){int before=game.Model.Moves,priorGhosts=game.Model.Goals["ghost"];lastFlights=-1;
+            try{if(move.tap)PlayerTap.Invoke(game,new object[]{move.ax,move.ay});
+                else PlayerSwap.Invoke(game,new object[]{move.ax,move.ay,move.bx,move.by});}
+            catch(Exception ex){report.error="Player command threw: "+ex;yield break;}
+            yield return WaitReady(seconds);if(report.error.Length>0)yield break;
+            var b=game.Model;var turn=new Turn{action=move.ToString(),accepted=b.Moves==before-1,
+                status=b.Status,moves=b.Moves,ghosts=b.Goals["ghost"],
+                boxes=b.Pieces.Values.Count(p=>p.family=="ghostbox"),empty=b.Active.Count-b.Pieces.Count,
+                flights=lastFlights};
+            report.turns.Add(turn);
+            if(!turn.accepted||turn.ghosts!=expected||turn.flights!=priorGhosts-turn.ghosts||turn.flights>6||turn.empty!=0||
+                b.Status=="Engine fault"||b.Status=="Resolution limit"||b.Status=="No legal moves")
+                report.error="Unexpected board after "+move+": ghosts="+turn.ghosts+" empty="+turn.empty;
+            Debug.Log("HOTR322 "+turn.action+" "+turn.status+" "+turn.moves+"/"+turn.ghosts+"/"+turn.boxes);
+        }
+        static void Capture(string file){ScreenCapture.CaptureScreenshot("Review322_"+file);}
+        void Finish(string error){report.error=error??"";
+            report.status=report.error.Length==0&&report.errors==0&&report.exceptions==0?"PASS_LEVEL16_ANDROID":"FAIL_ANDROID_RUNTIME";
+            File.WriteAllText(System.IO.Path.Combine(Application.persistentDataPath,"Review322_DeviceChecks.json"),JsonUtility.ToJson(report,true)+"\n");
+            Debug.Log("HOTR322 REPORT "+report.status+" "+report.error);
+        }
+    }
+}
+#endif

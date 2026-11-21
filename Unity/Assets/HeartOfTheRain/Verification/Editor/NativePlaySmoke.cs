@@ -7,6 +7,7 @@ using System.Reflection;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.UI;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.PreLevel;
 using HeartOfTheRain.App.EndLevel;
@@ -36,11 +37,13 @@ namespace HeartOfTheRain.Verification
         static HomeLevelFlow flow;
         static HomePage home;
         static GameplayScreen screen;
-        static int phase, moves, lives;
+        static Sprite selectedPortrait;
+        static int phase, moves, lives, reviewCompleted, reviewCurrentLevel;
         static bool expectFault, faultLogged;
         static uint firstSeed;
         static double phaseAt;
-        static string Output => Path.GetFullPath("../Verification/Evidence/Native");
+        static string Output => Path.GetFullPath(
+            Environment.GetEnvironmentVariable("HOTR_PLAY_SMOKE_OUTPUT") ?? "../Verification/Evidence/Native");
         static NativePlaySmoke()
         {
             if (SessionState.GetBool(Key, false))
@@ -57,6 +60,43 @@ namespace HeartOfTheRain.Verification
             var firstStart = UnityEngine.Object.FindFirstObjectByType<FirstStartPage>();
             if (firstStart) firstStart.reviewAlways = true;
             EditorApplication.isPlaying = true;
+        }
+        public static void RunPortrait()
+        {
+            SetPortraitView(true);
+            Run();
+        }
+        static void SetPortraitView(bool enable)
+        {
+            int index = SessionState.GetInt(Key + ".portrait", -1);
+            if (!enable && index < 0) return;
+            var assembly = typeof(Editor).Assembly;
+            var view = EditorWindow.GetWindow(assembly.GetType("UnityEditor.GameView"));
+            var selected = view.GetType().GetProperty("selectedSizeIndex", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            var sizes = assembly.GetType("UnityEditor.GameViewSizes");
+            var instance = typeof(ScriptableSingleton<>).MakeGenericType(sizes).GetProperty("instance", BindingFlags.Public | BindingFlags.Static).GetValue(null);
+            string platform = EditorUserBuildSettings.activeBuildTarget == BuildTarget.Android ? "Android" : "Standalone";
+            var group = sizes.GetMethod("GetGroup").Invoke(instance, new[] { Enum.Parse(assembly.GetType("UnityEditor.GameViewSizeGroupType"), platform) });
+            if (enable)
+            {
+                index = (int)group.GetType().GetMethod("GetTotalCount").Invoke(group, null);
+                var sizeType = Enum.Parse(assembly.GetType("UnityEditor.GameViewSizeType"), "FixedResolution");
+                var size = Activator.CreateInstance(assembly.GetType("UnityEditor.GameViewSize"),
+                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, null,
+                    new object[] { sizeType, 720, 1600, "HOTR pre-level" }, null);
+                SessionState.SetInt(Key + ".previousSize", (int)selected.GetValue(view));
+                SessionState.SetInt(Key + ".portrait", index);
+                group.GetType().GetMethod("AddCustomSize").Invoke(group, new[] { size });
+                selected.SetValue(view, index);
+            }
+            else
+            {
+                selected.SetValue(view, SessionState.GetInt(Key + ".previousSize", 0));
+                group.GetType().GetMethod("RemoveCustomSize").Invoke(group, new object[] { index });
+                SessionState.EraseInt(Key + ".portrait");
+                SessionState.EraseInt(Key + ".previousSize");
+            }
+            view.Repaint();
         }
         static void Attach()
         {
@@ -137,17 +177,69 @@ namespace HeartOfTheRain.Verification
                         home.State.currentLevel = 1; home.State.completedLevelsInChapter = 0; home.State.cupVisible = true;
                         home.ApplyState(home.State);
                         // Checkpoint 60: a status badge is patched in place, not by rebuilding Home.
-                        var badge = FindNode(home.transform, "cup-status");
+                        // A short view (batchmode is 640x480) folds the events into the drawer, where the same label is patched.
+                        string badgeId = "cup-status"; var badge = FindNode(home.transform, badgeId);
+                        if (!badge) { home.ShowEvents(true); badgeId = "drawer-cup-status"; badge = FindNode(home.transform, badgeId); }
                         if (!badge) throw new InvalidOperationException("Home has no cup-status label to patch.");
                         int nodesBefore = home.GetComponentsInChildren<RectTransform>(true).Length;
-                        if (!home.UpdateLabel("cup-status", "1:02:03")) throw new InvalidOperationException("UpdateLabel found no cup-status label.");
+                        if (!home.UpdateLabel(badgeId, "1:02:03")) throw new InvalidOperationException("UpdateLabel found no cup-status label.");
                         if (!badge || badge.GetComponent<UnityEngine.UI.Text>().text != "1:02:03" || home.GetComponentsInChildren<RectTransform>(true).Length != nodesBefore) throw new InvalidOperationException("Patching the cup badge rebuilt Home or missed the label.");
                         report.checks.Add("A live event badge updates its label in place; Home keeps its nodes (no rebuild under a tap or scroll).");
+                        if (home.EventsOpen) home.ShowEvents(false);
+                        var beforeRefresh = Profile.Service.Read();
+                        reviewCompleted = beforeRefresh.completed; reviewCurrentLevel = beforeRefresh.currentLevel;
+                        Profile.Service.Change(p => { p.completed = 1; p.currentLevel = 2; return true; });
+                        if (home.State.currentLevel != 1) throw new InvalidOperationException("The stale Home level fixture was not established.");
+                        home.PreLevelRequested.Invoke(home.State.currentLevel);
+                        var routedPreview = home.GetComponent<PreLevelModal>();
+                        var nextLevel = JsonUtility.FromJson<HeartOfTheRain.M46.LevelData>(flow.assets.gameplay.boards.levels[1].text);
+                        if (!routedPreview.IsVisible || flow.Preview.level != 2 ||
+                            !flow.Preview.goals.Select(g => (g.family, g.count)).SequenceEqual(nextLevel.goals.Select(g => (g.family, g.count))))
+                            throw new InvalidOperationException("Home opened the stale level or used its objectives after refreshing progression.");
+                        Next(13); break;
+                    case 13:
+                        var replayPreview = home.GetComponent<PreLevelModal>();
+                        replayPreview.Requested("close");
+                        flow.Open(27);
+                        var grassIndex = Array.FindIndex(flow.Preview.goals, goal => goal.family == "violet");
+                        var grassIcon = replayPreview.GetComponentsInChildren<Image>()
+                            .SingleOrDefault(image => image.name == "target-" + grassIndex);
+                        var grassTexture = Resources.Load<Texture2D>("HOTR_Grass413/Icon");
+                        if (!replayPreview.IsVisible || flow.Preview.level != 27 || grassIndex < 0 ||
+                            !grassIcon || !grassIcon.sprite || grassIcon.sprite.texture != grassTexture)
+                            throw new InvalidOperationException("The live Level 27 start panel did not show the board's grass artwork.");
+                        VerifyPreLevelPresentation(replayPreview, flow.Preview);
+                        report.checks.Add("The actual Level 27 Start Level modal uses the authored green grass goal artwork.");
+                        replayPreview.Requested("close");
                         flow.Open(1);
-                        Next(); break;
+                        if (!replayPreview.IsVisible || flow.Preview.level != 1)
+                            throw new InvalidOperationException("Refreshing progression changed an explicitly selected replay.");
+                        Next(14); break;
+                    case 14:
+                        home.GetComponent<PreLevelModal>().Requested("close");
+                        Profile.Service.Change(p => { p.completed = reviewCompleted; p.currentLevel = reviewCurrentLevel; return true; });
+                        if (!Profile.Refresh()) throw new InvalidOperationException("Could not restore the review profile.");
+                        report.checks.Add("A stale Home tap opens the refreshed level with its objectives, and explicit replays keep the requested level.");
+                        var profilePage=home.GetComponent<ProfilePage>();
+                        profilePage.Show();
+                        var choice=FindNode(profilePage.transform,"Choice Fevronia");
+                        if(!choice)throw new InvalidOperationException("The live profile picker does not show Fevronia.");
+                        choice.GetComponent<Button>().onClick.Invoke();
+                        selectedPortrait=Resources.Load<ProfileAssets>(ProfileAssets.ResourcePath).Find("Avatar_Fevronia");
+                        profilePage.Hide();
+                        if(!selectedPortrait||home.PlayerAvatar!=selectedPortrait)
+                            throw new InvalidOperationException("The selected Murom portrait was not applied on Home.");
+                        report.checks.Add("Selecting Fevronia in the actual avatar picker applies her portrait to Home.");
+                        flow.Open(1);
+                        Next(1); break;
                     case 1:
                         var modal = home.GetComponent<PreLevelModal>();
                         if (!modal || !modal.IsVisible) return;
+                        var previewCanvas = modal.transform.Find("Pre-level Canvas");
+                        if (previewCanvas.GetComponent<CanvasGroup>().alpha < .999f) return;
+                        VerifyPreLevelPresentation(modal, flow.Preview);
+                        Directory.CreateDirectory(Output);
+                        CaptureFrame(Path.Combine(Output, "Connected_PreLevel.png"), saveBoardOnly: false);
                         int[] stock = flow.StartingStockSnapshot();
                         modal.Requested("play");
                         report.checks.Add("Pre-level opened and programmatic Play requested with no starting items selected; stock " + string.Join(",", stock));
@@ -155,9 +247,14 @@ namespace HeartOfTheRain.Verification
                     case 2:
                         screen = UnityEngine.Object.FindFirstObjectByType<GameplayScreen>();
                         if (!screen || !screen.InitializationComplete || !screen.Ready || screen.ReviewInputBlocked) return;
+                        if(FindNode(screen.transform,"Player avatar").GetComponent<Image>().sprite!=selectedPortrait)
+                            throw new InvalidOperationException("The board did not use the selected player portrait.");
+                        report.checks.Add("The live gameplay header renders the same selected portrait as Home.");
                         if (!screen.HasStartedWithPowers || !string.IsNullOrEmpty(screen.StartingPowerError))
                             throw new InvalidOperationException("Connected launch/grant did not complete.");
                         screen.Model.Validate(); moves = screen.Model.Moves;
+                        if (screen.CurrentLevel != LastAttempt.level || !VersionedLevel117.MatchesNumber(screen.Model.Level, LastAttempt.level))
+                            throw new InvalidOperationException("The live board does not match the reserved level.");
                         firstSeed = screen.CurrentSeed;
                         if (firstSeed != ProfileService.AttemptSeed(LastAttempt.id) || firstSeed != (uint)LastAttempt.seed) throw new InvalidOperationException("Connected launch did not use the attempt's recorded seed.");
                         if (!screen.ReviewNaturalMove()) throw new InvalidOperationException("Programmatic legal action was rejected.");
@@ -185,18 +282,41 @@ namespace HeartOfTheRain.Verification
                         report.checks.Add("Saved a native camera-rendered gameplay/HUD frame; overlay canvases temporarily use that camera for capture. This is not a phone or approved portrait screenshot.");
                         var settings = screen.GetComponent<GameplaySettingsController>();
                         if (!settings) throw new InvalidOperationException("Connected settings controller missing.");
-                        lives = home.State.lives; settings.ShowEndLevel();
-                        Next(); break;
+                        lives = home.State.lives;
+                        screen.GetComponent<GameplayHUD>().ShowPause();
+                        Next(15); break;
+                    case 15:
+                        var settingsModal = screen.GetComponent<GameplaySettingsModal>();
+                        if (!settingsModal || !settingsModal.IsVisible || !screen.Paused)
+                            throw new InvalidOperationException("Gameplay Settings did not open and pause the board.");
+                        var settingsCanvas = settingsModal.transform.Find("Gameplay Settings Canvas");
+                        var exitButton = VerifyQuickSettings(settingsModal, settingsCanvas);
+                        CaptureFrame(Path.Combine(Output, "Gameplay_Quick_Settings.png"));
+                        exitButton.onClick.Invoke();
+                        if (settingsModal.IsVisible || !screen.GetComponent<GameplaySettingsController>().IsEndLevelVisible)
+                            throw new InvalidOperationException("The Settings Exit button did not open the End Level confirmation.");
+                        report.checks.Add("The gear opens a black overlay and three stacked quick controls. Music and sound toggle independently and save their preferences. The gear closes the overlay and Exit opens End Level.");
+                        Next(4); break;
                     case 4:
                         var exit = screen.GetComponent<EndLevelModal>();
                         if (!exit || !exit.IsVisible) return;
-                        exit.Requested("cancel");
+                        var confirmationCanvas = exit.transform.Find("End Level Canvas");
+                        if(FindNode(confirmationCanvas,"Player avatar").GetComponent<Image>().sprite!=selectedPortrait)
+                            throw new InvalidOperationException("The End Level confirmation did not use the selected player portrait.");
+                        report.checks.Add("The End Level confirmation renders the same selected portrait as gameplay.");
+                        var confirmationButtons = confirmationCanvas.GetComponentsInChildren<Button>();
+                        var confirmArt = FindNode(confirmationCanvas, "exit-art").GetComponent<Image>();
+                        if (confirmationButtons.Length != 2 || confirmArt.sprite != exit.assets.Find("R4_Start") ||
+                            confirmArt.material != exit.assets.approvedSettings.exitButtonMaterial)
+                            throw new InvalidOperationException("End Level must show the red Exit Level action and the close button.");
+                        CaptureFrame(Path.Combine(Output, "Gameplay_End_Level_Exit.png"));
+                        confirmationButtons.Single(b => b.name == "close").onClick.Invoke();
                         if (home.State.lives != lives || screen.Paused) throw new InvalidOperationException("Cancel exit changed lives or left gameplay paused.");
-                        report.checks.Add("Exit cancellation preserved lives and resumed gameplay.");
+                        report.checks.Add("The End Level confirmation shows the red Exit Level action. Its close button preserved lives and resumed gameplay.");
                         screen.GetComponent<GameplaySettingsController>().ShowEndLevel();
                         Next(); break;
                     case 5:
-                        screen.GetComponent<EndLevelModal>().Requested("confirm");
+                        screen.transform.Find("End Level Canvas").GetComponentsInChildren<Button>().Single(b => b.name == "exit").onClick.Invoke();
                         Next(); break;
                     case 6:
                         if (!flow.RetryVisible) return;
@@ -284,8 +404,105 @@ namespace HeartOfTheRain.Verification
             }
             catch (Exception ex) { report.errors.Add(ex.ToString()); Finish(); }
         }
-        static void Next() { phase++; phaseAt = EditorApplication.timeSinceStartup; }
+        static void Next(int? index=null) { phase = index ?? phase + 1; phaseAt = EditorApplication.timeSinceStartup; }
         // Reflow leaves the previous nodes inactive until Destroy runs at end of frame; only live nodes count.
+        static Button VerifyQuickSettings(GameplaySettingsModal modal, Transform canvas)
+        {
+            var buttons = canvas.GetComponentsInChildren<Button>();
+            if (buttons.Length != 4) throw new InvalidOperationException("Expected three controls and the gear.");
+            var musicButton = buttons.Single(b => b.name == "music");
+            var soundButton = buttons.Single(b => b.name == "sound");
+            var exitButton = buttons.Single(b => b.name == "exit");
+            var gear = buttons.Single(b => b.name == "resume");
+            var hud = modal.GetComponent<GameplayHUD>();
+            var hudFace = modal.gear.image;
+            var hudIcon = modal.gear.transform.Find("Icon_Settings").GetComponent<Image>();
+            var overlayIcon = gear.transform.Find("Settings icon").GetComponent<Image>();
+            if (!hudFace.sprite || hudFace.sprite != hud.assets.Get("Settings_Disc") ||
+                hudFace.sprite != modal.assets.Find("ToggleOn") || hudFace.type != Image.Type.Simple ||
+                !hudFace.preserveAspect || hudFace.rectTransform.sizeDelta != new Vector2(98, 98) ||
+                !hudFace.material.HasProperty("_GreenFaceToBlue") || hudFace.material.GetFloat("_GreenFaceToBlue") != 1 ||
+                !hudIcon.sprite || hudIcon.sprite != hud.assets.Get("Icon_Settings") ||
+                hudIcon.color.r < .9f || hudIcon.color.g < .9f || hudIcon.color.b < .9f)
+                throw new InvalidOperationException("The HUD gear must use the blue quick-control disc with a bright settings icon and full touch area.");
+            if (gear.image.sprite != hudFace.sprite || gear.image.material != hudFace.material ||
+                gear.image.color != hudFace.color || overlayIcon.sprite != hudIcon.sprite || overlayIcon.color != hudIcon.color)
+                throw new InvalidOperationException("The overlay gear must match the HUD gear face and icon.");
+            report.checks.Add("The HUD and overlay gears share the circular quick-control art, blue face and bright gear glyph.");
+            var shade = canvas.Find("Settings shade").GetComponent<Image>();
+            if (!shade.raycastTarget || shade.color.r != 0 || shade.color.g != 0 || shade.color.b != 0 ||
+                shade.color.a < .5f || shade.rectTransform.anchorMin != Vector2.zero || shade.rectTransform.anchorMax != Vector2.one)
+                throw new InvalidOperationException("Gameplay Settings requires a full-screen, input-blocking black shade.");
+            if (exitButton.image.material != modal.assets.exitButtonMaterial ||
+                exitButton.image.material.GetFloat("_GreenFaceToRed") != 1)
+                throw new InvalidOperationException("The Exit control must use the red button material.");
+            Canvas.ForceUpdateCanvases();
+            var exitGlyph = exitButton.GetComponentInChildren<GameplayExitGlyph>();
+            var exitMesh = exitGlyph ? exitGlyph.canvasRenderer.GetMesh() : null;
+            if (!exitMesh || exitMesh.vertexCount <= 4)
+                throw new InvalidOperationException("The Exit glyph did not render its arrow and door.");
+            var prior = ButtonCenter(gear);
+            if (Vector2.Distance(prior, ButtonCenter(modal.gear)) > 1f)
+                throw new InvalidOperationException("The overlay gear has moved away from the HUD gear.");
+            foreach (var button in new[] { musicButton, soundButton, exitButton })
+            {
+                var center = ButtonCenter(button);
+                if (Mathf.Abs(center.x - prior.x) > 1f || center.y <= prior.y)
+                    throw new InvalidOperationException("The quick controls must stack upward from the HUD gear.");
+                prior = center;
+            }
+
+            var game = modal.GetComponent<GameplayScreen>();
+            var audio = modal.GetComponents<AudioSource>().Single(source => source.clip == modal.assets.reviewMusic);
+            var feedback = modal.GetComponent<GameplayFeedback>();
+            int movesBefore = game.Model.Moves;
+            const string musicKey = "HeartOfTheRain.Settings.v1.music";
+            const string soundKey = "HeartOfTheRain.Settings.v1.sound";
+            int originalMusic = PlayerPrefs.GetInt(musicKey, -1);
+            int originalSound = PlayerPrefs.GetInt(soundKey, -1);
+            bool muted = audio.mute, soundEnabled = feedback.soundEnabled;
+            try
+            {
+                musicButton.onClick.Invoke();
+                if (audio.mute == muted || feedback.soundEnabled != soundEnabled ||
+                    PlayerPrefs.GetInt(musicKey, -1) != (audio.mute ? 0 : 1) ||
+                    musicButton.image.sprite != modal.assets.Find(audio.mute ? "ToggleOff" : "ToggleOn") ||
+                    musicButton.transform.Find("Music off").gameObject.activeSelf != audio.mute)
+                    throw new InvalidOperationException("The music button did not update music, its icon and its saved preference independently.");
+                musicButton.onClick.Invoke();
+                soundButton.onClick.Invoke();
+                if (audio.mute != muted || feedback.soundEnabled == soundEnabled ||
+                    PlayerPrefs.GetInt(soundKey, -1) != (feedback.soundEnabled ? 1 : 0) ||
+                    soundButton.image.sprite != modal.assets.Find(feedback.soundEnabled ? "ToggleOn" : "ToggleOff") ||
+                    soundButton.transform.Find("Sound off").gameObject.activeSelf == feedback.soundEnabled)
+                    throw new InvalidOperationException("The sound button did not update SFX, its icon and its saved preference independently.");
+                soundButton.onClick.Invoke();
+                if (!game.Paused || game.Model.Moves != movesBefore)
+                    throw new InvalidOperationException("Toggling audio changed gameplay.");
+                gear.onClick.Invoke();
+                if (modal.IsVisible || game.Paused)
+                    throw new InvalidOperationException("The gear did not dismiss Settings and resume gameplay.");
+                modal.gear.onClick.Invoke();
+                if (!modal.IsVisible || !game.Paused)
+                    throw new InvalidOperationException("The HUD gear did not reopen Settings.");
+            }
+            finally
+            {
+                if (originalMusic == -1) PlayerPrefs.DeleteKey(musicKey);
+                else PlayerPrefs.SetInt(musicKey, originalMusic);
+                if (originalSound == -1) PlayerPrefs.DeleteKey(soundKey);
+                else PlayerPrefs.SetInt(soundKey, originalSound);
+                PlayerPrefs.Save();
+            }
+            return exitButton;
+        }
+
+        static Vector2 ButtonCenter(Button button)
+        {
+            var rect = (RectTransform)button.transform;
+            return RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center));
+        }
+
         static Transform FindNode(Transform root, string name)
         {
             if (!root.gameObject.activeSelf) return null;
@@ -293,21 +510,70 @@ namespace HeartOfTheRain.Verification
             foreach (Transform child in root) { var found = FindNode(child, name); if (found) return found; }
             return null;
         }
-        static void CaptureFrame(string path)
+        static void VerifyPreLevelPresentation(PreLevelModal modal, PreLevelViewData preview)
+        {
+            var panel = (RectTransform)FindNode(modal.transform, "panel");
+            for (int i = 0; i < preview.goals.Length; i++)
+            {
+                var slot = (RectTransform)FindNode(panel, "target-slot-" + i);
+                var icon = FindNode(slot, "target-" + i).GetComponent<Image>();
+                var label = FindNode(slot, "target-count-" + i).GetComponent<Text>();
+                var outline = label.GetComponent<Outline>();
+                string artworkId = GameplayHUD.GoalSprite(preview.goals[i].family);
+                if (icon.sprite != modal.assets.gameplay.Get(artworkId)) artworkId = null;
+                Rect artwork = GoalIconLayout106.Artwork(slot.rect.width);
+                Rect alpha = GoalIconLayout106.VisibleBounds(artworkId);
+                Vector2 visibleSize = Vector2.Scale(icon.rectTransform.rect.size, alpha.size);
+                Rect expected = GoalIconLayout106.Counter(slot.rect.width, artwork, visibleSize);
+                Bounds count = RectTransformUtility.CalculateRelativeRectTransformBounds(slot, label.rectTransform);
+                if (!icon.sprite || !icon.preserveAspect || Mathf.Max(visibleSize.x, visibleSize.y) < 46 ||
+                    Mathf.Abs(count.min.x - slot.rect.xMin - expected.xMin) > .1f ||
+                    Mathf.Abs(slot.rect.yMax - count.max.y - expected.yMin) > .1f ||
+                    Mathf.Abs(count.size.x - expected.width) > .1f || Mathf.Abs(count.size.y - expected.height) > .1f ||
+                    label.text != preview.goals[i].count.ToString() || label.alignment != TextAnchor.MiddleRight ||
+                    label.color != Color.white || !outline || outline.effectColor != (Color)new Color32(14, 34, 53, 255) ||
+                    outline.effectDistance != new Vector2(GoalIconLayout106.CounterOutline, -GoalIconLayout106.CounterOutline))
+                    throw new InvalidOperationException("The live Start Level target does not use the gameplay icon and lower-right badge format.");
+            }
+
+            foreach (var reward in new[] { ("coin", "coins", "RewardCoin", preview.rewardCoins),
+                ("star", "stars", "RewardStar_R2", preview.rewardStars) })
+            {
+                var icon = FindNode(panel, "reward-" + reward.Item1).GetComponent<Image>();
+                var label = FindNode(panel, "reward-" + reward.Item2).GetComponent<Text>();
+                if (icon.sprite != modal.assets.Find(reward.Item3) || icon.rectTransform.rect.width < 32 ||
+                    icon.rectTransform.rect.height < 32 || label.fontSize < 20 || label.text != reward.Item4.ToString())
+                    throw new InvalidOperationException("The live Start Level reward does not preserve its icon and value at the larger size.");
+            }
+            var boosterLabel = (RectTransform)FindNode(panel, "booster-label");
+            var rewards = (RectTransform)FindNode(panel, "reward-label");
+            if (panel.rect.width <= 344 &&
+                RectTransformUtility.CalculateRelativeRectTransformBounds(panel, boosterLabel).max.y >=
+                RectTransformUtility.CalculateRelativeRectTransformBounds(panel, rewards).min.y)
+                throw new InvalidOperationException("The Choose Boosters label overlaps the rewards above it.");
+            report.checks.Add($"Level {preview.level} renders larger goal and reward icons, gameplay-style objective counters, and clear booster separation.");
+        }
+
+        static void CaptureFrame(string path, bool saveBoardOnly = true)
         {
             var camera = UnityEngine.Object.FindObjectsByType<Camera>(UnityEngine.FindObjectsSortMode.InstanceID).First(c => c.enabled && c.orthographic);
             var canvases = UnityEngine.Object.FindObjectsByType<Canvas>(UnityEngine.FindObjectsSortMode.InstanceID).Where(c => c.isActiveAndEnabled && c.renderMode == RenderMode.ScreenSpaceOverlay).ToArray();
             var previousCameras = canvases.Select(c => c.worldCamera).ToArray();
             var distances = canvases.Select(c => c.planeDistance).ToArray();
             var previousTarget = camera.targetTexture;
+            int previousMask = camera.cullingMask;
             var previousActive = RenderTexture.active;
             var target = RenderTexture.GetTemporary(Screen.width, Screen.height, 24, RenderTextureFormat.ARGB32);
             Texture2D pixels = null;
             try
             {
                 camera.targetTexture = target;
-                camera.Render();
-                SavePixels(target,Path.Combine(Path.GetDirectoryName(path),"Connected_BoardOnly.png"));
+                if (!saveBoardOnly) camera.cullingMask = -1;
+                if (saveBoardOnly)
+                {
+                    camera.Render();
+                    SavePixels(target,Path.Combine(Path.GetDirectoryName(path),"Connected_BoardOnly.png"));
+                }
                 foreach (var canvas in canvases)
                 {
                     canvas.renderMode = RenderMode.ScreenSpaceCamera;
@@ -331,6 +597,7 @@ namespace HeartOfTheRain.Verification
                     canvases[i].planeDistance = distances[i];
                 }
                 camera.targetTexture = previousTarget;
+                camera.cullingMask = previousMask;
                 RenderTexture.active = previousActive;
                 RenderTexture.ReleaseTemporary(target);
                 if (pixels) UnityEngine.Object.Destroy(pixels);
@@ -357,6 +624,7 @@ namespace HeartOfTheRain.Verification
             report.status = report.errors.Count == 0 ? "PASS_NATIVE_PLAY_SMOKE" : "FAIL_NATIVE_PLAY_SMOKE";
             Directory.CreateDirectory(Output);
             File.WriteAllText(Path.Combine(Output, "Play_Smoke.json"), JsonUtility.ToJson(report, true));
+            SetPortraitView(false);
             EditorApplication.Exit(report.errors.Count == 0 ? 0 : 1);
         }
     }

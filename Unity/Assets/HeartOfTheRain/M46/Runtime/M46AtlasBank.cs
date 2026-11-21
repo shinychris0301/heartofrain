@@ -11,10 +11,11 @@ namespace HeartOfTheRain.M46 {
     public sealed class M46AtlasBank : IDisposable {
         sealed class TextureEntry { public Texture2D texture; public float used; public long bytes; }
         sealed class SpriteEntry { public Sprite sprite; public int frame; public bool pinned; public TextureEntry owner; public SpriteEntry[] slots; public int slot; }
-        readonly M46Assets assets;
+        readonly M46Assets assets;Texture2D soilCrumb443;
         readonly Dictionary<string,SpriteEntry> sprites=new Dictionary<string,SpriteEntry>();
         readonly Dictionary<string,TextureEntry> textures=new Dictionary<string,TextureEntry>();
         readonly Dictionary<Texture2D,TextureEntry> textureOwners=new Dictionary<Texture2D,TextureEntry>();
+        readonly HashSet<Texture2D> externalTextures=new HashSet<Texture2D>();
         readonly HashSet<Texture2D> pinnedTextures=new HashSet<Texture2D>();
         readonly Dictionary<string,ResourceRequest> pending=new Dictionary<string,ResourceRequest>();
         readonly Dictionary<string,BodyAsset> bodies;
@@ -82,17 +83,32 @@ namespace HeartOfTheRain.M46 {
         }
         public int SynchronousLoads { get; private set; }
         public string LoadError { get; private set; }
+        static string GuardianPath(int hp)=>"HOTR_Guardian442/Guardian_HP"+hp;
+        internal static Sprite GuardianGoalSprite()=>Resources.Load<Sprite>(GuardianPath(3));
         public M46AtlasBank(M46Assets a) {
             assets=a;
             powers=a.powerManifests.Select(m=>JsonUtility.FromJson<Manifest>(m.text)).ToArray();
             powerPreparationQueued=new bool[powers.Length];powerPreparationIndex=new int[powers.Length];
             powerClips=powers.Select(m=>m.clips.ToDictionary(c=>c.name)).ToArray();powerKeys=new string[powers.Length][];powerFrames=new SpriteEntry[powers.Length][];
             for(int i=0;i<powers.Length;i++){powerKeys[i]=Enumerable.Range(0,powers[i].frames.Length).Select(n=>"p/"+i+"/"+n).ToArray();powerFrames[i]=new SpriteEntry[powers[i].frames.Length];}
-            bodies=a.bodies.ToDictionary(b=>b.key);
+            bodies=a.bodies.ToDictionary(b=>b.key);bodies["flowerBed447"]=new BodyAsset{key="flowerBed447",resource="HOTR_Flowers447/Flowers",canvasCells=1,pivotX=.5f,pivotY=.5f};bodies["flowerPetal447"]=new BodyAsset{key="flowerPetal447",resource="HOTR_Flowers447/Petal",canvasCells=.34f,pivotX=.5f,pivotY=.5f};bodies["grassLeaf413"]=new BodyAsset{key="grassLeaf413",resource="HOTR_Grass413/Leaf",canvasCells=.34f,pivotX=.5f,pivotY=.5f};
+            bodies["cabinetClosed431"]=new BodyAsset{key="cabinetClosed431",resource="HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_Closed",canvasCells=2.20888f,pivotX=.5032f,pivotY=.5654f};bodies["cabinetFrame431"]=new BodyAsset{key="cabinetFrame431",resource="HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_OpenEmpty",canvasCells=2.26499f,pivotX=.5004f,pivotY=.5275f};bodies["cabinetLight431"]=new BodyAsset{key="cabinetLight431",resource="HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child",canvasCells=.92f,pivotX=.4988f,pivotY=.51635f};
+            // Level 30's narrow two-cell lock uses its own staged source art.
+            // Keep the authored UI asset banks unchanged for earlier boards.
+            for(int hp=1;hp<=3;hp++){
+                string key="laser_"+hp;
+                if(!bodies.ContainsKey(key))bodies.Add(key,new BodyAsset{key=key,resource="HOTR_Laser342/Laser_HP"+hp,canvasCells=1});
+            }
+            for(int hp=1;hp<=3;hp++)bodies["guardian_"+hp]=new BodyAsset{key="guardian_"+hp,resource=GuardianPath(hp),canvasCells=1};
+            bodies["guardianAbsorbR2"]=new BodyAsset{key="guardianAbsorbR2",resource="HOTR_Guardian442/Guardian_AbsorbBurst_R2",canvasCells=1};
+            bodies["guardianShard442"]=new BodyAsset{key="guardianShard442",resource="HOTR_Guardian442/Guardian_Fragment",canvasCells=.42f};
             clips=a.obstacleClips.ToDictionary(c=>c.key);
             clipData=a.obstacleClips.ToDictionary(c=>c.key,c=>JsonUtility.FromJson<ClipData>(c.metadata.text));
             foreach(var c in clipData){obstacleKeys[c.Key]=Enumerable.Range(0,c.Value.frames.Length).Select(n=>"o/"+c.Key+"/"+n).ToArray();obstacleFrames[c.Key]=new SpriteEntry[c.Value.frames.Length];}
         }
+        // Gameplay HUD sprites can share the same Resources texture as a body.
+        // A bank reset must not unload artwork still owned by that HUD.
+        public void RetainExternalTexture(Texture2D texture){if(texture!=null)externalTextures.Add(texture);}
         static string PathAt(string[] paths,int i)=>paths!=null&&i<paths.Length?paths[i]:null;
         Texture2D Texture(Texture2D direct,string path) {
             if(direct!=null)return direct;
@@ -215,8 +231,8 @@ namespace HeartOfTheRain.M46 {
         public IEnumerator WarmCommonFrames(int batch=16){
             if(UseR1Visuals){
                 int prepared=0;
-                foreach(var effect in R1CommonEffects){
-                    string path=GameplayVisualR1.Root+"Effects/"+effect;
+                var tileBreaks=textures.Keys.Where(path=>path.StartsWith(GameplayVisualR1.Root+"Frames/Tile_",StringComparison.Ordinal)).ToArray();
+                foreach(var path in R1CommonEffects.Select(effect=>GameplayVisualR1.Root+"Effects/"+effect).Concat(tileBreaks)){
                     TextureEntry resident;
                     if(!textures.TryGetValue(path,out resident))throw new InvalidOperationException("Common R1 effect was not prefetched: "+path);
                     Frame(path,resident.texture,new Rect(0,0,resident.texture.width,resident.texture.height),resident.texture.width/GameplayVisualR1.CanvasCellsForPath(path));
@@ -255,7 +271,17 @@ namespace HeartOfTheRain.M46 {
                 int hp=0;foreach(var p in snapshot.pieces)if(p.family==family)hp=Math.Max(hp,p.hp);
                 for(int i=1;i<=Math.Max(1,hp);i++){var key=BoardPresentation.BodyKey(new Piece{family=family,hp=i});if(bodies.ContainsKey(key)&&!keys.Contains(key))keys.Add(key);}
             }
-            if(families.Contains("pod")||families.Contains("cabinet")){
+            if(families.Contains("crate")&&bodies.ContainsKey("crateBurst325"))keys.Add("crateBurst325");
+            if(snapshot.pieces.Any(p=>p.family=="cabinet"&&p.color>0))keys.AddRange(new[]{"cabinetClosed431","cabinetFrame431","cabinetLight431"});
+            if(families.Contains("ghostbox"))foreach(var key in new[]{"ghostbox_open","ghostBoxBurst325","ghostSpirit325"})if(bodies.ContainsKey(key))keys.Add(key);
+            if(families.Contains("violet")){if(bodies.ContainsKey("violetPetals324"))keys.Add("violetPetals324");keys.Add("grassLeaf413");}
+            if(families.Contains("egg")){
+                foreach(var key in BoardPresentation.EggShellKeys)if(bodies.ContainsKey(key))keys.Add(key);
+                foreach(var key in new[]{"eggCracked","collectionGlint"})if(bodies.ContainsKey(key))keys.Add(key);
+            }
+            if(families.Contains("emerald"))foreach(var key in new[]{"emeraldShatter324","amethystShatter324"})
+                if(bodies.ContainsKey(key))keys.Add(key);
+            if(families.Contains("pod")||families.Contains("ghostbox")||families.Contains("cabinet")||families.Contains("emerald")||families.Contains("safe")||families.Contains("laser")){
                 foreach(var key in new[]{"collectionGlint",families.Contains("pod")?"waterSpirit":null,families.Contains("cabinet")?"rainlight":null})
                     if(key!=null&&bodies.ContainsKey(key)&&!keys.Contains(key))keys.Add(key);
             }
@@ -268,11 +294,10 @@ namespace HeartOfTheRain.M46 {
         // for crates only; the first hit on any other family still created its
         // frames on the frame the debris appeared.
         public IEnumerator WarmObstacleFrames(BoardSnapshot snapshot,int batch=16){
-            if(UseR1Visuals)yield break;
             var families=ObstacleFamilies(snapshot);
             if(families.Count==0)yield break;
             int work=0;
-            foreach(var pair in clipData){
+            if(!UseR1Visuals)foreach(var pair in clipData){
                 if(!HasFamilyPrefix(pair.Key,families))continue;
                 var clip=clips[pair.Key];var meta=pair.Value;
                 for(int index=0;index<meta.frames.Length;index++){
@@ -289,28 +314,40 @@ namespace HeartOfTheRain.M46 {
                     }
                 }
             }
-            foreach(var key in ObstacleBodyKeys(snapshot,families))Get(new DrawSprite{bank="body",key=key});
+            foreach(var key in ObstacleBodyKeys(snapshot,families)){
+                Get(new DrawSprite{bank="body",key=key});
+                if(++work>=Math.Max(1,batch)){work=0;yield return null;}
+            }
             // The pinned authored set is never evicted; keep the bounded
             // working set for powers and tiles the same size on top of it.
             SpriteLimit=Math.Max(SpriteLimit,WorkingSetSpriteLimit+pinnedSprites);
             long pinnedBytes=0;foreach(var t in pinnedTextures){TextureEntry e;if(textureOwners.TryGetValue(t,out e))pinnedBytes+=e.bytes;}
             TextureBudget=Math.Max(TextureBudget,WorkingSetTextureBudget+pinnedBytes);
         }
-        public HashSet<string> CommonResources(BoardSnapshot snapshot){
+        public HashSet<string> CommonResources(BoardSnapshot snapshot,int[] refillColors=null){
             var needed=new HashSet<string>();if(!UseR1Visuals)foreach(int i in new[]{2,3,4,12}){var path=PathAt(assets.powerResources,i);if(!string.IsNullOrEmpty(path))needed.Add(path);}
             foreach(var p in snapshot.pieces){
                 if(p.family=="power"){var path=PathAt(assets.powerResources,BoardPresentation.PowerAtlas(p.power));if(!string.IsNullOrEmpty(path))needed.Add(path);continue;}
                 BodyAsset b;if(bodies.TryGetValue(BoardPresentation.BodyKey(p),out b)&&!string.IsNullOrEmpty(b.resource))needed.Add(b.resource);
             }
             // Every refill color is known before the first move.
-            for(int i=0;i<6;i++){BodyAsset b;if(bodies.TryGetValue("tile"+i,out b)&&!string.IsNullOrEmpty(b.resource))needed.Add(b.resource);}
+            foreach(int i in refillColors??new[]{0,1,2,3,4,5}){
+                BodyAsset b;if(bodies.TryGetValue("tile"+i,out b)&&!string.IsNullOrEmpty(b.resource))needed.Add(b.resource);
+                // Matches and power hits break the same four ordinary tiles.
+                // Load that fixed working set before the first swipe.
+                if(UseR1Visuals&&RegularTiles402.Contains(i))GameplayVisualR1.AddFrames(needed,GameplayVisualR1.TileBreakClip(i));
+            }
             // Every obstacle family on the board: its clip pages and the bodies
             // of each layer it can reveal. Loading these during preparation
             // keeps the first hit of each family off the playback gate.
             var families=ObstacleFamilies(snapshot);
+            if(families.Contains("safe")){BodyAsset coin;if(bodies.TryGetValue("coin_1",out coin)&&!string.IsNullOrEmpty(coin.resource))needed.Add(coin.resource);}
             if(!UseR1Visuals)foreach(var c in clips.Values)if(HasFamilyPrefix(c.key,families))foreach(var path in c.pageResources??Array.Empty<string>())if(!string.IsNullOrEmpty(path))needed.Add(path);
             foreach(var key in ObstacleBodyKeys(snapshot,families)){BodyAsset b;if(bodies.TryGetValue(key,out b)&&!string.IsNullOrEmpty(b.resource))needed.Add(b.resource);}
             if(families.Contains("crystal"))foreach(var key in new[]{"crystalBase","crystalMiddle","crystalTop","crystalBaseDamaged","crystalMiddleDamaged","crystalTopDamaged"}){
+                BodyAsset b;if(bodies.TryGetValue(key,out b)&&!string.IsNullOrEmpty(b.resource))needed.Add(b.resource);
+            }
+            if(families.Contains("emerald"))foreach(var key in new[]{"emeraldMiddle","emeraldTop","emeraldSocket","amethystMiddle","amethystTop","steelMiddle354","steelTop354"}){
                 BodyAsset b;if(bodies.TryGetValue(key,out b)&&!string.IsNullOrEmpty(b.resource))needed.Add(b.resource);
             }
             // New creation and collection effects can appear on the first move.
@@ -372,8 +409,10 @@ namespace HeartOfTheRain.M46 {
         public Sprite BoardMask(int i){var t=Texture(assets.masks[i],PathAt(assets.maskResources,i));return Whole("mask/"+i,t,t.width/64f,true);}
         public Sprite BoardSurface(int i,string resource,int width,int height){var t=Texture(null,resource);if(t.width!=width||t.height!=height)throw new InvalidOperationException("Saved board surface dimensions differ");return Whole("surface/"+i+"/"+resource,t,t.width/64f,true);}
         public Sprite BoardMask(int i,string resource,int width,int height){var t=Texture(null,resource);if(t.width!=width||t.height!=height)throw new InvalidOperationException("Saved board mask dimensions differ");return Whole("mask/"+i+"/"+resource,t,t.width/64f,true);}
+        Texture2D SoilCrumbTexture443(){if(soilCrumb443)return soilCrumb443;const int size=24;var tex=new Texture2D(size,size,TextureFormat.RGBA32,false){name="Soil pebble shape",filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};var pixels=new Color[size*size];for(int y=0;y<size;y++)for(int x=0;x<size;x++){float dx=(x+.5f)*2/size-1,dy=(y+.5f)*2/size-1;float edge=Mathf.Min(.86f-Mathf.Abs(dx),.77f-Mathf.Abs(dy),1.13f-Mathf.Abs(dx*.72f+dy*.70f),1.05f-Mathf.Abs(dx*.85f-dy*.48f));float shade=.75f+.20f*(dy+.8f)/1.6f;pixels[y*size+x]=new Color(shade,shade,shade,Mathf.Clamp01(edge*12));}tex.SetPixels(pixels);tex.Apply(false,true);return soilCrumb443=tex;}
         public Sprite Get(DrawSprite d) {
-            Sprite cached;
+            Sprite cached;if(d.bank=="primitive"&&d.key=="soilCrumb443"){if(Cached(d.key,out cached))return cached;var tex=SoilCrumbTexture443();return Frame(d.key,tex,new Rect(0,0,tex.width,tex.height),tex.width);}
+            if(d.bank=="primitive"&&(d.key=="laserBeam401"||d.key=="guardianThread442")){if(Cached(d.key,out cached))return cached;var white=Texture2D.whiteTexture;return Frame(d.key,white,new Rect(0,0,white.width,white.height),white.width);}
             if(d.bank=="body"){if(Cached(d.key,out cached))return cached;return WholeBody(d.key,bodies[d.key]);}
             GameplayVisualR1.Spec replacement;
             if(GameplayVisualR1.TryResolve(d,out replacement)){
@@ -412,14 +451,15 @@ namespace HeartOfTheRain.M46 {
             foreach(var pair in textureCandidates) {
                 if(TextureBytes<=TextureBudget)break;
                 var t=pair.Value.texture;
-                if(pinnedTextures.Contains(t)||Time.unscaledTime-pair.Value.used<2)continue;
+                if(pinnedTextures.Contains(t)||externalTextures.Contains(t)||Time.unscaledTime-pair.Value.used<2)continue;
                 bool visible=false;textureSpriteKeys.Clear();foreach(var sprite in sprites)if(sprite.Value.sprite.texture==t){textureSpriteKeys.Add(sprite.Key);if(sprite.Value.frame==frame)visible=true;}if(visible)continue;
                 foreach(var key in textureSpriteKeys)RemoveSprite(key);
                 textureOwners.Remove(t);Resources.UnloadAsset(t);textureBytes-=pair.Value.bytes;textures.Remove(pair.Key);
             }
             textureCandidates.Clear();textureSpriteKeys.Clear();
         }
-        void RemoveSprite(string key){var entry=sprites[key];if(entry.slots!=null)entry.slots[entry.slot]=null;UnityEngine.Object.Destroy(entry.sprite);sprites.Remove(key);SpriteEvictions++;}
-        public void Dispose(){disposed=true;powerPreparationQueue.Clear();Array.Clear(powerPreparationQueued,0,powerPreparationQueued.Length);Array.Clear(powerPreparationIndex,0,powerPreparationIndex.Length);powerGeometryOwner=null;powerPreparationRunning=false;foreach(var e in sprites.Values){if(e.slots!=null)e.slots[e.slot]=null;UnityEngine.Object.Destroy(e.sprite);}sprites.Clear();pinnedTextures.Clear();pinnedSprites=0;foreach(var e in textures.Values)Resources.UnloadAsset(e.texture);textures.Clear();textureOwners.Clear();textureBytes=0;}
+        static void ReleaseSprite431(Sprite sprite){if(Application.isPlaying)UnityEngine.Object.Destroy(sprite);else UnityEngine.Object.DestroyImmediate(sprite);}
+        void RemoveSprite(string key){var entry=sprites[key];if(entry.slots!=null)entry.slots[entry.slot]=null;ReleaseSprite431(entry.sprite);sprites.Remove(key);SpriteEvictions++;}
+        public void Dispose(){if(soilCrumb443){if(Application.isPlaying)UnityEngine.Object.Destroy(soilCrumb443);else UnityEngine.Object.DestroyImmediate(soilCrumb443);soilCrumb443=null;}disposed=true;powerPreparationQueue.Clear();Array.Clear(powerPreparationQueued,0,powerPreparationQueued.Length);Array.Clear(powerPreparationIndex,0,powerPreparationIndex.Length);powerGeometryOwner=null;powerPreparationRunning=false;foreach(var e in sprites.Values){if(e.slots!=null)e.slots[e.slot]=null;ReleaseSprite431(e.sprite);}sprites.Clear();pinnedTextures.Clear();pinnedSprites=0;foreach(var e in textures.Values)if(!externalTextures.Contains(e.texture))Resources.UnloadAsset(e.texture);textures.Clear();textureOwners.Clear();externalTextures.Clear();textureBytes=0;}
     }
 }

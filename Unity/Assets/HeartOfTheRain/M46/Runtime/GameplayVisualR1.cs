@@ -126,11 +126,15 @@ namespace HeartOfTheRain.M46 {
         }}
         internal static int FragmentCount(string family){switch(family){
             case "crate":case "stone":case "crystal":return 6;
-            case "moss":return 7;case "case":return 5;case "gate":case "pod":return 8;
+            case "moss":return 7;case "case":return 5;case "gate":case "pod":return 8;case "laser":return 6;
             default:return 0;
         }}
         internal static string FragmentPath(string family,int index){
             int count=FragmentCount(family);if(count==0)return null;
+            // The plain final crate sheds wood. Reinforcing straps shed metal
+            // while the crate remains, so each hit matches the visible stage.
+            if(family=="crate")return "HOTR_Obstacles325/Crate_Fragment";
+            if(family=="laser")return "HOTR_Laser342/Laser_Fragment";
             string[] paths;
             lock(fragments){
                 if(!fragments.TryGetValue(family,out paths)){
@@ -154,11 +158,15 @@ namespace HeartOfTheRain.M46 {
                     if(removed.cause=="delivery")AddFrames(needed,"Obstacle_Pail_Deliver");
                 }
                 foreach(var damage in step.damage){
-                    string clip=ObstacleBreakClip(damage.family);
+                    // Crates use the matching wood burst body.
+                    // Do not preload the retired clip whose first frame shows
+                    // the previous crate design during the impact.
+                    string clip=damage.family=="crate"?null:ObstacleBreakClip(damage.family);
                     if(clip!=null)AddFrames(needed,clip);
                     needed.Add(Root+"Effects/ObstacleFlash");
                     for(int i=0;i<FragmentCount(damage.family);i++){
-                        string fragment=FragmentPath(damage.family,i);
+                        string fragment=damage.family=="crate"&&damage.beforeHP>1
+                            ?"HOTR_Obstacles325/Crate_StrapFragment":FragmentPath(damage.family,i);
                         if(fragment!=null)needed.Add(fragment);
                     }
                     if(damage.family=="cabinet")AddFrames(needed,"Obstacle_Cabinet_Open");
@@ -186,6 +194,8 @@ namespace HeartOfTheRain.M46 {
         static Spec Obstacle(string key){
             int slash=key.IndexOf('/');if(slash<=0)return Spec.Image("Effects/ObstacleFlash");
             string family=key.Substring(0,slash),name=key.Substring(slash+1);
+            if(family=="crate"&&name.StartsWith("Strap_Tumble_",StringComparison.Ordinal))
+                return new Spec{resource="HOTR_Obstacles325/Crate_StrapFragment",canvasCells=.32f};
             if(name.IndexOf("Tumble_",StringComparison.Ordinal)>=0){
                 int start=name.LastIndexOf('_')+1,index;
                 if(int.TryParse(name.Substring(start),out index)){

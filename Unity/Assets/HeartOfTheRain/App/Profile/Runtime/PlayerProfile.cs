@@ -48,11 +48,13 @@ namespace HeartOfTheRain.App.Profile {
         public int[] starting={5,5,3,2},tools={3,3,3,3};
         public List<AttemptRecord> attempts=new List<AttemptRecord>();
         public List<RewardReceipt> rewards=new List<RewardReceipt>();
+        public List<PrizeWheelReceipt> prizeWheelSpins=new List<PrizeWheelReceipt>();
         public List<ToolPurchaseReceipt> toolPurchases=new List<ToolPurchaseReceipt>();
         // The receipt and its wallet grant are committed in the same profile revision.
         public List<DirectPurchaseIntent> directPurchaseIntents=new List<DirectPurchaseIntent>();
         public List<DirectPurchaseReceipt> directPurchaseReceipts=new List<DirectPurchaseReceipt>();
         public List<RainCupRun> rainCups=new List<RainCupRun>();
+        public List<CampaignEventRun> campaignEvents=new List<CampaignEventRun>();
         public int giftClaims;public long lastGiftDay=-1;
         // Unix seconds at which the next life is due; 0 while lives are full.
         public long livesRefillDueUnix;public List<LifeCreditReceipt> lifeCredits=new List<LifeCreditReceipt>();public List<LifeRefillReceipt> lifeRefills=new List<LifeRefillReceipt>();
@@ -71,6 +73,7 @@ namespace HeartOfTheRain.App.Profile {
             if(directPurchaseIntents==null)directPurchaseIntents=new List<DirectPurchaseIntent>();
             if(directPurchaseReceipts==null)directPurchaseReceipts=new List<DirectPurchaseReceipt>();
             if(toolPurchases==null)toolPurchases=new List<ToolPurchaseReceipt>();
+            if(prizeWheelSpins==null)prizeWheelSpins=new List<PrizeWheelReceipt>();
             Guid id;if(schemaVersion!=1||!Guid.TryParseExact(playerId,"N",out id)||revision<0)throw new InvalidOperationException("Unsupported or invalid profile");
             if(coins<0||stars<0||maxLives<1||lives<0||lives>maxLives||completed<0||completed>50||currentLevel<1||currentLevel>Math.Min(50,completed+1))throw new InvalidOperationException("Invalid profile progression or balances");
             new RewardGrant{starting=starting,tools=tools}.Validate();
@@ -103,18 +106,24 @@ namespace HeartOfTheRain.App.Profile {
             ids.Clear();foreach(var c in lifeCredits){if(c==null||!Guid.TryParseExact(c.key,"N",out id)||!ids.Add(c.key)||c.at<0||c.lives<1||c.lives>maxLives)throw new InvalidOperationException("Invalid life credit receipt");}
             ids.Clear();foreach(var r in lifeRefills){if(r==null||!Guid.TryParseExact(r.key,"N",out id)||!ids.Add(r.key)||r.at<0||r.coins<1||r.livesBefore<0||r.livesAfter<=r.livesBefore||r.livesAfter>maxLives)throw new InvalidOperationException("Invalid life refill receipt");}
             if(hasPendingGift){if(pendingGift==null||!Guid.TryParseExact(pendingGift.requestId,"N",out id)||pendingGift.day<0||pendingGift.step<0||pendingGift.step>6||string.IsNullOrEmpty(pendingGift.offerId)||string.IsNullOrEmpty(pendingGift.schedule)||pendingGift.expectedGrant==null)throw new InvalidOperationException("Invalid pending gift");pendingGift.expectedGrant.Validate();}
+            PrizeWheelService.ValidateJournal(prizeWheelSpins);
             RainCupModel.Validate(this);
+            CampaignEventModel.Validate(this);
         }
     }
     public sealed class ProfileConflictException:Exception {public ProfileConflictException():base("The saved profile changed"){} }
     public interface IProfileRepository {PlayerProfile Read();PlayerProfile Commit(long expectedRevision,PlayerProfile next);}
     public sealed partial class ProfileService {
         readonly IProfileRepository repository;
+        readonly Func<long> campaignEventClock;
         // Reservation rule messages are player outcomes the pre-level shows
         // (localized there); any other failure is a lost write.
         public const string AttemptInProgress="An attempt is already in progress",NoLives="No lives remaining",LevelLocked="This level is locked",BoosterUnavailable="A selected booster is unavailable";
         public static bool IsReservationRule(string message)=>message==AttemptInProgress||message==NoLives||message==LevelLocked||message==BoosterUnavailable;
-        public ProfileService(IProfileRepository repository){this.repository=repository??throw new ArgumentNullException(nameof(repository));}
+        public ProfileService(IProfileRepository repository):this(repository,null){}
+        public ProfileService(IProfileRepository repository,Func<long> campaignEventClock){this.repository=repository??throw new ArgumentNullException(nameof(repository));this.campaignEventClock=campaignEventClock??(()=>DateTimeOffset.UtcNow.ToUnixTimeSeconds());}
+        internal long CampaignEventTime()=>CampaignEventModel.Time(campaignEventClock());
+        internal long? TryCampaignEventTime(){try{return CampaignEventTime();}catch(Exception){return null;}}
         public PlayerProfile Read()=>repository.Read();
         public T Change<T>(Func<PlayerProfile,T> update){
             for(int i=0;i<4;i++){var p=repository.Read();long revision=p.revision;T result=update(p);try{repository.Commit(revision,p);return result;}catch(ProfileConflictException){}}
@@ -147,16 +156,18 @@ namespace HeartOfTheRain.App.Profile {
         // already used stay spent. "Released" keeps the debit, tool and refund
         // receipts distinct from an attempt cancelled before it started.
         public bool ReleaseFault(string id)=>Change(p=>{var a=Find(p,id);if(a.state=="Released")return false;if(a.state!="Started")throw new InvalidOperationException("Only a started attempt can be released");for(int i=0;i<4;i++)p.starting[i]=checked(p.starting[i]+a.selected[i]);a.livesAfter=p.lives;a.state="Released";return true;});
-        public AttemptRecord Win(string id,long? rainCupTime=null)=>Change(p=>{
+        public AttemptRecord Win(string id,long? rainCupTime=null){long? eventTime=null;bool eventTimeCaptured=false;return Change(p=>{
             var a=Find(p,id);if(a.state=="Won")return a;if(a.state!="Started"||a.level>p.completed+1)throw new InvalidOperationException("Cannot settle this attempt as won");
+            if(a.level==p.completed+1&&CampaignEventModel.HasOpenRun(p)&&!eventTimeCaptured){eventTime=TryCampaignEventTime();eventTimeCaptured=true;}
             a.completedBefore=p.completed;a.firstClear=a.level==p.completed+1;
             if(a.firstClear){p.coins=checked(p.coins+a.coins);p.stars=checked(p.stars+a.stars);p.completed++;p.currentLevel=Math.Min(50,p.completed+1);a.awardedCoins=a.coins;a.awardedStars=a.stars;}
             a.completedAfter=p.completed;a.livesAfter=p.lives;a.state="Won";
+            if(eventTimeCaptured)CampaignEventModel.RecordWin(p,a,eventTime);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD || HOTR_DIRECT_PAY132
             if(rainCupTime.HasValue)DevelopmentRainCupService.RecordWin(p,a,rainCupTime.Value);
 #endif
             return a;
-        });
+        });}
         public AttemptRecord Lose(string id,bool interrupted=false)=>Change(p=>{
             var a=Find(p,id);if(a.state=="Lost"||a.state=="Interrupted")return a;if(a.state!="Started")throw new InvalidOperationException("Cannot settle this attempt as lost");
             if(!string.IsNullOrEmpty(a.continuation.pending))throw new InvalidOperationException("Continue requires reconciliation");

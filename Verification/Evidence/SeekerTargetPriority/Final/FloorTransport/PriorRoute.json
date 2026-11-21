@@ -1,0 +1,115 @@
+﻿{
+    "seed":  759,
+    "policy":  "random",
+    "status":  "Won",
+    "error":  "",
+    "source":  "",
+    "actions":  11,
+    "freeActions":  0,
+    "remainingGoals":  0,
+    "remainingMoves":  19,
+    "turnsWithoutProgress":  3,
+    "maxVacancies":  0,
+    "checkpointChecks":  3,
+    "path":  [
+                 {
+                     "kind":  "swap",
+                     "before":  "",
+                     "after":  "",
+                     "ax":  1,
+                     "ay":  1,
+                     "bx":  2,
+                     "by":  1
+                 },
+                 {
+                     "kind":  "swap",
+                     "before":  "",
+                     "after":  "",
+                     "ax":  1,
+                     "ay":  4,
+                     "bx":  1,
+                     "by":  5
+                 },
+                 {
+                     "kind":  "tap",
+                     "before":  "",
+                     "after":  "",
+                     "ax":  6,
+                     "ay":  3,
+                     "bx":  0,
+                     "by":  0
+                 },
+                 {
+                     "kind":  "tap",
+                     "before":  "",
+                     "after":  "",
+                     "ax":  2,
+                     "ay":  4,
+                     "bx":  0,
+                     "by":  0
+                 },
+                 {
+                     "kind":  "tap",
+                     "before":  "",
+                     "after":  "",
+                     "ax":  0,
+                     "ay":  4,
+                     "bx":  0,
+                     "by":  0
+                 },
+                 {
+                     "kind":  "swap",
+                     "before":  "",
+                     "after":  "",
+                     "ax":  0,
+                     "ay":  3,
+                     "bx":  1,
+                     "by":  3
+                 },
+                 {
+                     "kind":  "tap",
+                     "before":  "",
+                     "after":  "",
+                     "ax":  1,
+                     "ay":  5,
+                     "bx":  0,
+                     "by":  0
+                 },
+                 {
+                     "kind":  "tap",
+                     "before":  "",
+                     "after":  "",
+                     "ax":  4,
+                     "ay":  1,
+                     "bx":  0,
+                     "by":  0
+                 },
+                 {
+                     "kind":  "tap",
+                     "before":  "",
+                     "after":  "",
+                     "ax":  2,
+                     "ay":  3,
+                     "bx":  0,
+                     "by":  0
+                 },
+                 {
+                     "kind":  "swap",
+                     "before":  "",
+                     "after":  "",
+                     "ax":  3,
+                     "ay":  0,
+                     "bx":  3,
+                     "by":  1
+                 },
+                 {
+                     "kind":  "tap",
+                     "before":  "",
+                     "after":  "",
+                     "ax":  5,
+                     "ay":  0,
+                     "bx":  0,
+                     "by":  0
+                 }
+             ]
+}

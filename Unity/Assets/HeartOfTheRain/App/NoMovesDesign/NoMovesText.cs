@@ -3,12 +3,18 @@ using UnityEngine;
 using HeartOfTheRain.App.Localization;
 namespace HeartOfTheRain.App.NoMoves {
     public static class NoMovesText {
-        // Verbatim package strings, live text in the app's five approved locales.
+        // Live text in the app's five approved locales.
         static readonly Dictionary<string,string[]> Words=new Dictionary<string,string[]> {
             { "out", new[]{"Out of moves!","\u00a1Sin movimientos!","Plus de coups !","Keine Z\u00fcge mehr!","\u0425\u043e\u0434\u044b \u0437\u0430\u043a\u043e\u043d\u0447\u0438\u043b\u0438\u0441\u044c!"} },
             { "continue", new[]{"Continue?","\u00bfContinuar?","Continuer ?","Weiterspielen?","\u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c?"} },
             { "addMoves", new[]{"Add {n} moves\nto continue!","\u00a1A\u00f1ade {n} movimientos\npara continuar!","Ajoutez {n} coups\npour continuer !","Mit {n} weiteren Z\u00fcgen\ngeht es weiter!","\u0414\u043e\u0431\u0430\u0432\u044c\u0442\u0435 {n} \u0445\u043e\u0434\u043e\u0432,\n\u0447\u0442\u043e\u0431\u044b \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c!"} },
             { "play", new[]{"Play On","Continuar","Continuer","Weiterspielen","\u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c"} },
+            { "watchAd", new[]{"Watch ad","Ver anuncio","Voir une pub","Werbung ansehen","\u0421\u043c\u043e\u0442\u0440\u0435\u0442\u044c \u0440\u0435\u043a\u043b\u0430\u043c\u0443"} },
+            { "adLoading", new[]{"Loading ad\u2026","Cargando anuncio\u2026","Chargement de la pub\u2026","Werbung wird geladen\u2026","\u0417\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u043c \u0440\u0435\u043a\u043b\u0430\u043c\u0443\u2026"} },
+            { "adUnavailable", new[]{"No ad available. Try again.","No hay anuncios. Int\u00e9ntalo de nuevo.","Aucune pub disponible. R\u00e9essayez.","Keine Werbung verf\u00fcgbar. Versuche es erneut.","\u0420\u0435\u043a\u043b\u0430\u043c\u0430 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430. \u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0441\u043d\u043e\u0432\u0430."} },
+            { "adIncomplete", new[]{"Finish the ad to earn moves.","Mira el anuncio completo para ganar movimientos.","Regardez toute la pub pour gagner des coups.","Sieh die Werbung zu Ende, um Z\u00fcge zu erhalten.","\u0414\u043e\u0441\u043c\u043e\u0442\u0440\u0438\u0442\u0435 \u0440\u0435\u043a\u043b\u0430\u043c\u0443 \u0434\u043e \u043a\u043e\u043d\u0446\u0430, \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u043b\u0443\u0447\u0438\u0442\u044c \u0445\u043e\u0434\u044b."} },
+            { "adApplying", new[]{"Adding 5 moves\u2026","A\u00f1adiendo 5 movimientos\u2026","Ajout de 5 coups\u2026","5 Z\u00fcge werden hinzugef\u00fcgt\u2026","\u0414\u043e\u0431\u0430\u0432\u043b\u044f\u0435\u043c 5 \u0445\u043e\u0434\u043e\u0432\u2026"} },
+            { "adChecking", new[]{"Checking your ad reward. Your board is saved.","Comprobando la recompensa. El tablero est\u00e1 guardado.","V\u00e9rification de la r\u00e9compense. Le plateau est sauvegard\u00e9.","Deine Werbebelohnung wird gepr\u00fcft. Das Spielfeld ist gespeichert.","\u041f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u043c \u043d\u0430\u0433\u0440\u0430\u0434\u0443 \u0437\u0430 \u0440\u0435\u043a\u043b\u0430\u043c\u0443. \u0418\u0433\u0440\u043e\u0432\u043e\u0435 \u043f\u043e\u043b\u0435 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u043e."} },
             { "coins", new[]{"Coins","Monedas","Pi\u00e8ces","M\u00fcnzen","\u041c\u043e\u043d\u0435\u0442\u044b"} },
             { "shop", new[]{"Shop","Tienda","Boutique","Shop","\u041c\u0430\u0433\u0430\u0437\u0438\u043d"} },
             { "close", new[]{"Close","Cerrar","Fermer","Schlie\u00dfen","\u0417\u0430\u043a\u0440\u044b\u0442\u044c"} },

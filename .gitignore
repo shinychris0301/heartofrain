@@ -16,6 +16,7 @@
 /Backend/.venv/
 /Backend/.local/
 /.verification-cache/
+/.runtime/
 /ReviewCaptures/
 # Local credentials/signing material
 *.keystore
@@ -644,3 +645,5 @@ __pycache__/
 
 # Review117: retain full native captures locally and publish selected evidence.
 /Verification/Evidence/Review117/Native/**/*.png
+# Owner design packages kept out of git (moved from .verification-cache on 12 Nov 2026)
+/ArtSource/DesignPackages/

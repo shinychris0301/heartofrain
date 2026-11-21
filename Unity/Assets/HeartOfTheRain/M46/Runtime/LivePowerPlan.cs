@@ -5,10 +5,13 @@ using UnityEngine;
 namespace HeartOfTheRain.M46 {
     public sealed class LiveBoardInput {
         public readonly int[,] Grid; public readonly HashSet<int> Active,Obstacles=new HashSet<int>();
+        readonly BoardModel board;
+        readonly bool canClearSoil;
         readonly Dictionary<int,Piece> occupants; readonly HashSet<int> sources=new HashSet<int>();
         public readonly int Columns,Rows,PartnerX,PartnerY,VisualPartnerX,OriginX,OriginY;
         public readonly Piece Origin,Partner;
         public LiveBoardInput(BoardModel board,Piece origin,Piece partner,IEnumerable<int> protectedPowerIds=null){
+            this.board=board;canClearSoil=board.CanClearSoilWithPower;
             Columns=board.Level.columns;Rows=board.Level.rows;Origin=origin.Copy();Partner=partner==null?null:partner.Copy();OriginX=origin.x;OriginY=origin.y;
             Active=new HashSet<int>(board.Active);occupants=board.Pieces.ToDictionary(p=>p.Key,p=>p.Value.Copy());sources.Add(origin.id);if(partner!=null)sources.Add(partner.id);
             // Seekers and other aimed effects must choose a hittable target;
@@ -21,6 +24,21 @@ namespace HeartOfTheRain.M46 {
         }
         public bool CanTarget(int x,int y){Piece p;return x>=0&&y>=0&&x<Columns&&y<Rows&&occupants.TryGetValue(y*Columns+x,out p)&&!sources.Contains(p.id)&&p.family!="pail";}
         public bool CanConvert(int x,int y){Piece p;return CanTarget(x,y)&&occupants.TryGetValue(y*Columns+x,out p)&&p.family=="gem";}
+        // Damageable bodies, clearable soil, available powers, and regular tiles.
+        internal int SeekerTargetPriority(int x,int y,int color=-1){
+            if(!CanTarget(x,y))return 0;
+            int key=y*Columns+x;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if(board.VerificationUseCheckpoint77Model78)return Obstacles.Contains(key)?3:1;
+#endif
+            var piece=occupants[key];
+            if(piece.family=="power"&&board.PowerAlreadyQueued(piece.id))return 0;
+            if(piece.family=="gem"||piece.family=="power"){
+                if(canClearSoil&&!board.CoveredFloor.Contains(key))return 3;
+                return piece.family=="power"?2:1;
+            }
+            return board.CanDamageSeekerObstacle(piece,color)?4:0;
+        }
         public int SharedOwnerAt(int x,int y){Piece p;return occupants.TryGetValue(y*Columns+x,out p)?p.ownerId:0;}
         public static int[,] MakeLayout(int w,int h){var grid=new int[w,h];for(int y=0;y<h;y++)for(int x=0;x<w;x++)grid[x,y]=(x+2*y)%6;return grid;}
     }
@@ -31,15 +49,19 @@ namespace HeartOfTheRain.M46 {
 #endif
             int color=request.color;
             if(color<0){var counts=new int[6];foreach(var p in board.Pieces.Values)if(p.family=="gem")counts[p.color]++;color=0;for(int i=1;i<counts.Length;i++)if(counts[i]>counts[color])color=i;}
-            int kind=request.kind;var target=new Vector2Int(-1,-1);bool targetFound=false,bestObstacle=false;int bestDistance=0;
-            // Only the first sorted target was consumed. Row-major traversal
-            // retains the old y/x tie order while selecting obstacle/distance
-            // priority without materializing and sorting the whole candidate list.
-            for(int y=0;y<live.Rows;y++)for(int x=0;x<live.Columns;x++)if(live.CanTarget(x,y)&&Math.Abs(x-live.OriginX)+Math.Abs(y-live.OriginY)>1){
-                bool obstacle=live.Obstacles.Contains(y*live.Columns+x);int dx=x-live.OriginX,dy=y-live.OriginY,distance=dx*dx+dy*dy;
-                if(!targetFound||obstacle&&!bestObstacle||obstacle==bestObstacle&&distance>bestDistance){targetFound=true;bestObstacle=obstacle;bestDistance=distance;target=new Vector2Int(x,y);}
+            int kind=request.kind;var target=new Vector2Int(-1,-1);int bestPriority=0,bestDistance=0;
+            if(kind>=11&&kind<=19&&kind!=15){
+                for(int y=0;y<live.Rows;y++)for(int x=0;x<live.Columns;x++){
+                    int dx=x-live.OriginX,dy=y-live.OriginY;
+                    if(Math.Abs(dx)+Math.Abs(dy)<=1)continue;
+                    int priority=live.SeekerTargetPriority(x,y);
+                    int distance=dx*dx+dy*dy;
+                    if(priority>bestPriority||priority>0&&priority==bestPriority&&distance>bestDistance){
+                        bestPriority=priority;bestDistance=distance;target=new Vector2Int(x,y);
+                    }
+                }
             }
-            if((kind==11||kind==12||kind==13)&&!targetFound)return NoTarget(live,kind);
+            if(kind>=11&&kind<=13&&bestPriority==0)return NoTarget(live,kind);
             var plan=ReviewPlan.Build(live.Columns,live.Rows,kind,new Vector2Int(live.OriginX,live.OriginY),false,color,target,request.vertical,live);
             // Cell-centred impacts only appear in active cells; broad explosions,
             // flight paths and solid debris may extend beyond the board.

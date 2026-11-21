@@ -35,11 +35,16 @@ namespace HeartOfTheRain.Branding.Fonts.Editor {
                             var feedback=owner.AddComponent<GameplayFeedback>();feedback.soundEnabled=false;
                             var hud=owner.AddComponent<GameplayHUD>();hud.enabled=false;hud.assets=assets;hud.feedback=feedback;hud.Build();
                             dialogs[sample](hud);
-                            var labels=owner.GetComponentsInChildren<Text>(false).Where(t=>t.name.StartsWith("Dialog ",StringComparison.Ordinal)).ToArray();
-                            Check(labels.Count(t=>t.name=="Dialog title")==1 && labels.Count(t=>t.name=="Dialog body")==1,
+                            bool obstacle=sample==3;
+                            string titleName=obstacle?"Obstacle intro title":"Dialog title";
+                            string bodyName=obstacle?"Obstacle intro instructions":"Dialog body";
+                            var labels=owner.GetComponentsInChildren<Text>(false).Where(t=>obstacle?
+                                t.name==titleName||t.name==bodyName:t.name.StartsWith("Dialog ",StringComparison.Ordinal)).ToArray();
+                            Check(labels.Count(t=>t.name==titleName)==1 && labels.Count(t=>t.name==bodyName)==1,
                                   "One title/body pair in "+GameLocale.Codes[locale]+" dialog "+sample);
                             foreach(var t in labels) {
-                                string role=t.name.Substring(7);Font candidate=assets.fontRoles.GameplayDialog(role);
+                                string role=obstacle?(t.name==bodyName?"body":"title"):t.name.Substring(7);
+                                Font candidate=assets.fontRoles.GameplayDialog(role);
                                 bool supported=candidate && t.text.All(c=>char.IsControl(c)||candidate.HasCharacter(c));
                                 Font fallback=role=="body"||role=="status"?assets.regular:assets.bold;
                                 Check(t.font==(supported?candidate:fallback),"Font or glyph fallback: "+role+" locale "+locale+" dialog "+sample);
@@ -49,8 +54,9 @@ namespace HeartOfTheRain.Branding.Fonts.Editor {
                                       rect.anchoredPosition.x>=0 && -rect.anchoredPosition.y>=0 &&
                                       rect.anchoredPosition.x+rect.rect.width<=parent.rect.width+.1f &&
                                       -rect.anchoredPosition.y+rect.rect.height<=parent.rect.height+.1f &&
-                                      t.alignment==TextAnchor.MiddleCenter && t.resizeTextForBestFit,
-                                      "Dialog text box remains centered and inside its parent: "+role+" locale "+locale+" dialog "+sample);
+                                      t.alignment==(obstacle&&role=="body"?TextAnchor.UpperLeft:TextAnchor.MiddleCenter) &&
+                                      t.resizeTextForBestFit==!(obstacle&&role=="body"),
+                                      "Dialog text box fits its parent and uses its expected alignment: "+role+" locale "+locale+" dialog "+sample);
                                 checks+=2;
                             }
                         } finally {UnityEngine.Object.DestroyImmediate(owner);}
