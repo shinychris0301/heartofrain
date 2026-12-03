@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "versionCode": 384,
+  "apkSha256": "f25c41ce887c18acfb00dfb1ffe6f939744ee5c9fc21f5da4fef51494f26967c",
+  "stagedInputs": "Build-nox9b2l0",
+  "stagedManifestSha256": "9d018461ccd2f2174e520b03229f54ab05bcb3f0478660ffb93b8ddfb6182267",
+  "checkedSourceHashes": {
+    "App/Home/HomePageAssets.asset": "fb0ed4c91e8b016e83ade1bc5836262746bb6f4b219b2cfcbf07a230790b4352",
+    "App/Home/Runtime/HomePage.cs": "ac7bc7a45cb898d7482814ba44f51094a08aacba0f1a6b11c7eb8a2df5e19c39",
+    "App/Celebrations/Resources/M67_CelebrationAssets.asset": "1d79c39110534368671056c0408ea18d9123336df361a6c24cfd227801c2bb89",
+    "App/Journey/Runtime/JourneyAssets.cs": "f51a886479899259a96c63161147a47fc9621c76ac651cea0496dae49ac4f15e",
+    "App/Journey/Runtime/JourneyPage.cs": "07ab5cff649539cb6a7079e6bc4073f17bcc4bb40bc493db12469758ff3692b2",
+    "Resources/GoldenHeart/ChapterIllustrations/Chapter003.jpg": "c518a3d281eedd63d384fa63e1e27c9fe4c6a2b0072bf35f49979c525c273f60",
+    "Resources/GoldenHeart/ChapterIllustrations/Chapter003.jpg.meta": "8baa441760f715d4094173fca5ec244a8970be0a44fc31a60ce21c1dc624859a",
+    "Resources/GoldenHeart/ChapterIllustrations/Chapter004.jpg": "4c0fc6c38f6daf2647dfc8826e84102fb8bc21c63eb6265b1241489575f8bcd0",
+    "Resources/GoldenHeart/ChapterIllustrations/Chapter004.jpg.meta": "1960c1c3918d5837fd3f0e88f58137bb4be34ef6ff919a7d8cea706f3c3e3b97"
+  },
+  "packagedChapterArt": {
+    "3": {
+      "guid": "2019e78c97524b208a82040366e82d04",
+      "previousTextureSha256": "7552b37d3e64c6990bf5e11885195de8eb2017397b9ad35b786709478c3c43ea",
+      "packagedTextureSha256": "a6d9b8fcee8007d713c7b0c02d82a07f854743ef72c6b11336cec257530289b5",
+      "pixelRmsDifference": [
+        0.0,
+        0.018,
+        0.0
+      ],
+      "width": 941,
+      "height": 1672,
+      "format": "RGB24",
+      "mipCount": 1,
+      "imageBytes": 4720056
+    },
+    "4": {
+      "guid": "7f0a6c91310444e5b3979b9a447d0edb",
+      "previousTextureSha256": "01678b9a1995ddd80840f68e0bd01b057bc486328cbd5d475b7fbfebb71628a8",
+      "packagedTextureSha256": "c5b01cc0f8c780d070ffd3aa65f401774b25494b1c1ccbe4cdec7c1d70210aba",
+      "pixelRmsDifference": [
+        0.0,
+        0.012,
+        0.0
+      ],
+      "width": 941,
+      "height": 1672,
+      "format": "RGB24",
+      "mipCount": 1,
+      "imageBytes": 4720056
+    }
+  },
+  "retainedChapterResourceKeys": 98,
+  "retainedChapterRange": [
+    3,
+    100
+  ],
+  "absentJourneyResourceAliases": [
+    "GoldenHeart/JourneyIllustrations/Chapter003",
+    "GoldenHeart/JourneyIllustrations/Chapter004"
+  ],
+  "absentRetiredTextureGuids": {
+    "JourneyChapter003": "a0cd3a3469f24c6399358e297607d689",
+    "JourneyChapter004": "fd9739f715c64ac7941becf17cec27dd",
+    "HomeLandscape": "01db42f609df51d09077501532edd355",
+    "HomeTablet": "3ec0aa98bcda5fb08a2059f03230c8b4",
+    "HomeUltrawide": "2e6b0467f7ed552d8bf6ac8fee5861a2"
+  }
+}

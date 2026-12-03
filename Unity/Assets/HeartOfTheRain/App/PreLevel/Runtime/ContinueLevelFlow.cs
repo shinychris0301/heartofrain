@@ -39,8 +39,19 @@ namespace HeartOfTheRain.App.PreLevel {
             // life loss or level retry is dispatched during restoration.
             yield return null;
             var first=home.GetComponent<FirstStartPage>();while(first&&(!first.Initialized||first.IsVisible))yield return null;
+            // The launch cover leaves only after it has seen Home. Hiding Home first (below)
+            // on a cold start would leave that cover failed over the restored board.
+            float launchCoverDeadline=Time.realtimeSinceStartup+35;
+            while(FindFirstObjectByType<HeartOfTheRain.App.Launch.LaunchPage>()&&Time.realtimeSinceStartup<launchCoverDeadline)yield return null;
             AttemptRecord saved=null;LevelData savedLevel=null;LegacyLevelGraphics117 savedGraphics=null;Exception error=null;
-            try{saved=Server?Server.CompletionReceipt():profile.Service.Read().attempts.Single(a=>a.state=="Started"&&ContinueJournal.Restorable(a));savedLevel=VersionedLevel117.Resolve(assets.gameplay.boards,saved.level,saved.config);if(Server&&RegularTiles402.NeedsUpgrade(savedLevel))throw new InvalidOperationException("Retained server attempt requires a compatible palette catalog");savedGraphics=VersionedLevel117.ResolveGraphics(assets.gameplay.boards,saved.level,saved.config);}
+            try{
+                saved=Server?Server.CompletionReceipt():profile.Service.Read().attempts.Single(a=>a.state=="Started"&&ContinueJournal.Restorable(a));
+                var boards=assets.gameplay.boards;
+                savedLevel=Server?VersionedLevel117.Resolve(boards,saved.level,saved.config):
+                    VersionedLevel117.ResolveLocalContinue(boards,saved.level,saved.config);
+                if(Server&&RegularTiles402.NeedsUpgrade(savedLevel))throw new InvalidOperationException("Retained server attempt requires a compatible palette catalog");
+                savedGraphics=VersionedLevel117.ResolveGraphics(boards,saved.level,saved.config);
+            }
             catch(Exception e){error=e;}
             if(error!=null){profile.ShowSaveError(()=>StartCoroutine(RestoreContinueAttempt()),AbandonUnrestorable());yield break;}
             if(gameplay)yield break;attemptId=saved.id;toolSpend.BeginAttempt(attemptId);cupWinTimeCaptured=false;cupWinTime=null;failureSettled=false;SyncTools();

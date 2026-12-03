@@ -1,0 +1,161 @@
+{
+  "level": 101,
+  "reference": {
+    "video": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_8e04a929-fa11-4e98-a9ba-25ac88471e50/Video/MV237_20261124T233222_834761400_0001.mp4",
+    "sha256": "d7649acaf2eb52206838ef67ef2b6b1b118a5cf8139a893f3da1e2f9e884349f",
+    "settledBefore": 4.75,
+    "settledAfter": 6.4,
+    "newVoltTiles": 3,
+    "goalBefore": 48,
+    "goalAfter": 48
+  },
+  "native": {
+    "engine": "2022.3.62f3",
+    "graphics": "Direct3D 11",
+    "viewport": [
+      720,
+      1600
+    ],
+    "winningRoutesWithCheckpointRestores": 50,
+    "chapterThreeOpenings": 50,
+    "renderedFillPhases": 5,
+    "otherObstacleEffectSequences": 4,
+    "visibleBlueFillTopToBottom": {
+      "Opening": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Hit1": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "Hit2": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "Hit3": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ordinaryDischargeVisibleFull": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "android": {
+    "versionCode": 390,
+    "apkSHA256": "039bcb33a5581dbf9b1c1f09cd3d531cafa3f8cf1fd0a5afd6d2b1bc93cd9ab9",
+    "profileSlotsPreserved": true,
+    "level": 101,
+    "seed": 3596833258,
+    "testPoint": [
+      74,
+      1107
+    ],
+    "hits": [
+      {
+        "hit": 1,
+        "moves": 27,
+        "hammerStock": 11,
+        "voltCells": [],
+        "attemptState": "Started"
+      },
+      {
+        "hit": 2,
+        "moves": 27,
+        "hammerStock": 10,
+        "voltCells": [],
+        "attemptState": "Started"
+      },
+      {
+        "hit": 3,
+        "moves": 27,
+        "hammerStock": 9,
+        "voltCells": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "attemptState": "Started"
+      }
+    ],
+    "afterCollect": 2,
+    "viewport": [
+      900,
+      1600
+    ],
+    "oneLDPlayer": "17",
+    "renderedVoltGoal": {
+      "Opening": 48,
+      "Hit1": 48,
+      "Hit2": 48,
+      "Hit3": 48,
+      "Collected": 47
+    },
+    "visibleBlueFillTopToBottom": {
+      "Opening": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Hit1": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "Hit2": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "Hit3": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "restoration": {
+      "oneLDPlayer": "17",
+      "restoredSlots": {
+        "profile.json": "6adeeb7d78f1e2eea5853ea0cb0e85dd9f611b722becf4a9f5976d8ca39bb01e",
+        "profile.backup.json": "107af9a763a096af477991b70a4f4138ee4b8d38a2eb6816dbd634e5cad6a607"
+      },
+      "runningAfter": 0
+    }
+  },
+  "sprites": {
+    "coil": {
+      "path": "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterThreeObstacles/coil.png",
+      "sha256": "f6bb63f5e9be6433bd7d71c278cb7795de7502e3276895a6859240bcdcfecaa1"
+    },
+    "volt": {
+      "path": "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterThreeObstacles/volt.png",
+      "sha256": "539a4361ede0907d41f6732f1ac00a6570f8eb637a9d3f100e440b70f4afe370"
+    }
+  },
+  "files": {
+    "AndroidDischarge.mp4": "373f4c68d8ff27870d3af8da4b3d143ccaabf2792b52636c71a6c6e0220a8639",
+    "AndroidReservoir.jpg": "9a034da31683ad4841a6cb59852d0d6e600f5f978dfeadaf5b71a53396a9ea73",
+    "Discharge.webp": "5debcdc7de82ce2e8726180d02284bf50187e7a24489946b4c8ab1df289eeb9a",
+    "NormalPlay.mp4": "9b40b9c11ed077bae195605b499202790db793ec6be7a45e031a1963ce10ca38",
+    "Opening.webp": "623373656e582882c0c1f84464ea9279420c6cffdfc9e89378f04181a4d1269e",
+    "ReservoirDischarge.mp4": "2bcf630dda2a0047086afa58998660ec711f072b409a82d948d9e6211c0aaef7",
+    "ReservoirStates.jpg": "5e1b61422b065f5e3152be7372db152da04fab6ef081cb02e72d025f1f44e534",
+    "WindingStates.jpg": "cc183b339b37906880b93946f32f51d07e781575cbf7774dbf88850e2bbcc648"
+  }
+}

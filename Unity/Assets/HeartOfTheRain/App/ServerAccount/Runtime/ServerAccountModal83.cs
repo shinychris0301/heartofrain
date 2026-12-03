@@ -35,7 +35,7 @@ namespace HeartOfTheRain.App.AccountDesign {
         }
         float LayoutServerAccount(float width,float y){
             var state=Managed.Controls;serverOwner=state.playerId;
-            y=Paragraph("Server account explanation",ServerAccountText83.T(state.blocked?state.pending?"serverPending":"serverClosed":"serverIntro"),y,width,14);
+            y=Paragraph("Server account explanation",ServerAccountText83.T(state.blocked?state.pending?"serverPending":"serverClosed":status.deviceProgress?"serverDeviceIntro":"serverIntro"),y,width,14);
             if(!string.IsNullOrEmpty(serverNotice))y=Paragraph("Server account notice",ServerAccountText83.T(serverNotice),y,width,14,true);
             if(serverScreen=="backup"){
                 y=Paragraph("Recovery privacy warning",ServerAccountText83.T("serverBackupWarning"),y,width,14);
@@ -62,7 +62,8 @@ namespace HeartOfTheRain.App.AccountDesign {
                 y=Paragraph("Account confirmation",ServerAccountText83.T(serverScreen=="logout"?"serverLogoutWarning":serverScreen=="fresh"?"serverFreshWarning":"serverForfeitWarning"),y,width,14);
                 return AccountServerButton("Confirm server action","server-confirm-action",serverScreen=="logout"?"serverLogout":serverScreen=="fresh"?"serverFresh":"serverEndAttempt",y,width,true,true);
             }
-            if(status.ServerSaved)y=Paragraph("Server confirmation time",ServerAccountText83.T("serverSaved")+"\n"+DateTimeOffset.FromUnixTimeSeconds(status.confirmedServerSaveUtc).UtcDateTime.ToString("yyyy-MM-dd HH:mm 'UTC'"),y,width,13);
+            if(status.deviceProgress)y=Paragraph("Device save status",ServerAccountText83.T("serverDeviceSaved"),y,width,13);
+            else if(status.ServerSaved)y=Paragraph("Server confirmation time",ServerAccountText83.T("serverSaved")+"\n"+DateTimeOffset.FromUnixTimeSeconds(status.confirmedServerSaveUtc).UtcDateTime.ToString("yyyy-MM-dd HH:mm 'UTC'"),y,width,13);
             y=LayoutProviderAccount(width,y);
             y=AccountServerButton("Refresh server status","server-refresh","serverRefresh",y,width,!state.blocked||state.pending,true);
             if(state.pending&&!PinnedVkResume102)y=AccountServerButton("Resume server account","server-resume",state.needsRecoveryEntry?"serverRecover":"serverRetry",y,width);

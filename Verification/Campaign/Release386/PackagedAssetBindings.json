@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "versionCode": 386,
+  "apkSha256": "30553aff3b901c79b15933bbd8a3bfdbc761651bbe412a6d2f19ca3f748d9cdd",
+  "stagedInputs": "Build-fpctv970",
+  "checkedSourceHashes": {
+    "M47/Runtime/ConnectedGrassBed413.cs": "be55371e8f9afaad1764a24e24ebb899dc324235e654b71cc1635442f35b45ae",
+    "M47/Runtime/GameplayHUD.cs": "c1876c9eaac21f77cdf11c497aa6e76beb6ffbd3226b8f434c037c330b92c32b",
+    "M48/M48GameplayUIAssets.asset": "f4ef0e4c9a0cba3d362c5d9622d42d6021c7a3d53f3704b863f06416cd47cb77",
+    "M48/M48Chapter01Boards.asset": "7aa264bfe863b96dae38f75cb21c36fd9eb6441b978d3e29daad212807dee203",
+    "App/NoMovesDesign/NoMovesR3Binding.cs": "a34811fc1d8806577c4f627058ebaa7e77c1fdbe5372c3a4832deb4913e7d99c",
+    "App/NoMovesDesign/NoMovesPage.cs": "b604e4d41f967c834e0a344df63d4f76d511360585cd0bae1deeead5a656d1e7",
+    "App/Profile/Runtime/DailyGiftLaunchPolicy.cs": "4aa15b37774997c80122cd2e4baa59c76a1bca723a81753b159355586e2fd1fe",
+    "App/Profile/Runtime/DailyGiftPage.cs": "536b3eb79aa23930d224e0a89b851914e758b292e50b4514aedf950c61587902",
+    "App/Profile/Runtime/DailyGiftService.cs": "3c2bba303abeaf5f1d43316cafba36f371f35d57ed9d2c5e7a7b03a413ff60f7",
+    "App/FirstStart/Scenes/M65_First_Start.unity": "373c4f67d6e5cd5cba481c528d3a49b5e6d5318a448455b53ffd59a10574e0c7",
+    "App/Home/Resources/HOTR_HomeEventBody.shader": "c274a9d65a7dc8c9bef0e72c85267cb4ea8e0d685972339c60a155826b54382a",
+    "M47/Art/Settings_EnamelBrass.png": "2c02a47dd61ae8461042e8f00fbb4843003c11b2685f90f7dbb9d0853147fdcf",
+    "M47/Art/Icon_Settings_Ivory.png": "bae8d3c0664af9e9380810a0c053501c44dd3bd59a584ece15ffe528f80b58b0"
+  },
+  "textures": {
+    "Gameplay/Art/Review413/Resources/HOTR_Grass413/Bed.png": {
+      "resource": "HOTR_Grass413/Bed",
+      "archive": "assets/bin/Data/269217b914ed77845a2c9a3ca54871e1",
+      "width": 512,
+      "height": 512,
+      "format": 3,
+      "mipCount": 1,
+      "canonicalSha256": "83586ff6e82f3ed5887e72c448531f02fba2977a328d0e7e2e413ec8ef6814a0",
+      "packagedSha256": "f259561c9db99861719772c40f06974ec196aecb010a970329dadc9fab7d2253",
+      "presentIn385": true
+    },
+    "Gameplay/Art/Review413/Resources/HOTR_Grass413/Icon.png": {
+      "resource": "HOTR_Grass413/Icon",
+      "archive": "assets/bin/Data/b42184f8cebac754cbe6ca94e8e05ec0",
+      "width": 128,
+      "height": 128,
+      "format": 4,
+      "mipCount": 1,
+      "canonicalSha256": "655dcb2f8f36883df3ca2cbec345dd521760918281ca956b74f4936e70e9fbee",
+      "packagedSha256": "988cfe398d4e051a1d8a3cb5099d039475e3e9ab0722e2b6cfa272c0c681cf74",
+      "presentIn385": true
+    },
+    "Gameplay/Art/Review447/Resources/HOTR_Flowers447/Flowers.png": {
+      "resource": "HOTR_Flowers447/Flowers",
+      "archive": "assets/bin/Data/b0a0dcadffc244c0abe209356a67c886",
+      "width": 512,
+      "height": 512,
+      "format": 3,
+      "mipCount": 1,
+      "canonicalSha256": "b1095db30eae26ace06a7f47f1ed7892bbd0ea5f85fa47051da6dedb2c3d25bc",
+      "packagedSha256": "066101c295bb00326ead0d72ac81f37bf28caf34d418f8cc79b332afebd4ca3e",
+      "presentIn385": true
+    },
+    "Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP3.png": {
+      "resource": "HOTR_Obstacles325/Crate_HP3",
+      "archive": "assets/bin/Data/51160e1331954f18aaf224f0e3827065",
+      "width": 512,
+      "height": 512,
+      "format": 47,
+      "mipCount": 1,
+      "canonicalSha256": "a2154b704566af8b101c7a59274cb0e7ed3f6f83c2a989703361b3e77526be3a",
+      "packagedSha256": "c756f28f925de6ae393dedc386193f0013fd1a0fa209d33226ac919be188ba54",
+      "presentIn385": true
+    },
+    "Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png": {
+      "resource": "HOTR_Level41/Egg_Intact",
+      "archive": "assets/bin/Data/23635922e2d74ae8a017f08c2aedb53c",
+      "width": 1024,
+      "height": 1024,
+      "format": 47,
+      "mipCount": 1,
+      "canonicalSha256": "a78da5dd3e4334eddc53243526d8f9dc606f67e310a046ebf9387fb0576b53f6",
+      "packagedSha256": "53c98c9e6e05b4d0fe46c7e91112c41d500dc73bcd2e5f04e9ac9aeb3fd45519",
+      "presentIn385": true
+    },
+    "M46/Resources/HOTR_ChapterThreeObstacles/coil.png": {
+      "resource": "HOTR_ChapterThreeObstacles/coil",
+      "archive": "assets/bin/Data/b8fac9bf58b95bd8b1f8a95653b5a7d4",
+      "width": 256,
+      "height": 256,
+      "format": 47,
+      "mipCount": 1,
+      "canonicalSha256": "04cc1d3d12f13f5bcc1270c9ab5bd6249b14536098036d991c75fcf75948436a",
+      "packagedSha256": "e012f49e5d2e5e52169ef436ecb933483b6f9d49bbff478424ff87498f3f5ade",
+      "presentIn385": true
+    },
+    "M47/Art/Settings_EnamelBrass.png": {
+      "resource": null,
+      "archive": "assets/bin/Data/d655c2d8188449758a58b2e4de8618f9",
+      "width": 256,
+      "height": 256,
+      "format": 47,
+      "mipCount": 1,
+      "canonicalSha256": "2c02a47dd61ae8461042e8f00fbb4843003c11b2685f90f7dbb9d0853147fdcf",
+      "packagedSha256": "948fb3052ca73efc3e3b1852351f5d38b620d34f5d073c006fc47effd59bcae1",
+      "presentIn385": false
+    },
+    "M47/Art/Icon_Settings_Ivory.png": {
+      "resource": null,
+      "archive": "assets/bin/Data/a894bc69f8da48f98db4403f67aaeb00",
+      "width": 256,
+      "height": 256,
+      "format": 47,
+      "mipCount": 1,
+      "canonicalSha256": "bae8d3c0664af9e9380810a0c053501c44dd3bd59a584ece15ffe528f80b58b0",
+      "packagedSha256": "008a215b3982fee4834976d6b372aad6b52427bc68d6473ee4a833d9ad824d87",
+      "presentIn385": false
+    }
+  },
+  "compiledTypes": [
+    "ConnectedGrassBed413",
+    "DailyGiftLaunchPolicy",
+    "NoMovesOverlayView",
+    "GameplaySettingsModal"
+  ]
+}

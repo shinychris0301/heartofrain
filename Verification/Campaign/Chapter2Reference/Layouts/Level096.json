@@ -1,0 +1,75 @@
+{
+  "level": 96,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "####g?gbg",
+    "KPPPPgbgb",
+    "KKPPPPgbg",
+    "KKKPPPPgb",
+    "KKKKPPPPg",
+    "KKKKK####",
+    "KKKKPPPPG",
+    "KKKPPPPGG",
+    "KKPPPPGGG",
+    "KPPPPGGGG",
+    "####GGGGG"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 29,
+  "goals": {
+    "ghosts": 50,
+    "knights": 25,
+    "pumpkins": 32
+  },
+  "actors": [],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_ef1e9791-6c73-44a1-839a-23385835eaed/Screens/20261123T000755_741347600_L096_OpeningBoard.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_94_100_FIELD_NOTES.md",
+      "sha256": "089e93c2ea3ac17aba5e8e59c5bb7a8ef362fda4faed644cb5bea5d1e4bc0eae"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      214.0,
+      480.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "Selected Bingo Hack TNT replaces one upper regular tile.",
+    "Ghost total50 distributed over15 housings; per-housing reserve is unknown."
+  ],
+  "floor": null,
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred"
+}

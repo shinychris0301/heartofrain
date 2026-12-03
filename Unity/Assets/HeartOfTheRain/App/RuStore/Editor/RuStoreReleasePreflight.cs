@@ -12,6 +12,8 @@ using UnityEditor.Android;
 using UnityEngine;
 using HeartOfTheRain.App.ServerGameplay;
 using HeartOfTheRain.App.ShopCheckout86;
+using HeartOfTheRain.App.PreLevel;
+using HeartOfTheRain.App.Profile;
 using HeartOfTheRain.M46;
 using HeartOfTheRain.M47;
 using PackageInfo = UnityEditor.PackageManager.PackageInfo;
@@ -165,22 +167,25 @@ namespace HeartOfTheRain.App.RuStore.Editor
             errors.AddRange(CampaignDimensionBlockers());
             return errors.Distinct().ToList();
         }
-        // Check the campaign assets bound to the app, including the approved
-        // eight-column Level 45 layout.
+        // Check the same ordered board array that Home launches.
         public static List<string> CampaignDimensionBlockers()
         {
             var errors=new List<string>();
-            var ui=AssetDatabase.LoadAssetAtPath<GameplayUIAssets>("Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset");
-            M46Assets boards=ui!=null?ui.boards:null;
-            if(boards==null||boards.levels==null||boards.levels.Length!=50){errors.Add("campaign_50_bound_levels_required");return errors;}
+            var entry=AssetDatabase.LoadAssetAtPath<PreLevelAssets>("Assets/HeartOfTheRain/App/PreLevel/PreLevelAssets.asset");
+            var boards=entry && entry.gameplay ? entry.gameplay.boards : null;
+            if(boards==null||boards.levels==null||boards.levels.Length!=CampaignProgression.MaxSupportedLevel){errors.Add("campaign_"+CampaignProgression.MaxSupportedLevel+"_bound_levels_required");return errors;}
             for(int i=0;i<boards.levels.Length;i++){
                 var text=boards.levels[i];
                 LevelData level=null;
                 try { if(text!=null)level=JsonUtility.FromJson<LevelData>(text.text); }
                 catch(Exception) { /* Invalid bound data is reported below. */ }
-                if(level==null||level.globalLevel!=i+1){errors.Add("campaign_level_binding_invalid_"+(i+1));continue;}
+                int number=i+1;
+                int chapter=i/CampaignProgression.LevelsPerChapter+1;
+                string id=$"C{chapter:D2}_L{number:D3}";
+                if(level==null||level.globalLevel!=number||level.id!=id||AssetDatabase.GetAssetPath(text)!=$"Assets/HeartOfTheRain/M47/Data/Levels/{id}.json"){errors.Add("campaign_level_binding_invalid_"+number);continue;}
                 bool approvedLevel45=level.globalLevel==45&&level.columns==8&&level.rows==11&&level.activeCells?.Length==83;
-                if((level.columns!=9&&!approvedLevel45)||level.rows<9||level.rows>11)
+                bool referenceEightColumns=(chapter==2 || level.IsChapterThree) && level.columns==8;
+                if((level.columns!=9&&!approvedLevel45&&!referenceEightColumns)||level.rows<9||level.rows>11)
                     errors.Add("campaign_dimensions_invalid_"+(i+1));
             }
             return errors;

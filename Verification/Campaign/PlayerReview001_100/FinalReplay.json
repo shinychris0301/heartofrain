@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "chapters": [
+    {
+      "chapter": 1,
+      "levels": 50,
+      "unity": "2022.3.62f3",
+      "runtimeAssemblySHA256": "b6c2324b31f01b6bbae108d8543e5bafc340ae74fae783fd7d140feb8a06237a",
+      "utc": "2026-11-26T18:03:06.0595888Z",
+      "journalSHA256": "e3fbfef802f1fbb735292487c56fa11752642642a5dd7fd07df38c85bd2fc0ee",
+      "wins": 30,
+      "outOfMoves": 20,
+      "acceptedInputs": 982,
+      "rejectedInputs": 0,
+      "turns": 978
+    },
+    {
+      "chapter": 2,
+      "levels": 50,
+      "unity": "2022.3.62f3",
+      "runtimeAssemblySHA256": "b6c2324b31f01b6bbae108d8543e5bafc340ae74fae783fd7d140feb8a06237a",
+      "utc": "2026-11-26T18:03:26.7547762Z",
+      "journalSHA256": "cb01fcc40303b8e8b97e6752e36946ba997c035e5b14783eaaf89295191caaba",
+      "wins": 14,
+      "outOfMoves": 36,
+      "acceptedInputs": 1019,
+      "rejectedInputs": 1,
+      "turns": 1019
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+param([ValidateSet('0O65604F32201CFE','emulator-5560')][string]$Serial='0O65604F32201CFE',[ValidateSet('Phone','LDPlayer')][string]$Folder='Phone')
+$ErrorActionPreference='Stop';$root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'));$out=Join-Path $root ('Verification\Evidence\GoldenHeart\Review421\'+$Folder);New-Item -ItemType Directory -Force -Path $out|Out-Null
+$adb='E:\AndroidDev\Sdk\platform-tools\adb.exe';$remote='/sdcard/Android/data/com.heartoftherain.review421/files';$last='';$sent=$false;$done=$false
+foreach($n in 1..240){$old=$ErrorActionPreference;$ErrorActionPreference='Continue';$raw=(& $adb -s $Serial shell cat ($remote+'/Review421_Device.json') 2>$null)-join "`n";$code=$LASTEXITCODE;$ErrorActionPreference=$old;if($code -ne 0){Start-Sleep -Seconds 2;continue};try{$r=$raw|ConvertFrom-Json}catch{Start-Sleep -Milliseconds 300;continue}
+ [IO.File]::WriteAllText((Join-Path $out 'DeviceChecks.json'),$raw,[Text.UTF8Encoding]::new($false));if($last -ne $r.status){$r.status+' actions='+$r.actions.Count+' errors='+$r.errors+' exceptions='+$r.exceptions;$last=$r.status}
+ if($r.status -eq 'WAITING_ANDROID_FIRST' -and !$sent){$w=& $adb -s $Serial shell dumpsys window;$focus=($w|Select-String 'mCurrentFocus='|Select-Object -First 1).Line;if($focus -notmatch 'com\.heartoftherain\.review421/'){throw 'Own preview lost focus; no input sent'};Start-Process $adb -ArgumentList ('-s '+$Serial+' shell screenrecord --bit-rate 4000000 --time-limit 8 '+$remote+'/ReferenceFirst.mp4') -PassThru -WindowStyle Hidden|Out-Null;Start-Sleep -Milliseconds 350;& $adb -s $Serial shell input swipe $r.firstFromX $r.firstFromY $r.firstToX $r.firstToY 350;if($LASTEXITCODE -ne 0){throw 'OS swipe failed'};$sent=$true}
+ if($r.status -like 'PASS_*' -or $r.status -like 'FAIL_*'){$done=$true;break};Start-Sleep -Seconds 2
+}
+if(!$done){throw 'Bounded Level 14 timeout; partial report retained'}
+foreach($name in @($r.screenshots)+@('ReferenceFirst.mp4')){$old=$ErrorActionPreference;$ErrorActionPreference='Continue';& $adb -s $Serial pull ($remote+'/'+$name) (Join-Path $out $name) 2>&1|Out-Null;$code=$LASTEXITCODE;$ErrorActionPreference=$old;if($code -ne 0){throw ('Missing capture '+$name)}}
+if(!$sent){throw 'Fresh OS swipe is required; stale report rejected'}
+[pscustomobject]@{firstInput='Fresh Android OS reference opening swipe';clear='Fresh ordinary board through checked GameplayScreen handlers at normal playback speed';routeActions=$r.actions.Count;startingPowers=0;profileTouched=$false;nextLevelStarted=$false}|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $out 'ExecutionScope.json') -Encoding UTF8
+if($r.status -ne 'PASS_LEVEL14_DEVICE421'){throw ('Level 14 failed: '+$r.error)}
+'PASS_LEVEL14_DEVICE421: '+$r.actions.Count+' actions; sleeve/core transitions, effects, floor, clear and retry pass'

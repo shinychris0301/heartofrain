@@ -53,6 +53,25 @@ def reviewed(value):
             and all(isinstance(item, str) and item.strip() for item in value["reviewers"]))
 
 
+def reviewed_progression_completion(outcome, level):
+    """Explicit alternative when the win transition obscures a final HUD check.
+
+    This checks assertion shape only. Callers must still bind every proof file,
+    journal capture, counter chain, target and finalized source receipt.
+    """
+    proof_keys = ("win_frame_evidence", "moves_remaining_evidence", "counter_extraction_evidence")
+    return (outcome.get("result") == "win" and outcome.get("all_goals_checked") is False
+            and outcome.get("all_goals_completed") is True
+            and outcome.get("completion_basis") == "reviewed_win_and_next_home_progression"
+            and type(level) is int and type(outcome.get("home_level")) is int
+            and outcome["home_level"] == level + 1
+            and isinstance(outcome.get("goal_check_visibility_qualification"), str)
+            and bool(outcome["goal_check_visibility_qualification"].strip())
+            and all(isinstance(outcome.get(key), dict) and outcome[key].get("file")
+                    and re.fullmatch(r"[a-f0-9]{64}", str(outcome[key].get("sha256", "")))
+                    for key in proof_keys))
+
+
 class NativeCampaignAudit:
     def __init__(self, evidence):
         self.evidence = Path(evidence).resolve()
@@ -127,6 +146,9 @@ class NativeCampaignAudit:
         require(isinstance(identity, dict), "Missing native target identity")
         for key in ("serial", "boot_id", "host_pid"):
             require(identity.get(key) == target[key], "Native target mismatch: " + key)
+        for key in ("host_creation_filetime", "host_image"):
+            if key in target:
+                require(identity.get(key) == target[key], "Native target mismatch: " + key)
         if "serial" in row:
             require(row["serial"] == target["serial"], "Native outer serial mismatch")
 
@@ -142,8 +164,121 @@ class NativeCampaignAudit:
             if isinstance(version, str):
                 match = re.fullmatch(r"(\d+)(?:\s+.*)?", version)
                 version = int(match[1]) if match else None
+        metadata = proof.get("metadata_lines", [])
+        require(isinstance(metadata, list), "Invalid scoped package metadata lines")
+        versions = [int(match[1]) for line in metadata if isinstance(line, str)
+                    and (match := re.fullmatch(r"\s*versionCode=(\d+)(?:\s+.*)?", line))]
+        require(len(versions) <= 1 and (not versions or version is None or version == versions[0]),
+                "Conflicting/ambiguous installed version metadata")
+        if version is None and versions:
+            version = versions[0]
         require(name == target["package"] and version == target["version_code"],
                 "Installed package/version differs from ledger target")
+
+    def epochs(self, value):
+        """Explicit identity/package bindings; old single-epoch ledgers stay valid."""
+        declared = value.get("target_epochs")
+        require(declared is None or isinstance(declared, list) and bool(declared),
+                "Target epochs require a nonempty explicit list")
+        entries = declared if declared is not None else [value]
+        contexts = {}
+        for entry in entries:
+            require(isinstance(entry, dict), "Invalid target epoch")
+            target = entry.get("target")
+            require(isinstance(target, dict) and all(target.get(key) for key in ("serial", "boot_id", "package"))
+                    and type(target.get("host_pid")) is int and target["host_pid"] > 0
+                    and type(target.get("version_code")) is int and target["version_code"] > 0
+                    and re.fullmatch(r"[A-Za-z0-9_-]+", target["boot_id"]), "Invalid native target identity")
+            epoch = entry.get("epoch_id", target["boot_id"])
+            require(isinstance(epoch, str) and epoch and epoch not in contexts, "Missing/duplicate target epoch")
+            require(not any(context["target"]["boot_id"] == target["boot_id"] for context in contexts.values()),
+                    "Duplicate boot identity across target epochs")
+            self.installed_package(entry, target)
+            boot = self.evidence / "ADBBlueStacks" / ("Boot_" + target["boot_id"])
+            contexts[epoch] = {"target": target, "boot": boot, "rows": self.journal(boot)}
+        first = next(iter(contexts))
+        require(value.get("target") == contexts[first]["target"], "Primary target must retain the first epoch identity")
+        return contexts, first
+
+    @staticmethod
+    def context(item, contexts, default, field="target_epoch"):
+        require(isinstance(item, dict), "Epoch-bound record requires an object")
+        epoch = item.get(field)
+        require(epoch is not None or len(contexts) == 1, "Every multi-epoch source/action/evidence needs an explicit epoch")
+        epoch = epoch if epoch is not None else default
+        require(isinstance(epoch, str) and epoch in contexts, "Unknown target epoch")
+        return epoch, contexts[epoch]
+
+    def prior_attempts(self, value):
+        """Retain interrupted/lost attempts without resetting the winning chain."""
+        retained, seen = [], set()
+        entries = value.get("prior_attempts", [])
+        require(isinstance(entries, list), "Invalid prior-attempt reference list")
+        if entries:
+            require(type(value.get("attempt_number")) is int and value["attempt_number"] > 1,
+                    "Winning attempt number required when retaining prior attempts")
+        for entry in entries:
+            path = self.reference(entry)
+            prior = self.read_json(path)
+            number = prior.get("attempt_number")
+            require(prior.get("schema_version") == 1 and prior.get("study_id") == value["study_id"]
+                    and prior.get("level") == value["level"] and type(number) is int
+                    and 1 <= number < value["attempt_number"] and number not in seen,
+                    "Prior attempt identity/order differs")
+            require(prior.get("status") in ("interrupted", "failed", "abandoned")
+                    and prior.get("completion_eligible") is False,
+                    "Prior attempt must remain explicitly ineligible for completion")
+            require(isinstance(prior.get("target"), dict) and prior["target"].get("boot_id"),
+                    "Prior attempt must retain its own target identity")
+            seen.add(number)
+            retained.append({"file": str(path.relative_to(self.evidence)), "sha256": self.digest(path),
+                             "attempt_number": number, "status": prior["status"],
+                             "boot_id": prior["target"]["boot_id"], "eligible_completed": False,
+                             "scope": "Hash-pinned retained attempt; pending/error source history is not promoted to finalized coverage."})
+        return retained
+
+    def zero_input_source_history(self, item, context):
+        """Retain an idle ERROR, including pending clips, without finalizing it."""
+        require(isinstance(item, dict) and reviewed(item) and type(item.get("reviewed_input_dispatches")) is int
+                and item["reviewed_input_dispatches"] == 0
+                and isinstance(item.get("review_basis"), str) and item["review_basis"].strip(),
+                "Zero-input source history needs an explicit reviewer/basis")
+        boot, target, rows = context["boot"], context["target"], context["rows"]
+        sid = item.get("session")
+        require(isinstance(sid, str) and re.fullmatch(r"[A-Za-z0-9_-]+", sid), "Invalid history session")
+        canonical = self.local(item.get("receipt"))
+        require(canonical == self.local(boot / "VideoSessions" / (sid + ".json")), "History source is outside its epoch")
+        snapshot = self.reference({"file": item.get("receipt_snapshot"), "sha256": item.get("receipt_sha256")})
+        state = self.read_json(snapshot)
+        self.coherent(state, target)
+        if "adb_server_port" in state:
+            require(item.get("adb_server_port") == state["adb_server_port"], "History ADB routing differs")
+        require(state.get("session") == sid and state.get("status") == item.get("status") == "error"
+                and state.get("error") and state["error"] == item.get("error"),
+                "History must preserve its original ERROR")
+        started, ended = timestamp(state.get("started_utc")), timestamp(state.get("ended_utc"))
+        require(started <= ended and state.get("native_ready") is False, "History worker is not ended")
+        issued = [row for row in rows if row.get("phase") == "before" and row.get("action") in ("tap", "swipe", "key")
+                  and started <= timestamp(row.get("utc")) <= ended]
+        require(not issued, "An issued input request exists inside zero-input source history")
+        require(item.get("pending") == state.get("pending"), "History pending state differs from snapshot")
+        if state.get("pending") is not None:
+            require(item.get("provisional") is True and item.get("recovery_complete") is False,
+                    "Unresolved history cannot be relabeled finalized/recovered")
+        raw_segments, claimed = state.get("segments"), item.get("segments")
+        require(isinstance(raw_segments, list) and isinstance(claimed, list) and len(raw_segments) == len(claimed),
+                "History segment inventory differs")
+        for raw, retained in zip(raw_segments, claimed):
+            path = self.reference(raw, boot)
+            require(path == self.reference(retained) and path.is_relative_to(boot / "Video")
+                    and path.suffix.lower() == ".mp4", "History segment differs or leaves its epoch")
+            require(path.stat().st_size == raw.get("bytes") == retained.get("bytes"), "History segment bytes differ")
+            require(all(raw.get(key) == retained.get(key) for key in ("ended_utc", "recovered_after_error")),
+                    "History recovery metadata differs")
+        return {"session": sid, "status": "error", "receipt_snapshot": str(snapshot.relative_to(self.evidence)),
+                "pending_unrecovered": state.get("pending") is not None, "reviewed_input_dispatches": 0,
+                "eligible_action_source": False,
+                "qualification": "Retained zero-input error history; no continuous-recording or finalization claim."}
 
     def capture(self, ref, rows, boot, target, aid=None, suffix=None):
         path = self.reference(ref)
@@ -174,6 +309,8 @@ class NativeCampaignAudit:
         require(state.get("session") == sid and state.get("status") == status,
                 "Session receipt identity/status differs from ledger")
         self.coherent(state, target)
+        if "adb_server_port" in state:
+            require(item.get("adb_server_port") == state["adb_server_port"], "Video ADB routing differs from its receipt")
         require(state.get("pending") is None and state.get("native_ready") is False,
                 "Recording/recovery receipt is not final")
         started, ended = timestamp(state.get("started_utc")), timestamp(state.get("ended_utc"))
@@ -204,6 +341,7 @@ class NativeCampaignAudit:
                     "Segment retrieval timestamp outside final/recovered session")
             files.add(path)
         return {"session": sid, "status": status, "segments": files, "started": started, "ended": ended,
+                "adb_server_port": state.get("adb_server_port"),
                 "receipt": str(receipt.relative_to(self.evidence)),
                 "recovered_segments": sum(segment["recovered_after_error"] for segment in actual),
                 "canonical_changed_since_snapshot": receipt != canonical and self.digest(canonical) != self.digest(receipt)}
@@ -224,9 +362,19 @@ class NativeCampaignAudit:
         require(before["moves"] == previous["moves"]
                 and all(previous[key] == val for key, val in before.items() if key in previous),
                 "Accepted action breaks move/known-state chain")
-        debit = action.get("move_debit", 1)
-        require(type(debit) is int and debit in (0, 1) and before["moves"] - after["moves"] == debit,
+        debit, credit = action.get("move_debit", 1), action.get("move_credit", 0)
+        require(type(debit) is int and debit in (0, 1) and type(credit) is int and credit >= 0
+                and before["moves"] + credit - after["moves"] == debit,
                 "Accepted action has inconsistent move debit")
+        if credit:
+            require(debit == 0 and before["moves"] == 0 and action.get("credit_kind") == "coin_continue"
+                    and type(action.get("cost_coins")) is int and action["cost_coins"] > 0
+                    and isinstance(action.get("move_credit_reason"), str)
+                    and bool(action["move_credit_reason"].strip()),
+                    "Move credit requires an explicitly reviewed virtual coin continue")
+        else:
+            require(not any(key in action for key in ("credit_kind", "cost_coins", "move_credit_reason", "offer_evidence")),
+                    "Coin continue fields require a positive move credit")
         require(debit != 0 or isinstance(action.get("zero_move_reason"), str)
                 and bool(action["zero_move_reason"].strip()), "Zero-move action requires an explicit reason")
         phases = {}
@@ -236,6 +384,11 @@ class NativeCampaignAudit:
             phases[phase] = found[0]
             self.coherent(found[0], target)
         raw, dispatch, end = (phases[key] for key in ("before", "dispatch_result", "after"))
+        route = raw.get("adb_server_port")
+        if "adb_server_port" in raw:
+            require(action.get("adb_server_port") == route, "Action ADB routing differs from its receipt")
+        require(all(row.get("adb_server_port") == route for row in (dispatch, end)),
+                "ADB routing changed during an action")
         require(dispatch.get("dispatch_status") == "adb_completed" and dispatch.get("adb_exit_code") == 0
                 and end.get("dispatch_status") == "adb_completed", "Uncertain/blocked transport cannot be accepted")
         for key in ("label", "action", "values"):
@@ -245,6 +398,10 @@ class NativeCampaignAudit:
         requested, dispatched, finished = (timestamp(row.get("utc")) for row in (raw, dispatch, end))
         require(requested <= dispatched <= finished and (previous_time is None or previous_time <= requested),
                 "Action chronology is inconsistent")
+        if credit:
+            _, offered = self.capture(action.get("offer_evidence"), rows, boot, target)
+            require((previous_time is None or previous_time <= offered) and offered <= requested,
+                    "Coin continue offer is outside the current accepted-action frontier")
         for key, row, suffix in (("before_evidence", raw, "_before"), ("after_evidence", end, "_after")):
             path, _ = self.capture(action.get(key), rows, boot, target, aid, suffix)
             require(path == self.local(row.get("before" if suffix == "_before" else "after"), boot),
@@ -254,18 +411,21 @@ class NativeCampaignAudit:
         sid = action.get("video_session")
         require(sid in sessions, "Accepted action has no validated final video session")
         source = sessions[sid]
+        require(source.get("adb_server_port") == route, "Action ADB routing differs from source session")
         require(source["started"] <= requested <= finished <= source["ended"], "Action outside source session")
         starts = [row for row in rows if row.get("phase") == "video_start"
                   and timestamp(row.get("utc")) <= requested]
         require(bool(starts), "No native source start before action")
         start = max(starts, key=lambda row: timestamp(row["utc"]))
         self.coherent(start, target)
+        require(start.get("adb_server_port") == route, "Action ADB routing differs from source start")
         require(start.get("session") == sid, "Action source differs from current journal session")
         begins = [row for row in rows if row.get("phase") == "video_segment_begin"
                   and row.get("session") == sid and timestamp(row.get("utc")) <= requested]
         require(bool(begins), "No native segment start before action")
         segment = max(begins, key=lambda row: timestamp(row["utc"]))
         self.coherent(segment, target)
+        require(segment.get("adb_server_port") == route, "Action ADB routing differs from segment start")
         source_path = self.local(action.get("source_segment_at_request"))
         require(source_path == self.local(segment.get("file"), boot) and source_path in source["segments"],
                 "Action segment is not bound to finalized session inventory")
@@ -320,37 +480,70 @@ class NativeCampaignAudit:
             if value.get("status") != "completed":
                 result["exclusion"] = "No explicit completed assertion; pending rows do not supply coverage."
                 return result
-            target = value.get("target")
-            require(isinstance(target, dict) and all(target.get(key) for key in ("serial", "boot_id", "package"))
-                    and type(target.get("host_pid")) is int and target["host_pid"] > 0
-                    and type(target.get("version_code")) is int and target["version_code"] > 0
-                    and re.fullmatch(r"[A-Za-z0-9_-]+", target["boot_id"]), "Invalid native target identity")
-            boot = self.evidence / "ADBBlueStacks" / ("Boot_" + target["boot_id"])
-            self.installed_package(value, target)
-            rows = self.journal(boot)
+            contexts, primary_epoch = self.epochs(value)
+            target = contexts[primary_epoch]["target"]
+            result["prior_attempts"] = self.prior_attempts(value)
             opening, outcome = value.get("opening"), value.get("outcome")
             require(isinstance(opening, dict) and type(opening.get("moves")) is int and opening["moves"] >= 0
                     and isinstance(opening.get("goals"), dict), "Missing opening state")
             self.reference(opening.get("evidence"))
-            require(isinstance(outcome, dict) and outcome.get("result") == "win"
-                    and outcome.get("all_goals_checked") is True and reviewed(outcome),
-                    "Explicit reviewed win/all-goals assertion required")
+            opening_epoch, opening_context = self.context(opening, contexts, primary_epoch)
+            require(opening_epoch == primary_epoch, "Opening must retain the first epoch identity")
+            if len(contexts) > 1:
+                self.capture(opening["evidence"], opening_context["rows"], opening_context["boot"],
+                             opening_context["target"])
+            require(isinstance(outcome, dict) and outcome.get("result") == "win" and reviewed(outcome)
+                    and (outcome.get("all_goals_checked") is True
+                         or reviewed_progression_completion(outcome, value["level"])),
+                    "Explicit reviewed all-goals check or qualified win/next-Home progression proof required")
+            for key in ("win_frame_evidence", "moves_remaining_evidence", "counter_extraction_evidence", "counter_observation_evidence"):
+                if key in outcome:
+                    self.reference(outcome[key])
             sessions = {}
             require(isinstance(value.get("video_sessions"), list) and bool(value["video_sessions"]),
                     "No retained video sessions")
             for item in value["video_sessions"]:
-                source = self.session(item, boot, target)
-                require(source["session"] not in sessions, "Duplicate native session")
-                sessions[source["session"]] = source
+                epoch, context = self.context(item, contexts, primary_epoch)
+                source = self.session(item, context["boot"], context["target"])
+                source["target_epoch"] = epoch
+                require((epoch, source["session"]) not in sessions, "Duplicate native session")
+                sessions[epoch, source["session"]] = source
                 result["sources"].append({key: val for key, val in source.items()
                                           if key not in ("segments", "started", "ended")})
+            history = value.get("zero_input_source_history", [])
+            require(isinstance(history, list), "Invalid zero-input source history")
+            result["zero_input_source_history"] = []
+            history_ids = set()
+            for item in history:
+                epoch, context = self.context(item, contexts, primary_epoch)
+                history_id = epoch, item.get("session")
+                require(history_id not in sessions and history_id not in history_ids,
+                        "History source is duplicated or also claimed as an accepted-action source")
+                history_ids.add(history_id)
+                retained = self.zero_input_source_history(item, context)
+                retained["target_epoch"] = epoch
+                result["zero_input_source_history"].append(retained)
             actions = value.get("accepted_actions")
             require(isinstance(actions, list) and bool(actions), "No explicitly accepted actions")
             excluded = {row.get("action_id") for key in ("blocked_requests", "preflight_abstentions", "non_debit_requests")
                         for row in value.get(key, []) if isinstance(row, dict) and row.get("action_id")}
             seen, previous, previous_time = set(), {"moves": opening["moves"], **opening["goals"]}, None
-            observations = self.observed_discontinuities(value, rows, boot, target)
+            observed_entries = value.get("observed_discontinuities", [])
+            require(isinstance(observed_entries, list), "Invalid observed-discontinuity list")
+            observation_groups = {epoch: [] for epoch in contexts}
+            for item in observed_entries:
+                epoch, _ = self.context(item, contexts, primary_epoch)
+                observation_groups[epoch].append(item)
+            observations = []
+            for epoch, entries in observation_groups.items():
+                context = contexts[epoch]
+                observations.extend(self.observed_discontinuities({"observed_discontinuities": entries},
+                                    context["rows"], context["boot"], context["target"]))
+            observations.sort(key=lambda observation: observation["after_time"])
+            require(len({item["item"]["transition_id"] for item in observations}) == len(observations),
+                    "Observed-transition identity reused across epochs")
             qualifications = []
+            action_refs = []
 
             def apply_observations(cutoff, state, last_time, action_count):
                 while observations and observations[0]["after_time"] <= cutoff:
@@ -374,12 +567,20 @@ class NativeCampaignAudit:
 
             for action in actions:
                 require(isinstance(action, dict) and action.get("action_id") not in seen, "Duplicate accepted action ID")
+                epoch, context = self.context(action, contexts, primary_epoch)
                 previous, previous_time = apply_observations(timestamp(action.get("request_utc")), previous,
                                                               previous_time, len(seen))
-                previous, previous_time = self.action(action, previous, rows, boot, target, sessions, excluded, previous_time)
+                epoch_sessions = {sid: source for (source_epoch, sid), source in sessions.items() if source_epoch == epoch}
+                previous, previous_time = self.action(action, previous, context["rows"], context["boot"],
+                                                      context["target"], epoch_sessions, excluded, previous_time)
                 seen.add(action["action_id"])
-            _, terminal_time = self.capture(outcome.get("terminal_evidence"), rows, boot, target)
-            _, home_time = self.capture(outcome.get("home_evidence"), rows, boot, target)
+                action_refs.append({"boot_id": context["target"]["boot_id"], "action_id": action["action_id"]})
+            terminal_epoch, terminal_context = self.context(outcome, contexts, primary_epoch, "terminal_target_epoch")
+            home_epoch, home_context = self.context(outcome, contexts, primary_epoch, "home_target_epoch")
+            _, terminal_time = self.capture(outcome.get("terminal_evidence"), terminal_context["rows"],
+                                            terminal_context["boot"], terminal_context["target"])
+            _, home_time = self.capture(outcome.get("home_evidence"), home_context["rows"],
+                                        home_context["boot"], home_context["target"])
             previous, previous_time = apply_observations(terminal_time, previous, previous_time, len(seen))
             require(not observations, "Observed transition is later than the asserted terminal state")
             require(type(outcome.get("moves_remaining")) is int and outcome["moves_remaining"] == previous["moves"],
@@ -388,6 +589,8 @@ class NativeCampaignAudit:
                     "Terminal/Home evidence precedes final accepted action")
             result.update({"eligible_completed": True, "accepted_action_count": len(actions),
                            "boot_id": target["boot_id"], "action_ids": sorted(seen),
+                           "action_refs": action_refs, "target_epochs": list(contexts),
+                           "terminal_target_epoch": terminal_epoch, "home_target_epoch": home_epoch,
                            "accounting_status": "qualified_unattributed_observed_counter_transition" if qualifications else "attributed_reviewed_actions",
                            "accounting_qualifications": qualifications})
         except (OSError, ValueError, TypeError, KeyError) as error:
@@ -401,8 +604,8 @@ class NativeCampaignAudit:
             if isinstance(row.get("study_id"), str) and type(row.get("level")) is int:
                 identities.setdefault((row["study_id"], row["level"]), []).append(row)
             if row["eligible_completed"]:
-                for aid in row["action_ids"]:
-                    actions.setdefault((row["boot_id"], aid), []).append(row)
+                for ref in row["action_refs"]:
+                    actions.setdefault((ref["boot_id"], ref["action_id"]), []).append(row)
         for group in [*identities.values(), *actions.values()]:
             if len(group) > 1:
                 for row in group:

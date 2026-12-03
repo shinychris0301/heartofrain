@@ -18,11 +18,14 @@ import sys
 import time
 
 from bluestacks_target import BlueStacksTarget
+from native_receipts import read_receipt
+from native_health_probe import retry_read_only_probe
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Verification" / "Evidence" / "MatchVillains237"
 BASE_OUT = OUT
 ADB = Path("C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb.exe")
+ADB_SERVER_PORT = None
 CONSOLE = Path("E:/LDPlayer/LDPlayer14/ldconsole.exe")
 SERIAL = None
 INDEX = None
@@ -41,9 +44,10 @@ STORE_CAPTURE_ACTIVITIES = {
 }
 HIDDEN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 NATIVE_SEGMENT_SECONDS = 170
-# After-capture guest calls are bounded by 33s: three target checks (two 3s
-# probes each), two 5s focus queries and a 5s screencap, plus 2s reserve.
-BLUESTACKS_AFTER_CAPTURE_SECONDS = 35.0
+# Three target checks (two 3s probes each), two 5s focus queries and two
+# 5s screenshot/file reads, plus 2s reserve. Native shell capture avoids the
+# observed exec-out screencap timeout without replaying any gameplay input.
+BLUESTACKS_AFTER_CAPTURE_SECONDS = 40.0
 
 
 def stamp():
@@ -75,9 +79,14 @@ def public_value(value):
     return value
 
 
+def adb_command(*args):
+    route = ["-P", str(ADB_SERVER_PORT)] if ADB_SERVER_PORT is not None else []
+    return [str(ADB), *route, "-s", SERIAL, *map(str,args)]
+
+
 def raw_run(*args, timeout=35, check=True):
     try:
-        result = subprocess.run([str(ADB), "-s", SERIAL, *map(str, args)], capture_output=True,
+        result = subprocess.run(adb_command(*args), capture_output=True,
                                 timeout=timeout, creationflags=HIDDEN)
     except subprocess.TimeoutExpired as exc:
         raise RuntimeError(public_value(str(exc))) from None
@@ -113,6 +122,7 @@ def log(data):
     payload = (json.dumps(public_value({"utc": stamp(), "serial": public_serial(), "ldplayer_index": INDEX,
                                        "avd": AVD, "device_model": DEVICE,
                                        "bluestacks_target": BLUESTACKS.record() if BLUESTACKS else None,
+                                       "adb_server_port": ADB_SERVER_PORT,
                                        "allow_store_capture": ALLOW_STORE_CAPTURE, **data}), ensure_ascii=False) + "\n").encode("utf-8")
     fd = os.open(str(OUT / "Actions.jsonl"), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o666)
     try:
@@ -170,16 +180,19 @@ def bluestacks_input_budget(args, observation_wait):
     command = tuple(map(str, args))
     if not 0 <= observation_wait <= 60:
         raise RuntimeError("BlueStacks observation wait must be between 0 and 60 seconds")
-    if command[:3] == ("shell", "input", "swipe") and len(command) in (7, 8):
+    if ((command[:3] in (("shell", "input", "swipe"), ("shell", "input", "draganddrop")) and len(command) in (7, 8))
+            or (command[:4] == ("shell", "input", "mouse", "swipe") and len(command) in (8, 9))):
         # Budget an omitted Android duration as the allowed maximum.
-        duration = int(command[7]) / 1000 if len(command) == 8 else 3.0
+        has_mouse = command[:4] == ("shell", "input", "mouse", "swipe")
+        duration_index = 8 if has_mouse else 7
+        duration = int(command[duration_index]) / 1000 if len(command) == duration_index + 1 else 3.0
         if not 0.05 <= duration <= 3.0:
-            raise RuntimeError("BlueStacks swipe duration must be 50..3000ms")
+            raise RuntimeError("BlueStacks gesture duration must be 50..3000ms")
     elif ((command[:3] == ("shell", "input", "tap") and len(command) == 5)
           or (command[:3] == ("shell", "input", "keyevent") and len(command) == 4)):
         duration = 0.0
     else:
-        raise RuntimeError("BlueStacks gameplay dispatcher accepts bounded tap/swipe/key commands only")
+        raise RuntimeError("BlueStacks gameplay dispatcher accepts bounded tap/swipe/draganddrop/mouse swipe/key commands only")
     transport_timeout = duration + 3.0
     # Include the last 5s focus query and another 2s scheduling reserve.
     return transport_timeout, transport_timeout + observation_wait + BLUESTACKS_AFTER_CAPTURE_SECONDS + 7.0
@@ -209,6 +222,98 @@ def dispatch_bluestacks_input(*args, observation_wait=2.0):
     BLUESTACKS.require_released()
     require_bluestacks_headroom(state, headroom)
     return raw_run(*args, timeout=transport_timeout)
+
+
+def virtual_touch_swipe(values, observation_wait):
+    """One bounded Type-B touch gesture on the verified BlueStacks virtual device."""
+    if BLUESTACKS is None or len(values) != 5:
+        raise RuntimeError("Virtual touch requires the exact BlueStacks target and duration")
+    x1, y1, x2, y2, duration_ms = values
+    if not 50 <= duration_ms <= 3000:
+        raise RuntimeError("Virtual touch duration must be 50..3000ms")
+    from native_virtual_touch_device import resolve_virtual_touch_device
+    device = run("shell", "getevent", "-lp", timeout=3).decode("utf-8", "replace")
+    path = resolve_virtual_touch_device(device)
+    state = require_bluestacks_recording()
+    BLUESTACKS.verify(raw_run)
+    window = raw_run("shell", "dumpsys", "window", timeout=5).decode("utf-8", "replace")
+    require_bluestacks_focus(window)
+    BLUESTACKS.require_released()
+    require_bluestacks_headroom(state, duration_ms / 1000 + observation_wait + BLUESTACKS_AFTER_CAPTURE_SECONDS + 10)
+    def event(event_type, code, value):
+        return f"sendevent {path} {event_type} {code} {value}"
+    def scaled(x, y):
+        return (round(x * 32767 / (SCREEN_SIZE[0] - 1)),
+                round(y * 32767 / (SCREEN_SIZE[1] - 1)))
+    sx, sy = scaled(x1, y1)
+    commands = [event(3, 47, 0), event(3, 57, 1), event(3, 53, sx),
+                event(3, 54, sy), event(1, 330, 1), event(0, 0, 0)]
+    steps = max(2, min(12, duration_ms // 50))
+    for step in range(1, steps + 1):
+        px = round(x1 + (x2 - x1) * step / steps)
+        py = round(y1 + (y2 - y1) * step / steps)
+        tx, ty = scaled(px, py)
+        commands.extend((f"sleep {duration_ms / steps / 1000:.3f}",
+                         event(3, 53, tx), event(3, 54, ty), event(0, 0, 0)))
+    commands.extend((event(3, 57, -1), event(1, 330, 0), event(0, 0, 0)))
+    return raw_run("shell", "; ".join(commands), timeout=duration_ms / 1000 + 5)
+
+
+def host_mouse_swipe(values, observation_wait):
+    """Post one bounded background mouse drag to the exact research host window."""
+    if BLUESTACKS is None or len(values) != 5:
+        raise RuntimeError("Host mouse requires the exact BlueStacks target and duration")
+    x1, y1, x2, y2, duration_ms = values
+    if not 50 <= duration_ms <= 3000:
+        raise RuntimeError("Host mouse duration must be 50..3000ms")
+    state = require_bluestacks_recording()
+    BLUESTACKS.verify(raw_run)
+    window = raw_run("shell", "dumpsys", "window", timeout=5).decode("utf-8", "replace")
+    require_bluestacks_focus(window)
+    BLUESTACKS.require_released()
+    require_bluestacks_headroom(state, duration_ms / 1000 + observation_wait + BLUESTACKS_AFTER_CAPTURE_SECONDS + 10)
+    import ctypes
+    from ctypes import wintypes
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    found = []
+    callback_type = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    def inspect(hwnd, _):
+        pid = wintypes.DWORD()
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+        if pid.value == BLUESTACKS.host_pid and user32.IsWindowVisible(hwnd):
+            title = ctypes.create_unicode_buffer(128)
+            klass = ctypes.create_unicode_buffer(128)
+            user32.GetWindowTextW(hwnd, title, 128)
+            user32.GetClassNameW(hwnd, klass, 128)
+            if title.value == "BlueStacks Desktop" and klass.value == "Window Class":
+                found.append(hwnd)
+        return True
+    user32.EnumWindows(callback_type(inspect), 0)
+    if len(found) != 1:
+        raise RuntimeError("Unique visible exact-host BlueStacks Desktop window not found")
+    hwnd = found[0]
+    rect = wintypes.RECT()
+    if not user32.GetClientRect(hwnd, ctypes.byref(rect)):
+        raise RuntimeError("Exact host client rectangle unavailable")
+    width, height = rect.right - rect.left, rect.bottom - rect.top
+    if not 300 <= width <= 2000 or not 500 <= height <= 3000:
+        raise RuntimeError("Exact host client size is outside research viewport bounds")
+    def point(x, y):
+        px = round(x * (width - 1) / (SCREEN_SIZE[0] - 1))
+        py = round(y * (height - 1) / (SCREEN_SIZE[1] - 1))
+        return (py << 16) | px
+    def post(message, flags, value):
+        if not user32.PostMessageW(hwnd, message, flags, value):
+            raise RuntimeError("Exact host mouse post failed")
+    post(0x200, 0, point(x1, y1))
+    post(0x201, 1, point(x1, y1))
+    steps = max(2, min(12, duration_ms // 50))
+    for step in range(1, steps + 1):
+        time.sleep(duration_ms / steps / 1000)
+        post(0x200, 1, point(round(x1 + (x2 - x1) * step / steps),
+                             round(y1 + (y2 - y1) * step / steps)))
+    post(0x202, 0, point(x2, y2))
+    return f"PostMessageW exact host hwnd={hwnd} client={width}x{height}".encode("ascii")
 
 
 def verify_target(index):
@@ -249,7 +354,8 @@ def verify_target(index):
 
 def video_state_path():
     if BLUESTACKS is not None:
-        return OUT / ("VideoState_bluestacks_" + BLUESTACKS.boot_id + ".json")
+        suffix = "_adb"+str(ADB_SERVER_PORT) if ADB_SERVER_PORT is not None else ""
+        return OUT / ("VideoState_bluestacks_" + BLUESTACKS.boot_id + suffix + ".json")
     if DEVICE is not None:
         model = re.sub(r"[^A-Za-z0-9_-]", "_", DEVICE)
         return OUT / ("VideoState_device_" + serial_digest() + "_" + model + ".json")
@@ -394,6 +500,8 @@ def recover_pending(state):
 def validate_bluestacks_state(state):
     if not isinstance(state, dict) or state.get("bluestacks_target") != BLUESTACKS.record():
         raise RuntimeError("Video state belongs to a different BlueStacks host/guest epoch")
+    if state.get("adb_server_port") != ADB_SERVER_PORT:
+        raise RuntimeError("Video state belongs to a different explicit ADB server route")
     if not re.fullmatch(r"\d{8}T\d{6}_\d{9}", state.get("session", "")):
         raise RuntimeError("Invalid BlueStacks video session")
     segments = state.get("segments")
@@ -413,7 +521,7 @@ def require_bluestacks_recording():
         return
     verify_target(INDEX)
     try:
-        state = json.loads(video_state_path().read_text(encoding="utf-8"))
+        state = read_receipt(video_state_path())
         validate_bluestacks_state(state)
         health = dt.datetime.fromisoformat(state["health_utc"])
         age = (dt.datetime.now(dt.timezone.utc) - health).total_seconds()
@@ -495,6 +603,7 @@ def video_worker(label, session):
              "segments": [], "pending": None, "native_ready": False,
              "serial": public_serial(), "avd": AVD, "device_model": DEVICE, "ldplayer_index": INDEX,
              "bluestacks_target": BLUESTACKS.record() if BLUESTACKS else None,
+             "adb_server_port": ADB_SERVER_PORT,
              "allow_store_capture": ALLOW_STORE_CAPTURE}
     child = None
     try:
@@ -513,11 +622,27 @@ def video_worker(label, session):
                 state["pending"]["file"] = local.relative_to(OUT).as_posix()
             save_video_state(state)
             if BLUESTACKS is not None:
-                foreground(recording=True)
+                reserved_pending = state["pending"]
+                try:
+                    foreground(recording=True)
+                except Exception as prelaunch_focus_error:
+                    # This iteration has not reached screenrecord Popen. Earlier
+                    # native/launch fields may belong to already finalized clips.
+                    if state.get("pending") is reserved_pending:
+                        state.setdefault("unstarted_recording_reservations", []).append({
+                            "segment_number": len(state["segments"]) + 1,
+                            "pending": dict(reserved_pending),
+                            "stage": "prelaunch_focus_before_screenrecord_popen",
+                            "error": str(prelaunch_focus_error),
+                            "screenrecord_popen_attempted": False,
+                            "recorded_media": False,
+                            "qualification": "This reservation was not launched; no media or coverage is claimed for it. Earlier finalized segments remain separate."})
+                        state["pending"] = None
+                    raise
                 state["segment_launch_monotonic"] = time.monotonic()
                 state["segment_launch_utc"] = stamp()
-            child = subprocess.Popen([str(ADB), "-s", SERIAL, "shell", "screenrecord", "--time-limit", "170",
-                                      "--bit-rate", "4000000", remote], stdin=subprocess.DEVNULL,
+            child = subprocess.Popen(adb_command("shell", "screenrecord", "--time-limit", "170",
+                                      "--bit-rate", "4000000", remote), stdin=subprocess.DEVNULL,
                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=HIDDEN)
             time.sleep(0.6)
             # Only this worker may own the single native process; an existing one was rejected above.
@@ -536,8 +661,15 @@ def video_worker(label, session):
                  "segment_started_utc": state["segment_started_utc"]})
             while child.poll() is None and not stop.exists():
                 if BLUESTACKS is not None:
-                    foreground(recording=True)
-                    owners = owned_screenrecord_pids(remote)
+                    def probe_recording():
+                        foreground(recording=True)
+                        return owned_screenrecord_pids(remote)
+                    def suspend_probe(error):
+                        state["native_ready"] = False
+                        save_video_state(state)
+                        log({"phase": "video_health_probe_retry", "session": session,
+                             "error": error, "inputs_allowed_during_retry": False})
+                    owners = retry_read_only_probe(probe_recording, suspend_probe)
                     if owners != [native_pid]:
                         cap = observe_bluestacks_natural_cap(child, state) if not owners else None
                         if cap is None:
@@ -547,6 +679,7 @@ def video_worker(label, session):
                         log({"phase": "video_native_cap_completed", "session": session,
                              "file": state["pending"]["file"], **cap})
                         break
+                    state["native_ready"] = True
                     state["health_utc"] = stamp()
                     save_video_state(state)
                 time.sleep(0.4)
@@ -606,7 +739,7 @@ def video_start(label):
     OUT.mkdir(parents=True, exist_ok=True)
     statepath = video_state_path()
     if statepath.exists():
-        state = json.loads(statepath.read_text(encoding="utf-8"))
+        state = read_receipt(statepath)
         if BLUESTACKS is not None:
             validate_bluestacks_state(state)
         archive_video_state(state)
@@ -623,16 +756,17 @@ def video_start(label):
                    ["--device", DEVICE] if DEVICE is not None else
                    ["--avd", AVD] if AVD is not None else ["--index", str(INDEX)])
     capture_args = ["--allow-store-capture"] if ALLOW_STORE_CAPTURE else []
+    server_args = ["--adb-server-port", str(ADB_SERVER_PORT)] if ADB_SERVER_PORT is not None else []
     with logfile.open("ab") as handle:
         child = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "--serial", SERIAL,
-                                  "--adb", str(ADB), *target_args, *capture_args,
+                                  "--adb", str(ADB), *target_args, *capture_args, *server_args,
                                   "_video_worker", "--label", label, "--note", session],
                                  stdin=subprocess.DEVNULL, stdout=handle, stderr=handle,
                                  creationflags=HIDDEN | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0))
     deadline = time.monotonic() + 30
     while time.monotonic() < deadline:
         if statepath.exists():
-            state = json.loads(statepath.read_text(encoding="utf-8"))
+            state = read_receipt(statepath)
             if state.get("session") == session:
                 if state.get("status") == "recording" and state.get("native_ready") is True:
                     print(json.dumps({"session": session, "host_pid": child.pid, "state": str(statepath),
@@ -652,7 +786,7 @@ def video_start(label):
 
 def video_stop():
     statepath = video_state_path()
-    state = json.loads(statepath.read_text(encoding="utf-8"))
+    state = read_receipt(statepath)
     if BLUESTACKS is not None:
         validate_bluestacks_state(state)
     if state.get("status") not in ("starting", "recording"):
@@ -661,7 +795,7 @@ def video_stop():
     (OUT / ("StopVideo_" + state["session"])).write_text(stamp(), encoding="utf-8")
     deadline = time.monotonic() + 30
     while time.monotonic() < deadline:
-        state = json.loads(statepath.read_text(encoding="utf-8"))
+        state = read_receipt(statepath)
         if state.get("status") not in ("starting", "recording"):
             print(json.dumps(state))
             return
@@ -693,19 +827,27 @@ def capture(label, action_id=None):
     safe = re.sub(r"[^A-Za-z0-9_-]", "_", public_value(label))[:65] or "capture"
     path = OUT / "Screens" / (unique() + "_" + safe + ".png")
     path.parent.mkdir(exist_ok=True)
-    raw = run("exec-out", "screencap", "-p", timeout=5 if BLUESTACKS else 35)
+    remote = None
+    if BLUESTACKS is not None:
+        remote = "/sdcard/Download/MV237_Capture_" + path.name
+        run("shell", "screencap", "-p", remote, timeout=5)
+        raw = raw_run("exec-out", "cat", remote, timeout=5)
+    else:
+        raw = run("exec-out", "screencap", "-p", timeout=35)
     if BLUESTACKS is not None:
         foreground(recording=True)  # Discard pixels if focus/epoch/hold changed during capture.
     if not raw.startswith(b"\x89PNG\r\n\x1a\n") or b"IEND" not in raw[-20:]:
         raise RuntimeError("Native screenshot was not a complete PNG")
     path.write_bytes(raw)
     log({"phase": "capture", "action_id": action_id, "label": label,
-         "file": str(path.relative_to(OUT)), "sha256": hashlib.sha256(raw).hexdigest()})
+         "file": str(path.relative_to(OUT)), "sha256": hashlib.sha256(raw).hexdigest(),
+         "capture_method": "shell_file_then_exec_out_cat" if remote else "exec_out_screencap",
+         "retained_remote": remote})
     return str(path)
 
 
 def main():
-    global SERIAL, INDEX, AVD, DEVICE, BLUESTACKS, ADB, OUT, SCREEN_SIZE, ALLOW_STORE_CAPTURE
+    global SERIAL, INDEX, AVD, DEVICE, BLUESTACKS, ADB, OUT, SCREEN_SIZE, ALLOW_STORE_CAPTURE, ADB_SERVER_PORT
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serial", required=True, help="explicit Android transport serial; no default/wildcard target")
     target = parser.add_mutually_exclusive_group(required=True)
@@ -718,14 +860,20 @@ def main():
     parser.add_argument("--host-creation-filetime", type=int)
     parser.add_argument("--boot-id")
     parser.add_argument("--adb", type=Path, help="ADB executable; AVD/device default is E:/AndroidDev/Sdk/platform-tools/adb.exe")
+    parser.add_argument("--adb-server-port",type=int,help="explicit dedicated local server port for BlueStacks only")
     parser.add_argument("--allow-store-capture", action="store_true",
                         help="emulator capture/video only: permit three known Play Store activities; never store input")
-    parser.add_argument("action", choices=["launch", "capture", "tap", "swipe", "key", "note", "video-start", "video-stop", "video-recover", "_video_worker"])
+    parser.add_argument("action", choices=["launch", "capture", "tap", "swipe", "draganddrop", "mouse-swipe", "touch-swipe", "host-swipe", "key", "note", "video-start", "video-stop", "video-recover", "_video_worker"])
     parser.add_argument("values", nargs="*", type=int)
     parser.add_argument("--label", default="observation")
     parser.add_argument("--note", default="")
     parser.add_argument("--wait", type=float, default=2.0)
+    parser.add_argument("--before-snapshot-path", type=Path)
+    parser.add_argument("--before-snapshot-sha256")
     args = parser.parse_args()
+    if args.adb_server_port is not None and (not args.bluestacks or not 1 <= args.adb_server_port <= 65535):
+        parser.error("Explicit ADB server port requires BlueStacks and a port from1 through65535")
+    ADB_SERVER_PORT = args.adb_server_port
     if args.bluestacks:
         if (args.host_pid is None or args.host_image is None or args.host_creation_filetime is None
                 or args.boot_id is None or args.adb is None):
@@ -789,21 +937,31 @@ def main():
         foreground()
         if BLUESTACKS is not None:
             require_bluestacks_recording()
-    counts = {"launch": (0,), "tap": (2,), "swipe": (4, 5), "key": (1,)}
+    counts = {"launch": (0,), "tap": (2,), "swipe": (4, 5), "draganddrop": (4, 5), "mouse-swipe": (4, 5), "touch-swipe": (5,), "host-swipe": (5,), "key": (1,)}
     if len(args.values) not in counts[args.action]:
         parser.error("wrong number of coordinates/key values")
-    if args.action in ("tap", "swipe"):
+    if args.action in ("tap", "swipe", "draganddrop", "mouse-swipe", "touch-swipe", "host-swipe"):
         SCREEN_SIZE = display_size()
         coords = args.values[:2] if args.action == "tap" else args.values[:4]
         if any(v < 0 for v in coords) or any(coords[i] >= SCREEN_SIZE[i % 2] for i in range(len(coords))):
             parser.error("coordinates must fit the verified " + str(SCREEN_SIZE) + " Android display")
-    if args.action == "swipe" and len(args.values) == 5 and not 50 <= args.values[4] <= 3000:
-        parser.error("swipe duration must be 50..3000ms")
+    if args.action in ("swipe", "draganddrop", "mouse-swipe", "touch-swipe", "host-swipe") and len(args.values) == 5 and not 50 <= args.values[4] <= 3000:
+        parser.error("gesture duration must be 50..3000ms")
     if args.action == "key" and args.values[0] not in (4, 66):
         parser.error("only BACK (4) and ENTER (66) are allowed")
-    before = capture(args.label + "_before", aid) if args.action != "launch" else None
+    before_snapshot = None
+    if args.before_snapshot_path is not None or args.before_snapshot_sha256 is not None:
+        if (BLUESTACKS is None or args.action not in ("tap", "swipe")
+                or args.before_snapshot_path is None or args.before_snapshot_sha256 is None):
+            raise RuntimeError("Before snapshot requires an exact BlueStacks tap/swipe and both source fields")
+        from native_before_snapshot import reviewed_before
+        before_snapshot = reviewed_before(OUT, BLUESTACKS.record(), ADB_SERVER_PORT,
+                                          args.before_snapshot_path, args.before_snapshot_sha256)
+    before = (before_snapshot["file"] if before_snapshot else
+              capture(args.label + "_before", aid) if args.action != "launch" else None)
     log({"action_id": aid, "phase": "before", "action": args.action, "values": args.values,
-         "label": args.label, "note": args.note, "before": before, "display_size": SCREEN_SIZE})
+         "label": args.label, "note": args.note, "before": before, "display_size": SCREEN_SIZE,
+         "reviewed_before_snapshot": before_snapshot})
     if BLUESTACKS is not None and args.action == "launch":
         log({"action_id": aid, "phase": "startup_recording_gap",
              "reason": "Game-only capture cannot start before verified game focus; launch/startup is not recorded by this action."})
@@ -817,9 +975,15 @@ def main():
             output = run("shell", "am", "start", "-n", ACTIVITY).decode("utf-8", "replace")
         elif args.action == "key":
             output = dispatch_bluestacks_input("shell", "input", "keyevent", args.values[0], observation_wait=args.wait).decode("utf-8", "replace")
+        elif args.action == "mouse-swipe":
+            output = dispatch_bluestacks_input("shell", "input", "mouse", "swipe", *args.values, observation_wait=args.wait).decode("utf-8", "replace")
+        elif args.action == "touch-swipe":
+            output = virtual_touch_swipe(args.values, args.wait).decode("utf-8", "replace")
+        elif args.action == "host-swipe":
+            output = host_mouse_swipe(args.values, args.wait).decode("utf-8", "replace")
         else:
             output = dispatch_bluestacks_input("shell", "input", args.action, *args.values, observation_wait=args.wait).decode("utf-8", "replace")
-        dispatch_status = "adb_completed"
+        dispatch_status = "host_posted" if args.action == "host-swipe" else "adb_completed"
         log({"action_id": aid, "phase": "dispatch_result", "action": args.action,
              "dispatch_status": dispatch_status, "adb_exit_code": 0, "adb_output": output[:1000]})
         time.sleep(args.wait)

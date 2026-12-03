@@ -10,10 +10,13 @@ import tempfile
 import unittest
 import uuid
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
 from hotr_backend.api import create_app
+from hotr_backend.messaging import STAGING_QA_TEAM_ID
 from hotr_backend.service import ServiceError
 
 CONFIG = Path(__file__).resolve().parents[1] / 'config'
@@ -202,6 +205,40 @@ class RecordsTests(unittest.TestCase):
         self.assertEqual([r['rank'] for r in self.ok(self.get('/v1/leaderboards/team', 3))['entries']], [1, 2])
         self.ok(self.post('/v1/teams/' + team + '/leave', {'commandId': ident()}, 3))
         self.assertEqual(self.get('/v1/leaderboards/team', 3).status_code, 409)
+
+    def test_staging_qa_team_is_excluded_before_rank_and_self_lookup(self):
+        self.ranking_fixture()
+        for player in range(4):
+            self.ok(self.post('/v1/region', {'commandId': ident(), 'regionCode': 'RU'}, player))
+        hidden_uuid = SimpleNamespace(uuid4=lambda: SimpleNamespace(hex=STAGING_QA_TEAM_ID))
+        with patch('hotr_backend.messaging.uuid', hidden_uuid):
+            hidden = self.team()
+        lookalike = self.team(2, (3,))
+        before = self.financial_state()
+
+        for scope in ('global', 'regional'):
+            page = self.ok(self.get('/v1/team-leaderboards/' + scope + '?limit=1'))
+            self.assertEqual([(row['teamId'], row['score'], row['rank']) for row in page['entries']],
+                             [(lookalike, 2, 1)])
+            self.assertEqual((page['hasMore'], page['nextOffset']), (False, 1))
+
+        with self.authority.database.transaction() as db:
+            db.execute('UPDATE social_teams SET name=? WHERE id=?', ('Renamed Valley', hidden))
+        for scope in ('global', 'regional'):
+            refresh = '/v1/team-leaderboards-refresh/' + scope + '?limit=1'
+            for player in (0, 1):
+                page = self.ok(self.get(refresh, player))
+                self.assertEqual([(row['teamId'], row['rank']) for row in page['entries']], [(lookalike, 1)])
+                self.assertEqual((page['hasTeam'], page['hasSelfEntry'], page['selfEntry']), (True, False, None))
+            page = self.ok(self.get(refresh, 3))
+            self.assertTrue(page['hasTeam'])
+            self.assertTrue(page['hasSelfEntry'])
+            self.assertEqual(page['selfEntry'], page['entries'][0])
+
+        member_standings = self.ok(self.get('/v1/leaderboards/team', 1))
+        self.assertEqual([row['playerId'] for row in member_standings['entries']],
+                         [player['playerId'] for player in self.players[:2]])
+        self.assertEqual(self.financial_state(), before)
 
     def test_08_block_filters_both_global_directions_and_scope_rank(self):
         self.ranking_fixture()

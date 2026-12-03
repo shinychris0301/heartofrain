@@ -8,6 +8,7 @@ namespace HeartOfTheRain.M46 {
         static readonly string[] CrystalDamagedKeys={"crystalBaseDamaged","crystalMiddleDamaged","crystalTopDamaged"};
         public readonly Dictionary<string,Vector2> goalTargets=new Dictionary<string,Vector2>();
         bool AdvancedBody(List<DrawSprite> list,Piece p,BoardStep step,float age,float time){
+            if(ReferenceObstacleBody(list,p,step,age,time))return true;
             if(p.family!="crystal"&&p.family!="emerald"&&p.family!="cabinet"&&p.family!="pod"&&p.family!="safe"&&p.family!="laser")return false;
             var hit=ActiveDamage(step,p.id,age);
             float t=hit==null?-1:age-hit.time;
@@ -23,7 +24,7 @@ namespace HeartOfTheRain.M46 {
                 return true;
             }
             if(p.family=="emerald"){
-                if(EmeraldColumns417&&!p.horizontal||EmeraldBars418&&p.horizontal||EmeraldMixed419||EmeraldVertical421||EmeraldPayload422||EmeraldSlate428)return EmeraldColumnBody417(list,p,hit,t,time);
+                if(ReferenceEmeraldVisual417||EmeraldColumns417&&!p.horizontal||EmeraldBars418&&p.horizontal||EmeraldMixed419||EmeraldVertical421||EmeraldPayload422||EmeraldSlate428)return EmeraldColumnBody417(list,p,hit,t,time);
                 float height=hit==null?p.hp:CrystalHeight(hit.beforeHP,t);
                 if(height<=.00001f)return true;
                 if(p.horizontal){
@@ -53,16 +54,19 @@ namespace HeartOfTheRain.M46 {
                 bool sealedSlate=p.color==6&&p.hp==7,steel39=p.color==7&&p.hp==4;
                 string verticalBody=steel39?"steelMiddle354":sealedSlate||p.color==3?"amethystMiddle":"emeraldMiddle";
                 string verticalCap=steel39?"steelTop354":sealedSlate||p.color==3?"amethystTop":"emeraldTop";
+                float verticalDirection=ReferenceChapterTwo&&p.reverse?-1:1;
                 if(height>1.05f){
-                    var emeraldBody=Draw(list,"body",verticalBody,time,p.x,p.y+(height-1)*.5f,10);
+                    var emeraldBody=Draw(list,"body",verticalBody,time,p.x,p.y+verticalDirection*(height-1)*.5f,10);
                     emeraldBody.sx=1.30f;emeraldBody.sy=Mathf.Max(1,height-.8f);emeraldBody.masked=true;
                     if(sealedSlate){emeraldBody.red=.76f;emeraldBody.green=1.28f;emeraldBody.blue=.43f;}
                     if(steel39){emeraldBody.red=.80f;emeraldBody.green=.84f;emeraldBody.blue=.90f;}
                 }
-                var topCap=Draw(list,"body",verticalCap,time,p.x,p.y+Mathf.Max(0,height-1),12);
+                var topCap=Draw(list,"body",verticalCap,time,p.x,p.y+verticalDirection*Mathf.Max(0,height-1),12);
+                if(verticalDirection<0)topCap.angle=180;
                 topCap.sx=1.30f;topCap.masked=true;
                 if(sealedSlate){topCap.red=.76f;topCap.green=1.28f;topCap.blue=.43f;}
                 if(steel39){topCap.red=.80f;topCap.green=.84f;topCap.blue=.90f;}
+                if(ReferenceChapterTwo){var socket=Draw(list,"body","emeraldSocket",time,p.x,p.y,13);socket.angle=verticalDirection<0?-90:90;socket.masked=true;}
                 return true;
             }
             if(p.family=="crystal"){
@@ -122,8 +126,8 @@ namespace HeartOfTheRain.M46 {
         static Vector2 FlightPoint(GoalCollection c,float t,Vector2 target){
             var origin=new Vector2(c.x+c.offsetX,c.y+c.offsetY);
             float duration=c.arrival-c.launch,side=target.x<origin.x?-1:1;
-            bool ghost=c.family=="ghost",spirit=c.family=="pod"||ghost;
-            float riseTime=ghost?.34f:.28f,riseHeight=ghost?1.05f:.7f;
+            bool ghost=c.family=="ghost",jewel=c.family=="lockergem",spirit=c.family=="pod"||ghost||jewel;
+            float riseTime=jewel?.19f:ghost?.34f:.28f,riseHeight=jewel?.68f:ghost?1.05f:.7f;
             if(spirit&&t<riseTime)return new Vector2(origin.x,origin.y+riseHeight*Ease(t/riseTime));
             float u=Ease(spirit?(t-riseTime)/(duration-riseTime):t/duration),v=1-u;
             if(spirit)origin.y+=riseHeight;
@@ -143,8 +147,15 @@ namespace HeartOfTheRain.M46 {
                 bool ghost=c.family=="ghost",spirit=c.family=="pod"||ghost;
                 float scale=ghost?(age<.34f?.75f+.38f*Ease(age/.34f):1.13f-.68f*Ease((age-.34f)/(duration-.34f))):
                     spirit?(age<.28f?.38f+.42f*Ease(age/.28f):.8f-.38f*Ease((age-.28f)/(duration-.28f))):
-                    .55f*(1+.28f*Mathf.Sin(Mathf.PI*u))*(1-.48f*Mathf.Pow(u,5));
-                var body=Draw(list,"body",ghost?"ghostSpirit325":spirit?"waterSpirit":CabinetColors431?"cabinetLight431":"rainlight",0,pos.x,pos.y,70,scale);
+                    (c.family=="sword"?SwordShelfScale:.55f)*(1+.28f*Mathf.Sin(Mathf.PI*u))*(1-.48f*Mathf.Pow(u,5));
+                string bodyKey = c.family == "sword" ? "sword_1" : c.family == "camera" || c.family == "syrupbottle" || c.family == "pumpkin" || c.family == "cistern" || c.family == "millcart" || c.family == "ironseal" ? c.family + "_1" : ghost ? "ghostSpirit325" :
+                    spirit ? "waterSpirit" : CabinetColors431 ? "cabinetLight431" : "rainlight";
+                if(c.family=="sculpture")bodyKey="sculpture_1";
+                else if(c.family=="lockergem"||c.family=="volt"||c.family=="launcher")bodyKey=c.family;
+                if(c.family=="lockergem")scale=age<.19f?.27f+.68f*Ease(age/.19f):.95f-.54f*Ease((age-.19f)/(duration-.19f));
+                if(c.family=="sculpture")scale=1-.55f*Ease(u);
+                if(c.family=="launcher")scale*=.65f;
+                var body=Draw(list,"body",bodyKey,0,pos.x,pos.y,70,scale);
                 if(CabinetColors431&&c.family=="rainlight"){var tint=CabinetTint431(c.color);body.red=tint.r;body.green=tint.g;body.blue=tint.b;}
                 body.uiOverlay=true;body.angle=10*Mathf.Sin(age*10)*Mathf.Sin(Mathf.PI*u);
                 for(int i=1;i<=3;i++){float past=age-.07f*i;if(past<0)continue;var pt=FlightPoint(c,past,target);var glint=Draw(list,"body","collectionGlint",0,pt.x,pt.y,69,.18f-.025f*i);glint.alpha=.7f-.13f*i;glint.uiOverlay=true;}

@@ -1,0 +1,126 @@
+{
+  "unity": "2022.3.62f3",
+  "level": 146,
+  "routes": [
+    {
+      "seed": 146023,
+      "turns": 10,
+      "movesLeft": 11,
+      "spawned": 684,
+      "insideRefills": 0,
+      "lowerBankRefills": 9,
+      "gapFalls": 1,
+      "vacantCellsObserved": 1,
+      "status": "Won",
+      "origin": "native route search",
+      "replayFailure": "",
+      "deliveries": [
+        {
+          "id": 30,
+          "turn": 4,
+          "x": 8,
+          "y": 0
+        },
+        {
+          "id": 29,
+          "turn": 7,
+          "x": 7,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "seed": 246042,
+      "turns": 12,
+      "movesLeft": 9,
+      "spawned": 653,
+      "insideRefills": 0,
+      "lowerBankRefills": 4,
+      "gapFalls": 2,
+      "vacantCellsObserved": 0,
+      "status": "Won",
+      "origin": "native route search",
+      "replayFailure": "",
+      "deliveries": [
+        {
+          "id": 29,
+          "turn": 8,
+          "x": 8,
+          "y": 0
+        },
+        {
+          "id": 30,
+          "turn": 8,
+          "x": 8,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "seed": 346056,
+      "turns": 11,
+      "movesLeft": 10,
+      "spawned": 729,
+      "insideRefills": 0,
+      "lowerBankRefills": 2,
+      "gapFalls": 2,
+      "vacantCellsObserved": 1,
+      "status": "Won",
+      "origin": "native route search",
+      "replayFailure": "",
+      "deliveries": [
+        {
+          "id": 29,
+          "turn": 4,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": 30,
+          "turn": 4,
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ],
+  "playModeGapFrames": [
+    {
+      "scene": "Isolated",
+      "column": 0,
+      "family": "turtle",
+      "x": 0.0,
+      "y": 2.1977884769439697,
+      "age": 0.9666658639907837
+    },
+    {
+      "scene": "Route",
+      "column": 0,
+      "family": "gem",
+      "x": 0.0,
+      "y": 2.012531280517578,
+      "age": 4.081687927246094
+    },
+    {
+      "scene": "Isolated",
+      "column": 8,
+      "family": "turtle",
+      "x": 8.0,
+      "y": 2.1977884769439697,
+      "age": 0.9666658639907837
+    },
+    {
+      "scene": "Route",
+      "column": 8,
+      "family": "gem",
+      "x": 8.0,
+      "y": 2.1994645595550537,
+      "age": 4.7150115966796875
+    }
+  ],
+  "defaultRoutePlayMode": {
+    "moves": 10,
+    "movesLeft": 11,
+    "status": "Won"
+  }
+}

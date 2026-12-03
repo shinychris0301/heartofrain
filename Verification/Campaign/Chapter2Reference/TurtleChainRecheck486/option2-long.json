@@ -1,0 +1,184 @@
+{
+    "status": "RECHECK_NEEDS_ATTENTION",
+    "utc": "2026-12-01T21:13:56.3383172Z",
+    "mode": "verify",
+    "routes": [
+        {
+            "level": 138,
+            "seed": 138023,
+            "budget": 21,
+            "actions": 16,
+            "source": "Verification/Campaign/Chapter3/Replays/Level138.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 3
+        },
+        {
+            "level": 146,
+            "seed": 146023,
+            "budget": 21,
+            "actions": 7,
+            "source": "Verification/Campaign/Chapter3/Replays/Level146.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 4
+        }
+    ],
+    "solved": [
+        {
+            "level": 138,
+            "seed": 138023,
+            "budget": 21,
+            "oldActions": 16,
+            "newActions": 13,
+            "oldMovesLeft": 5,
+            "newMovesLeft": 8,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 138,\n    \"seed\": 138023,\n    \"budget\": 21,\n    \"moves\": 0,\n    \"simulations\": 21296,\n    \"depths\": 21,\n    \"policies\": 13,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"launcher\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"pumpkin\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"rainlight\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 8,\n    \"faults\": []\n}",
+            "route": {
+                "level": 138,
+                "seed": 138023,
+                "budget": 21,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "7d02b97772111a86",
+                        "after": "158fbcc6db36e089",
+                        "ax": 5,
+                        "ay": 8,
+                        "bx": 5,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "158fbcc6db36e089",
+                        "after": "e44e574aa0426971",
+                        "ax": 2,
+                        "ay": 8,
+                        "bx": 3,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "e44e574aa0426971",
+                        "after": "ad0a419c926bd60c",
+                        "ax": 2,
+                        "ay": 10,
+                        "bx": 3,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "ad0a419c926bd60c",
+                        "after": "0d923825c1e10de0",
+                        "ax": 2,
+                        "ay": 6,
+                        "bx": 3,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "0d923825c1e10de0",
+                        "after": "326d61e8be731db8",
+                        "ax": 2,
+                        "ay": 7,
+                        "bx": 3,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "326d61e8be731db8",
+                        "after": "5d7f93a540bff9e9",
+                        "ax": 3,
+                        "ay": 5,
+                        "bx": 3,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "5d7f93a540bff9e9",
+                        "after": "9239630bd3d334b3",
+                        "ax": 5,
+                        "ay": 9,
+                        "bx": 5,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "9239630bd3d334b3",
+                        "after": "2d309e852643c664",
+                        "ax": 2,
+                        "ay": 9,
+                        "bx": 2,
+                        "by": 10
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "2d309e852643c664",
+                        "after": "ce795a34717ce428",
+                        "ax": 4,
+                        "ay": 7,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "ce795a34717ce428",
+                        "after": "81ab1905e53a6c78",
+                        "ax": 6,
+                        "ay": 8,
+                        "bx": 6,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "81ab1905e53a6c78",
+                        "after": "89a5c7c6ff3be382",
+                        "ax": 2,
+                        "ay": 3,
+                        "bx": 3,
+                        "by": 3
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "89a5c7c6ff3be382",
+                        "after": "9ab3823697a0cae8",
+                        "ax": 3,
+                        "ay": 2,
+                        "bx": 3,
+                        "by": 3
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "9ab3823697a0cae8",
+                        "after": "0005eef254865b5f",
+                        "ax": 4,
+                        "ay": 5,
+                        "bx": 4,
+                        "by": 6
+                    }
+                ]
+            }
+        },
+        {
+            "level": 146,
+            "seed": 146023,
+            "budget": 21,
+            "oldActions": 7,
+            "newActions": 0,
+            "oldMovesLeft": 14,
+            "newMovesLeft": 0,
+            "status": "NO_ROUTE_FOUND",
+            "diagnostic": "{\n    \"level\": 146,\n    \"seed\": 146023,\n    \"budget\": 21,\n    \"moves\": 0,\n    \"simulations\": 30973,\n    \"depths\": 21,\n    \"policies\": 14,\n    \"bestRemaining\": 1,\n    \"milliseconds\": 0.0,\n    \"verified\": false,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"NO_VERIFIED_CLEAR_WITHIN_SEARCH\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"crate\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"emerald\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"floor\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 1\n        },\n        {\n            \"family\": \"syrupbottle\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Playing\",\n    \"bestMoves\": 12,\n    \"faults\": []\n}",
+            "route": {
+                "level": 0,
+                "seed": 0,
+                "budget": 0,
+                "expectedStatus": "",
+                "actions": []
+            }
+        }
+    ],
+    "errors": []
+}

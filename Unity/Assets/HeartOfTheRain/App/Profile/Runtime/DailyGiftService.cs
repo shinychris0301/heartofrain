@@ -53,13 +53,15 @@ namespace HeartOfTheRain.App.Profile {
 #endif
     public sealed class DailyGiftService {
         readonly ProfileService profile;readonly IDailyGiftAuthority authority;readonly GiftSchedule schedule;
+        readonly long firstEligibleDay;
         public bool IsDevelopment=>authority.IsDevelopment;
-        public DailyGiftService(ProfileService profile,IDailyGiftAuthority authority,GiftSchedule schedule){this.profile=profile;this.authority=authority;schedule.Validate();this.schedule=schedule.Copy();}
-        public GiftOffer Offer(){var p=profile.Read();return authority.Offer(p.playerId);}
+        public DailyGiftService(ProfileService profile,IDailyGiftAuthority authority,GiftSchedule schedule,long firstEligibleDay=0){this.profile=profile;this.authority=authority;schedule.Validate();this.schedule=schedule.Copy();this.firstEligibleDay=firstEligibleDay;}
+        public GiftOffer Offer()=>EligibleOffer(profile.Read().playerId);
+        GiftOffer EligibleOffer(string player){var offer=authority.Offer(player);return offer!=null&&offer.day>=firstEligibleDay?offer:null;}
         public RewardGrant Claim(){
             var snapshot=profile.Read();var request=snapshot.pendingGift;
             if(request==null){
-                var offer=authority.Offer(snapshot.playerId);if(offer==null)throw new InvalidOperationException("Daily Gift is unavailable");if(offer.claimed)return null;
+                var offer=EligibleOffer(snapshot.playerId);if(offer==null)throw new InvalidOperationException("Daily Gift is unavailable");if(offer.claimed)return null;
                 if(offer.day<=snapshot.lastGiftDay||offer.step!=snapshot.giftClaims%7||offer.schedule!=schedule.version||string.IsNullOrEmpty(offer.id)||offer.id.Length>256||offer.grant==null)throw new InvalidOperationException("Invalid daily offer");
                 offer.grant.Validate();var configured=schedule.days[offer.step];if(offer.grant.coins!=configured.coins||offer.grant.stars!=configured.stars||!offer.grant.starting.SequenceEqual(configured.starting)||!offer.grant.tools.SequenceEqual(configured.tools))throw new InvalidOperationException("Daily offer differs from configured reward");
                 string id=Guid.NewGuid().ToString("N");request=profile.Change(p=>{

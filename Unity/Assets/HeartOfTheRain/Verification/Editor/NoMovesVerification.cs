@@ -11,7 +11,7 @@ using HeartOfTheRain.App.Profile;
 using HeartOfTheRain.App.Advertising;
 namespace HeartOfTheRain.Verification {
     public static class NoMovesVerification {
-        [Serializable] public class Report {public string status,utc,scope="Native Unity model/profile transactions, disk fault/restart recovery and resource checks. Rendering, input and Android are separate.";public int checks,boards,restarts;public List<string> errors=new List<string>();}
+        [Serializable] public class Report {public string status,utc,scope="Native Unity model/profile transactions, disk fault/restart recovery and resource checks. Rendering, input and Android are separate.";public int checks,boards,restarts,reshuffledContinues;public List<string> errors=new List<string>();}
         static string Output=>Path.GetFullPath(Environment.GetEnvironmentVariable("HOTR_NO_MOVES_OUTPUT")??"../Verification/Evidence/NoMovesR2");
         public static void Run(){var r=new Report{utc=DateTime.UtcNow.ToString("o")};void Check(bool value,string label){r.checks++;if(!value&&r.errors.Count<80)r.errors.Add(label);}void Throws(Action call,string label){try{call();Check(false,label);}catch(Exception){Check(true,label);}}
             try{
@@ -39,8 +39,16 @@ namespace HeartOfTheRain.Verification {
                     string op=service.Prepare(id,quote.id);profiles.RecoverInterrupted();Check(profiles.Read().lives==5&&service.Read(id).state=="Started",label+" awaiting/pending recovery keeps life");
                     var receipt=service.Purchase(id,op);Check(receipt.outcome=="Applied"&&profiles.Read().coins==350,label+" atomic exact debit");
                     for(int repeat=0;repeat<3;repeat++)service.Purchase(id,op);Check(profiles.Read().coins==350&&service.Read(id).continuation.count==1,label+" duplicate receipt does not debit again");
+                    bool hadMove=board.LegalSwaps().Count>0||board.Pieces.Values.Any(q=>q.family=="power"&&!q.CameraBound);
                     board.ApplyContinue(op,receipt.movesAfter);board.ApplyContinue(op,receipt.movesAfter);Check(board.Moves==5&&board.Status=="Playing",label+" absolute move application");
-                    var after=board.Checkpoint();Check(after.random==checkpoint.random&&after.nextId==checkpoint.nextId&&after.quietMoves==checkpoint.quietMoves&&after.growthUsed==checkpoint.growthUsed&&JsonUtility.ToJson(new BoardSnapshot{pieces=after.board.pieces,goals=after.board.goals})==JsonUtility.ToJson(new BoardSnapshot{pieces=checkpoint.board.pieces,goals=checkpoint.board.goals}),label+" same pieces/goals/RNG");
+                    var after=board.Checkpoint();
+                    if(!hadMove){
+                        // A stuck exhausted board is reshuffled once: the same pieces and goals, only gem colors move.
+                        Func<BoardSnapshot,string> layout=s=>string.Join(";",s.pieces.OrderBy(q=>q.id).Select(q=>q.id+":"+q.x+","+q.y+":"+q.family+(q.family=="gem"?"":":"+q.color)));
+                        Check(board.LegalSwaps().Count>0&&after.nextId==checkpoint.nextId&&layout(after.board)==layout(checkpoint.board)&&
+                            JsonUtility.ToJson(after.board.goals)==JsonUtility.ToJson(checkpoint.board.goals),label+" stuck board reshuffled into a playable board");
+                        r.reshuffledContinues++;
+                    }else Check(after.random==checkpoint.random&&after.nextId==checkpoint.nextId&&after.quietMoves==checkpoint.quietMoves&&after.growthUsed==checkpoint.growthUsed&&JsonUtility.ToJson(new BoardSnapshot{pieces=after.board.pieces,goals=after.board.goals})==JsonUtility.ToJson(new BoardSnapshot{pieces=checkpoint.board.pieces,goals=checkpoint.board.goals}),label+" same pieces/goals/RNG");
                     Check(JsonUtility.ToJson(after)==receipt.afterCheckpoint,label+" receipt checkpoint matches live board");
                     service.Acknowledge(id,op);profiles.RecoverInterrupted();Check(profiles.Read().lives==5&&service.Read(id).state=="Started",label+" committed unused moves recover without a life");
                     var same=BoardModel.FromCheckpoint(level,after);var a=board.LegalSwaps().FirstOrDefault();if(a!=null){var next=board.Swap(a[0].x,a[0].y,a[1].x,a[1].y);var other=same.Swap(a[0].x,a[0].y,a[1].x,a[1].y);Check(JsonUtility.ToJson(next)==JsonUtility.ToJson(other),label+" next resolution and refill RNG identical");board.ApplyContinue(op,receipt.movesAfter);Check(board.Moves==same.Moves,label+" stale receipt cannot replenish later turns");}

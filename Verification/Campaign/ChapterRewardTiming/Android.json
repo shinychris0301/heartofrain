@@ -1,0 +1,57 @@
+{
+  "baseline366": {
+    "closedAfterSixSeconds": false,
+    "level": 52,
+    "coins": 4800,
+    "attempts": 53
+  },
+  "upgrade367": {
+    "alreadyPaidChestFinishedAutomatically": true,
+    "additionalCoins": 0,
+    "additionalAttempts": 0
+  },
+  "level50": {
+    "earlyStartTapSeconds": [
+      0.11,
+      0.563,
+      1.156,
+      1.844,
+      2.406
+    ],
+    "autoFinishSecondsAfterCreditObserved": 4.344,
+    "noNewAttemptsFromEarlyTaps": true,
+    "coinsBefore": 3750,
+    "coinsAfter": 4750,
+    "freshTapOpened51": true,
+    "level51Started": true,
+    "level": 50,
+    "seed": 2128411329,
+    "gestures": 18,
+    "optionalInterstitialSeen": true
+  },
+  "level100": {
+    "earlyStartTapSeconds": [
+      0.218,
+      0.703,
+      1.312,
+      1.968,
+      2.625
+    ],
+    "autoFinishSecondsAfterCreditObserved": 4.578,
+    "noNewAttemptsFromEarlyTaps": true,
+    "coinsBefore": 7250,
+    "coinsAfter": 8250,
+    "frontierAfterAutoFinish": true,
+    "level": 100,
+    "seed": 514485221,
+    "gestures": 12,
+    "optionalInterstitialSeen": true
+  },
+  "installed367": {
+    "versionCode": 367,
+    "apkSHA256": "e8e012cf08168cd6c451672d94408efe7097a928e2fe6104a46e74d53e347f20",
+    "android": "14",
+    "apiLevel": 34,
+    "device": "QA emulator"
+  }
+}

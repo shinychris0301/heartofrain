@@ -1,0 +1,1961 @@
+{
+    "unity": "2022.3.62f3",
+    "levels": [
+        {
+            "level": 74,
+            "openingFingerprint": "ea84920bb47f5352",
+            "openingImageSHA256": "37571ac11b6a4905c7ba58b32e62417a91d6e359c9594eaa1d6a1b718875276a",
+            "opening": "Level74.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 4,
+                    "visibleRenderers": 4
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 5,
+                    "visibleRenderers": 5
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 6,
+                    "visibleRenderers": 6
+                },
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 1,
+                    "visibleRenderers": 1
+                },
+                {
+                    "family": "syrupbottle",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                },
+                {
+                    "family": "cabinet",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_Closed.png",
+                    "actors": 10,
+                    "visibleRenderers": 10
+                },
+                {
+                    "family": "violet",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Bed.png",
+                    "actors": 30,
+                    "visibleRenderers": 1
+                },
+                {
+                    "family": "Connected floor region",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review407/Resources/HOTR_Floor407/ConnectedFloor407.shader",
+                    "actors": 0,
+                    "visibleRenderers": 0
+                }
+            ],
+            "goals": [
+                {
+                    "family": "syrupbottle",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle.png",
+                    "count": 2
+                },
+                {
+                    "family": "rainlight",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child.png",
+                    "count": 40
+                },
+                {
+                    "family": "violet",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Icon.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Icon.png",
+                    "count": 30
+                },
+                {
+                    "family": "floor",
+                    "hud": "Connected floor icon",
+                    "prelevel": "Connected floor icon",
+                    "count": 90
+                }
+            ],
+            "portraitGoalSlots": 4,
+            "landscapeGoalSlots": 4
+        },
+        {
+            "level": 75,
+            "openingFingerprint": "3395d116a787174f",
+            "openingImageSHA256": "4fa2c2e3162ee06eb4b573d757955527a541b7e7511df44f03486309d6ad75a1",
+            "opening": "Level75.png",
+            "prelevel": "PreLevel75.png",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 8,
+                    "visibleRenderers": 8
+                },
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 7,
+                    "visibleRenderers": 7
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 4,
+                    "visibleRenderers": 4
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 3,
+                    "visibleRenderers": 3
+                },
+                {
+                    "family": "emerald",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png",
+                    "actors": 6,
+                    "visibleRenderers": 6
+                },
+                {
+                    "family": "camera",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                },
+                {
+                    "family": "syrupbottle",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                },
+                {
+                    "family": "crate HP1",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+                    "actors": 19,
+                    "visibleRenderers": 19
+                },
+                {
+                    "family": "Connected floor region",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review407/Resources/HOTR_Floor407/ConnectedFloor407.shader",
+                    "actors": 0,
+                    "visibleRenderers": 0
+                }
+            ],
+            "goals": [
+                {
+                    "family": "emerald",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png",
+                    "count": 6
+                },
+                {
+                    "family": "camera",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera.png",
+                    "count": 2
+                },
+                {
+                    "family": "syrupbottle",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle.png",
+                    "count": 2
+                },
+                {
+                    "family": "crate",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+                    "count": 19
+                },
+                {
+                    "family": "floor",
+                    "hud": "Connected floor icon",
+                    "prelevel": "Connected floor icon",
+                    "count": 95
+                }
+            ],
+            "portraitGoalSlots": 5,
+            "landscapeGoalSlots": 5
+        },
+        {
+            "level": 76,
+            "openingFingerprint": "5d8e1cdabc9d3f1e",
+            "openingImageSHA256": "ec76e850c5d6ba023ddcf162a4c4f1e0a34c84c6df61acb20182b15240401f3f",
+            "opening": "Level76.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 5,
+                    "visibleRenderers": 5
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 4,
+                    "visibleRenderers": 4
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 7,
+                    "visibleRenderers": 7
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                },
+                {
+                    "family": "ghostbox",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/SpiritChest_Closed.png",
+                    "actors": 25,
+                    "visibleRenderers": 25
+                },
+                {
+                    "family": "pumpkin",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png",
+                    "actors": 41,
+                    "visibleRenderers": 41
+                },
+                {
+                    "family": "millcart",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                }
+            ],
+            "goals": [
+                {
+                    "family": "ghost",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/GhostSpirit.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/GhostSpirit.png",
+                    "count": 60
+                },
+                {
+                    "family": "pumpkin",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png",
+                    "count": 41
+                },
+                {
+                    "family": "millcart",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "count": 2
+                }
+            ],
+            "portraitGoalSlots": 3,
+            "landscapeGoalSlots": 3
+        },
+        {
+            "level": 77,
+            "openingFingerprint": "b8c7a243663855de",
+            "openingImageSHA256": "85cffc261910473e5134dbbd7fe2773e3db889ee815487b1c5ef476c23f4ccdf",
+            "opening": "Level77.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 8,
+                    "visibleRenderers": 8
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 8,
+                    "visibleRenderers": 8
+                },
+                {
+                    "family": "cabinet",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_Closed.png",
+                    "actors": 4,
+                    "visibleRenderers": 4
+                },
+                {
+                    "family": "egg",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "actors": 32,
+                    "visibleRenderers": 32
+                },
+                {
+                    "family": "Connected soil region",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/ConnectedSoil443.shader",
+                    "actors": 32,
+                    "visibleRenderers": 1
+                }
+            ],
+            "goals": [
+                {
+                    "family": "rainlight",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child.png",
+                    "count": 16
+                },
+                {
+                    "family": "egg",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "count": 32
+                },
+                {
+                    "family": "floor",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/Soil_Icon_R2.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/Soil_Icon_R2.png",
+                    "count": 32
+                }
+            ],
+            "portraitGoalSlots": 3,
+            "landscapeGoalSlots": 3
+        },
+        {
+            "level": 78,
+            "openingFingerprint": "a9300a5411a8ef37",
+            "openingImageSHA256": "ae92394433b7cdf9acd416ab94f6af3e0ec72be2808336173909f9ca90b92a58",
+            "opening": "Level78.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 8,
+                    "visibleRenderers": 8
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                },
+                {
+                    "family": "ghostbox",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/SpiritChest_Closed.png",
+                    "actors": 14,
+                    "visibleRenderers": 14
+                },
+                {
+                    "family": "violet",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Bed.png",
+                    "actors": 38,
+                    "visibleRenderers": 1
+                },
+                {
+                    "family": "emerald",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png",
+                    "actors": 3,
+                    "visibleRenderers": 3
+                },
+                {
+                    "family": "millcart",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "actors": 3,
+                    "visibleRenderers": 3
+                }
+            ],
+            "goals": [
+                {
+                    "family": "ghost",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/GhostSpirit.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/GhostSpirit.png",
+                    "count": 36
+                },
+                {
+                    "family": "emerald",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png",
+                    "count": 3
+                },
+                {
+                    "family": "millcart",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "count": 3
+                },
+                {
+                    "family": "violet",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Icon.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Icon.png",
+                    "count": 38
+                }
+            ],
+            "portraitGoalSlots": 4,
+            "landscapeGoalSlots": 4
+        },
+        {
+            "level": 79,
+            "openingFingerprint": "22109a220db77416",
+            "openingImageSHA256": "9a1446bae417c3ed2b0c9b8c4980d77845b519dec196f4324046831cb79392c4",
+            "opening": "Level79.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 6,
+                    "visibleRenderers": 6
+                },
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 5,
+                    "visibleRenderers": 5
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 4,
+                    "visibleRenderers": 4
+                },
+                {
+                    "family": "syrupbottle",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle.png",
+                    "actors": 1,
+                    "visibleRenderers": 1
+                },
+                {
+                    "family": "pumpkin",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png",
+                    "actors": 28,
+                    "visibleRenderers": 28
+                },
+                {
+                    "family": "crate HP4",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Crate_HP4.png",
+                    "actors": 30,
+                    "visibleRenderers": 30
+                },
+                {
+                    "family": "Connected floor region",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review407/Resources/HOTR_Floor407/ConnectedFloor407.shader",
+                    "actors": 0,
+                    "visibleRenderers": 0
+                }
+            ],
+            "goals": [
+                {
+                    "family": "pumpkin",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png",
+                    "count": 28
+                },
+                {
+                    "family": "crate",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+                    "count": 30
+                },
+                {
+                    "family": "floor",
+                    "hud": "Connected floor icon",
+                    "prelevel": "Connected floor icon",
+                    "count": 75
+                },
+                {
+                    "family": "syrupbottle",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle.png",
+                    "count": 1
+                }
+            ],
+            "portraitGoalSlots": 4,
+            "landscapeGoalSlots": 4
+        },
+        {
+            "level": 80,
+            "openingFingerprint": "bbcbb4aa464e43e3",
+            "openingImageSHA256": "3dc3b7f4d03be701c883cf4a93404be72ad3dd67e5830c39fc549f24a66a86c3",
+            "opening": "Level80.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 6,
+                    "visibleRenderers": 6
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                },
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                },
+                {
+                    "family": "camera",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera.png",
+                    "actors": 3,
+                    "visibleRenderers": 3
+                },
+                {
+                    "family": "syrupbottle",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle.png",
+                    "actors": 1,
+                    "visibleRenderers": 1
+                },
+                {
+                    "family": "cabinet",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_Closed.png",
+                    "actors": 6,
+                    "visibleRenderers": 6
+                },
+                {
+                    "family": "egg",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "actors": 36,
+                    "visibleRenderers": 36
+                },
+                {
+                    "family": "Connected floor region",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review407/Resources/HOTR_Floor407/ConnectedFloor407.shader",
+                    "actors": 0,
+                    "visibleRenderers": 0
+                }
+            ],
+            "goals": [
+                {
+                    "family": "camera",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera.png",
+                    "count": 3
+                },
+                {
+                    "family": "rainlight",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child.png",
+                    "count": 24
+                },
+                {
+                    "family": "egg",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "count": 36
+                },
+                {
+                    "family": "floor",
+                    "hud": "Connected floor icon",
+                    "prelevel": "Connected floor icon",
+                    "count": 86
+                },
+                {
+                    "family": "syrupbottle",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle.png",
+                    "count": 1
+                }
+            ],
+            "portraitGoalSlots": 5,
+            "landscapeGoalSlots": 5
+        },
+        {
+            "level": 81,
+            "openingFingerprint": "13445b3bfe3b24bc",
+            "openingImageSHA256": "0ce0b2cfb70ef80b1b867390755678de0b5444b67693ae9e378b36bad1df5586",
+            "opening": "Level81.png",
+            "prelevel": "PreLevel81.png",
+            "introduction": "Introduction81.png",
+            "board": [
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 9,
+                    "visibleRenderers": 9
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 12,
+                    "visibleRenderers": 12
+                },
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 11,
+                    "visibleRenderers": 11
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 4,
+                    "visibleRenderers": 4
+                },
+                {
+                    "family": "ironseal",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "actors": 45,
+                    "visibleRenderers": 45
+                }
+            ],
+            "goals": [
+                {
+                    "family": "ironseal",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "count": 45
+                }
+            ],
+            "portraitGoalSlots": 1,
+            "landscapeGoalSlots": 1
+        },
+        {
+            "level": 82,
+            "openingFingerprint": "36c17d386acf4efe",
+            "openingImageSHA256": "cb5a91195442319b96ce7888e301e71a013e768743d15a5d4a0703c1d109f653",
+            "opening": "Level82.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 7,
+                    "visibleRenderers": 7
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 6,
+                    "visibleRenderers": 6
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 4,
+                    "visibleRenderers": 4
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 7,
+                    "visibleRenderers": 7
+                },
+                {
+                    "family": "crate HP2",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP2.png",
+                    "actors": 26,
+                    "visibleRenderers": 26
+                },
+                {
+                    "family": "ironseal",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "actors": 40,
+                    "visibleRenderers": 40
+                }
+            ],
+            "goals": [
+                {
+                    "family": "crate",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+                    "count": 26
+                },
+                {
+                    "family": "ironseal",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "count": 40
+                }
+            ],
+            "portraitGoalSlots": 2,
+            "landscapeGoalSlots": 2
+        },
+        {
+            "level": 83,
+            "openingFingerprint": "55ef7ff052a71a24",
+            "openingImageSHA256": "1ab54680e14a8fd76ce444fd781348e56ab26eb0f86348b711be011432fdf5da",
+            "opening": "Level83.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 8,
+                    "visibleRenderers": 8
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 4,
+                    "visibleRenderers": 4
+                },
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 3,
+                    "visibleRenderers": 3
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 5,
+                    "visibleRenderers": 5
+                },
+                {
+                    "family": "ironseal",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "actors": 40,
+                    "visibleRenderers": 40
+                },
+                {
+                    "family": "cabinet",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_Closed.png",
+                    "actors": 4,
+                    "visibleRenderers": 4
+                }
+            ],
+            "goals": [
+                {
+                    "family": "ironseal",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "count": 40
+                },
+                {
+                    "family": "rainlight",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child.png",
+                    "count": 16
+                }
+            ],
+            "portraitGoalSlots": 2,
+            "landscapeGoalSlots": 2
+        },
+        {
+            "level": 84,
+            "openingFingerprint": "a8048f11ff510a2c",
+            "openingImageSHA256": "e3256790fe1d24f2fdd6d8809023e3e3c1f3da70710ab4c0884119ad2771e387",
+            "opening": "Level84.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 10,
+                    "visibleRenderers": 10
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 9,
+                    "visibleRenderers": 9
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 7,
+                    "visibleRenderers": 7
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 4,
+                    "visibleRenderers": 4
+                },
+                {
+                    "family": "ironseal",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "actors": 36,
+                    "visibleRenderers": 36
+                },
+                {
+                    "family": "pumpkin",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png",
+                    "actors": 20,
+                    "visibleRenderers": 20
+                }
+            ],
+            "goals": [
+                {
+                    "family": "ironseal",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "count": 36
+                },
+                {
+                    "family": "pumpkin",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png",
+                    "count": 20
+                }
+            ],
+            "portraitGoalSlots": 2,
+            "landscapeGoalSlots": 2
+        },
+        {
+            "level": 85,
+            "openingFingerprint": "3e1321ce0ee98b5c",
+            "openingImageSHA256": "5e7aa7f7add41052d2d9c564d4860db35fd1d02110bc427e8e496ba524dec993",
+            "opening": "Level85.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 5,
+                    "visibleRenderers": 5
+                },
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 6,
+                    "visibleRenderers": 6
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 1,
+                    "visibleRenderers": 1
+                },
+                {
+                    "family": "ironseal",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "actors": 38,
+                    "visibleRenderers": 38
+                },
+                {
+                    "family": "camera",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                },
+                {
+                    "family": "egg",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "actors": 33,
+                    "visibleRenderers": 33
+                },
+                {
+                    "family": "Connected floor region",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review407/Resources/HOTR_Floor407/ConnectedFloor407.shader",
+                    "actors": 8,
+                    "visibleRenderers": 1
+                }
+            ],
+            "goals": [
+                {
+                    "family": "ironseal",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "count": 38
+                },
+                {
+                    "family": "camera",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera.png",
+                    "count": 2
+                },
+                {
+                    "family": "egg",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "count": 33
+                },
+                {
+                    "family": "floor",
+                    "hud": "Connected floor icon",
+                    "prelevel": "Connected floor icon",
+                    "count": 83
+                }
+            ],
+            "portraitGoalSlots": 4,
+            "landscapeGoalSlots": 4
+        },
+        {
+            "level": 86,
+            "openingFingerprint": "bc791c3a107fecc5",
+            "openingImageSHA256": "6692ce26b1699565b815ed2fb331fd75cc6431beb3f69ab11b73eec04a0c4e27",
+            "opening": "Level86.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 5,
+                    "visibleRenderers": 5
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 3,
+                    "visibleRenderers": 3
+                },
+                {
+                    "family": "pumpkin",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png",
+                    "actors": 24,
+                    "visibleRenderers": 24
+                },
+                {
+                    "family": "cabinet",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_Closed.png",
+                    "actors": 6,
+                    "visibleRenderers": 6
+                },
+                {
+                    "family": "violet",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Bed.png",
+                    "actors": 32,
+                    "visibleRenderers": 1
+                }
+            ],
+            "goals": [
+                {
+                    "family": "pumpkin",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png",
+                    "count": 24
+                },
+                {
+                    "family": "rainlight",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child.png",
+                    "count": 24
+                },
+                {
+                    "family": "violet",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Icon.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Icon.png",
+                    "count": 32
+                }
+            ],
+            "portraitGoalSlots": 3,
+            "landscapeGoalSlots": 3
+        },
+        {
+            "level": 87,
+            "openingFingerprint": "0459ef2320abb2a7",
+            "openingImageSHA256": "d26eab1cc341b87a987a5a3022f7024fd85d21acbd97b20c63f79cb8e19c4d06",
+            "opening": "Level87.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 3,
+                    "visibleRenderers": 3
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 7,
+                    "visibleRenderers": 7
+                },
+                {
+                    "family": "ghostbox",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/SpiritChest_Closed.png",
+                    "actors": 14,
+                    "visibleRenderers": 14
+                },
+                {
+                    "family": "egg",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "actors": 62,
+                    "visibleRenderers": 62
+                },
+                {
+                    "family": "Connected floor region",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review407/Resources/HOTR_Floor407/ConnectedFloor407.shader",
+                    "actors": 4,
+                    "visibleRenderers": 1
+                }
+            ],
+            "goals": [
+                {
+                    "family": "ghost",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/GhostSpirit.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/GhostSpirit.png",
+                    "count": 40
+                },
+                {
+                    "family": "egg",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "count": 62
+                },
+                {
+                    "family": "floor",
+                    "hud": "Connected floor icon",
+                    "prelevel": "Connected floor icon",
+                    "count": 82
+                }
+            ],
+            "portraitGoalSlots": 3,
+            "landscapeGoalSlots": 3
+        },
+        {
+            "level": 88,
+            "openingFingerprint": "d6b1ec406ef7194f",
+            "openingImageSHA256": "0fb76ee2c66a66aa751fbb7f6683a68a5c7cbdb1a451a553197ce685ea8913a4",
+            "opening": "Level88.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 6,
+                    "visibleRenderers": 6
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 3,
+                    "visibleRenderers": 3
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 5,
+                    "visibleRenderers": 5
+                },
+                {
+                    "family": "crate HP2",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP2.png",
+                    "actors": 40,
+                    "visibleRenderers": 40
+                },
+                {
+                    "family": "crate HP1",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+                    "actors": 16,
+                    "visibleRenderers": 16
+                },
+                {
+                    "family": "emerald",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png",
+                    "actors": 3,
+                    "visibleRenderers": 3
+                },
+                {
+                    "family": "millcart",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "actors": 1,
+                    "visibleRenderers": 1
+                }
+            ],
+            "goals": [
+                {
+                    "family": "crate",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+                    "count": 56
+                },
+                {
+                    "family": "emerald",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png",
+                    "count": 3
+                },
+                {
+                    "family": "millcart",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "count": 1
+                }
+            ],
+            "portraitGoalSlots": 3,
+            "landscapeGoalSlots": 3
+        },
+        {
+            "level": 89,
+            "openingFingerprint": "87d24a577003804a",
+            "openingImageSHA256": "64ecd005ae23c999b8284c911c609c4a5ff7bdfb6b52deb49ac90341480b4906",
+            "opening": "Level89.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "ironseal",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "actors": 30,
+                    "visibleRenderers": 30
+                },
+                {
+                    "family": "violet",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Bed.png",
+                    "actors": 53,
+                    "visibleRenderers": 1
+                },
+                {
+                    "family": "power 21",
+                    "artwork": "Assets/HeartOfTheRain/M48/Resources/M48Textures/d12ae954dcc25f4c8479f650080d7efe.png",
+                    "actors": 1,
+                    "visibleRenderers": 1
+                },
+                {
+                    "family": "Connected soil region",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/ConnectedSoil443.shader",
+                    "actors": 30,
+                    "visibleRenderers": 1
+                }
+            ],
+            "goals": [
+                {
+                    "family": "ironseal",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "count": 30
+                },
+                {
+                    "family": "violet",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Icon.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Icon.png",
+                    "count": 53
+                },
+                {
+                    "family": "floor",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/Soil_Icon_R2.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/Soil_Icon_R2.png",
+                    "count": 30
+                }
+            ],
+            "portraitGoalSlots": 3,
+            "landscapeGoalSlots": 3
+        },
+        {
+            "level": 90,
+            "openingFingerprint": "0ac48da049a90c81",
+            "openingImageSHA256": "5066f2e3c65d7de00a0048c3f7e1d9e6c6cf6e9cb9fde24c5e693975ab592c00",
+            "opening": "Level90.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 9,
+                    "visibleRenderers": 9
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 7,
+                    "visibleRenderers": 7
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 7,
+                    "visibleRenderers": 7
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 12,
+                    "visibleRenderers": 12
+                },
+                {
+                    "family": "emerald",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png",
+                    "actors": 4,
+                    "visibleRenderers": 4
+                },
+                {
+                    "family": "laser",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review442/Resources/HOTR_Guardian442/Guardian_HP3.png",
+                    "actors": 3,
+                    "visibleRenderers": 3
+                },
+                {
+                    "family": "ironseal",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "actors": 21,
+                    "visibleRenderers": 21
+                },
+                {
+                    "family": "millcart",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "actors": 1,
+                    "visibleRenderers": 1
+                },
+                {
+                    "family": "Connected soil region",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/ConnectedSoil443.shader",
+                    "actors": 36,
+                    "visibleRenderers": 1
+                }
+            ],
+            "goals": [
+                {
+                    "family": "emerald",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png",
+                    "count": 4
+                },
+                {
+                    "family": "laser",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review442/Resources/HOTR_Guardian442/Guardian_HP3.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review442/Resources/HOTR_Guardian442/Guardian_HP3.png",
+                    "count": 3
+                },
+                {
+                    "family": "ironseal",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "count": 21
+                },
+                {
+                    "family": "millcart",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "count": 1
+                },
+                {
+                    "family": "floor",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/Soil_Icon_R2.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/Soil_Icon_R2.png",
+                    "count": 36
+                }
+            ],
+            "portraitGoalSlots": 5,
+            "landscapeGoalSlots": 5
+        },
+        {
+            "level": 91,
+            "openingFingerprint": "feef62c44fdcdd42",
+            "openingImageSHA256": "2cfc578d5fcb13448e68ee41b94e714da7f262db62ebdf4c5027d343ab37be23",
+            "opening": "Level91.png",
+            "prelevel": "PreLevel91.png",
+            "introduction": "Introduction91.png",
+            "board": [
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 13,
+                    "visibleRenderers": 13
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 13,
+                    "visibleRenderers": 13
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 14,
+                    "visibleRenderers": 14
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 16,
+                    "visibleRenderers": 16
+                },
+                {
+                    "family": "swordrack",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SwordRack_Closed.png",
+                    "actors": 4,
+                    "visibleRenderers": 4
+                }
+            ],
+            "goals": [
+                {
+                    "family": "sword",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Sword.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Sword.png",
+                    "count": 40
+                }
+            ],
+            "portraitGoalSlots": 1,
+            "landscapeGoalSlots": 1
+        },
+        {
+            "level": 92,
+            "openingFingerprint": "6c997d57505e685d",
+            "openingImageSHA256": "de799cdb9d4fca7041def5fca5c3a4d6b4caa8200770623c8c1d54e703dd6a98",
+            "opening": "Level92.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 3,
+                    "visibleRenderers": 3
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 5,
+                    "visibleRenderers": 5
+                },
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 5,
+                    "visibleRenderers": 5
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                },
+                {
+                    "family": "egg",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "actors": 35,
+                    "visibleRenderers": 35
+                },
+                {
+                    "family": "swordrack",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SwordRack_Closed.png",
+                    "actors": 8,
+                    "visibleRenderers": 8
+                }
+            ],
+            "goals": [
+                {
+                    "family": "egg",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "count": 35
+                },
+                {
+                    "family": "sword",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Sword.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Sword.png",
+                    "count": 80
+                }
+            ],
+            "portraitGoalSlots": 2,
+            "landscapeGoalSlots": 2
+        },
+        {
+            "level": 93,
+            "openingFingerprint": "5b3833734801c4a4",
+            "openingImageSHA256": "2eaa862f7d5cf84e05189ab6812572fa490009aac4ae9c468bf04850bae53104",
+            "opening": "Level93.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 7,
+                    "visibleRenderers": 7
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 9,
+                    "visibleRenderers": 9
+                },
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 10,
+                    "visibleRenderers": 10
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 6,
+                    "visibleRenderers": 6
+                },
+                {
+                    "family": "swordrack",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SwordRack_Closed.png",
+                    "actors": 8,
+                    "visibleRenderers": 8
+                },
+                {
+                    "family": "Connected soil region",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/ConnectedSoil443.shader",
+                    "actors": 48,
+                    "visibleRenderers": 1
+                }
+            ],
+            "goals": [
+                {
+                    "family": "sword",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Sword.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Sword.png",
+                    "count": 80
+                },
+                {
+                    "family": "floor",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/Soil_Icon_R2.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/Soil_Icon_R2.png",
+                    "count": 48
+                }
+            ],
+            "portraitGoalSlots": 2,
+            "landscapeGoalSlots": 2
+        },
+        {
+            "level": 94,
+            "openingFingerprint": "480daceb9c4e92e5",
+            "openingImageSHA256": "3ffe3a30a90a2db94530a531800e5f9d98253abcb784f5973327359d11275c48",
+            "opening": "Level94.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 11,
+                    "visibleRenderers": 11
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 7,
+                    "visibleRenderers": 7
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 6,
+                    "visibleRenderers": 6
+                },
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 5,
+                    "visibleRenderers": 5
+                },
+                {
+                    "family": "swordrack",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SwordRack_Closed.png",
+                    "actors": 6,
+                    "visibleRenderers": 6
+                },
+                {
+                    "family": "cabinet",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_Closed.png",
+                    "actors": 8,
+                    "visibleRenderers": 8
+                },
+                {
+                    "family": "millcart",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                }
+            ],
+            "goals": [
+                {
+                    "family": "sword",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Sword.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Sword.png",
+                    "count": 60
+                },
+                {
+                    "family": "rainlight",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child.png",
+                    "count": 32
+                },
+                {
+                    "family": "millcart",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "count": 2
+                }
+            ],
+            "portraitGoalSlots": 3,
+            "landscapeGoalSlots": 3
+        },
+        {
+            "level": 95,
+            "openingFingerprint": "da8a9df469108c18",
+            "openingImageSHA256": "a775ba34e0cc719fe7a4741b6c1ecfb060fb2f54c66fb2ae61d9ee72d5855ea3",
+            "opening": "Level95.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 8,
+                    "visibleRenderers": 8
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 8,
+                    "visibleRenderers": 8
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 4,
+                    "visibleRenderers": 4
+                },
+                {
+                    "family": "referencevault",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review416/Resources/HOTR_Safe416/Safe.png",
+                    "actors": 1,
+                    "visibleRenderers": 3
+                },
+                {
+                    "family": "crate HP1",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+                    "actors": 12,
+                    "visibleRenderers": 12
+                },
+                {
+                    "family": "swordrack",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SwordRack_Closed.png",
+                    "actors": 5,
+                    "visibleRenderers": 5
+                },
+                {
+                    "family": "Connected floor region",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review407/Resources/HOTR_Floor407/ConnectedFloor407.shader",
+                    "actors": 1,
+                    "visibleRenderers": 1
+                }
+            ],
+            "goals": [
+                {
+                    "family": "coin",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review280/Resources/HOTR_Level10/Coin.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review280/Resources/HOTR_Level10/Coin.png",
+                    "count": 25
+                },
+                {
+                    "family": "crate",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+                    "count": 12
+                },
+                {
+                    "family": "sword",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Sword.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Sword.png",
+                    "count": 50
+                },
+                {
+                    "family": "floor",
+                    "hud": "Connected floor icon",
+                    "prelevel": "Connected floor icon",
+                    "count": 78
+                }
+            ],
+            "portraitGoalSlots": 4,
+            "landscapeGoalSlots": 4
+        },
+        {
+            "level": 96,
+            "openingFingerprint": "a61249a7c30cc60d",
+            "openingImageSHA256": "67618979db292e228aad15b399345713e60060835bb37939acbea385dc2cedbb",
+            "opening": "Level96.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 9,
+                    "visibleRenderers": 9
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 5,
+                    "visibleRenderers": 5
+                },
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 1,
+                    "visibleRenderers": 1
+                },
+                {
+                    "family": "ghostbox",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/SpiritChest_Closed.png",
+                    "actors": 15,
+                    "visibleRenderers": 15
+                },
+                {
+                    "family": "ironseal",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "actors": 25,
+                    "visibleRenderers": 25
+                },
+                {
+                    "family": "pumpkin",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png",
+                    "actors": 32,
+                    "visibleRenderers": 32
+                }
+            ],
+            "goals": [
+                {
+                    "family": "ghost",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/GhostSpirit.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/GhostSpirit.png",
+                    "count": 50
+                },
+                {
+                    "family": "ironseal",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "count": 25
+                },
+                {
+                    "family": "pumpkin",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png",
+                    "count": 32
+                }
+            ],
+            "portraitGoalSlots": 3,
+            "landscapeGoalSlots": 3
+        },
+        {
+            "level": 97,
+            "openingFingerprint": "bde9fb6d892d9c74",
+            "openingImageSHA256": "ae7cd4504472fa004af2af13505ee0346046c37aec55ca11e392f405a469b707",
+            "opening": "Level97.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 4,
+                    "visibleRenderers": 4
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 6,
+                    "visibleRenderers": 6
+                },
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 3,
+                    "visibleRenderers": 3
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                },
+                {
+                    "family": "emerald",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png",
+                    "actors": 9,
+                    "visibleRenderers": 9
+                },
+                {
+                    "family": "violet",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Bed.png",
+                    "actors": 35,
+                    "visibleRenderers": 1
+                },
+                {
+                    "family": "Connected soil region",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/ConnectedSoil443.shader",
+                    "actors": 65,
+                    "visibleRenderers": 1
+                }
+            ],
+            "goals": [
+                {
+                    "family": "emerald",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png",
+                    "count": 9
+                },
+                {
+                    "family": "violet",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Icon.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Icon.png",
+                    "count": 35
+                },
+                {
+                    "family": "floor",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/Soil_Icon_R2.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/Soil_Icon_R2.png",
+                    "count": 65
+                }
+            ],
+            "portraitGoalSlots": 3,
+            "landscapeGoalSlots": 3
+        },
+        {
+            "level": 98,
+            "openingFingerprint": "142b51b8e7358a38",
+            "openingImageSHA256": "b4eb8cdc8d9cc2053f3d37597fc0b7f0b4d4b1831f72cfaad0b530f77fb986a2",
+            "opening": "Level98.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 3,
+                    "visibleRenderers": 3
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 2,
+                    "visibleRenderers": 2
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 3,
+                    "visibleRenderers": 3
+                },
+                {
+                    "family": "crate HP4",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Crate_HP4.png",
+                    "actors": 15,
+                    "visibleRenderers": 15
+                },
+                {
+                    "family": "ironseal",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "actors": 12,
+                    "visibleRenderers": 12
+                },
+                {
+                    "family": "egg",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "actors": 51,
+                    "visibleRenderers": 51
+                },
+                {
+                    "family": "millcart",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "actors": 1,
+                    "visibleRenderers": 1
+                }
+            ],
+            "goals": [
+                {
+                    "family": "crate",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+                    "count": 15
+                },
+                {
+                    "family": "ironseal",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                    "count": 12
+                },
+                {
+                    "family": "egg",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                    "count": 101
+                },
+                {
+                    "family": "millcart",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                    "count": 1
+                }
+            ],
+            "portraitGoalSlots": 4,
+            "landscapeGoalSlots": 4
+        },
+        {
+            "level": 99,
+            "openingFingerprint": "fdd0642a20b374f7",
+            "openingImageSHA256": "27553eff0ce8fb8b8e08d79a1c248b1be6c81f5612cc16998ff0f996afcc13d5",
+            "opening": "Level99.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 6,
+                    "visibleRenderers": 6
+                },
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 9,
+                    "visibleRenderers": 9
+                },
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 6,
+                    "visibleRenderers": 6
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 7,
+                    "visibleRenderers": 7
+                },
+                {
+                    "family": "swordrack",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SwordRack_Closed.png",
+                    "actors": 12,
+                    "visibleRenderers": 12
+                },
+                {
+                    "family": "Connected floor region",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review407/Resources/HOTR_Floor407/ConnectedFloor407.shader",
+                    "actors": 4,
+                    "visibleRenderers": 1
+                }
+            ],
+            "goals": [
+                {
+                    "family": "sword",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Sword.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Sword.png",
+                    "count": 120
+                },
+                {
+                    "family": "floor",
+                    "hud": "Connected floor icon",
+                    "prelevel": "Connected floor icon",
+                    "count": 76
+                }
+            ],
+            "portraitGoalSlots": 2,
+            "landscapeGoalSlots": 2
+        },
+        {
+            "level": 100,
+            "openingFingerprint": "78127229af37c26e",
+            "openingImageSHA256": "7690e4944c9c2a781f8bcdc34fcad4560ed5962514c4468643dcb766a826369c",
+            "opening": "Level100.png",
+            "prelevel": "",
+            "introduction": "",
+            "board": [
+                {
+                    "family": "WaterDrop",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                    "actors": 14,
+                    "visibleRenderers": 14
+                },
+                {
+                    "family": "Leaf",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                    "actors": 12,
+                    "visibleRenderers": 12
+                },
+                {
+                    "family": "Heart",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                    "actors": 12,
+                    "visibleRenderers": 12
+                },
+                {
+                    "family": "Sun",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                    "actors": 11,
+                    "visibleRenderers": 11
+                },
+                {
+                    "family": "camera",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera.png",
+                    "actors": 4,
+                    "visibleRenderers": 4
+                },
+                {
+                    "family": "swordrack",
+                    "artwork": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SwordRack_Closed.png",
+                    "actors": 5,
+                    "visibleRenderers": 5
+                },
+                {
+                    "family": "laser",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review442/Resources/HOTR_Guardian442/Guardian_HP3.png",
+                    "actors": 1,
+                    "visibleRenderers": 1
+                },
+                {
+                    "family": "Connected soil region",
+                    "artwork": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/ConnectedSoil443.shader",
+                    "actors": 16,
+                    "visibleRenderers": 1
+                }
+            ],
+            "goals": [
+                {
+                    "family": "camera",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera.png",
+                    "count": 4
+                },
+                {
+                    "family": "sword",
+                    "hud": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Sword.png",
+                    "prelevel": "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Sword.png",
+                    "count": 50
+                },
+                {
+                    "family": "laser",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review442/Resources/HOTR_Guardian442/Guardian_HP3.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review442/Resources/HOTR_Guardian442/Guardian_HP3.png",
+                    "count": 1
+                },
+                {
+                    "family": "floor",
+                    "hud": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/Soil_Icon_R2.png",
+                    "prelevel": "Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/Soil_Icon_R2.png",
+                    "count": 16
+                }
+            ],
+            "portraitGoalSlots": 4,
+            "landscapeGoalSlots": 4
+        }
+    ]
+}

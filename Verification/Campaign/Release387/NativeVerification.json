@@ -1,0 +1,265 @@
+﻿{
+    "status":  "PASS",
+    "version":  "0.9.198",
+    "versionCode":  387,
+    "checkedUTC":  "2026-11-30T20:36:44.2057346Z",
+    "unity":  "2022.3.62f3",
+    "suitesPassed":  35,
+    "generalChecksPassed":  536,
+    "levelOpeningsValidated":  150,
+    "objectiveSpriteBindingsValidated":  431,
+    "localBackendTestsPassed":  545,
+    "backendEvidence":  ".runtime/BackendReleaseAudit/FinalSummary.json",
+    "rerunCorrections":  [
+                             "Import validation derives the chapter code from each level index in the current campaign.",
+                             "Rain Cup frontier checks use the active 150-level local catalog.",
+                             "The chapter finale fixture presses Continue in the reward chest and checks the durable acknowledgement."
+                         ],
+    "suites":  [
+                   {
+                       "suite":  "AdConfiguration",
+                       "method":  "HeartOfTheRain.Verification.AdvertisingConfiguration107Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/AdConfiguration"
+                   },
+                   {
+                       "suite":  "AppPlay",
+                       "method":  "HeartOfTheRain.Verification.NativePlaySmoke.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/CoreExit/AppPlay"
+                   },
+                   {
+                       "suite":  "BoosterOffer",
+                       "method":  "HeartOfTheRain.Verification.BoosterPurchaseModalPlayVerification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/BoosterOffer"
+                   },
+                   {
+                       "suite":  "CampaignEvents",
+                       "method":  "HeartOfTheRain.Verification.CampaignEventVerification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/CampaignEvents"
+                   },
+                   {
+                       "suite":  "CelebrationPlayback",
+                       "method":  "HeartOfTheRain.Verification.M68PlaybackSmoke.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/CelebrationPlayback"
+                   },
+                   {
+                       "suite":  "ChapterComplete",
+                       "method":  "HeartOfTheRain.Verification.CampaignFrontier284Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Rechecks/ChapterComplete"
+                   },
+                   {
+                       "suite":  "ChapterFinalePortrait",
+                       "method":  "HeartOfTheRain.Verification.ChapterFinalePortraitPlayVerification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Rechecks/ChapterFinalePortrait"
+                   },
+                   {
+                       "suite":  "CombinedAdCheckout",
+                       "method":  "HeartOfTheRain.App.Advertising.Editor.AdvertisingCombined126Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/CombinedAdCheckout"
+                   },
+                   {
+                       "suite":  "DailyGift",
+                       "method":  "HeartOfTheRain.Verification.DailyGiftR1Review.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/DailyGift"
+                   },
+                   {
+                       "suite":  "DirectPurchase",
+                       "method":  "HeartOfTheRain.App.RuStore.Editor.DirectPurchase132Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/DirectPurchase"
+                   },
+                   {
+                       "suite":  "General",
+                       "method":  "HeartOfTheRain.Verification.NativeVerification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Rechecks/General"
+                   },
+                   {
+                       "suite":  "Interstitial",
+                       "method":  "HeartOfTheRain.Verification.Interstitial129Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/Interstitial"
+                   },
+                   {
+                       "suite":  "JourneyGallery",
+                       "method":  "HeartOfTheRain.Verification.JourneyGalleryVerification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/CoreExit/JourneyGallery"
+                   },
+                   {
+                       "suite":  "Leaderboard",
+                       "method":  "HeartOfTheRain.Verification.LeaderboardRefresh115Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/Leaderboard"
+                   },
+                   {
+                       "suite":  "Navigation",
+                       "method":  "HeartOfTheRain.Verification.Navigation108Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/Navigation"
+                   },
+                   {
+                       "suite":  "NoMovesTransactions",
+                       "method":  "HeartOfTheRain.Verification.NoMovesVerification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/NoMovesTransactions"
+                   },
+                   {
+                       "suite":  "ObjectiveArtwork",
+                       "method":  "HeartOfTheRain.Verification.PreLevelGoalArt318Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/ObjectiveArtwork"
+                   },
+                   {
+                       "suite":  "PrizeWheelPlay",
+                       "method":  "HeartOfTheRain.Verification.PrizeWheelPlayVerification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/PrizeWheelPlay"
+                   },
+                   {
+                       "suite":  "PrizeWheelWallet",
+                       "method":  "HeartOfTheRain.Verification.PrizeWheelVerification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/PrizeWheelWallet"
+                   },
+                   {
+                       "suite":  "ProfileTransactions",
+                       "method":  "HeartOfTheRain.Verification.ProfileTransactionVerification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/CoreExit/ProfileTransactions"
+                   },
+                   {
+                       "suite":  "RainCup",
+                       "method":  "HeartOfTheRain.Verification.RainCupR1Review.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/RainCup"
+                   },
+                   {
+                       "suite":  "RankingsParity",
+                       "method":  "HeartOfTheRain.Verification.LeaderboardParity118Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/RankingsParity"
+                   },
+                   {
+                       "suite":  "RewardedContinuePlay",
+                       "method":  "HeartOfTheRain.Verification.NoMovesPlayReview.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/CoreExit/RewardedContinuePlay"
+                   },
+                   {
+                       "suite":  "RewardedLifecycle",
+                       "method":  "HeartOfTheRain.Verification.RewardedAdsFlow85Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/RewardedLifecycle"
+                   },
+                   {
+                       "suite":  "RewardedLocal",
+                       "method":  "HeartOfTheRain.Verification.LocalRewarded143Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/RewardedLocal"
+                   },
+                   {
+                       "suite":  "RussianLocale",
+                       "method":  "HeartOfTheRain.Verification.RussianLocale80Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/RussianLocale"
+                   },
+                   {
+                       "suite":  "SavedDefinitions",
+                       "method":  "HeartOfTheRain.Verification.VersionedLevel117Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/SavedDefinitions"
+                   },
+                   {
+                       "suite":  "ShopOpen",
+                       "method":  "HeartOfTheRain.App.RuStore.Editor.DirectPurchase132Verification.RunShopOpen",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/ShopOpen"
+                   },
+                   {
+                       "suite":  "ShopVideoUI",
+                       "method":  "HeartOfTheRain.Verification.RewardedAdsUi85Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/ShopVideoUI"
+                   },
+                   {
+                       "suite":  "TeamsChatHelp",
+                       "method":  "HeartOfTheRain.Verification.TeamsChatHelp110Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/TeamsChatHelp"
+                   },
+                   {
+                       "suite":  "TeamsInvites",
+                       "method":  "HeartOfTheRain.Verification.TeamsInvites112FunctionalVerification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/TeamsInvites"
+                   },
+                   {
+                       "suite":  "TeamsParity",
+                       "method":  "HeartOfTheRain.Verification.TeamsParity118Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/TeamsParity"
+                   },
+                   {
+                       "suite":  "ToolWallet",
+                       "method":  "HeartOfTheRain.Verification.ToolPurchase142Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/ToolWallet"
+                   },
+                   {
+                       "suite":  "Tutorial",
+                       "method":  "HeartOfTheRain.Verification.TutorialGesture88Verification.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/Tutorial"
+                   },
+                   {
+                       "suite":  "Wellworks",
+                       "method":  "HeartOfTheRain.Verification.WellworksR1Review.Run",
+                       "exitCode":  0,
+                       "timedOut":  false,
+                       "evidence":  ".runtime/TransitionReview/Broad/Wellworks"
+                   }
+               ]
+}

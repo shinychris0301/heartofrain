@@ -1,0 +1,180 @@
+{
+  "status": "PASS",
+  "package": "com.heartoftherain.game",
+  "versionCode": 393,
+  "version": "0.9.204",
+  "apkSha256": "868cb13a371a9e6ccbd70e7541d105ccf7720a75cfff3f7796a24928ab51050f",
+  "stagedInputs": "Build-enxko8od",
+  "stagedManifestSha256": "de8228dae9e7049fb482d92e9ad3a639bd58a4dd6e2a904d1be6bff526649f52",
+  "checkedSourceHashes": {
+    "HeartOfTheRain/App/DailyGiftDesign/DailyGiftChestGraphic.cs": "8ee0ebab20438df69ebdd3716e5ce932def8f2f2d71f7a5a54fef277d61b994f",
+    "HeartOfTheRain/App/DailyGiftDesign/DailyGiftLaunchView.cs": "cb275e56e085ce8587c18f029aec126cd2b82c5caa45ab59e3b20b63f46f6f60",
+    "HeartOfTheRain/App/Launch/Runtime/LaunchPage.cs": "1e3cfadc5df5734407cb6f074b941294f837d8df6c8e943e86ee83022d2f6f62",
+    "HeartOfTheRain/App/Profile/Runtime/DailyGiftPage.cs": "1ce3dc555453ff7877fbef671ab52603424a37a3dc13eb92e324d7758422ad67",
+    "HeartOfTheRain/App/Home/Runtime/HomeLayoutEngine.cs": "0d851d6ee9daa7487eb381d44b02982c3fa3a24599453ab7e64197ab681953e9",
+    "HeartOfTheRain/App/Home/Runtime/HomeEventMotion.cs": "7e2ae34191426abe10a5eaae3b2d2244699fd9ef5f3b047d8deaa81a9d5a791e",
+    "HeartOfTheRain/App/Home/Runtime/HomeEventBodyLayer.cs": "2ce8e1e34fd1339cbaaad9f7a8714344cb2271f57e5b9ff137658a92327dc27e",
+    "HeartOfTheRain/App/Home/HomePageAssets.asset": "2b81386f859260d0c0cbba35e09571ffcb11aa64b4c219a13d8cfc8e5fa6cc6b",
+    "HeartOfTheRain/App/Home/Resources/HOTR_HomeEventBody.shader": "7b328ce27d995e5d9641e71945fa348030f83a5612eb12ee95ee053dac9f2452",
+    "HeartOfTheRain/App/Profile/Resources/HOTR_DailyGift/LaunchChest.png": "389267286ac9d7595b0805004749a873b4a8c9537a661a4cd9f1e0595667b4a3",
+    "HeartOfTheRain/App/Home/Art/PrizeWheelHomeIllustration.png": "03d9d873bce8c6bae3da8897edbb66238562d25e991cbad9ed9601fae035cfdd",
+    "HeartOfTheRain/App/Home/Art/R3_Medallion.png": "a401100227ae60aaf966d8888f9d27b19e3dd233aaebde02919aa4f8e6159c27",
+    "HeartOfTheRain/App/Home/Art/R3_Gift.png": "72b1a05d2cf881a6f1b68c3019a619a82421abc917c268f4eab8b780472a11b2",
+    "HeartOfTheRain/App/Home/Art/R3_Cup.png": "6362942362987a4e10ef4078b968c1b818c008194a1076e1d7d07e94f972f515",
+    "HeartOfTheRain/App/Home/Art/R3_Wellworks.png": "d718eec3b1f070a7a5d4c0c57236e8ea24e839e090091b0a64a4b24d1cec217d",
+    "HeartOfTheRain/App/Home/Art/R3_Teams.png": "779b4ff25ee4f84ff65e04af1514af9b08b81fcdd80081dd94f31a55b15259ff",
+    "HeartOfTheRain/App/Home/Art/R3_Ribbon.png": "2f06129c5f47de7f3bcc5b88206b5c7fe790987ac623e45b8df63fb77be23845",
+    "HeartOfTheRain/App/Home/Art/R3_Header.png": "5c71488a4acfc0fa0c9109a84ba29dcd4434c8ce7ff1e1246379462a38530f76",
+    "HeartOfTheRain/App/Home/Art/Rewarded_Video_Icon.png": "b3ddda9dde48d85447f9f802c0ec2fd19e98bb712ec488162f264e8e4fb368a1"
+  },
+  "il2cppMetadataEntry": "assets/bin/Data/Managed/Metadata/global-metadata.dat",
+  "il2cppRuntimeSymbols": [
+    "DailyGiftChestGraphic",
+    "DailyGiftLaunchView",
+    "PrepareStartupOffer",
+    "HomeLayoutEngine",
+    "HomeEventMotion",
+    "HomeEventBodyLayer",
+    "AccentPoint",
+    "ConfigureActionFeedback"
+  ],
+  "il2cppRuntimeLiterals": [
+    "HOTR_DailyGift/LaunchChest",
+    "PrizeWheelHomeIllustration",
+    "Event icon accents",
+    "Home Wheel spin"
+  ],
+  "dailyGiftChestAtlas": {
+    "guid": "6a9c62a4d76e46928d646c0f0459daa1",
+    "entry": "assets/bin/Data/6a9c62a4d76e46928d646c0f0459daa1",
+    "packagedSha256": "e5ccfe01de88c86b96b2a7017731af33118c2757fb3f16c8ebafd9e522631314",
+    "width": 1536,
+    "height": 1280,
+    "imageBytes": 1966080,
+    "textureFormat": 48,
+    "mipCount": 1,
+    "columns": 6,
+    "rows": 5,
+    "frames": 30
+  },
+  "homeEventSpriteBindings": {
+    "guid": "e03fbdc53112593da2607e0f399c185d",
+    "entry": "assets/bin/Data/e03fbdc53112593da2607e0f399c185d",
+    "packagedSha256": "6d3f1faee9a316215ef1078876c8939c084dce94b3682b264a65137e214a2281",
+    "bindings": {
+      "PrizeWheelHomeIllustration": {
+        "guid": "fa76df63d42641ce81dd2f1ada3d2c34",
+        "entry": "assets/bin/Data/fa76df63d42641ce81dd2f1ada3d2c34",
+        "packagedSha256": "15e9f5cc5754978819346a7baa1cfe5d410f9c6d481bd658e9c223d60394794f",
+        "width": 1254,
+        "height": 1254,
+        "imageBytes": 6290064,
+        "textureFormat": 4,
+        "mipCount": 1,
+        "fileId": 38,
+        "spritePathId": 2
+      },
+      "PrizeWheelMedallion": {
+        "guid": "79ff79f7bc6e5427add529ad5ff1b857",
+        "entry": "assets/bin/Data/79ff79f7bc6e5427add529ad5ff1b857",
+        "packagedSha256": "288e7301dfd0c9bb7e9d838bc2cb6527de2af40dbe0450b53f87100ecf447eb3",
+        "width": 273,
+        "height": 270,
+        "imageBytes": 294840,
+        "textureFormat": 4,
+        "mipCount": 1,
+        "fileId": 39,
+        "spritePathId": 2
+      },
+      "R3_Gift": {
+        "guid": "ded28efa783351938330231d17c67e51",
+        "entry": "assets/bin/Data/ded28efa783351938330231d17c67e51",
+        "packagedSha256": "5bf48abc2dc36eaa635276d91d0ce77c8e852e4acfde0802497211ac03da807e",
+        "width": 299,
+        "height": 303,
+        "imageBytes": 362388,
+        "textureFormat": 4,
+        "mipCount": 1,
+        "fileId": 25,
+        "spritePathId": 2
+      },
+      "R3_Cup": {
+        "guid": "df6d26773da65cb0ac77943ccd7c3fc4",
+        "entry": "assets/bin/Data/df6d26773da65cb0ac77943ccd7c3fc4",
+        "packagedSha256": "bb45a0ba31ee7b3c62249dbb71c1ec6b9c376bd83d808caef55ee0e662012ffb",
+        "width": 323,
+        "height": 277,
+        "imageBytes": 357884,
+        "textureFormat": 4,
+        "mipCount": 1,
+        "fileId": 24,
+        "spritePathId": 2
+      },
+      "R3_Wellworks": {
+        "guid": "0c6a35207feb595881440231e34ab3a6",
+        "entry": "assets/bin/Data/0c6a35207feb595881440231e34ab3a6",
+        "packagedSha256": "a38592f2847ba446cfab084311968735aa2dd8f23439e9738746b72b6e5d0bf2",
+        "width": 349,
+        "height": 290,
+        "imageBytes": 404840,
+        "textureFormat": 4,
+        "mipCount": 1,
+        "fileId": 23,
+        "spritePathId": 2
+      },
+      "R3_Teams": {
+        "guid": "84c5976880bb5482977e86c907964e34",
+        "entry": "assets/bin/Data/84c5976880bb5482977e86c907964e34",
+        "packagedSha256": "dd8d14669a900838a4df9f8f78ae19a5b39368fe3c4d2249c8b2b30821563f73",
+        "width": 311,
+        "height": 275,
+        "imageBytes": 342100,
+        "textureFormat": 4,
+        "mipCount": 1,
+        "fileId": 22,
+        "spritePathId": 2
+      },
+      "R3_Ribbon": {
+        "guid": "b1975d0fca1859d4a452f7ee3263c43a",
+        "entry": "assets/bin/Data/b1975d0fca1859d4a452f7ee3263c43a",
+        "packagedSha256": "44ddc47d2fdc5d0155476aae3ec4ee2702b6e9ee471013af5e41d89995775880",
+        "width": 536,
+        "height": 165,
+        "imageBytes": 90048,
+        "textureFormat": 48,
+        "mipCount": 1,
+        "fileId": 17,
+        "spritePathId": 2
+      },
+      "R3_Header": {
+        "guid": "92fb38ac9c375735a0d7cc7825a4da7f",
+        "entry": "assets/bin/Data/92fb38ac9c375735a0d7cc7825a4da7f",
+        "packagedSha256": "7b1dbd73a80b00ce70dbe9b624fd75cec4538c8f018657212f7ce3e176ad3b1f",
+        "width": 528,
+        "height": 147,
+        "imageBytes": 78144,
+        "textureFormat": 48,
+        "mipCount": 1,
+        "fileId": 16,
+        "spritePathId": 2
+      },
+      "Rewarded_Video_Icon": {
+        "guid": "e474efae9e4b4a11aa7c2ee68453addd",
+        "entry": "assets/bin/Data/e474efae9e4b4a11aa7c2ee68453addd",
+        "packagedSha256": "1027dbb686215ae05053e0f530e9b07b577c0b0daea57f0613f6bc040b02d20f",
+        "width": 512,
+        "height": 512,
+        "imageBytes": 1048576,
+        "textureFormat": 4,
+        "mipCount": 1,
+        "fileId": 37,
+        "spritePathId": 2
+      }
+    }
+  },
+  "wheelShader": {
+    "guid": "bee8d0d232c4459a907a4ef867dc1b10",
+    "entry": "assets/bin/Data/bee8d0d232c4459a907a4ef867dc1b10",
+    "packagedSha256": "40495e1be691c139b355a6a7e5d96bd995e7dea0393f8b64f1c43ef542f8c5f9"
+  }
+}

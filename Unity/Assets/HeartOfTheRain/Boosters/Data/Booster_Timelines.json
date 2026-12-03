@@ -33,7 +33,7 @@
   "visualChanges": [
     "front-layer impact flashes",
     "expanding contact rings",
-    "wider layered directional wakes",
+    "directional wakes",
     "stronger anticipation and recoil",
     "larger Atlas orbit and brighter star trails"
   ],
@@ -76,10 +76,10 @@
       "contactFormula": "0.64 + (rows - 1 - y) * 0.065",
       "direction": "top to bottom",
       "fx": [
-        "teal-white blade wake",
-        "three fading tool echoes",
-        "sequential contacts",
-        "stars and debris"
+        "Rocket wake directed down the column",
+        "compact star glints at each contact",
+        "Rocket sparks after each contact",
+        "contact rings and debris"
       ]
     },
     {
@@ -92,9 +92,10 @@
       "direction": "left to right",
       "fx": [
         "compression anticipation",
-        "blue-gold wake",
-        "sequential contacts",
-        "stars and debris"
+        "Rocket wake directed across the row",
+        "compact star glints at each contact",
+        "Rocket sparks after each contact",
+        "contact rings and debris"
       ]
     },
     {

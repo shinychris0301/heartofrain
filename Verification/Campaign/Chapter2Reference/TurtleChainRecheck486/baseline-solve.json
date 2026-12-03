@@ -1,0 +1,4616 @@
+{
+    "status": "RECHECK_DONE",
+    "utc": "2026-12-01T21:19:29.1452728Z",
+    "mode": "verify",
+    "routes": [
+        {
+            "level": 59,
+            "seed": 67723,
+            "budget": 22,
+            "actions": 20,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 9
+        },
+        {
+            "level": 59,
+            "seed": 67723,
+            "budget": 22,
+            "actions": 20,
+            "source": "Verification/Campaign/Chapter2Draft/Level059DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 9
+        },
+        {
+            "level": 59,
+            "seed": 167742,
+            "budget": 22,
+            "actions": 7,
+            "source": "Verification/Campaign/Chapter2Draft/Level059DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 2
+        },
+        {
+            "level": 59,
+            "seed": 267756,
+            "budget": 22,
+            "actions": 7,
+            "source": "Verification/Campaign/Chapter2Draft/Level059DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 1
+        },
+        {
+            "level": 60,
+            "seed": 67820,
+            "budget": 23,
+            "actions": 21,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 2
+        },
+        {
+            "level": 60,
+            "seed": 67820,
+            "budget": 23,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter2Draft/Level060DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 5
+        },
+        {
+            "level": 60,
+            "seed": 167839,
+            "budget": 23,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter2Draft/Level060DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 5
+        },
+        {
+            "level": 60,
+            "seed": 267853,
+            "budget": 23,
+            "actions": 8,
+            "source": "Verification/Campaign/Chapter2Draft/Level060DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 5
+        },
+        {
+            "level": 64,
+            "seed": 68208,
+            "budget": 18,
+            "actions": 8,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 1
+        },
+        {
+            "level": 64,
+            "seed": 68208,
+            "budget": 18,
+            "actions": 6,
+            "source": "Verification/Campaign/Chapter2Draft/Level064DeviceReview/Native/CurrentReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 64,
+            "seed": 168227,
+            "budget": 18,
+            "actions": 6,
+            "source": "Verification/Campaign/Chapter2Draft/Level064DeviceReview/Native/CurrentReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 64,
+            "seed": 268241,
+            "budget": 18,
+            "actions": 6,
+            "source": "Verification/Campaign/Chapter2Draft/Level064DeviceReview/Native/CurrentReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 67,
+            "seed": 68499,
+            "budget": 24,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 3
+        },
+        {
+            "level": 67,
+            "seed": 68499,
+            "budget": 24,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter2Draft/Level067DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 3
+        },
+        {
+            "level": 67,
+            "seed": 168518,
+            "budget": 24,
+            "actions": 8,
+            "source": "Verification/Campaign/Chapter2Draft/Level067DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 5
+        },
+        {
+            "level": 67,
+            "seed": 268532,
+            "budget": 24,
+            "actions": 8,
+            "source": "Verification/Campaign/Chapter2Draft/Level067DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 2
+        },
+        {
+            "level": 76,
+            "seed": 85821,
+            "budget": 23,
+            "actions": 12,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 76,
+            "seed": 85821,
+            "budget": 23,
+            "actions": 12,
+            "source": "Verification/Campaign/Chapter2Reference/LateModelReview/Replays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 76,
+            "seed": 85821,
+            "budget": 23,
+            "actions": 12,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 76,
+            "seed": 185840,
+            "budget": 23,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 76,
+            "seed": 285854,
+            "budget": 23,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 78,
+            "seed": 88079,
+            "budget": 17,
+            "actions": 6,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 78,
+            "seed": 88079,
+            "budget": 17,
+            "actions": 6,
+            "source": "Verification/Campaign/Chapter2Reference/LateModelReview/Replays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 78,
+            "seed": 88079,
+            "budget": 17,
+            "actions": 6,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 78,
+            "seed": 188098,
+            "budget": 17,
+            "actions": 8,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 78,
+            "seed": 288112,
+            "budget": 17,
+            "actions": 9,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 88,
+            "seed": 88257,
+            "budget": 17,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 88,
+            "seed": 88257,
+            "budget": 17,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter2Reference/LateModelReview/Replays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 88,
+            "seed": 88257,
+            "budget": 17,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 88,
+            "seed": 188276,
+            "budget": 17,
+            "actions": 8,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 88,
+            "seed": 288290,
+            "budget": 17,
+            "actions": 9,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 90,
+            "seed": 90257,
+            "budget": 21,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 4
+        },
+        {
+            "level": 90,
+            "seed": 90257,
+            "budget": 21,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter2Reference/LateModelReview/Replays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 4
+        },
+        {
+            "level": 90,
+            "seed": 90257,
+            "budget": 21,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 4
+        },
+        {
+            "level": 90,
+            "seed": 190276,
+            "budget": 21,
+            "actions": 8,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 2
+        },
+        {
+            "level": 90,
+            "seed": 290290,
+            "budget": 21,
+            "actions": 6,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 2
+        },
+        {
+            "level": 94,
+            "seed": 94257,
+            "budget": 26,
+            "actions": 12,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 94,
+            "seed": 94257,
+            "budget": 26,
+            "actions": 12,
+            "source": "Verification/Campaign/Chapter2Reference/LateModelReview/Replays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 94,
+            "seed": 94257,
+            "budget": 26,
+            "actions": 12,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 94,
+            "seed": 194276,
+            "budget": 26,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 94,
+            "seed": 294290,
+            "budget": 26,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 98,
+            "seed": 98257,
+            "budget": 23,
+            "actions": 23,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 98,
+            "seed": 98257,
+            "budget": 23,
+            "actions": 23,
+            "source": "Verification/Campaign/Chapter2Reference/LateModelReview/Replays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 98,
+            "seed": 98257,
+            "budget": 23,
+            "actions": 23,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 98,
+            "seed": 198278,
+            "budget": 23,
+            "actions": 20,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 98,
+            "seed": 298290,
+            "budget": 23,
+            "actions": 22,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 108,
+            "seed": 108023,
+            "budget": 22,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter3/Replays/Level108.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 108,
+            "seed": 108023,
+            "budget": 22,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter3/PlayerReview/Build378Routes/Level108.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 6
+        },
+        {
+            "level": 114,
+            "seed": 114023,
+            "budget": 21,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter3/Replays/Level114.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 126,
+            "seed": 126023,
+            "budget": 25,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter3/Replays/Level126.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 126,
+            "seed": 126023,
+            "budget": 25,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter3/PlayerReview/Build378Routes/Level126.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 4
+        },
+        {
+            "level": 133,
+            "seed": 133023,
+            "budget": 23,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter3/Replays/Level133.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 138,
+            "seed": 138023,
+            "budget": 21,
+            "actions": 16,
+            "source": "Verification/Campaign/Chapter3/Replays/Level138.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        }
+    ],
+    "solved": [
+        {
+            "level": 59,
+            "seed": 67723,
+            "budget": 22,
+            "oldActions": 20,
+            "newActions": 7,
+            "oldMovesLeft": 2,
+            "newMovesLeft": 15,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 59,\n    \"seed\": 67723,\n    \"budget\": 22,\n    \"moves\": 0,\n    \"simulations\": 274,\n    \"depths\": 7,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"ghost\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"violet\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 15,\n    \"faults\": []\n}",
+            "route": {
+                "level": 59,
+                "seed": 67723,
+                "budget": 22,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "c04279f9901987d9",
+                        "after": "4a239b7f14aa0f81",
+                        "ax": 0,
+                        "ay": 4,
+                        "bx": 1,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "4a239b7f14aa0f81",
+                        "after": "100f4b5a1b71b9f9",
+                        "ax": 0,
+                        "ay": 2,
+                        "bx": 1,
+                        "by": 2
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "100f4b5a1b71b9f9",
+                        "after": "1dae99674ca51870",
+                        "ax": 0,
+                        "ay": 7,
+                        "bx": 1,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "1dae99674ca51870",
+                        "after": "37982a9492502b2e",
+                        "ax": 1,
+                        "ay": 3,
+                        "bx": 2,
+                        "by": 3
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "37982a9492502b2e",
+                        "after": "d53a32b4e871fc03",
+                        "ax": 0,
+                        "ay": 5,
+                        "bx": 0,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "d53a32b4e871fc03",
+                        "after": "29770b5074badff0",
+                        "ax": 3,
+                        "ay": 6,
+                        "bx": 4,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "29770b5074badff0",
+                        "after": "0931e44741143a3a",
+                        "ax": 2,
+                        "ay": 6,
+                        "bx": 3,
+                        "by": 6
+                    }
+                ]
+            }
+        },
+        {
+            "level": 59,
+            "seed": 167742,
+            "budget": 22,
+            "oldActions": 7,
+            "newActions": 7,
+            "oldMovesLeft": 15,
+            "newMovesLeft": 15,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 59,\n    \"seed\": 167742,\n    \"budget\": 22,\n    \"moves\": 0,\n    \"simulations\": 309,\n    \"depths\": 7,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"ghost\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"violet\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 15,\n    \"faults\": []\n}",
+            "route": {
+                "level": 59,
+                "seed": 167742,
+                "budget": 22,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "c04279f9901987d9",
+                        "after": "92119489371d7124",
+                        "ax": 0,
+                        "ay": 4,
+                        "bx": 1,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "92119489371d7124",
+                        "after": "32dbb236ac547021",
+                        "ax": 0,
+                        "ay": 4,
+                        "bx": 1,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "32dbb236ac547021",
+                        "after": "f9288ca2f83407e6",
+                        "ax": 0,
+                        "ay": 6,
+                        "bx": 1,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "f9288ca2f83407e6",
+                        "after": "c103ce6a95480465",
+                        "ax": 0,
+                        "ay": 5,
+                        "bx": 1,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c103ce6a95480465",
+                        "after": "7313c469ed7c742b",
+                        "ax": 1,
+                        "ay": 4,
+                        "bx": 1,
+                        "by": 5
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "7313c469ed7c742b",
+                        "after": "79117710ec5b43a2",
+                        "ax": 3,
+                        "ay": 5,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "79117710ec5b43a2",
+                        "after": "3cf26009fe3a8a97",
+                        "ax": 2,
+                        "ay": 0,
+                        "bx": 3,
+                        "by": 0
+                    }
+                ]
+            }
+        },
+        {
+            "level": 59,
+            "seed": 267756,
+            "budget": 22,
+            "oldActions": 7,
+            "newActions": 7,
+            "oldMovesLeft": 15,
+            "newMovesLeft": 15,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 59,\n    \"seed\": 267756,\n    \"budget\": 22,\n    \"moves\": 0,\n    \"simulations\": 277,\n    \"depths\": 7,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"ghost\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"violet\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 15,\n    \"faults\": []\n}",
+            "route": {
+                "level": 59,
+                "seed": 267756,
+                "budget": 22,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "c04279f9901987d9",
+                        "after": "64c31720c5163c4e",
+                        "ax": 0,
+                        "ay": 3,
+                        "bx": 1,
+                        "by": 3
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "64c31720c5163c4e",
+                        "after": "a930c87ceb551ee9",
+                        "ax": 2,
+                        "ay": 4,
+                        "bx": 3,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "a930c87ceb551ee9",
+                        "after": "624332032a959233",
+                        "ax": 0,
+                        "ay": 6,
+                        "bx": 1,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "624332032a959233",
+                        "after": "e412d47833dfc275",
+                        "ax": 1,
+                        "ay": 4,
+                        "bx": 2,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "e412d47833dfc275",
+                        "after": "694a7c77735644d7",
+                        "ax": 4,
+                        "ay": 6,
+                        "bx": 5,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "694a7c77735644d7",
+                        "after": "c78eff8f90d6b4d4",
+                        "ax": 0,
+                        "ay": 2,
+                        "bx": 0,
+                        "by": 3
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c78eff8f90d6b4d4",
+                        "after": "f0d7fc74c9497c12",
+                        "ax": 4,
+                        "ay": 0,
+                        "bx": 4,
+                        "by": 1
+                    }
+                ]
+            }
+        },
+        {
+            "level": 60,
+            "seed": 67820,
+            "budget": 23,
+            "oldActions": 21,
+            "newActions": 10,
+            "oldMovesLeft": 2,
+            "newMovesLeft": 13,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 60,\n    \"seed\": 67820,\n    \"budget\": 23,\n    \"moves\": 0,\n    \"simulations\": 406,\n    \"depths\": 10,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"egg\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"emerald\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"floor\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"laser\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 13,\n    \"faults\": []\n}",
+            "route": {
+                "level": 60,
+                "seed": 67820,
+                "budget": 23,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "3be077d76079e720",
+                        "after": "b8e8a4c25f4b57bf",
+                        "ax": 5,
+                        "ay": 8,
+                        "bx": 6,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "b8e8a4c25f4b57bf",
+                        "after": "5a5377b452e120d5",
+                        "ax": 6,
+                        "ay": 8,
+                        "bx": 7,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "5a5377b452e120d5",
+                        "after": "5b053730eb2494b8",
+                        "ax": 7,
+                        "ay": 7,
+                        "bx": 8,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "5b053730eb2494b8",
+                        "after": "65bd231f47e50310",
+                        "ax": 5,
+                        "ay": 7,
+                        "bx": 6,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "65bd231f47e50310",
+                        "after": "6995c668f396f2de",
+                        "ax": 3,
+                        "ay": 5,
+                        "bx": 4,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "6995c668f396f2de",
+                        "after": "5d55cf4605db7368",
+                        "ax": 6,
+                        "ay": 4,
+                        "bx": 6,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "5d55cf4605db7368",
+                        "after": "3de08d1ff3039712",
+                        "ax": 5,
+                        "ay": 6,
+                        "bx": 6,
+                        "by": 6
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "3de08d1ff3039712",
+                        "after": "57a8f55f10270646",
+                        "ax": 4,
+                        "ay": 5,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "57a8f55f10270646",
+                        "after": "c6cc686453407e81",
+                        "ax": 3,
+                        "ay": 4,
+                        "bx": 4,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c6cc686453407e81",
+                        "after": "95a203f7fd4566a7",
+                        "ax": 6,
+                        "ay": 0,
+                        "bx": 7,
+                        "by": 0
+                    }
+                ]
+            }
+        },
+        {
+            "level": 60,
+            "seed": 167839,
+            "budget": 23,
+            "oldActions": 11,
+            "newActions": 11,
+            "oldMovesLeft": 12,
+            "newMovesLeft": 12,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 60,\n    \"seed\": 167839,\n    \"budget\": 23,\n    \"moves\": 0,\n    \"simulations\": 417,\n    \"depths\": 11,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"egg\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"emerald\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"floor\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"laser\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 12,\n    \"faults\": []\n}",
+            "route": {
+                "level": 60,
+                "seed": 167839,
+                "budget": 23,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "3be077d76079e720",
+                        "after": "94bebe951d53cea5",
+                        "ax": 5,
+                        "ay": 8,
+                        "bx": 6,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "94bebe951d53cea5",
+                        "after": "294746d67a64968d",
+                        "ax": 5,
+                        "ay": 7,
+                        "bx": 6,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "294746d67a64968d",
+                        "after": "532a0e5192fe1882",
+                        "ax": 6,
+                        "ay": 9,
+                        "bx": 7,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "532a0e5192fe1882",
+                        "after": "d3f5a82900878e6e",
+                        "ax": 3,
+                        "ay": 7,
+                        "bx": 4,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "d3f5a82900878e6e",
+                        "after": "16a0eea45b066e74",
+                        "ax": 5,
+                        "ay": 6,
+                        "bx": 5,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "16a0eea45b066e74",
+                        "after": "d69e5822969b9ccb",
+                        "ax": 4,
+                        "ay": 6,
+                        "bx": 5,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "d69e5822969b9ccb",
+                        "after": "4c920ffa41daced5",
+                        "ax": 4,
+                        "ay": 7,
+                        "bx": 4,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "4c920ffa41daced5",
+                        "after": "a48c71f8a98a9ff6",
+                        "ax": 3,
+                        "ay": 6,
+                        "bx": 4,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "a48c71f8a98a9ff6",
+                        "after": "56881fda1a5f5fd6",
+                        "ax": 4,
+                        "ay": 5,
+                        "bx": 5,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "56881fda1a5f5fd6",
+                        "after": "0cda15e1a1d8ae6c",
+                        "ax": 2,
+                        "ay": 1,
+                        "bx": 2,
+                        "by": 2
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "0cda15e1a1d8ae6c",
+                        "after": "8b8a2d0dbeb9a330",
+                        "ax": 3,
+                        "ay": 5,
+                        "bx": 4,
+                        "by": 5
+                    }
+                ]
+            }
+        },
+        {
+            "level": 60,
+            "seed": 267853,
+            "budget": 23,
+            "oldActions": 8,
+            "newActions": 8,
+            "oldMovesLeft": 15,
+            "newMovesLeft": 15,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 60,\n    \"seed\": 267853,\n    \"budget\": 23,\n    \"moves\": 0,\n    \"simulations\": 306,\n    \"depths\": 8,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"egg\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"emerald\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"floor\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"laser\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 15,\n    \"faults\": []\n}",
+            "route": {
+                "level": 60,
+                "seed": 267853,
+                "budget": 23,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "3be077d76079e720",
+                        "after": "020e6c1d93d1f876",
+                        "ax": 5,
+                        "ay": 8,
+                        "bx": 6,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "020e6c1d93d1f876",
+                        "after": "494ebee9f42640a0",
+                        "ax": 6,
+                        "ay": 8,
+                        "bx": 7,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "494ebee9f42640a0",
+                        "after": "a6dd2fa344b9c854",
+                        "ax": 5,
+                        "ay": 7,
+                        "bx": 6,
+                        "by": 7
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "a6dd2fa344b9c854",
+                        "after": "3fd5112b89edc805",
+                        "ax": 5,
+                        "ay": 5,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "3fd5112b89edc805",
+                        "after": "f27ef64f642a14bd",
+                        "ax": 3,
+                        "ay": 7,
+                        "bx": 4,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "f27ef64f642a14bd",
+                        "after": "73b806b38fc205c7",
+                        "ax": 1,
+                        "ay": 3,
+                        "bx": 2,
+                        "by": 3
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "73b806b38fc205c7",
+                        "after": "3f0421209de0561a",
+                        "ax": 5,
+                        "ay": 2,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "3f0421209de0561a",
+                        "after": "e5b8a11cd5d9ce93",
+                        "ax": 3,
+                        "ay": 4,
+                        "bx": 4,
+                        "by": 4
+                    }
+                ]
+            }
+        },
+        {
+            "level": 64,
+            "seed": 68208,
+            "budget": 18,
+            "oldActions": 8,
+            "newActions": 6,
+            "oldMovesLeft": 10,
+            "newMovesLeft": 12,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 64,\n    \"seed\": 68208,\n    \"budget\": 18,\n    \"moves\": 0,\n    \"simulations\": 255,\n    \"depths\": 6,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"pumpkin\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"violet\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 12,\n    \"faults\": []\n}",
+            "route": {
+                "level": 64,
+                "seed": 68208,
+                "budget": 18,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "e50ab218528bf306",
+                        "after": "339134eb15118ab8",
+                        "ax": 2,
+                        "ay": 5,
+                        "bx": 3,
+                        "by": 5
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "339134eb15118ab8",
+                        "after": "2642057be39bca45",
+                        "ax": 2,
+                        "ay": 3,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "2642057be39bca45",
+                        "after": "9bdf978bab03761b",
+                        "ax": 2,
+                        "ay": 2,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "9bdf978bab03761b",
+                        "after": "aa1468f8067cf53b",
+                        "ax": 3,
+                        "ay": 2,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "aa1468f8067cf53b",
+                        "after": "beb4396ce373c845",
+                        "ax": 4,
+                        "ay": 3,
+                        "bx": 5,
+                        "by": 3
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "beb4396ce373c845",
+                        "after": "559f2ccadbca0953",
+                        "ax": 0,
+                        "ay": 7,
+                        "bx": 0,
+                        "by": 0
+                    }
+                ]
+            }
+        },
+        {
+            "level": 64,
+            "seed": 168227,
+            "budget": 18,
+            "oldActions": 6,
+            "newActions": 6,
+            "oldMovesLeft": 12,
+            "newMovesLeft": 12,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 64,\n    \"seed\": 168227,\n    \"budget\": 18,\n    \"moves\": 0,\n    \"simulations\": 251,\n    \"depths\": 6,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"pumpkin\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"violet\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 12,\n    \"faults\": []\n}",
+            "route": {
+                "level": 64,
+                "seed": 168227,
+                "budget": 18,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "e50ab218528bf306",
+                        "after": "e682d4f297f082a5",
+                        "ax": 2,
+                        "ay": 5,
+                        "bx": 3,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "e682d4f297f082a5",
+                        "after": "c9e66e16716ecf2b",
+                        "ax": 3,
+                        "ay": 3,
+                        "bx": 4,
+                        "by": 3
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c9e66e16716ecf2b",
+                        "after": "71da8fdcace87f54",
+                        "ax": 2,
+                        "ay": 3,
+                        "bx": 2,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "71da8fdcace87f54",
+                        "after": "525296e0d2656100",
+                        "ax": 3,
+                        "ay": 4,
+                        "bx": 4,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "525296e0d2656100",
+                        "after": "f00e42f2fc9b104b",
+                        "ax": 4,
+                        "ay": 2,
+                        "bx": 4,
+                        "by": 3
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "f00e42f2fc9b104b",
+                        "after": "8773e9e05bb465dd",
+                        "ax": 4,
+                        "ay": 4,
+                        "bx": 5,
+                        "by": 4
+                    }
+                ]
+            }
+        },
+        {
+            "level": 64,
+            "seed": 268241,
+            "budget": 18,
+            "oldActions": 6,
+            "newActions": 6,
+            "oldMovesLeft": 12,
+            "newMovesLeft": 12,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 64,\n    \"seed\": 268241,\n    \"budget\": 18,\n    \"moves\": 0,\n    \"simulations\": 248,\n    \"depths\": 6,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"pumpkin\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"violet\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 12,\n    \"faults\": []\n}",
+            "route": {
+                "level": 64,
+                "seed": 268241,
+                "budget": 18,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "e50ab218528bf306",
+                        "after": "43ab283f9d60fa32",
+                        "ax": 1,
+                        "ay": 6,
+                        "bx": 1,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "43ab283f9d60fa32",
+                        "after": "aa9eaade922c624f",
+                        "ax": 3,
+                        "ay": 4,
+                        "bx": 3,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "aa9eaade922c624f",
+                        "after": "b2f54720a8fe31fe",
+                        "ax": 2,
+                        "ay": 5,
+                        "bx": 2,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "b2f54720a8fe31fe",
+                        "after": "9f8dbaa1abab1f9c",
+                        "ax": 2,
+                        "ay": 4,
+                        "bx": 3,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "9f8dbaa1abab1f9c",
+                        "after": "6e87d9397d975b06",
+                        "ax": 4,
+                        "ay": 3,
+                        "bx": 5,
+                        "by": 3
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "6e87d9397d975b06",
+                        "after": "c99d3404883387f7",
+                        "ax": 1,
+                        "ay": 2,
+                        "bx": 1,
+                        "by": 3
+                    }
+                ]
+            }
+        },
+        {
+            "level": 67,
+            "seed": 68499,
+            "budget": 24,
+            "oldActions": 11,
+            "newActions": 11,
+            "oldMovesLeft": 13,
+            "newMovesLeft": 13,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 67,\n    \"seed\": 68499,\n    \"budget\": 24,\n    \"moves\": 0,\n    \"simulations\": 477,\n    \"depths\": 11,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"crate\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"floor\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"violet\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 13,\n    \"faults\": []\n}",
+            "route": {
+                "level": 67,
+                "seed": 68499,
+                "budget": 24,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "47fc0d080be5a122",
+                        "after": "28c34528dc4ebdf9",
+                        "ax": 4,
+                        "ay": 2,
+                        "bx": 5,
+                        "by": 2
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "28c34528dc4ebdf9",
+                        "after": "ae2998c1fc19a7b6",
+                        "ax": 4,
+                        "ay": 2,
+                        "bx": 4,
+                        "by": 3
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "ae2998c1fc19a7b6",
+                        "after": "7efc38d8cf1e0e2c",
+                        "ax": 6,
+                        "ay": 2,
+                        "bx": 6,
+                        "by": 3
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "7efc38d8cf1e0e2c",
+                        "after": "c0c9a9cac6820f26",
+                        "ax": 5,
+                        "ay": 2,
+                        "bx": 5,
+                        "by": 3
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c0c9a9cac6820f26",
+                        "after": "efcc2649b467d349",
+                        "ax": 3,
+                        "ay": 1,
+                        "bx": 4,
+                        "by": 1
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "efcc2649b467d349",
+                        "after": "edcba44528154f4f",
+                        "ax": 2,
+                        "ay": 1,
+                        "bx": 2,
+                        "by": 2
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "edcba44528154f4f",
+                        "after": "8b0f512b8730ccb7",
+                        "ax": 2,
+                        "ay": 6,
+                        "bx": 2,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "8b0f512b8730ccb7",
+                        "after": "c9b89653a9f90044",
+                        "ax": 3,
+                        "ay": 2,
+                        "bx": 3,
+                        "by": 3
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c9b89653a9f90044",
+                        "after": "70c5e147054b9328",
+                        "ax": 5,
+                        "ay": 0,
+                        "bx": 6,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "70c5e147054b9328",
+                        "after": "4cf1fe0dddfcf2ce",
+                        "ax": 5,
+                        "ay": 8,
+                        "bx": 6,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "4cf1fe0dddfcf2ce",
+                        "after": "0c169597b9cdf491",
+                        "ax": 1,
+                        "ay": 3,
+                        "bx": 1,
+                        "by": 4
+                    }
+                ]
+            }
+        },
+        {
+            "level": 67,
+            "seed": 168518,
+            "budget": 24,
+            "oldActions": 8,
+            "newActions": 8,
+            "oldMovesLeft": 16,
+            "newMovesLeft": 16,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 67,\n    \"seed\": 168518,\n    \"budget\": 24,\n    \"moves\": 0,\n    \"simulations\": 309,\n    \"depths\": 8,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"crate\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"floor\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"violet\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 16,\n    \"faults\": []\n}",
+            "route": {
+                "level": 67,
+                "seed": 168518,
+                "budget": 24,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "47fc0d080be5a122",
+                        "after": "48d6a86dadf00cf8",
+                        "ax": 3,
+                        "ay": 0,
+                        "bx": 3,
+                        "by": 1
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "48d6a86dadf00cf8",
+                        "after": "aed07d35df17e0e9",
+                        "ax": 3,
+                        "ay": 1,
+                        "bx": 4,
+                        "by": 1
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "aed07d35df17e0e9",
+                        "after": "4c5ce4c006811f2c",
+                        "ax": 3,
+                        "ay": 1,
+                        "bx": 4,
+                        "by": 1
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "4c5ce4c006811f2c",
+                        "after": "b7d107a9971057b9",
+                        "ax": 2,
+                        "ay": 0,
+                        "bx": 2,
+                        "by": 1
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "b7d107a9971057b9",
+                        "after": "aaec3d37ac51e215",
+                        "ax": 2,
+                        "ay": 1,
+                        "bx": 3,
+                        "by": 1
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "aaec3d37ac51e215",
+                        "after": "58d3c4907896f905",
+                        "ax": 5,
+                        "ay": 5,
+                        "bx": 5,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "58d3c4907896f905",
+                        "after": "a1241dc582ab69a1",
+                        "ax": 4,
+                        "ay": 3,
+                        "bx": 4,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "a1241dc582ab69a1",
+                        "after": "122903fcc86ad0ab",
+                        "ax": 5,
+                        "ay": 8,
+                        "bx": 6,
+                        "by": 8
+                    }
+                ]
+            }
+        },
+        {
+            "level": 67,
+            "seed": 268532,
+            "budget": 24,
+            "oldActions": 8,
+            "newActions": 8,
+            "oldMovesLeft": 16,
+            "newMovesLeft": 16,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 67,\n    \"seed\": 268532,\n    \"budget\": 24,\n    \"moves\": 0,\n    \"simulations\": 350,\n    \"depths\": 8,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"crate\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"floor\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"violet\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 16,\n    \"faults\": []\n}",
+            "route": {
+                "level": 67,
+                "seed": 268532,
+                "budget": 24,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "47fc0d080be5a122",
+                        "after": "b8f634c5d519f747",
+                        "ax": 4,
+                        "ay": 0,
+                        "bx": 4,
+                        "by": 1
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "b8f634c5d519f747",
+                        "after": "f7a957af03c35a50",
+                        "ax": 3,
+                        "ay": 1,
+                        "bx": 3,
+                        "by": 2
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "f7a957af03c35a50",
+                        "after": "00035a91e5ea5df5",
+                        "ax": 5,
+                        "ay": 3,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "00035a91e5ea5df5",
+                        "after": "dcaee045d3fe8074",
+                        "ax": 4,
+                        "ay": 2,
+                        "bx": 5,
+                        "by": 2
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "dcaee045d3fe8074",
+                        "after": "0203c45642c1d60c",
+                        "ax": 2,
+                        "ay": 0,
+                        "bx": 2,
+                        "by": 1
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "0203c45642c1d60c",
+                        "after": "51017c2c08d36846",
+                        "ax": 2,
+                        "ay": 8,
+                        "bx": 2,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "51017c2c08d36846",
+                        "after": "85095891264ce494",
+                        "ax": 0,
+                        "ay": 4,
+                        "bx": 0,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "85095891264ce494",
+                        "after": "fd09afe1b1f533d5",
+                        "ax": 1,
+                        "ay": 8,
+                        "bx": 2,
+                        "by": 8
+                    }
+                ]
+            }
+        },
+        {
+            "level": 76,
+            "seed": 85821,
+            "budget": 23,
+            "oldActions": 12,
+            "newActions": 12,
+            "oldMovesLeft": 11,
+            "newMovesLeft": 11,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 76,\n    \"seed\": 85821,\n    \"budget\": 23,\n    \"moves\": 0,\n    \"simulations\": 531,\n    \"depths\": 12,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"ghost\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"pumpkin\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 11,\n    \"faults\": []\n}",
+            "route": {
+                "level": 76,
+                "seed": 85821,
+                "budget": 23,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "5d8e1cdabc9d3f1e",
+                        "after": "c3c7ec15391c7812",
+                        "ax": 4,
+                        "ay": 5,
+                        "bx": 4,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c3c7ec15391c7812",
+                        "after": "903b6a40338303e7",
+                        "ax": 5,
+                        "ay": 6,
+                        "bx": 5,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "903b6a40338303e7",
+                        "after": "2368bcccfddd77d6",
+                        "ax": 3,
+                        "ay": 6,
+                        "bx": 3,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "2368bcccfddd77d6",
+                        "after": "2824da028c5e708b",
+                        "ax": 2,
+                        "ay": 6,
+                        "bx": 3,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "2824da028c5e708b",
+                        "after": "e95f6979da084f8a",
+                        "ax": 4,
+                        "ay": 4,
+                        "bx": 4,
+                        "by": 5
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "e95f6979da084f8a",
+                        "after": "153fd7f17d017fd7",
+                        "ax": 2,
+                        "ay": 6,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "153fd7f17d017fd7",
+                        "after": "a5ea32bb782a56e2",
+                        "ax": 3,
+                        "ay": 3,
+                        "bx": 4,
+                        "by": 3
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "a5ea32bb782a56e2",
+                        "after": "aed9def52454821a",
+                        "ax": 7,
+                        "ay": 6,
+                        "bx": 7,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "aed9def52454821a",
+                        "after": "3bb571fc7c49a40e",
+                        "ax": 2,
+                        "ay": 5,
+                        "bx": 3,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "3bb571fc7c49a40e",
+                        "after": "d8d5607472b57a57",
+                        "ax": 1,
+                        "ay": 6,
+                        "bx": 1,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "d8d5607472b57a57",
+                        "after": "94c68ca70612296a",
+                        "ax": 5,
+                        "ay": 2,
+                        "bx": 5,
+                        "by": 3
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "94c68ca70612296a",
+                        "after": "09ce310ccff055e2",
+                        "ax": 5,
+                        "ay": 3,
+                        "bx": 5,
+                        "by": 4
+                    }
+                ]
+            }
+        },
+        {
+            "level": 76,
+            "seed": 185840,
+            "budget": 23,
+            "oldActions": 10,
+            "newActions": 10,
+            "oldMovesLeft": 13,
+            "newMovesLeft": 13,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 76,\n    \"seed\": 185840,\n    \"budget\": 23,\n    \"moves\": 0,\n    \"simulations\": 409,\n    \"depths\": 10,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"ghost\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"pumpkin\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 13,\n    \"faults\": []\n}",
+            "route": {
+                "level": 76,
+                "seed": 185840,
+                "budget": 23,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "5d8e1cdabc9d3f1e",
+                        "after": "3df68f5849c012d1",
+                        "ax": 3,
+                        "ay": 6,
+                        "bx": 3,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "3df68f5849c012d1",
+                        "after": "b0474155c80bf5c1",
+                        "ax": 3,
+                        "ay": 5,
+                        "bx": 3,
+                        "by": 6
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "b0474155c80bf5c1",
+                        "after": "5be78b85bb015855",
+                        "ax": 3,
+                        "ay": 5,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "5be78b85bb015855",
+                        "after": "4f41774b8fbb5d39",
+                        "ax": 5,
+                        "ay": 5,
+                        "bx": 5,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "4f41774b8fbb5d39",
+                        "after": "4ccd5476674b7d54",
+                        "ax": 3,
+                        "ay": 4,
+                        "bx": 4,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "4ccd5476674b7d54",
+                        "after": "46e554afbbe50a5a",
+                        "ax": 2,
+                        "ay": 2,
+                        "bx": 3,
+                        "by": 2
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "46e554afbbe50a5a",
+                        "after": "57fcba1193db4815",
+                        "ax": 2,
+                        "ay": 5,
+                        "bx": 2,
+                        "by": 6
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "57fcba1193db4815",
+                        "after": "5f9fd9603fe4ac62",
+                        "ax": 1,
+                        "ay": 2,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "5f9fd9603fe4ac62",
+                        "after": "b876d905c6b1d42a",
+                        "ax": 1,
+                        "ay": 5,
+                        "bx": 1,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "b876d905c6b1d42a",
+                        "after": "4acaeb707843a13e",
+                        "ax": 3,
+                        "ay": 5,
+                        "bx": 4,
+                        "by": 5
+                    }
+                ]
+            }
+        },
+        {
+            "level": 76,
+            "seed": 285854,
+            "budget": 23,
+            "oldActions": 10,
+            "newActions": 10,
+            "oldMovesLeft": 13,
+            "newMovesLeft": 13,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 76,\n    \"seed\": 285854,\n    \"budget\": 23,\n    \"moves\": 0,\n    \"simulations\": 431,\n    \"depths\": 10,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"ghost\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"pumpkin\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 13,\n    \"faults\": []\n}",
+            "route": {
+                "level": 76,
+                "seed": 285854,
+                "budget": 23,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "5d8e1cdabc9d3f1e",
+                        "after": "d54c5f6a5e2e2fe8",
+                        "ax": 4,
+                        "ay": 8,
+                        "bx": 4,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "d54c5f6a5e2e2fe8",
+                        "after": "a1150d6ba4b43032",
+                        "ax": 4,
+                        "ay": 5,
+                        "bx": 4,
+                        "by": 6
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "a1150d6ba4b43032",
+                        "after": "73db0ae77ce577b0",
+                        "ax": 3,
+                        "ay": 4,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "73db0ae77ce577b0",
+                        "after": "f2ffc48f728a41ce",
+                        "ax": 2,
+                        "ay": 6,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "f2ffc48f728a41ce",
+                        "after": "97963b5b564af140",
+                        "ax": 1,
+                        "ay": 6,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "97963b5b564af140",
+                        "after": "12c35882fad7cc43",
+                        "ax": 6,
+                        "ay": 7,
+                        "bx": 6,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "12c35882fad7cc43",
+                        "after": "500e92b3cc291355",
+                        "ax": 4,
+                        "ay": 6,
+                        "bx": 5,
+                        "by": 6
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "500e92b3cc291355",
+                        "after": "349ec9aeca4c113f",
+                        "ax": 5,
+                        "ay": 2,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "349ec9aeca4c113f",
+                        "after": "310ec0d008c17159",
+                        "ax": 6,
+                        "ay": 2,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "310ec0d008c17159",
+                        "after": "27d57a36455b0c09",
+                        "ax": 3,
+                        "ay": 7,
+                        "bx": 4,
+                        "by": 7
+                    }
+                ]
+            }
+        },
+        {
+            "level": 78,
+            "seed": 88079,
+            "budget": 17,
+            "oldActions": 6,
+            "newActions": 6,
+            "oldMovesLeft": 11,
+            "newMovesLeft": 11,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 78,\n    \"seed\": 88079,\n    \"budget\": 17,\n    \"moves\": 0,\n    \"simulations\": 266,\n    \"depths\": 6,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"emerald\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"ghost\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"violet\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 11,\n    \"faults\": []\n}",
+            "route": {
+                "level": 78,
+                "seed": 88079,
+                "budget": 17,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "a9300a5411a8ef37",
+                        "after": "3e84c1639aafe386",
+                        "ax": 0,
+                        "ay": 8,
+                        "bx": 1,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "3e84c1639aafe386",
+                        "after": "577c65a2bbc6bb50",
+                        "ax": 1,
+                        "ay": 7,
+                        "bx": 1,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "577c65a2bbc6bb50",
+                        "after": "e4f01d38a5c8de49",
+                        "ax": 2,
+                        "ay": 4,
+                        "bx": 2,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "e4f01d38a5c8de49",
+                        "after": "32e5f206171eb81a",
+                        "ax": 1,
+                        "ay": 7,
+                        "bx": 2,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "32e5f206171eb81a",
+                        "after": "b7f4525b0bfa41aa",
+                        "ax": 2,
+                        "ay": 3,
+                        "bx": 2,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "b7f4525b0bfa41aa",
+                        "after": "7927ecf1ed9be64e",
+                        "ax": 4,
+                        "ay": 5,
+                        "bx": 5,
+                        "by": 5
+                    }
+                ]
+            }
+        },
+        {
+            "level": 78,
+            "seed": 188098,
+            "budget": 17,
+            "oldActions": 8,
+            "newActions": 8,
+            "oldMovesLeft": 9,
+            "newMovesLeft": 9,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 78,\n    \"seed\": 188098,\n    \"budget\": 17,\n    \"moves\": 0,\n    \"simulations\": 263,\n    \"depths\": 8,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"emerald\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"ghost\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"violet\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 9,\n    \"faults\": []\n}",
+            "route": {
+                "level": 78,
+                "seed": 188098,
+                "budget": 17,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "a9300a5411a8ef37",
+                        "after": "a8249324ca286632",
+                        "ax": 1,
+                        "ay": 6,
+                        "bx": 1,
+                        "by": 7
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "a8249324ca286632",
+                        "after": "e8fbdb62f653ab2f",
+                        "ax": 1,
+                        "ay": 4,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "e8fbdb62f653ab2f",
+                        "after": "e37606362969f0ee",
+                        "ax": 0,
+                        "ay": 3,
+                        "bx": 0,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "e37606362969f0ee",
+                        "after": "1c5403c219e75c07",
+                        "ax": 1,
+                        "ay": 5,
+                        "bx": 2,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "1c5403c219e75c07",
+                        "after": "a4688175d7174bc0",
+                        "ax": 0,
+                        "ay": 5,
+                        "bx": 1,
+                        "by": 5
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "a4688175d7174bc0",
+                        "after": "1733e33d8b9b1b48",
+                        "ax": 3,
+                        "ay": 5,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "1733e33d8b9b1b48",
+                        "after": "40aff32dcf607130",
+                        "ax": 1,
+                        "ay": 4,
+                        "bx": 1,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "40aff32dcf607130",
+                        "after": "191addb9239f16d8",
+                        "ax": 1,
+                        "ay": 1,
+                        "bx": 2,
+                        "by": 1
+                    }
+                ]
+            }
+        },
+        {
+            "level": 78,
+            "seed": 288112,
+            "budget": 17,
+            "oldActions": 9,
+            "newActions": 9,
+            "oldMovesLeft": 8,
+            "newMovesLeft": 8,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 78,\n    \"seed\": 288112,\n    \"budget\": 17,\n    \"moves\": 0,\n    \"simulations\": 404,\n    \"depths\": 9,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"emerald\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"ghost\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"violet\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 8,\n    \"faults\": []\n}",
+            "route": {
+                "level": 78,
+                "seed": 288112,
+                "budget": 17,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "a9300a5411a8ef37",
+                        "after": "972296d2440aaa38",
+                        "ax": 1,
+                        "ay": 7,
+                        "bx": 1,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "972296d2440aaa38",
+                        "after": "a8d3bb7ef226e86a",
+                        "ax": 1,
+                        "ay": 7,
+                        "bx": 1,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "a8d3bb7ef226e86a",
+                        "after": "a65142dbc3fb9c32",
+                        "ax": 0,
+                        "ay": 5,
+                        "bx": 0,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "a65142dbc3fb9c32",
+                        "after": "58bc1dd0384116dc",
+                        "ax": 3,
+                        "ay": 6,
+                        "bx": 3,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "58bc1dd0384116dc",
+                        "after": "7c57572d93b923cf",
+                        "ax": 1,
+                        "ay": 6,
+                        "bx": 2,
+                        "by": 6
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "7c57572d93b923cf",
+                        "after": "aa5be30e70337388",
+                        "ax": 1,
+                        "ay": 8,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "aa5be30e70337388",
+                        "after": "f71350d2b9ae9cd5",
+                        "ax": 1,
+                        "ay": 2,
+                        "bx": 1,
+                        "by": 3
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "f71350d2b9ae9cd5",
+                        "after": "519166e95986ce18",
+                        "ax": 2,
+                        "ay": 4,
+                        "bx": 2,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "519166e95986ce18",
+                        "after": "5644bf7a7da7dca1",
+                        "ax": 2,
+                        "ay": 3,
+                        "bx": 2,
+                        "by": 4
+                    }
+                ]
+            }
+        },
+        {
+            "level": 88,
+            "seed": 88257,
+            "budget": 17,
+            "oldActions": 10,
+            "newActions": 10,
+            "oldMovesLeft": 7,
+            "newMovesLeft": 7,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 88,\n    \"seed\": 88257,\n    \"budget\": 17,\n    \"moves\": 0,\n    \"simulations\": 421,\n    \"depths\": 10,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"crate\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"emerald\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 7,\n    \"faults\": []\n}",
+            "route": {
+                "level": 88,
+                "seed": 88257,
+                "budget": 17,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "d6b1ec406ef7194f",
+                        "after": "4ce75ef0f5dbe425",
+                        "ax": 8,
+                        "ay": 8,
+                        "bx": 8,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "4ce75ef0f5dbe425",
+                        "after": "e14250a2011ba4a2",
+                        "ax": 7,
+                        "ay": 8,
+                        "bx": 8,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "e14250a2011ba4a2",
+                        "after": "1e6eaf91c757008f",
+                        "ax": 7,
+                        "ay": 7,
+                        "bx": 7,
+                        "by": 8
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "1e6eaf91c757008f",
+                        "after": "388f100a5fe34453",
+                        "ax": 7,
+                        "ay": 6,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "388f100a5fe34453",
+                        "after": "0564e526a9851dcb",
+                        "ax": 6,
+                        "ay": 7,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "0564e526a9851dcb",
+                        "after": "32509726d6564844",
+                        "ax": 7,
+                        "ay": 4,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "32509726d6564844",
+                        "after": "001844977dfbaab7",
+                        "ax": 4,
+                        "ay": 4,
+                        "bx": 5,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "001844977dfbaab7",
+                        "after": "037e7305382b33d1",
+                        "ax": 3,
+                        "ay": 4,
+                        "bx": 4,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "037e7305382b33d1",
+                        "after": "f820781394fd12cc",
+                        "ax": 4,
+                        "ay": 2,
+                        "bx": 5,
+                        "by": 2
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "f820781394fd12cc",
+                        "after": "dbe34683f9d42c25",
+                        "ax": 1,
+                        "ay": 4,
+                        "bx": 1,
+                        "by": 5
+                    }
+                ]
+            }
+        },
+        {
+            "level": 88,
+            "seed": 188276,
+            "budget": 17,
+            "oldActions": 8,
+            "newActions": 8,
+            "oldMovesLeft": 9,
+            "newMovesLeft": 9,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 88,\n    \"seed\": 188276,\n    \"budget\": 17,\n    \"moves\": 0,\n    \"simulations\": 348,\n    \"depths\": 8,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"crate\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"emerald\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 9,\n    \"faults\": []\n}",
+            "route": {
+                "level": 88,
+                "seed": 188276,
+                "budget": 17,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "d6b1ec406ef7194f",
+                        "after": "6ec1273f462f18d1",
+                        "ax": 8,
+                        "ay": 8,
+                        "bx": 8,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "6ec1273f462f18d1",
+                        "after": "5c867f291ec5590d",
+                        "ax": 8,
+                        "ay": 6,
+                        "bx": 8,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "5c867f291ec5590d",
+                        "after": "2002da14b89ecbce",
+                        "ax": 5,
+                        "ay": 6,
+                        "bx": 5,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "2002da14b89ecbce",
+                        "after": "6e195a48c2d792f2",
+                        "ax": 4,
+                        "ay": 7,
+                        "bx": 4,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "6e195a48c2d792f2",
+                        "after": "68e37e90c37d30d2",
+                        "ax": 4,
+                        "ay": 4,
+                        "bx": 4,
+                        "by": 5
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "68e37e90c37d30d2",
+                        "after": "3966c33aa0749a01",
+                        "ax": 2,
+                        "ay": 3,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "3966c33aa0749a01",
+                        "after": "77130fcd1402c006",
+                        "ax": 5,
+                        "ay": 4,
+                        "bx": 5,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "77130fcd1402c006",
+                        "after": "d06fed1658136ef4",
+                        "ax": 6,
+                        "ay": 0,
+                        "bx": 6,
+                        "by": 1
+                    }
+                ]
+            }
+        },
+        {
+            "level": 88,
+            "seed": 288290,
+            "budget": 17,
+            "oldActions": 9,
+            "newActions": 9,
+            "oldMovesLeft": 8,
+            "newMovesLeft": 8,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 88,\n    \"seed\": 288290,\n    \"budget\": 17,\n    \"moves\": 0,\n    \"simulations\": 369,\n    \"depths\": 9,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"crate\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"emerald\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 8,\n    \"faults\": []\n}",
+            "route": {
+                "level": 88,
+                "seed": 288290,
+                "budget": 17,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "d6b1ec406ef7194f",
+                        "after": "12df6179b1c3fede",
+                        "ax": 8,
+                        "ay": 8,
+                        "bx": 8,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "12df6179b1c3fede",
+                        "after": "cad147b77e605ee0",
+                        "ax": 8,
+                        "ay": 6,
+                        "bx": 8,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "cad147b77e605ee0",
+                        "after": "591a3e80ad0e75e0",
+                        "ax": 5,
+                        "ay": 7,
+                        "bx": 6,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "591a3e80ad0e75e0",
+                        "after": "21f64457f392c369",
+                        "ax": 5,
+                        "ay": 6,
+                        "bx": 5,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "21f64457f392c369",
+                        "after": "e4ac493facf911b1",
+                        "ax": 6,
+                        "ay": 4,
+                        "bx": 6,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "e4ac493facf911b1",
+                        "after": "2b1825d1a9c2b807",
+                        "ax": 6,
+                        "ay": 5,
+                        "bx": 6,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "2b1825d1a9c2b807",
+                        "after": "aa634dde57cf9c5c",
+                        "ax": 3,
+                        "ay": 5,
+                        "bx": 4,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "aa634dde57cf9c5c",
+                        "after": "350ef5e33dedf69a",
+                        "ax": 5,
+                        "ay": 0,
+                        "bx": 6,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "350ef5e33dedf69a",
+                        "after": "cd52fcd99cf25082",
+                        "ax": 0,
+                        "ay": 1,
+                        "bx": 1,
+                        "by": 1
+                    }
+                ]
+            }
+        },
+        {
+            "level": 90,
+            "seed": 90257,
+            "budget": 21,
+            "oldActions": 11,
+            "newActions": 11,
+            "oldMovesLeft": 10,
+            "newMovesLeft": 10,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 90,\n    \"seed\": 90257,\n    \"budget\": 21,\n    \"moves\": 0,\n    \"simulations\": 553,\n    \"depths\": 11,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"emerald\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"floor\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"ironseal\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"laser\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 10,\n    \"faults\": []\n}",
+            "route": {
+                "level": 90,
+                "seed": 90257,
+                "budget": 21,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "0ac48da049a90c81",
+                        "after": "2aba47ddf620cab9",
+                        "ax": 1,
+                        "ay": 6,
+                        "bx": 1,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "2aba47ddf620cab9",
+                        "after": "34245c3647afb2dd",
+                        "ax": 0,
+                        "ay": 8,
+                        "bx": 0,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "34245c3647afb2dd",
+                        "after": "5ab6cc27316c6440",
+                        "ax": 2,
+                        "ay": 4,
+                        "bx": 2,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "5ab6cc27316c6440",
+                        "after": "bd86f55a6663c49b",
+                        "ax": 3,
+                        "ay": 4,
+                        "bx": 3,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "bd86f55a6663c49b",
+                        "after": "76cc8dcc214ea80e",
+                        "ax": 1,
+                        "ay": 4,
+                        "bx": 1,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "76cc8dcc214ea80e",
+                        "after": "f9f5c1dafdadb770",
+                        "ax": 3,
+                        "ay": 4,
+                        "bx": 4,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "f9f5c1dafdadb770",
+                        "after": "427737332fbb6869",
+                        "ax": 2,
+                        "ay": 4,
+                        "bx": 2,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "427737332fbb6869",
+                        "after": "d522213f06ee1dcc",
+                        "ax": 2,
+                        "ay": 2,
+                        "bx": 3,
+                        "by": 2
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "d522213f06ee1dcc",
+                        "after": "a58f6c1d5054b34f",
+                        "ax": 3,
+                        "ay": 6,
+                        "bx": 4,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "a58f6c1d5054b34f",
+                        "after": "33e89e8f0b95a630",
+                        "ax": 0,
+                        "ay": 8,
+                        "bx": 0,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "33e89e8f0b95a630",
+                        "after": "baf768796ad4d558",
+                        "ax": 3,
+                        "ay": 0,
+                        "bx": 3,
+                        "by": 1
+                    }
+                ]
+            }
+        },
+        {
+            "level": 90,
+            "seed": 190276,
+            "budget": 21,
+            "oldActions": 8,
+            "newActions": 8,
+            "oldMovesLeft": 13,
+            "newMovesLeft": 13,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 90,\n    \"seed\": 190276,\n    \"budget\": 21,\n    \"moves\": 0,\n    \"simulations\": 407,\n    \"depths\": 8,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"emerald\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"floor\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"ironseal\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"laser\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 13,\n    \"faults\": []\n}",
+            "route": {
+                "level": 90,
+                "seed": 190276,
+                "budget": 21,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "0ac48da049a90c81",
+                        "after": "c9678590a2336e6b",
+                        "ax": 2,
+                        "ay": 4,
+                        "bx": 3,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c9678590a2336e6b",
+                        "after": "b3305d71033ab084",
+                        "ax": 2,
+                        "ay": 7,
+                        "bx": 3,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "b3305d71033ab084",
+                        "after": "87c9115e0dc878eb",
+                        "ax": 0,
+                        "ay": 7,
+                        "bx": 0,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "87c9115e0dc878eb",
+                        "after": "c205ecfcd14721c5",
+                        "ax": 2,
+                        "ay": 3,
+                        "bx": 2,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c205ecfcd14721c5",
+                        "after": "469787f9c51c2c32",
+                        "ax": 1,
+                        "ay": 2,
+                        "bx": 2,
+                        "by": 2
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "469787f9c51c2c32",
+                        "after": "6695c30fbe687f3a",
+                        "ax": 0,
+                        "ay": 3,
+                        "bx": 0,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "6695c30fbe687f3a",
+                        "after": "b520d8184039674a",
+                        "ax": 2,
+                        "ay": 6,
+                        "bx": 3,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "b520d8184039674a",
+                        "after": "847865bda15480bb",
+                        "ax": 2,
+                        "ay": 4,
+                        "bx": 2,
+                        "by": 5
+                    }
+                ]
+            }
+        },
+        {
+            "level": 90,
+            "seed": 290290,
+            "budget": 21,
+            "oldActions": 6,
+            "newActions": 7,
+            "oldMovesLeft": 15,
+            "newMovesLeft": 14,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 90,\n    \"seed\": 290290,\n    \"budget\": 21,\n    \"moves\": 0,\n    \"simulations\": 340,\n    \"depths\": 7,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"emerald\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"floor\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"ironseal\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"laser\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 14,\n    \"faults\": []\n}",
+            "route": {
+                "level": 90,
+                "seed": 290290,
+                "budget": 21,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "0ac48da049a90c81",
+                        "after": "c46ef563da720296",
+                        "ax": 3,
+                        "ay": 4,
+                        "bx": 3,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c46ef563da720296",
+                        "after": "99bafc2e026e1169",
+                        "ax": 1,
+                        "ay": 5,
+                        "bx": 2,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "99bafc2e026e1169",
+                        "after": "0b20431a02b8c1f3",
+                        "ax": 3,
+                        "ay": 7,
+                        "bx": 4,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "0b20431a02b8c1f3",
+                        "after": "c12642e08b74a00a",
+                        "ax": 5,
+                        "ay": 0,
+                        "bx": 6,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c12642e08b74a00a",
+                        "after": "b4cd9805d730d619",
+                        "ax": 0,
+                        "ay": 9,
+                        "bx": 1,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "b4cd9805d730d619",
+                        "after": "84eb38d42165acd0",
+                        "ax": 0,
+                        "ay": 4,
+                        "bx": 1,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "84eb38d42165acd0",
+                        "after": "09387bc5b92ca0f6",
+                        "ax": 2,
+                        "ay": 2,
+                        "bx": 2,
+                        "by": 3
+                    }
+                ]
+            }
+        },
+        {
+            "level": 94,
+            "seed": 94257,
+            "budget": 26,
+            "oldActions": 12,
+            "newActions": 12,
+            "oldMovesLeft": 14,
+            "newMovesLeft": 14,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 94,\n    \"seed\": 94257,\n    \"budget\": 26,\n    \"moves\": 0,\n    \"simulations\": 630,\n    \"depths\": 12,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"rainlight\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"sword\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 14,\n    \"faults\": []\n}",
+            "route": {
+                "level": 94,
+                "seed": 94257,
+                "budget": 26,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "480daceb9c4e92e5",
+                        "after": "b811d3d8dfbbaf91",
+                        "ax": 4,
+                        "ay": 8,
+                        "bx": 4,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "b811d3d8dfbbaf91",
+                        "after": "3046b0dfef43d41e",
+                        "ax": 5,
+                        "ay": 6,
+                        "bx": 6,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "3046b0dfef43d41e",
+                        "after": "4090b40590542dd1",
+                        "ax": 4,
+                        "ay": 8,
+                        "bx": 4,
+                        "by": 9
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "4090b40590542dd1",
+                        "after": "1d4ccf9c8c45e050",
+                        "ax": 5,
+                        "ay": 6,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "1d4ccf9c8c45e050",
+                        "after": "dee0b61ef5772559",
+                        "ax": 6,
+                        "ay": 5,
+                        "bx": 6,
+                        "by": 6
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "dee0b61ef5772559",
+                        "after": "4fddef13b46129ef",
+                        "ax": 3,
+                        "ay": 7,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "4fddef13b46129ef",
+                        "after": "8721d6953c3b4a19",
+                        "ax": 4,
+                        "ay": 4,
+                        "bx": 4,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "8721d6953c3b4a19",
+                        "after": "2f9e5f7501b6c0e5",
+                        "ax": 2,
+                        "ay": 7,
+                        "bx": 2,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "2f9e5f7501b6c0e5",
+                        "after": "bed9387a9e96ed51",
+                        "ax": 3,
+                        "ay": 6,
+                        "bx": 4,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "bed9387a9e96ed51",
+                        "after": "b1a8c066a762c668",
+                        "ax": 5,
+                        "ay": 6,
+                        "bx": 6,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "b1a8c066a762c668",
+                        "after": "a08bfa20c207cf21",
+                        "ax": 3,
+                        "ay": 4,
+                        "bx": 4,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "a08bfa20c207cf21",
+                        "after": "d3068bb785c2d977",
+                        "ax": 4,
+                        "ay": 2,
+                        "bx": 4,
+                        "by": 3
+                    }
+                ]
+            }
+        },
+        {
+            "level": 94,
+            "seed": 194276,
+            "budget": 26,
+            "oldActions": 11,
+            "newActions": 11,
+            "oldMovesLeft": 15,
+            "newMovesLeft": 15,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 94,\n    \"seed\": 194276,\n    \"budget\": 26,\n    \"moves\": 0,\n    \"simulations\": 593,\n    \"depths\": 11,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"rainlight\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"sword\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 15,\n    \"faults\": []\n}",
+            "route": {
+                "level": 94,
+                "seed": 194276,
+                "budget": 26,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "480daceb9c4e92e5",
+                        "after": "420e972e7b3d28b3",
+                        "ax": 4,
+                        "ay": 8,
+                        "bx": 4,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "420e972e7b3d28b3",
+                        "after": "072868177f854ef4",
+                        "ax": 5,
+                        "ay": 6,
+                        "bx": 5,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "072868177f854ef4",
+                        "after": "984f6065e3877ac1",
+                        "ax": 5,
+                        "ay": 6,
+                        "bx": 5,
+                        "by": 7
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "984f6065e3877ac1",
+                        "after": "55073bac64e36849",
+                        "ax": 4,
+                        "ay": 8,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "55073bac64e36849",
+                        "after": "a5485a23ccb498d2",
+                        "ax": 3,
+                        "ay": 6,
+                        "bx": 3,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "a5485a23ccb498d2",
+                        "after": "d8778278b752903e",
+                        "ax": 5,
+                        "ay": 6,
+                        "bx": 5,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "d8778278b752903e",
+                        "after": "fba6dcb2a6f2df7c",
+                        "ax": 5,
+                        "ay": 6,
+                        "bx": 6,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "fba6dcb2a6f2df7c",
+                        "after": "bdab7711001a805a",
+                        "ax": 7,
+                        "ay": 8,
+                        "bx": 7,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "bdab7711001a805a",
+                        "after": "0570a95bea1650c5",
+                        "ax": 4,
+                        "ay": 9,
+                        "bx": 4,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "0570a95bea1650c5",
+                        "after": "23fa4ca6745d9935",
+                        "ax": 1,
+                        "ay": 5,
+                        "bx": 2,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "23fa4ca6745d9935",
+                        "after": "066d28e58a1c9a2b",
+                        "ax": 2,
+                        "ay": 5,
+                        "bx": 3,
+                        "by": 5
+                    }
+                ]
+            }
+        },
+        {
+            "level": 94,
+            "seed": 294290,
+            "budget": 26,
+            "oldActions": 11,
+            "newActions": 11,
+            "oldMovesLeft": 15,
+            "newMovesLeft": 15,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 94,\n    \"seed\": 294290,\n    \"budget\": 26,\n    \"moves\": 0,\n    \"simulations\": 535,\n    \"depths\": 11,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"rainlight\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"sword\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 15,\n    \"faults\": []\n}",
+            "route": {
+                "level": 94,
+                "seed": 294290,
+                "budget": 26,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "480daceb9c4e92e5",
+                        "after": "1f5a78527f6b275b",
+                        "ax": 4,
+                        "ay": 8,
+                        "bx": 4,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "1f5a78527f6b275b",
+                        "after": "f99b51dc12e69f80",
+                        "ax": 4,
+                        "ay": 7,
+                        "bx": 5,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "f99b51dc12e69f80",
+                        "after": "5c9cc81a9107c33c",
+                        "ax": 5,
+                        "ay": 8,
+                        "bx": 5,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "5c9cc81a9107c33c",
+                        "after": "5c22736e46233dc8",
+                        "ax": 4,
+                        "ay": 7,
+                        "bx": 5,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "5c22736e46233dc8",
+                        "after": "73b17b0d256fdaa6",
+                        "ax": 3,
+                        "ay": 6,
+                        "bx": 3,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "73b17b0d256fdaa6",
+                        "after": "04647d6070988ab0",
+                        "ax": 4,
+                        "ay": 6,
+                        "bx": 5,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "04647d6070988ab0",
+                        "after": "9e8321d0f47ad4f3",
+                        "ax": 4,
+                        "ay": 7,
+                        "bx": 4,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "9e8321d0f47ad4f3",
+                        "after": "a32863b6b28ebb03",
+                        "ax": 5,
+                        "ay": 7,
+                        "bx": 5,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "a32863b6b28ebb03",
+                        "after": "db35aa836a271ce3",
+                        "ax": 1,
+                        "ay": 7,
+                        "bx": 1,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "db35aa836a271ce3",
+                        "after": "895e25608c3a01c7",
+                        "ax": 4,
+                        "ay": 6,
+                        "bx": 4,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "895e25608c3a01c7",
+                        "after": "6d7788dab298d33b",
+                        "ax": 2,
+                        "ay": 4,
+                        "bx": 3,
+                        "by": 4
+                    }
+                ]
+            }
+        },
+        {
+            "level": 98,
+            "seed": 98257,
+            "budget": 23,
+            "oldActions": 23,
+            "newActions": 23,
+            "oldMovesLeft": 0,
+            "newMovesLeft": 0,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 98,\n    \"seed\": 98257,\n    \"budget\": 23,\n    \"moves\": 0,\n    \"simulations\": 2836,\n    \"depths\": 23,\n    \"policies\": 6,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"crate\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"egg\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"ironseal\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 0,\n    \"faults\": []\n}",
+            "route": {
+                "level": 98,
+                "seed": 98257,
+                "budget": 23,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "142b51b8e7358a38",
+                        "after": "3f064a763adbb6ef",
+                        "ax": 2,
+                        "ay": 9,
+                        "bx": 2,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "3f064a763adbb6ef",
+                        "after": "dc6f0fa355ea62fd",
+                        "ax": 2,
+                        "ay": 8,
+                        "bx": 2,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "dc6f0fa355ea62fd",
+                        "after": "e0fe96ac834e2423",
+                        "ax": 3,
+                        "ay": 9,
+                        "bx": 3,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "e0fe96ac834e2423",
+                        "after": "905585c01787f8bb",
+                        "ax": 1,
+                        "ay": 8,
+                        "bx": 1,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "905585c01787f8bb",
+                        "after": "6daab357897b5fa0",
+                        "ax": 1,
+                        "ay": 8,
+                        "bx": 2,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "6daab357897b5fa0",
+                        "after": "4afb216ed5122c69",
+                        "ax": 1,
+                        "ay": 8,
+                        "bx": 1,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "4afb216ed5122c69",
+                        "after": "7f79f8a8f37d3ce5",
+                        "ax": 1,
+                        "ay": 8,
+                        "bx": 1,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "7f79f8a8f37d3ce5",
+                        "after": "7c2f935f20951c3c",
+                        "ax": 0,
+                        "ay": 10,
+                        "bx": 1,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "7c2f935f20951c3c",
+                        "after": "b039538a41f7d80f",
+                        "ax": 2,
+                        "ay": 8,
+                        "bx": 3,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "b039538a41f7d80f",
+                        "after": "767371049c89192a",
+                        "ax": 2,
+                        "ay": 8,
+                        "bx": 3,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "767371049c89192a",
+                        "after": "d326cccc31f78858",
+                        "ax": 1,
+                        "ay": 8,
+                        "bx": 1,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "d326cccc31f78858",
+                        "after": "d16ff3697d33154b",
+                        "ax": 1,
+                        "ay": 8,
+                        "bx": 1,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "d16ff3697d33154b",
+                        "after": "a76ef08313ebf854",
+                        "ax": 3,
+                        "ay": 10,
+                        "bx": 4,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "a76ef08313ebf854",
+                        "after": "3bf96199d09f5c88",
+                        "ax": 2,
+                        "ay": 10,
+                        "bx": 3,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "3bf96199d09f5c88",
+                        "after": "989aa6a06bb03dec",
+                        "ax": 2,
+                        "ay": 9,
+                        "bx": 3,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "989aa6a06bb03dec",
+                        "after": "dd2178766ccded38",
+                        "ax": 3,
+                        "ay": 9,
+                        "bx": 3,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "dd2178766ccded38",
+                        "after": "0e5ddd588c43d0f8",
+                        "ax": 2,
+                        "ay": 8,
+                        "bx": 3,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "0e5ddd588c43d0f8",
+                        "after": "3b64b2a8a21591b9",
+                        "ax": 3,
+                        "ay": 8,
+                        "bx": 4,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "3b64b2a8a21591b9",
+                        "after": "c6cfd4c91af6e324",
+                        "ax": 1,
+                        "ay": 9,
+                        "bx": 1,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c6cfd4c91af6e324",
+                        "after": "dc277ec0cebc89e1",
+                        "ax": 6,
+                        "ay": 4,
+                        "bx": 6,
+                        "by": 5
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "dc277ec0cebc89e1",
+                        "after": "551dc54e0901c868",
+                        "ax": 2,
+                        "ay": 6,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "551dc54e0901c868",
+                        "after": "5593103600beb64c",
+                        "ax": 4,
+                        "ay": 8,
+                        "bx": 5,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "5593103600beb64c",
+                        "after": "5c6dcca97169ceb5",
+                        "ax": 6,
+                        "ay": 4,
+                        "bx": 6,
+                        "by": 5
+                    }
+                ]
+            }
+        },
+        {
+            "level": 98,
+            "seed": 198278,
+            "budget": 23,
+            "oldActions": 20,
+            "newActions": 20,
+            "oldMovesLeft": 3,
+            "newMovesLeft": 3,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 98,\n    \"seed\": 198278,\n    \"budget\": 23,\n    \"moves\": 0,\n    \"simulations\": 2327,\n    \"depths\": 23,\n    \"policies\": 5,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"crate\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"egg\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"ironseal\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 3,\n    \"faults\": []\n}",
+            "route": {
+                "level": 98,
+                "seed": 198278,
+                "budget": 23,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "142b51b8e7358a38",
+                        "after": "a79f5917418ab8ff",
+                        "ax": 2,
+                        "ay": 9,
+                        "bx": 2,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "a79f5917418ab8ff",
+                        "after": "d838ac4cfaf90277",
+                        "ax": 0,
+                        "ay": 9,
+                        "bx": 1,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "d838ac4cfaf90277",
+                        "after": "6078424c54523a4b",
+                        "ax": 2,
+                        "ay": 9,
+                        "bx": 2,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "6078424c54523a4b",
+                        "after": "94c34612c5968c69",
+                        "ax": 0,
+                        "ay": 9,
+                        "bx": 1,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "94c34612c5968c69",
+                        "after": "fb52bf6a4ad65ed6",
+                        "ax": 1,
+                        "ay": 9,
+                        "bx": 1,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "fb52bf6a4ad65ed6",
+                        "after": "1358d9e7b0d80b70",
+                        "ax": 1,
+                        "ay": 8,
+                        "bx": 1,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "1358d9e7b0d80b70",
+                        "after": "c047472886c585f6",
+                        "ax": 1,
+                        "ay": 8,
+                        "bx": 1,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c047472886c585f6",
+                        "after": "c7747e3cecf6c62c",
+                        "ax": 2,
+                        "ay": 9,
+                        "bx": 2,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c7747e3cecf6c62c",
+                        "after": "344c3cc29bc109cb",
+                        "ax": 1,
+                        "ay": 9,
+                        "bx": 1,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "344c3cc29bc109cb",
+                        "after": "5686807cabc9e355",
+                        "ax": 3,
+                        "ay": 8,
+                        "bx": 3,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "5686807cabc9e355",
+                        "after": "5df2f9388fc82e36",
+                        "ax": 5,
+                        "ay": 9,
+                        "bx": 5,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "5df2f9388fc82e36",
+                        "after": "dbdde3e765819da1",
+                        "ax": 3,
+                        "ay": 9,
+                        "bx": 3,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "dbdde3e765819da1",
+                        "after": "e83063dac5a6ef09",
+                        "ax": 4,
+                        "ay": 10,
+                        "bx": 5,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "e83063dac5a6ef09",
+                        "after": "38b9212e1d50ff6b",
+                        "ax": 0,
+                        "ay": 8,
+                        "bx": 0,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "38b9212e1d50ff6b",
+                        "after": "c0d16d1bd60cdc3f",
+                        "ax": 3,
+                        "ay": 8,
+                        "bx": 4,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c0d16d1bd60cdc3f",
+                        "after": "3d95b4ecfd14d10b",
+                        "ax": 2,
+                        "ay": 8,
+                        "bx": 2,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "3d95b4ecfd14d10b",
+                        "after": "1c2c8a93782b0217",
+                        "ax": 2,
+                        "ay": 8,
+                        "bx": 3,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "1c2c8a93782b0217",
+                        "after": "45c55921d3b7c8af",
+                        "ax": 5,
+                        "ay": 4,
+                        "bx": 6,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "45c55921d3b7c8af",
+                        "after": "76bedb33aa20ef1b",
+                        "ax": 1,
+                        "ay": 2,
+                        "bx": 2,
+                        "by": 2
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "76bedb33aa20ef1b",
+                        "after": "d3f2ab7a79341420",
+                        "ax": 0,
+                        "ay": 3,
+                        "bx": 1,
+                        "by": 3
+                    }
+                ]
+            }
+        },
+        {
+            "level": 98,
+            "seed": 298290,
+            "budget": 23,
+            "oldActions": 22,
+            "newActions": 22,
+            "oldMovesLeft": 1,
+            "newMovesLeft": 1,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 98,\n    \"seed\": 298290,\n    \"budget\": 23,\n    \"moves\": 0,\n    \"simulations\": 21778,\n    \"depths\": 23,\n    \"policies\": 18,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"crate\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"egg\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"ironseal\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 1,\n    \"faults\": []\n}",
+            "route": {
+                "level": 98,
+                "seed": 298290,
+                "budget": 23,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "142b51b8e7358a38",
+                        "after": "e0d83608caeef807",
+                        "ax": 2,
+                        "ay": 9,
+                        "bx": 2,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "e0d83608caeef807",
+                        "after": "83529736b6a5d8be",
+                        "ax": 1,
+                        "ay": 9,
+                        "bx": 1,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "83529736b6a5d8be",
+                        "after": "ba375fa120c17c5f",
+                        "ax": 2,
+                        "ay": 8,
+                        "bx": 2,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "ba375fa120c17c5f",
+                        "after": "4f00fd9340716a22",
+                        "ax": 1,
+                        "ay": 8,
+                        "bx": 1,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "4f00fd9340716a22",
+                        "after": "25683259ffc33a8f",
+                        "ax": 3,
+                        "ay": 9,
+                        "bx": 3,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "25683259ffc33a8f",
+                        "after": "7e11082c443f7a6a",
+                        "ax": 0,
+                        "ay": 8,
+                        "bx": 1,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "7e11082c443f7a6a",
+                        "after": "55a3d212a3d61459",
+                        "ax": 3,
+                        "ay": 8,
+                        "bx": 3,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "55a3d212a3d61459",
+                        "after": "dcd596503b1dfae5",
+                        "ax": 2,
+                        "ay": 10,
+                        "bx": 3,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "dcd596503b1dfae5",
+                        "after": "d066186eac638d06",
+                        "ax": 2,
+                        "ay": 8,
+                        "bx": 3,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "d066186eac638d06",
+                        "after": "34526dd1458a7b5c",
+                        "ax": 1,
+                        "ay": 8,
+                        "bx": 1,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "34526dd1458a7b5c",
+                        "after": "fa444e755a59a62d",
+                        "ax": 1,
+                        "ay": 8,
+                        "bx": 1,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "fa444e755a59a62d",
+                        "after": "2f3e61afb1051c3d",
+                        "ax": 5,
+                        "ay": 10,
+                        "bx": 6,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "2f3e61afb1051c3d",
+                        "after": "c064b942eed7ddc7",
+                        "ax": 5,
+                        "ay": 8,
+                        "bx": 5,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c064b942eed7ddc7",
+                        "after": "e558ce4a178a0dd6",
+                        "ax": 2,
+                        "ay": 9,
+                        "bx": 3,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "e558ce4a178a0dd6",
+                        "after": "f32b493abb53e8f6",
+                        "ax": 3,
+                        "ay": 9,
+                        "bx": 3,
+                        "by": 10
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "f32b493abb53e8f6",
+                        "after": "4a9bddf6c7a0a09f",
+                        "ax": 5,
+                        "ay": 8,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "4a9bddf6c7a0a09f",
+                        "after": "c4c1eeee52191a2c",
+                        "ax": 7,
+                        "ay": 8,
+                        "bx": 7,
+                        "by": 9
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "c4c1eeee52191a2c",
+                        "after": "f49861a4c955bf16",
+                        "ax": 6,
+                        "ay": 6,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "f49861a4c955bf16",
+                        "after": "c97e2600a74f17f0",
+                        "ax": 3,
+                        "ay": 8,
+                        "bx": 3,
+                        "by": 9
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "c97e2600a74f17f0",
+                        "after": "37025ac635dccf11",
+                        "ax": 3,
+                        "ay": 1,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "37025ac635dccf11",
+                        "after": "08a5a5d879d72b01",
+                        "ax": 1,
+                        "ay": 3,
+                        "bx": 1,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "08a5a5d879d72b01",
+                        "after": "807fd704d9beabfd",
+                        "ax": 2,
+                        "ay": 9,
+                        "bx": 2,
+                        "by": 10
+                    }
+                ]
+            }
+        },
+        {
+            "level": 108,
+            "seed": 108023,
+            "budget": 22,
+            "oldActions": 11,
+            "newActions": 14,
+            "oldMovesLeft": 11,
+            "newMovesLeft": 8,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 108,\n    \"seed\": 108023,\n    \"budget\": 22,\n    \"moves\": 0,\n    \"simulations\": 338,\n    \"depths\": 14,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"floor\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"pumpkin\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"rainlight\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 8,\n    \"faults\": []\n}",
+            "route": {
+                "level": 108,
+                "seed": 108023,
+                "budget": 22,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "201820a20916ec40",
+                        "after": "7d999bcf102853f1",
+                        "ax": 6,
+                        "ay": 9,
+                        "bx": 6,
+                        "by": 10
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "7d999bcf102853f1",
+                        "after": "372b5be4d5dda83b",
+                        "ax": 5,
+                        "ay": 8,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "372b5be4d5dda83b",
+                        "after": "743efd4ea6652fde",
+                        "ax": 3,
+                        "ay": 9,
+                        "bx": 4,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "743efd4ea6652fde",
+                        "after": "54c267f699ed32c0",
+                        "ax": 6,
+                        "ay": 7,
+                        "bx": 6,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "54c267f699ed32c0",
+                        "after": "437e056c6ccfbbd4",
+                        "ax": 7,
+                        "ay": 7,
+                        "bx": 7,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "437e056c6ccfbbd4",
+                        "after": "a16311323dc01063",
+                        "ax": 5,
+                        "ay": 6,
+                        "bx": 6,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "a16311323dc01063",
+                        "after": "11a01f8e6f57dba2",
+                        "ax": 3,
+                        "ay": 5,
+                        "bx": 3,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "11a01f8e6f57dba2",
+                        "after": "e361e003b2e445ec",
+                        "ax": 3,
+                        "ay": 4,
+                        "bx": 4,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "e361e003b2e445ec",
+                        "after": "663a14dc8d1f3f4e",
+                        "ax": 2,
+                        "ay": 6,
+                        "bx": 3,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "663a14dc8d1f3f4e",
+                        "after": "4621a2cf5f7130d5",
+                        "ax": 2,
+                        "ay": 7,
+                        "bx": 2,
+                        "by": 8
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "4621a2cf5f7130d5",
+                        "after": "2f13988bbff64077",
+                        "ax": 5,
+                        "ay": 5,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "2f13988bbff64077",
+                        "after": "6ff0d78a469e092d",
+                        "ax": 6,
+                        "ay": 8,
+                        "bx": 7,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "6ff0d78a469e092d",
+                        "after": "e8a2d93af5ce3fb1",
+                        "ax": 1,
+                        "ay": 4,
+                        "bx": 2,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "e8a2d93af5ce3fb1",
+                        "after": "728d2ce5814a75cb",
+                        "ax": 3,
+                        "ay": 3,
+                        "bx": 3,
+                        "by": 4
+                    }
+                ]
+            }
+        },
+        {
+            "level": 114,
+            "seed": 114023,
+            "budget": 21,
+            "oldActions": 10,
+            "newActions": 15,
+            "oldMovesLeft": 11,
+            "newMovesLeft": 6,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 114,\n    \"seed\": 114023,\n    \"budget\": 21,\n    \"moves\": 0,\n    \"simulations\": 316,\n    \"depths\": 15,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"egg\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"sword\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 6,\n    \"faults\": []\n}",
+            "route": {
+                "level": 114,
+                "seed": 114023,
+                "budget": 21,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "e1696ff57fa9d59f",
+                        "after": "4f7e4d9ce2658c61",
+                        "ax": 5,
+                        "ay": 4,
+                        "bx": 5,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "4f7e4d9ce2658c61",
+                        "after": "4e01a1b1c054f537",
+                        "ax": 3,
+                        "ay": 4,
+                        "bx": 4,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "4e01a1b1c054f537",
+                        "after": "bb2adc04d720a667",
+                        "ax": 3,
+                        "ay": 10,
+                        "bx": 4,
+                        "by": 10
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "bb2adc04d720a667",
+                        "after": "57496ef58776a62b",
+                        "ax": 4,
+                        "ay": 8,
+                        "bx": 4,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "57496ef58776a62b",
+                        "after": "e235a15708f88b6d",
+                        "ax": 3,
+                        "ay": 5,
+                        "bx": 3,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "e235a15708f88b6d",
+                        "after": "ca0a01db7502fd2c",
+                        "ax": 2,
+                        "ay": 4,
+                        "bx": 3,
+                        "by": 4
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "ca0a01db7502fd2c",
+                        "after": "cc6866764749ff8a",
+                        "ax": 2,
+                        "ay": 7,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "cc6866764749ff8a",
+                        "after": "0f786ae74b83eb2c",
+                        "ax": 2,
+                        "ay": 5,
+                        "bx": 3,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "0f786ae74b83eb2c",
+                        "after": "44af2c74c7b65217",
+                        "ax": 1,
+                        "ay": 9,
+                        "bx": 2,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "44af2c74c7b65217",
+                        "after": "ffc69a4284944658",
+                        "ax": 2,
+                        "ay": 4,
+                        "bx": 3,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "ffc69a4284944658",
+                        "after": "de7946be96d0642f",
+                        "ax": 2,
+                        "ay": 7,
+                        "bx": 3,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "de7946be96d0642f",
+                        "after": "f69a584a6f2dbe08",
+                        "ax": 5,
+                        "ay": 6,
+                        "bx": 5,
+                        "by": 7
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "f69a584a6f2dbe08",
+                        "after": "01b60eb083711b37",
+                        "ax": 5,
+                        "ay": 2,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "01b60eb083711b37",
+                        "after": "027fe0b26c28408b",
+                        "ax": 1,
+                        "ay": 4,
+                        "bx": 2,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "027fe0b26c28408b",
+                        "after": "192fe95b1815476d",
+                        "ax": 2,
+                        "ay": 6,
+                        "bx": 2,
+                        "by": 7
+                    }
+                ]
+            }
+        },
+        {
+            "level": 126,
+            "seed": 126023,
+            "budget": 25,
+            "oldActions": 10,
+            "newActions": 18,
+            "oldMovesLeft": 15,
+            "newMovesLeft": 7,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 126,\n    \"seed\": 126023,\n    \"budget\": 25,\n    \"moves\": 0,\n    \"simulations\": 417,\n    \"depths\": 18,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"floor\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"ironseal\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"rainlight\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 7,\n    \"faults\": []\n}",
+            "route": {
+                "level": 126,
+                "seed": 126023,
+                "budget": 25,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "51c9809801677199",
+                        "after": "7ef6594af9a1e555",
+                        "ax": 7,
+                        "ay": 5,
+                        "bx": 7,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "7ef6594af9a1e555",
+                        "after": "f965a6595e9a0638",
+                        "ax": 7,
+                        "ay": 4,
+                        "bx": 7,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "f965a6595e9a0638",
+                        "after": "43be6ba1d270468e",
+                        "ax": 6,
+                        "ay": 5,
+                        "bx": 6,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "43be6ba1d270468e",
+                        "after": "371d9d16c79029b9",
+                        "ax": 5,
+                        "ay": 4,
+                        "bx": 6,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "371d9d16c79029b9",
+                        "after": "578fea30416a8d12",
+                        "ax": 0,
+                        "ay": 7,
+                        "bx": 0,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "578fea30416a8d12",
+                        "after": "b7a1e92c942e802f",
+                        "ax": 1,
+                        "ay": 5,
+                        "bx": 2,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "b7a1e92c942e802f",
+                        "after": "63285beb74298420",
+                        "ax": 1,
+                        "ay": 4,
+                        "bx": 1,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "63285beb74298420",
+                        "after": "36884e462925d753",
+                        "ax": 6,
+                        "ay": 4,
+                        "bx": 6,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "36884e462925d753",
+                        "after": "011d138996bc4bd4",
+                        "ax": 6,
+                        "ay": 4,
+                        "bx": 7,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "011d138996bc4bd4",
+                        "after": "7309d7803765d8a8",
+                        "ax": 5,
+                        "ay": 5,
+                        "bx": 5,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "7309d7803765d8a8",
+                        "after": "6612a9bece330742",
+                        "ax": 0,
+                        "ay": 6,
+                        "bx": 0,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "6612a9bece330742",
+                        "after": "8cbd9e7467356e48",
+                        "ax": 5,
+                        "ay": 7,
+                        "bx": 6,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "8cbd9e7467356e48",
+                        "after": "1de5e639a2c7e294",
+                        "ax": 6,
+                        "ay": 4,
+                        "bx": 7,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "1de5e639a2c7e294",
+                        "after": "2a082e1c8ace58b5",
+                        "ax": 3,
+                        "ay": 7,
+                        "bx": 3,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "2a082e1c8ace58b5",
+                        "after": "f0e304c9daa537b6",
+                        "ax": 4,
+                        "ay": 5,
+                        "bx": 5,
+                        "by": 5
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "f0e304c9daa537b6",
+                        "after": "2663733e3aae2446",
+                        "ax": 4,
+                        "ay": 3,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "2663733e3aae2446",
+                        "after": "9855d135360938b5",
+                        "ax": 5,
+                        "ay": 0,
+                        "bx": 6,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "9855d135360938b5",
+                        "after": "892b08a90e5d9224",
+                        "ax": 1,
+                        "ay": 0,
+                        "bx": 2,
+                        "by": 0
+                    }
+                ]
+            }
+        },
+        {
+            "level": 133,
+            "seed": 133023,
+            "budget": 23,
+            "oldActions": 11,
+            "newActions": 14,
+            "oldMovesLeft": 12,
+            "newMovesLeft": 9,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 133,\n    \"seed\": 133023,\n    \"budget\": 23,\n    \"moves\": 0,\n    \"simulations\": 350,\n    \"depths\": 14,\n    \"policies\": 1,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"crate\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"egg\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"ghost\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 9,\n    \"faults\": []\n}",
+            "route": {
+                "level": 133,
+                "seed": 133023,
+                "budget": 23,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "f496f367d5b31814",
+                        "after": "ed774698df2bb3a1",
+                        "ax": 2,
+                        "ay": 8,
+                        "bx": 2,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "ed774698df2bb3a1",
+                        "after": "3a705c19ec5888fe",
+                        "ax": 1,
+                        "ay": 8,
+                        "bx": 1,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "3a705c19ec5888fe",
+                        "after": "c8cba00b5e912253",
+                        "ax": 0,
+                        "ay": 5,
+                        "bx": 0,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c8cba00b5e912253",
+                        "after": "2460d602aa161809",
+                        "ax": 4,
+                        "ay": 9,
+                        "bx": 5,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "2460d602aa161809",
+                        "after": "2046ee3e5e8032f8",
+                        "ax": 0,
+                        "ay": 4,
+                        "bx": 0,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "2046ee3e5e8032f8",
+                        "after": "72cf1c7693daa18f",
+                        "ax": 2,
+                        "ay": 6,
+                        "bx": 2,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "72cf1c7693daa18f",
+                        "after": "9fee87f7a7541f9c",
+                        "ax": 1,
+                        "ay": 6,
+                        "bx": 1,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "9fee87f7a7541f9c",
+                        "after": "0973cd32f3c96066",
+                        "ax": 2,
+                        "ay": 2,
+                        "bx": 3,
+                        "by": 2
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "0973cd32f3c96066",
+                        "after": "cc8396298e4fd49b",
+                        "ax": 2,
+                        "ay": 4,
+                        "bx": 2,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "cc8396298e4fd49b",
+                        "after": "c8e313070ed44910",
+                        "ax": 4,
+                        "ay": 7,
+                        "bx": 5,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c8e313070ed44910",
+                        "after": "2b69e7c2bfc16c8a",
+                        "ax": 4,
+                        "ay": 6,
+                        "bx": 4,
+                        "by": 7
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "2b69e7c2bfc16c8a",
+                        "after": "cad410bf255fdf59",
+                        "ax": 2,
+                        "ay": 5,
+                        "bx": 3,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "cad410bf255fdf59",
+                        "after": "d33fcd85db0f95b2",
+                        "ax": 4,
+                        "ay": 6,
+                        "bx": 5,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "d33fcd85db0f95b2",
+                        "after": "de1bdbddc8127348",
+                        "ax": 3,
+                        "ay": 4,
+                        "bx": 4,
+                        "by": 4
+                    }
+                ]
+            }
+        },
+        {
+            "level": 138,
+            "seed": 138023,
+            "budget": 21,
+            "oldActions": 16,
+            "newActions": 16,
+            "oldMovesLeft": 5,
+            "newMovesLeft": 5,
+            "status": "WON",
+            "diagnostic": "{\n    \"level\": 138,\n    \"seed\": 138023,\n    \"budget\": 21,\n    \"moves\": 0,\n    \"simulations\": 1698,\n    \"depths\": 21,\n    \"policies\": 3,\n    \"bestRemaining\": 0,\n    \"milliseconds\": 0.0,\n    \"verified\": true,\n    \"retained\": false,\n    \"openingPassed\": false,\n    \"checkpointPassed\": false,\n    \"status\": \"Won\",\n    \"error\": \"\",\n    \"definitionSha256\": \"\",\n    \"bestGoals\": [\n        {\n            \"family\": \"launcher\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"millcart\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"pumpkin\",\n            \"count\": 0\n        },\n        {\n            \"family\": \"rainlight\",\n            \"count\": 0\n        }\n    ],\n    \"bestStatus\": \"Won\",\n    \"bestMoves\": 5,\n    \"faults\": []\n}",
+            "route": {
+                "level": 138,
+                "seed": 138023,
+                "budget": 21,
+                "expectedStatus": "Won",
+                "actions": [
+                    {
+                        "kind": "swap",
+                        "before": "7d02b97772111a86",
+                        "after": "158fbcc6db36e089",
+                        "ax": 5,
+                        "ay": 8,
+                        "bx": 5,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "158fbcc6db36e089",
+                        "after": "e44e574aa0426971",
+                        "ax": 2,
+                        "ay": 8,
+                        "bx": 3,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "e44e574aa0426971",
+                        "after": "ad0a419c926bd60c",
+                        "ax": 2,
+                        "ay": 10,
+                        "bx": 3,
+                        "by": 10
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "ad0a419c926bd60c",
+                        "after": "15065f26c7d91f1c",
+                        "ax": 2,
+                        "ay": 7,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "15065f26c7d91f1c",
+                        "after": "6b88a19cec2b8e1b",
+                        "ax": 2,
+                        "ay": 8,
+                        "bx": 3,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "6b88a19cec2b8e1b",
+                        "after": "2026946c7773b562",
+                        "ax": 3,
+                        "ay": 8,
+                        "bx": 3,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "2026946c7773b562",
+                        "after": "59380e95af7cb924",
+                        "ax": 2,
+                        "ay": 9,
+                        "bx": 3,
+                        "by": 9
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "59380e95af7cb924",
+                        "after": "2924b1a9321e246a",
+                        "ax": 1,
+                        "ay": 7,
+                        "bx": 1,
+                        "by": 8
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "2924b1a9321e246a",
+                        "after": "a952bd6213ba8d7b",
+                        "ax": 2,
+                        "ay": 6,
+                        "bx": 3,
+                        "by": 6
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "a952bd6213ba8d7b",
+                        "after": "414743514b44d054",
+                        "ax": 1,
+                        "ay": 7,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "414743514b44d054",
+                        "after": "07c795c7645b064e",
+                        "ax": 4,
+                        "ay": 6,
+                        "bx": 5,
+                        "by": 6
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "07c795c7645b064e",
+                        "after": "e1b1d73c6f915264",
+                        "ax": 5,
+                        "ay": 4,
+                        "bx": 5,
+                        "by": 5
+                    },
+                    {
+                        "kind": "tap",
+                        "before": "e1b1d73c6f915264",
+                        "after": "08b847f6c46a04f4",
+                        "ax": 2,
+                        "ay": 7,
+                        "bx": 0,
+                        "by": 0
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "08b847f6c46a04f4",
+                        "after": "c1d8f72d549187d8",
+                        "ax": 3,
+                        "ay": 4,
+                        "bx": 4,
+                        "by": 4
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "c1d8f72d549187d8",
+                        "after": "4727920c9aa7c3f5",
+                        "ax": 2,
+                        "ay": 5,
+                        "bx": 3,
+                        "by": 5
+                    },
+                    {
+                        "kind": "swap",
+                        "before": "4727920c9aa7c3f5",
+                        "after": "5ef203ad767ebea3",
+                        "ax": 2,
+                        "ay": 6,
+                        "bx": 2,
+                        "by": 7
+                    }
+                ]
+            }
+        }
+    ],
+    "errors": []
+}

@@ -9,6 +9,8 @@ using System.Reflection;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.Journey;
 using HeartOfTheRain.App.Localization;
+using HeartOfTheRain.App.PreLevel;
+using HeartOfTheRain.App.Profile;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -39,7 +41,7 @@ namespace HeartOfTheRain.Verification
         {
             public string status, unity, error;
             public int width, height, catalogIllustrations;
-            public string scope = "Unity Editor Play Mode with an isolated Home fixture. All chapter layouts in English and Russian, plus the live portrait Journey archive, reader, progression gates and locale switching.";
+            public string scope = "Unity Editor Play Mode with an isolated Home fixture. All chapter layouts in English and Russian, plus the live portrait Journey archive, retained navigation, illustration cache, reader, progression gates, locale switching and Home chapter artwork.";
             public List<Window> windows = new List<Window>();
             public List<string> checks = new List<string>();
         }
@@ -163,12 +165,16 @@ namespace HeartOfTheRain.Verification
             Check(catalog.chapters.Take(2).All(c => page.assets.Find(c.art)), "The first two approved chapter illustrations resolve through their existing sprites.");
 
             var artPaths = AssetDatabase.GetAllAssetPaths()
-                .Where(path => path.Contains("/Resources/" + ChapterArtRoot) && AssetDatabase.GetMainAssetTypeAtPath(path) == typeof(Texture2D))
+                .Where(path => (path.Contains("/Resources/" + ChapterArtRoot) || path.Contains("/Resources/GoldenHeart/JourneyIllustrations/")) &&
+                    AssetDatabase.GetMainAssetTypeAtPath(path) == typeof(Texture2D))
                 .Select(path => Path.ChangeExtension(path.Substring(path.IndexOf("/Resources/", StringComparison.Ordinal) + "/Resources/".Length), null))
                 .ToArray();
-            report.catalogIllustrations = artPaths.Length;
             Check(artPaths.Length == 98 && new HashSet<string>(artPaths, StringComparer.Ordinal).SetEquals(expected.Skip(2).Select(IllustrationResource)),
-                "Chapter 3 through Chapter 100 each have one loadable illustration resource path.");
+                "Chapters 3 through 100 each have one canonical illustration.");
+            report.catalogIllustrations = artPaths.Length;
+            foreach (var (number, sprite) in new[] { (3, page.assets.home.chapterThreeBackground), (4, page.assets.home.chapterFourBackground) })
+                Check(sprite && ExactIllustration(sprite.texture, number) && page.assets.Find(IllustrationKey(number)) == sprite,
+                    "Chapter " + number + " Journey artwork uses the same canonical sprite as Home.");
             Check(catalog.chapters.Skip(2).All(c => c.art == IllustrationKey(c.number)), "Every chapter after Chapter 2 links to its numbered illustration.");
 
             var session = new JourneySession(catalog);
@@ -184,8 +190,8 @@ namespace HeartOfTheRain.Verification
             session.SetProgress(49);
             Check(!session.Unlocked(2), "Chapter 2 stays locked through Level 49.");
             session.SetProgress(50);
-            Check(session.Cards().Select(c => c.number).SequenceEqual(new[] { 2, 1 }.Concat(expected.Skip(2))) &&
-                expected.Where(session.Unlocked).SequenceEqual(new[] { 1, 2 }), "At Level 50 the unlocked chapters sort newest first, followed by every locked chapter in order.");
+            Check(session.Cards().Select(c => c.number).SequenceEqual(expected) &&
+                expected.Where(session.Unlocked).SequenceEqual(new[] { 1, 2 }), "At Level 50 Chapters 1 and 2 are unlocked and all 100 cards stay in numerical order.");
             Check(!session.Open(3) && session.Open(2) && session.Next() && !session.Complete(2) && session.Open(1) && session.Complete(1),
                 "Level 50 unlocks the Chapter 2 story card while Chapter 3 stays locked.");
             Check(session.Open(2) && session.Next(), "Open the second page of Chapter 2 before testing its unlock threshold.");
@@ -292,6 +298,28 @@ namespace HeartOfTheRain.Verification
             return label ? label.GetComponent<Button>() : null;
         }
 
+        static void EnterJourney(int completed)
+        {
+            page.Hide();
+            page.ApplyCampaignProgress(completed);
+            page.home.NavigationRequested.Invoke("journey");
+        }
+
+        static void CheckEntry(int chapter, bool lastRow = false)
+        {
+            var button = OpenButton(chapter);
+            Check(button && EventSystem.current.currentSelectedGameObject == button.gameObject,
+                "Opening Journey focuses View Story for Chapter " + chapter + ".");
+            var card = (RectTransform)button.transform.parent;
+            var corners = new Vector3[4];
+            card.GetWorldCorners(corners);
+            float top = scroll.viewport.rect.yMax - scroll.viewport.InverseTransformPoint(corners[1]).y;
+            float bottom = scroll.viewport.rect.yMax - scroll.viewport.InverseTransformPoint(corners[0]).y;
+            Check(top >= -.5f && bottom <= scroll.viewport.rect.height + .5f &&
+                (lastRow ? scroll.verticalNormalizedPosition < .001f : Mathf.Abs(top - 14) < 1),
+                "The full Chapter " + chapter + " card is visible at its opening row, within the scroll limits.");
+        }
+
         static void AssertLocked(RawImage cover)
         {
             int chapter = ChapterOf(cover);
@@ -323,14 +351,14 @@ namespace HeartOfTheRain.Verification
             var mountedNumbers = mounted.Select(ChapterOf).ToArray();
             var order = new JourneySession(catalog);
             order.SetProgress(page.ReviewState.completedLevels);
-            var first = order.Cards().Take(2).ToArray();
             var layout = JourneyLayout.Build(scroll.viewport.rect.width, Screen.height / page.home.CurrentUIScale, order);
-            var top = layout.content.elements.First(e => e.id == "chapter-" + first[0].number);
-            var second = layout.content.elements.First(e => e.id == "chapter-" + first[1].number);
-            int limit = Mathf.CeilToInt(scroll.viewport.rect.height / (second.y - top.y)) + 3;
+            var cards = layout.content.elements.Where(e => e.parent == "" && e.id.StartsWith("chapter-", StringComparison.Ordinal)).ToArray();
+            int columns = cards.TakeWhile(e => e.y == cards[0].y).Count();
+            float rowStride = cards[columns].y - cards[0].y;
+            int limit = (Mathf.CeilToInt(scroll.viewport.rect.height / rowStride) + 3) * columns;
             var cache = Field<IDictionary>("loadedChapterArt");
             int archiveCount = Field<IDictionary>("archiveCards").Count;
-            var mountedArt = new HashSet<string>(mountedNumbers.Where(n => n >= 3).Select(IllustrationResource), StringComparer.Ordinal);
+            var mountedArt = new HashSet<string>(mountedNumbers.Where(n => n >= 5).Select(IllustrationResource), StringComparer.Ordinal);
             Check(mounted.Length > 0 && mounted.Length == archiveCount && mountedNumbers.Distinct().Count() == mounted.Length && mounted.Length <= limit,
                 position + " mounts unique visible chapter cards within the window and overscan limit.");
             Check(cache.Count <= mountedArt.Count && cache.Keys.Cast<string>().All(mountedArt.Contains),
@@ -345,10 +373,17 @@ namespace HeartOfTheRain.Verification
 
         static bool MountedIllustrationsReady() => MountedCovers().All(cover => ExactIllustration(cover.texture, ChapterOf(cover)));
 
-        static void Capture(string file, bool recordWindow = true)
+        static bool MountedIllustrationCacheSettled()
         {
-            var canvas = Field<Canvas>("canvas");
-            var owner = new GameObject("Journey gallery capture camera");
+            var mounted = new HashSet<string>(MountedCovers().Where(c => ChapterOf(c) >= 5)
+                .Select(c => IllustrationResource(ChapterOf(c))), StringComparer.Ordinal);
+            return Field<IDictionary>("loadedChapterArt").Keys.Cast<string>().All(mounted.Contains);
+        }
+
+        static void Capture(string file, bool recordWindow = true, Canvas canvas = null)
+        {
+            if (!canvas) canvas = Field<Canvas>("canvas");
+            var owner = new GameObject("Chapter artwork capture camera");
             owner.transform.position = new Vector3(-10000, 0, -10);
             var camera = owner.AddComponent<Camera>();
             camera.enabled = false;
@@ -492,6 +527,111 @@ namespace HeartOfTheRain.Verification
             MoveScroll(.5f, 2);
         }
 
+        static IEnumerator VerifyReplacementArtwork()
+        {
+            EnterJourney(100);
+            var session = new JourneySession(catalog);
+            session.SetProgress(100);
+            var layout = JourneyLayout.Build(scroll.viewport.rect.width, Screen.height / page.home.CurrentUIScale, session);
+            float travel = scroll.content.rect.height - scroll.viewport.rect.height;
+            for (int chapter = 3; chapter <= 10; chapter++)
+            {
+                scroll.StopMovement();
+                float top = layout.content.elements.Single(element => element.id == "chapter-" + chapter).y;
+                scroll.verticalNormalizedPosition = 1 - Mathf.Clamp01(top / travel);
+                yield return new WaitUntil(() => CenterVisible(Cover(chapter)) && ExactIllustration(Cover(chapter).texture, chapter));
+                report.checks.Add("The live Chapter " + chapter + " card loads its replacement artwork.");
+                if (chapter > 3) AssertLocked(Cover(chapter));
+                if (chapter == 10) Capture("Journey_Chapter10_Locked_720x1600.png", recordWindow: false);
+            }
+
+            EnterJourney(100);
+            var button = OpenButton(3);
+            Check(button && button.IsInteractable(), "Chapter 3 opens for reading after 100 clears.");
+            button.onClick.Invoke();
+            yield return new WaitUntil(() => ExactIllustration(Field<RawImage>("storyImage").texture, 3));
+            Check(page.Reading && page.ReviewState.readingChapter == 3, "The Chapter 3 reader uses the replacement illustration.");
+            yield return VerifyHomeChapterArtwork();
+        }
+
+        static IEnumerator VerifyHomeChapterArtwork()
+        {
+            page.Hide();
+            var home = page.home;
+            var state = home.State;
+            var original = (state.currentLevel, state.chapterNumber, state.completedLevelsInChapter);
+            var artwork = new[] { page.assets.home.chapterBackground, page.assets.home.chapterTwoBackground,
+                page.assets.home.chapterThreeBackground, page.assets.home.chapterFourBackground };
+            try
+            {
+                foreach (var (completed, chapter) in new[] { (49, 1), (50, 2), (99, 2), (100, 3), (149, 3), (150, 4) })
+                {
+                    state.currentLevel = CampaignFrontier.DisplayLevel(completed, CampaignProgression.NextPlayable(completed),
+                        CampaignProgression.MaxSupportedLevel);
+                    state.chapterNumber = CampaignProgression.HomeChapter(completed);
+                    state.completedLevelsInChapter = CampaignProgression.CompletedInChapter(completed);
+                    home.ApplyState(state);
+                    var sprite = artwork[chapter - 1];
+                    AssertHomeArtwork(sprite, "After " + completed + " clears, Home shows the Chapter " + chapter + " artwork.");
+                    if (completed != 100 && completed != 150) continue;
+
+                    page.UseHomeProgress();
+                    home.Request("journey");
+                    yield return new WaitUntil(() => CenterVisible(Cover(chapter)));
+                    Check(page.ReviewState.completedLevels == completed && Cover(chapter).texture == sprite.texture,
+                        "Journey opens the same active chapter artwork after " + completed + " clears.");
+                    scroll.StopMovement();
+                    scroll.verticalNormalizedPosition = 0;
+                    yield return new WaitUntil(() => CenterVisible(Cover(100)) && ExactIllustration(Cover(100).texture, 100));
+                    Check(!Cover(3) && !Cover(4) && Field<IDictionary>("loadedChapterArt").Keys.Cast<string>()
+                        .All(path => path != IllustrationResource(3) && path != IllustrationResource(4)),
+                        "Scrolling away retires both shared cards without adding their artwork to the pageable cache.");
+                    page.Request("home");
+                    AssertHomeArtwork(sprite, "Returning from Journey preserves the Chapter " + chapter + " Home and profile artwork.");
+                    Capture($"Home_Chapter{chapter}_720x1600.png", recordWindow: false, canvas: home.GetComponentInChildren<Canvas>());
+                }
+            }
+            finally
+            {
+                page.Hide();
+                (state.currentLevel, state.chapterNumber, state.completedLevelsInChapter) = original;
+                home.ApplyState(state);
+            }
+        }
+
+        static bool HiddenIllustrationsReleased() => Field<ResourceRequest>("chapterArtRequest") == null &&
+            Field<IDictionary>("loadedChapterArt").Count == 0;
+
+        static IEnumerator VerifyDeferredIllustrationRetirement()
+        {
+            EnterJourney(200);
+            yield return new WaitUntil(() => CenterVisible(Cover(5)) && ExactIllustration(Cover(5).texture, 5));
+            var cover = Cover(5);
+            var cache = Field<IDictionary>("loadedChapterArt");
+            int resident = cache.Count;
+            page.Request("home");
+            Check(!page.IsVisible && resident > 0 && cache.Count == resident,
+                "Returning Home defers chapter texture retirement beyond the navigation action.");
+            yield return new WaitUntil(HiddenIllustrationsReleased);
+            Check(cover && cover.texture && !ExactIllustration(cover.texture, 5),
+                "The hidden archive releases chapter art while retaining reusable cards with their placeholders.");
+            page.home.NavigationRequested.Invoke("journey");
+            Check(Cover(5) == cover, "Reopening after the cache drains reuses the visible chapter card.");
+            CheckEntry(5);
+            yield return new WaitUntil(() => ExactIllustration(cover.texture, 5));
+            Check(ExactIllustration(cover.texture, 5), "Reopening reloads the exact illustration into the retained chapter card.");
+            page.Hide();
+            page.UseHomeProgress();
+        }
+
+        static void AssertHomeArtwork(Sprite sprite, string description)
+        {
+            var home = page.home;
+            var background = home.GetComponentsInChildren<RawImage>().SingleOrDefault(image => image.name == "Chapter artwork");
+            Check(home.PresentationInteractable && sprite && sprite.texture && home.ProfileBackground == sprite &&
+                background && background.texture == sprite.texture, description);
+        }
+
         static void CheckRenderedReader(int chapterNumber, bool ending)
         {
             var chapter = catalog.chapters[chapterNumber - 1];
@@ -540,15 +680,29 @@ namespace HeartOfTheRain.Verification
                     if (!CenterVisible(chapter1) || !chapter2) return;
                     Check(chapter1.texture == page.assets.Find(catalog.chapters[0].art).texture &&
                         chapter2.texture == page.assets.Find(catalog.chapters[1].art).texture, "The first two gallery cards use their original, distinct illustrations.");
+                    CheckEntry(1);
                     RecordWindow("top");
                     AssertLocked(chapter2);
+                    var title = Field<Dictionary<string, RectTransform>>("nodes")["title"];
+                    page.Hide();
+                    page.home.NavigationRequested.Invoke("journey");
+                    Check(Cover(1) == chapter1 && Cover(2) == chapter2 &&
+                        Field<Dictionary<string, RectTransform>>("nodes")["title"] == title,
+                        "Opening the unchanged archive reuses its title and visible chapter cards.");
+                    CheckEntry(1);
+                    EnterJourney(50);
+                    Check(Field<Dictionary<string, RectTransform>>("nodes")["title"] != title && OpenButton(2),
+                        "Completing Chapter 1 refreshes the archive and unlocks Chapter 2 on reentry.");
+                    CheckEntry(2);
+                    EnterJourney(29);
+                    CheckEntry(1);
                     BeginReaderVerification(ReadFirstChapterInBothLanguages());
                     return;
                 }
                 if (phase == 2)
                 {
                     var cover = MountedCovers().FirstOrDefault(c => ChapterOf(c) >= 47 && ChapterOf(c) <= 54 && CenterVisible(c) && ExactIllustration(c.texture, ChapterOf(c)));
-                    if (!cover || !MountedIllustrationsReady()) return;
+                    if (!cover || !MountedIllustrationsReady() || !MountedIllustrationCacheSettled()) return;
                     RecordWindow("middle", cover);
                     AssertLocked(cover);
                     Capture("Journey_Middle_720x1600.png");
@@ -558,69 +712,123 @@ namespace HeartOfTheRain.Verification
                 if (phase == 3)
                 {
                     var cover = Cover(100);
-                    if (!CenterVisible(cover) || !ExactIllustration(cover.texture, 100) || !MountedIllustrationsReady()) return;
+                    if (!CenterVisible(cover) || !ExactIllustration(cover.texture, 100) || !MountedIllustrationsReady() || !MountedIllustrationCacheSettled()) return;
                     RecordWindow("bottom", cover);
                     AssertLocked(cover);
                     var range = cover.transform.parent.parent.Find("chapter-100-range").GetComponent<Text>().text;
                     Check(range.Contains("4951") && range.Contains("5000"), "Chapter 100 shows its own level range from 4951 to 5000.");
                     Check(scroll.verticalNormalizedPosition < .01f && !Cover(1), "The last card is reachable while the original window has unmounted.");
                     Capture("Journey_Chapter100_720x1600.png");
-                    page.ApplyCampaignProgress(50);
-                    MoveScroll(1, 4);
+                    EnterJourney(50);
+                    Move(4);
                     return;
                 }
                 if (phase == 4)
                 {
-                    var first = Cover(2);
-                    var second = Cover(1);
+                    var first = Cover(1);
+                    var second = Cover(2);
                     var third = Cover(3);
-                    if (!CenterVisible(first) || !second || !third || !OpenButton(1) || !OpenButton(2)) return;
-                    Check(first.transform.position.y > second.transform.position.y, "After Level 50 the live gallery places Chapter 2 above Chapter 1.");
-                    RecordWindow("top after Level 50");
+                    if (!first || !CenterVisible(second) || !third || Field<CanvasGroup>("fade").alpha < .99f || !MountedIllustrationCacheSettled()) return;
+                    CheckEntry(2);
+                    Check(first.transform.position.y > second.transform.position.y && second.transform.position.y > third.transform.position.y,
+                        "After 50 clears Chapter 1 is above the current Chapter 2 and Chapter 3 is below it.");
+                    RecordWindow("entry after 50 clears", second);
+                    Capture("Journey_Chapter2_Entry_720x1600.png");
                     AssertLocked(third);
-                    BeginReaderVerification(ReadChapterThen(2, false, () => MoveScroll(.995f, 5)));
+                    BeginReaderVerification(ReadChapterThen(2, false, () => MoveScroll(.998f, 5)));
                     return;
                 }
                 if (phase == 5)
                 {
-                    if (!CenterVisible(Cover(1)) || Mathf.Abs(scroll.verticalNormalizedPosition - .995f) >= .001f) return;
+                    if (!CenterVisible(Cover(1)) || Mathf.Abs(scroll.verticalNormalizedPosition - .998f) >= .001f) return;
                     BeginReaderVerification(ReadChapterThen(1, true, () =>
                     {
-                        page.ApplyCampaignProgress(JourneySession.LastLevel(100));
-                        MoveScroll(1, 6);
+                        EnterJourney(100);
+                        Move(6);
                     }));
                     return;
                 }
                 if (phase == 6)
                 {
-                    var cover = Cover(100);
-                    var button = OpenButton(100);
-                    if (!CenterVisible(cover) || !ExactIllustration(cover.texture, 100) || !button || !button.IsInteractable()) return;
-                    button.onClick.Invoke();
-                    Check(page.Reading && page.ReviewState.readingChapter == 100, "Chapter 100 opens from its completed fixture card.");
-                    phase = 7;
+                    if (!CenterVisible(Cover(3)) || !ExactIllustration(Cover(3).texture, 3) || Field<CanvasGroup>("fade").alpha < .99f || !MountedIllustrationCacheSettled()) return;
+                    CheckEntry(3);
+                    Check(!OpenButton(4), "Chapter 4 stays locked until 150 clears.");
+                    RecordWindow("entry after 100 clears", Cover(3));
+                    Capture("Journey_Chapter3_Entry_720x1600.png");
+                    page.home.SetUIScale(1);
+                    EnterJourney(50);
+                    CheckEntry(2);
+                    Check(Mathf.Abs(Cover(1).transform.position.y - Cover(2).transform.position.y) < 1 &&
+                        Cover(1).transform.position.x < Cover(2).transform.position.x,
+                        "In two columns, Chapter 2 opens on the right of Chapter 1 in the first row.");
+                    EnterJourney(100);
+                    Move(7);
                     return;
                 }
                 if (phase == 7)
+                {
+                    if (!CenterVisible(Cover(3)) || !ExactIllustration(Cover(3).texture, 3) ||
+                        !Cover(4) || !ExactIllustration(Cover(4).texture, 4) || Field<CanvasGroup>("fade").alpha < .99f || !MountedIllustrationCacheSettled()) return;
+                    CheckEntry(3);
+                    Check(Cover(2).transform.position.y > Cover(3).transform.position.y &&
+                        Mathf.Abs(Cover(3).transform.position.y - Cover(4).transform.position.y) < 1 &&
+                        Cover(3).transform.position.x < Cover(4).transform.position.x,
+                        "The two-column archive opens at the row for Chapters 3 and 4, below Chapters 1 and 2.");
+                    RecordWindow("two-column entry after 100 clears", Cover(3));
+                    Capture("Journey_TwoColumns_Chapter3_720x1600.png");
+                    page.home.SetUIScale(0);
+                    EnterJourney(JourneySession.LastLevel(100));
+                    Move(8);
+                    return;
+                }
+                if (phase == 8)
+                {
+                    var cover = Cover(100);
+                    var button = OpenButton(100);
+                    if (!CenterVisible(cover) || !ExactIllustration(cover.texture, 100) || !button || !button.IsInteractable()) return;
+                    CheckEntry(100, lastRow: true);
+                    button.onClick.Invoke();
+                    Check(page.Reading && page.ReviewState.readingChapter == 100, "Chapter 100 opens from its completed fixture card.");
+                    Move(9);
+                    return;
+                }
+                if (phase == 9)
                 {
                     if (!ExactIllustration(Field<RawImage>("storyImage").texture, 100)) return;
                     CheckRenderedReader(100, false);
                     page.Request("next");
                     CheckRenderedReader(100, true);
                     GameLocale.Select(0);
-                    phase = 8;
+                    Move(10);
                     return;
                 }
-                if (Field<int>("localeRevision") != GameLocale.Revision) return;
-                Check(page.Reading && page.ReviewState.readingChapter == 100 && page.ReviewState.beat == 1,
-                    "Changing language inside the reader preserves the chapter and ending page.");
-                CheckRenderedReader(100, true);
-                page.Request("previous");
-                CheckRenderedReader(100, false);
-                page.Hide();
-                Check(!page.IsVisible && page.home.PresentationInteractable && page.home.State.currentLevel == homeLevel,
-                    "Closing Journey restores Home input and leaves Home progression unchanged.");
-                Check(Field<IDictionary>("loadedChapterArt").Count == 0, "Closing Journey releases its on-demand illustration cache.");
+                if (phase == 10)
+                {
+                    if (Field<int>("localeRevision") != GameLocale.Revision) return;
+                    Check(page.Reading && page.ReviewState.readingChapter == 100 && page.ReviewState.beat == 1,
+                        "Changing language inside the reader preserves the chapter and ending page.");
+                    CheckRenderedReader(100, true);
+                    page.Request("previous");
+                    CheckRenderedReader(100, false);
+                    Move(11);
+                    BeginReaderVerification(VerifyReplacementArtwork());
+                    return;
+                }
+                if (phase == 11)
+                {
+                    Move(12);
+                    BeginReaderVerification(VerifyDeferredIllustrationRetirement());
+                    return;
+                }
+                if (phase == 12)
+                {
+                    Check(!page.IsVisible && page.home.PresentationInteractable && page.home.State.currentLevel == homeLevel,
+                        "Closing Journey restores Home input and leaves Home progression unchanged.");
+                    Move(13);
+                    return;
+                }
+                if (!HiddenIllustrationsReleased()) return;
+                Check(Field<IDictionary>("loadedChapterArt").Count == 0, "Closing Journey releases its on-demand illustration cache after navigation.");
                 Finish(null);
             }
             catch (Exception error) { Finish(error.ToString()); }

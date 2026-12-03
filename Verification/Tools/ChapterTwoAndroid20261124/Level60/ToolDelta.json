@@ -1,0 +1,52 @@
+{
+  "build": "Build060A",
+  "versionCode": 25,
+  "priorDeviceEvidenceSHA256": "fff8257828c4b38ddf81f4054e64b72a84ed0f66f1f5a273e4433f83ec695c9f",
+  "files": [
+    {
+      "path": "BuildLevel60.ps1",
+      "priorSHA256": "d71f81248bf643f895cdf054470e6629156f05e54c0c0cba2d491e67f84bdf33",
+      "sha256": "26e1da0dbb4fe964175550fc77f4b3bf765d689ce427f74455de3bec731a8d5c"
+    },
+    {
+      "path": "BuildLevel60Support.py",
+      "priorSHA256": "2661c9a5c94a144e277715532c38a17467633d848231fcb779b1e99aefd72fd2",
+      "sha256": "ea6f0886e2c96dd62af85a7654eda8a8178dfd7dd809b46309d56d0a6687c869"
+    },
+    {
+      "path": "ChapterTwoAndroid60ABuild.cs",
+      "priorSHA256": "c7a0091ae27e14b3e42273134d15c7c0452e4ca72ba034138ab7cc635125b585",
+      "sha256": "fc4367fff850ba09af1643ca33c7c3a627fb38b5add069f56091e4e4c1af31f9"
+    },
+    {
+      "path": "Freeze-Level60GeneratedProject.py",
+      "priorSHA256": "adaf1ce27c5c9c2cbe6724b9318ea4d7272f479a7f297b6ef18d14c5bfdc97e9",
+      "sha256": "214f7c2d0ec6da546d45d48f33a4197b0db821f29a03c22208848dd2802dc634"
+    },
+    {
+      "path": "Package-Level60GeneratedGradle.ps1",
+      "priorSHA256": "cbad6fb794754bce5079653e33f4de111eacad093708d773a0fc23778e604198",
+      "sha256": "c0ec6b1b9d14c5844d9f4a244814e3cc87dde169771c9beba72a131ede9b6ef2"
+    },
+    {
+      "path": "Verify-Level60Apk.ps1",
+      "priorSHA256": "e63fd26bf2d7e59822c0e4768f7e495c34c36c6d939b25c7836635f7f99ef230",
+      "sha256": "e1b2f5e1e6e41cc3636936fdbb116002dc206d788316cdead7f19169e2cfa160"
+    },
+    {
+      "path": "ChapterTwoAndroid60AProbe.cs",
+      "priorSHA256": "07bfc61106821eb8df17c380a371b3a9fff6baf8c272dfe5ecece1e31405477b",
+      "sha256": "27b53a36e031742a796fd8e241be6f2fc88e182deefe8b8bf7294c6f57d51e53"
+    },
+    {
+      "path": "Invoke-Level60Qa.py",
+      "priorSHA256": "7edbfa0a54c6784d04dccfd5597faca020c01334193614362334e34b0ed04fb0",
+      "sha256": "97da6e1f694e328fc10d1e6a4b2b3080de99c68888b87d4c50db7c08cb28502b"
+    },
+    {
+      "path": "Freeze-Level60DeviceEvidence.py",
+      "priorSHA256": "a65ef5886a4dbd79f1ebbb155928dad59024aa87dea1e2ae3a92e454a34097a5",
+      "sha256": "730b01d6bb6a45810d4094691aee58ac2d6be7be5229522731300a8f70eec608"
+    }
+  ]
+}

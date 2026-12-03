@@ -1,0 +1,990 @@
+{
+  "id": "C02_L085",
+  "name": "Apple Blossom Walk",
+  "globalLevel": 85,
+  "columns": 9,
+  "rows": 11,
+  "movesProposal": 21,
+  "difficulty": "hard",
+  "retryOpeningStyle": "fixed",
+  "tileSeed": 85257,
+  "retryOpeningSeeds": [
+    185276,
+    285290
+  ],
+  "tilePaletteVersion": 1,
+  "activeColors": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "chapterTwoReferenceVersion": 1,
+  "millCartSweepVersion": 0,
+  "activeCells": [
+    {
+      "x": 0,
+      "y": 0
+    },
+    {
+      "x": 1,
+      "y": 0
+    },
+    {
+      "x": 2,
+      "y": 0
+    },
+    {
+      "x": 3,
+      "y": 0
+    },
+    {
+      "x": 4,
+      "y": 0
+    },
+    {
+      "x": 5,
+      "y": 0
+    },
+    {
+      "x": 6,
+      "y": 0
+    },
+    {
+      "x": 7,
+      "y": 0
+    },
+    {
+      "x": 8,
+      "y": 0
+    },
+    {
+      "x": 1,
+      "y": 1
+    },
+    {
+      "x": 2,
+      "y": 1
+    },
+    {
+      "x": 3,
+      "y": 1
+    },
+    {
+      "x": 4,
+      "y": 1
+    },
+    {
+      "x": 5,
+      "y": 1
+    },
+    {
+      "x": 6,
+      "y": 1
+    },
+    {
+      "x": 7,
+      "y": 1
+    },
+    {
+      "x": 0,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 2,
+      "y": 2
+    },
+    {
+      "x": 3,
+      "y": 2
+    },
+    {
+      "x": 4,
+      "y": 2
+    },
+    {
+      "x": 5,
+      "y": 2
+    },
+    {
+      "x": 6,
+      "y": 2
+    },
+    {
+      "x": 7,
+      "y": 2
+    },
+    {
+      "x": 8,
+      "y": 2
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 1,
+      "y": 3
+    },
+    {
+      "x": 2,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 4,
+      "y": 3
+    },
+    {
+      "x": 5,
+      "y": 3
+    },
+    {
+      "x": 6,
+      "y": 3
+    },
+    {
+      "x": 7,
+      "y": 3
+    },
+    {
+      "x": 8,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 2,
+      "y": 4
+    },
+    {
+      "x": 3,
+      "y": 4
+    },
+    {
+      "x": 4,
+      "y": 4
+    },
+    {
+      "x": 5,
+      "y": 4
+    },
+    {
+      "x": 6,
+      "y": 4
+    },
+    {
+      "x": 7,
+      "y": 4
+    },
+    {
+      "x": 8,
+      "y": 4
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 5
+    },
+    {
+      "x": 4,
+      "y": 5
+    },
+    {
+      "x": 5,
+      "y": 5
+    },
+    {
+      "x": 6,
+      "y": 5
+    },
+    {
+      "x": 7,
+      "y": 5
+    },
+    {
+      "x": 8,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 6
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 3,
+      "y": 6
+    },
+    {
+      "x": 4,
+      "y": 6
+    },
+    {
+      "x": 5,
+      "y": 6
+    },
+    {
+      "x": 6,
+      "y": 6
+    },
+    {
+      "x": 7,
+      "y": 6
+    },
+    {
+      "x": 8,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 7
+    },
+    {
+      "x": 1,
+      "y": 7
+    },
+    {
+      "x": 2,
+      "y": 7
+    },
+    {
+      "x": 3,
+      "y": 7
+    },
+    {
+      "x": 4,
+      "y": 7
+    },
+    {
+      "x": 5,
+      "y": 7
+    },
+    {
+      "x": 6,
+      "y": 7
+    },
+    {
+      "x": 7,
+      "y": 7
+    },
+    {
+      "x": 8,
+      "y": 7
+    },
+    {
+      "x": 0,
+      "y": 8
+    },
+    {
+      "x": 1,
+      "y": 8
+    },
+    {
+      "x": 2,
+      "y": 8
+    },
+    {
+      "x": 3,
+      "y": 8
+    },
+    {
+      "x": 4,
+      "y": 8
+    },
+    {
+      "x": 5,
+      "y": 8
+    },
+    {
+      "x": 6,
+      "y": 8
+    },
+    {
+      "x": 7,
+      "y": 8
+    },
+    {
+      "x": 8,
+      "y": 8
+    },
+    {
+      "x": 1,
+      "y": 9
+    },
+    {
+      "x": 2,
+      "y": 9
+    },
+    {
+      "x": 3,
+      "y": 9
+    },
+    {
+      "x": 4,
+      "y": 9
+    },
+    {
+      "x": 5,
+      "y": 9
+    },
+    {
+      "x": 6,
+      "y": 9
+    },
+    {
+      "x": 7,
+      "y": 9
+    },
+    {
+      "x": 2,
+      "y": 10
+    },
+    {
+      "x": 3,
+      "y": 10
+    },
+    {
+      "x": 4,
+      "y": 10
+    },
+    {
+      "x": 5,
+      "y": 10
+    },
+    {
+      "x": 6,
+      "y": 10
+    }
+  ],
+  "spawnPoints": [
+    {
+      "x": 0,
+      "y": 8
+    },
+    {
+      "x": 1,
+      "y": 9
+    },
+    {
+      "x": 2,
+      "y": 10
+    },
+    {
+      "x": 3,
+      "y": 10
+    },
+    {
+      "x": 4,
+      "y": 10
+    },
+    {
+      "x": 5,
+      "y": 10
+    },
+    {
+      "x": 6,
+      "y": 10
+    },
+    {
+      "x": 7,
+      "y": 9
+    },
+    {
+      "x": 8,
+      "y": 8
+    }
+  ],
+  "deliveryExits": [],
+  "initialTiles": [
+    {
+      "x": 5,
+      "y": 5,
+      "color": 2
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "color": 4
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "color": 4
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "color": 2
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "color": 1
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "color": 4
+    },
+    {
+      "x": 5,
+      "y": 8,
+      "color": 4
+    },
+    {
+      "x": 6,
+      "y": 8,
+      "color": 2
+    },
+    {
+      "x": 5,
+      "y": 9,
+      "color": 2
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "color": 4
+    },
+    {
+      "x": 5,
+      "y": 10,
+      "color": 4
+    },
+    {
+      "x": 6,
+      "y": 10,
+      "color": 2
+    }
+  ],
+  "initialPowerUps": [],
+  "anchoredCrates": true,
+  "fallingEggs": true,
+  "millCartCrateSweep": false,
+  "millCartEggSweep": false,
+  "obstacles": [
+    {
+      "x": 0,
+      "y": 0,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "family": "camera",
+      "hp": 4
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "family": "camera",
+      "hp": 4
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 8,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 8,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 8,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 4,
+      "y": 8,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 9,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 9,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 9,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 4,
+      "y": 9,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 9,
+      "family": "ironseal",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 10,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 10,
+      "family": "egg",
+      "hp": 1
+    },
+    {
+      "x": 4,
+      "y": 10,
+      "family": "egg",
+      "hp": 1
+    }
+  ],
+  "goals": [
+    {
+      "family": "ironseal",
+      "count": 38
+    },
+    {
+      "family": "camera",
+      "count": 2
+    },
+    {
+      "family": "egg",
+      "count": 33
+    },
+    {
+      "family": "floor",
+      "count": 83
+    }
+  ],
+  "cameraBindingVersion": 1,
+  "floorTransportVersion": 3,
+  "coveredFloorCells": [
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 1,
+      "y": 3
+    },
+    {
+      "x": 7,
+      "y": 3
+    },
+    {
+      "x": 8,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 7,
+      "y": 2
+    },
+    {
+      "x": 8,
+      "y": 2
+    }
+  ]
+}

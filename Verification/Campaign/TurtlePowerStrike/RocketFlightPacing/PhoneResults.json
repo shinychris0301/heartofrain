@@ -1,0 +1,873 @@
+{
+  "build": {
+    "package": "com.hotr.rocketpacingqa",
+    "sha256": "76aa7046ca1e44df6e93c5bd0d7dff22f88e4c801c74c6c49417dc1b3b335ca4",
+    "bytes": 263289939,
+    "arm64": true,
+    "offline": true,
+    "build399CompilerSHA256": "0c64967690203edd5bcb27a8da289f29e477ab7c6de19db2dafcd76f73ca6aac",
+    "build399PresentationSHA256": "6069bff145815353afc965dae87e9aa310ebf0b56d27b8d2784ae38cd8323e37",
+    "fixedCompilerSHA256": "707af2c0a744d3d0aed1ae864a871e34c55b6284c7768e0d17d83055bb8dc37d",
+    "fixedPresentationSHA256": "693dc80a2499316cf39608be9b21630e88a404669b81325b7484716a1039a10b",
+    "workerSHA256": "4bb771ae1a8bcc2e0625ec121f76d9757fe102b81abc52c479942d8e9755d075"
+  },
+  "device": "realme Note 60x (RMX3938)",
+  "android": "16",
+  "productionVersionDuringQa": 399,
+  "originalSaveHashesMatch": true,
+  "authoredSpeedCellsPerSecond": 14.0,
+  "slowThresholdCellsPerSecond": 3.5,
+  "visibleAlphaCutoff": 0.1,
+  "trialPairs": [
+    {
+      "branch": "27",
+      "setup": {
+        "kind": "swap",
+        "before": "e8197c91831d23f2",
+        "after": "d76cb2ad45cad1fb",
+        "ax": 5,
+        "ay": 5,
+        "bx": 6,
+        "by": 5
+      },
+      "attack": {
+        "kind": "tap",
+        "before": "",
+        "after": "",
+        "ax": 3,
+        "ay": 5,
+        "bx": 0,
+        "by": 0
+      },
+      "settled": "975a3c024f415c51",
+      "originalAndFixedRecordedClocksMatch": true,
+      "recordedClockSha256": "5d0428c564b9ea317b4d36abcc2ff84f2899d43456463e7e544d978ec8a22b65",
+      "explicitPerCellRocketContactsInReceipt": 0,
+      "comparison": {
+        "file": "Level138-Bomb-Siblings-Rocket-Pacing.mp4",
+        "sha256": "b7dca25c9913c73466ea545e298c27ddb38a6609438368ab9f6fbfd3c8ebea2b",
+        "seconds": 7.983333
+      },
+      "trials": [
+        {
+          "mode": "399",
+          "graphicsApi": "Vulkan",
+          "unity": "6000.3.27f1",
+          "rocketIds": [
+            382,
+            302,
+            479
+          ],
+          "visibleRolls": 2,
+          "visibleLanes": [
+            {
+              "sourceId": 382,
+              "sourceCell": [
+                3,
+                5
+              ],
+              "direction": 1,
+              "vertical": true,
+              "visibleSamples": 24,
+              "visibleRollingSamples": 0,
+              "visibleSpeedIntervals": 23,
+              "minVisibleSpeedCellsPerSecond": 13.9999,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 382,
+              "sourceCell": [
+                3,
+                5
+              ],
+              "direction": -1,
+              "vertical": true,
+              "visibleSamples": 24,
+              "visibleRollingSamples": 0,
+              "visibleSpeedIntervals": 23,
+              "minVisibleSpeedCellsPerSecond": 13.9999,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 302,
+              "sourceCell": [
+                4,
+                3
+              ],
+              "direction": 1,
+              "vertical": true,
+              "visibleSamples": 137,
+              "visibleRollingSamples": 43,
+              "visibleSpeedIntervals": 136,
+              "minVisibleSpeedCellsPerSecond": 0.2825,
+              "maxVisibleSpeedCellsPerSecond": 14.0,
+              "longestSlowSeconds": 1.7667,
+              "longestSlowWhileRollingSeconds": 0.7,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 106,
+              "slowestSamples": [
+                {
+                  "seconds": 0.89427,
+                  "speed": 0.2825,
+                  "rolling": false
+                },
+                {
+                  "seconds": 0.91093,
+                  "speed": 0.2825,
+                  "rolling": false
+                },
+                {
+                  "seconds": 0.94427,
+                  "speed": 0.2825,
+                  "rolling": false
+                }
+              ]
+            },
+            {
+              "sourceId": 302,
+              "sourceCell": [
+                4,
+                3
+              ],
+              "direction": -1,
+              "vertical": true,
+              "visibleSamples": 16,
+              "visibleRollingSamples": 0,
+              "visibleSpeedIntervals": 15,
+              "minVisibleSpeedCellsPerSecond": 13.9999,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 479,
+              "sourceCell": [
+                4,
+                5
+              ],
+              "direction": 1,
+              "vertical": true,
+              "visibleSamples": 104,
+              "visibleRollingSamples": 43,
+              "visibleSpeedIntervals": 103,
+              "minVisibleSpeedCellsPerSecond": 0.3638,
+              "maxVisibleSpeedCellsPerSecond": 14.0,
+              "longestSlowSeconds": 1.3667,
+              "longestSlowWhileRollingSeconds": 0.6667,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 82,
+              "slowestSamples": [
+                {
+                  "seconds": 0.89427,
+                  "speed": 0.3638,
+                  "rolling": false
+                },
+                {
+                  "seconds": 0.91093,
+                  "speed": 0.3638,
+                  "rolling": false
+                },
+                {
+                  "seconds": 0.94427,
+                  "speed": 0.3638,
+                  "rolling": false
+                }
+              ]
+            },
+            {
+              "sourceId": 479,
+              "sourceCell": [
+                4,
+                5
+              ],
+              "direction": -1,
+              "vertical": true,
+              "visibleSamples": 128,
+              "visibleRollingSamples": 43,
+              "visibleSpeedIntervals": 127,
+              "minVisibleSpeedCellsPerSecond": 0.2825,
+              "maxVisibleSpeedCellsPerSecond": 14.0,
+              "longestSlowSeconds": 1.7667,
+              "longestSlowWhileRollingSeconds": 0.7,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 106,
+              "slowestSamples": [
+                {
+                  "seconds": 0.89427,
+                  "speed": 0.2825,
+                  "rolling": false
+                },
+                {
+                  "seconds": 0.91093,
+                  "speed": 0.2825,
+                  "rolling": false
+                },
+                {
+                  "seconds": 0.94427,
+                  "speed": 0.2825,
+                  "rolling": false
+                }
+              ]
+            }
+          ],
+          "capture": {
+            "clip": "399-27-Level138.mp4",
+            "sha256": "988c7142c660b9918891255f24132f8345027b2f8c0d5e95e3d8c0d6d05ab4fa",
+            "bytes": 31151650
+          },
+          "attackSecondsInVideo": 11.343164928668799,
+          "minimumVisibleSpeedCellsPerSecond": 0.2825,
+          "longestSlowSeconds": 1.7667,
+          "longestSlowWhileRollingSeconds": 0.7,
+          "longestPauseWithoutHeadSeconds": 0,
+          "reverseIntervals": 0,
+          "settledSeconds": 5.7402
+        },
+        {
+          "mode": "fixed",
+          "graphicsApi": "Vulkan",
+          "unity": "6000.3.27f1",
+          "rocketIds": [
+            382,
+            302,
+            479
+          ],
+          "visibleRolls": 2,
+          "visibleLanes": [
+            {
+              "sourceId": 382,
+              "sourceCell": [
+                3,
+                5
+              ],
+              "direction": 1,
+              "vertical": true,
+              "visibleSamples": 24,
+              "visibleRollingSamples": 0,
+              "visibleSpeedIntervals": 23,
+              "minVisibleSpeedCellsPerSecond": 13.9999,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 382,
+              "sourceCell": [
+                3,
+                5
+              ],
+              "direction": -1,
+              "vertical": true,
+              "visibleSamples": 24,
+              "visibleRollingSamples": 0,
+              "visibleSpeedIntervals": 23,
+              "minVisibleSpeedCellsPerSecond": 13.9999,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 302,
+              "sourceCell": [
+                4,
+                3
+              ],
+              "direction": 1,
+              "vertical": true,
+              "visibleSamples": 32,
+              "visibleRollingSamples": 0,
+              "visibleSpeedIntervals": 30,
+              "minVisibleSpeedCellsPerSecond": 14.0,
+              "maxVisibleSpeedCellsPerSecond": 14.0,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 1.75,
+              "fadedSamplesBetweenPasses": 4,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 302,
+              "sourceCell": [
+                4,
+                3
+              ],
+              "direction": -1,
+              "vertical": true,
+              "visibleSamples": 16,
+              "visibleRollingSamples": 0,
+              "visibleSpeedIntervals": 15,
+              "minVisibleSpeedCellsPerSecond": 13.9999,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 479,
+              "sourceCell": [
+                4,
+                5
+              ],
+              "direction": 1,
+              "vertical": true,
+              "visibleSamples": 23,
+              "visibleRollingSamples": 4,
+              "visibleSpeedIntervals": 21,
+              "minVisibleSpeedCellsPerSecond": 14.0,
+              "maxVisibleSpeedCellsPerSecond": 14.0,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 1.35,
+              "fadedSamplesBetweenPasses": 4,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 479,
+              "sourceCell": [
+                4,
+                5
+              ],
+              "direction": -1,
+              "vertical": true,
+              "visibleSamples": 23,
+              "visibleRollingSamples": 0,
+              "visibleSpeedIntervals": 21,
+              "minVisibleSpeedCellsPerSecond": 14.0,
+              "maxVisibleSpeedCellsPerSecond": 14.0,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 1.75,
+              "fadedSamplesBetweenPasses": 4,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            }
+          ],
+          "capture": {
+            "clip": "fixed-27-Level138.mp4",
+            "sha256": "fc65ac2132ee46d646bbfc8eb4f141aa764f9c2d0969938c739a86e9c22e698d",
+            "bytes": 31395690
+          },
+          "attackSecondsInVideo": 11.781228530994849,
+          "minimumVisibleSpeedCellsPerSecond": 13.9999,
+          "longestSlowSeconds": 0,
+          "longestSlowWhileRollingSeconds": 0,
+          "longestPauseWithoutHeadSeconds": 1.75,
+          "reverseIntervals": 0,
+          "settledSeconds": 5.7666
+        }
+      ]
+    },
+    {
+      "branch": "996",
+      "setup": {
+        "kind": "swap",
+        "before": "7bae060354a8e62c",
+        "after": "0eff6944d8bb9d7b",
+        "ax": 3,
+        "ay": 8,
+        "bx": 3,
+        "by": 9
+      },
+      "attack": {
+        "kind": "swap",
+        "before": "0eff6944d8bb9d7b",
+        "after": "93088a70de83f044",
+        "ax": 5,
+        "ay": 7,
+        "bx": 6,
+        "by": 7
+      },
+      "settled": "93088a70de83f044",
+      "originalAndFixedRecordedClocksMatch": true,
+      "recordedClockSha256": "b6255f9d6e5e147943e85161d6a4289a1577b7678c3cc4985df5ee9a54b2bd44",
+      "explicitPerCellRocketContactsInReceipt": 0,
+      "comparison": {
+        "file": "Level138-Two-Turtle-Rolls-Rocket-Pacing.mp4",
+        "sha256": "eae6e3c02775e98bf58cd1df5baa60f55bcfa57b213ae476b02841a6cd0d51fd",
+        "seconds": 7.983333
+      },
+      "trials": [
+        {
+          "mode": "399",
+          "graphicsApi": "Vulkan",
+          "unity": "6000.3.27f1",
+          "rocketIds": [
+            731,
+            755,
+            637,
+            701
+          ],
+          "visibleRolls": 2,
+          "visibleLanes": [
+            {
+              "sourceId": 731,
+              "sourceCell": [
+                6,
+                7
+              ],
+              "direction": 1,
+              "vertical": false,
+              "visibleSamples": 11,
+              "visibleRollingSamples": 11,
+              "visibleSpeedIntervals": 10,
+              "minVisibleSpeedCellsPerSecond": 14.0,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 731,
+              "sourceCell": [
+                6,
+                7
+              ],
+              "direction": -1,
+              "vertical": false,
+              "visibleSamples": 28,
+              "visibleRollingSamples": 28,
+              "visibleSpeedIntervals": 27,
+              "minVisibleSpeedCellsPerSecond": 13.9999,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 755,
+              "sourceCell": [
+                2,
+                7
+              ],
+              "direction": 1,
+              "vertical": true,
+              "visibleSamples": 63,
+              "visibleRollingSamples": 42,
+              "visibleSpeedIntervals": 62,
+              "minVisibleSpeedCellsPerSecond": 0.6043,
+              "maxVisibleSpeedCellsPerSecond": 14.0,
+              "longestSlowSeconds": 0.8333,
+              "longestSlowWhileRollingSeconds": 0.4167,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 50,
+              "slowestSamples": [
+                {
+                  "seconds": 1.04153,
+                  "speed": 0.6043,
+                  "rolling": true
+                },
+                {
+                  "seconds": 1.0582,
+                  "speed": 0.6043,
+                  "rolling": true
+                },
+                {
+                  "seconds": 1.07486,
+                  "speed": 0.6043,
+                  "rolling": false
+                }
+              ]
+            },
+            {
+              "sourceId": 755,
+              "sourceCell": [
+                2,
+                7
+              ],
+              "direction": -1,
+              "vertical": true,
+              "visibleSamples": 33,
+              "visibleRollingSamples": 12,
+              "visibleSpeedIntervals": 32,
+              "minVisibleSpeedCellsPerSecond": 13.9999,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 637,
+              "sourceCell": [
+                2,
+                3
+              ],
+              "direction": 1,
+              "vertical": false,
+              "visibleSamples": 51,
+              "visibleRollingSamples": 43,
+              "visibleSpeedIntervals": 50,
+              "minVisibleSpeedCellsPerSecond": 1.1938,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0.4167,
+              "longestSlowWhileRollingSeconds": 0.3167,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 25,
+              "slowestSamples": [
+                {
+                  "seconds": 1.37724,
+                  "speed": 1.1938,
+                  "rolling": false
+                },
+                {
+                  "seconds": 1.41058,
+                  "speed": 1.1938,
+                  "rolling": false
+                },
+                {
+                  "seconds": 1.42724,
+                  "speed": 1.1938,
+                  "rolling": false
+                }
+              ]
+            },
+            {
+              "sourceId": 637,
+              "sourceCell": [
+                2,
+                3
+              ],
+              "direction": -1,
+              "vertical": false,
+              "visibleSamples": 11,
+              "visibleRollingSamples": 3,
+              "visibleSpeedIntervals": 10,
+              "minVisibleSpeedCellsPerSecond": 14.0,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 701,
+              "sourceCell": [
+                4,
+                4
+              ],
+              "direction": 1,
+              "vertical": false,
+              "visibleSamples": 19,
+              "visibleRollingSamples": 13,
+              "visibleSpeedIntervals": 18,
+              "minVisibleSpeedCellsPerSecond": 13.9999,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 701,
+              "sourceCell": [
+                4,
+                4
+              ],
+              "direction": -1,
+              "vertical": false,
+              "visibleSamples": 40,
+              "visibleRollingSamples": 13,
+              "visibleSpeedIntervals": 39,
+              "minVisibleSpeedCellsPerSecond": 1.275,
+              "maxVisibleSpeedCellsPerSecond": 14.0,
+              "longestSlowSeconds": 0.3833,
+              "longestSlowWhileRollingSeconds": 0.1,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 23,
+              "slowestSamples": [
+                {
+                  "seconds": 2.04486,
+                  "speed": 1.275,
+                  "rolling": true
+                },
+                {
+                  "seconds": 2.0782,
+                  "speed": 1.275,
+                  "rolling": true
+                },
+                {
+                  "seconds": 2.11153,
+                  "speed": 1.275,
+                  "rolling": true
+                }
+              ]
+            }
+          ],
+          "capture": {
+            "clip": "399-996-Level138.mp4",
+            "sha256": "3569cb55d112cdde154b2db0d2d3f5f65cde0ce892fbad4ac94a28dd297c84d0",
+            "bytes": 26133049
+          },
+          "attackSecondsInVideo": 2.189284588656542,
+          "minimumVisibleSpeedCellsPerSecond": 0.6043,
+          "longestSlowSeconds": 0.8333,
+          "longestSlowWhileRollingSeconds": 0.4167,
+          "longestPauseWithoutHeadSeconds": 0,
+          "reverseIntervals": 0,
+          "settledSeconds": 5.5894
+        },
+        {
+          "mode": "fixed",
+          "graphicsApi": "Vulkan",
+          "unity": "6000.3.27f1",
+          "rocketIds": [
+            731,
+            755,
+            637,
+            701
+          ],
+          "visibleRolls": 2,
+          "visibleLanes": [
+            {
+              "sourceId": 731,
+              "sourceCell": [
+                6,
+                7
+              ],
+              "direction": 1,
+              "vertical": false,
+              "visibleSamples": 11,
+              "visibleRollingSamples": 11,
+              "visibleSpeedIntervals": 10,
+              "minVisibleSpeedCellsPerSecond": 14.0,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 731,
+              "sourceCell": [
+                6,
+                7
+              ],
+              "direction": -1,
+              "vertical": false,
+              "visibleSamples": 28,
+              "visibleRollingSamples": 28,
+              "visibleSpeedIntervals": 27,
+              "minVisibleSpeedCellsPerSecond": 13.9999,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 755,
+              "sourceCell": [
+                2,
+                7
+              ],
+              "direction": 1,
+              "vertical": true,
+              "visibleSamples": 15,
+              "visibleRollingSamples": 15,
+              "visibleSpeedIntervals": 13,
+              "minVisibleSpeedCellsPerSecond": 14.0,
+              "maxVisibleSpeedCellsPerSecond": 14.0,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0.8,
+              "fadedSamplesBetweenPasses": 4,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 755,
+              "sourceCell": [
+                2,
+                7
+              ],
+              "direction": -1,
+              "vertical": true,
+              "visibleSamples": 33,
+              "visibleRollingSamples": 12,
+              "visibleSpeedIntervals": 32,
+              "minVisibleSpeedCellsPerSecond": 13.9999,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 637,
+              "sourceCell": [
+                2,
+                3
+              ],
+              "direction": 1,
+              "vertical": false,
+              "visibleSamples": 27,
+              "visibleRollingSamples": 25,
+              "visibleSpeedIntervals": 25,
+              "minVisibleSpeedCellsPerSecond": 13.9999,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0.4,
+              "fadedSamplesBetweenPasses": 4,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 637,
+              "sourceCell": [
+                2,
+                3
+              ],
+              "direction": -1,
+              "vertical": false,
+              "visibleSamples": 11,
+              "visibleRollingSamples": 3,
+              "visibleSpeedIntervals": 10,
+              "minVisibleSpeedCellsPerSecond": 14.0,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 701,
+              "sourceCell": [
+                4,
+                4
+              ],
+              "direction": 1,
+              "vertical": false,
+              "visibleSamples": 19,
+              "visibleRollingSamples": 13,
+              "visibleSpeedIntervals": 18,
+              "minVisibleSpeedCellsPerSecond": 13.9999,
+              "maxVisibleSpeedCellsPerSecond": 14.0001,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0,
+              "fadedSamplesBetweenPasses": 0,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            },
+            {
+              "sourceId": 701,
+              "sourceCell": [
+                4,
+                4
+              ],
+              "direction": -1,
+              "vertical": false,
+              "visibleSamples": 18,
+              "visibleRollingSamples": 6,
+              "visibleSpeedIntervals": 16,
+              "minVisibleSpeedCellsPerSecond": 13.9999,
+              "maxVisibleSpeedCellsPerSecond": 14.0,
+              "longestSlowSeconds": 0,
+              "longestSlowWhileRollingSeconds": 0,
+              "longestPauseWithoutHeadSeconds": 0.3667,
+              "fadedSamplesBetweenPasses": 4,
+              "reverseIntervals": 0,
+              "slowIntervals": 0,
+              "slowestSamples": []
+            }
+          ],
+          "capture": {
+            "clip": "fixed-996-Level138.mp4",
+            "sha256": "feb42f04aef06d45055bd0d548edd921fd7a73e794dd0efb228ce896744998a2",
+            "bytes": 26072600
+          },
+          "attackSecondsInVideo": 2.043565549664587,
+          "minimumVisibleSpeedCellsPerSecond": 13.9999,
+          "longestSlowSeconds": 0,
+          "longestSlowWhileRollingSeconds": 0,
+          "longestPauseWithoutHeadSeconds": 0.8,
+          "reverseIntervals": 0,
+          "settledSeconds": 5.5931
+        }
+      ]
+    }
+  ]
+}

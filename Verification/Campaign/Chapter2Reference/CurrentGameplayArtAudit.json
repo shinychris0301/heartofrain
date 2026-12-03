@@ -1,0 +1,371 @@
+{
+  "status": "READ_ONLY_SOURCE_AUDIT_BEFORE_ROOT_ART_CORRECTIONS",
+  "date": "2026-11-23",
+  "scope": "Actual active M48 resource/GUID bindings and level predicates, not Android or a new native capture.",
+  "assets": [
+    {
+      "resource": "HOTR_Obstacles325/Crate_HP1",
+      "path": "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+      "guid": "64ecfe149c694bac8d0c1cbce5f73b13",
+      "sha256": "24d1689b17776bc1e3d87982f7c673eb4b64fb03fc32f30b3840c4e111be2732",
+      "metaSha256": "782da4a0dcfcd66c2c66d89e67f8ce577ffec9bfb56d8e8af0c210abce2db7d1"
+    },
+    {
+      "resource": "HOTR_Obstacles325/Crate_HP2",
+      "path": "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP2.png",
+      "guid": "661aa3776d9b40dcbe69d987baba9c80",
+      "sha256": "1d5bad9e36358aef0a1828e7a9524da9fc1af7a87cd8fd58d832602c5df503c8",
+      "metaSha256": "2f56734c87208ac9e0e86245f055786b020b45312d35b83cbf059e59189da60d"
+    },
+    {
+      "resource": "HOTR_Obstacles325/Crate_HP3",
+      "path": "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP3.png",
+      "guid": "51160e1331954f18aaf224f0e3827065",
+      "sha256": "a2154b704566af8b101c7a59274cb0e7ed3f6f83c2a989703361b3e77526be3a",
+      "metaSha256": "7fc80c642b511e3e7e0aec99b2988249eb768c9b02954ef2e2c8d29108c78894"
+    },
+    {
+      "resource": "HOTR_Level41/Egg_Intact",
+      "path": "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+      "guid": "23635922e2d74ae8a017f08c2aedb53c",
+      "sha256": "a78da5dd3e4334eddc53243526d8f9dc606f67e310a046ebf9387fb0576b53f6",
+      "metaSha256": "a6f06f2bc0df129d9f6ddbe7079361f12c313b31cb614029c3573401d571672b"
+    },
+    {
+      "resource": "HOTR_Level41/Egg_Cracked",
+      "path": "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Cracked.png",
+      "guid": "86145ed9813d47d9951638e9d73b0fb8",
+      "sha256": "78231604a7737f8bd0313ee322d6691dc173460689512166ac96f76793ec39d9",
+      "metaSha256": "8bbb08e9408d302d4a1fecdcc1be6edfca77a40c28826aa254db9da639897567"
+    },
+    {
+      "resource": "HOTR_Obstacles401/SpiritChest_Closed",
+      "path": "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/SpiritChest_Closed.png",
+      "guid": "f832eb64659744e588bda3bc0c2f06e2",
+      "sha256": "2aab1a187d2b65cf40a5f1f297f7c314e8a22e0445b320988e474bcafea2d90f",
+      "metaSha256": "11d94235e5df5169b694557dc9079394ba3164b2af56aad2bac1d2c47db4b87b"
+    },
+    {
+      "resource": "HOTR_Obstacles401/SpiritChest_Open",
+      "path": "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/SpiritChest_Open.png",
+      "guid": "05427a9ad9674cf4a4625136255f2e50",
+      "sha256": "49315afbe64e8638960ca684540e6dd62eea9face3fd81bc137249b8d3f83592",
+      "metaSha256": "49fb0d2b023d6c669be7192a40304007720f02da4d2f9dd3c999729b8b033419"
+    },
+    {
+      "resource": "HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_Closed",
+      "path": "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_Closed.png",
+      "guid": "5d46439aeeb5543481cf1113777ecc59",
+      "sha256": "7a8ac4fe7bb0a2c0cd6660836a192120c2b3581ff8039d87715961d9053107a2",
+      "metaSha256": "a34bbacac730e0645406d88a4eff825259da95d1b73aa36f7c1cd7d23f0e6259"
+    },
+    {
+      "resource": "HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_OpenEmpty",
+      "path": "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_OpenEmpty.png",
+      "guid": "e1d521489aca52bca0953d1f99c55eeb",
+      "sha256": "ea6325b2b485a97f462ebc08705e61888e5a12b206c919d6334a2db78a1a441b",
+      "metaSha256": "9c878fd430c018630ee839d2e035df664c270dad3964519ed4c2f4c3265c9ca6"
+    },
+    {
+      "resource": "HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child",
+      "path": "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child.png",
+      "guid": "02b1c96df1cb54ac956fca17f5b7b7a8",
+      "sha256": "81d2c7f3ca97cc7c17cde8f6ae415982df3e345ab652e6f5a530021a9032a1a9",
+      "metaSha256": "fdb70a076f21b92b8711199ba7173cf20f1b636a1f3e54a334eaa064be55fca1"
+    },
+    {
+      "resource": "HOTR_Grass413/Bed",
+      "path": "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Bed.png",
+      "guid": "269217b914ed77845a2c9a3ca54871e1",
+      "sha256": "83586ff6e82f3ed5887e72c448531f02fba2977a328d0e7e2e413ec8ef6814a0",
+      "metaSha256": "fb8b4d7296e6196077c030fe4273824e2ef407e8ffc45758cf530d9e242b6ad8"
+    },
+    {
+      "resource": "HOTR_Grass413/Icon",
+      "path": "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Icon.png",
+      "guid": "b42184f8cebac754cbe6ca94e8e05ec0",
+      "sha256": "655dcb2f8f36883df3ca2cbec345dd521760918281ca956b74f4936e70e9fbee",
+      "metaSha256": "b4cd59f4de6a4fe7ac41060b99e3b7eaf1e9f4d5d192a0406d09d14181547435"
+    },
+    {
+      "resource": "HOTR_Flowers447/Flowers",
+      "path": "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review447/Resources/HOTR_Flowers447/Flowers.png",
+      "guid": "b0a0dcadffc244c0abe209356a67c886",
+      "sha256": "b1095db30eae26ace06a7f47f1ed7892bbd0ea5f85fa47051da6dedb2c3d25bc",
+      "metaSha256": "9458667889dfbc4164a6cc3d8d3f781257cf28e13fed30f0b527a3a68c03574d"
+    },
+    {
+      "resource": "HOTR_Safe416/Safe",
+      "path": "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review416/Resources/HOTR_Safe416/Safe.png",
+      "guid": "7fdca805236f4899825d149ed1fe5f7a",
+      "sha256": "9fa33f3330162a45d06c9b6e7200b8dc8591d3eb326593158915f808dde698fb",
+      "metaSha256": "1be09b399a266ae8fb19d14128a186b7ada286c2085a74d02f3fa7427423e7b1"
+    },
+    {
+      "resource": "HOTR_Level10/Safe",
+      "path": "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review280/Resources/HOTR_Level10/Safe.png",
+      "guid": "c3481e4e9ea74621a84bdfa32187bd21",
+      "sha256": "c29c65af5d9b708fdbe7158ebce6462a1584f7aa556fe096051991c78de1a534",
+      "metaSha256": "800063a9a71debcc89b87d92bdc1701de93eb314fe18e0b0393c50dcd1978420"
+    }
+  ],
+  "levels": [
+    {
+      "level": 44,
+      "path": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L044.json",
+      "sha256": "33558ce8e426b0b20f2bd455903abe205b26bf700642b1ceed397cb0005012e8",
+      "flags": {
+        "schemaVersion": 5,
+        "tilePaletteVersion": 1,
+        "fallingEggs": true,
+        "cabinetColorVersion": 1
+      },
+      "obstacleFamilies": [
+        "cabinet",
+        "egg"
+      ]
+    },
+    {
+      "level": 47,
+      "path": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L047.json",
+      "sha256": "271d222f646d3c09ad44a24f71ef39b062153d3dcdf707012f07c45ad66f6121",
+      "flags": {
+        "schemaVersion": 5,
+        "tilePaletteVersion": 1,
+        "anchoredCrates": true,
+        "floorTransportVersion": 0,
+        "soilClearVersion443": 1
+      },
+      "obstacleFamilies": [
+        "crate",
+        "ghostbox"
+      ]
+    },
+    {
+      "level": 49,
+      "path": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L049.json",
+      "sha256": "bc312d0da3eee342ce92c6c4e2b9a425f01d0aeec205856d125efa9a83879bb2",
+      "flags": {
+        "schemaVersion": 5,
+        "tilePaletteVersion": 1,
+        "anchoredCrates": true,
+        "fallingEggs": true,
+        "floorTransportVersion": 3
+      },
+      "obstacleFamilies": [
+        "crate",
+        "egg"
+      ]
+    },
+    {
+      "level": 50,
+      "path": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C01_L050.json",
+      "sha256": "2012315f4dbe012bff4cc8deb4ff98f8bc91af13c2b13b2bc296fd26c02c27a3",
+      "flags": {
+        "schemaVersion": 5,
+        "tilePaletteVersion": 1,
+        "fallingEggs": true,
+        "cabinetColorVersion": 1,
+        "floorTransportVersion": 3,
+        "safeDoorVisual469": 1
+      },
+      "obstacleFamilies": [
+        "egg",
+        "safe"
+      ]
+    },
+    {
+      "level": 52,
+      "path": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L052.json",
+      "sha256": "b8da3511f3596d45c7c56e33888840890497ef96ceae6a033a9d5dc10d30bde6",
+      "flags": {
+        "tilePaletteVersion": 1,
+        "anchoredCrates": true,
+        "fallingEggs": true,
+        "chapterTwoReferenceVersion": 1
+      },
+      "obstacleFamilies": [
+        "egg",
+        "millcart"
+      ]
+    },
+    {
+      "level": 61,
+      "path": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L061.json",
+      "sha256": "879804e71e298820e8cf2256f680da21e82658db2fd744e976641062bb639b69",
+      "flags": {
+        "tilePaletteVersion": 1,
+        "anchoredCrates": true,
+        "fallingEggs": true,
+        "chapterTwoReferenceVersion": 1
+      },
+      "obstacleFamilies": [
+        "pumpkin"
+      ]
+    },
+    {
+      "level": 71,
+      "path": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L071.json",
+      "sha256": "0bbec3f255b111de2e665c252b8f084c58b711e1948881832a3444d118470337",
+      "flags": {
+        "tilePaletteVersion": 1,
+        "anchoredCrates": true,
+        "fallingEggs": true,
+        "floorTransportVersion": 3,
+        "chapterTwoReferenceVersion": 1
+      },
+      "obstacleFamilies": [
+        "crate",
+        "syrupbottle"
+      ]
+    },
+    {
+      "level": 83,
+      "path": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L083.json",
+      "sha256": "18debd314846a9d12c05ec3056efb57cff967e83a5c9d4478ad9070098b5bc3b",
+      "flags": {
+        "tilePaletteVersion": 1,
+        "anchoredCrates": true,
+        "fallingEggs": true,
+        "cabinetColorVersion": 1,
+        "chapterTwoReferenceVersion": 1
+      },
+      "obstacleFamilies": [
+        "cabinet",
+        "ironseal"
+      ]
+    },
+    {
+      "level": 86,
+      "path": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L086.json",
+      "sha256": "453f44dfbbf9bffae7d0f10cd9cd406031816208a3fa16869f0c9f3c2287e0dc",
+      "flags": {
+        "tilePaletteVersion": 1,
+        "anchoredCrates": true,
+        "fallingEggs": true,
+        "cabinetColorVersion": 1,
+        "chapterTwoReferenceVersion": 1
+      },
+      "obstacleFamilies": [
+        "cabinet",
+        "pumpkin",
+        "violet"
+      ]
+    },
+    {
+      "level": 87,
+      "path": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L087.json",
+      "sha256": "814d732bb767a6ec7e150307527467a242717be4facdecf520f418d345a35680",
+      "flags": {
+        "tilePaletteVersion": 1,
+        "anchoredCrates": true,
+        "fallingEggs": true,
+        "floorTransportVersion": 3,
+        "chapterTwoReferenceVersion": 1
+      },
+      "obstacleFamilies": [
+        "egg",
+        "ghostbox"
+      ]
+    },
+    {
+      "level": 89,
+      "path": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L089.json",
+      "sha256": "d8c98b641937d4de2f8ec0c96fae442f2987a15ef526eae8dfb492c6c458b5fe",
+      "flags": {
+        "tilePaletteVersion": 1,
+        "anchoredCrates": true,
+        "fallingEggs": true,
+        "soilClearVersion443": 1,
+        "chapterTwoReferenceVersion": 1
+      },
+      "obstacleFamilies": [
+        "ironseal",
+        "violet"
+      ]
+    },
+    {
+      "level": 95,
+      "path": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L095.json",
+      "sha256": "74c13712287db0d70398c5aecb2b2d324c3377819c48128eb92737a8f12eeea1",
+      "flags": {
+        "tilePaletteVersion": 1,
+        "anchoredCrates": true,
+        "fallingEggs": true,
+        "floorTransportVersion": 3,
+        "chapterTwoReferenceVersion": 1
+      },
+      "obstacleFamilies": [
+        "crate",
+        "referencevault",
+        "swordrack"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "Unity/Assets/HeartOfTheRain/M46/Runtime/M46AtlasBank.cs",
+      "sha256": "ccae9e1e8659c0e774341ed9f2404a1a819d4c80f1b6a0e76e404f847897eb28"
+    },
+    {
+      "path": "Unity/Assets/HeartOfTheRain/M46/Runtime/BoardPresentation.cs",
+      "sha256": "3e1699b87c44ee0f88fd79c0da33e192cc4fdbb7eaa68f1ac0000b117f576be1"
+    },
+    {
+      "path": "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayScreen.cs",
+      "sha256": "b8a259d9a5d04156dc34b9e92304c3012c57cc7498f39cd870372d79a5137a82"
+    },
+    {
+      "path": "Unity/Assets/HeartOfTheRain/M47/Runtime/ConnectedGrassBed413.cs",
+      "sha256": "fd355b2d761b54a27348702ef7268129a5311ee71dcfa0e0763bd654530285f8"
+    },
+    {
+      "path": "Unity/Assets/HeartOfTheRain/M47/Runtime/SafePresentation416.cs",
+      "sha256": "eb694044d2d60180815d84c2eaedf814cb17dd868a43b6b456185cde8f855cdc"
+    },
+    {
+      "path": "Unity/Assets/HeartOfTheRain/M48/M48Chapter01Boards.asset",
+      "sha256": "4059f427d85b6fc40e2dda3e47b2c140dd3ff9d4e3330bad8294a407a350a89f"
+    },
+    {
+      "path": "Unity/Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset",
+      "sha256": "44d553ce48b4d5d90d0970b82b6819a388ed03904566f049879ba9da16625195"
+    },
+    {
+      "path": "Unity/Assets/HeartOfTheRain/App/PreLevel/PreLevelAssets.asset",
+      "sha256": "41c9b5a372e743ca4e40aa9026906298ea016335aa714b37f5afed4dbd66b42e"
+    }
+  ],
+  "findings": [
+    {
+      "family": "crate",
+      "state": "current",
+      "evidence": "Shared active M48 body keys crate_1..3 point to approved Review325 resources for C1 and C2; no per-level art predicate. New reference HP4 remains separate."
+    },
+    {
+      "family": "egg",
+      "state": "current",
+      "evidence": "Shared egg_1/eggCracked body keys point to approved Level41 resources. GameplayScreen enables EggScatter453 for IsChapterTwo with fallingEggs, as for C1 late egg levels."
+    },
+    {
+      "family": "ghostbox",
+      "state": "current",
+      "evidence": "Shared ghostbox_1/open keys already point to Review401 ivory timber/teal/gold SpiritChest. The older burst325 resource remains registered but final retirement samples ghostbox_open."
+    },
+    {
+      "family": "cabinet",
+      "state": "current_when_cabinetColorVersion_1",
+      "evidence": "GameplayScreen.CabinetColors431 is cabinetColorVersion==1; M46AtlasBank binds approved R2 closed/frame/child resources. Reference conversion already sets the flag on cabinet levels."
+    },
+    {
+      "family": "violet",
+      "state": "old_fallback_in_reference_C2",
+      "evidence": "ConnectedGrassBed413.EnabledFor has legacy level/flag predicates and no reference C2 condition. Reference beds without flowerGrassBeds fall back to violet_1. Enable connected green mesh and CreateGoalIcon for reference C2 without adding second-hit flower semantics."
+    },
+    {
+      "family": "referencevault",
+      "state": "old_fallback_in_reference_C2",
+      "evidence": "BodyKey(referencevault) returns safeLocked, resource HOTR_Level10/Safe. C1 approved wooden469 lives at HOTR_Safe416/Safe under preserved GUID, loaded by SafeVisual416. C2 L95 does not satisfy SafePresentation416.EnabledFor. Reuse wooden artwork through a visual-only reference-vault route with 5x5 footprint geometry; do not activate Level50 model flags."
+    }
+  ]
+}

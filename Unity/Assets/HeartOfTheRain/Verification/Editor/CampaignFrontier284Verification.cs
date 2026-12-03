@@ -120,16 +120,40 @@ namespace HeartOfTheRain.Verification
                 profile.CommitStart(attemptId);
                 var firstWin = profile.Win(attemptId);
                 var settled = profile.Read();
-                Need(firstWin.firstClear && settled.completed == 50 && settled.currentLevel == 50 &&
+                Need(firstWin.firstClear && settled.completed == 50 && settled.currentLevel == 51 &&
                      CampaignFrontier.DisplayLevel(settled.completed, settled.currentLevel, 50) == 51,
                      "Saved profile reaches the frontier without invalid level 51 state", report);
                 profile.Win(attemptId);
                 Need(profile.Read().coins == settled.coins && profile.Read().stars == settled.stars,
                      "Final win receipt is idempotent", report);
-                bool level51Rejected = false;
-                try { profile.Reserve(Guid.NewGuid().ToString("N"), 51, "unreleased", new[] { 0, 0, 0, 0 }, 0, 0); }
-                catch (InvalidOperationException e) { level51Rejected = e.Message == ProfileService.LevelLocked; }
-                Need(level51Rejected, "Unreleased Level 51 cannot start an attempt", report);
+                var next=profile.Reserve(Guid.NewGuid().ToString("N"),51,"chapter-two",new int[4],50,1);
+                Need(next.level==51 && CampaignFrontier.DisplayLevel(50,50,100)==51,
+                    "An existing Chapter One finisher can enter the new chapter",report);
+                profile.CancelReservation(next.id);
+                Need(CampaignFrontier.IsBeyondAvailable(101,100,100),"A 100-level catalog has a frontier at 101",report);
+                int lastPlayable=CampaignProgression.MaxSupportedLevel;
+                Need(CampaignFrontier.IsBeyondAvailable(lastPlayable+1,lastPlayable,lastPlayable),
+                    "The active catalog shows the notice after its final level",report);
+                var schedule = JsonUtility.FromJson<WellworksSchedule>(Resources.Load<TextAsset>("HOTR_Wellworks/Schedule").text);
+                foreach (int completed in new[] { 49, 50, 51, 82, 99, 100, lastPlayable-1, lastPlayable })
+                {
+                    var player = PlayerProfile.New(new int[4]);
+                    player.completed = completed;
+                    var well = WellworksLayout.Build(360, 640, new WellworksView { player=player, schedule=schedule, enabled=true });
+                    Need(well.elements.Single(e => e.id=="progress-count").text == Math.Min(completed, 50)+" / 50" &&
+                        well.elements.Count(e => e.action!=null && e.action.StartsWith("claim-")) ==
+                        schedule.milestones.Count(m => m.level<=completed),
+                        "Wellworks shows only the first chapter and retains every eligible milestone at "+completed, report);
+                    var cup = new RainCupView { snapshot=new RainCupSnapshot { state="Active", completed=completed } };
+                    Need(RainCupDesignLayout.Action(cup)==(completed<lastPlayable?"play":"disabled"),
+                        "An active practice cup offers the next released level at "+completed, report);
+                }
+                var remote = new HeartOfTheRain.App.ServerRewards.ServerCup {
+                    state="Active", completed=50, rules=new RainCupRules()
+                };
+                Need(RainCupDesignLayout.Action(new RainCupView {
+                    snapshot=HeartOfTheRain.App.ServerRewards.ServerRewardProjection.Cup(remote)
+                })=="disabled", "The 50-level managed campaign keeps its own frontier", report);
                 report.status = "PASS_CAMPAIGN_FRONTIER284";
             }
             catch (Exception error) { report.error = error.ToString(); }

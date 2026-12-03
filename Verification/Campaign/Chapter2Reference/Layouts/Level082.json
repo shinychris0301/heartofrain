@@ -1,0 +1,75 @@
+{
+  "level": 82,
+  "columns": 9,
+  "rows": 10,
+  "gridTopDown": [
+    "bgrCCKKKK",
+    "g?rCCKKKK",
+    "rr?CCKKKK",
+    "ygrCCKKKK",
+    "ryyCCKKKK",
+    "r?yCCKKKK",
+    "?ybCCKKKK",
+    "?ggCCKKKK",
+    "CCCCCKKKK",
+    "CCCCCKKKK"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 20,
+  "goals": {
+    "crates": 26,
+    "knights": 40
+  },
+  "actors": [],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_fa28acda-e8e5-4435-bcbd-0f7fd22ed658/Screens/20261119T085103_085996900_BS_L082_Opening.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_82_FIELD_NOTES.md",
+      "sha256": "75be9bbf4d35acdfe00a01622f493d7930b340c595ec095d87552a6127d514a7"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      214.0,
+      510.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "Crate sprites show layered banks; exact HP per visual variation requires later contact evidence.",
+    "Five entry Winged powers occupy the left workspace."
+  ],
+  "floor": null,
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred",
+  "reinforcedCrateVisualBands": 1,
+  "crateDurabilityEvidence": "Directly transcribed band/rivet stage; one contact per stage remains the runtime contact rule."
+}

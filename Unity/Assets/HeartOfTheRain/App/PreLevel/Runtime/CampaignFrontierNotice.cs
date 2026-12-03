@@ -12,7 +12,10 @@ namespace HeartOfTheRain.App.PreLevel
     {
         public static int DisplayLevel(int completed, int currentLevel, int available)
         {
-            return available > 0 && completed >= available ? available + 1 : currentLevel;
+            if(available > 0 && completed >= available)return available + 1;
+            // A released Chapter 1 save kept currentLevel at its old cap of 50.
+            // Once the next chapter exists, its next unplayed board is 51.
+            return completed>0&&completed%50==0&&currentLevel==completed&&available>completed?completed+1:currentLevel;
         }
 
         public static bool IsBeyondAvailable(int requested, int completed, int available)

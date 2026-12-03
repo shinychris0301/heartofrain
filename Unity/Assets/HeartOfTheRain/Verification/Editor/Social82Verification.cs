@@ -8,6 +8,7 @@ using System.Text;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using HeartOfTheRain.App.Localization;
 using HeartOfTheRain.App.OnlineIdentity;
 using HeartOfTheRain.App.OnlineSocial;
@@ -139,6 +140,13 @@ namespace HeartOfTheRain.Verification
             }finally{UnityEngine.Object.DestroyImmediate(go);}Passed("Explicit native medal1–3 fixture preserves numeric text/glyph/rectangle ownership");
         }
         static void Click(OnlinePlayersPage82 page,string id){RectTransform node;Check(page.VerificationNodes.TryGetValue(id,out node),"Actual player/friend button exists");var button=node.GetComponent<Button>();Check(button&&button.interactable,"Actual player/friend button is enabled");button.onClick.Invoke();}
+        // A named onClick bypasses occlusion; a player's tap does not. Raycast the visible icon centre.
+        static void TapReaches(OnlinePlayersPage82 page,string art,string id){RectTransform icon,node;
+            bool haveIcon=page.VerificationNodes.TryGetValue(art,out icon),haveNode=page.VerificationNodes.TryGetValue(id,out node);
+            Check(haveIcon&&haveNode,"Actual tap target and its icon exist: "+id);
+            Canvas.ForceUpdateCanvases();var corners=new Vector3[4];icon.GetWorldCorners(corners);var raycaster=node.GetComponentInParent<Canvas>().rootCanvas.GetComponent<GraphicRaycaster>();
+            var hits=new List<RaycastResult>();raycaster.Raycast(new PointerEventData(EventSystem.current){position=(corners[0]+corners[2])*.5f},hits);
+            Check(hits.Count>0&&ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject)==node.gameObject,"A tap on the visible icon reaches "+id);}
         static IEnumerator PageReady(OnlinePlayersPage82 page){do{page.VerificationPump();yield return null;}while(page.VerificationPending);Check(page.IsVisible,"Actual connected player component remains visible");}
         static void CapturePage(OnlinePlayersPage82 page,string name){
             int w=720,h=1280;page.VerificationViewport(w,h);var cameraObject=new GameObject("Social Players verification camera");var camera=cameraObject.AddComponent<Camera>();camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.025f,.07f,.12f);camera.orthographic=true;cameraObject.transform.position=new Vector3(0,0,-10);
@@ -205,6 +213,7 @@ namespace HeartOfTheRain.Verification
             var firstPlayers=Players(origin,a,aVault,Path.Combine(temporary,"first-team-page.sealed"));
             var secondPlayers=Players(origin,b,bVault,Path.Combine(temporary,"second-team-page.sealed"));
             firstPlayers.Show();yield return PageReady(firstPlayers);CapturePage(firstPlayers,"Players_Russian");
+            TapReaches(firstPlayers,"online-privacy118-art","online-privacy118");
             Click(firstPlayers,"online-privacy118");Click(firstPlayers,"online-ranking-consent");yield return PageReady(firstPlayers);var optedOut115=firstPlayers.VerificationSession.Snapshot<SocialRankRefresh115>(SocialPane82.GlobalRanks115);Check(optedOut115!=null&&!optedOut115.hasSelfEntry&&optedOut115.entries.All(row=>row.playerId!=first),"Actual115 opt-out removes own public rank without changing name");
             yield return Call<SocialRankRefresh115>(done=>one.GetRanksRefresh115("global",0,20,done),value=>{report.rawNullSelfMaterializesAsEmptyDto115|=value.selfEntry!=null&&string.IsNullOrEmpty(value.selfEntry.playerId);Check(!value.hasSelfEntry&&string.IsNullOrEmpty(value.selfEntry?.playerId)&&!value.rewardGranted&&value.entries.All(row=>row.playerId!=first),"Strict actual115 wire false/null self entry retains typed absence, explicit opt-out and no reward");});
             Click(firstPlayers,"online-privacy118");Click(firstPlayers,"online-ranking-consent");yield return PageReady(firstPlayers);

@@ -27,6 +27,33 @@ class Reader:
 
 
 class QuickTests(unittest.TestCase):
+    def test_shapes_guidance_still_requires_a_known_current_board(self):
+        before=scene(29,"A");before["has_crates"]=False
+        after=scene(28,"B");after["has_crates"]=False
+        q,a,_=self.player([before,before],[after]);q.objective="shapes"
+        self.assertEqual(q.run(29,1,"test")["accepted"],1)
+        self.assertEqual(len(a.requests),1)
+    def test_transient_unknown_needs_two_new_known_scenes_before_input(self):
+        unknown=scene(29,"moving");unknown["unknown"]=True
+        q,a,rows=self.player([unknown,scene(29,"A"),scene(29,"A")],[scene(28,"B")])
+        def inspect(path):
+            sample=copy.deepcopy(a.states[path])
+            if sample.get("unknown"):raise core.StopNative("Unknown moving appearance")
+            return sample
+        q.inspect=inspect
+        self.assertEqual(q.run(29,1,"test")["accepted"],1)
+        self.assertEqual(a.captures,3)
+        self.assertTrue(any(r["phase"]=="before_scene_rejected_no_input" for r in rows))
+    def test_capture_guard_error_is_not_retried_as_a_scene_failure(self):
+        q,a,rows=self.player([],[])
+        attempts=[]
+        def capture(_):
+            attempts.append(True)
+            raise core.StopNative("Target or source identity failed")
+        a.capture=capture
+        self.assertEqual(q.run(29,12,"test")["observer_requests"],0)
+        self.assertEqual(len(attempts),1)
+        self.assertFalse(any(r["phase"]=="before_scene_rejected_no_input" for r in rows))
     def test_violet_objective_accepts_visible_violets_without_crates(self):
         before=scene(29,"A");before.update(has_crates=False,has_violets=True)
         after=scene(28,"B");after.update(has_crates=False,has_violets=False)

@@ -116,6 +116,17 @@ namespace HeartOfTheRain.App.RuStore {
             var i=p.directPurchaseIntents.Single(v=>v.orderId==r.orderId);
             r.phase="RefundReview";i.phase="RefundReview";return true;
         });}
+        // A payment refunded or reversed before this device credited it grants
+        // nothing. Close its order for review so it no longer holds the Shop as
+        // a pending purchase; an order that already has a receipt uses MarkRefundReview.
+        public void MarkRefundedUncredited(string order,PayPurchase observed){profile.Change(p=>{
+            var i=p.directPurchaseIntents.Single(v=>v.orderId==order);
+            if(p.directPurchaseReceipts.Any(r=>r.orderId==order))throw new InvalidOperationException("CreditedPurchaseCannotClose");
+            if(i.phase!="Dispatched"&&i.phase!="OutcomeUnknown"&&i.phase!="Deferred")throw new InvalidOperationException("PurchaseStateChanged");
+            if((observed?.status!="REFUNDED"&&observed?.status!="REVERSED")||!observed.MatchesDirect(Request(p.playerId,i))||
+               string.IsNullOrEmpty(i.purchaseId)||i.purchaseId!=observed.locator.purchaseId)throw new InvalidOperationException("RefundNotBound");
+            i.invoiceId=observed.locator.invoiceId;i.phase="RefundReview";return true;
+        });}
         public static PayRequest Request(string player,DirectPurchaseIntent i)=>new PayRequest(i.orderId,i.storeProductId,player,i.developerPayload,1,i.sandbox);
         public static bool Confirmed(PayRequest request,PayPurchase purchase,DirectOffer offer)=>request!=null&&request.Valid&&offer!=null&&offer.purchasable&&offer.productType=="CONSUMABLE_PRODUCT"&&
             purchase!=null&&purchase.MatchesDirect(request)&&purchase.status=="CONFIRMED"&&

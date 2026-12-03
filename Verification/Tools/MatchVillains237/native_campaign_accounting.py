@@ -73,6 +73,16 @@ class NativeJournal:
             raise ValueError("Uncertain transport needs a separate reviewed reconciliation")
         if not review.get("reviewer") or not review.get("acceptance_basis"):
             raise ValueError("Explicit visual reviewer and acceptance basis required")
+        if review.get("move_credit", 0):
+            offer = review.get("offer_evidence")
+            if not isinstance(offer, dict) or not offer.get("file") or not offer.get("sha256"):
+                raise ValueError("Coin continue requires explicit offer evidence")
+            ref = self.reference(offer["file"], offer["sha256"])
+            captures = [row for row in self.rows if row.get("phase") == "capture"
+                        and self.local(self.boot / Path(row["file"])) == self.local(ref["file"])
+                        and row.get("sha256") == ref["sha256"]]
+            if len(captures) != 1 or captures[0].get("utc", "") > before["utc"]:
+                raise ValueError("Coin continue offer must be captured before its input")
         source_starts = [row for row in self.rows if row.get("phase") == "video_start"
                          and row["utc"] <= before["utc"]]
         if not source_starts:
@@ -84,6 +94,8 @@ class NativeJournal:
                  "video_session": session,
                  "before_evidence": self.capture(action_id=aid, suffix="_before"),
                  "after_evidence": self.capture(action_id=aid, suffix="_after")}
+        if "adb_server_port" in before:
+            value["adb_server_port"] = before["adb_server_port"]
         if value.get("settled_label"):
             value["settled_after_evidence"] = self.capture(label=value.pop("settled_label"))
         segments = [row for row in self.rows if row.get("phase") == "video_segment_begin"
@@ -111,12 +123,31 @@ class NativeJournal:
                 or any(previous[key] != value for key, value in review["before"].items()
                        if key in previous)):
             raise ValueError("Reviewed before-state breaks the accepted action chain")
-        debit = review.get("move_debit", 1)
-        if debit not in (0, 1) or review["before"]["moves"] - review["after"]["moves"] != debit:
+        debit, credit = review.get("move_debit", 1), review.get("move_credit", 0)
+        if (type(debit) is not int or debit not in (0, 1)
+                or type(credit) is not int or credit < 0
+                or any(type(state.get("moves")) is not int or state["moves"] < 0
+                       for state in (review["before"], review["after"]))
+                or review["before"]["moves"] + credit - review["after"]["moves"] != debit):
             raise ValueError("Reviewed move debit is inconsistent")
+        if credit:
+            if (debit != 0 or review["before"]["moves"] != 0
+                    or review.get("credit_kind") != "coin_continue"
+                    or type(review.get("cost_coins")) is not int or review["cost_coins"] <= 0
+                    or not isinstance(review.get("move_credit_reason"), str)
+                    or not review["move_credit_reason"].strip()):
+                raise ValueError("Move credit requires an explicitly reviewed virtual coin continue")
+        elif any(key in review for key in ("credit_kind", "cost_coins", "move_credit_reason", "offer_evidence")):
+            raise ValueError("Coin continue fields require a positive move credit")
         if debit == 0 and not review.get("zero_move_reason"):
             raise ValueError("A zero-move action needs an explicit reason")
         value = self.reviewed_action(review)
+        if credit and ledger["accepted_actions"]:
+            offer_path = self.local(review["offer_evidence"]["file"])
+            offer_row = next(row for row in self.rows if row.get("phase") == "capture"
+                             and self.local(self.boot / Path(row["file"])) == offer_path)
+            if offer_row["utc"] < ledger["accepted_actions"][-1]["after_receipt_utc"]:
+                raise ValueError("Coin continue offer predates the accepted-action frontier")
         ledger["accepted_actions"].append(value)
         ledger["last_explicitly_reviewed_checkpoint"] = {"after_action": aid, **review["after"]}
         ledger["updated_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
@@ -156,7 +187,7 @@ class NativeJournal:
         ledger["last_explicitly_reviewed_checkpoint"] = {"observed_transition": item["transition_id"], **after}
         return item
 
-    def recordings(self, session_ids):
+    def recordings(self, session_ids, target_epoch=None):
         result = []
         for sid in sorted(set(session_ids)):
             canonical = self.local(self.boot / "VideoSessions" / (sid + ".json"))
@@ -166,24 +197,31 @@ class NativeJournal:
                 raise ValueError("Session receipt identity differs")
             item = {"session": sid, "status": state["status"],
                     "receipt": canonical.relative_to(self.evidence).as_posix(), "segments": []}
+            if "adb_server_port" in state:
+                item["adb_server_port"] = state["adb_server_port"]
+            if target_epoch is not None:
+                if not isinstance(target_epoch, str) or not target_epoch:
+                    raise ValueError("Explicit nonempty target epoch required")
+                item["target_epoch"] = target_epoch
             finalized = (state["status"] in ("stopped", "error") and state.get("pending") is None
                          and state.get("native_ready") is False and bool(state.get("ended_utc")))
             if finalized:
                 digest = hashlib.sha256(raw).hexdigest()
                 item["receipt_sha256"] = digest
-                if state["status"] == "error":
-                    snapshot = self.evidence / "ADBBlueStacks/NativeCampaign/ReceiptSnapshots" / (sid + "_" + digest + ".json")
-                    snapshot.parent.mkdir(parents=True, exist_ok=True)
-                    if snapshot.exists() and snapshot.read_bytes() != raw:
-                        raise ValueError("Immutable error snapshot differs")
-                    if not snapshot.exists():
-                        snapshot.write_bytes(raw)
-                    item.update({"receipt_snapshot": snapshot.relative_to(self.evidence).as_posix(),
-                                 "error": state.get("error"),
-                                 "recovery_complete": bool(state.get("segments"))})
             else:
                 item.update({"provisional": True, "pending": state.get("pending"),
                              "qualification": "Mutable recording/recovery state; not final footage."})
+            if state["status"] == "error":
+                digest = hashlib.sha256(raw).hexdigest()
+                snapshot = self.evidence / "ADBBlueStacks/NativeCampaign/ReceiptSnapshots" / (sid + "_" + digest + ".json")
+                snapshot.parent.mkdir(parents=True, exist_ok=True)
+                if snapshot.exists() and snapshot.read_bytes() != raw:
+                    raise ValueError("Immutable error snapshot differs")
+                if not snapshot.exists():
+                    snapshot.write_bytes(raw)
+                item.update({"receipt_snapshot": snapshot.relative_to(self.evidence).as_posix(),
+                             "receipt_sha256": digest, "error": state.get("error"),
+                             "recovery_complete": finalized and bool(state.get("segments"))})
             for segment in state.get("segments", []):
                 value = self.reference(segment["file"], segment["sha256"], boot_relative=True)
                 value.update({key: segment[key] for key in ("bytes", "ended_utc", "recovered_after_error")})

@@ -1,18 +1,47 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 namespace HeartOfTheRain.App.Celebrations
 {
     [Serializable] public sealed class M68MeshSample {public float opacity,blink;}
     [Serializable] public sealed class M68MeshClip {public int fps,frame_count,vertex_count,triangle_count;public M68MeshSample[] samples;}
     [Serializable] public sealed class M68Particle {public int id;public float x,y,size,height_ratio,angle,opacity;}
-    [Serializable] public sealed class M68EffectSample {public float time,scrim_alpha,halo_alpha,halo_angle,halo_size;public float[] halo_center;public M68Particle[] particles;}
+    [Serializable] public sealed class M68CrystalLight
+    {
+        public M68Particle glow,palm_light;
+        public M68Particle[] glints;
+        public float[] grip;
+    }
+    [Serializable] public sealed class M68EffectSample
+    {
+        public float time,scrim_alpha,halo_alpha,halo_angle,halo_size;
+        public float[] halo_center;
+        public M68Particle[] particles;
+        public M68Particle gemstone,gemstone_shadow;
+        public M68CrystalLight gemstone_lighting;
+    }
     [Serializable] public sealed class M68Effects {public int fps;public M68EffectSample[] samples;}
     [Serializable] public sealed class M68Seed {public int id;public bool star;public string color;}
-    [Serializable] public sealed class M68Design {public M68Seed[] seeds;}
+    [Serializable] public sealed class M68Design
+    {
+        public M68Seed[] seeds;
+        public bool full_screen_particles;
+        public M68Particle reduced_motion_gemstone,reduced_motion_gemstone_shadow;
+        public M68CrystalLight reduced_motion_gemstone_lighting;
+    }
+    [Serializable] public sealed class M68VictoryPortrait
+    {
+        public string resourcePath;
+        public Vector2 pivot = new Vector2(.5f, .5f);
+    }
     public sealed class M68CelebrationAssets:ScriptableObject
     {
         public Texture2D master,blink,reduced,halo,star;
+        public Texture2D crystal,crystalContact,crystalGlint,crystalGlow;
+        public Shader crystalGrip;
+        public M68VictoryPortrait[] victoryPortraits;
+        public TMP_FontAsset victoryTitleFont;
         public TextAsset clipJson,effectsJson,designJson,positions,uv,indices;
         public AudioClip sound;public Shader blendShader;
         [NonSerialized] public M68MeshClip Clip;[NonSerialized] public M68Effects Effects;[NonSerialized] public M68Design Design;

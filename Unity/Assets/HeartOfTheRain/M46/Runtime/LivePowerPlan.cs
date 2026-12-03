@@ -19,7 +19,7 @@ namespace HeartOfTheRain.M46 {
             if(protectedPowerIds!=null)sources.UnionWith(protectedPowerIds);
             VisualPartnerX=partner!=null&&partner.y==origin.y?partner.x:origin.x+1<Columns?origin.x+1:origin.x-1;
             PartnerX=partner==null?VisualPartnerX:partner.x;PartnerY=partner==null?origin.y:partner.y;
-            Grid=new int[Columns,Rows];for(int y=0;y<Rows;y++)for(int x=0;x<Columns;x++){Piece p;Grid[x,y]=occupants.TryGetValue(y*Columns+x,out p)&&p.family=="gem"?p.color:-1;
+            Grid=new int[Columns,Rows];for(int y=0;y<Rows;y++)for(int x=0;x<Columns;x++){Piece p;Grid[x,y]=occupants.TryGetValue(y*Columns+x,out p)&&p.IsMatchPiece?p.color:-1;
                 if(p!=null&&p.family!="gem"&&p.family!="power"&&p.family!="pail")Obstacles.Add(y*Columns+x);}
         }
         public bool CanTarget(int x,int y){Piece p;return x>=0&&y>=0&&x<Columns&&y<Rows&&occupants.TryGetValue(y*Columns+x,out p)&&!sources.Contains(p.id)&&p.family!="pail";}
@@ -33,13 +33,14 @@ namespace HeartOfTheRain.M46 {
 #endif
             var piece=occupants[key];
             if(piece.family=="power"&&board.PowerAlreadyQueued(piece.id))return 0;
+            if(piece.CameraBound)return 4;
             if(piece.family=="gem"||piece.family=="power"){
                 if(canClearSoil&&!board.CoveredFloor.Contains(key))return 3;
                 return piece.family=="power"?2:1;
             }
             return board.CanDamageSeekerObstacle(piece,color)?4:0;
         }
-        public int SharedOwnerAt(int x,int y){Piece p;return occupants.TryGetValue(y*Columns+x,out p)?p.ownerId:0;}
+        public int SharedOwnerAt(int x,int y){Piece p;return occupants.TryGetValue(y*Columns+x,out p)?p.FootprintOwnerId:0;}
         public static int[,] MakeLayout(int w,int h){var grid=new int[w,h];for(int y=0;y<h;y++)for(int x=0;x<w;x++)grid[x,y]=(x+2*y)%6;return grid;}
     }
     public static class LivePowerPlan {
@@ -92,17 +93,22 @@ namespace HeartOfTheRain.M46 {
                 new ReviewFx{atlas=21,clip="OR_Stars",x=l.OriginX,y=l.OriginY+.49f,start=1.2334f,duration=.4667f,scale=.5f,order=46}}};
         }
         public static List<Contact> Contacts(ReviewPlan p,LiveBoardInput l,string root){
+            return Contacts(p,l.Columns,l.Rows,l.Active,l.Partner==null?-1:l.Partner.power,root);
+        }
+        // Playback enumerates the same immutable plan footprint without creating
+        // a model or choosing new targets. Existing model callers keep their input.
+        internal static List<Contact> Contacts(ReviewPlan p,int columns,int rows,ISet<int> active,int partnerPower,string root){
             var result=new List<Contact>();int serial=0;
-            void Add(int x,int y,float time,string id,bool colorClear=false){if(x>=0&&y>=0&&x<l.Columns&&y<l.Rows&&l.Active.Contains(y*l.Columns+x))result.Add(new Contact{x=x,y=y,time=time,activation=id,adjacentColorClear=colorClear,color=p.targetColor});}
+            void Add(int x,int y,float time,string id,bool colorClear=false){if(x>=0&&y>=0&&x<columns&&y<rows&&active.Contains(y*columns+x))result.Add(new Contact{x=x,y=y,time=time,activation=id,adjacentColorClear=colorClear,color=p.targetColor});}
             void Cross(int x,int y,float time,string id){Add(x,y,time,id);Add(x-1,y,time+.025f,id);Add(x+1,y,time+.025f,id);Add(x,y-1,time+.025f,id);Add(x,y+1,time+.025f,id);}
             void Bomb(int x,int y,float time,string id){for(int yy=y-2;yy<=y+2;yy++)for(int xx=x-2;xx<=x+2;xx++)Add(xx,yy,time+Math.Max(Math.Abs(xx-x),Math.Abs(yy-y))/40f,id);}
-            void Lane(int x,int y,float time,bool vertical,string id){for(int i=0;i<(vertical?l.Rows:l.Columns);i++)Add(vertical?x:i,vertical?i:y,time+Math.Abs(i-(vertical?y:x))/24f,id);}
+            void Lane(int x,int y,float time,bool vertical,string id){for(int i=0;i<(vertical?rows:columns);i++)Add(vertical?x:i,vertical?i:y,time+Math.Abs(i-(vertical?y:x))/24f,id);}
             var flights=p.flights??new ReviewFlight[0];if(p.flight!=null)flights=new[]{p.flight};
             if(new[]{11,12,13,14,16,17,18,19}.Contains(p.kind)){
                 float first=flights.Length>0?flights.Min(f=>f.start+f.travel):float.MaxValue;
                 foreach(var t in p.tiles??new ReviewTile[0])if(t.hit>=0&&t.hit<first-.001f)Add(t.x,t.y,t.hit,root+"/launch");
                 foreach(var f in flights){string id=root+"/child_"+(serial++);float arrival=f.start+f.travel;Add(f.targetX,f.targetY,arrival,id);
-                    if(p.kind==12||p.kind==17)Lane(f.targetX,f.targetY,arrival+.035f,p.rocketVertical||p.kind==12&&l.Partner!=null&&l.Partner.power==5,id);
+                    if(p.kind==12||p.kind==17)Lane(f.targetX,f.targetY,arrival+.035f,p.rocketVertical||p.kind==12&&partnerPower==5,id);
                     else if(p.kind==13||p.kind==18)Bomb(f.targetX,f.targetY,arrival+(p.kind==13?0:.035f),id);}
             }else if(p.kind==8){foreach(var power in p.powers??new ReviewPower[0])if(power.begin>0)Lane(power.x,power.y,power.end,power.atlas==10,root+"/converted_"+(serial++));}
             else if(p.kind==9){foreach(var blast in p.blasts??new ReviewBlast[0])if(blast.affectsCells)Bomb(blast.x,blast.y,blast.start,root+"/converted_"+(serial++));}

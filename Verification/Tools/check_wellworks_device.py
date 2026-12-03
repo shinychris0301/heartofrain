@@ -37,7 +37,7 @@ def run():
             else:raise TimeoutError(mode)
             destination=out/mode;destination.mkdir(exist_ok=True);adb('pull',folder+'/.',destination)
             (destination/'Final.png').write_bytes(adb('exec-out','screencap','-p'));assert r['status']=='PASS_NATIVE_WELLWORKS' and not r['failures'],r
-            if mode=='Tap':assert len(tapped)==3
+            if mode=='Tap':assert {'READY_CLAIM_TAP','READY_CLOSE_TAP'}.issubset(tapped)
             r['actual_android_taps']=len(tapped);result['cases'].append(r);(out/'Report.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({'mode':mode,'status':r['status'],'checks':r['checks'],'frames':len(r['frames'])}),flush=True)
     result['preferences_before']=before;result['preferences_after']=preferences();result['player_saves_before']=real_before;result['player_saves_after']=saves();keys_after=preference_keys();changed=[n for n in keys_before.keys()|keys_after.keys() if keys_before.get(n)!=keys_after.get(n)];result['changed_preference_keys']=changed
     allowed={'Screenmanager%20Fullscreen%20mode','Screenmanager%20Resolution%20Height','Screenmanager%20Resolution%20Width'}

@@ -100,7 +100,7 @@ namespace HeartOfTheRain.Verification
             saveRoot = Path.Combine(output, "WheelProfiles-" + NewCommand());
             Directory.CreateDirectory(saveRoot);
             Case("Legacy profile loads without a wheel journal", LegacyProfile);
-            Case("Version 1 history keeps its price and rewards alongside the refreshed catalog", MixedCatalogHistory);
+            Case("Versions 1 and 2 keep their original prices and rewards alongside the current catalog", MixedCatalogHistory);
             Case("One free UTC spin, paid spins thereafter, durable retry and next-day availability", DailyAndPaid);
             Case("Stale free offers and insufficient funds make no changes", StaleAndInsufficient);
             Case("The eight slots grant only the depicted reward", EachReward);
@@ -139,9 +139,9 @@ namespace HeartOfTheRain.Verification
         static void MixedCatalogHistory()
         {
             long day = MidnightUtc / 86400;
-            long now = MidnightUtc;
+            long now = MidnightUtc + 86400;
             var legacy = PlayerProfile.New(new[] { 5, 5, 3, 2 });
-            legacy.coins = 825;
+            legacy.coins = 775;
             legacy.tools[0]++;
             var legacyFree = new PrizeWheelReceipt {
                 CommandId = NewCommand(), Day = day, Cost = 0, PrizeIndex = 0, Amount = 25,
@@ -151,8 +151,18 @@ namespace HeartOfTheRain.Verification
                 CommandId = NewCommand(), Day = day, Cost = 200, PrizeIndex = 1, Amount = 1,
                 CatalogVersion = 1, Kind = PrizeWheelKind.Hammer
             };
+            var previousFree = new PrizeWheelReceipt {
+                CommandId = NewCommand(), Day = day + 1, Cost = 0, PrizeIndex = 0, Amount = 100,
+                CatalogVersion = 2, Kind = PrizeWheelKind.Coins
+            };
+            var previousPaid = new PrizeWheelReceipt {
+                CommandId = NewCommand(), Day = day + 1, Cost = 300, PrizeIndex = 3, Amount = 150,
+                CatalogVersion = 2, Kind = PrizeWheelKind.Coins
+            };
             legacy.prizeWheelSpins.Add(legacyFree);
             legacy.prizeWheelSpins.Add(legacyPaid);
+            legacy.prizeWheelSpins.Add(previousFree);
+            legacy.prizeWheelSpins.Add(previousPaid);
 
             string directory = Path.Combine(saveRoot, "catalog-upgrade");
             Directory.CreateDirectory(directory);
@@ -160,55 +170,63 @@ namespace HeartOfTheRain.Verification
             var envelope = new ProfileEnvelope { payload = payload, sha256 = ProfileJson.Hash(payload) };
             File.WriteAllText(Path.Combine(directory, "profile.json"), JsonUtility.ToJson(envelope));
             var profile = new ProfileService(new FileProfileRepository(directory,
-                () => throw new InvalidOperationException("A version 1 wallet must reopen from disk.")));
+                () => throw new InvalidOperationException("The historical wallet must reopen from disk.")));
             int draws = 0;
             var wheel = new PrizeWheelService(profile, () => now, _ => { draws++; return 5; });
 
             var afterUpgrade = wheel.View();
-            Check(!afterUpgrade.IsFree && afterUpgrade.Cost == 300 && afterUpgrade.Coins == 825,
-                "The old free spin still counts today while the new paid offer uses 300 coins.");
-            var historicalOffer = OldCatalogOffer(profile.Read(), day, 200, afterUpgrade.Prizes);
+            Check(!afterUpgrade.IsFree && afterUpgrade.Cost == 100 && afterUpgrade.Coins == 775,
+                "The version 2 free spin still counts today while the current paid offer uses 100 coins.");
+            var historicalOffer = OldCatalogOffer(profile.Read(), day, 200, afterUpgrade.Prizes, 1);
             var prior = wheel.Spin(legacyPaid.CommandId, historicalOffer);
             Check(prior.CatalogVersion == 1 && prior.Cost == 200 && prior.Kind == PrizeWheelKind.Hammer &&
-                prior.Amount == 1 && draws == 0 && profile.Read().coins == 825,
+                prior.Amount == 1 && draws == 0 && profile.Read().coins == 775,
                 "Retrying a saved version 1 spin returns the original receipt without a draw or charge.");
+            var previousOffer = OldCatalogOffer(profile.Read(), day + 1, 300, afterUpgrade.Prizes, 2);
+            var previous = wheel.Spin(previousPaid.CommandId, previousOffer);
+            Check(previous.CatalogVersion == 2 && previous.Cost == 300 && previous.Kind == PrizeWheelKind.Coins &&
+                previous.Amount == 150 && draws == 0 && profile.Read().coins == 775,
+                "Retrying a saved version 2 spin returns the original 300-coin charge and prize.");
+            var previousFreeOffer = OldCatalogOffer(profile.Read(), day + 1, 0, afterUpgrade.Prizes, 2);
+            Check(wheel.Spin(previousFree.CommandId, previousFreeOffer).Amount == 100 && draws == 0 &&
+                profile.Read().coins == 775, "The historical 100-coin prize keeps its original value.");
 
             var active = wheel.Spin(NewCommand(), afterUpgrade);
-            Check(active.CatalogVersion == 2 && active.Cost == 300 && active.Amount == 2,
+            Check(active.CatalogVersion == 3 && active.Cost == 100 && active.Amount == 2,
                 "A new paid spin uses the replacement catalog.");
             now += 86400;
             var next = wheel.View();
             Check(next.IsFree, "The next UTC day still opens a free spin with a mixed-version journal.");
             string beforeStale = JsonUtility.ToJson(profile.Read());
-            var staleFree = OldCatalogOffer(profile.Read(), day + 1, 0, next.Prizes);
+            var staleFree = OldCatalogOffer(profile.Read(), day + 2, 0, next.Prizes, 2);
             Throws<PrizeWheelOfferChangedException>(() => wheel.Spin(NewCommand(), staleFree));
             Check(beforeStale == JsonUtility.ToJson(profile.Read()) && draws == 1,
                 "A stale free offer from the old catalog is rejected before selection or any save.");
-            Check(wheel.Spin(NewCommand(), next).CatalogVersion == 2, "The current free offer still settles.");
+            Check(wheel.Spin(NewCommand(), next).CatalogVersion == 3, "The current free offer still settles.");
             now -= 86400;
-            Check(!wheel.View().IsFree, "Rolling the clock back to the saved version 1 day opens no extra free spin.");
+            Check(!wheel.View().IsFree, "Rolling the clock back to the saved version 2 day opens no extra free spin.");
 
             var reopened = new FileProfileRepository(directory,
                 () => throw new InvalidOperationException("The mixed wallet must reopen from disk.")).Read();
-            Check(reopened.prizeWheelSpins.Count == 4 && reopened.coins == 525 &&
+            Check(reopened.prizeWheelSpins.Count == 6 && reopened.coins == 675 &&
                 reopened.tools[0] == 4 && reopened.tools[2] == 7 &&
-                JsonUtility.ToJson(reopened.prizeWheelSpins[0]) == JsonUtility.ToJson(legacyFree) &&
-                JsonUtility.ToJson(reopened.prizeWheelSpins[1]) == JsonUtility.ToJson(legacyPaid),
+                reopened.prizeWheelSpins.Take(4).Select(receipt => JsonUtility.ToJson(receipt))
+                    .SequenceEqual(legacy.prizeWheelSpins.Select(receipt => JsonUtility.ToJson(receipt))),
                 "The mixed save retains the exact historical receipts and the latest paid and free grants.");
             var audit = ProfileEventFeed.Project(reopened);
             Check(audit.opening[0] == 1000 && audit.opening[8] == 3 && audit.opening[10] == 3 &&
                 audit.events.Where(e => e.kind == "prize_wheel_spun").Select(e => e.delta[0])
-                    .SequenceEqual(new long[] { 25, -200, -300, 0 }),
-                "Projected events reconcile old 200-coin and new 300-coin charges without rewriting their values.");
+                    .SequenceEqual(new long[] { 25, -200, 100, -150, -100, 0 }),
+                "Projected events reconcile charges and credits from all three catalog versions.");
         }
 
-        static PrizeWheelOffer OldCatalogOffer(PlayerProfile player, long day, int cost, IReadOnlyList<PrizeWheelPrize> slots)
+        static PrizeWheelOffer OldCatalogOffer(PlayerProfile player, long day, int cost, IReadOnlyList<PrizeWheelPrize> slots, int version)
         {
             // The service exposes current offers only. Recreate the expired request to exercise its compatibility gate.
             var constructor = typeof(PrizeWheelOffer).GetConstructor(BindingFlags.Instance | BindingFlags.NonPublic, null,
                 new[] { typeof(PlayerProfile), typeof(long), typeof(int), typeof(IReadOnlyList<PrizeWheelPrize>), typeof(int) }, null);
             Check(constructor != null, "The offer constructor accepts the historical catalog version.");
-            return (PrizeWheelOffer)constructor.Invoke(new object[] { player, day, cost, slots, 1 });
+            return (PrizeWheelOffer)constructor.Invoke(new object[] { player, day, cost, slots, version });
         }
 
         static void DailyAndPaid()
@@ -221,11 +239,11 @@ namespace HeartOfTheRain.Verification
             string freeCommand = NewCommand();
             var receipt = fixture.Wheel.Spin(freeCommand, free);
             Check(receipt.CommandId == freeCommand && receipt.PrizeIndex == 0 &&
-                receipt.Kind == PrizeWheelKind.Coins && receipt.Amount == 100 && receipt.Cost == 0 && receipt.CatalogVersion == 2,
+                receipt.Kind == PrizeWheelKind.Coins && receipt.Amount == 200 && receipt.Cost == 0 && receipt.CatalogVersion == 3,
                 "The free spin returns the exact paid-out slot.");
 
             fixture.Reopen();
-            Check(!fixture.Wheel.View().IsFree && fixture.Profile.Read().coins == 1100,
+            Check(!fixture.Wheel.View().IsFree && fixture.Profile.Read().coins == 1200,
                 "Restart preserves both the claimed day and the reward.");
             Check(fixture.Wheel.Spin(freeCommand, free).PrizeIndex == receipt.PrizeIndex &&
                 fixture.Profile.Read().prizeWheelSpins.Count == 1 && fixture.Selections == 1,
@@ -234,14 +252,14 @@ namespace HeartOfTheRain.Verification
             fixture.Select(4);
             var paid = fixture.Wheel.View();
             int price = PrizeWheelService.PaidSpinCoins;
-            Check(price == 300 && !paid.IsFree && paid.Cost == price && paid.CanSpin, "The same UTC day has a 300-coin offer.");
+            Check(price == 100 && !paid.IsFree && paid.Cost == price && paid.CanSpin, "The same UTC day has a 100-coin offer.");
             string paidCommand = NewCommand();
             var paidReceipt = fixture.Wheel.Spin(paidCommand, paid);
             Check(paidReceipt.Cost == price && paidReceipt.Kind == PrizeWheelKind.Coins &&
-                paidReceipt.Amount == 500 && fixture.Profile.Read().coins == 1600 - price,
+                paidReceipt.Amount == 500 && fixture.Profile.Read().coins == 1700 - price,
                 "A paid spin deducts the advertised cost and credits the selected prize.");
             var audit = new ProfileEventFeed(fixture.Profile).Capture();
-            Check(audit.opening[0] == 1000 && audit.current[0] == 1600 - price &&
+            Check(audit.opening[0] == 1000 && audit.current[0] == 1700 - price &&
                 audit.events.Count(e => e.kind == "prize_wheel_spun") == 2,
                 "The audit feed reconciles both spins against the original coin balance.");
             string afterPaid = JsonUtility.ToJson(fixture.Profile.Read());
@@ -282,12 +300,19 @@ namespace HeartOfTheRain.Verification
             fixture.Profile.Change(p => { p.coins = PrizeWheelService.PaidSpinCoins; return true; });
             fixture.Wheel.Spin(NewCommand(), fixture.Wheel.View());
             Check(fixture.Profile.Read().coins == 0, "A player can spend the exact cost.");
+
+            fixture.Profile.Change(p => { p.coins = 100; return true; });
+            fixture.Select(0);
+            var receipt = fixture.Wheel.Spin(NewCommand(), fixture.Wheel.View());
+            fixture.Reopen();
+            Check(receipt.Cost == 100 && receipt.Amount == 200 && fixture.Profile.Read().coins == 200 &&
+                fixture.Wheel.View().CanSpin, "The 200-coin prize covers the 100-coin fee and leaves the player ready to spin again.");
         }
 
         static void EachReward()
         {
             var expectedPrizes = new (PrizeWheelKind Kind, int Amount)[] {
-                (PrizeWheelKind.Coins, 100), (PrizeWheelKind.Hammer, 2), (PrizeWheelKind.Rocket, 3),
+                (PrizeWheelKind.Coins, 200), (PrizeWheelKind.Hammer, 2), (PrizeWheelKind.Rocket, 3),
                 (PrizeWheelKind.Life, 1), (PrizeWheelKind.Coins, 500), (PrizeWheelKind.Ram, 2),
                 (PrizeWheelKind.Bomb, 2), (PrizeWheelKind.RainbowOrb, 1)
             };
@@ -304,7 +329,7 @@ namespace HeartOfTheRain.Verification
                 var after = fixture.Profile.Read();
                 Check(receipt.PrizeIndex == index && receipt.Kind == prize.Kind && receipt.Amount == prize.Amount,
                     $"Reported prize matches slot {index}.");
-                int expectedCoins = before.coins + (index == 0 ? 100 : index == 4 ? 500 : 0);
+                int expectedCoins = before.coins + (index == 0 ? 200 : index == 4 ? 500 : 0);
                 int expectedLives = before.lives + (index == 3 ? 1 : 0);
                 int[] expectedStarting = (int[])before.starting.Clone();
                 int[] expectedTools = (int[])before.tools.Clone();
@@ -396,7 +421,7 @@ namespace HeartOfTheRain.Verification
             var result = wheel.Spin(NewCommand(), wheel.View());
             var saved = storage.Read();
             Check(draws == 1 && result.PrizeIndex == 0, "An optimistic retry retains its first selected slot.");
-            Check(saved.stars == initial.stars + 1 && saved.coins == initial.coins + 100 &&
+            Check(saved.stars == initial.stars + 1 && saved.coins == initial.coins + 200 &&
                 saved.prizeWheelSpins.Count == 1, "The wheel settles once without overwriting a concurrent edit.");
         }
 

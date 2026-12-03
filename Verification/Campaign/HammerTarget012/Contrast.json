@@ -1,0 +1,38 @@
+{
+  "unity": {
+    "resolution": [
+      720,
+      1600
+    ],
+    "targetXY": [
+      4,
+      9
+    ],
+    "targetBrightnessRatio": 1.0,
+    "shadedTiles": 81,
+    "brightestShadedRatio": 0.3141,
+    "unshadedGaps": 8,
+    "gapBrightnessRange": [
+      1.0,
+      1.0
+    ]
+  },
+  "android": {
+    "resolution": [
+      900,
+      1600
+    ],
+    "targetXY": [
+      4,
+      9
+    ],
+    "targetBrightnessRatio": 1.0,
+    "shadedTiles": 81,
+    "brightestShadedRatio": 0.3137,
+    "unshadedGaps": 8,
+    "gapBrightnessRange": [
+      1.0,
+      1.0
+    ]
+  }
+}

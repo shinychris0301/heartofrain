@@ -1,0 +1,204 @@
+{
+  "level": 77,
+  "columns": 8,
+  "rows": 11,
+  "gridTopDown": [
+    "EEEEEEEE",
+    "EEEEEEEE",
+    "EEEEEEEE",
+    "EEEEEEEE",
+    "bgbgbgbg",
+    "gbgbgbgb",
+    "########",
+    "BBBBBBBB",
+    "BBBBBBBB",
+    "DDDDDDDD",
+    "DDDDDDDD"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 24,
+  "goals": {
+    "lights": 16,
+    "eggs": 32,
+    "soil": 32
+  },
+  "actors": [
+    {
+      "type": "LightCabinet",
+      "anchor": [
+        0,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "lights": 4
+    },
+    {
+      "type": "LightCabinet",
+      "anchor": [
+        2,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "lights": 4
+    },
+    {
+      "type": "LightCabinet",
+      "anchor": [
+        4,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "lights": 4
+    },
+    {
+      "type": "LightCabinet",
+      "anchor": [
+        6,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "lights": 4
+    }
+  ],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_17b9c09f-0dfc-4544-99d4-a6b096644af4/Screens/20261119T044810_464917900_BS_L077_Initial.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_77_FIELD_NOTES.md",
+      "sha256": "e64cd4e3521267d0dfff9422c284f066830e2ed66de8835664e2b86f485d2503"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      243.7,
+      480.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "Lower soil goal includes 16 concealed cells beneath the four cabinets and 16 exposed lower cells."
+  ],
+  "floor": {
+    "type": "soil",
+    "rows": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111"
+    ]
+  },
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred",
+  "initiallyEmptyCellsTopDown": [
+    {
+      "x": 0,
+      "row": 9
+    },
+    {
+      "x": 1,
+      "row": 9
+    },
+    {
+      "x": 2,
+      "row": 9
+    },
+    {
+      "x": 3,
+      "row": 9
+    },
+    {
+      "x": 4,
+      "row": 9
+    },
+    {
+      "x": 5,
+      "row": 9
+    },
+    {
+      "x": 6,
+      "row": 9
+    },
+    {
+      "x": 7,
+      "row": 9
+    },
+    {
+      "x": 0,
+      "row": 10
+    },
+    {
+      "x": 1,
+      "row": 10
+    },
+    {
+      "x": 2,
+      "row": 10
+    },
+    {
+      "x": 3,
+      "row": 10
+    },
+    {
+      "x": 4,
+      "row": 10
+    },
+    {
+      "x": 5,
+      "row": 10
+    },
+    {
+      "x": 6,
+      "row": 10
+    },
+    {
+      "x": 7,
+      "row": 10
+    }
+  ]
+}

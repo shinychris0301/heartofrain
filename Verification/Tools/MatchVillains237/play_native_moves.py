@@ -24,11 +24,20 @@ from PIL import Image
 
 import analyze_board as analyzer
 from bluestacks_target import BlueStacksTarget
-from play_visual_moves import KnownEmptySyrup, KnownPowers, board_actions, feature_distance, is_empty_patch, patch_feature, prioritize_visible_syrup, stable_pair, visible_cell
+from play_visual_moves import KnownEmptySyrup, board_actions, feature_distance, is_empty_patch, patch_feature, prioritize_visible_syrup, stable_pair, visible_cell
+from native_powers_hint import HintPosePowers as NativePowers
 from read_native_hud import NativeMoveReader
-from rank_native_syrup import prioritize as prioritize_syrup_expansion
+from rank_native_syrup_chains import prioritize as prioritize_syrup_expansion
 from native_violet import KnownViolets
 from rank_native_obstacles import prioritize as prioritize_obstacle_contacts
+from native_orb_actions import orb_actions
+from rank_native_shapes import prioritize as prioritize_shapes
+from rank_native_soil import prioritize as prioritize_soil, visible_soil_cells
+from native_crates import KnownDoubleCrates
+from native_receipts import read_receipt
+from native_blockers import KnownBlockers
+from native_vacant_wells import KnownVacantWells
+from native_bare_vacancies import KnownNativeBareVacancies
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE = ROOT / "Verification/Evidence/MatchVillains237"
@@ -45,10 +54,14 @@ def require(condition, message):
 
 
 def planning_targets_remain(sample, objective):
-    if objective == "syrup":
+    if objective in ("syrup","shapes"):
         return True
+    if objective == "soil":
+        return sample.get("has_visible_soil", False)
     if objective == "violet":
         return sample.get("has_violets", False) or sample["has_crates"]
+    if objective == "obstacles":
+        return sample.get("has_blockers",False) or sample.get("has_violets",False) or sample["has_crates"]
     return sample["has_crates"]
 
 
@@ -72,6 +85,14 @@ def rank_power_actions(moves, board):
             move["native_planning_score"] = 1000 + move["heuristic_score"]
             continue
         r,c = move["from_cell"];kind = move["power_types"][0]
+        if kind == "Orb":
+            color = move.get("from_gem_color")
+            color_cells = {(y,x) for y,row in enumerate(board) for x,value in enumerate(row) if value == color}
+            contacts = {(y+dy,x+dx) for y,x in color_cells for dy,dx in ((-1,0),(1,0),(0,-1),(0,1))
+                        if (y+dy,x+dx) in crates}
+            move["native_planning_score"] = 6+len(color_cells)+12*len(contacts)
+            move["ranking_qualification"] = "Visible selected-color adjacency only; no color-clear, cascade, damage or RNG outcome is predicted"
+            continue
         if kind == "RocketV":
             contacts = sum(x == c for y,x in crates)
             chains = sum(x == c and (y,x) != (r,c) for y,x in specials)
@@ -93,11 +114,28 @@ def merge_actions(powers, ordinary):
             + [m for m in powers if m["native_planning_score"] <= 0])
 
 
-def authorize_candidate(move, sample, geometry, allow_powers):
+def authorize_candidate(move, sample, geometry, allow_powers, allow_orbs=False):
     action = move.get("action", "ordinary_swap")
     if action == "ordinary_swap":
         require(move["swap_colors"][0] in analyzer.GEMS and move["swap_colors"][1] in analyzer.GEMS,
                 "Candidate is not an ordinary-gem swap")
+        return
+    cells = {(cell["row"],cell["col"]): cell for cell in sample["cells"]}
+    if action == "known_power_gem_swap":
+        require(allow_powers and allow_orbs and move.get("power_types") == ["Orb"],
+                "Orb gem activation requires explicit native Orb opt-in")
+        origin,destination = move["from_cell"],move["to_cell"]
+        require(sum(abs(a-b) for a,b in zip(origin,destination)) == 1,"Orb gem endpoints must be adjacent")
+        gem,power_cell = cells.get(tuple(origin),{}),cells.get(tuple(destination),{})
+        power = power_cell.get("power",{})
+        require(gem.get("symbol") in analyzer.GEMS and gem.get("symbol") == move.get("from_gem_color")
+                and gem.get("confidence",0) >= .90,"Orb source is not the checked ordinary gem")
+        require(power.get("accepted") and power.get("accepted_tier") == "strict" and power.get("type") == "Orb",
+                "Orb destination is not the checked strict native appearance")
+        for endpoint,key in ((origin,"from_pixel"),(destination,"to_pixel")):
+            require(move[key] == [round(geometry["x0"]+endpoint[1]*geometry["dx"]),
+                                  round(geometry["y0"]+endpoint[0]*geometry["dy"])],
+                    "Orb pixel/cell mapping differs from the reviewed grid")
         return
     require(allow_powers and action in ("known_power_tap", "known_power_combo"),
             "Power activation requires explicit opt-in")
@@ -105,12 +143,14 @@ def authorize_candidate(move, sample, geometry, allow_powers):
     require(len(move.get("power_types", [])) == len(endpoints), "Power endpoint/type count differs")
     if len(endpoints) == 2:
         require(sum(abs(a-b) for a,b in zip(*endpoints)) == 1, "Combo powers must be adjacent")
-    cells = {(cell["row"],cell["col"]): cell for cell in sample["cells"]}
+    require(move.get("power_types",[]).count("Orb") <= 1,"Orb+Orb is not admitted")
+    require(action != "known_power_tap" or "Orb" not in move.get("power_types",[]),"Orb taps are not admitted")
+    allowed_types = NATIVE_POWER_TYPES | ({"Orb"} if allow_orbs else set())
     for index, endpoint in enumerate(endpoints):
         cell = cells.get(tuple(endpoint), {})
         power = cell.get("power", {})
         require(power.get("accepted") and power.get("accepted_tier") == "strict"
-                and power.get("type") in NATIVE_POWER_TYPES
+                and power.get("type") in allowed_types
                 and power["type"] == move["power_types"][index],
                 "Power endpoint is not an exact strict native-validated type")
         expected_pixel = [round(geometry["x0"]+endpoint[1]*geometry["dx"]),
@@ -122,20 +162,41 @@ def authorize_candidate(move, sample, geometry, allow_powers):
 class NativeInspector:
     """Known powers are unswappable; explicit unknowns bind one reviewed appearance."""
     def __init__(self, geometry, reference, unknown=(), excluded=(), powers=None, minimum=.90,
-                 allow_powers=False, allow_empty=False, objective="crate", allow_violets=False, violets=None):
+                 allow_powers=False, allow_empty=False, objective="crate", allow_violets=False, violets=None,
+                 allow_orbs=False,double_crates=None,allow_blockers=False,blockers=None,vacant_wells=None,
+                 allow_native_vacancies=False,native_vacancies=None,
+                 actor_reference=None,actor_cell=None):
         self.geometry = dict(geometry)
         self.unknown, self.excluded = set(unknown), set(excluded)
         self.minimum = minimum
         self.allow_powers = allow_powers
+        self.allow_orbs = allow_orbs
+        require(not allow_orbs or allow_powers,"Native Orb activation also requires known-power opt-in")
         self.allow_empty = allow_empty
-        require(objective in ("crate","syrup","violet"),"Unreviewed planning objective")
+        require(not allow_native_vacancies or allow_empty,"Native vacancies require explicit empty appearance opt-in")
+        self.native_vacancies = ((native_vacancies if native_vacancies is not None else KnownNativeBareVacancies())
+                                 if allow_native_vacancies else None)
+        require(not self.native_vacancies or (self.native_vacancies.native_validated and not self.native_vacancies.allow_fallback),
+                "Strict native-validated bare-vacancy bank required")
+        self.double_crates = double_crates if double_crates is not None else KnownDoubleCrates()
+        require(self.double_crates.native_validated and not self.double_crates.allow_fallback,
+                "Strict native-validated double-crate bank required")
+        require(objective in ("crate","syrup","violet","shapes","obstacles","soil"),"Unreviewed planning objective")
+        require(objective != "obstacles" or allow_blockers,"Obstacle guidance requires native blocker opt-in")
+        self.blockers = (blockers if blockers is not None else KnownBlockers()) if allow_blockers else None
+        require(not self.blockers or (self.blockers.native_validated and not self.blockers.allow_fallback),
+                "Strict native-validated blocker bank required")
+        self.vacant_wells = ((vacant_wells if vacant_wells is not None else KnownVacantWells(self.blockers))
+                             if allow_blockers and allow_empty else None)
+        require(not self.vacant_wells or (self.vacant_wells.native_validated and not self.vacant_wells.allow_fallback),
+                "Strict native vacant-well bank required")
         require(objective != "violet" or allow_violets,"Violet objective requires explicit appearance opt-in")
         self.objective = objective
         self.violets = (violets if violets is not None else KnownViolets()) if allow_violets else None
         require(not self.violets or (self.violets.native_validated and not self.violets.allow_fallback),
                 "Strict native-validated Violet bank required")
         self.empty_syrup = KnownEmptySyrup() if allow_empty and objective == "syrup" else None
-        self.powers = powers if powers is not None else KnownPowers(allow_fallback=False)
+        self.powers = powers if powers is not None else NativePowers(allow_fallback=False)
         require(not getattr(self.powers, "allow_fallback", False), "Strict power bank required")
         reference = Path(reference).resolve()
         picture = Image.open(reference).convert("RGB")
@@ -150,17 +211,57 @@ class NativeInspector:
             x, y = self.center(r, c)
             require(g["radius"] <= x < 900-g["radius"] and 320 <= y <= 1400,
                     "Grid must stay inside the reviewed gameplay region")
+        self.actor_template = None
+        if actor_reference is not None:
+            require(actor_cell in all_cells and actor_cell not in self.excluded,
+                    "Reviewed actor cell must be active and visible")
+            actor_reference = Path(actor_reference).resolve()
+            actor_picture = Image.open(actor_reference).convert("RGB")
+            require(actor_picture.size == (900, 1600), "Actor reference must be native900x1600")
+            self.actor_template = patch_feature(actor_picture, *self.center(*actor_cell),
+                                                min(g["dx"], g["dy"]))
+            self.actor_evidence = dict(file=str(actor_reference),
+                sha256=hashlib.sha256(actor_reference.read_bytes()).hexdigest(),
+                reviewed_cell=list(actor_cell),
+                qualification="Unique screenshot appearance only; unswappable actor, no movement or damage prediction")
         self.blocked = {cell: patch_feature(picture, *self.center(*cell), min(g["dx"], g["dy"]))
                         for cell in self.unknown}
         self.evidence = {"file": str(reference), "sha256": hashlib.sha256(reference.read_bytes()).hexdigest(),
                          "unknown_cells": sorted(map(list, self.unknown)),
                          "excluded_cells": sorted(map(list, self.excluded)),
                          "qualification": "Explicit planning restrictions; not obstacle identity, health or authored mask inference"}
+        if self.actor_template is not None:
+            self.evidence["actor_template"] = self.actor_evidence
         if self.violets:
             self.evidence["violet_bank"] = dict(
                 module_sha256=hashlib.sha256(Path(__file__).with_name("native_violet.py").read_bytes()).hexdigest(),
                 native_validation=getattr(self.violets,"native_validation_evidence",[]),
                 qualification="Native-validated unswappable appearance only; no durability or removal inference")
+        if allow_orbs:
+            self.evidence["native_orb_actions_sha256"] = hashlib.sha256(
+                Path(__file__).with_name("native_orb_actions.py").read_bytes()).hexdigest()
+        self.evidence["double_crate_bank"] = dict(
+            module_sha256=hashlib.sha256(Path(__file__).with_name("native_crates.py").read_bytes()).hexdigest(),
+            native_validation=getattr(self.double_crates,"native_validation_evidence",[]),
+            qualification="Unknown-cell fallback only; no HP or removal inference")
+        if self.blockers:
+            self.evidence["blocker_bank"] = dict(
+                module_sha256=hashlib.sha256(Path(__file__).with_name("native_blockers.py").read_bytes()).hexdigest(),
+                native_validation=self.blockers.native_validation_evidence,
+                qualification="U patches are unswappable appearances, not actor counts, ownership or HP")
+        if self.vacant_wells:
+            self.evidence["vacant_well_bank"] = dict(
+                module_sha256=hashlib.sha256(Path(__file__).with_name("native_vacant_wells.py").read_bytes()).hexdigest(),
+                templates=self.vacant_wells.evidence,
+                native_validation=self.vacant_wells.native_validation_evidence,
+                qualification="Unknown-cell fallback only, behind both native-blocker and empty opt-ins; unswappable '.', no mask or actor state")
+
+        if self.native_vacancies:
+            self.evidence["native_vacancy_bank"] = dict(
+                module_sha256=hashlib.sha256(Path(__file__).with_name("native_bare_vacancies.py").read_bytes()).hexdigest(),
+                templates=self.native_vacancies.evidence,
+                native_validation=self.native_vacancies.native_validation_evidence,
+                qualification="Both native-vacancy and empty opt-ins; unknown-only unswappable bare-floor appearance, no mask or floor-bit inference")
 
     def center(self, r, c):
         g = self.geometry
@@ -171,6 +272,18 @@ class NativeInspector:
         picture = Image.open(path).convert("RGB")
         require(picture.size == (900, 1600), "Native image geometry changed")
         hsv = np.asarray(picture.convert("HSV"), dtype=np.float32)
+        actor_location = None
+        if self.actor_template is not None:
+            distances = sorted((feature_distance(self.actor_template,
+                                patch_feature(picture,*self.center(r,c),
+                                              min(self.geometry["dx"],self.geometry["dy"]))),r,c)
+                               for r in range(self.geometry["rows"])
+                               for c in range(self.geometry["cols"])
+                               if (r,c) not in self.excluded)
+            require(len(distances) >= 2 and distances[0][0] <= .15
+                    and distances[1][0]-distances[0][0] >= .06,
+                    "Reviewed actor is absent or visually ambiguous; inspect before input")
+            actor_location = (distances[0][1],distances[0][2])
         board, confidence, details = [], [], []
         for r in range(self.geometry["rows"]):
             row, scores = [], []
@@ -178,6 +291,10 @@ class NativeInspector:
                 x, y = self.center(r, c)
                 if (r, c) in self.excluded:
                     cell = {"symbol": "#", "confidence": 1., "reason": "explicit_exclusion"}
+                elif (r, c) == actor_location:
+                    cell = {"symbol": "X", "confidence": 1., "reason": "unique_reviewed_unswappable_actor",
+                            "appearance_distance": round(distances[0][0], 5),
+                            "actor_evidence": self.actor_evidence}
                 elif (r, c) in self.unknown:
                     features = [patch_feature(picture, x, y, min(self.geometry["dx"], self.geometry["dy"]), offset)
                                 for offset in ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1))]
@@ -186,9 +303,18 @@ class NativeInspector:
                     cell = {"symbol": "X", "confidence": 1., "reason": "reviewed_unswappable_unknown",
                             "appearance_distance": distance}
                 else:
+                    blocker = (self.blockers.classify(picture,x,y,min(self.geometry["dx"],self.geometry["dy"]))
+                               if self.blockers else None)
+                    require(not blocker or not blocker.get("strict_feature_match") or blocker.get("accepted"),
+                            "Legacy actor appearance requires native family validation before input")
                     violet = (self.violets.classify(picture,x,y,min(self.geometry["dx"],self.geometry["dy"]))
                               if self.violets else None)
-                    if violet and violet.get("accepted"):
+                    if blocker and blocker.get("accepted"):
+                        require(blocker.get("accepted_tier") == "strict" and blocker.get("native_validated"),
+                                "Only strict native-validated blocker appearance is permitted")
+                        cell = dict(symbol="U",confidence=blocker["confidence"],blocker=blocker,
+                                    reason="strict_native_unswappable_blocker_appearance")
+                    elif violet and violet.get("accepted"):
                         require(violet.get("accepted_tier") == "strict" and violet.get("native_validated"),
                                 "Only strict native-validated Violet appearance is permitted")
                         cell = {"symbol":"V","confidence":violet["confidence"],"violet":violet,
@@ -196,6 +322,25 @@ class NativeInspector:
                     else:
                         cell = visible_cell(picture,hsv,x,y,self.geometry,self.powers,
                                             "syrup_spread" if self.empty_syrup else "crate",self.empty_syrup)
+                    if cell["symbol"] == "?":
+                        crate = self.double_crates.classify(picture,x,y,min(self.geometry["dx"],self.geometry["dy"]))
+                        if crate.get("accepted"):
+                            require(crate.get("accepted_tier") == "strict" and crate.get("native_validated"),
+                                    "Only strict native-validated double-crate appearance is permitted")
+                            cell = dict(symbol="A",confidence=crate["confidence"],double_crate=crate,
+                                        reason="strict_double_bar_crate_appearance_unswappable")
+                    if self.vacant_wells and cell["symbol"] == "?":
+                        vacant = self.vacant_wells.classify(picture,x,y,min(self.geometry["dx"],self.geometry["dy"]))
+                        if vacant.get("accepted"):
+                            require(vacant.get("accepted_tier") == "strict", "Only strict vacant-well appearance is permitted")
+                            cell = dict(symbol=".",confidence=vacant["confidence"],vacant_well=vacant,
+                                        reason="strict_native_vacant_well_appearance_unswappable")
+                    if self.native_vacancies and cell["symbol"] == "?":
+                        vacancy = self.native_vacancies.classify(picture,x,y,min(self.geometry["dx"],self.geometry["dy"]))
+                        if vacancy.get("accepted"):
+                            require(vacancy.get("accepted_tier") == "strict", "Only strict native bare-vacancy appearance is permitted")
+                            cell = dict(symbol=".",confidence=vacancy["confidence"],native_vacancy=vacancy,
+                                        reason="strict_native_bare_vacancy_appearance_unswappable")
                     if self.allow_empty and cell["symbol"] == "?" and is_empty_patch(picture,x,y,self.geometry["radius"]):
                         cell = {"symbol":".","confidence":1.,"reason":"flat_desaturated_empty_appearance_unswappable"}
                     power = cell.get("power")
@@ -217,32 +362,44 @@ class NativeInspector:
         for move in candidates:
             move["action"] = "ordinary_swap"
         if self.allow_powers:
-            power_cells = {(cell["row"],cell["col"]):cell["power"] for cell in details
-                           if cell.get("power",{}).get("type") in NATIVE_POWER_TYPES}
-            powers = [move for move in board_actions(board, confidence, self.geometry, power_cells)
+            power_cells = {(cell["row"],cell["col"]):cell["power"] for cell in details if cell.get("power")}
+            normal_cells = {cell:power for cell,power in power_cells.items() if power["type"] in NATIVE_POWER_TYPES}
+            powers = [move for move in board_actions(board, confidence, self.geometry, normal_cells)
                       if move["action"] in ("known_power_tap", "known_power_combo")]
+            if self.allow_orbs:
+                powers += orb_actions(board,confidence,self.geometry,power_cells)
             candidates = merge_actions(rank_power_actions(powers,board),candidates)
         if self.objective == "syrup":
             candidates = prioritize_syrup_expansion(hsv,board,self.geometry,candidates)
-        elif self.objective == "violet":
+        elif self.objective in ("violet","obstacles"):
             candidates = prioritize_obstacle_contacts(board,candidates)
+        elif self.objective == "shapes":
+            candidates = prioritize_shapes(candidates)
+        elif self.objective == "soil":
+            candidates = prioritize_soil(hsv,board,self.geometry,candidates)
         # No power activation exists without opt-in; even then only strict native-validated types enter.
         return {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                 "matrix": [" ".join(row) for row in board], "picture": picture,
                 "candidates": candidates, "cells": details,
                 "planning_objective":self.objective,
                 "has_crates": any(v in analyzer.CRATE_APPEARANCES for row in board for v in row),
-                "has_violets": any(v == "V" for row in board for v in row)}
+                "has_blockers": any(v == "U" for row in board for v in row),
+                "has_violets": any(v == "V" for row in board for v in row),
+                **({"has_visible_soil":bool(visible_soil_cells(hsv,board,self.geometry))} if self.objective == "soil" else {})}
 
 
 class GuardedCLI:
-    def __init__(self, target, adb, wait=2., duration=350):
+    def __init__(self, target, adb, wait=2., duration=350, server_port=None):
         self.target, self.wait, self.duration = target, wait, duration
+        require(server_port is None or (type(server_port) is int and 1 <= server_port <= 65535),"Invalid explicit ADB server port")
+        self.server_port = server_port
         self.out = BASE / "ADBBlueStacks" / ("Boot_" + target.boot_id)
         self.prefix = [sys.executable, str(Path(__file__).with_name("observe.py")), "--bluestacks",
                        "--serial", target.serial, "--adb", str(adb), "--host-pid", str(target.host_pid),
                        "--host-image", target.host_image, "--host-creation-filetime", str(target.host_creation_filetime),
                        "--boot-id", target.boot_id]
+        if server_port is not None:
+            self.prefix += ["--adb-server-port",str(server_port)]
 
     def call(self, args):
         p = subprocess.run(self.prefix + list(map(str, args)), capture_output=True, text=True,
@@ -263,15 +420,17 @@ class GuardedCLI:
     def rotate_before_action(self, label):
         """Rotate only a healthy matching source before input; never recover errors."""
         self.target.require_released()
-        path = self.out / ("VideoState_bluestacks_" + self.target.boot_id + ".json")
+        suffix = "_adb"+str(self.server_port) if self.server_port is not None else ""
+        path = self.out / ("VideoState_bluestacks_" + self.target.boot_id + suffix + ".json")
         try:
-            state = json.loads(path.read_text(encoding="utf-8"))
+            state = read_receipt(path)
             launch = state.get("segment_launch_monotonic")
             health = dt.datetime.fromisoformat(state["health_utc"])
             health_age = (dt.datetime.now(dt.timezone.utc)-health).total_seconds()
         except (OSError, ValueError, TypeError, KeyError):
             raise StopNative("No valid source for an authorized headroom rotation") from None
         require(state.get("bluestacks_target") == self.target.record()
+                and state.get("adb_server_port") == self.server_port
                 and state.get("status") == "recording" and state.get("native_ready") is True
                 and state.get("pending") and not state.get("error") and -.1 <= health_age <= 3,
                 "Headroom rotation requires a healthy matching active source")
@@ -290,7 +449,7 @@ class GuardedCLI:
 
     def swipe(self, move, label, expected):
         kind = move.get("action", "ordinary_swap")
-        require(kind in ("ordinary_swap", "known_power_tap", "known_power_combo"), "Unpermitted action kind")
+        require(kind in ("ordinary_swap", "known_power_tap", "known_power_combo", "known_power_gem_swap"), "Unpermitted action kind")
         values = (["tap", *move["from_pixel"]] if kind == "known_power_tap" else
                   ["swipe", *move["from_pixel"], *move["to_pixel"], self.duration])
         return self.call([*values,
@@ -304,11 +463,12 @@ def serializable(sample):
 
 class BoundedNativePlayer:
     def __init__(self, adapter, reader, inspect, geometry, record, sleep=time.sleep, stable=None,
-                 allow_powers=False,reuse_after=False,rotate=False):
+                 allow_powers=False,reuse_after=False,rotate=False,allow_orbs=False):
         self.adapter, self.reader, self.inspect = adapter, reader, inspect
         self.geometry, self.record, self.sleep = geometry, record, sleep
         self.stable = stable or (lambda a, b: stable_pair(a, b, self.geometry))
         self.allow_powers = allow_powers
+        self.allow_orbs = allow_orbs
         self.reuse_after,self.rotate = reuse_after,rotate
         self.objective = "crate"
 
@@ -363,12 +523,12 @@ class BoundedNativePlayer:
                 require(planning_targets_remain(before,self.objective), "No visible declared planning targets; inspect outcome or new objective")
                 require(before["candidates"], "No high-confidence ordinary swap; inspect powers manually")
                 move = before["candidates"][0]
-                authorize_candidate(move, before, self.geometry, self.allow_powers)
+                authorize_candidate(move, before, self.geometry, self.allow_powers,self.allow_orbs)
                 fresh = self.pair(expected, label + f"_{index+1}_pretransport")
                 require(self.stable(before, fresh), "Scene changed after planning; no input")
                 require(any(candidate_identity(m) == candidate_identity(move) for m in fresh["candidates"]),
                         "Planned match is absent from the final sampled scene")
-                authorize_candidate(move, fresh, self.geometry, self.allow_powers)
+                authorize_candidate(move, fresh, self.geometry, self.allow_powers,self.allow_orbs)
                 self.record({"phase": "decision", "expected": expected, "move": move,
                              "note": "Final sampled pair precedes guarded observer CLI; focus/headroom are checked there. No atomic counter guarantee."})
                 attempted += 1
@@ -407,6 +567,7 @@ def main():
     for name in ("host-pid", "host-creation-filetime", "expected-moves"):
         p.add_argument("--" + name, required=True, type=int)
     p.add_argument("--adb", required=True, type=Path)
+    p.add_argument("--adb-server-port",type=int)
     p.add_argument("--reference", required=True, type=Path)
     p.add_argument("--max-moves", type=int, default=1)
     p.add_argument("--allow-known-powers", action="store_true",
@@ -418,15 +579,21 @@ def main():
     p.add_argument("--rotate-on-headroom",action="store_true",
                    help="rotate a healthy matching video before input when under80s remain; no error recovery")
     p.add_argument("--label", required=True)
-    p.add_argument("--objective",choices=("crate","syrup","violet"),default="crate",
+    p.add_argument("--objective",choices=("crate","syrup","violet","shapes","obstacles","soil"),default="crate",
                    help="declared reviewed objective; syrup ranking uses visible magenta corners only")
     p.add_argument("--allow-violets",action="store_true")
+    p.add_argument("--allow-native-orbs",action="store_true")
+    p.add_argument("--allow-native-blockers",action="store_true")
     p.add_argument("--unknown", action="append", default=[], metavar="ROW,COL")
     p.add_argument("--exclude", action="append", default=[], metavar="ROW,COL")
     for name, default, kind in (("rows",9,int),("cols",9,int),("x0",90,float),("y0",508,float),
                                 ("dx",90,float),("dy",90,float),("radius",29,int)):
         p.add_argument("--" + name, type=kind, default=default)
+    p.add_argument("--allow-native-vacancies",action="store_true",
+                   help="opt in to strict pinned native bare-floor vacancies across objectives; requires --allow-empty")
     args = p.parse_args()
+    if args.allow_native_vacancies and not args.allow_empty:
+        p.error("--allow-native-vacancies requires --allow-empty")
     require(1 <= args.max_moves <= 3, "Maximum recorded board moves is1..3")
     target = BlueStacksTarget(args.serial, args.host_pid, args.host_image, args.host_creation_filetime,
                              args.boot_id, BASE / "Setup/ADBBlueStacksPrivateAuthHold.json")
@@ -441,8 +608,9 @@ def main():
         return result
     inspect = NativeInspector(geometry, args.reference, cells(args.unknown), cells(args.exclude),
                               allow_powers=args.allow_known_powers,allow_empty=args.allow_empty,objective=args.objective,
-                              allow_violets=args.allow_violets)
-    adapter = GuardedCLI(target, args.adb)
+                              allow_violets=args.allow_violets,allow_orbs=args.allow_native_orbs,
+                              allow_blockers=args.allow_native_blockers,allow_native_vacancies=args.allow_native_vacancies)
+    adapter = GuardedCLI(target, args.adb,server_port=args.adb_server_port)
     decisions = adapter.out / "NativeVisualDecisions.jsonl"
     decisions.parent.mkdir(parents=True, exist_ok=True)
     def record(row):
@@ -458,12 +626,13 @@ def main():
             "planning_objective":args.objective,
             "allow_known_powers": args.allow_known_powers,
             "allow_empty": args.allow_empty,
+            "allow_native_vacancies": args.allow_native_vacancies,
             "reuse_after_pair":args.reuse_after_pair,"rotate_on_headroom":args.rotate_on_headroom,
             "helper_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "reader_sha256": hashlib.sha256(Path(__file__).with_name("read_native_hud.py").read_bytes()).hexdigest()})
     player = BoundedNativePlayer(adapter, NativeMoveReader(), inspect, geometry, record,
                                   allow_powers=args.allow_known_powers,reuse_after=args.reuse_after_pair,
-                                  rotate=args.rotate_on_headroom)
+                                  rotate=args.rotate_on_headroom,allow_orbs=args.allow_native_orbs)
     player.objective = args.objective
     result = player.run(args.expected_moves,args.max_moves,args.label)
     print(json.dumps(result))

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace HeartOfTheRain.App.Shop
 {
-    // Presents a confirmed receipt. The wallet is credited by the ad flow before this runs.
+    // Presents an already-credited coin reward using the Shop animation.
     sealed class ShopCoinRewardReveal
     {
         public const float Duration = 1.65f;
@@ -36,9 +36,9 @@ namespace HeartOfTheRain.App.Shop
             Sprite coinSprite, Sprite plaque, Sprite star)
         {
             this.safe = safe;
-            root = Rect("Shop coin reward reveal", safe, Vector2.zero);
+            root = Rect(overlay ? "Shop coin reward reveal" : "Claim coin reward reveal", safe, Vector2.zero);
             root.anchorMin = root.anchorMax = root.pivot = new Vector2(0, 1);
-            root.SetSiblingIndex(overlay.GetSiblingIndex());
+            if (overlay) root.SetSiblingIndex(overlay.GetSiblingIndex());
             var layer = root.gameObject.AddComponent<Canvas>();
             layer.vertexColorAlwaysGammaSpace = true;
             var input = root.gameObject.AddComponent<CanvasGroup>();
@@ -59,7 +59,7 @@ namespace HeartOfTheRain.App.Shop
             plaqueImage.type = Image.Type.Sliced;
             plaqueImage.pixelsPerUnitMultiplier = 3;
             badgeCoin = Art("Reward amount coin", badge, coinSprite, Vector2.one * 25);
-            amount = Rect("Video coin reward", badge, new Vector2(64, 32)).gameObject.AddComponent<Text>();
+            amount = Rect(overlay ? "Video coin reward" : "Claim coin reward", badge, new Vector2(64, 32)).gameObject.AddComponent<Text>();
             amount.font = font;
             amount.alignment = TextAnchor.MiddleCenter;
             amount.horizontalOverflow = HorizontalWrapMode.Overflow;
@@ -85,6 +85,19 @@ namespace HeartOfTheRain.App.Shop
 
         public void Draw(RectTransform source, RectTransform viewport, RectTransform wallet,
             int coinsAwarded, float elapsed, bool reduced)
+        {
+            DrawFrom(VisibleSource(safe, source, viewport), wallet, coinsAwarded, elapsed, reduced);
+        }
+
+        public static Vector2? VisibleSource(RectTransform safe, RectTransform source, RectTransform viewport)
+        {
+            if (!safe || !source || !viewport || !source.gameObject.activeInHierarchy) return null;
+            Vector3 center = source.TransformPoint(source.rect.center);
+            return viewport.rect.Contains(viewport.InverseTransformPoint(center))
+                ? (Vector2?)safe.InverseTransformPoint(center) : null;
+        }
+
+        public void DrawFrom(Vector2? source, RectTransform wallet, int coinsAwarded, float elapsed, bool reduced)
         {
             root.gameObject.SetActive(true);
             Vector2 end = Center(wallet);
@@ -113,9 +126,8 @@ namespace HeartOfTheRain.App.Shop
                 return;
             }
 
-            // Use the card icon when visible, and stay near the wallet if it was scrolled away.
-            Vector2 start = source && viewport.rect.Contains(viewport.InverseTransformPoint(source.TransformPoint(source.rect.center)))
-                ? Center(source) : end + new Vector2(72, -94);
+            // Stay near the wallet if the reward icon was scrolled away.
+            Vector2 start = source ?? end + new Vector2(72, -94);
             start = Clamp(start + Vector2.down * 5, 64, 67);
             float lift = Mathf.SmoothStep(0, 1, elapsed / .25f);
             float reveal = Mathf.SmoothStep(0, 1, elapsed / .13f);

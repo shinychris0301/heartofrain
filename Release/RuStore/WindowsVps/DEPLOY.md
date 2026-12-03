@@ -1,5 +1,11 @@
 # Windows VPS staging deployment — `api.novamind-it.ru`
 
+## Off-server recovery backup, 28 November 2026
+
+The active schema 126 authority was snapshotted at 14:39:27 UTC with SQLite's online backup API. The encrypted recovery archive and standalone database copy are in the private E: server-backup directory outside the repository. Off-server verification restored the database in isolation, compared all 66 tables, and matched all 1,038 archived files, including both approved replay workers. The original service was ready, and its data still matched the snapshot at 14:44:53 UTC.
+
+Keep the archive, encrypted recovery key, certificate, and Windows-protected passphrase together. The authorized Windows account that created the backup can run the verifier in that directory. This is a point-in-time backup. Check for later writes at cutover before retiring the host. Use the archived manifests and actual service source for a reviewed restore. The October schema 15 commands below are historical.
+
 This is the controlled **staging** backend. It supports managed guest identity
 and social services. The staging launcher deliberately disables production,
 RuStore purchases, payment notifications, VK sign-in, rewarded grants, and

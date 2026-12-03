@@ -1,0 +1,52 @@
+# Chapter 3, levels 101–150
+
+The live campaign catalog binds the 50 Chapter 3 boards immediately after level 100. Each opening in the gallery was captured at 720 × 1600 from the project's Unity GameplayScreen. Open either image to inspect it at full size. The reference column uses the original local recordings. [Side-by-side gallery](Gallery.html) · [Level definitions](../../../Unity/Assets/HeartOfTheRain/M47/Data/Levels) · [Catalog](../../../Unity/Assets/HeartOfTheRain/M48/M48Chapter01Boards.asset)
+
+## Gameplay
+
+| First level | Obstacle | What the player does |
+| --- | --- | --- |
+| 101 | Rain Coil and Volt | Each qualifying hit raises the blue water in the reservoir by one step. The full reservoir releases up to three Volts and drains. Match the Volts or hit them with a power to collect them. Swapping an Orb with a Volt targets the other Volts. Exhausted reservoirs keep their board spaces. |
+| 121 | Seed Launcher | Make four adjacent matches or power contacts against its shared 2 × 2 body. The loaded launcher fires pods at up to four remaining targets and frees its four cells. |
+| 141 | Kingfisher Sculpture | Apply three direct power or tool hits. The sandstone changes through three carving stages and finishes as a kingfisher. |
+| 145 | Jewel Locker | Hit a locker with a power to release a jewel. A shining locker also releases a Golden Seeker. The guided opening uses two Rockets, and each locker stays in place. |
+
+The four introductions use the game's garden palette and original sprites. The regular palette remains Leaf, Heart, Sun and Water Drop. On level 109 the opening Rocket retracts all nine Emerald bars. On level 135 the two vaults have independent counters and open separately. [Original art and prompts](Artwork.json) · [Rain Coil update](RainCoil/README.md) · [Obstacle model](../../../Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterThreeObstacles.cs)
+
+The Russian tutorial cards were captured from the live HUD. All four titles and instructions were also checked in English, Spanish, French and German. [Rain Coil](Tutorials/Tutorial101.webp) · [Seed Launcher](Tutorials/Tutorial121.webp) · [Kingfisher Sculpture](Tutorials/Tutorial141.webp) · [Jewel Locker](Tutorials/Tutorial145.webp)
+
+## Reference coverage
+
+The opening mask, move allowance, goal counts, visible obstacles, orientations and shared footprints were transcribed from the retained frames and layout ledgers. Later frames identify the contents of the closed vaults on levels 115 and 120. The source map records 1,042 identifiable ordinary tiles. Another 106 regular positions were obscured or ambiguous, including positions under temporary reference event powers. Those positions use a deterministic four-color fill. Owned starters and limited-time reference event powers are excluded from the authored boards. [Source-to-level map](Sources.json) · [Placement ledger](placements.txt) · [Recorded play observations](../../../Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_101_200_FIELD_NOTES.md)
+
+The recordings expose the effects of obstacle contacts, generation, collection and retirement. The implementation uses seeded choices for ordinary refill, pod targets and locker shine. The Level 134 recordings support separate reserve supplies for three Knight columns. Some soil beneath opaque starting obstacles on levels 117, 127, 130 and 135 is inferred from later frames and the recorded floor quota. [Level 134 reference review](PlayerReview/Level134/README.md)
+
+## Verification
+
+The player review records separate hand-selected attempts and verified clears for every stage. Each stage's difficulty assessment links to its opening, terminal screen and signed Android input record. Four introduction stages also have a deliberate loss and a fresh retry. Build 379 applies the top-first removal rule to mud and concealed obstacles across the campaign. Build 380 corrects the booster impact when only mud remains in a cell. [Player review](PlayerReview/README.md) · [Stage-by-stage difficulty](PlayerReview/Difficulty.md) · [Tutorial behavior](PlayerReview/Tutorials.md) · [Combined-obstacle audit for all 150 stages](../ObstacleLayers/README.md)
+
+The motion review pairs the live Unity sequences with the reference recordings for levels 101, 121, 141 and 145. The new material chips are polygonal cuts of the app’s painted obstacle textures. The board records the source, destination and impact time for each generated Volt, fired pod and released Seeker. The Unity checks exercise flight timing, destination occupancy, gravity and Seeker activation. [Review the effects in motion](Effects/Review.html) · [Capture and source hashes](Effects/Evidence.json)
+
+The obstacle model records each emission. The playback compiler schedules it alongside power chains and gravity. The renderer samples the flight, cuts the material shapes from the atlas and draws their polygonal silhouettes on the gameplay screen. [Obstacle model](../../../Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterThreeObstacles.cs) · [Playback compiler](../../../Unity/Assets/HeartOfTheRain/M46/Runtime/BoardPlayback.cs) · [Obstacle effects](../../../Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterThreeEffects.cs) · [Atlas cuts](../../../Unity/Assets/HeartOfTheRain/M46/Runtime/M46AtlasBank.cs) · [Gameplay renderer](../../../Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayScreen.cs) · [Presentation assertions and capture](../../../Unity/Assets/HeartOfTheRain/Verification/Editor/ChapterThreeEffectReview.cs)
+
+Build 377 cleared level 101 on an Android 14 emulator using eleven board inputs. Separate QA entry saves exercised the fourth Launcher hit on level 121, the third Sculpture hit on level 141 and both guided Rockets on level 145. The Locker jewel counter went from 100 to 95 to 84, matching the recorded reference sequence. The emulator’s original 101-clear QA profile was restored after the targeted tests. The native model also replayed 1,170 previously recorded inputs across levels 1–100. [Signed Android checks and footage](../Release377/AndroidObstacleChecks.json) · [Campaign replay results](../Release377/GameplayChecks.json)
+
+The native Unity checks construct all 150 catalog entries and verify all 50 new openings, goal icons, legal first moves, and serialized board restoration. Targeted checks exercise the Coil charge cycle, shared Launcher damage, three sculpture stages and both guided Rockets on level 145. The locker test rejects an unrelated booster without consuming stock, restores the second step mid-lesson and checks that a fresh attempt restarts the lesson. The progression test exercises entry from a 100-clear save, the level 150 finale, and one grant of 1,000 coins and three of each of the eight boosters. The Chapter 4 Home image uses the existing Journey illustration. [Native tests](../../../Unity/Assets/HeartOfTheRain/Verification/Editor/ChapterThreeReview.cs)
+
+The per-level replay records list the seed, move budget, and before-and-after board fingerprints for each accepted tap or swap. Native replay restores a serialized checkpoint after every move and requires every counter to reach zero. Move counts demonstrate a clear on the recorded seed. Typical first-attempt difficulty requires player data. [Verified inputs](Replays) · [Capture and level checksums](CaptureManifest.json)
+
+All 50 stages had a verified clear using only taps and swaps on build 379, with 658 moves across the chapter. Forty-eight clears used the standard opening seed. Level 123 used a configured retry seed and took all 18 moves. Level 124 used the game's normal player-attempt seed derivation and took 22 of 23 moves. The revised Level 134 cleared in 19 of 26 moves on the Unity GameplayScreen. [Level 123 inputs](Replays/Level123.json) · [Level 124 inputs](Replays/Level124.json) · [Level 134 inputs](Replays/Level134.json) · [Build 379 route hashes](../ObstacleLayers/Clears.json)
+
+Level 134 opens with 28 visible Knights against a goal of 60. Direct hits break them, and surviving helmets fall into the gaps. The three dedicated entrances supply 11, 11 and 10 reserve Knights before switching to ordinary tiles. Older saves preserve the remaining goal, board and aggregate reserve. [Reference footage, lane counts and verification](PlayerReview/Level134/README.md)
+
+Level 138 now feeds its lower islands from the top of each column. The Turtle can fall through the side gaps to the exit. Unity cleared the default opening, both configured retries and a copy of the realme Continue checkpoint. [Refill diagnosis and verified routes](PlayerReview/Level138Refill/README.md)
+
+Level 146 now feeds its two lower side banks from the top. Unity reproduced the stranded Turtle in each old lane and verified both exits under the revised refill. The standard opening and both configured retries cleared all five goals. [Level 146 diagnosis, screenshots and verified routes](PlayerReview/Level146Refill/README.md)
+
+## Reproduction
+
+Run `build_levels.py` with Pillow and NumPy and the retained Match Villains references to regenerate the definitions. Run `HeartOfTheRain.Verification.ChapterTwoDraftVerification.VerifyChapterThree` in Unity 2022.3.62f3 for the catalog, mechanic and progression checks. The graphics entry point is `CaptureChapterThree`. Set `HOTR_CHAPTER3_OPENINGS=1` and `HOTR_CHAPTER_TWO_CAPTURE_OUTPUT` to an E: output directory. Setting `HOTR_CHAPTER3_PLAYBACK` to the replay directory plays the moves through GameplayScreen. `HOTR_CHAPTER3_SCREEN_LEVELS` optionally selects comma-separated levels.
+
+For a native route search, copy `ChapterThreeRoutes.cs` into the isolated model project's verification Editor directory and run the existing `Run-Model.ps1` runner with method `HeartOfTheRain.Verification.ChapterThreeRoutes.Run`. The input and output directories must reside on E:. The generated lossless opening masters are kept in `E:/HOTR_BuildTemp/ChapterThree150/OpeningMasters`. `gallery.py` accepts that directory and publishes the WebP review images here.
+
+For motion captures, supply the replay directory as above and set `HOTR_CHAPTER3_EFFECTS=1`. The same graphics entry point records five 38-frame sequences at 24 fps. Set `HOTR_CHAPTER3_CARDS=1` to run the model, effect and translation assertions before entering play mode. For a new opening gallery and a full replay in one run, use `HOTR_CHAPTER3_REFRESH_OPENINGS=1` with the replay directory.

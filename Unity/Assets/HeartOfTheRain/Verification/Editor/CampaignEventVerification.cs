@@ -53,7 +53,7 @@ namespace HeartOfTheRain.Verification {
                 Throws<InvalidOperationException>(()=>e.Join(d,Id()),"Cannot enroll an already-started attempt");p.Win(active);
                 var joined=e.Join(d,Id());Check(joined.joinedCompleted==1&&joined.contributions.Count==0,"Old settled win not counted");
                 Win(p,1);Check(e.View(d).progress==0,"Replay is not a first clear");Win(p,2);Check(e.View(d).progress==1,"Only a new first clear contributes");
-                var mature=PlayerProfile.New(new[]{5,5,3,2});mature.completed=49;mature.currentLevel=50;
+                var mature=PlayerProfile.New(new[]{5,5,3,2});mature.currentLevel=CampaignProgression.MaxSupportedLevel;mature.completed=mature.currentLevel-1;
                 var matureEvents=Events(new ProfileService(Files("exhausted",mature),()=>110));Check(matureEvents.View(Definition()).state=="Exhausted","Remaining campaign cannot reach configured target");
                 Throws<InvalidOperationException>(()=>matureEvents.Join(Definition(),Id()),"Unreachable late enrollment rejected");
             });

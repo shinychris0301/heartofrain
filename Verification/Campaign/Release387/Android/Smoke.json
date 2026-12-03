@@ -1,0 +1,119 @@
+{
+  "checkedUTC": "2026-11-30T20:33:34.411865+00:00",
+  "model": "ReleaseFeatures371",
+  "androidTool": "LDPlayer index 15",
+  "signedUpgrade": "Install.json",
+  "sha256": "bd6ac303f1f8f5508a68ad14c3a900cfd65ad56efa34a687a8b2bba2e09dab18",
+  "settings": "Images/Candidate387_Settings.webp",
+  "level": 101,
+  "acceptedSwap": {
+    "source": [
+      169,
+      1107
+    ],
+    "destination": [
+      262,
+      1107
+    ],
+    "before": 27,
+    "after": 26,
+    "capture": "Images/Candidate387_AfterSwap.webp"
+  },
+  "sampleTiming": {
+    "resolution": "Bounds include ADB transport and screenshot return. Host load and sample intervals may vary. These are visual observations and do not establish exact frame latency.",
+    "build386": {
+      "confirmation": {
+        "firstVisibleSampleOrdinal": 2,
+        "file": "Images/Baseline386_ExitRequest_Frame1.webp",
+        "requestedMs": 2406,
+        "returnedMs": 4734
+      },
+      "retry": {
+        "firstVisibleSampleOrdinal": 2,
+        "file": "Images/Baseline386_ConfirmExit_Frame1.webp",
+        "requestedMs": 1844,
+        "returnedMs": 3875
+      }
+    },
+    "build387": {
+      "confirmation": {
+        "firstVisibleSampleOrdinal": 1,
+        "file": "Images/Candidate387_ExitRequest_Frame0.webp",
+        "requestedMs": 140,
+        "returnedMs": 1828
+      },
+      "retry": {
+        "firstVisibleSampleOrdinal": 2,
+        "file": "Images/Candidate387_ConfirmExit_Frame1.webp",
+        "requestedMs": 1719,
+        "returnedMs": 3484
+      }
+    }
+  },
+  "retry": {
+    "visible": true,
+    "closeReturnedHome": true,
+    "capture": "Images/Candidate387_ExitHome.webp",
+    "livesBefore": 4,
+    "livesAfter": 3
+  },
+  "tabNavigation": {
+    "visuallyVerifiedRounds": 2,
+    "pages": [
+      "Journey",
+      "Rankings",
+      "Teams",
+      "Shop",
+      "Home"
+    ],
+    "captures": [
+      "Candidate387_Tabs1.json",
+      "Candidate387_Tabs2.json"
+    ]
+  },
+  "dailyGift": {
+    "offeredAutomatically": true,
+    "dismissedWithoutClaim": true,
+    "claims": 0
+  },
+  "provider": {
+    "stagedPaymentsEnvironment": "production",
+    "stagedAdvertisingEnabled": true,
+    "shopRewardedVideoCoins": 50,
+    "visibleShopOfferPriceRUB": 99,
+    "capture": "Images/Candidate387_Tab2_Shop.webp",
+    "watchedAd": false,
+    "paymentSubmitted": false,
+    "checkoutOpened": false
+  },
+  "durableState": {
+    "completed": 100,
+    "currentLevel": 100,
+    "coins": 7350,
+    "lives": 3,
+    "stars": 100,
+    "tools": [
+      7,
+      6,
+      4,
+      8
+    ],
+    "starting": [
+      9,
+      9,
+      8,
+      7
+    ],
+    "activeAttempts": 0,
+    "pendingPurchases": 0,
+    "giftClaims": 0,
+    "lastGiftDay": -1,
+    "pendingGift": false,
+    "attemptCount": 102
+  },
+  "processErrors": {
+    "androidRuntimeErrors": 0,
+    "unityErrors": 0
+  },
+  "limits": "Single dedicated Android emulator. A live provider impression or payment settlement and physical handset behavior were not retested."
+}

@@ -1,20 +1,77 @@
 using HeartOfTheRain.App.Localization;
+using HeartOfTheRain.M46;
 using UnityEngine;
 using UnityEngine.UI;
 namespace HeartOfTheRain.M47 {
  public sealed partial class GameplayScreen {
-  void UpdateOpeningHammer418(){if(hud==null||board==null)return;bool visible=board.OpeningHammerPending&&CanAct;Vector2 point=Vector2.zero;float pixels=0;if(visible){var at=root.TransformPoint(Position(board.Level.freeOpeningHammerX,board.Level.freeOpeningHammerY));point=view.WorldToScreenPoint(at);pixels=view.pixelHeight/(2*view.orthographicSize);}hud.SetOpeningHammerGuide418(visible,point,pixels);}
+  void UpdateOpeningHammer418(){
+   if(hud==null || board==null)return;
+   bool pending=board.OpeningHammerPending && CanAct;
+   hud.SetFreeHammerBadge(pending);
+   bool aiming=pending && hammerStage==2;
+   hud.SetOpeningHammerGuide418(aiming,aiming?TutorialBoardScreenBounds():default,board.Level);
+  }
  }
  public sealed partial class GameplayHUD {
-  RectTransform hammerGuide418;Text hammerCaption418;int hammerLocale418=-1;
+  RectTransform hammerGuide418,hammerTarget418;
+  BoosterBoardShade hammerShade418;
+  Text hammerCaption418;
+  int hammerLocale418=-1;
+  static readonly string[] HammerTargetInstructions={
+   "Free Hammer\nTap the highlighted crate","Martillo gratis\nToca la caja resaltada",
+   "Marteau gratuit\nTouchez la caisse indiquée","Kostenloser Hammer\nTippe auf die markierte Kiste",
+   "Бесплатный молоток\nКоснитесь выделенного ящика"
+  };
   public bool OpeningHammerGuideVisible418=>hammerGuide418&&hammerGuide418.gameObject.activeSelf;
-  public void SetOpeningHammerGuide418(bool visible,Vector2 screen,float cellPixels){
-   if(!safe||!visible&&!hammerGuide418)return;if(!hammerGuide418){var node=GO("Free opening Hammer guide",safe);hammerGuide418=(RectTransform)node.transform;hammerGuide418.anchorMin=hammerGuide418.anchorMax=Vector2.zero;hammerGuide418.pivot=new Vector2(.5f,.5f);var frame=node.AddComponent<HammerFrame418>();frame.raycastTarget=false;
-    var caption=GO("Free Hammer instruction",node.transform);var rect=(RectTransform)caption.transform;rect.anchorMin=rect.anchorMax=new Vector2(.5f,.5f);rect.pivot=new Vector2(.5f,.5f);rect.sizeDelta=new Vector2(600,74);rect.anchoredPosition=new Vector2(0,106);hammerCaption418=caption.AddComponent<Text>();hammerCaption418.font=assets.bold;hammerCaption418.fontSize=25;hammerCaption418.alignment=TextAnchor.MiddleCenter;hammerCaption418.color=new Color32(255,252,232,255);hammerCaption418.raycastTarget=false;var outline=caption.AddComponent<Outline>();outline.effectColor=new Color32(13,49,65,255);outline.effectDistance=new Vector2(1,-1);
-    var arrow=GO("Tap target pointer",node.transform);var ar=(RectTransform)arrow.transform;ar.anchorMin=ar.anchorMax=new Vector2(.5f,.5f);ar.sizeDelta=new Vector2(48,40);ar.anchoredPosition=new Vector2(0,58);var text=arrow.AddComponent<Text>();text.font=assets.bold;text.fontSize=32;text.text="▼";text.color=new Color32(255,209,74,255);text.alignment=TextAnchor.MiddleCenter;text.raycastTarget=false;
+  void BuildOpeningHammerGuide418(){
+   hammerGuide418=RamNode425("Free opening Hammer guide",safe);
+   hammerShade418=hammerGuide418.gameObject.AddComponent<BoosterBoardShade>();
+   hammerShade418.color=new Color(.015f,.035f,.055f,.76f);
+   hammerShade418.raycastTarget=false;
+   hammerTarget418=RamNode425("Hammer target",hammerGuide418);
+   hammerTarget418.gameObject.AddComponent<HammerFrame418>().raycastTarget=false;
+
+   var caption=RamNode425("Free Hammer instruction",hammerTarget418);
+   caption.sizeDelta=new Vector2(600,74);
+   caption.anchoredPosition=new Vector2(0,106);
+   hammerCaption418=caption.gameObject.AddComponent<Text>();
+   hammerCaption418.font=assets.bold;
+   hammerCaption418.fontSize=25;
+   hammerCaption418.alignment=TextAnchor.MiddleCenter;
+   hammerCaption418.color=new Color32(255,252,232,255);
+   hammerCaption418.raycastTarget=false;
+   var outline=caption.gameObject.AddComponent<Outline>();
+   outline.effectColor=new Color32(13,49,65,255);
+   outline.effectDistance=new Vector2(1,-1);
+
+   var arrow=RamNode425("Tap target pointer",hammerTarget418);
+   arrow.sizeDelta=new Vector2(48,40);
+   arrow.anchoredPosition=new Vector2(0,58);
+   var text=arrow.gameObject.AddComponent<Text>();
+   text.font=assets.bold;
+   text.fontSize=32;
+   text.text="▼";
+   text.color=new Color32(255,209,74,255);
+   text.alignment=TextAnchor.MiddleCenter;
+   text.raycastTarget=false;
+  }
+  public void SetOpeningHammerGuide418(bool visible,Rect boardScreen,LevelData level){
+   if(!safe || !visible && !hammerGuide418)return;
+   if(!hammerGuide418)BuildOpeningHammerGuide418();
+   if(hammerGuide418.gameObject.activeSelf!=visible)hammerGuide418.gameObject.SetActive(visible);
+   if(!visible)return;
+
+   RectTransformUtility.ScreenPointToLocalPointInRectangle(safe,boardScreen.center,null,out var center);
+   hammerGuide418.localPosition=center;
+   hammerGuide418.sizeDelta=boardScreen.size/canvas.scaleFactor;
+   hammerShade418.SetBoardMask(level,hammerGuide418.rect,new RectInt(level.freeOpeningHammerX,level.freeOpeningHammerY,1,1));
+   var cutout=hammerShade418.TargetBounds;
+   hammerTarget418.anchoredPosition=cutout.center;
+   hammerTarget418.sizeDelta=cutout.size*.94f;
+   if(hammerLocale418!=GameLocale.Current){
+    hammerLocale418=GameLocale.Current;
+    hammerCaption418.text=HammerTargetInstructions[Mathf.Clamp(hammerLocale418,0,HammerTargetInstructions.Length-1)];
    }
-   if(hammerGuide418.gameObject.activeSelf!=visible)hammerGuide418.gameObject.SetActive(visible);if(!visible)return;Vector2 local;RectTransformUtility.ScreenPointToLocalPointInRectangle(safe,screen,null,out local);hammerGuide418.localPosition=new Vector3(local.x,local.y,0);hammerGuide418.sizeDelta=Vector2.one*(cellPixels/canvas.scaleFactor*.94f);
-   if(hammerLocale418!=GameLocale.Current){hammerLocale418=GameLocale.Current;var labels=new[]{"Free Hammer\nTap the highlighted crate","Martillo gratis\nToca la caja resaltada","Marteau gratuit\nTouchez la caisse indiquée","Kostenloser Hammer\nTippe auf die markierte Kiste","Бесплатный молоток\nКоснитесь выделенного ящика"};hammerCaption418.text=labels[Mathf.Clamp(hammerLocale418,0,4)];}
   }
  }
  // Crisp code-native frame; no small bitmap is enlarged around the target.

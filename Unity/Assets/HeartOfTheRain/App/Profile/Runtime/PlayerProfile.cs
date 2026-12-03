@@ -19,6 +19,7 @@ namespace HeartOfTheRain.App.Profile {
     }
     [Serializable] public sealed class RewardReceipt {
         public string key,source;public RewardGrant grant;
+        public bool chapterChestSeen, chapterChestConfirmed;
     }
     [Serializable] public sealed class DirectPurchaseIntent {
         public string orderId,commandId,productId,storeProductId,developerPayload,purchaseId,invoiceId,phase;
@@ -75,22 +76,23 @@ namespace HeartOfTheRain.App.Profile {
             if(toolPurchases==null)toolPurchases=new List<ToolPurchaseReceipt>();
             if(prizeWheelSpins==null)prizeWheelSpins=new List<PrizeWheelReceipt>();
             Guid id;if(schemaVersion!=1||!Guid.TryParseExact(playerId,"N",out id)||revision<0)throw new InvalidOperationException("Unsupported or invalid profile");
-            if(coins<0||stars<0||maxLives<1||lives<0||lives>maxLives||completed<0||completed>50||currentLevel<1||currentLevel>Math.Min(50,completed+1))throw new InvalidOperationException("Invalid profile progression or balances");
+            if(coins<0||stars<0||maxLives<1||lives<0||lives>maxLives||completed<0||completed>CampaignProgression.MaxSupportedLevel||currentLevel<1||currentLevel>CampaignProgression.NextPlayable(completed))throw new InvalidOperationException("Invalid profile progression or balances");
             new RewardGrant{starting=starting,tools=tools}.Validate();
             if(attempts==null||rewards==null||attempts.Count>100000||rewards.Count>100000||giftClaims<0||lastGiftDay< -1)throw new InvalidOperationException("Invalid profile journal");
             var ids=new HashSet<string>();int active=0;
             foreach(var a in attempts){
-                if(a==null||!Guid.TryParseExact(a.id,"N",out id)||!ids.Add(a.id)||string.IsNullOrEmpty(a.config)||a.config.Length>128||a.level<1||a.level>50||a.coins<0||a.stars<0||a.selected==null||a.selected.Length!=4||a.selected.Any(n=>n<0||n>1)||a.toolCommands==null||a.toolCommands.Count>100000||a.toolCommands.Any(string.IsNullOrEmpty)||a.toolCommands.Distinct().Count()!=a.toolCommands.Count)throw new InvalidOperationException("Invalid attempt journal");
+                if(a==null||!Guid.TryParseExact(a.id,"N",out id)||!ids.Add(a.id)||string.IsNullOrEmpty(a.config)||a.config.Length>128||a.level<1||a.level>CampaignProgression.MaxSupportedLevel||a.coins<0||a.stars<0||a.selected==null||a.selected.Length!=4||a.selected.Any(n=>n<0||n>1)||a.toolCommands==null||a.toolCommands.Count>100000||a.toolCommands.Any(string.IsNullOrEmpty)||a.toolCommands.Distinct().Count()!=a.toolCommands.Count)throw new InvalidOperationException("Invalid attempt journal");
                 if(a.state=="Reserved"||a.state=="Started")active++;else if(a.state!="Cancelled"&&a.state!="Won"&&a.state!="Lost"&&a.state!="Interrupted"&&a.state!="Released")throw new InvalidOperationException("Invalid attempt state");
-                if(a.awardedCoins<0||a.awardedStars<0||a.completedBefore<0||a.completedAfter<a.completedBefore||a.completedAfter>50||a.livesAfter<0||a.seed<0||a.seed>uint.MaxValue)throw new InvalidOperationException("Invalid settlement receipt");
+                if(a.awardedCoins<0||a.awardedStars<0||a.completedBefore<0||a.completedAfter<a.completedBefore||a.completedAfter>CampaignProgression.MaxSupportedLevel||a.livesAfter<0||a.seed<0||a.seed>uint.MaxValue)throw new InvalidOperationException("Invalid settlement receipt");
                 ContinueJournal.Validate(a);
             }
             if(active>1)throw new InvalidOperationException("Conflicting attempts");
             ids.Clear();foreach(var r in rewards){if(r==null||string.IsNullOrEmpty(r.key)||r.key.Length>256||!ids.Add(r.key)||string.IsNullOrEmpty(r.source)||r.grant==null)throw new InvalidOperationException("Invalid reward receipt");r.grant.Validate();}
             if(toolPurchases.Count>100000)throw new InvalidOperationException("Invalid tool purchase journal");
+            var attemptIds=toolPurchases.Count==0?null:new HashSet<string>(attempts.Select(a=>a.id));
             ids.Clear();foreach(var r in toolPurchases){
                 if(r==null||!Guid.TryParseExact(r.commandId,"N",out id)||!ids.Add(r.commandId)||
-                   !attempts.Any(a=>a.id==r.attemptId)||r.tool<0||r.tool>3||r.coins<=0)
+                   !attemptIds.Contains(r.attemptId)||r.tool<0||r.tool>3||r.coins<=0)
                     throw new InvalidOperationException("Invalid tool purchase receipt");
             }
             if(directPurchaseIntents==null||directPurchaseReceipts==null||directPurchaseIntents.Count>100000||directPurchaseReceipts.Count>100000)throw new InvalidOperationException("Invalid direct purchase journal");
@@ -109,6 +111,27 @@ namespace HeartOfTheRain.App.Profile {
             PrizeWheelService.ValidateJournal(prizeWheelSpins);
             RainCupModel.Validate(this);
             CampaignEventModel.Validate(this);
+        }
+        public const string CompactBoardPrefix="sha256:";
+        // An ended attempt never restores a board. Without this, every out-of-moves
+        // loss kept its ~16 KB exhausted board and every applied continue another in
+        // its receipt, so the save grew with each loss and was re-read, hashed and
+        // parsed on every change. Receipts stay for idempotent replays; an applied
+        // receipt keeps the hash of its board instead of the board itself.
+        // Attempts still awaiting continue reconciliation are left untouched.
+        public bool CompactSettledContinues(){
+            bool changed=false;if(attempts==null)return false;
+            foreach(var a in attempts){
+                if(a==null||a.state=="Reserved"||a.state=="Started"||a.continuation==null||!string.IsNullOrEmpty(a.continuation.pending))continue;
+                var j=a.continuation;
+                if(!string.IsNullOrEmpty(j.checkpoint)||!string.IsNullOrEmpty(j.phase)){j.phase="";j.checkpoint="";j.quote="";changed=true;}
+                if(j.receipts==null)continue;
+                foreach(var r in j.receipts){
+                    if(r==null||string.IsNullOrEmpty(r.afterCheckpoint)||r.afterCheckpoint.StartsWith(CompactBoardPrefix,StringComparison.Ordinal))continue;
+                    r.afterCheckpoint=CompactBoardPrefix+ProfileJson.Hash(r.afterCheckpoint);changed=true;
+                }
+            }
+            return changed;
         }
     }
     public sealed class ProfileConflictException:Exception {public ProfileConflictException():base("The saved profile changed"){} }
@@ -135,7 +158,7 @@ namespace HeartOfTheRain.App.Profile {
                 if(old!=null){if(old.level!=level||old.config!=config||!old.selected.SequenceEqual(selected)||old.coins!=coins||old.stars!=stars)throw new InvalidOperationException("Attempt key reused with different contents");return old;}
                 if(p.attempts.Any(a=>a.state=="Reserved"||a.state=="Started"))throw new InvalidOperationException(AttemptInProgress);
                 if(p.lives<=0)throw new InvalidOperationException(NoLives);
-                if(level<1||level>Math.Min(50,p.completed+1))throw new InvalidOperationException(LevelLocked);
+                if(level<1||level>CampaignProgression.NextPlayable(p.completed))throw new InvalidOperationException(LevelLocked);
                 if(selected==null||selected.Length!=4||selected.Any(n=>n<0||n>1)||coins<0||stars<0)throw new InvalidOperationException("Cannot reserve this attempt");
                 if(selected.Where((n,i)=>n>p.starting[i]).Any())throw new InvalidOperationException(BoosterUnavailable);
                 var cup=p.rainCups.LastOrDefault(r=>r.state=="Active");var record=new AttemptRecord{id=id,level=level,config=config,state="Reserved",selected=(int[])selected.Clone(),coins=coins,stars=stars,rainCupId=cup?.id,seed=AttemptSeed(id)};p.attempts.Add(record);return record;
@@ -160,7 +183,7 @@ namespace HeartOfTheRain.App.Profile {
             var a=Find(p,id);if(a.state=="Won")return a;if(a.state!="Started"||a.level>p.completed+1)throw new InvalidOperationException("Cannot settle this attempt as won");
             if(a.level==p.completed+1&&CampaignEventModel.HasOpenRun(p)&&!eventTimeCaptured){eventTime=TryCampaignEventTime();eventTimeCaptured=true;}
             a.completedBefore=p.completed;a.firstClear=a.level==p.completed+1;
-            if(a.firstClear){p.coins=checked(p.coins+a.coins);p.stars=checked(p.stars+a.stars);p.completed++;p.currentLevel=Math.Min(50,p.completed+1);a.awardedCoins=a.coins;a.awardedStars=a.stars;}
+            if(a.firstClear){p.coins=checked(p.coins+a.coins);p.stars=checked(p.stars+a.stars);p.completed++;p.currentLevel=CampaignProgression.NextPlayable(p.completed);a.awardedCoins=a.coins;a.awardedStars=a.stars;}
             a.completedAfter=p.completed;a.livesAfter=p.lives;a.state="Won";
             if(eventTimeCaptured)CampaignEventModel.RecordWin(p,a,eventTime);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD || HOTR_DIRECT_PAY132
@@ -168,13 +191,36 @@ namespace HeartOfTheRain.App.Profile {
 #endif
             return a;
         });}
-        public AttemptRecord Lose(string id,bool interrupted=false)=>Change(p=>{
-            var a=Find(p,id);if(a.state=="Lost"||a.state=="Interrupted")return a;if(a.state!="Started")throw new InvalidOperationException("Cannot settle this attempt as lost");
+        public AttemptRecord Lose(string id,bool interrupted=false)=>Change(p=>RecordLoss(p,Find(p,id),interrupted));
+        static AttemptRecord RecordLoss(PlayerProfile p,AttemptRecord a,bool interrupted){
+            if(a.state=="Lost"||a.state=="Interrupted")return a;if(a.state!="Started")throw new InvalidOperationException("Cannot settle this attempt as lost");
             if(!string.IsNullOrEmpty(a.continuation.pending))throw new InvalidOperationException("Continue requires reconciliation");
             // A loss never moves the current level: replaying an earlier level
             // must not send Home's Play button back to it.
             p.lives=Math.Max(0,p.lives-1);a.livesAfter=p.lives;a.completedBefore=a.completedAfter=p.completed;a.state=interrupted?"Interrupted":"Lost";return a;
-        });
+        }
+        public PlayerProfile SettleExit(string id,long now){
+            return UpdateSnapshot(p=>{
+                var attempt=Find(p,id);
+                if(attempt.state=="Won")return false;
+                bool changed=attempt.state!="Lost"&&attempt.state!="Interrupted";
+                RecordLoss(p,attempt,false);
+                long due=p.livesRefillDueUnix;
+                if(now>0)changed=CreditLives(p,now)>0||changed;
+                return changed||due!=p.livesRefillDueUnix;
+            });
+        }
+        internal PlayerProfile UpdateSnapshot(Func<PlayerProfile,bool> update){
+            if(repository is FileProfileRepository file)return file.UpdateExisting(update);
+            for(int i=0;i<4;i++){
+                var p=repository.Read();
+                long revision=p.revision;
+                if(!update(p))return p;
+                try{return repository.Commit(revision,p);}
+                catch(ProfileConflictException){}
+            }
+            throw new ProfileConflictException();
+        }
         public void RecoverInterrupted(){
             var active=Read().attempts.FirstOrDefault(a=>a.state=="Reserved"||a.state=="Started");if(active==null)return;
             if(active.state=="Started"&&ContinueJournal.Restorable(active))return;
@@ -183,18 +229,22 @@ namespace HeartOfTheRain.App.Profile {
         // Timed regeneration (LifeRules). The timer starts the first time a
         // profile below maxLives is observed, so a loss costs nothing extra and
         // older saves simply begin counting. A device clock that moved backwards
-        // stalls the timer; a forward jump credits lives. Nothing is written
+        // stalls the timer for at most one period; a forward jump credits lives. Nothing is written
         // unless a life or the timer state changes.
         public int RegenerateLives(long now){
             if(now<=0)return 0;var p=Read();
             if(p.lives>=p.maxLives)return p.livesRefillDueUnix==0?0:Change(q=>{if(q.lives>=q.maxLives)q.livesRefillDueUnix=0;return 0;});
             if(p.livesRefillDueUnix<=0)return Change(q=>{if(q.lives<q.maxLives&&q.livesRefillDueUnix<=0)q.livesRefillDueUnix=now+LifeRules.RegenerationSeconds;return 0;});
+            // A due time more than one period ahead was set while the device clock ran fast. The wait is
+            // capped at one period from now (owner decision, 30 November 2026) instead of lasting until that clock time.
+            if(p.livesRefillDueUnix-now>LifeRules.RegenerationSeconds)return Change(q=>{if(q.lives<q.maxLives&&q.livesRefillDueUnix-now>LifeRules.RegenerationSeconds)q.livesRefillDueUnix=now+LifeRules.RegenerationSeconds;return 0;});
             if(now<p.livesRefillDueUnix)return 0;
             return Change(q=>CreditLives(q,now));
         }
         static int CreditLives(PlayerProfile q,long now){
             if(q.lives>=q.maxLives){q.livesRefillDueUnix=0;return 0;}
             if(q.livesRefillDueUnix<=0){q.livesRefillDueUnix=now+LifeRules.RegenerationSeconds;return 0;}
+            if(q.livesRefillDueUnix-now>LifeRules.RegenerationSeconds){q.livesRefillDueUnix=now+LifeRules.RegenerationSeconds;return 0;}
             int credited=0;long due=q.livesRefillDueUnix;
             while(q.lives<q.maxLives&&now>=due){q.lives++;credited++;due+=LifeRules.RegenerationSeconds;}
             q.livesRefillDueUnix=q.lives>=q.maxLives?0:due;

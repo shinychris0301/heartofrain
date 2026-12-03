@@ -15,10 +15,12 @@ namespace HeartOfTheRain.App.Home.Editor {
                     GameLocale.Select(locale);
                     foreach(var size in Sizes) {
                         foreach(bool drawer in new[]{false,true}) {
-                            var state=new HomeState{currentLevel=18,completedLevelsInChapter=17,chapterTitle="The Village Well",dailyStatus="Ready",cupStatus="1/10",wellworksStatus="1/10",teamStatus="Ready",rewardedVisible=true,rewardedEligible=true,rewardedStatus="Ready"};
+                            var state=new HomeState{currentLevel=18,completedLevelsInChapter=17,chapterTitle="The Village Well",dailyStatus="Ready",cupStatus="1/10",wellworksVisible=true,teamStatus="Ready",prizeWheelVisible=true,rewardedVisible=true,rewardedEligible=true,rewardedStatus="Ready"};
                             var frame=HomeLayoutEngine.Build(size.x,size.y,state,drawer);
                             Check(!frame.elements.Any(e=>e.id=="chapter"||e.id=="chapter-art"||e.id=="chapter-index"||e.id=="chapter-title"||e.parent=="chapter"||e.asset=="R4_Chapter"),
                                   "No Home chapter plaque "+size+" locale "+locale+" drawer "+drawer);checks++;
+                            Check(!frame.elements.Any(e=>e.id=="wellworks"||e.id=="drawer-wellworks"),
+                                  "Retired Wellworks stays absent for legacy Home states "+size);checks++;
                             foreach(string id in new[]{"header","start","progress","progress-count","dock-bg"}) {
                                 Check(frame.elements.Count(e=>e.id==id)==1,"Home control retained: "+id+" "+size);checks++;
                             }
@@ -32,7 +34,7 @@ namespace HeartOfTheRain.App.Home.Editor {
                                 Check(events.y>=header.y+header.height && events.y+events.height<=frame.height,
                                       "Compact event access sits below header "+size);checks++;
                             } else {
-                                foreach(string id in new[]{"daily","cup","wellworks","team","video"}) {
+                                foreach(string id in new[]{"cup","prize-wheel","team","video"}) {
                                     Check(frame.elements.Count(e=>e.id==id)==1,"Event retained: "+id+" "+size);checks++;
                                 }
                             }

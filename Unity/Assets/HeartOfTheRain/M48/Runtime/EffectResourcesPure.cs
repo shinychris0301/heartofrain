@@ -6,8 +6,7 @@ namespace HeartOfTheRain.M48 {
     // Describes dependencies before playback. Tests compare this with the actual sampled draws.
     public sealed class EffectResources {
         public readonly HashSet<int> powers=new HashSet<int>();
-        // Only match-created board powers use the authored M48 atlas pages.
-        // Tool effects still use the R1 sprites even when they share an atlas number.
+        // Board powers and the lane tools' Rocket clips use authored M48 atlas pages.
         public readonly HashSet<int> originalPowers=new HashSet<int>();
         public readonly HashSet<string> bodies=new HashSet<string>(),obstacleFamilies=new HashSet<string>();
         public static IEnumerable<int> BoosterEffectAtlases(BoosterKind kind){yield return 0;yield return 1;yield return 12;yield return 20;if(kind==BoosterKind.Atlas)yield return 21;}
@@ -47,7 +46,15 @@ namespace HeartOfTheRain.M48 {
                 // instead of scanning the entire snapshot for every moving gem.
                 if(s.kind=="deliver"||s.before.pieces.Any(p=>p.family=="pail"&&s.motion.Any(m=>m.id==p.id)))n.obstacleFamilies.Add("pail");
                 if(s.powerPlan!=null){foreach(var e in s.powerPlan.effects??new ReviewFx[0]){n.powers.Add(e.atlas);n.originalPowers.Add(e.atlas);}foreach(var p in s.powerPlan.powers??new ReviewPower[0]){n.powers.Add(p.atlas);n.originalPowers.Add(p.atlas);}if((s.powerPlan.beams?.Length??0)>0){n.powers.Add(20);n.originalPowers.Add(20);}}
-                if(s.booster!=null){n.powers.UnionWith(BoosterEffectAtlases(s.booster.kind));n.bodies.Add("booster"+s.booster.kind);}
+                if(s.booster!=null){
+                    var kind=s.booster.kind;
+                    n.powers.UnionWith(BoosterEffectAtlases(kind));
+                    n.bodies.Add("booster"+kind);
+                    if(kind==BoosterKind.Axe||kind==BoosterKind.Ram){
+                        n.originalPowers.Add(BoosterTimeline.RocketWakeAtlas);
+                        n.originalPowers.Add(BoosterTimeline.RocketSparkAtlas);
+                    }
+                }
             }return n;
         }
     }

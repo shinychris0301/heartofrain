@@ -31,7 +31,8 @@ namespace HeartOfTheRain.App.ServerRewards {
             return new WellworksView{enabled=true,player=profile,schedule=new WellworksSchedule{milestones=data.milestones.Select(m=>new WellworksMilestone{level=m.level,grant=m.grant.Copy()}).ToArray()}};
         }
         public static RainCupSnapshot Cup(ServerCup data){
-            var result=new RainCupSnapshot{state=data.state,completed=data.completed,development=true,canJoin=data.canJoin,observedNow=data.serverUtc,rules=data.rules.Copy()};
+            // The managed campaign serves Chapter 1. The local release has two playable chapters.
+            var result=new RainCupSnapshot{state=data.state,completed=data.completed,lastPlayableLevel=CampaignProgression.LevelsPerChapter,development=true,canJoin=data.canJoin,observedNow=data.serverUtc,rules=data.rules.Copy()};
             if(data.run!=null)result.run=new RainCupRun{id=data.run.id,state=data.state,joinedAt=data.run.joinedAt,endsAt=data.run.endsAt,lastObserved=data.serverUtc,points=data.run.points,finalRank=data.run.finalRank,rules=data.rules.Copy()};
             return result;
         }

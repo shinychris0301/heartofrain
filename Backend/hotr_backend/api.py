@@ -417,6 +417,10 @@ def create_app(database_path=None, config_path=None, clock=None, commerce_provid
     def team_leaderboard_refresh(scope: str, offset: int = Query(0, ge=0, le=10_000), limit: int = Query(50, ge=1, le=100), current=Depends(actor)):
         return records.team_leaderboard(current, scope, offset, limit, include_self=True)
 
+    @app.get('/v1/team-leaderboards-weekly/{scope}')
+    def team_leaderboard_weekly(scope: str, offset: int = Query(0, ge=0, le=10_000), limit: int = Query(50, ge=1, le=100), current=Depends(actor)):
+        return records.team_leaderboard(current, scope, offset, limit, include_self=True, weekly=True)
+
     @app.get('/v1/profile')
     def social_me(current=Depends(actor)):
         return friends.me(current)
@@ -490,8 +494,8 @@ def create_app(database_path=None, config_path=None, clock=None, commerce_provid
         return records.leaderboard(current, scope, offset, limit, include_self=True)
 
     @app.get('/v1/teams')
-    def team_list(after: str = '', limit: int = Query(50, ge=1, le=100), query: str = Query('', max_length=128), current=Depends(actor)):
-        return messaging.teams(current, after, limit, query)
+    def team_list(after: str = '', limit: int = Query(50, ge=1, le=100), query: str = Query('', max_length=128), availableOnly: bool = False, current=Depends(actor)):
+        return messaging.teams(current, after, limit, query, available_only=availableOnly)
 
     @app.get('/v1/social/operations/{command_id}')
     def social_operation(command_id: str, operation: str, current=Depends(actor)):
@@ -500,6 +504,14 @@ def create_app(database_path=None, config_path=None, clock=None, commerce_provid
     @app.get('/v1/teams/{team_id}/life-requests')
     def team_life_requests(team_id: str, before: int | None = Query(None, ge=1), limit: int = Query(8, ge=1, le=8), messageIds: str | None = Query(None, max_length=263), current=Depends(actor)):
         return team_life.team_requests(current, team_id, before=before, limit=limit, message_ids=messageIds)
+
+    @app.get('/v1/teams/{team_id}/summary')
+    def team_summary(team_id: str, current=Depends(actor)):
+        return messaging.team_summary(current, team_id)
+
+    @app.get('/v1/teams/{team_id}/removed-members')
+    def removed_team_members(team_id: str, after: str = '', limit: int = Query(8, ge=1, le=100), current=Depends(actor)):
+        return messaging.removed_team_members(current, team_id, after, limit)
 
     @app.get('/v1/teams/{team_id}/invitations')
     def invite_friends(team_id: str, after: str = '', query: str = Query('', max_length=128), limit: int = Query(8, ge=1, le=8), current=Depends(actor)):

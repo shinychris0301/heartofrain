@@ -1,0 +1,3714 @@
+{
+  "status": "PASS",
+  "apkSHA256": "cf79c8ed138f23d6690d1622ac0d1b92294f1a4cd8ea47cf988bac1f83a543ac",
+  "completed": 100,
+  "routeActions": 1186,
+  "repeatedGestures": 346,
+  "objectivesVerified": 259,
+  "firstClearCoins": 5000,
+  "firstClearStars": 100,
+  "loadingRetries": 0,
+  "interstitialReturns": 50,
+  "levels": [
+    {
+      "level": 1,
+      "opening": "Final362/Fresh/Images/L001-Opening.webp",
+      "nativeOpening": "NativeOpenings/L001.png",
+      "columns": 9,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L001-Opening.webp",
+          "sha256": "525bae7219c7aa821c4ef971d5dba053b34a87f21f516edf94985dde4e0d1ff9",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L001-Preview.webp",
+          "sha256": "4e1bf62acddf8033c8d0c0b026be36555da7be8efcad8ac2c8f37f284f140fd1",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L001-Clear.webp",
+          "sha256": "c264a0c38118c21ad98442da3011cbcc914815c81a1db4fd1289ab6c76398ebf",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L001.json",
+      "definitionSHA256": "242b2dfc35256c33bff254681145a7d903e511e7ea314e6284b8777a7723f897",
+      "androidSeed": 760134857,
+      "unitySeed": 124611274,
+      "androidInputs": 7,
+      "androidSpare": 23,
+      "unitySpare": 22,
+      "repeatGestures": 1,
+      "difficulty": "Gentle",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 2,
+      "opening": "Final362/Fresh/Images/L002-Opening.webp",
+      "nativeOpening": "NativeOpenings/L002.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L002-Opening.webp",
+          "sha256": "5daba9860d1fdbd2863b43d54b76dfdc6d27d5a64de74d49443c49a74024f2d3",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L002-Preview.webp",
+          "sha256": "849e7778849bea763dc791162c8ea72fbd2ca5412fa124643def94dff213c258",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L002-Clear.webp",
+          "sha256": "17b6ccca73f39a4bd11683d6ef038c689dc874963cdf213fbd035cf5a7f513b2",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L002.json",
+      "definitionSHA256": "96bd18cf2387a7f2696b25d4cf455b33fe8d56f011814350d41122ca2e00510d",
+      "androidSeed": 2649531477,
+      "unitySeed": 841930657,
+      "androidInputs": 5,
+      "androidSpare": 25,
+      "unitySpare": 22,
+      "repeatGestures": 0,
+      "difficulty": "Gentle",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 3,
+      "opening": "Final362/Fresh/Images/L003-Opening.webp",
+      "nativeOpening": "NativeOpenings/L003.png",
+      "columns": 9,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L003-Opening.webp",
+          "sha256": "c7c65d14a15127db2ea4183fd6df7a4d0f315a5dc2dda40c3f0f59adb234cdfb",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L003-Preview.webp",
+          "sha256": "29365901dc245037d7036ffbb89d90a91802f1b65caa4a0ffd574ba7f907e72d",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L003-Clear.webp",
+          "sha256": "b512c580d0c044e8a7a3c4bc6627d1d34418cf7a2842e4a660110ad400786e34",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L003.json",
+      "definitionSHA256": "f3f674680586803a436064c8c73fd353c0ada9efee2c983aa2b5f93ecc7ef20a",
+      "androidSeed": 972576425,
+      "unitySeed": 1945969883,
+      "androidInputs": 7,
+      "androidSpare": 23,
+      "unitySpare": 24,
+      "repeatGestures": 3,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 4,
+      "opening": "Final362/Fresh/Images/L004-Opening.webp",
+      "nativeOpening": "NativeOpenings/L004.png",
+      "columns": 9,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L004-Opening.webp",
+          "sha256": "872fc7f47416d5b42e5afc68ac575557ebf2a73e51c55bed435f765da761c9dd",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L004-Preview.webp",
+          "sha256": "9b582155c94701c385acb421116fae02fe4cb916604ce414227fbac0afef25d5",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L004-Clear.webp",
+          "sha256": "c3718e48bb58ad583789fb797a905efeb917996d15b7304ca7a41b45e5494b4e",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L004.json",
+      "definitionSHA256": "1416301023c349b6ff26049b8e24809da29a007e29d94696777597333cbf45a0",
+      "androidSeed": 3758431957,
+      "unitySeed": 766834056,
+      "androidInputs": 6,
+      "androidSpare": 24,
+      "unitySpare": 22,
+      "repeatGestures": 2,
+      "difficulty": "Gentle",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 5,
+      "opening": "Final362/Fresh/Images/L005-Opening.webp",
+      "nativeOpening": "NativeOpenings/L005.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L005-Opening.webp",
+          "sha256": "d644b640bcb7c30dfd18c527f3f33abfa04efbbf25f0954039796c762c251f52",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L005-Preview.webp",
+          "sha256": "ad3d625b4cae00e8d1cf4e140ab428911a68891230c7ddde420dd60f150e057a",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L005-Clear.webp",
+          "sha256": "2fa5814b02d05d51a154758b53472cafe9036325eec2cd4d62527204e5f2d0b8",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L005.json",
+      "definitionSHA256": "a55fb879590e89abbdd65720eed62059c810dbd0504d4768a81134b9224fc2f3",
+      "androidSeed": 525582183,
+      "unitySeed": 3077354414,
+      "androidInputs": 5,
+      "androidSpare": 20,
+      "unitySpare": 17,
+      "repeatGestures": 1,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 6,
+      "opening": "Final362/Fresh/Images/L006-Opening.webp",
+      "nativeOpening": "NativeOpenings/L006.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L006-Opening.webp",
+          "sha256": "cedfd7fe9d78958fc96b9bf1d31ffc3fecdae2a237f48e107dc12081eb876d9c",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L006-Preview.webp",
+          "sha256": "7f99550ebf34e2c03849cba2b7b56c94892f1402e9ce943529ea2ca5edce2632",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L006-Clear.webp",
+          "sha256": "4d2aa81378fa6a9159ab277721f23c5473fa55f4ce708bf670f20736b0d58bc2",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L006.json",
+      "definitionSHA256": "d4550c32cf8842e78152f85960e7065b3a5847cef573ac9be3da89283d00ee55",
+      "androidSeed": 3485015561,
+      "unitySeed": 1888342941,
+      "androidInputs": 11,
+      "androidSpare": 25,
+      "unitySpare": 26,
+      "repeatGestures": 3,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 7,
+      "opening": "Final362/Fresh/Images/L007-Opening.webp",
+      "nativeOpening": "NativeOpenings/L007.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L007-Opening.webp",
+          "sha256": "e5f0a8d860e614ff8ad4e18d87ea0e0c97c8b06c6735b6fb5c0e03f7f730d318",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L007-Preview.webp",
+          "sha256": "4cc9ee5aadc83f2705b14f5104588573f68fdb72606c852d2590d83f121fd755",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L007-Clear.webp",
+          "sha256": "098e9bdaf00d68b4a2a9d2712b012066c3238862613d403314139a0eab8fbc32",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L007.json",
+      "definitionSHA256": "ba40dc5238ae6fc61fd9e2ec179fa81b1754690089af1d2115859c5baf322856",
+      "androidSeed": 3152885173,
+      "unitySeed": 1738605141,
+      "androidInputs": 8,
+      "androidSpare": 22,
+      "unitySpare": 23,
+      "repeatGestures": 3,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 8,
+      "opening": "Final362/Fresh/Images/L008-Opening.webp",
+      "nativeOpening": "NativeOpenings/L008.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L008-Opening.webp",
+          "sha256": "824e7dd329a78a230ad2fa2a4110c6f1749dd51d941ba19fa01f28df084fa399",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L008-Preview.webp",
+          "sha256": "35399df5f7327416555d16274d6430df52ebd99bcf893419f79b3e7cc10f95f0",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L008-Clear.webp",
+          "sha256": "b22616a6bbecc25e5507bc353d9485c6a7658899eb5911022a112acf0db75fc1",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L008.json",
+      "definitionSHA256": "f7a58ad794ec1fecac448d2ab4ad4f06adb85ec77a197270d64c1c6956e63cec",
+      "androidSeed": 3489734694,
+      "unitySeed": 471601773,
+      "androidInputs": 10,
+      "androidSpare": 24,
+      "unitySpare": 25,
+      "repeatGestures": 2,
+      "difficulty": "Gentle",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 9,
+      "opening": "Final362/Fresh/Images/L009-Opening.webp",
+      "nativeOpening": "NativeOpenings/L009.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L009-Opening.webp",
+          "sha256": "427ee81840f896fa09b08457f93cd427f3162eedef3fcd1295c1e4c237e40c24",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L009-Preview.webp",
+          "sha256": "41dfc07633b15472e17fce138df78ae68d38275639cb6e9a731b421a48b33f05",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L009-Clear.webp",
+          "sha256": "9378b20f06edbe982fc91ddfbbadf78ce96c19002c15df4bf58c96d7e93e8e18",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L009.json",
+      "definitionSHA256": "2227ac26911b99fe933185d70fea10c566452db4212cafbb89861352664b0233",
+      "androidSeed": 4269260247,
+      "unitySeed": 3923243193,
+      "androidInputs": 7,
+      "androidSpare": 19,
+      "unitySpare": 20,
+      "repeatGestures": 1,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 10,
+      "opening": "Final362/Fresh/Images/L010-Opening.webp",
+      "nativeOpening": "NativeOpenings/L010.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L010-Opening.webp",
+          "sha256": "e9cc0be16895bcc2e8caf0b1ce4a9e7ffa3a30a3a36176e3187b7a1dd6a4d608",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L010-Preview.webp",
+          "sha256": "9345d8e73352371b00635555eed46d6cd03ccebd716053ebd848a06562eb4905",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L010-Clear.webp",
+          "sha256": "73baff06add4866147afed611090b2ff95e0d1942036aeb691b0d2f288a0ac9a",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L010.json",
+      "definitionSHA256": "1444b0e3a1631d35d4b0fd30ef15bb12487fa8bea5c85ca0ecda6f92e1b34ad3",
+      "androidSeed": 143185785,
+      "unitySeed": 3118863888,
+      "androidInputs": 14,
+      "androidSpare": 14,
+      "unitySpare": 14,
+      "repeatGestures": 5,
+      "difficulty": "Gentle",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 11,
+      "opening": "Final362/Fresh/Images/L011-Opening.webp",
+      "nativeOpening": "NativeOpenings/L011.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L011-Opening.webp",
+          "sha256": "d50880803e50390bed336fe9a70913d234bc7f93dfbaed4659ae78991afee11c",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L011-Preview.webp",
+          "sha256": "6db551c0a34ef91ccb61f5ce09e34fcb71d0c60d542b42773b6d63e2b801bada",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L011-Clear.webp",
+          "sha256": "18d0f36d271fd5149c895721ba957df7a8ec9bb8fd50fc389695f785101e511b",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L011.json",
+      "definitionSHA256": "e9641c512f4019a64e89de1ef28f070f0e355606bec83349676e2f5edfe69d1f",
+      "androidSeed": 2546291571,
+      "unitySeed": 2403831768,
+      "androidInputs": 9,
+      "androidSpare": 21,
+      "unitySpare": 15,
+      "repeatGestures": 4,
+      "difficulty": "Gentle",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 12,
+      "opening": "Final362/Fresh/Images/L012-Opening.webp",
+      "nativeOpening": "NativeOpenings/L012.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L012-Opening.webp",
+          "sha256": "4e6e8e5cd3c79b980dc5ebb6dcca03dbc820130262d55baab063566b818acfd9",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L012-RetryPreview.webp",
+          "sha256": "29f28e266034c3c3eb6f1fd2a96ed8855fd984610e0a4d09c2491d9960c2321f",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L012-Clear.webp",
+          "sha256": "95c9d8cfbcc02c87d1c021a685c9cec5b7bb20a0f916dcb612f44bbbc1265a4e",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L012.json",
+      "definitionSHA256": "5acbadbccf2fdcb95bab4d20741a8e685333ddb8ecccd765858723030937caa4",
+      "androidSeed": 1135650879,
+      "unitySeed": 1937054881,
+      "androidInputs": 9,
+      "androidSpare": 22,
+      "unitySpare": 20,
+      "repeatGestures": 2,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 13,
+      "opening": "Final362/Fresh/Images/L013-Opening.webp",
+      "nativeOpening": "NativeOpenings/L013.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L013-Opening.webp",
+          "sha256": "30a722964ba689d9fc48cf6d97551924fb74eb077c888412725ca6c01f97fece",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L013-Preview.webp",
+          "sha256": "4a2b26409addf5f3a9fb2ae3cdb22f1fcdee6f53a7f743d3147095495b62da01",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L013-Clear.webp",
+          "sha256": "4fb5d237c25d4a56fd475f4e0eb55b413c4ed42809132ea4a6c77936cd620ca7",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L013.json",
+      "definitionSHA256": "0a128385fb943847bd3432b984b19dec932188565e12a62f61a9ee4a4f7f388d",
+      "androidSeed": 2857974822,
+      "unitySeed": 3218817210,
+      "androidInputs": 10,
+      "androidSpare": 29,
+      "unitySpare": 33,
+      "repeatGestures": 1,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 14,
+      "opening": "Final362/Fresh/Images/L014-Opening.webp",
+      "nativeOpening": "NativeOpenings/L014.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L014-Opening.webp",
+          "sha256": "a3fda369c02761efbd8b35d128cf214eb1d302ef294d8b23bf54430826a0e701",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L014-Preview.webp",
+          "sha256": "a1937b87b05144ed1cb23ba4eaeaccdc00b4a985dea7c5647c724f81cc75965c",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L014-Clear.webp",
+          "sha256": "8460e380aa5a8a61c470e8e8ee6999db9b36877572f51f9e7ce52c190e27e33d",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L014.json",
+      "definitionSHA256": "a3f2b14f5f8c2fa9b58fa679efd69f0a1962bff8fe1b831737e5a0b8fe0dbb33",
+      "androidSeed": 2520431791,
+      "unitySeed": 4157919390,
+      "androidInputs": 9,
+      "androidSpare": 18,
+      "unitySpare": 18,
+      "repeatGestures": 2,
+      "difficulty": "Gentle",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 15,
+      "opening": "Final362/Fresh/Images/L015-Opening.webp",
+      "nativeOpening": "NativeOpenings/L015.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L015-Opening.webp",
+          "sha256": "2381f628cd37ae62c323fb4dfd89ba0a723c831dfe78a9ad45cdfaf1a1ba33de",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L015-Preview.webp",
+          "sha256": "d60b9d1978e75fc88ab2ad8b75dd2309711833862436c4ea71bd7257dab86338",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L015-Clear.webp",
+          "sha256": "25fbd6d24f2a1c1fc4ae9510c7b4fdeb81291b5ba06146482756b788b2cdd315",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L015.json",
+      "definitionSHA256": "a8dcba9d0bbd000922da56b99fbad5234e3ebae69198573da318b4a8c38efb9b",
+      "androidSeed": 1911041837,
+      "unitySeed": 3753601422,
+      "androidInputs": 9,
+      "androidSpare": 26,
+      "unitySpare": 25,
+      "repeatGestures": 0,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 16,
+      "opening": "Final362/Fresh/Images/L016-Opening.webp",
+      "nativeOpening": "NativeOpenings/L016.png",
+      "columns": 9,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L016-Opening.webp",
+          "sha256": "d17b1a87ebc7ea418daff286230decc60946f9de179f41212aadb49d97f21d47",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L016-Preview.webp",
+          "sha256": "28b83d207041c964adc45baf64347786ddf7f4ff8f02e292a5571a88356ae87a",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L016-Clear.webp",
+          "sha256": "fb60fb55d9b6d9de18efb06c4d09a8a730c7e64041a559447599a03a858f01c3",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L016.json",
+      "definitionSHA256": "6b6ef7d9c73a51492b1a5da35564879888dbfb7d18e7406629b0959f4cd08b53",
+      "androidSeed": 1116530975,
+      "unitySeed": 3638074557,
+      "androidInputs": 5,
+      "androidSpare": 20,
+      "unitySpare": 20,
+      "repeatGestures": 0,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 17,
+      "opening": "Final362/Fresh/Images/L017-Opening.webp",
+      "nativeOpening": "NativeOpenings/L017.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L017-Opening.webp",
+          "sha256": "eb8e4f0fae78f4da03e41f121589ea899ef699fecd3398e7d5da489669e01a66",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L017-Preview.webp",
+          "sha256": "812cf36e989986915ef0b01a191c5b58de0cd5c623408b43076800a8339c1c0f",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L017-Clear.webp",
+          "sha256": "d889e64a20ef98e07649b909317d3cc402d0b066830726b8b6b995da05f1f4ac",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L017.json",
+      "definitionSHA256": "c5083656ad0605068f52f59b8c49b37f3bee39e3826c2c9810129ec8708dbc57",
+      "androidSeed": 654348886,
+      "unitySeed": 1252314272,
+      "androidInputs": 12,
+      "androidSpare": 19,
+      "unitySpare": 20,
+      "repeatGestures": 1,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 18,
+      "opening": "Final362/Fresh/Images/L018-Opening.webp",
+      "nativeOpening": "NativeOpenings/L018.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L018-Opening.webp",
+          "sha256": "8055efde0639a41c2eadc696cb7d5ab20a51776add8376781c99b5f5afc83a54",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L018-Preview.webp",
+          "sha256": "7c0f08c0d988a9084540ad79842c8510d7c4d4591ff383feabae159f36d8cd67",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L018-Clear.webp",
+          "sha256": "6718c0639101a0c785b74923268e9841f61604fefb8e904f9fe7b44cf90b5519",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L018.json",
+      "definitionSHA256": "725d74b6e654397b585ca2640ed076761c41d5a3d0a024a82913126a95e4bd6f",
+      "androidSeed": 1678630372,
+      "unitySeed": 479955138,
+      "androidInputs": 10,
+      "androidSpare": 20,
+      "unitySpare": 17,
+      "repeatGestures": 5,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 19,
+      "opening": "Final362/Fresh/Images/L019-Opening.webp",
+      "nativeOpening": "NativeOpenings/L019.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L019-Opening.webp",
+          "sha256": "06f50d0a89bbf89c04b0ca3cf1b0fbb5f2c178330d1d13b7ce41fe6d3f2f7657",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L019-Preview.webp",
+          "sha256": "4e2aedbb47f698efd1cbdbeb11d82debc999b67b6411d79126e80140560b0d44",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L019-Clear.webp",
+          "sha256": "29079297b4b327ee1d7007cace51b506eba01bb1ead656ef1cb6f0a4bc8188e6",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L019.json",
+      "definitionSHA256": "3fafbae38fa002241060e42def7429c2dcf8004423cf934f6698fbaf152f7896",
+      "androidSeed": 4206715632,
+      "unitySeed": 4134004623,
+      "androidInputs": 9,
+      "androidSpare": 20,
+      "unitySpare": 18,
+      "repeatGestures": 7,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 20,
+      "opening": "Final362/Fresh/Images/L020-Opening.webp",
+      "nativeOpening": "NativeOpenings/L020.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L020-Opening.webp",
+          "sha256": "e5051f405f348aa92951417b2b1827ec2f4a0ffd8823cdc9702767de01d838d8",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L020-Preview.webp",
+          "sha256": "18d5bb4b9f293cf54c413b8ffe3bfab4aaa276e5b316cdee599ee0fed58771be",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L020-Clear.webp",
+          "sha256": "8fb6341ac29f60119e4657bcc7e0a0c5a598f3a21e470a860fd1b7cd895bc216",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L020.json",
+      "definitionSHA256": "c09c2327a28631d4b33f86c644bfd62713e68e453eedaeadd1c3df382484d80d",
+      "androidSeed": 2697056430,
+      "unitySeed": 3851586855,
+      "androidInputs": 14,
+      "androidSpare": 17,
+      "unitySpare": 17,
+      "repeatGestures": 3,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 21,
+      "opening": "Final362/Fresh/Images/L021-Opening.webp",
+      "nativeOpening": "NativeOpenings/L021.png",
+      "columns": 9,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L021-Opening.webp",
+          "sha256": "d9fabb826e1900d3de946ef472cfd6dc00ec3f04aa239226c5ae6631efdfaa8a",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L021-Preview.webp",
+          "sha256": "c09dd36e9d3db34384741029b25581526191891cec97e1fa11baf885c2556849",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L021-Clear.webp",
+          "sha256": "20fd8ab13fef03f3f5d8fe61c4b52f1f2b0742be773b5d9198b3275ea229dfef",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L021.json",
+      "definitionSHA256": "6ad58308cb9d54268279f17d53107c62ebad6ccf2fb70cb0a78d4eeb94aee0db",
+      "androidSeed": 2770752414,
+      "unitySeed": 1273678626,
+      "androidInputs": 5,
+      "androidSpare": 22,
+      "unitySpare": 20,
+      "repeatGestures": 3,
+      "difficulty": "Gentle",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 22,
+      "opening": "Final362/Fresh/Images/L022-Opening.webp",
+      "nativeOpening": "NativeOpenings/L022.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L022-Opening.webp",
+          "sha256": "0b1dbd860360a85da51e15a6568a8bd7ac1cc5814acc49e1a910dd54ae14f792",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L022-Preview.webp",
+          "sha256": "0866d6d26c5e1526557c7ddc3aeeae21535a365157550380a97fb0056b745be8",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L022-Clear.webp",
+          "sha256": "4fdd70c21a07f6f667f7408fcd81beaac73cc3ae7167e6ff31cabfa406c62b29",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L022.json",
+      "definitionSHA256": "c6202baa57a0892a1f3a62f4f6a272a83e946a256a221c9ba1f1ab3cfa23c8a0",
+      "androidSeed": 4120808616,
+      "unitySeed": 1054038145,
+      "androidInputs": 9,
+      "androidSpare": 19,
+      "unitySpare": 19,
+      "repeatGestures": 5,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 23,
+      "opening": "Final362/Fresh/Images/L023-Opening.webp",
+      "nativeOpening": "NativeOpenings/L023.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L023-Opening.webp",
+          "sha256": "3492343a60d6baec067d497f8b065f711aba306f2c9372d4bb440c04a9ec043a",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L023-Preview.webp",
+          "sha256": "b328526cbb1a70d58e87ea04adfc39c7927ee7d3dae9bbe2e9709ce7aaf7eff7",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L023-Clear.webp",
+          "sha256": "d8431d70a9d914f8188ff29151965b518544d57a469eda4a2a1d9b56cbc3885b",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L023.json",
+      "definitionSHA256": "9957ba6bc31078f5366da8d8d719b229b159ff3a5ec3e8f2726e7f1a2b941b46",
+      "androidSeed": 2057260771,
+      "unitySeed": 2702867598,
+      "androidInputs": 13,
+      "androidSpare": 21,
+      "unitySpare": 18,
+      "repeatGestures": 8,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 24,
+      "opening": "Final362/Fresh/Images/L024-Opening.webp",
+      "nativeOpening": "NativeOpenings/L024.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L024-Opening.webp",
+          "sha256": "2d9a69b634c882f2f3827b0c11a0c4af21a81322994e00922391c9cb4f5dd037",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L024-Preview.webp",
+          "sha256": "d8e17cc199aa55959986e611f223d69681b7f2814c27fe052087d4867d2b35e7",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L024-Clear.webp",
+          "sha256": "948b46aa685c0c663fbfb52bdaa5848fdaae54e8dce348a5edb7b6ea7b89a37a",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L024.json",
+      "definitionSHA256": "efdaddd5c9c253542d8a2dfc9599d684c38cd56235689b4e6c03c2e9a9c96eff",
+      "androidSeed": 2893005053,
+      "unitySeed": 2630447726,
+      "androidInputs": 12,
+      "androidSpare": 20,
+      "unitySpare": 21,
+      "repeatGestures": 7,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 25,
+      "opening": "Final362/Fresh/Images/L025-Opening.webp",
+      "nativeOpening": "NativeOpenings/L025.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L025-Opening.webp",
+          "sha256": "159332ad7bda523327798413e99f7a2dd90b78713d9dd221bf152b12d8e21ed0",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L025-Preview.webp",
+          "sha256": "898d3fb44dfdc9374dfc683b355a1ca4347e01c6fa6da079c45c1503d96ba516",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L025-Clear.webp",
+          "sha256": "893afa2def03cdd328c340359c1d0f6bb717ca1842c13f80500bfd002347b698",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L025.json",
+      "definitionSHA256": "3eb00c0ecf692776159669da0020740a1eac3b792f91f4565a683d644a16d920",
+      "androidSeed": 899641316,
+      "unitySeed": 2184332599,
+      "androidInputs": 21,
+      "androidSpare": 17,
+      "unitySpare": 21,
+      "repeatGestures": 10,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 26,
+      "opening": "Final362/Fresh/Images/L026-Opening.webp",
+      "nativeOpening": "NativeOpenings/L026.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L026-Opening.webp",
+          "sha256": "236488a6a00e9a8c5b77f4480977f82f3c677852741eb76d8a3245eb955cccad",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L026-Preview.webp",
+          "sha256": "124df1b2ccb5b56de619a3343581be110b706ffb73cdc1e0b16e484c634f8078",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L026-Clear.webp",
+          "sha256": "eb25ebde8547f4553fbaaff346aa7ea62305f8912d178e5b6c38ea6d192b7b78",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L026.json",
+      "definitionSHA256": "1c401867eb65f952bafbfe38064b57ea957511e2de472e9628e9059f9f34a15d",
+      "androidSeed": 3516818309,
+      "unitySeed": 784309555,
+      "androidInputs": 10,
+      "androidSpare": 11,
+      "unitySpare": 13,
+      "repeatGestures": 2,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 27,
+      "opening": "Final362/Fresh/Images/L027-Opening.webp",
+      "nativeOpening": "NativeOpenings/L027.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L027-Opening.webp",
+          "sha256": "53cbd96b49e08e4aa8980181a61d15ab81db007179a7d75f98a1f3f8324d9f74",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L027-Preview.webp",
+          "sha256": "c722cf36854f908e053a1e5671bf347700eacc35601188a7e706be757f907aa2",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L027-Clear.webp",
+          "sha256": "c9c4a224040aafa5114abdae32b078bc39d717c3ef82c0611bcdbf97260aa378",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L027.json",
+      "definitionSHA256": "87f231e1a3855986765dbc84313e04188392216f7d5ca7ddfef993f1b30cfddb",
+      "androidSeed": 1895708504,
+      "unitySeed": 3308842971,
+      "androidInputs": 8,
+      "androidSpare": 8,
+      "unitySpare": 11,
+      "repeatGestures": 5,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 28,
+      "opening": "Final362/Fresh/Images/L028-Opening.webp",
+      "nativeOpening": "NativeOpenings/L028.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L028-Opening.webp",
+          "sha256": "007725196b1785943e4cdb080f47fe289ead06b3c36c82221b7c68ff20f3fe75",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L028-Preview.webp",
+          "sha256": "d4e8ff7c0a7ed6d38dbb7067c1bbb28e5156a8f29e9541ce586a85b227ac2298",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L028-Clear.webp",
+          "sha256": "d7b06b781401a9b528ffa44ebb5dbb6ec491aacc7bf84e9effd5c29a6419599f",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L028.json",
+      "definitionSHA256": "7496988dff7f57321089e3720782faf0c707709b7a4774e013e66535b80fa58a",
+      "androidSeed": 1343553021,
+      "unitySeed": 3343672914,
+      "androidInputs": 14,
+      "androidSpare": 12,
+      "unitySpare": 20,
+      "repeatGestures": 4,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 29,
+      "opening": "Final362/Fresh/Images/L029-Opening.webp",
+      "nativeOpening": "NativeOpenings/L029.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L029-Opening.webp",
+          "sha256": "016d72ed2062ff09375f9fddbf2693a068b725e5a0defe4751fc8d8c27e55c20",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L029-Preview.webp",
+          "sha256": "a6d061b8ff68b9f4ee4b3b97dfa07b48f5e08595ca1f1303ccf9621ab330737c",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L029-Clear.webp",
+          "sha256": "282a8ac388c4ee44579a4cb17cd4128eb74494b5251a10974089cf9dfcf4f03a",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L029.json",
+      "definitionSHA256": "80c55aeab1aad2893bfdb74dd0ac6c3305c2cb863d080ce0e356837fe1c72c2c",
+      "androidSeed": 401954124,
+      "unitySeed": 750049790,
+      "androidInputs": 12,
+      "androidSpare": 24,
+      "unitySpare": 23,
+      "repeatGestures": 6,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 30,
+      "opening": "Final362/Fresh/Images/L030-Opening.webp",
+      "nativeOpening": "NativeOpenings/L030.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L030-Opening.webp",
+          "sha256": "5b7ec022ce487a441b56106816decfd62fabb503e797f13281e5c9f16f379d80",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L030-RetryPreview.webp",
+          "sha256": "140db2d0d0e7ecd1afc66d3b2a6ebcc49b16a9bcfae763e95ce15ffa53b880a4",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L030-Clear.webp",
+          "sha256": "a80907c82ec78d1b15c7da76ceada4fab103c46f0bc54ea316497883d3e72f26",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L030.json",
+      "definitionSHA256": "a64489b62841004242819fcf755ccd0ee1d4c40d3066dd1bc448ab3b9ff170b5",
+      "androidSeed": 2776266335,
+      "unitySeed": 3948170821,
+      "androidInputs": 11,
+      "androidSpare": 19,
+      "unitySpare": 23,
+      "repeatGestures": 4,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 31,
+      "opening": "Final362/Fresh/Images/L031-Opening.webp",
+      "nativeOpening": "NativeOpenings/L031.png",
+      "columns": 9,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L031-Opening.webp",
+          "sha256": "d20709e0c90c37fe47afee8342bccee8f13144422a3fac306d2f7d5b41d952da",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L031-Preview.webp",
+          "sha256": "1ef6c3c9c3c0ea67723e0c80162f6cc0f394c3a3d06b266c41ad87b501a78880",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L031-Clear.webp",
+          "sha256": "4217b36adfef5fd0e69084e2f775ee466e507456f035d3f4522818e00a6da678",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L031.json",
+      "definitionSHA256": "c73aaa56cb631fd7ff135095ef6738e8f01b09506754ec9558df4e91c552d241",
+      "androidSeed": 1170483434,
+      "unitySeed": 1996247479,
+      "androidInputs": 5,
+      "androidSpare": 12,
+      "unitySpare": 12,
+      "repeatGestures": 2,
+      "difficulty": "Gentle",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 32,
+      "opening": "Final362/Fresh/Images/L032-Opening.webp",
+      "nativeOpening": "NativeOpenings/L032.png",
+      "columns": 9,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L032-Opening.webp",
+          "sha256": "c5a73a5e708170bfd58269bc46bd4c0d2fa98814a9dd2221345043ebb8612040",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L032-Preview.webp",
+          "sha256": "8f785ab6b8710c066f2f075b33557692352e19ebe3ea09a1c8cc0f764f4f4bfa",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L032-Clear.webp",
+          "sha256": "ffa0ccfdb2cfa7b881743b3e2902da7211c9df80e6742276ff59c730b14f23dc",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L032.json",
+      "definitionSHA256": "03d5701c1a4d950a327210e3783e346a763202bcb94f659e179c611854b7c660",
+      "androidSeed": 462246597,
+      "unitySeed": 4244116407,
+      "androidInputs": 8,
+      "androidSpare": 10,
+      "unitySpare": 12,
+      "repeatGestures": 4,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 33,
+      "opening": "Final362/Fresh/Images/L033-Opening.webp",
+      "nativeOpening": "NativeOpenings/L033.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L033-Opening.webp",
+          "sha256": "1744fca2b25fe388205b3116fcaaaf9ef0d1c510f710040e5d2b30dfa1f51c8c",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L033-Preview.webp",
+          "sha256": "b9b3370831cea7dd99418791148076b7b10587c3adb817b794ed7823b97c2241",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L033-Clear.webp",
+          "sha256": "71c5b288ab44fbf455a12a0527d58c43446384560cf3be5002ffd41dd05c77c8",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L033.json",
+      "definitionSHA256": "a34864c5fbe11f8859a19f0968f233b22e2e402c7aa42a8706e7fbb8edf35c9e",
+      "androidSeed": 3688949817,
+      "unitySeed": 2377062254,
+      "androidInputs": 8,
+      "androidSpare": 12,
+      "unitySpare": 7,
+      "repeatGestures": 4,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 34,
+      "opening": "Final362/Fresh/Images/L034-Opening.webp",
+      "nativeOpening": "NativeOpenings/L034.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L034-Opening.webp",
+          "sha256": "cb2aa689f4d17bb1ff95a890818ed377a9def534a7e19a24e46fb50aa5b9486a",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L034-Preview.webp",
+          "sha256": "b0416a3c42534811327cb812db4a2244fe5e4d142a301d8c17dfc715d0dc0ed9",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L034-Clear.webp",
+          "sha256": "d10d22dc0ee101935daa501a637139cc57b7842f803266c564961f8378ce6527",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L034.json",
+      "definitionSHA256": "f5e2bb73e5c459b98c285568b106886a119fb789d277dddeb17696f1f23b70ec",
+      "androidSeed": 2776638426,
+      "unitySeed": 2925734061,
+      "androidInputs": 12,
+      "androidSpare": 14,
+      "unitySpare": 13,
+      "repeatGestures": 5,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 35,
+      "opening": "Final362/Fresh/Images/L035-Opening.webp",
+      "nativeOpening": "NativeOpenings/L035.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L035-Opening.webp",
+          "sha256": "449ee9d576f590196f4e29bebe4fbdc4bdf401e492a58b694723a5bf1860f8de",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L035-Preview.webp",
+          "sha256": "5460d6189f9595bef650af38d4200b4c8ac97676a8830cff5cde6425394e5662",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L035-Clear.webp",
+          "sha256": "a558738ffdaf1016d342cd76341cae0bd04136b47bbabdfc1a7bb9e0c3872bdf",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L035.json",
+      "definitionSHA256": "219c6dc95ccd32c7c66dc0d614b66c001263192610a3748f762e8956d85cc91e",
+      "androidSeed": 3194882580,
+      "unitySeed": 2798810132,
+      "androidInputs": 10,
+      "androidSpare": 8,
+      "unitySpare": 7,
+      "repeatGestures": 2,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 36,
+      "opening": "Final362/Fresh/Images/L036-Opening.webp",
+      "nativeOpening": "NativeOpenings/L036.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L036-Opening.webp",
+          "sha256": "5944ba55efd74c8489349d3b8bc3fe4336545d98e31635046b03d900e62bb341",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L036-Preview.webp",
+          "sha256": "e29078c58ccaa8399aebd9895c3f54f5ab3a70a34ff588d9788a16402dc5d89a",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L036-Clear.webp",
+          "sha256": "74e20747f60c263b2ec6cb807c21fc11e1b92e97cae4dcc302fe55f2b4f8da2d",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L036.json",
+      "definitionSHA256": "6d306b628575668b1bf7f04e22ee00f5b2775fd5cdbc1caa2ff4e77c80ff8ee4",
+      "androidSeed": 384284858,
+      "unitySeed": 2623218775,
+      "androidInputs": 20,
+      "androidSpare": 10,
+      "unitySpare": 13,
+      "repeatGestures": 8,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 37,
+      "opening": "Final362/Fresh/Images/L037-Opening.webp",
+      "nativeOpening": "NativeOpenings/L037.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L037-Opening.webp",
+          "sha256": "837ef9788edb62a8fda4fcd33e1bd1166d1428d9064a2627c9906b3569142bff",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L037-Preview.webp",
+          "sha256": "00766a6dc32910ab67a765a352ab99cf18a1c2ad87e26f41f2f41fc11a1b372e",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L037-Clear.webp",
+          "sha256": "f492d66490bfdc57baf25198029052e728a96880796f227adf31a3bfa88e9b06",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L037.json",
+      "definitionSHA256": "1adfd389b55c758dab2c93f551eabfb4b6069c1d998e4b188e7410992c0c2893",
+      "androidSeed": 953363227,
+      "unitySeed": 2071125608,
+      "androidInputs": 10,
+      "androidSpare": 7,
+      "unitySpare": 10,
+      "repeatGestures": 3,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 38,
+      "opening": "Final362/Fresh/Images/L038-Opening.webp",
+      "nativeOpening": "NativeOpenings/L038.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L038-Opening.webp",
+          "sha256": "1e06bcb40eba705e1c916dbef9e99f1967c3fc0b2feed8b543ff4648baf9ebf0",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L038-Preview.webp",
+          "sha256": "5df2eee67a0492313bee781b187f658b8b1dbad784d1331c1b0653b7caa81ffd",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L038-Clear.webp",
+          "sha256": "7faa1100606ad715ac9702851340cca78c6a869949f7368109e32463116e980a",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L038.json",
+      "definitionSHA256": "9c88e29ad5abce1eb4113aa2aa3bed603d8fac406173151f829432eafc5f44f8",
+      "androidSeed": 1589377935,
+      "unitySeed": 3718886477,
+      "androidInputs": 14,
+      "androidSpare": 13,
+      "unitySpare": 16,
+      "repeatGestures": 9,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 39,
+      "opening": "Final362/Fresh/Images/L039-Opening.webp",
+      "nativeOpening": "NativeOpenings/L039.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L039-Opening.webp",
+          "sha256": "30ff3272a274623a36e0a12e5920f93ac14ffbb68e1b4e8d0e7871d77d3bcec9",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L039-Preview.webp",
+          "sha256": "1f0f39b87b6fef3fd1d25cbe1b59f232fc3d050a23c9b3b1318d8517d8fdfb86",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L039-Clear.webp",
+          "sha256": "d70bfebb3249128ae467ef0a6d7b2d39785a3a681704e3d7ba4e30b73a5b3784",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L039.json",
+      "definitionSHA256": "e389c741d0760dc13db53dde1a5e05b5e6db23b448f7aca9b820c5d6c258fbec",
+      "androidSeed": 890468342,
+      "unitySeed": 2819342252,
+      "androidInputs": 19,
+      "androidSpare": 6,
+      "unitySpare": 10,
+      "repeatGestures": 8,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 40,
+      "opening": "Final362/Fresh/Images/L040-Opening.webp",
+      "nativeOpening": "NativeOpenings/L040.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L040-Opening.webp",
+          "sha256": "bf6ce940dbff322ad074ac4dfe98ccd71ab1d146ec7e220a5ba120f6b5e9a01a",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L040-Preview.webp",
+          "sha256": "c3db9b2d754d35f95882c8dfd08aa7c248b5e3b2ea287ee77a76637393ac3692",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L040-Clear.webp",
+          "sha256": "ba207856084aeaf1a6d9f4001ec0f29bb9a9f9c6227b970bcbd31238cf95e858",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L040.json",
+      "definitionSHA256": "15cbf25638b53698dc0fddc2634d315190b58a18f3d72c49b73c79ce41ac9eb4",
+      "androidSeed": 344059011,
+      "unitySeed": 2911697067,
+      "androidInputs": 18,
+      "androidSpare": 0,
+      "unitySpare": 3,
+      "repeatGestures": 11,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 41,
+      "opening": "Final362/Fresh/Images/L041-Opening.webp",
+      "nativeOpening": "NativeOpenings/L041.png",
+      "columns": 9,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L041-Opening.webp",
+          "sha256": "2d4005e8afa530c170da0618d155d0a087494c5869c465751ce8baede42cd16d",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L041-Preview.webp",
+          "sha256": "3552deacdde652dddc29f35abd53203d379679f09c850f97be5f4bafe7ea3840",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L041-Clear.webp",
+          "sha256": "9a1865f73bcca8f47bad943212dff54e674950e50915f4f2a6ebe774c3b437cc",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L041.json",
+      "definitionSHA256": "da3000b43ccbae6a819d66b463f3e62f4e16fb7a58a7125eb86ccbf08862b579",
+      "androidSeed": 1770462533,
+      "unitySeed": 2859703161,
+      "androidInputs": 7,
+      "androidSpare": 11,
+      "unitySpare": 12,
+      "repeatGestures": 4,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 42,
+      "opening": "Final362/Fresh/Images/L042-Opening.webp",
+      "nativeOpening": "NativeOpenings/L042.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L042-Opening.webp",
+          "sha256": "c6c15f5ee1668d4960a59f92bc68314c897f8a9c9cdf24c1bbbb4e168c1e17c3",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L042-Preview.webp",
+          "sha256": "e49b46bc1e5130f233d4dd512c26b4b4b82398d5b69ace80941808fe2a314e43",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L042-Clear.webp",
+          "sha256": "0216d842e2db8db01f29f79fd5d69cd08b1153e59a9e53e286ccc1ca0c9c1b92",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L042.json",
+      "definitionSHA256": "50cafc98083706bde46ceab518927e13ef18d9426fb79d6838b46c81308f34ee",
+      "androidSeed": 3748033589,
+      "unitySeed": 2787632362,
+      "androidInputs": 6,
+      "androidSpare": 10,
+      "unitySpare": 7,
+      "repeatGestures": 2,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 43,
+      "opening": "Final362/Fresh/Images/L043-Opening.webp",
+      "nativeOpening": "NativeOpenings/L043.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L043-Opening.webp",
+          "sha256": "c0d4463b3d21c031c9e272b79619096a9623e225f6e6cdadefc0dfbeb359ba83",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L043-Preview.webp",
+          "sha256": "28c14d42a79b0f03889547466beac3e342953c0c947214b0d13689912ac973ac",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L043-Clear.webp",
+          "sha256": "02cdef6cd33475180cb458303642aea0132e9640b26c5a94906cb136c9c6c74e",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L043.json",
+      "definitionSHA256": "4e3e402bdecdec05991945a179b4e1b482557c69a601bff797c2af77041cfd52",
+      "androidSeed": 1209892934,
+      "unitySeed": 1337449010,
+      "androidInputs": 11,
+      "androidSpare": 5,
+      "unitySpare": 10,
+      "repeatGestures": 5,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 44,
+      "opening": "Final362/Fresh/Images/L044-Opening.webp",
+      "nativeOpening": "NativeOpenings/L044.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L044-Opening.webp",
+          "sha256": "57f07c28c2509f48a99674baf4a7cb7ebb4aa6e9c03759f594bf0a0431d7ffc4",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L044-Preview.webp",
+          "sha256": "47772ffda63ede3a47538c07072869784455e8950913002fa20cf787475e7c2a",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L044-Clear.webp",
+          "sha256": "946b79e6ba90966a84baf274eac77006ccb1fc55be96445a6b902c075aae8ea2",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L044.json",
+      "definitionSHA256": "33558ce8e426b0b20f2bd455903abe205b26bf700642b1ceed397cb0005012e8",
+      "androidSeed": 4197139354,
+      "unitySeed": 206418316,
+      "androidInputs": 13,
+      "androidSpare": 6,
+      "unitySpare": 8,
+      "repeatGestures": 0,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 45,
+      "opening": "Final362/Fresh/Images/L045-Opening.webp",
+      "nativeOpening": "NativeOpenings/L045.png",
+      "columns": 8,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L045-Opening.webp",
+          "sha256": "3f3c35fe0019c80f51e6720330c6f2d73d10f20572a1e779d69ae6c5aa3ce97d",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L045-Preview.webp",
+          "sha256": "f8f946fe835a794e33a21e561dea762d9c38d6512ac822f43a0d45878be64755",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L045-Clear.webp",
+          "sha256": "51bcaa864e6ab3e5ea7b8c2e971073d71aac81579b315b74c4fcb18aab900702",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L045.json",
+      "definitionSHA256": "52fb072774827cf613fc67fd5267f9cef9313e84154aa0a57adca431eee3a5d9",
+      "androidSeed": 1261445353,
+      "unitySeed": 2963510885,
+      "androidInputs": 9,
+      "androidSpare": 11,
+      "unitySpare": 9,
+      "repeatGestures": 3,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 46,
+      "opening": "Final362/Fresh/Images/L046-Opening.webp",
+      "nativeOpening": "NativeOpenings/L046.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L046-Opening.webp",
+          "sha256": "79c16b628e19c453f7e91e5fdcc6b020949338160719e03780daa0d6be30856b",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L046-Preview.webp",
+          "sha256": "b39a697101328b8ab237456592f77237df28ddb6992c4da7e08ad9c2fb0a29ab",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L046-Clear.webp",
+          "sha256": "cb7598699af43defb4e01450c47864a302adf92659d19ef6e76e5c9a98a067db",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L046.json",
+      "definitionSHA256": "54c3b093dc9c59838fb9b87fbacbf07b949dd01cb7606303c0c0040e7de378b2",
+      "androidSeed": 731368614,
+      "unitySeed": 3976717555,
+      "androidInputs": 18,
+      "androidSpare": 6,
+      "unitySpare": 6,
+      "repeatGestures": 8,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 47,
+      "opening": "Final362/Fresh/Images/L047-Opening.webp",
+      "nativeOpening": "NativeOpenings/L047.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L047-Opening.webp",
+          "sha256": "d3d6aac82646184e867b7dfafe310d19ed4f5e3fee13387a1e17649c30020024",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L047-Preview.webp",
+          "sha256": "f946c3aa260c62d62ba77e09f32b358020405212606f7e1d213d98a59b76563a",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L047-Clear.webp",
+          "sha256": "01bf879dbd7d908e1b9d034ab4773f4fd628d161c8319bf64a857d52a62b76c7",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L047.json",
+      "definitionSHA256": "271d222f646d3c09ad44a24f71ef39b062153d3dcdf707012f07c45ad66f6121",
+      "androidSeed": 1031980519,
+      "unitySeed": 1568632346,
+      "androidInputs": 9,
+      "androidSpare": 15,
+      "unitySpare": 12,
+      "repeatGestures": 1,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 48,
+      "opening": "Final362/Fresh/Images/L048-Opening.webp",
+      "nativeOpening": "NativeOpenings/L048.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L048-Opening.webp",
+          "sha256": "c3a10a64ae16643029d2aaa54c75f2b2357dcca221101d5f98def370663eab28",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L048-Preview.webp",
+          "sha256": "7cb97ce36e4be6a64849074f30f52961e3d44e077f794b1498f81637f89498a8",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L048-Clear.webp",
+          "sha256": "05b93b27d5a37f3406c5ee88069c260446952b30aab081c44e874b822e93f50c",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L048.json",
+      "definitionSHA256": "b04295335604687df4b546002c2c1e058fec924a4ed61b2acaad24ef694cb67a",
+      "androidSeed": 3656586212,
+      "unitySeed": 1403678528,
+      "androidInputs": 7,
+      "androidSpare": 15,
+      "unitySpare": 10,
+      "repeatGestures": 3,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 49,
+      "opening": "Final362/Fresh/Images/L049-Opening.webp",
+      "nativeOpening": "NativeOpenings/L049.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L049-Opening.webp",
+          "sha256": "8ae854b6f691ef96fed319419daf405a76c6c22f247bad623f707478a1fac8a4",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L049-Preview.webp",
+          "sha256": "bff8b60bac870dd7c92c4a714109e8705c4bb11e4b63ac9e05a6066bf8c1e9a8",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L049-Clear.webp",
+          "sha256": "28948ae3a8e10219a7be0fcf8120e996cd439457df615a0d7a71878701fd8eec",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L049.json",
+      "definitionSHA256": "bc312d0da3eee342ce92c6c4e2b9a425f01d0aeec205856d125efa9a83879bb2",
+      "androidSeed": 4014341931,
+      "unitySeed": 1132977499,
+      "androidInputs": 12,
+      "androidSpare": 19,
+      "unitySpare": 17,
+      "repeatGestures": 1,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 50,
+      "opening": "Final362/Fresh/Images/L050-Opening.webp",
+      "nativeOpening": "NativeOpenings/L050.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Fresh/Images/L050-Opening.webp",
+          "sha256": "e56ec6dafa663754b447e2dcd943cb256aa6008a1ce7276830a1d1bdc4c39ca2",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Fresh/Images/L050-Preview.webp",
+          "sha256": "976fd9ad9dd803f1174e9b116296a24950ea15dc87a4b49b8337cf5853784657",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Fresh/Images/L050-Clear.webp",
+          "sha256": "963fba337d4f7017203921b638853c91411a0ab42fca2d503433a1870e092d56",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Fresh/Stages/L050.json",
+      "definitionSHA256": "2012315f4dbe012bff4cc8deb4ff98f8bc91af13c2b13b2bc296fd26c02c27a3",
+      "androidSeed": 3134051336,
+      "unitySeed": 1086853738,
+      "androidInputs": 12,
+      "androidSpare": 12,
+      "unitySpare": 6,
+      "repeatGestures": 5,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 51,
+      "opening": "Final362/Returning/Images/L051-Opening.webp",
+      "nativeOpening": "NativeOpenings/L051.png",
+      "columns": 9,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L051-Opening.webp",
+          "sha256": "97b0d509277824a648d0044d854f03badeae7ccd9b7ce35a5982cd9bd87bbe54",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L051-Preview.webp",
+          "sha256": "f1c270d3da167be4605a67098b1e3e22eecb472e3777fd767fdc786ab25f7fd3",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L051-Clear.webp",
+          "sha256": "a3b6e5b6bbcbc42049947b3a897e3fe7b03c0b8b7e52ea53f2c57b2d0d05dd42",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L051.json",
+      "definitionSHA256": "68154c5a5bf09548470ad807144b0f5ed75df02aec040fc5e448a3d533565826",
+      "androidSeed": 2827251290,
+      "unitySeed": 3439145703,
+      "androidInputs": 10,
+      "androidSpare": 13,
+      "unitySpare": 12,
+      "repeatGestures": 2,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 52,
+      "opening": "Final362/Returning/Images/L052-Opening.webp",
+      "nativeOpening": "NativeOpenings/L052.png",
+      "columns": 9,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L052-Opening.webp",
+          "sha256": "b78727e4ca4df3704e0b3717bd8cc14e07be61e886e7addc82ff061578995cc2",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L052-Preview.webp",
+          "sha256": "db2212571127f030d01bd78656eaa6f4b87b1bfafc3c0bf68450a7f9382f4159",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L052-Clear.webp",
+          "sha256": "126eb22478917c3ad4e0f57f082973ccc9425cd8dde2ae73d60afdd89e31818c",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L052.json",
+      "definitionSHA256": "4a7eca98c3deb8a9be07e32a52c837c00103ee10fd2d43a359d5635e2d998871",
+      "androidSeed": 796551757,
+      "unitySeed": 2280381753,
+      "androidInputs": 10,
+      "androidSpare": 30,
+      "unitySpare": 33,
+      "repeatGestures": 3,
+      "difficulty": "Gentle",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 53,
+      "opening": "Final362/Returning/Images/L053-Opening.webp",
+      "nativeOpening": "NativeOpenings/L053.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L053-Opening.webp",
+          "sha256": "0c79c28fc0dea10290299d1b15d3e7c320b4e5e1b2dccd993d5cf4633d97af03",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L053-Preview.webp",
+          "sha256": "da6afe6c5b5d265103e70429ccbfe1b831b7e78e55a6eed41b747c0607ff548f",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L053-Clear.webp",
+          "sha256": "91851c09f00b16099a36a29ba30c44fab540d32bcc9c561c27920a02928b501b",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L053.json",
+      "definitionSHA256": "c09b0910c12deeab2178630650b313a35a37f214f12e6078fb663d331aa29ea0",
+      "androidSeed": 84231686,
+      "unitySeed": 569035203,
+      "androidInputs": 12,
+      "androidSpare": 6,
+      "unitySpare": 10,
+      "repeatGestures": 5,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 54,
+      "opening": "Final362/Returning/Images/L054-Opening.webp",
+      "nativeOpening": "NativeOpenings/L054.png",
+      "columns": 8,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L054-Opening.webp",
+          "sha256": "05bbfbdc55cea2ed712c454297987764a5edc54ed7529914f338cae0db9479ae",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L054-Preview.webp",
+          "sha256": "5151f04f98e6071fbdff87e1ca2299347ac6e1fe4c174d925e6e9e356c9ba4d5",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L054-Clear.webp",
+          "sha256": "9b955bd81e1b81020c7b44d6d3a7728b7fc9e8141c334958a00954fc056cbcfd",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L054.json",
+      "definitionSHA256": "284971dc3f400ac01bcf414e45e7901b9d6edf5d553db8e311194c22367472e8",
+      "androidSeed": 2830694941,
+      "unitySeed": 2941306814,
+      "androidInputs": 8,
+      "androidSpare": 10,
+      "unitySpare": 8,
+      "repeatGestures": 3,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 55,
+      "opening": "Final362/Returning/Images/L055-Opening.webp",
+      "nativeOpening": "NativeOpenings/L055.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L055-Opening.webp",
+          "sha256": "0ff365344f2396dbd9fbbfc747ef5f1f74da9077372ae43f71b8aaf845eb6782",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L055-Preview.webp",
+          "sha256": "057088164db8bd8fb2bfc74625383b35022b92706ff1eab3177de1eb38590784",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L055-Clear.webp",
+          "sha256": "efd82eee5d89009af5a08c436050b93c14f42f78ea94ddbd401c1c2eca073105",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L055.json",
+      "definitionSHA256": "cde4c842ba46e09a4b5e7367a3f57d696ce6f6f6ef92f8d7cca158b5aed1196d",
+      "androidSeed": 2330830837,
+      "unitySeed": 2498723229,
+      "androidInputs": 10,
+      "androidSpare": 11,
+      "unitySpare": 8,
+      "repeatGestures": 2,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 56,
+      "opening": "Final362/Returning/Images/L056-Opening.webp",
+      "nativeOpening": "NativeOpenings/L056.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L056-Opening.webp",
+          "sha256": "cd1e8b385027a5487597d2872b78a22f7ffabb0c61c28e63ac4ff0551b35788e",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L056-Preview.webp",
+          "sha256": "65c2b9a7a567b3aded3a018a62d67160f38e99810fcffc230c99d74647cf8638",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L056-Clear.webp",
+          "sha256": "b4cfe54005a94e231862cb03a103e9812ebe06a59ac1067d8316be012b25de87",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L056.json",
+      "definitionSHA256": "e9b506fe5e24bb7ca5ca6f92848a3801a6fa882ee4d12a98f2a488a9b024a474",
+      "androidSeed": 2207708267,
+      "unitySeed": 3191997661,
+      "androidInputs": 25,
+      "androidSpare": 1,
+      "unitySpare": 9,
+      "repeatGestures": 4,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 57,
+      "opening": "Final362/Returning/Images/L057-Opening.webp",
+      "nativeOpening": "NativeOpenings/L057.png",
+      "columns": 8,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L057-Opening.webp",
+          "sha256": "40f69a522629348488349c8421345136a4480c78bd5a39e597ca348c675a0362",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L057-Preview.webp",
+          "sha256": "ba3b916ccad4546cbb6ef90eea8b360abc0c7ee68097a426254298fb401a0c72",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L057-Clear.webp",
+          "sha256": "dab4a7dc58eac2c383da021d4f5bba642309abfc98f7ec96470e1653b802ffad",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L057.json",
+      "definitionSHA256": "525c8800390e87fef28eaecffaaa8d4dd03ff562bbe5b8ae19e2e22e92671b7c",
+      "androidSeed": 635990628,
+      "unitySeed": 1626728637,
+      "androidInputs": 9,
+      "androidSpare": 14,
+      "unitySpare": 12,
+      "repeatGestures": 2,
+      "difficulty": "Gentle",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 58,
+      "opening": "Final362/Returning/Images/L058-Opening.webp",
+      "nativeOpening": "NativeOpenings/L058.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L058-Opening.webp",
+          "sha256": "16f089681ef35aee20bbcb242a7b20551c566f9b46024e73df6cc4ea598eb615",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L058-Preview.webp",
+          "sha256": "9d66c835a57e857430733376ec5bddc47b21ae5901e5e76a0084ccea75af4c42",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L058-Clear.webp",
+          "sha256": "5039f58cf779736d5987d9adb34339c16e8c47f00325b0a360eed66c73ed6c3d",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L058.json",
+      "definitionSHA256": "769e378c860f55118afb3bf5fc206f38fd9443080bb643e4e39a14a00895df33",
+      "androidSeed": 1452579986,
+      "unitySeed": 4243674970,
+      "androidInputs": 17,
+      "androidSpare": 3,
+      "unitySpare": 7,
+      "repeatGestures": 3,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 59,
+      "opening": "Final362/Returning/Images/L059-Opening.webp",
+      "nativeOpening": "NativeOpenings/L059.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L059-Opening.webp",
+          "sha256": "96b9cb282607ce14fd0ee41d6e1fa8c930b5b6f544157582020fecc0fa2b66a1",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L059-Preview.webp",
+          "sha256": "03fbf2ca586a613ddb7cbaa9889e969148a2ddf0bfa81e4e0eb607e249eeb5af",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L059-Clear.webp",
+          "sha256": "2fc15cc9e0a6bb5e568e2143579d27ef38b286d64dcafcca205521112bb785d2",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L059.json",
+      "definitionSHA256": "b27ca0ee60548e93d3111174e78efc6dcfcf2b036e39c2d7ff0e4659bdc261e2",
+      "androidSeed": 353520588,
+      "unitySeed": 149096195,
+      "androidInputs": 13,
+      "androidSpare": 9,
+      "unitySpare": 14,
+      "repeatGestures": 2,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 60,
+      "opening": "Final362/Returning/Images/L060-Opening.webp",
+      "nativeOpening": "NativeOpenings/L060.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L060-Opening.webp",
+          "sha256": "9a560e3e6182aa79b34607fe6a84072e935d09817846470b5518e19da3f7fcb7",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L060-Preview.webp",
+          "sha256": "27bae4ec432a1921e1d9f5cff93aedaadff51618388c99cace89770fcc3d3e6e",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L060-Clear.webp",
+          "sha256": "9a2feda4e69a0c4478a31752829b5035db9169bffe7fcd15589e0fedb7c7ea80",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L060.json",
+      "definitionSHA256": "92782f1067cb9a416685289c5b1f77e8785534808e542f52bce752c12572f522",
+      "androidSeed": 813456223,
+      "unitySeed": 3354566933,
+      "androidInputs": 11,
+      "androidSpare": 12,
+      "unitySpare": 4,
+      "repeatGestures": 1,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 61,
+      "opening": "Final362/Returning/Images/L061-Opening.webp",
+      "nativeOpening": "NativeOpenings/L061.png",
+      "columns": 9,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L061-Opening.webp",
+          "sha256": "f9028016fffbceae2315700b0c002deef0a72a3ba684a736d86bc971ff81fa63",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L061-Preview.webp",
+          "sha256": "f49ae4e290bfc8687095aef18ef74d20c87f50f247eb0f029329baf6fb0a0b55",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L061-Clear.webp",
+          "sha256": "bc56b5a10e27e8ab5164def43ba51f69f25ae1d0af8378103524825418ac323c",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L061.json",
+      "definitionSHA256": "879804e71e298820e8cf2256f680da21e82658db2fd744e976641062bb639b69",
+      "androidSeed": 1906604607,
+      "unitySeed": 454107613,
+      "androidInputs": 9,
+      "androidSpare": 15,
+      "unitySpare": 12,
+      "repeatGestures": 0,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 62,
+      "opening": "Final362/Returning/Images/L062-Opening.webp",
+      "nativeOpening": "NativeOpenings/L062.png",
+      "columns": 8,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L062-Opening.webp",
+          "sha256": "b2b1c7393f76cbb8d09586c874c50334be58c847ec00cfbab33edb6da15d4819",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L062-Preview.webp",
+          "sha256": "2e232476baf9239769fe6e6125387d7961897e64b61586c22ec0f327a127ec07",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L062-Clear.webp",
+          "sha256": "3003cb1fdc614b0c045464fb0de5841ba22996274980f14c0a7f6b7ef8f26f4e",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L062.json",
+      "definitionSHA256": "761f584d769a12001bf539f069c3ea65cf54ff878534ba098aca8ab91ae69a94",
+      "androidSeed": 4146403765,
+      "unitySeed": 2072777088,
+      "androidInputs": 12,
+      "androidSpare": 6,
+      "unitySpare": 6,
+      "repeatGestures": 0,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 63,
+      "opening": "Final362/Returning/Images/L063-Opening.webp",
+      "nativeOpening": "NativeOpenings/L063.png",
+      "columns": 9,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L063-Opening.webp",
+          "sha256": "6a0d7b901082cc01d0ec2d19cecf944282b627b153acc551fbe3dc5ae062f1e2",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L063-Preview.webp",
+          "sha256": "edc0e94a99976de3e72d2d3e46868e3ab52adc1341f324ef1ddc698a476c2e7a",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L063-Clear.webp",
+          "sha256": "1d552ac20d640bb22757943991ca717afd3863f9197e1577bccfb7c4f4fa0a8c",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L063.json",
+      "definitionSHA256": "3c3de5b684c8a5c8f495aa003286ca307948380b6f4792dd389df0023056504a",
+      "androidSeed": 287812791,
+      "unitySeed": 3228434564,
+      "androidInputs": 20,
+      "androidSpare": 1,
+      "unitySpare": 8,
+      "repeatGestures": 2,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 64,
+      "opening": "Final362/Returning/Images/L064-Opening.webp",
+      "nativeOpening": "NativeOpenings/L064.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L064-Opening.webp",
+          "sha256": "e314567a60683c9b9fcf8475fd833f6f314fe1f9ce3f03966ea6da92ee55f1a7",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L064-Preview.webp",
+          "sha256": "8c60f5753ce7bfbcc7ad1bae9873c985f166ebc9a3e73a90ab6b45177d2c7d7b",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L064-Clear.webp",
+          "sha256": "5aec1385ecc3abdb6c6f5f355897e650678bf1d630f00ac21e1c588ac3da1e20",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L064.json",
+      "definitionSHA256": "849273b5a4e887493bc49662e96d803fa094dba0c7b3108996f2353052e5353e",
+      "androidSeed": 3196906208,
+      "unitySeed": 3558037545,
+      "androidInputs": 7,
+      "androidSpare": 11,
+      "unitySpare": 6,
+      "repeatGestures": 2,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 65,
+      "opening": "Final362/Returning/Images/L065-Opening.webp",
+      "nativeOpening": "NativeOpenings/L065.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L065-Opening.webp",
+          "sha256": "df5bb8e8d576a441e2909e913e95d697482fb3f0232ca64db9aeb91ae40b9d9d",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L065-Preview.webp",
+          "sha256": "445daf054f12dd18b7621280b82c60c6c36ba2a4da2208dc778a6e181ec8d9b0",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L065-Clear.webp",
+          "sha256": "aba1f6c86f2b651fb35fe0ffbd067dc17dbf0cf3877d9443363956be2c0ef23a",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L065.json",
+      "definitionSHA256": "236d156a557f5899ac7eff6d345cdaaecf7bc466071ab142979d0873d1c45df1",
+      "androidSeed": 1400181899,
+      "unitySeed": 2121569597,
+      "androidInputs": 14,
+      "androidSpare": 9,
+      "unitySpare": 16,
+      "repeatGestures": 2,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 66,
+      "opening": "Final362/Returning/Images/L066-Opening.webp",
+      "nativeOpening": "NativeOpenings/L066.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L066-Opening.webp",
+          "sha256": "1c195fb71be4d52149ce83eeea3955d3c6a6d3e58596f13e141a7485e4f9b27d",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L066-Preview.webp",
+          "sha256": "dbe0dbf728ef365739094251aceccbaad2e91937415faadcc0803f2f5b661dd0",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L066-Clear.webp",
+          "sha256": "199e6a87d496693a3b445de96479e6c96644b047beb1acaddc4bc8cc6f8a1a11",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L066.json",
+      "definitionSHA256": "7dcfa3d4d984a76c7647c459d216a5d9352befb334f30f9189ec8e9a34f54331",
+      "androidSeed": 2349596260,
+      "unitySeed": 4041330949,
+      "androidInputs": 11,
+      "androidSpare": 9,
+      "unitySpare": 0,
+      "repeatGestures": 1,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 67,
+      "opening": "Final362/Returning/Images/L067-Opening.webp",
+      "nativeOpening": "NativeOpenings/L067.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L067-Opening.webp",
+          "sha256": "8f833c82f18fc0094cf9ae62bffb6df1c62a8f7f32e5906db8d5fa8d6a5c3892",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L067-Preview.webp",
+          "sha256": "46e05196f167fc80cf8cc047a17da51cfbf06575cfc8f75eadd3a981ab787715",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L067-Clear.webp",
+          "sha256": "bd06e4901c3b637dcc11056bb5d802933055bffd87bf0bfb0fc1dc493e8d72a9",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L067.json",
+      "definitionSHA256": "15ed4fa0d29369d01be2ef8788638f803706dc225f626827beb14d4158d675d4",
+      "androidSeed": 3653925881,
+      "unitySeed": 3830333768,
+      "androidInputs": 12,
+      "androidSpare": 12,
+      "unitySpare": 11,
+      "repeatGestures": 3,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 68,
+      "opening": "Final362/Returning/Images/L068-Opening.webp",
+      "nativeOpening": "NativeOpenings/L068.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L068-Opening.webp",
+          "sha256": "da35a7a6f9e65149465c2fcf388f3a316f8e36b8b3e44f549b43aacf1c4675df",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L068-Preview.webp",
+          "sha256": "5b990c065e60000edc45afc128fb3f3e99261eecac7932f98f0c9ff8b931d3e4",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L068-Clear.webp",
+          "sha256": "64fb5ed1f08db2c74900f33fdc53dcca54a4ff4daa82cc2de39dbdcdf0d074e9",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L068.json",
+      "definitionSHA256": "fdd04d252c80b38cbba81fc2c543e656db299e70499e710bbaf56a18120fc667",
+      "androidSeed": 2703397284,
+      "unitySeed": 767252918,
+      "androidInputs": 13,
+      "androidSpare": 6,
+      "unitySpare": 6,
+      "repeatGestures": 1,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 69,
+      "opening": "Final362/Returning/Images/L069-Opening.webp",
+      "nativeOpening": "NativeOpenings/L069.png",
+      "columns": 9,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L069-Opening.webp",
+          "sha256": "b200a71f2bb74de61e18a384ad2b246fede9a4a08fdb4d62466621a02db4c77e",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L069-Preview.webp",
+          "sha256": "e8668f033c1a354aff581955fedb5b606a6cf3f8ce6d0f9a0ae488728fc7c836",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L069-Clear.webp",
+          "sha256": "14ffa038dad9657f638b08a9bb7077a791d5144655455606cbb765e99169ae01",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L069.json",
+      "definitionSHA256": "abc4da82ca977545ea6550aa605903c007d0cae13dea7b014f6edfeb7a68f142",
+      "androidSeed": 1798567541,
+      "unitySeed": 2102479580,
+      "androidInputs": 17,
+      "androidSpare": 12,
+      "unitySpare": 14,
+      "repeatGestures": 4,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 70,
+      "opening": "Final362/Returning/Images/L070-Opening.webp",
+      "nativeOpening": "NativeOpenings/L070.png",
+      "columns": 8,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L070-Opening.webp",
+          "sha256": "f87fd554a70965f217146786e4189fe501d696b07d697fb3647f137b64fd5386",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L070-Preview.webp",
+          "sha256": "fe7a8012014356b850e63d39d92294bfec7037230e3d6dbe725f57a17ac97176",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L070-Clear.webp",
+          "sha256": "3e2bcc1dfa1e739ff68b2176fd440f6f858eee8c059e5e550fcf941f3878e0fc",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L070.json",
+      "definitionSHA256": "b6916801413ec8ef96f97e4f4fec623c51ee786a7def53157375e85bc539df8a",
+      "androidSeed": 2838796590,
+      "unitySeed": 1716935014,
+      "androidInputs": 18,
+      "androidSpare": 17,
+      "unitySpare": 23,
+      "repeatGestures": 4,
+      "difficulty": "Gentle",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 71,
+      "opening": "Final362/Returning/Images/L071-Opening.webp",
+      "nativeOpening": "NativeOpenings/L071.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L071-Opening.webp",
+          "sha256": "e50356735e1db80c15c2d8bf42f87f37a44d90b701a8d9d34c2a88662e816889",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L071-Preview.webp",
+          "sha256": "68b9931a19d712fb9a3d28f5646990c0ee1b2313bc78686e2370c2fa4da6a3ac",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L071-Clear.webp",
+          "sha256": "89ec95b0f68668d12855226faf1bee3f0a785d6fd603a02c09e4b5a9af80750a",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L071.json",
+      "definitionSHA256": "29c2360f47c9436f04da11795dd1b832da2a775cbc6345f3a930164132855c11",
+      "androidSeed": 3009766784,
+      "unitySeed": 597795675,
+      "androidInputs": 4,
+      "androidSpare": 16,
+      "unitySpare": 15,
+      "repeatGestures": 0,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 72,
+      "opening": "Final362/Returning/Images/L072-Opening.webp",
+      "nativeOpening": "NativeOpenings/L072.png",
+      "columns": 9,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L072-Opening.webp",
+          "sha256": "56e5c27e63f1e17d35285025a818fd20b84963387e8747b1f2bb993ed5ae1214",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L072-Preview.webp",
+          "sha256": "98d94682f06a204e8120cde5cdc57961ceb0a9c879b54c95b66331b414fc1ee2",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L072-Clear.webp",
+          "sha256": "0a42bbd3720793f6a286b4e166a79efb6b179ce6cdd98800b2925a45c05139e7",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L072.json",
+      "definitionSHA256": "394c9750e842d4bb4ba34c20fc89276f9fd8ce1f81dfa331e2001bccdf2088cf",
+      "androidSeed": 2514520717,
+      "unitySeed": 1704703984,
+      "androidInputs": 9,
+      "androidSpare": 14,
+      "unitySpare": 17,
+      "repeatGestures": 1,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 73,
+      "opening": "Final362/Returning/Images/L073-Opening.webp",
+      "nativeOpening": "NativeOpenings/L073.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L073-Opening.webp",
+          "sha256": "9fc6424bd648a0f7515baf874f5203b50ce6f3a35fa6c4d1f6aee0d63b5dfce3",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L073-Preview.webp",
+          "sha256": "e31c1456de78d731fdb9b42dd9f9460234d9e2b6dc995bd05d2329101e643d66",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L073-Clear.webp",
+          "sha256": "350d563529c805e21bffad9d912c458f415b82f148d99e7dfa26dade329e2e04",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L073.json",
+      "definitionSHA256": "757169435915b4c2207ab775af7584251b57b4f8afaef8fec99a522ef35ecd5f",
+      "androidSeed": 3908670259,
+      "unitySeed": 1938573964,
+      "androidInputs": 9,
+      "androidSpare": 9,
+      "unitySpare": 10,
+      "repeatGestures": 0,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 74,
+      "opening": "Final362/Returning/Images/L074-Opening.webp",
+      "nativeOpening": "NativeOpenings/L074.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L074-Opening.webp",
+          "sha256": "3cf3d7b3910dc5745cda1438150e869c1fcce1b03bd6ab724565013dd0c60e77",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L074-Preview.webp",
+          "sha256": "3a7fc4a3ea004422bedb5a523962559f6dfadc8d61a4ccdc109a092aa10396e8",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L074-Clear.webp",
+          "sha256": "be71e66fd2b53a199c567e7cab0c10aa426d0322d2c1ae26e67276156b9768f3",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L074.json",
+      "definitionSHA256": "fa67924310f689b61a2054191e36fd4e47a7a3afe1e3ad0b49c39c1e65f23e5e",
+      "androidSeed": 3413781445,
+      "unitySeed": 620045737,
+      "androidInputs": 11,
+      "androidSpare": 11,
+      "unitySpare": 8,
+      "repeatGestures": 4,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 75,
+      "opening": "Final362/Returning/Images/L075-Opening.webp",
+      "nativeOpening": "NativeOpenings/L075.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L075-Opening.webp",
+          "sha256": "4905cd0b1d94010cf5fe74890d5cc6e9c5dd48eef9e72242685d8209727951c3",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L075-Preview.webp",
+          "sha256": "22b13a18a95c45203363431c0ff29004ddc4b1521a8f6501e05e15912be3d23c",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L075-Clear.webp",
+          "sha256": "6796a030f495c6a720e3f2ae648bf4dedb7459d1376c44f3050202b3b13159c9",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L075.json",
+      "definitionSHA256": "5e2dc24f926aacc615bc786404b681c1cbe5db0dbf52136d33b7b649366ef255",
+      "androidSeed": 705184714,
+      "unitySeed": 3545714975,
+      "androidInputs": 20,
+      "androidSpare": 3,
+      "unitySpare": 11,
+      "repeatGestures": 11,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 76,
+      "opening": "Final362/Returning/Images/L076-Opening.webp",
+      "nativeOpening": "NativeOpenings/L076.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L076-Opening.webp",
+          "sha256": "b84c5189b068652ed482a08e4c58191e8756f9f59573c8d2c7c808929c612a88",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L076-Preview.webp",
+          "sha256": "298d08871a4fa7c6febe596bd295a8dedd0810f659d68a854b5c3a8a4c12d30e",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L076-Clear.webp",
+          "sha256": "b7d8a931e30a7192b6ee0f4d360da6dd67a174394e1b70b695ff42526f5d72e0",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L076.json",
+      "definitionSHA256": "fe171a4eac43e3e4596c64d09743eb80508a8cc487197bf44bc41aeddc74f11b",
+      "androidSeed": 1833633404,
+      "unitySeed": 1523752329,
+      "androidInputs": 16,
+      "androidSpare": 7,
+      "unitySpare": 12,
+      "repeatGestures": 7,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 77,
+      "opening": "Final362/Returning/Images/L077-Opening.webp",
+      "nativeOpening": "NativeOpenings/L077.png",
+      "columns": 8,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L077-Opening.webp",
+          "sha256": "f4282befff4b1911ffc5584a6a1b6aa8b3ca5790c262aa0be6225e2a7d35d362",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L077-Preview.webp",
+          "sha256": "62fdb1739512854d65c6ff03ae0f4fe5e852aa03b30d1243061cbd6183200732",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L077-Clear.webp",
+          "sha256": "d3f44e600fcae37ce8bc9820774e9d42a856b9a697df1e11d9e8c07f52769c4d",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L077.json",
+      "definitionSHA256": "f94c9c1747619800f26d59d699e5817989caf193acc10268c89a64d3897af47f",
+      "androidSeed": 1806542687,
+      "unitySeed": 1033224506,
+      "androidInputs": 17,
+      "androidSpare": 7,
+      "unitySpare": 7,
+      "repeatGestures": 8,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 78,
+      "opening": "Final362/Returning/Images/L078-Opening.webp",
+      "nativeOpening": "NativeOpenings/L078.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L078-Opening.webp",
+          "sha256": "3c0494b78fa23c66d88b1c8bb2420ed636ab827c55a46a17eab0ab4f959691c0",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L078-Preview.webp",
+          "sha256": "d3c7f602cc05d0d3ebf9cba51e718e071d249b12b2d470f740f6570af0d02bac",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L078-Clear.webp",
+          "sha256": "6c444693bfcab328ecba1d47e3da24c1913903c998f106feae47ee7ea8595bf5",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L078.json",
+      "definitionSHA256": "7663f27bbd3741e7adfd9e68bc12d69ca56c4ef6870fcb97415ef34a64a137de",
+      "androidSeed": 3694186241,
+      "unitySeed": 3069232181,
+      "androidInputs": 13,
+      "androidSpare": 4,
+      "unitySpare": 6,
+      "repeatGestures": 3,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 79,
+      "opening": "Final362/Returning/Images/L079-Opening.webp",
+      "nativeOpening": "NativeOpenings/L079.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L079-Opening.webp",
+          "sha256": "e723e8840964bb71d4c228aa8d502a4bba922f6f1d0f744096492409bbc66139",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L079-Preview.webp",
+          "sha256": "3fa146a84aa63e63638280930f0458086836da15b3ba4b6ff116971ad77805cc",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L079-Clear.webp",
+          "sha256": "433937aa8600862250bba9ecd836550aa1e61342f289ebc3e87248f4105efdb6",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L079.json",
+      "definitionSHA256": "f335345ea631ac47e775181e871f203c3ede85ff148dae565dad8de386a6c8bf",
+      "androidSeed": 995785546,
+      "unitySeed": 955222092,
+      "androidInputs": 25,
+      "androidSpare": 7,
+      "unitySpare": 7,
+      "repeatGestures": 3,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 80,
+      "opening": "Final362/Returning/Images/L080-Opening.webp",
+      "nativeOpening": "NativeOpenings/L080.png",
+      "columns": 8,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L080-Opening.webp",
+          "sha256": "cc123f08e592c5889a0c7a63f81d2e2b215c8d74bed9db80e902d6ec4021cb14",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L080-Preview.webp",
+          "sha256": "bf1fe6b76e92138b255b6f69c4473493049094f2b1c7b2652fcd895b145f4563",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L080-Clear.webp",
+          "sha256": "b03feecb61966422ff99101f88cb251cc503395e85949657dc0953a75ae7b211",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L080.json",
+      "definitionSHA256": "a829847877103c271ec286392a12e40544c1556bb0040db44a2fd010b24df53f",
+      "androidSeed": 2703345120,
+      "unitySeed": 2494997539,
+      "androidInputs": 10,
+      "androidSpare": 13,
+      "unitySpare": 12,
+      "repeatGestures": 6,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 81,
+      "opening": "Final362/Returning/Images/L081-Opening.webp",
+      "nativeOpening": "NativeOpenings/L081.png",
+      "columns": 9,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Returning/Images/L081-Opening.webp",
+          "sha256": "dbdf7b53a68be6dcfd9de34d6b3b9bf3056da538618b49193cd56b31de915be4",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Returning/Images/L081-Preview.webp",
+          "sha256": "c95f69afc15300696bfdea93a87d6b1d874b2de258e46b71313cbcab4fe31be7",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Returning/Images/L081-Clear.webp",
+          "sha256": "9fe4f689c4212359423cd59d95eaeca5cc2fd5a0917be58d2fd3f84567e7a8f9",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Returning/Stages/L081.json",
+      "definitionSHA256": "6d0b90c2846e2429446280cf2c63e3a77d7239dde8d57af7629a7ef368fd3298",
+      "androidSeed": 3409314072,
+      "unitySeed": 2503682791,
+      "androidInputs": 8,
+      "androidSpare": 12,
+      "unitySpare": 10,
+      "repeatGestures": 4,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 82,
+      "opening": "Final362/Late/Images/L082-Opening.webp",
+      "nativeOpening": "NativeOpenings/L082.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L082-Opening.webp",
+          "sha256": "70f2b5409411c4712786a3d93bbedc5d758cef8708ff19cd1fd72149f2d01b69",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L082-Preview.webp",
+          "sha256": "e0506a43362520b4168a93c3b8893bb417979fe7517e1c5daa94b6c4345d689c",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L082-Clear.webp",
+          "sha256": "45fc05c40d2f16c70e0b3469c46aa638eca4f5e697443110be8625991d44528f",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L082.json",
+      "definitionSHA256": "0616e09768d82f21e7ef7934e1dfaf550df37be8b7c0273b9a0e7310c3976a00",
+      "androidSeed": 1786120643,
+      "unitySeed": 1834577820,
+      "androidInputs": 11,
+      "androidSpare": 9,
+      "unitySpare": 10,
+      "repeatGestures": 0,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 83,
+      "opening": "Final362/Late/Images/L083-Opening.webp",
+      "nativeOpening": "NativeOpenings/L083.png",
+      "columns": 8,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L083-Opening.webp",
+          "sha256": "a9ed4f25605efa977890ec64573dc278ec4796e3ade0636e4a6d8beddb80b0d9",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L083-Preview.webp",
+          "sha256": "409b02601c050a884b42aa7b03ff68d874260914131eee0221e9a48f0feb66b3",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L083-Clear.webp",
+          "sha256": "adffd38f98887fbbe6c2a6403bf74565d0b25075927bb06885ea6e1acd72829c",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L083.json",
+      "definitionSHA256": "53a88cc6974debd0eb0711f5f854cb2a7ac90dfaa4194a6e96ac47ad0db1a2a3",
+      "androidSeed": 1257045312,
+      "unitySeed": 105238661,
+      "androidInputs": 11,
+      "androidSpare": 6,
+      "unitySpare": 5,
+      "repeatGestures": 2,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 84,
+      "opening": "Final362/Late/Images/L084-Opening.webp",
+      "nativeOpening": "NativeOpenings/L084.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L084-Opening.webp",
+          "sha256": "a53bbeff34f0322eef1648007957acc5b31ee78809f8cd23058676b3d0ec871e",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L084-Preview.webp",
+          "sha256": "7df40670c2fee6b009cdf021c08d141d320b2c5b045cb2666f7a5d14a2721c81",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L084-Clear.webp",
+          "sha256": "542ddca014bd3c08a8840f08f901148e9908fe263d7d6339bf3b4019ad7b1fe1",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L084.json",
+      "definitionSHA256": "fe1dd0e84f5ceeef2f3aeabbe4cbb1ef27567164b244ede375d45c5390048a56",
+      "androidSeed": 3711520487,
+      "unitySeed": 2816039269,
+      "androidInputs": 8,
+      "androidSpare": 10,
+      "unitySpare": 6,
+      "repeatGestures": 2,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 85,
+      "opening": "Final362/Late/Images/L085-Opening.webp",
+      "nativeOpening": "NativeOpenings/L085.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L085-Opening.webp",
+          "sha256": "6fd21d34b042cc752ee1f67662835f2ace6ac381b529b8c7397a93c798e8d82b",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L085-Preview.webp",
+          "sha256": "a45c251174383a406b85b719ad62e3386e28232cb8cc7db64db82fbd88337358",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L085-Clear.webp",
+          "sha256": "18674a9bb6ca65c4682b6514ce5df379672ed75d6959855c9e459840fdde8271",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L085.json",
+      "definitionSHA256": "bdece1f56137cf4e05385757649cb58bddb1b4cfbebc0e21944066b76a38527e",
+      "androidSeed": 3570334647,
+      "unitySeed": 3106312576,
+      "androidInputs": 15,
+      "androidSpare": 6,
+      "unitySpare": 8,
+      "repeatGestures": 6,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 86,
+      "opening": "Final362/Late/Images/L086-Opening.webp",
+      "nativeOpening": "NativeOpenings/L086.png",
+      "columns": 8,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L086-Opening.webp",
+          "sha256": "ee18c447c3225d081ba0aaff96664b79be77db99e09f366fb5f32eddd326fd34",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L086-Preview.webp",
+          "sha256": "0b32a7b5907570d8b093688be4ec07a41cc2ee2739de626d69d43dcb0732fad1",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L086-Clear.webp",
+          "sha256": "1a057f541e8d039d91dcd44443eb9430f3bbb60f386c08e650d79a675757f2ec",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L086.json",
+      "definitionSHA256": "6f70911ef88b7eaf3ac346bd38d2c277860f54bd5c7d61aa3a067a00d39ebb45",
+      "androidSeed": 1499062974,
+      "unitySeed": 716111652,
+      "androidInputs": 18,
+      "androidSpare": 4,
+      "unitySpare": 12,
+      "repeatGestures": 3,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 87,
+      "opening": "Final362/Late/Images/L087-Opening.webp",
+      "nativeOpening": "NativeOpenings/L087.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L087-Opening.webp",
+          "sha256": "0602b3bd459e311fed7ddaad3ce0d99b6acb0b4f8d327e25df8819ef6844adee",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L087-Preview.webp",
+          "sha256": "7793d27e1302705d6c827a43a65230335328f07ac818deeb7550234cd8966118",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L087-Clear.webp",
+          "sha256": "f090a4502152c6de2d652e8a294b97464b7ce32e2d42a89109272ce8028d85c5",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L087.json",
+      "definitionSHA256": "5c4896e072c23d9bbec0a0a15c4aaa2a2134c5309586836badb0d1ee547a7c90",
+      "androidSeed": 3032761726,
+      "unitySeed": 537615421,
+      "androidInputs": 11,
+      "androidSpare": 14,
+      "unitySpare": 14,
+      "repeatGestures": 0,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 88,
+      "opening": "Final362/Late/Images/L088-Opening.webp",
+      "nativeOpening": "NativeOpenings/L088.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L088-Opening.webp",
+          "sha256": "0350ffb83f79bb53eb97830af9e0497062eac1c606f9879683d0d9a9838994f3",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L088-Preview.webp",
+          "sha256": "c3df61dd886ec7808f3f4485ef778e2224ef57f3f84f2b4b366f6fdbb6c544db",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L088-Clear.webp",
+          "sha256": "b541154eb61c0270c75465d0b0c7d8fe889561da526f94589dda3e418f439232",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L088.json",
+      "definitionSHA256": "b6de6c25b12eb99e84bfda375d1b6a44bc91a09cab74cf6ffbc31daa72d31073",
+      "androidSeed": 1646662097,
+      "unitySeed": 1304468505,
+      "androidInputs": 13,
+      "androidSpare": 4,
+      "unitySpare": 5,
+      "repeatGestures": 0,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 89,
+      "opening": "Final362/Late/Images/L089-Opening.webp",
+      "nativeOpening": "NativeOpenings/L089.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L089-Opening.webp",
+          "sha256": "196e68e56deb0243f0ef26ff098e06a0b215254a94925a66509df8491a71dd9b",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L089-Preview.webp",
+          "sha256": "52241974160cb6877a154f0d6bc288c590f1cd3566e3ccfc62d8574b0f544392",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L089-Clear.webp",
+          "sha256": "fa8474decb15c29ea9c4425661eb6d4d069019c6257e7f2e370eedd843c9ee47",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L089.json",
+      "definitionSHA256": "d8c98b641937d4de2f8ec0c96fae442f2987a15ef526eae8dfb492c6c458b5fe",
+      "androidSeed": 1278831633,
+      "unitySeed": 2704995665,
+      "androidInputs": 7,
+      "androidSpare": 10,
+      "unitySpare": 9,
+      "repeatGestures": 1,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 90,
+      "opening": "Final362/Late/Images/L090-Opening.webp",
+      "nativeOpening": "NativeOpenings/L090.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L090-Opening.webp",
+          "sha256": "f93a36cd03be87ffae310657bf5f6e113c0dbb9c153f1de41bdef4049caf2af5",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L090-Preview.webp",
+          "sha256": "2f909c5730c43601c802729cd786e9362e64f1daac59e68fc7f4fc1ab005b803",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L090-Clear.webp",
+          "sha256": "6cc7ff73908b5c817c9045c0c754742543b6b4ebe2467ae8799293d6f4b3d318",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L090.json",
+      "definitionSHA256": "a0d438781d0f878c6e8bb30d080f4a785c87583c2895c66044b077269d514534",
+      "androidSeed": 3915240048,
+      "unitySeed": 2796890409,
+      "androidInputs": 15,
+      "androidSpare": 6,
+      "unitySpare": 10,
+      "repeatGestures": 5,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 91,
+      "opening": "Final362/Late/Images/L091-Opening.webp",
+      "nativeOpening": "NativeOpenings/L091.png",
+      "columns": 8,
+      "rows": 9,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L091-Opening.webp",
+          "sha256": "dd009b240beb6887d80eb70684dd91445804d239d906b45b47e442268a9895b4",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L091-Preview.webp",
+          "sha256": "2cf6d641e619a63520151908a342add06cbe450a411e120ad6e514183fd78ddf",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L091-Clear.webp",
+          "sha256": "84cab4851ffc4c90bb4707d28e9bd4274fcecdaa1de64f1c9620e3f38f1c4461",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L091.json",
+      "definitionSHA256": "c5836a061f0997119d8fd966231e17841529e6db0bbe0df0649c87c18f1c9baa",
+      "androidSeed": 1138715742,
+      "unitySeed": 3099650557,
+      "androidInputs": 6,
+      "androidSpare": 14,
+      "unitySpare": 16,
+      "repeatGestures": 2,
+      "difficulty": "Gentle",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 92,
+      "opening": "Final362/Late/Images/L092-Opening.webp",
+      "nativeOpening": "NativeOpenings/L092.png",
+      "columns": 9,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L092-Opening.webp",
+          "sha256": "785498bb5826da7dbe77ff2742ab3501455c51be42a776d59e623f936117c7fa",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L092-Preview.webp",
+          "sha256": "35d7ff3a8352955bb187049d43a8ce0a063aee6c9644b3d18749d4e427dafa4a",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L092-Clear.webp",
+          "sha256": "6953227ce0411d3dab245f4ee7be1d6d49f0ca464972c52b9d7eb4fafd9089e5",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L092.json",
+      "definitionSHA256": "a1fc7844bb2b7e3f6d68e34d8a3f751f79aa9a853b7f3e7d02f3975bc68b4530",
+      "androidSeed": 1224168549,
+      "unitySeed": 2619521845,
+      "androidInputs": 12,
+      "androidSpare": 11,
+      "unitySpare": 6,
+      "repeatGestures": 2,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 93,
+      "opening": "Final362/Late/Images/L093-Opening.webp",
+      "nativeOpening": "NativeOpenings/L093.png",
+      "columns": 8,
+      "rows": 10,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L093-Opening.webp",
+          "sha256": "2887260f009244902412ed8f01156cddf456882bce910fb35759eaf97f8bf3cb",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L093-Preview.webp",
+          "sha256": "0224b3123504e46ac1b587a5e2847e3d5d38e9c9fcd62b29806dab710940178f",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L093-Clear.webp",
+          "sha256": "bcffd7e3544699442dce12044f651239d239eb1feac4043aaae324528c62d40f",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L093.json",
+      "definitionSHA256": "ea3043201585ffca5429e0916a45f8469355bd95bac12f118f88a1c075bc3c09",
+      "androidSeed": 366164885,
+      "unitySeed": 3146276682,
+      "androidInputs": 21,
+      "androidSpare": 0,
+      "unitySpare": 2,
+      "repeatGestures": 5,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 94,
+      "opening": "Final362/Late/Images/L094-Opening.webp",
+      "nativeOpening": "NativeOpenings/L094.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L094-Opening.webp",
+          "sha256": "2882ca1a61620245196f365f36ace94e4ba3d1569b2e45e0478837a24ad5aa41",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L094-Preview.webp",
+          "sha256": "e0ff1fba36bf18bb0bb71d52ab68960c61789421ff4896f6f0689764710aa72a",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L094-Clear.webp",
+          "sha256": "24ece70a647a76adc25de572d4a388ea3bd471c313fc5916fb512c4c8213d8aa",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L094.json",
+      "definitionSHA256": "83213d1c4013a87469033662b99da68e94b246f221b788026d3217b991924302",
+      "androidSeed": 3516999639,
+      "unitySeed": 932766605,
+      "androidInputs": 17,
+      "androidSpare": 9,
+      "unitySpare": 7,
+      "repeatGestures": 3,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 95,
+      "opening": "Final362/Late/Images/L095-Opening.webp",
+      "nativeOpening": "NativeOpenings/L095.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L095-Opening.webp",
+          "sha256": "526ccf2140aa00d1bb3c07967ec970cd0fde971b7d1c2796bc1d518f2b519779",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L095-Preview.webp",
+          "sha256": "b52390f07dccbf3e74817530488cea0f5d7bd532a85c28307ce94bdcc9bdd12d",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L095-Clear.webp",
+          "sha256": "001c3a14715328a0b42d10f7eef37ca8b4c26469c581233357ee7a4ce1efea71",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L095.json",
+      "definitionSHA256": "bb9213faa0ea9ddce2ff2f38a50fd8548d0664a2e69cb0468cb07a371b78bd22",
+      "androidSeed": 3853468655,
+      "unitySeed": 3979700523,
+      "androidInputs": 14,
+      "androidSpare": 11,
+      "unitySpare": 11,
+      "repeatGestures": 2,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 96,
+      "opening": "Final362/Late/Images/L096-Opening.webp",
+      "nativeOpening": "NativeOpenings/L096.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L096-Opening.webp",
+          "sha256": "f8b7bbc149c8a8577a2b74186e13d2f99158495a530fda4616e99b4b5616c6db",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L096-Preview.webp",
+          "sha256": "7dfe75fedd64a024cf8e8ce5844fec00b2836dd893b6c415327e24b89dbb0209",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L096-Clear.webp",
+          "sha256": "511f2c128064559a890618190bb61f361363a6a0442144d9b7647bb511319cb5",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L096.json",
+      "definitionSHA256": "fe02809f12450e811cb885959ed31f62ce8f9e8d35e3460ef97589c849226e5b",
+      "androidSeed": 3428307383,
+      "unitySeed": 1555670629,
+      "androidInputs": 18,
+      "androidSpare": 11,
+      "unitySpare": 5,
+      "repeatGestures": 6,
+      "difficulty": "Hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 97,
+      "opening": "Final362/Late/Images/L097-Opening.webp",
+      "nativeOpening": "NativeOpenings/L097.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L097-Opening.webp",
+          "sha256": "de8aa0a83380a572d4c15b71bcfb80ac6fa4a2df0ce5f8d0d691875172d9e741",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L097-Preview.webp",
+          "sha256": "07eaf808538ddd0ca177b1c5cb0d8cdca0b36516a4f731f6ba57daded2871cab",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L097-Clear.webp",
+          "sha256": "a66038a7ddde983a6c1b2afb1cb50c6ade53a983db5eca24b9d97988a144969f",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L097.json",
+      "definitionSHA256": "8e31170b8ac4f6e38df51ccf7934e023ecf411bf01c81c4c51daacaa6f5a5fcd",
+      "androidSeed": 1565566823,
+      "unitySeed": 1935269589,
+      "androidInputs": 11,
+      "androidSpare": 12,
+      "unitySpare": 8,
+      "repeatGestures": 5,
+      "difficulty": "Moderate",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 98,
+      "opening": "Final362/Late/Images/L098-Opening.webp",
+      "nativeOpening": "NativeOpenings/L098.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L098-Opening.webp",
+          "sha256": "e1d6abfd25de9053f13d1b8c0cf056ed646cd4131bad262ef9a727aa6cfd159c",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L098-Preview.webp",
+          "sha256": "ffb292ebf51c9e6ec64b887c47cdb9c01cf279b659acac56ae8fe2214dc8650f",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L098-Clear.webp",
+          "sha256": "1e2b1f2771dfce0cef4b3b09ba032e0e164a076f93d91a42cc14051d703ececf",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L098.json",
+      "definitionSHA256": "33c8613a6a8d1c4cb6a319be635b9eed2aca73130ae269366c0885e567fd2a4e",
+      "androidSeed": 2217228053,
+      "unitySeed": 967052729,
+      "androidInputs": 23,
+      "androidSpare": 0,
+      "unitySpare": 1,
+      "repeatGestures": 6,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": false
+    },
+    {
+      "level": 99,
+      "opening": "Final362/Late/Images/L099-Opening.webp",
+      "nativeOpening": "NativeOpenings/L099.png",
+      "columns": 8,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L099-Opening.webp",
+          "sha256": "92f961b7687609cb947c8e705d7b82e692261e2bb04f15083b9d33be425bbd57",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L099-Preview.webp",
+          "sha256": "21ba2d9599db7b9ff23beeca75ca524c167c6768807e7c5dccbbec2e47e79810",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L099-Clear.webp",
+          "sha256": "1df233a811e1145b53d47deecda920153120d8851ea59fe2b39f19b2583b4b6a",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L099.json",
+      "definitionSHA256": "1a514cac3804279334efb46cd2570f632f4741a3e0218f2281ae516c8be4851b",
+      "androidSeed": 1837987816,
+      "unitySeed": 2836430163,
+      "androidInputs": 19,
+      "androidSpare": 12,
+      "unitySpare": 5,
+      "repeatGestures": 6,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    },
+    {
+      "level": 100,
+      "opening": "Final362/Late/Images/L100-Opening.webp",
+      "nativeOpening": "NativeOpenings/L100.png",
+      "columns": 9,
+      "rows": 11,
+      "images": {
+        "opening": {
+          "path": "Final362/Late/Images/L100-Opening.webp",
+          "sha256": "7b1bf8468fee0ee96388f9339ff6d0b0c94c3c757b890a8b4c64cb99314f7bea",
+          "saturatedMagentaPixels": 0
+        },
+        "preview": {
+          "path": "Final362/Late/Images/L100-Preview.webp",
+          "sha256": "1ea331332b869979fd4b021723fe1510e38d7f9da8ff38293f69bc988f771c7a",
+          "saturatedMagentaPixels": 0
+        },
+        "terminalScreen": {
+          "path": "Final362/Late/Images/L100-Clear.webp",
+          "sha256": "f3803483509b00febca0b537c7f151c33ac3e105c22aad372470e2e54885e696",
+          "saturatedMagentaPixels": 0
+        }
+      },
+      "receipt": "Final362/Late/Stages/L100.json",
+      "definitionSHA256": "736d7ccd0952631f2c71a5e50a607d34156a02112caf79740dc3337e5ca7c9b6",
+      "androidSeed": 1799586591,
+      "unitySeed": 969633164,
+      "androidInputs": 17,
+      "androidSpare": 7,
+      "unitySpare": 11,
+      "repeatGestures": 9,
+      "difficulty": "Very hard",
+      "rewardCoins": 50,
+      "rewardStars": 1,
+      "loadingRetries": 0,
+      "interstitial": true
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "level": 84,
+  "columns": 9,
+  "rows": 10,
+  "gridTopDown": [
+    "PPPPP#KKK",
+    "PPPPP#KKK",
+    "PPPPP#KKK",
+    "PPPPP#KKK",
+    "yygyrKKKK",
+    "yrygyKKKK",
+    "bbggrKKKK",
+    "ggyrrKKKK",
+    "grbbgKKKK",
+    "ygyyrKKKK"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 18,
+  "goals": {
+    "knights": 36,
+    "pumpkins": 20
+  },
+  "actors": [],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_8072e26a-2a2e-473e-82f4-95f824e43c38/Screens/20261120T021315_957896400_L084_Opening.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_84_FIELD_NOTES.md",
+      "sha256": "f4de228f4ca450dc85cfc31f6e0bc48f020f3e64c0d98652d2f94b443cbb62bc"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      214.0,
+      510.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [],
+  "floor": null,
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred",
+  "ordinaryColorEvidence": {
+    "firstColumn": 0,
+    "firstRow": 4,
+    "gridTopDown": [
+      "yygyr",
+      "yrygy",
+      "bbggr",
+      "ggyrr",
+      "grbbg",
+      "ygyyr"
+    ],
+    "eventReplacementsExcluded": [],
+    "initialPowerGrant": false,
+    "observedFirstSwapTopDown": [
+      {
+        "x": 2,
+        "row": 4
+      },
+      {
+        "x": 2,
+        "row": 5
+      }
+    ],
+    "observedSettledPowersAfterFirstSwap": [
+      {
+        "type": "verticalRocket",
+        "x": 2,
+        "row": 5
+      },
+      {
+        "type": "Winged",
+        "x": 2,
+        "row": 6
+      }
+    ]
+  }
+}

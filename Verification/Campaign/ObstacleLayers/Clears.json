@@ -1,0 +1,1206 @@
+{
+  "engine": "Unity 2022.3.62f3",
+  "scope": "Normal board actions with a save and restore between inputs. Earlier Android input journals and replacement routes are linked per level.",
+  "levels": [
+    {
+      "level": 1,
+      "movesUsed": 6,
+      "available": 30,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L001.json",
+      "sha256": "2fd525fd0d95c49f02313a1103c7695c1fc62748476bf12fe87fd14cd2c4386b"
+    },
+    {
+      "level": 2,
+      "movesUsed": 9,
+      "available": 30,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L002.json",
+      "sha256": "2974b75f0b17cc016950a8d0830b532baa4837c602ff8ae077f88ab60436e004"
+    },
+    {
+      "level": 3,
+      "movesUsed": 6,
+      "available": 30,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L003.json",
+      "sha256": "a4c029f81feebdebbdc5f6e1e0c7f30595ecf66f1f62d499a97723f3d28eb330"
+    },
+    {
+      "level": 4,
+      "movesUsed": 6,
+      "available": 30,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L004.json",
+      "sha256": "8c80a889750dbd13634956fc760d98085d92a1e473c5285eafa5203775505eed"
+    },
+    {
+      "level": 5,
+      "movesUsed": 6,
+      "available": 25,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L005.json",
+      "sha256": "f4db9498a0cb0b7de55412fdf23bad0fa6de2db0a8c9f0e209bcd0a784daf433"
+    },
+    {
+      "level": 6,
+      "movesUsed": 11,
+      "available": 36,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L006.json",
+      "sha256": "8c18bff677d20c6fdd68841a9df8fb7117114a9ae0aa3c6dd1c7e99a3d52bcd9"
+    },
+    {
+      "level": 7,
+      "movesUsed": 7,
+      "available": 30,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L007.json",
+      "sha256": "0bfc799708c41f77d65d2a0f5545be8c3268cbb0a27db85e1d627fa6a90b0b34"
+    },
+    {
+      "level": 8,
+      "movesUsed": 8,
+      "available": 34,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L008.json",
+      "sha256": "8358fdba6894ed64f083636b30bf39bc0c8076c22d4a7b8b3f0b0fca6d98d2eb"
+    },
+    {
+      "level": 9,
+      "movesUsed": 14,
+      "available": 26,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L009.json",
+      "sha256": "ed36a937efbe6d634b9ffa8b0d1a0182957c193390c9f017248ade0e3f0196e1"
+    },
+    {
+      "level": 10,
+      "movesUsed": 17,
+      "available": 28,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L010.json",
+      "sha256": "e2344a25be823383835f24ca3b169009b5a7c1bac42960683a4b7b56c55c6440"
+    },
+    {
+      "level": 11,
+      "movesUsed": 9,
+      "available": 30,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L011.json",
+      "sha256": "0f5e450fe42147a42e27c663db33563c9cff46157fe11799ff9d146a65984858"
+    },
+    {
+      "level": 12,
+      "movesUsed": 9,
+      "available": 30,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L012.json",
+      "sha256": "b42b48efafea1993d71c03de448f90e9edde3dc845c9d06fa49f07922090ee87"
+    },
+    {
+      "level": 13,
+      "movesUsed": 8,
+      "available": 39,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L013.json",
+      "sha256": "a776b80c1c9fcb5ba59a755f1023aa8c4ccebe8130f1febaee395ab21711a84d"
+    },
+    {
+      "level": 14,
+      "movesUsed": 12,
+      "available": 27,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L014.json",
+      "sha256": "64efd55ec6a352cd5a1995e996e9b561895d007675f1498c0ddd58a89ec5f630"
+    },
+    {
+      "level": 15,
+      "movesUsed": 14,
+      "available": 35,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L015.json",
+      "sha256": "05e41fad97c77cf6e8c1da5cd126e189f964dc1364ca95658452792a4aa412a0"
+    },
+    {
+      "level": 16,
+      "movesUsed": 6,
+      "available": 25,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L016.json",
+      "sha256": "415d2b023e1942fb5cc53416f307412888cb356683f53fe1f9ce71850397615e"
+    },
+    {
+      "level": 17,
+      "movesUsed": 15,
+      "available": 30,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L017.json",
+      "sha256": "fa29121d6dbc14bf239b06ff7f3b2f51965392e6a6750e96740261eef48336a8"
+    },
+    {
+      "level": 18,
+      "movesUsed": 7,
+      "available": 30,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L018.json",
+      "sha256": "10149a6454f61fe539ad4fb05d10c6690cc21dc02fb7338f6ceed1e240f484ac"
+    },
+    {
+      "level": 19,
+      "movesUsed": 13,
+      "available": 29,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L019.json",
+      "sha256": "009d08b19ade6852f4fc34a2a0288dc5f41558f86114bd1ddeee2aea07d9d0d9"
+    },
+    {
+      "level": 20,
+      "movesUsed": 16,
+      "available": 31,
+      "previousInputsStillClear": false,
+      "route": "Replays/Level20.json",
+      "sha256": "97c26bb0785912633e73c2493f07601ec764c45616171b0de7cd2d7232c307f5"
+    },
+    {
+      "level": 21,
+      "movesUsed": 5,
+      "available": 27,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L021.json",
+      "sha256": "896a4d95a994d0e1cef6fbc2844ee493c189c3312d1bd6fc298684eb8ea39d97"
+    },
+    {
+      "level": 22,
+      "movesUsed": 8,
+      "available": 27,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L022.json",
+      "sha256": "59bb95569e19dfde57368b586ddd078ae6759bd1b509e9400f46efbad7d022eb"
+    },
+    {
+      "level": 23,
+      "movesUsed": 14,
+      "available": 34,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L023.json",
+      "sha256": "bd9ff1fcffa78863f454e02be27c91acaebd5bf62560b6fda0a07177d576f2b3"
+    },
+    {
+      "level": 24,
+      "movesUsed": 12,
+      "available": 32,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L024.json",
+      "sha256": "3b33f8c01fb5b74c726adbb885690a82af480d91becfbbac91c40739ecd6b930"
+    },
+    {
+      "level": 25,
+      "movesUsed": 15,
+      "available": 38,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L025.json",
+      "sha256": "716360b7464ea5bc02b2d0efafb09340d2c728108fb38d69a582294712edfae7"
+    },
+    {
+      "level": 26,
+      "movesUsed": 15,
+      "available": 21,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L026.json",
+      "sha256": "632c390f1181bd5ab50bc978cfc6bfd0d5c6226337999eea262a7f946a86dede"
+    },
+    {
+      "level": 27,
+      "movesUsed": 6,
+      "available": 16,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L027.json",
+      "sha256": "4dd06aaf8d9b49dc72bc9276b045567be8e5f629b85b7fbebd664ac86da643d6"
+    },
+    {
+      "level": 28,
+      "movesUsed": 12,
+      "available": 26,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L028.json",
+      "sha256": "bdaa89dbac0bb8bc9bb281785ace90aea2dcc7e8b1bc2447a09b07578f8cc2cc"
+    },
+    {
+      "level": 29,
+      "movesUsed": 14,
+      "available": 35,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L029.json",
+      "sha256": "13cd6d17960bdd5e96b5be7cf039f89d4bab6bda2df540e560d949fb0cbaba73"
+    },
+    {
+      "level": 30,
+      "movesUsed": 10,
+      "available": 30,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L030.json",
+      "sha256": "14f1640f3f67324ec6795e29875b5681fc7e425f4c2d428e9a3b58afdd8cfaac"
+    },
+    {
+      "level": 31,
+      "movesUsed": 4,
+      "available": 17,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L031.json",
+      "sha256": "6002fac0b7bc7163cf012f65ddd1e81d159643ed5c01e437d9f3c98a88033c46"
+    },
+    {
+      "level": 32,
+      "movesUsed": 7,
+      "available": 18,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L032.json",
+      "sha256": "e24ef4994c8e4ca58af6c6a900afbaa51f2cfa9993ef204b335d72c76db2701b"
+    },
+    {
+      "level": 33,
+      "movesUsed": 11,
+      "available": 20,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L033.json",
+      "sha256": "be0814ed7333f5e9f9b2fbf460f3a35a9921189548391ea8b30956aba8fa64e0"
+    },
+    {
+      "level": 34,
+      "movesUsed": 14,
+      "available": 26,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L034.json",
+      "sha256": "5bec353bddd8024b9ce4493701142e042013cbe0c1150b176223a101c78e0931"
+    },
+    {
+      "level": 35,
+      "movesUsed": 9,
+      "available": 18,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L035.json",
+      "sha256": "11f9584d43eb8204aef8030724a45dd381e7cea0eef9654bf3a2dc6d9fc613f4"
+    },
+    {
+      "level": 36,
+      "movesUsed": 21,
+      "available": 30,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L036.json",
+      "sha256": "457199ccdaf59825e2869818b04585bbaad9c9c498075e02fc96c51be458662d"
+    },
+    {
+      "level": 37,
+      "movesUsed": 13,
+      "available": 17,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L037.json",
+      "sha256": "fc5ced8ac061490bde9df0f5db900e79516840224314cb8bdf8e42d2b7ede547"
+    },
+    {
+      "level": 38,
+      "movesUsed": 11,
+      "available": 27,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L038.json",
+      "sha256": "7a697db24913ebc38d907d3a0d4ec7fef2f4c44f3234d8e8e965cf417816733d"
+    },
+    {
+      "level": 39,
+      "movesUsed": 13,
+      "available": 25,
+      "previousInputsStillClear": false,
+      "route": "Replays/Level39.json",
+      "sha256": "8764dada2b61f43513d3e2d2dc5665f8eab9eb8f77599559f705630b7f222ea9"
+    },
+    {
+      "level": 40,
+      "movesUsed": 6,
+      "available": 18,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L040.json",
+      "sha256": "5dbd0850ff0b9458d567801181f54c0ec408abe3bdc1e3920bee29c1c52f0b63"
+    },
+    {
+      "level": 41,
+      "movesUsed": 11,
+      "available": 18,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L041.json",
+      "sha256": "893c3f58ab9fd91799fc169438b7ffb59525ad398bb3f233921c1b3f717f0a56"
+    },
+    {
+      "level": 42,
+      "movesUsed": 6,
+      "available": 16,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L042.json",
+      "sha256": "73d921a6e1b7c1f0b722efe2333493df0a93871c99fe6f0115bef7995c317318"
+    },
+    {
+      "level": 43,
+      "movesUsed": 7,
+      "available": 16,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L043.json",
+      "sha256": "961b81fc1d1eecc6a20bdca760a9341d3ee87f5d00eee93073b88a641d52cd34"
+    },
+    {
+      "level": 44,
+      "movesUsed": 12,
+      "available": 19,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L044.json",
+      "sha256": "14af66d887740d1b99c59f36dc1bed6e126237efd816db803a0092c454ad4134"
+    },
+    {
+      "level": 45,
+      "movesUsed": 17,
+      "available": 20,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L045.json",
+      "sha256": "84d89bc69ff06b3fd84835594df0024f642ae0fcca707ef698a0af4add985d21"
+    },
+    {
+      "level": 46,
+      "movesUsed": 13,
+      "available": 24,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L046.json",
+      "sha256": "07a3f7e6179c0b6be62f68e69245e3ceca1fe282fce5c27b46472d5737f42164"
+    },
+    {
+      "level": 47,
+      "movesUsed": 16,
+      "available": 24,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L047.json",
+      "sha256": "8d0e8fac1cd94fc19afc81f37231ceace01d09a74abc1479552e2f68283f2358"
+    },
+    {
+      "level": 48,
+      "movesUsed": 11,
+      "available": 22,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L048.json",
+      "sha256": "e17063031f1bf976563edd4abc1ce09df62e6d8348fa48d1ba00398206f50be9"
+    },
+    {
+      "level": 49,
+      "movesUsed": 17,
+      "available": 31,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L049.json",
+      "sha256": "20806f9204198fd4f48c27dc7691c9d1ba60f4cb6a758d6e1e71c229f5482d00"
+    },
+    {
+      "level": 50,
+      "movesUsed": 12,
+      "available": 24,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L050.json",
+      "sha256": "2eee83c596cc18650b1348b4f255535a1dac9fcb9b23cc9e1a79ef3345e4473d"
+    },
+    {
+      "level": 51,
+      "movesUsed": 9,
+      "available": 23,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L051.json",
+      "sha256": "897c7c776c0f0a729da1cb643caffa6bea9b025c16f9c49d4c8491eb222e3d5a"
+    },
+    {
+      "level": 52,
+      "movesUsed": 6,
+      "available": 40,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L052.json",
+      "sha256": "d0ee061feadd98f7a4034f732c0698d7c6b9f9404b06dd7562a5091b1685bc78"
+    },
+    {
+      "level": 53,
+      "movesUsed": 14,
+      "available": 18,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L053.json",
+      "sha256": "b4dd98834947c6ee70c7e83ff6f84a79c5194d96e7b33b1e4b37648c40f15bec"
+    },
+    {
+      "level": 54,
+      "movesUsed": 6,
+      "available": 18,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L054.json",
+      "sha256": "e2a1a5817acb7f47ead6ed0b3c814c52fbb319373a3c8e75b99bcffdd484be1a"
+    },
+    {
+      "level": 55,
+      "movesUsed": 15,
+      "available": 21,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L055.json",
+      "sha256": "272aaba004af320c6302e362c94c0012c9fa0875a2b609f644eea37c3a579475"
+    },
+    {
+      "level": 56,
+      "movesUsed": 21,
+      "available": 26,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L056.json",
+      "sha256": "588cbc47faad1e604517c44dfc56799c9624bc9c4784cb86996fb3495b67abab"
+    },
+    {
+      "level": 57,
+      "movesUsed": 8,
+      "available": 23,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L057.json",
+      "sha256": "6cb57474c58a3199ac74e8a3fd2ccc47404ac00ed2814e9cb859ebc913396953"
+    },
+    {
+      "level": 58,
+      "movesUsed": 16,
+      "available": 20,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L058.json",
+      "sha256": "695fdf08c890c4c3922bd2b402055701fc91c13b5a1a4c1318e06462944f88f9"
+    },
+    {
+      "level": 59,
+      "movesUsed": 8,
+      "available": 22,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L059.json",
+      "sha256": "f318c0996d88e37fb8d772e9af9d1172921b7cad523feb9298af1f017d663be4"
+    },
+    {
+      "level": 60,
+      "movesUsed": 18,
+      "available": 23,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L060.json",
+      "sha256": "c32da56fe5265f7768cd1483526b84c785b25c5bf0f2569f5d0d1ad19a5a4df7"
+    },
+    {
+      "level": 61,
+      "movesUsed": 9,
+      "available": 24,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L061.json",
+      "sha256": "1a6435fa4d0d4942221119f744f7e92183008b6545d994441113d997edb3358d"
+    },
+    {
+      "level": 62,
+      "movesUsed": 10,
+      "available": 18,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L062.json",
+      "sha256": "e4fdfdcf3eb36e3e7b0b771b509b1cb986508f1d54034398f7c60a519be97474"
+    },
+    {
+      "level": 63,
+      "movesUsed": 19,
+      "available": 21,
+      "previousInputsStillClear": false,
+      "route": "Replays/Level63.json",
+      "sha256": "d8fade5f3eddabb009ff3460518b4baaffc896ce035e7c9fbd455df3c0e1023c"
+    },
+    {
+      "level": 64,
+      "movesUsed": 7,
+      "available": 18,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L064.json",
+      "sha256": "3c536f8b712cf3de354492fe633e8fccee6cbad875cdbce7a80a7dd0d69280fc"
+    },
+    {
+      "level": 65,
+      "movesUsed": 16,
+      "available": 23,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L065.json",
+      "sha256": "2b492251316833fc1597394c90c4185c110a7a9c8d711016387ccd74b58c7771"
+    },
+    {
+      "level": 66,
+      "movesUsed": 18,
+      "available": 20,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L066.json",
+      "sha256": "3d1c575ee182ca4a57483c10d01ad041dc6882ab32441374982e6272593c8a95"
+    },
+    {
+      "level": 67,
+      "movesUsed": 14,
+      "available": 24,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L067.json",
+      "sha256": "07f89ce5825d508032f8b5620eec5b719db462cac0609ee40aa4e0c396bb2690"
+    },
+    {
+      "level": 68,
+      "movesUsed": 13,
+      "available": 19,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L068.json",
+      "sha256": "64d249a76bddcf609148ba856bcb75cad7c6d8a221c9ba8df1c26960349d2ac8"
+    },
+    {
+      "level": 69,
+      "movesUsed": 12,
+      "available": 29,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L069.json",
+      "sha256": "80e785672371c3f4bcb653f23607725b3fc44f788afa6d55d952dcfea75ea676"
+    },
+    {
+      "level": 70,
+      "movesUsed": 11,
+      "available": 35,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L070.json",
+      "sha256": "8456f164c624836177fa017631f8d9b7d4489793d27bdebd945e2bf00e581eed"
+    },
+    {
+      "level": 71,
+      "movesUsed": 5,
+      "available": 20,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L071.json",
+      "sha256": "71a22015df9f6056b6563e2113be1b5e1149a3ec5ff5e16d77adcc94accc87dd"
+    },
+    {
+      "level": 72,
+      "movesUsed": 10,
+      "available": 23,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L072.json",
+      "sha256": "c9d4ad78b5afecfde3d466ff8679df028918d6932853b348bb92d8a5c77a4a00"
+    },
+    {
+      "level": 73,
+      "movesUsed": 6,
+      "available": 18,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L073.json",
+      "sha256": "bb7470cf42de9eae8664182ab2d253e18c638016cecc552b76281c82d046274c"
+    },
+    {
+      "level": 74,
+      "movesUsed": 16,
+      "available": 22,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L074.json",
+      "sha256": "a47daee0ed2d9033df3892e5738ab0e7b16e9d43be57891e5b6a5991e6d1990c"
+    },
+    {
+      "level": 75,
+      "movesUsed": 12,
+      "available": 23,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L075.json",
+      "sha256": "73e4debd621d244e900dc6e50a8cf79d7bdac23611f46be912525ac1f14af0fb"
+    },
+    {
+      "level": 76,
+      "movesUsed": 12,
+      "available": 23,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L076.json",
+      "sha256": "cf8545bac6eb7add109c1140af7ee7f7760885e87c16bd43397226660b2f0159"
+    },
+    {
+      "level": 77,
+      "movesUsed": 19,
+      "available": 24,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L077.json",
+      "sha256": "a8c0478c038ff5c19fc107144cfb8d9434553c69acf965f4ea70a5308b604361"
+    },
+    {
+      "level": 78,
+      "movesUsed": 6,
+      "available": 17,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L078.json",
+      "sha256": "9b1a241c559e5c39f0b93e5e97a63da6f4a7395816264e26dc150c2c8f8bc564"
+    },
+    {
+      "level": 79,
+      "movesUsed": 21,
+      "available": 32,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L079.json",
+      "sha256": "554a98989738a8b9ac0267e84d970d4b0bbee702f33782c5ed07183c06ddfcdd"
+    },
+    {
+      "level": 80,
+      "movesUsed": 20,
+      "available": 23,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L080.json",
+      "sha256": "5b0565e3ecc813a3156bcf4886def01cdda6952b71899da6b2c6e7e0d159f243"
+    },
+    {
+      "level": 81,
+      "movesUsed": 9,
+      "available": 20,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L081.json",
+      "sha256": "179fcdaec75f14b88cdae098189d73d0e79570cf12c0a5c32456a35b87ba2e85"
+    },
+    {
+      "level": 82,
+      "movesUsed": 14,
+      "available": 20,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L082.json",
+      "sha256": "f4ab1c2776efa827424feb0205d0fd1805538f099a37bd28f799490ae776d532"
+    },
+    {
+      "level": 83,
+      "movesUsed": 14,
+      "available": 17,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L083.json",
+      "sha256": "8e1dbe8c2bd1aa006b816183cc45a2d7ea2cedb9b0776c2b5511493a2b2bb103"
+    },
+    {
+      "level": 84,
+      "movesUsed": 7,
+      "available": 18,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L084.json",
+      "sha256": "21f4fa5c8df040b46f1465dbc56b563af31c6361a705719ae270953a8fc35d2f"
+    },
+    {
+      "level": 85,
+      "movesUsed": 8,
+      "available": 21,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L085.json",
+      "sha256": "0610198e0730f798cb4308b70bef605b66254c44d7659d725903708acc535ac6"
+    },
+    {
+      "level": 86,
+      "movesUsed": 14,
+      "available": 22,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L086.json",
+      "sha256": "724a4f79b4901dd28bc12cc1a92bb36f1ca16a6db9929827777e7624ff67eceb"
+    },
+    {
+      "level": 87,
+      "movesUsed": 14,
+      "available": 25,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L087.json",
+      "sha256": "3abfa41bd1b658d858adbcea50480abdf34c5463d525d9dae72127be436f65c7"
+    },
+    {
+      "level": 88,
+      "movesUsed": 14,
+      "available": 17,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L088.json",
+      "sha256": "28794e5d1dac54ad785237d83a07e06fdba8a80302d0271b6c9f5544d140d755"
+    },
+    {
+      "level": 89,
+      "movesUsed": 7,
+      "available": 17,
+      "previousInputsStillClear": false,
+      "route": "Replays/Level89.json",
+      "sha256": "1990ce482954488f31624e64244329b3b4fd43414b4bb0678a860eb0cd28d524"
+    },
+    {
+      "level": 90,
+      "movesUsed": 10,
+      "available": 21,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L090.json",
+      "sha256": "cae437f550ee472235d3cb79ea9e3efd741e0809f1b967dfe052cf9d19c97344"
+    },
+    {
+      "level": 91,
+      "movesUsed": 5,
+      "available": 20,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L091.json",
+      "sha256": "68ed5657e65317eddd959fbfa0d43028e7e323e740e19dec3a250b5431cbfdf7"
+    },
+    {
+      "level": 92,
+      "movesUsed": 16,
+      "available": 23,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L092.json",
+      "sha256": "2c8d3932289ce104417dccd4042f09f621b0a2e64b8e929559ac1840474021b2"
+    },
+    {
+      "level": 93,
+      "movesUsed": 16,
+      "available": 21,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L093.json",
+      "sha256": "f411a6096293b3017d0ad1e0cee7bb3531fada8be50203bed02d8f0879a6f78f"
+    },
+    {
+      "level": 94,
+      "movesUsed": 14,
+      "available": 26,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L094.json",
+      "sha256": "a458437a6c2b0687e6aaf271bd21907123e2468e6fed0dad24e240ef785db2ff"
+    },
+    {
+      "level": 95,
+      "movesUsed": 13,
+      "available": 25,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L095.json",
+      "sha256": "2f40772b5178ac3a23834fdb9ea4e15057eb53897b7476209f99bde070ae3a83"
+    },
+    {
+      "level": 96,
+      "movesUsed": 22,
+      "available": 29,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L096.json",
+      "sha256": "0ef7640b182916d660c77c814e236ddbc5e714bbd20793b6c2a57da008632f33"
+    },
+    {
+      "level": 97,
+      "movesUsed": 10,
+      "available": 23,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L097.json",
+      "sha256": "b16e95d52f6e4702e872e76ecee4c1c23aaeb496db3674c33ad941809958f654"
+    },
+    {
+      "level": 98,
+      "movesUsed": 20,
+      "available": 23,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L098.json",
+      "sha256": "5ed9572cb4213f1e6a663696ff85111368f1001fabac2fec94c6f28d9cb903f2"
+    },
+    {
+      "level": 99,
+      "movesUsed": 20,
+      "available": 31,
+      "previousInputsStillClear": true,
+      "route": "../Release372/Stages/L099.json",
+      "sha256": "fee0c7641e513fb1ea0a0b6a3a61ccbe3bca10aa8d8794184b589f2f57058e81"
+    },
+    {
+      "level": 100,
+      "movesUsed": 11,
+      "available": 24,
+      "previousInputsStillClear": false,
+      "route": "Replays/Level100.json",
+      "sha256": "8973461d772b95cd0d7a2327dcfa196344d55bed2f19d26bd16d92aae9469803"
+    },
+    {
+      "level": 101,
+      "movesUsed": 7,
+      "available": 27,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level101.json",
+      "sha256": "ed85244a4037c05ddedd7f1cdba8e983002f135fad2edb9fd0ef792659fa1f66"
+    },
+    {
+      "level": 102,
+      "movesUsed": 6,
+      "available": 23,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level102.json",
+      "sha256": "eae56a4dfb74b55f56ac5b195d6d2d555c3514552004979e02d22517d28aeb8b"
+    },
+    {
+      "level": 103,
+      "movesUsed": 19,
+      "available": 21,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level103.json",
+      "sha256": "3661f1e3388628f63352908137a40f4d0dd7ee533dc7c47aeac0aa4ffe8e0a8b"
+    },
+    {
+      "level": 104,
+      "movesUsed": 13,
+      "available": 26,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level104.json",
+      "sha256": "e33adfcd5f4f2b3794bdd1a18933080e0904fedff330389830274b1673d56b49"
+    },
+    {
+      "level": 105,
+      "movesUsed": 17,
+      "available": 29,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level105.json",
+      "sha256": "af0125af5cc8e460c0b5ff712096a936ec79737ebc00326f83ecfa4a98cd5dc6"
+    },
+    {
+      "level": 106,
+      "movesUsed": 11,
+      "available": 27,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level106.json",
+      "sha256": "4432b881a6a9c5a87a56034463cd04b0d35065cf90b4e49a0dc1d70406d9c5d8"
+    },
+    {
+      "level": 107,
+      "movesUsed": 12,
+      "available": 20,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level107.json",
+      "sha256": "d42fa07e1283f250a8b00999716e3386d29effa0506ec1740dc9d11bcae87c02"
+    },
+    {
+      "level": 108,
+      "movesUsed": 11,
+      "available": 22,
+      "previousInputsStillClear": false,
+      "route": "../Chapter3/Replays/Level108.json",
+      "sha256": "3fceed7fdd8f9a86b430e17466727866a45ec575f893c057dc163cb9ac3e30b8"
+    },
+    {
+      "level": 109,
+      "movesUsed": 16,
+      "available": 26,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level109.json",
+      "sha256": "e7703c43ecc0580135653a0f6dcee3277ccedaf5fcc2134bec4f6584b41e4972"
+    },
+    {
+      "level": 110,
+      "movesUsed": 8,
+      "available": 24,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level110.json",
+      "sha256": "656dfbab56cfd0b0bfcc4d5f30e976530d753b81bf1869c3ced8ae72acca9e20"
+    },
+    {
+      "level": 111,
+      "movesUsed": 14,
+      "available": 26,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level111.json",
+      "sha256": "c9b21e8a509331e51d5f0fa990573b86c201c877f8c27ade0fe8b7c2603ba661"
+    },
+    {
+      "level": 112,
+      "movesUsed": 11,
+      "available": 22,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level112.json",
+      "sha256": "1efb88963ccdcb493b0f065cda2ba208ea1e430711ac0e22cc2f5238c0a92fec"
+    },
+    {
+      "level": 113,
+      "movesUsed": 20,
+      "available": 25,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level113.json",
+      "sha256": "a9cdaee49fe6ce3ec5f2c38c9e01323dd1cd31e75f9d1491b91ef7954682f5db"
+    },
+    {
+      "level": 114,
+      "movesUsed": 10,
+      "available": 21,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level114.json",
+      "sha256": "13fbd0837cc161c38c3a3227a7291e430d1b99baea266d79c467e6566ac80cb4"
+    },
+    {
+      "level": 115,
+      "movesUsed": 12,
+      "available": 23,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level115.json",
+      "sha256": "1f29a0f24859a6e3436b8925a83b1d92762fa5a648a085312a9cb8ade5fded6f"
+    },
+    {
+      "level": 116,
+      "movesUsed": 21,
+      "available": 30,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level116.json",
+      "sha256": "72b37b52ebc5ec918b3941cf7873f63830f651416d21ce5d795199fb03386245"
+    },
+    {
+      "level": 117,
+      "movesUsed": 13,
+      "available": 22,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level117.json",
+      "sha256": "484f2dc9a506a80bf8ecbe44746e1abde663a6699a77748e94895eedb21595fb"
+    },
+    {
+      "level": 118,
+      "movesUsed": 15,
+      "available": 20,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level118.json",
+      "sha256": "2a9714e60f894adc053ba978cce89719eb405c10da0d1766fa83e73be95dfe04"
+    },
+    {
+      "level": 119,
+      "movesUsed": 12,
+      "available": 20,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level119.json",
+      "sha256": "3240eeb41f900a03780c30f36f1af2d3a9e195259e474f277fc6b38565bf4493"
+    },
+    {
+      "level": 120,
+      "movesUsed": 12,
+      "available": 21,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level120.json",
+      "sha256": "9137d33f56687682b1727c1b94e329f672a203f5d4a2303b18328a95f75e6d04"
+    },
+    {
+      "level": 121,
+      "movesUsed": 9,
+      "available": 17,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level121.json",
+      "sha256": "445a68e2898a95686eb4c0e453e1197e51292f760608da59e0a52924b6bad7e1"
+    },
+    {
+      "level": 122,
+      "movesUsed": 7,
+      "available": 16,
+      "previousInputsStillClear": false,
+      "route": "../Chapter3/Replays/Level122.json",
+      "sha256": "1f3daaec878f70b395124f50e13422a192e8945e68c76687850bcaa34aa02bc4"
+    },
+    {
+      "level": 123,
+      "movesUsed": 18,
+      "available": 18,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level123.json",
+      "sha256": "80fe9d669689e9684ecfa6e9e5f30e17d9edf62b175ec180ab37130cb5b0de87"
+    },
+    {
+      "level": 124,
+      "movesUsed": 22,
+      "available": 23,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level124.json",
+      "sha256": "eb8716aba9b8279b77e49c7ab8b6e76564da2995c1cd5738890d02b9da8b9c2a"
+    },
+    {
+      "level": 125,
+      "movesUsed": 9,
+      "available": 21,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level125.json",
+      "sha256": "79a679e99b5601a2461627f40274190bbc16a3e67ef5426a7e0899034304b7a0"
+    },
+    {
+      "level": 126,
+      "movesUsed": 10,
+      "available": 25,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level126.json",
+      "sha256": "0d6221a8c9d433f82238dcdb7eb92aeb008a9a044d375d5f138d2ea47be9cd98"
+    },
+    {
+      "level": 127,
+      "movesUsed": 18,
+      "available": 22,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level127.json",
+      "sha256": "ca0fe5c8250a26af41f4e08b34324c195ec9018fed53d64f9e1042cd066ba0ca"
+    },
+    {
+      "level": 128,
+      "movesUsed": 7,
+      "available": 19,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level128.json",
+      "sha256": "79dc1353b633a0304c74bb5e6e3995cfce82443de1c1cb758ab8af5f1708fd7c"
+    },
+    {
+      "level": 129,
+      "movesUsed": 21,
+      "available": 24,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level129.json",
+      "sha256": "21d717af1e6ed47c6a36f25007eba5e76bccaec388da2857a19e56b56c39578e"
+    },
+    {
+      "level": 130,
+      "movesUsed": 9,
+      "available": 19,
+      "previousInputsStillClear": false,
+      "route": "../Chapter3/Replays/Level130.json",
+      "sha256": "8fa3457c325b5cde767d1c27f031300c9a5aa1428873b45263bd760b04293083"
+    },
+    {
+      "level": 131,
+      "movesUsed": 17,
+      "available": 30,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level131.json",
+      "sha256": "d1536869ab59c6f444931eb0de33aafe111b2e2cfd292f2d6d8e812bf2e3787d"
+    },
+    {
+      "level": 132,
+      "movesUsed": 14,
+      "available": 23,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level132.json",
+      "sha256": "9d52e3450a21385636dc05b013013fb30c3c2ad8fd5768efde6e1bef8ae30c18"
+    },
+    {
+      "level": 133,
+      "movesUsed": 11,
+      "available": 23,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level133.json",
+      "sha256": "00b2956d998762fd47b2ffbb9eb22cbc63b09b7ff74ad530a1b9ce6de443c9ac"
+    },
+    {
+      "level": 134,
+      "movesUsed": 21,
+      "available": 26,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level134.json",
+      "sha256": "a5cb361d857b99d596cf318cdece1d29e016825503d58c30d2423d7daba2c4e5"
+    },
+    {
+      "level": 135,
+      "movesUsed": 15,
+      "available": 24,
+      "previousInputsStillClear": false,
+      "route": "../Chapter3/Replays/Level135.json",
+      "sha256": "3f0b0844b666997eca76612753a67130bacaf63e40f3df4b7055a12884693c4b"
+    },
+    {
+      "level": 136,
+      "movesUsed": 11,
+      "available": 25,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level136.json",
+      "sha256": "efc5f42d94c1b9a57e15003acffb30ee16dbf3465b0c6b518adfef7fba2574ba"
+    },
+    {
+      "level": 137,
+      "movesUsed": 14,
+      "available": 27,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level137.json",
+      "sha256": "cfca1f2ae1c0305923c697322c20dae76bc9ea31772c1875a251571ed039d98d"
+    },
+    {
+      "level": 138,
+      "movesUsed": 16,
+      "available": 21,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level138.json",
+      "sha256": "6b39c4ab1dde6d28bb0fccdd7ef0397f459315b9bad805ae3d3aa99635d0a371"
+    },
+    {
+      "level": 139,
+      "movesUsed": 13,
+      "available": 20,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level139.json",
+      "sha256": "a67af730fd680f16901ffc33655c9f6093a11db5ba7307e05a089477efd4a5e0"
+    },
+    {
+      "level": 140,
+      "movesUsed": 25,
+      "available": 26,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level140.json",
+      "sha256": "feaf66bc9e54983f2813d1e51979a6419447e15bff001b026906a2f416ff178d"
+    },
+    {
+      "level": 141,
+      "movesUsed": 10,
+      "available": 35,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level141.json",
+      "sha256": "9b5c307e122e0f5959d669281853994603e8909726145282ae82195488c8caf3"
+    },
+    {
+      "level": 142,
+      "movesUsed": 9,
+      "available": 24,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level142.json",
+      "sha256": "634aa594b4aeb1e518eabe58e0207633560cc796788c83daffeaf216709d8be0"
+    },
+    {
+      "level": 143,
+      "movesUsed": 9,
+      "available": 19,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level143.json",
+      "sha256": "3fefd553ccc71f7c780eaae4fd7ef5be647fee0d918f6a7270d7078b91e78e94"
+    },
+    {
+      "level": 144,
+      "movesUsed": 12,
+      "available": 24,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level144.json",
+      "sha256": "25a6d6ed45c340e161fcc8525e369f6464c044029d27be2859e2bf8a5a21e37b"
+    },
+    {
+      "level": 145,
+      "movesUsed": 8,
+      "available": 35,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level145.json",
+      "sha256": "e19138d244345ad4cd79dcd711477399053dacdcd2cdd96d9e57ec33ef84540d"
+    },
+    {
+      "level": 146,
+      "movesUsed": 7,
+      "available": 21,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level146.json",
+      "sha256": "5c1f671eea5c3ce944b92517c2c0b9a2680e902aadb998e91bca2a4ae57a83af"
+    },
+    {
+      "level": 147,
+      "movesUsed": 18,
+      "available": 26,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level147.json",
+      "sha256": "bdf9ec41dc336571ab4f89030e34b4cb2a72b8574db319689c13322047848502"
+    },
+    {
+      "level": 148,
+      "movesUsed": 15,
+      "available": 22,
+      "previousInputsStillClear": false,
+      "route": "../Chapter3/Replays/Level148.json",
+      "sha256": "b94121032fe833c7141722a278a67f1f1f14abf06112a64764f6cfd4c639237d"
+    },
+    {
+      "level": 149,
+      "movesUsed": 11,
+      "available": 24,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level149.json",
+      "sha256": "5c3327e4709a5a16782e81b73320952c45c1e40970795e58148cefb59ced58a1"
+    },
+    {
+      "level": 150,
+      "movesUsed": 12,
+      "available": 21,
+      "previousInputsStillClear": true,
+      "route": "../Chapter3/Replays/Level150.json",
+      "sha256": "e124ad08f2a9963879c5bd36145fa16be7f16faf9aa80d9e0277bf3baf8db9d8"
+    }
+  ]
+}

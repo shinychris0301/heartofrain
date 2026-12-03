@@ -1,0 +1,62 @@
+{
+  "engine": "Unity 2022.3.62f3",
+  "catalogLevels": 150,
+  "previousDefinitionsAndGUIDsMatchedToRelease375": 100,
+  "liveGameplayScreenOpenings": 50,
+  "liveGameplayScreenWins": 50,
+  "clearsWithCheckpointRoundTripAfterEveryMove": 50,
+  "acceptedSwapsAndTaps": 653,
+  "spentInventoryBoosters": 0,
+  "continues": 0,
+  "activeLanguages": [
+    "en",
+    "es",
+    "fr",
+    "de",
+    "ru"
+  ],
+  "checkedTutorialCards": 20,
+  "progression": [
+    "100-clear upgrade to 101",
+    "first clear of 150",
+    "Chapter 3 finale and Chapter 4 Home illustration",
+    "1,000 coins and +3 to all eight booster balances, repeat-safe",
+    "frontier displayed at 151"
+  ],
+  "evidence": [
+    {
+      "file": "CaptureFinal.log",
+      "sha256": "e145bd04061779dfbb0b4bc9dec3a7464fa35bccf5d422576aabc9b317e101f1"
+    },
+    {
+      "file": "ScreenWins1.log",
+      "sha256": "ab5b29a0f52f93981d404a04524ed3d06c75ed6f340502c794848df1d94f6f77"
+    },
+    {
+      "file": "ScreenWins2.log",
+      "sha256": "90af7fae6465b25aee4eeab31c0b5450b35940a2ffcd361482f5b571a8f9aa80"
+    },
+    {
+      "file": "Routes/Fourth.log",
+      "sha256": "983a627205816062aa4773e3284ddc3e95653c09b0551129f4f940a109b0d890"
+    },
+    {
+      "file": "Routes/Fifth.log",
+      "sha256": "e8960ab5372d0c62d7e1a49f494245a15647b471abc2b333e1ad571d05885af9"
+    },
+    {
+      "file": "Routes/Sixth.log",
+      "sha256": "67fe38c711ed9cc19aac56c82e8458abadcb4fbe5c912e06768b3bdd56177ff2"
+    },
+    {
+      "file": "PlayerSeeds/Player124.log",
+      "sha256": "b2bc647f69a178466fb091bd6d24f62296aa72010f526e6744dd87b8c929f1ed"
+    }
+  ],
+  "signedEffectRevision": {
+    "versionCode": 377,
+    "report": "../Release377/GameplayChecks.json",
+    "motion": "Effects/Review.html",
+    "signedAndroid": "../Release377/AndroidObstacleChecks.json"
+  }
+}

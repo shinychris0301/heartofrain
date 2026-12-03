@@ -1,6 +1,12 @@
 # RuStore release configuration
 
-The owner-approved first-moderation build is available locally at `Builds/HeartOfTheRain_FirstModeration130.apk`. It is a signed, non-debug staging review version with purchases compiled inactive and must be held under manual publication. See [FIRST_MODERATION130.md](FIRST_MODERATION130.md) and [first-moderation-130.artifact.json](first-moderation-130.artifact.json). The later purchase build remains unbuilt pending Console moderation and sandbox tests.
+29 November 2026. **Golden Heart 0.9.188, build 377** is the signed Chapter 3 update candidate for the existing RuStore listing. It contains 150 bound levels and the revised obstacle effects. The package check verified the campaign order, all 150 definitions, 461 texture resources and 41 audio bindings. [APK and release notes](GOLDEN_HEART_0_9_188_377.md) · [Signed build receipt](../../Verification/Campaign/Release377/Build.json) · [Gameplay footage](../../Verification/Campaign/Chapter3/Effects/Review.html)
+
+29 November 2026. **Golden Heart 0.9.186, build 375**, is the signed update for the published 0.9.185. The chapter reward stays open until the player confirms it. An in-place upgrade on the realme Note 60x restored the missed Chapter 2 card and retained both existing grants. [Upload folder](Upload/0.9.186-375) · [Russian release packet](GOLDEN_HEART_0_9_186_375.md) · [Handset verification](../../Verification/Campaign/Release375/README.md)
+
+27 November 2026. **Golden Heart 0.9.185, build 374**, is ready for upload to the existing RuStore listing. The upload folder contains the signed APK, Russian release notes and five phone screenshots. A returning player upgraded directly from 0.9.171, kept all 50 clears, collected the Chapter 1 chest once and made the first move on level 51. [Upload folder](Upload/0.9.185-374) · [Russian publisher packet](GOLDEN_HEART_0_9_185_374.md) · [Upgrade and Journey checks](../../Verification/Campaign/Release374/README.md) · [100-level Android campaign](../../Verification/Campaign/Release372/Levels.md)
+
+Build 130 was the historical staging submission for first moderation, with checkout disabled. Its packet records the instructions and configuration used at that time. [Archived first-moderation packet](FIRST_MODERATION130.md) · [Build 130 receipt](first-moderation-130.artifact.json)
 
 The owner's current choice is **SDK checkout with `sdk_client_reported`
 fulfillment**. Start with [the simplified SDK checklist](sdk-checkout125/README.md).

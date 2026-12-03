@@ -1,0 +1,131 @@
+{
+  "level": 54,
+  "columns": 8,
+  "rows": 10,
+  "gridTopDown": [
+    "BBrgbbrA",
+    "BBbrrgyA",
+    "BBbbybbA",
+    "BByrbgbA",
+    "BBbbrby#",
+    "BByrbgr#",
+    "BBrgyrg#",
+    "BBrryyg#",
+    "BBBBBBBB",
+    "BBBBBBBB"
+  ],
+  "legend": {
+    "#": "outside board",
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "A": "Armadillo",
+    "B": "colored-bulb cabinet cell"
+  },
+  "moves": 18,
+  "goals": {
+    "bulbs": 32,
+    "armadillos": 4
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_a12b496f-bfb0-49eb-b936-afa9b3948a0a/Screens/20261111T220207_387455000_BS_L054_Opening.png",
+      "sha256": "3c9efe5944401e443c99b83f44e1c3577c959a2dcaac2a22b3bed110af9268ec"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_54_FIELD_NOTES.md",
+      "sha256": "e061a0a177fca1cbc5b5c0c5da9d07d58b1863bfe4ff8e9a78eb23007f64bfee"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      134,
+      461
+    ],
+    "pitch": [
+      90.3,
+      90.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "armadillo",
+      "x": 7,
+      "row": 0
+    },
+    {
+      "type": "armadillo",
+      "x": 7,
+      "row": 1
+    },
+    {
+      "type": "armadillo",
+      "x": 7,
+      "row": 2
+    },
+    {
+      "type": "armadillo",
+      "x": 7,
+      "row": 3
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 0,
+      "row": 0,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 0,
+      "row": 2,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 0,
+      "row": 4,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 0,
+      "row": 6,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 0,
+      "row": 8,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 2,
+      "row": 8,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 4,
+      "row": 8,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 6,
+      "row": 8,
+      "width": 2,
+      "height": 2
+    }
+  ],
+  "uncertainties": []
+}

@@ -149,6 +149,11 @@ namespace HeartOfTheRain.M46 {
         // only immutable snapshot data and guarded path caches; no Unity load.
         internal static void AddStepResources(ISet<string> needed,IEnumerable<BoardStep> steps){
             foreach(var step in steps){
+                if(step.turtleRoll!=null&&step.turtleRoll.actorId>0){
+                    needed.Add(M46AtlasBank.TurtleIdlePath);
+                    needed.Add(M46AtlasBank.TurtleRetractPath);
+                    needed.Add(M46AtlasBank.TurtleShellPath);
+                }
                 if(step.booster!=null)AddBoosterResources(needed,step.booster.kind);
                 foreach(var removed in step.removed){
                     if(removed.piece.family=="gem"&&(removed.cause=="match"||removed.cause=="power")){
@@ -178,11 +183,11 @@ namespace HeartOfTheRain.M46 {
         // intentionally excluded: their original atlas pages are prefetched separately.
         static readonly DrawSprite[] ToolEffectDraws={
             new DrawSprite{bank="power",atlas=0,key="Flash"},new DrawSprite{bank="power",atlas=0,key="Rays"},
-            new DrawSprite{bank="power",atlas=1,key="Contact"},new DrawSprite{bank="power",atlas=1,key="Jet"},
+            new DrawSprite{bank="power",atlas=1,key="Contact"},
             new DrawSprite{bank="power",atlas=12,key="StarBurst"},new DrawSprite{bank="power",atlas=12,key="StarHit1"},
             new DrawSprite{bank="power",atlas=12,key="StarTrail"},new DrawSprite{bank="power",atlas=12,key="StarCreate"},
-            new DrawSprite{bank="power",atlas=12,key="StarHit2"},new DrawSprite{bank="power",atlas=20,key="OR_Target"},
-            new DrawSprite{bank="power",atlas=20,key="OR_Link"},new DrawSprite{bank="power",atlas=20,key="OR_Packet"},
+            new DrawSprite{bank="power",atlas=12,key="StarHit2"},new DrawSprite{bank="power",atlas=5,key="Shockwave"},
+            new DrawSprite{bank="power",atlas=20,key="OR_Link"},
         };
         static readonly DrawSprite[] AtlasEffectDraws={
             new DrawSprite{bank="power",atlas=21,key="OR_Orbit"},new DrawSprite{bank="power",atlas=21,key="OR_SpinStars"},

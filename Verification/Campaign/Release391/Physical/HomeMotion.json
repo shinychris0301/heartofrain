@@ -1,0 +1,33 @@
+{
+  "decodedSamples": 197,
+  "witnesses": {
+    "Well Works": {
+      "activeSample": 137,
+      "restSample": 12,
+      "changedPixels": 1430
+    },
+    "Rain Cup": {
+      "activeSample": 173,
+      "restSample": 3,
+      "changedPixels": 1758
+    },
+    "Team Quest": {
+      "activeSample": 101,
+      "restSample": 6,
+      "changedPixels": 1521
+    }
+  },
+  "installedVersionCode": 391,
+  "captureSeconds": 23,
+  "capturedResolution": [
+    720,
+    1600
+  ],
+  "comparison": "MotionComparison.jpg",
+  "comparisonSHA256": "9af8043c729357d6046407382c23d1d494885dc1c0540639292a5013f696b99c",
+  "examinedOnHandset": [
+    "Well Works",
+    "Rain Cup",
+    "Team Quest"
+  ]
+}

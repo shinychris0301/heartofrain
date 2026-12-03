@@ -1,0 +1,51 @@
+{
+  "level": 61,
+  "columns": 9,
+  "rows": 9,
+  "gridTopDown": [
+    "###...###",
+    "PPP...PPP",
+    "PPP...PPP",
+    "PPP...PPP",
+    "PPP...PPP",
+    "PPP...PPP",
+    "PPP...PPP",
+    "PPP...PPP",
+    "###...###"
+  ],
+  "legend": {
+    "#": "outside board",
+    ".": "regular tile; color not transcribed",
+    "P": "pumpkin"
+  },
+  "moves": 24,
+  "goals": {
+    "pumpkins": 42
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_1c23a416-a6e2-456c-bd03-c01367225877/Screens/20261117T234955_939456500_BS_L061_StartBoard_after.png",
+      "sha256": "d304f41fe6e218f4569faeff50611d2a1cf46e89cf517ec14742de7e4b315f0d"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_61_64_FIELD_NOTES.md",
+      "sha256": "bbc07401aab9d4b46cdfc0503d144943cbe4c2372766d87be79d22007460c3e3"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      89,
+      506
+    ],
+    "pitch": [
+      90.3,
+      90.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [],
+  "uncertainties": [
+    "Center regular colors are partly obscured by tutorial artwork and external selected timed starters.",
+    "Tutorial explicitly instructs two adjacent matches for a Pumpkin; staged unlit/lit/cleared appearances are observed."
+  ]
+}

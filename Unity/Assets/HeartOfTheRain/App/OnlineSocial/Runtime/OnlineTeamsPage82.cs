@@ -135,7 +135,7 @@ namespace HeartOfTheRain.App.OnlineSocial
             return false;
         }
         void GatewayChanged(){TrySession();TryWarm();if(IsVisible)Reflow(ScrollPosition,true);}
-        void IdentityChanged(){bool same=gateway&&!gateway.AccountBlocked&&gateway.PlayerId==socialOwner;rankDetail115="";loadGeneration++;warmGeneration++;warming=warmAttempted=false;warmFreshUntil=0;refreshing=needsRefresh=writing=false;
+        void IdentityChanged(){ResetManagement471();bool same=gateway&&!gateway.AccountBlocked&&gateway.PlayerId==socialOwner;rankDetail115="";loadGeneration++;warmGeneration++;warming=warmAttempted=false;warmFreshUntil=0;refreshing=needsRefresh=writing=false;
             if(!same){ResetChatOwner110();ResetInvite112();ResetInviteFeedbackOwner112();ResetLeave113();modal="";messageDraft=nameDraft=descriptionDraft=searchDraft=searchQuery=inputError=mutationNotice109="";trackTeamWrite109=false;badgeId=badgeDraft="drop";accessCreate=inspectDetails=false;browsingOlder=false;}
             if(session!=null){session.Changed-=Changed;if(ownsSession)session.Dispose();session=null;}localNotice="";if(IsVisible)Reflow(1);}
 
@@ -197,7 +197,7 @@ namespace HeartOfTheRain.App.OnlineSocial
             phase=AuthorizationNow;PumpLeave113();
             if(needsRefresh&&!refreshing&&!warming&&!mailRefreshing111&&!session.Busy){needsRefresh=false;Dispatch(Refresh(++loadGeneration));}
             if(measure)NavigationDiagnostics124.Shared.Record(NavigationEvent124.TeamsPumpRefresh,(int)Math.Round((AuthorizationNow-phase)*1000));
-            phase=AuthorizationNow;if(!refreshing&&modal.Length==0)session.Tick();
+            phase=AuthorizationNow;PumpRemovedMembers471();PumpTeamSummary471();if(!refreshing&&modal.Length==0)session.Tick();
             if(measure)NavigationDiagnostics124.Shared.Record(NavigationEvent124.TeamsPumpTick,(int)Math.Round((AuthorizationNow-phase)*1000));
             phase=AuthorizationNow;PumpChat110();
             if(measure)NavigationDiagnostics124.Shared.Record(NavigationEvent124.TeamsPumpChat,(int)Math.Round((AuthorizationNow-phase)*1000));
@@ -320,6 +320,7 @@ namespace HeartOfTheRain.App.OnlineSocial
         }
         public void Request(string action) {
             if(!IsVisible||string.IsNullOrEmpty(action)||action=="disabled")return;
+            if(RequestManagement471(action))return;
             if(RequestLeave113(action))return;
             if(RequestInvite112(action))return;
             if(RequestChat110(action))return;
@@ -328,6 +329,11 @@ namespace HeartOfTheRain.App.OnlineSocial
             if(action=="home"){Hide();return;}
             if(action=="journey"||action=="leaderboard"||action=="shop"){Hide(false);if(home)home.NavigationRequested.Invoke(action);return;}
             if(action=="teams")return;
+            if(action=="weekly-standings"){
+                var ranks=home?home.GetComponent<LeaderboardPage>():null;
+                if(ranks)ranks.ShowWeeklyTeamRanks();
+                return;
+            }
             if(action=="cancel-country"){modal="";countryError="";Reflow(ScrollPosition);return;}
             if(action=="cancel"){if(modal=="badge"||modal=="invite")focusAfter109=returnFocus109;modal="";Reflow(ScrollPosition);return;}
             if(action=="tab-chat"||action=="tab-info"||action=="tab-ranks"){
@@ -356,7 +362,7 @@ namespace HeartOfTheRain.App.OnlineSocial
                 Reflow(ScrollPosition);return;
             }
             if(action=="close-details"){inspectDetails=false;accessCreate=false;tab=0;directoryAfter="";needsRefresh=session!=null;Reflow(1);Pump();return;}
-            if(action=="retry")authorizationRetryAt=0;if(!EnsureAuthorizedSocial())return;
+            if(action=="retry"){authorizationRetryAt=0;summaryPollAt471=0;if(gateway&&!gateway.Ready&&!gateway.AccountBlocked){gateway.RetryInitialize();return;}}if(!EnsureAuthorizedSocial())return;
             if(session==null){if(action=="retry"){TrySession();needsRefresh=session!=null;}Reflow(1);return;}
             if(action=="search"){
                 string clean;if(!SocialBackendClient82.TryTeamSearch109(searchDraft,out clean)){localNotice=OnlineTeamsText82.T("Rejected");Reflow(1);return;}
@@ -416,6 +422,7 @@ namespace HeartOfTheRain.App.OnlineSocial
                 accessCreate=accessCreate,details=inspectDetails?team:null,detailsOpen=inspectDetails,nameDraft=nameDraft,descriptionDraft=descriptionDraft,nameCount=SocialBackendClient82.TeamTextLength109(nameDraft),badgeId=badgeId,badgeDraft=badgeDraft,inputError=inputError,inputErrorField=inputErrorField,searchQuery=searchQuery,inviteText=team==null?"":team.name+"\n"+team.teamId,mutationError=mutationNotice109,
                 status=unconfigured?"":localNotice.Length>0?localNotice:mutationNotice109.Length>0?mutationNotice109:(authorizing||refreshing||status?.state==SocialViewState82.Loading)?"":session==null?OnlineTeamsText82.T("Unavailable"):OnlineTeamsText82.Status(status)};
             double phase=AuthorizationNow;NavigationDiagnostics124.Shared.Record(NavigationEvent124.TeamsViewBase,(int)Math.Round((phase-viewStarted)*1000));
+            result.deviceProgress471=DeviceProgress471;result.summary471=TeamSummary471(team);FillManagement471(result);
             FillChatView110(result);double next=AuthorizationNow;NavigationDiagnostics124.Shared.Record(NavigationEvent124.TeamsViewChat,(int)Math.Round((next-phase)*1000));phase=next;
             if(modal=="invite"||modal=="invitations112"||modal=="invite-detail112")FillInviteView112(result);next=AuthorizationNow;NavigationDiagnostics124.Shared.Record(NavigationEvent124.TeamsViewInvite,(int)Math.Round((next-phase)*1000));phase=next;
             FillLeaveView113(result);validatedViewRevision=session?.PresentationRevision??-1;NavigationDiagnostics124.Shared.Record(NavigationEvent124.TeamsViewLeave,(int)Math.Round((AuthorizationNow-phase)*1000));return result;
@@ -544,7 +551,7 @@ namespace HeartOfTheRain.App.OnlineSocial
         static Color ColorOf(string text){Color value;return ColorUtility.TryParseHtmlString(text,out value)?value:Color.white;}
         public void RevealInput109(RectTransform input){if(!input||!scroll||!viewport||!content||!input.IsChildOf(content))return;Canvas.ForceUpdateCanvases();var corners=new Vector3[4];input.GetWorldCorners(corners);var upper=viewport.InverseTransformPoint(corners[1]);var lower=viewport.InverseTransformPoint(corners[0]);float reserve=0;if(TouchScreenKeyboard.visible)reserve=TouchScreenKeyboard.area.height>0?TouchScreenKeyboard.area.height/Math.Max(.1f,canvas.scaleFactor):Screen.height*.35f/Math.Max(.1f,canvas.scaleFactor);float move=lower.y<viewport.rect.yMin+reserve+12?viewport.rect.yMin+reserve+12-lower.y:upper.y>viewport.rect.yMax-8?viewport.rect.yMax-8-upper.y:0;float range=Math.Max(0,content.rect.height-viewport.rect.height);if(range>0&&Math.Abs(move)>.1f){content.anchoredPosition+=new Vector2(0,move);scroll.verticalNormalizedPosition=Mathf.Clamp01(1-content.anchoredPosition.y/range);}}
         long observedRevision=-2;float observedPosition=-1;int observedLayout=-1;
-        void LateUpdate(){if(Time.frameCount>layoutFrame&&(session==null||session.PresentationRevision!=observedRevision||scroll.verticalNormalizedPosition!=observedPosition||layoutFrame!=observedLayout))ObserveRead();if(TouchScreenKeyboard.visible&&EventSystem.current&&EventSystem.current.currentSelectedGameObject){var input=EventSystem.current.currentSelectedGameObject.GetComponent<InputField>();if(input&&input.isFocused)RevealInput109(input.GetComponent<RectTransform>());}}
+        void LateUpdate(){if(!IsVisible)return;if(Time.frameCount>layoutFrame&&(session==null||session.PresentationRevision!=observedRevision||scroll.verticalNormalizedPosition!=observedPosition||layoutFrame!=observedLayout))ObserveRead();if(TouchScreenKeyboard.visible&&EventSystem.current&&EventSystem.current.currentSelectedGameObject){var input=EventSystem.current.currentSelectedGameObject.GetComponent<InputField>();if(input&&input.isFocused)RevealInput109(input.GetComponent<RectTransform>());}}
         bool ObserveRead(){
             observedRevision=session?.PresentationRevision??-1;observedPosition=scroll?scroll.verticalNormalizedPosition:-1;observedLayout=layoutFrame;
             if(!IsVisible||tab!=0||mail110||modal.Length>0||refreshing||session==null||browsingOlder){session?.SetMessageViewportAtLatest(false);observedRevision=-2;return false;}

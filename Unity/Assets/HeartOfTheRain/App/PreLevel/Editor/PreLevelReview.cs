@@ -23,7 +23,7 @@ namespace HeartOfTheRain.App.PreLevel.Editor
                 count++;
             }
             var a=AssetDatabase.LoadAssetAtPath<PreLevelAssets>(Root+"/PreLevelAssets.asset");
-            if(!a||!a.home||!a.gameplay||a.gameplay.boards.levels.Length!=50)throw new System.Exception("Missing Home/gameplay/level bindings.");
+            if(!a||!a.home||!a.gameplay||!a.gameplay.boards||a.gameplay.boards.levels?.Length!=Profile.CampaignProgression.MaxSupportedLevel)throw new System.Exception("Missing Home/gameplay/level bindings.");
             Debug.Log("M56 bindings and "+count+" sprite imports pass. Inspect Play mode for actual color, font and interaction parity.");
         }
         [MenuItem("Heart of the Rain/App/M56/Capture Actual Game View")]

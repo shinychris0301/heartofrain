@@ -42,7 +42,7 @@ namespace HeartOfTheRain.Verification {
         static Report report;static HomePage home;static HomeLevelFlow flow;static PlayerProfileHost host;static ServerGameSession server;static GameplayScreen game;
         static ReplayJob continuation;static int phase,index;static bool launched,finished,done,ok;static string why,output;static double deadline;static float oldTime;
         static ProfilePage profilePage;static string appearanceBefore;static bool leaderboardOptIn;
-        static DailyGiftPage daily;static WellworksPage works;static RainCupPage cup;static ServerRewardsCoordinator rewards;
+        static DailyGiftPage daily;static RainCupPage cup;static ServerRewardsCoordinator rewards;
         static double pageAt;static bool victoryCaptured;static long rewardRevision;static Action settledDialogCheck;static string sleepToken,heldAttempt;static bool lastFocus=true,lastPause;
         static bool firstBadgeReadChecked;static int initialBadgeBatches;static int interstitialShows;
         // Guard against an interstitial during Play or a replayed-level win.
@@ -71,7 +71,12 @@ namespace HeartOfTheRain.Verification {
             finally{for(int n=0;n<canvases.Length;n++){canvases[n].renderMode=RenderMode.ScreenSpaceOverlay;canvases[n].worldCamera=cameras[n];canvases[n].planeDistance=distances[n];}RenderTexture.active=previous;RenderTexture.ReleaseTemporary(target);if(image)UnityEngine.Object.Destroy(image);UnityEngine.Object.Destroy(node);Canvas.ForceUpdateCanvases();}
         }
         static void PageText(object page){var canvas=Field<Canvas>(page,"canvas");var text=canvas.GetComponentsInChildren<Text>().Where(t=>t.isActiveAndEnabled&&!string.IsNullOrEmpty(t.text)).ToArray();Check(text.Length>5,"Actual reward page has visible text");foreach(var label in text){Check(!label.supportRichText,"Reward text is literal: "+label.name);Check(label.preferredHeight<=label.rectTransform.rect.height+1.5f,"Actual reward text fits: "+label.name);}}
-        static void HomeBadge(string id,string expected){Check((id=="daily"?home.State.dailyStatus:id=="wellworks"?home.State.wellworksStatus:home.State.cupStatus)==expected,"Authoritative Home "+id+" badge: "+expected);var nodes=Field<Dictionary<string,RectTransform>>(home,"nodes");RectTransform node;Check(nodes.TryGetValue(id+"-status",out node)&&node.GetComponent<Text>().text==GameLocale.Element(id+"-status",expected),"Actual Home "+id+" badge label matches metadata");}
+        static void HomeRewards(string dailyStatus,string cupStatus){
+            Check(home.State.dailyStatus==dailyStatus&&home.State.cupStatus==cupStatus,"Authoritative Daily Gift and Rain Cup metadata reaches Home");
+            var nodes=Field<Dictionary<string,RectTransform>>(home,"nodes");
+            Check(!nodes.ContainsKey("daily-status")&&!nodes.ContainsKey("wellworks-status"),"Daily Gift and retired Wellworks have no Home badge");
+            Check(nodes.TryGetValue("cup-status",out var cupBadge)&&cupBadge.GetComponent<Text>().text==GameLocale.Element("cup-status",cupStatus),"Actual Home Rain Cup badge label matches metadata");
+        }
         static void Check(bool value,string label){report.checks++;if(!value)throw new InvalidOperationException(label);report.passed.Add(label);}
         static string ProfileDigest(){
             string root=Path.Combine(Application.persistentDataPath,"Profiles");if(!Directory.Exists(root))return IdentityProtocol82.Sha("absent");
@@ -89,7 +94,7 @@ namespace HeartOfTheRain.Verification {
         }
         static void Launch(){
             launched=true;oldTime=Time.timeScale;Time.timeScale=1;deadline=EditorApplication.timeSinceStartup+720;
-            report=new Report{utc=DateTime.UtcNow.ToString("O"),unity=Application.unityVersion,scope="Actual Editor Play Mode ordinary gameplay, Profile and reward pages selected by external configuration; real managed guest HTTP/server wallet/pinned Windows replay worker. Labelled operator L8 unlock/seed, paid Hammer, Swap, Quit, natural OutOfMoves/Shop durable-board reconstruction/900+5/verified win, natural M67 return and Home reveal, actual Daily Gift claim, authenticated locked Wellworks/practice Cup at completed8. Portrait UGUI captures are actual ordinary page state, not injected page views. Editor identity is ephemeral; no process-restart, Android, physical input, live payments/competition, visual approval or performance certification."};
+            report=new Report{utc=DateTime.UtcNow.ToString("O"),unity=Application.unityVersion,scope="Actual Editor Play Mode ordinary gameplay, Profile and reward pages selected by external configuration; real managed guest HTTP/server wallet/pinned Windows replay worker. Labelled operator L8 unlock/seed, paid Hammer, Swap, Quit, natural OutOfMoves/Shop durable-board reconstruction/900+5/verified win, natural M67 return and Home reveal, actual Daily Gift claim, retired Wellworks routes and authenticated locked practice Cup at completed8. Portrait UGUI captures are actual ordinary page state, not injected page views. Editor identity is ephemeral; no process-restart, Android, physical input, live payments/competition, visual approval or performance certification."};
             output=Path.GetFullPath(Environment.GetEnvironmentVariable("HOTR_SERVER_GAMEPLAY_OUTPUT")??"../Verification/Evidence/ServerGameplay83");Directory.CreateDirectory(Path.Combine(output,"Native"));
             report.ordinaryProfilesBefore=ProfileDigest();string path=Environment.GetEnvironmentVariable("HOTR_SERVER_GAMEPLAY_CONTINUE_JOB");continuation=JsonUtility.FromJson<ReplayJob>(File.ReadAllText(path));report.continueFixtureSHA256=IdentityProtocol82.Sha(File.ReadAllBytes(path));
             Check(continuation.level==8&&continuation.actions.Any(a=>a.kind=="Continue")&&continuation.starting.All(n=>n==0),"sealed real natural L8 Continue history");
@@ -114,8 +119,8 @@ namespace HeartOfTheRain.Verification {
                         bool rejected=false;try{host.Service.Change(p=>{p.coins+=1000;return true;});}catch(InvalidOperationException){rejected=true;}Check(rejected&&server.Wallet.coins==1250,"legacy profile cannot grant beside server wallet");
                         phase=40;return;
                     case 40:
-                        var initialBadges=home.GetComponent<ServerRewardsSession>();if(initialBadges&&initialBadges.HomeMetadataBusy&&!initialBadges.HomeMetadataReady&&!firstBadgeReadChecked){firstBadgeReadChecked=true;Check(initialBadges.HomeDailyBadge=="\u2026"&&initialBadges.HomeWellworksBadge=="\u2026"&&initialBadges.HomeCupBadge=="\u2026","Home shows waiting, not Unavailable, during the first reward read");}if(!flow.CanOpenAppSettings||!home.PresentationInteractable||server.Busy||!initialBadges||initialBadges.HomeMetadataBusy||!initialBadges.HomeMetadataReady||home.State.dailyStatus!="Ready"||home.State.wellworksStatus!="7/10"||home.State.cupStatus!="7/10")return;
-                        HomeBadge("daily","Ready");HomeBadge("wellworks","7/10");HomeBadge("cup","7/10");Capture("Home_ServerRewardsReady");initialBadgeBatches=initialBadges.HomeMetadataBatches;rewardRevision=server.Wallet.revision;pageAt=EditorApplication.timeSinceStartup+.6;phase=41;return;
+                        var initialBadges=home.GetComponent<ServerRewardsSession>();if(initialBadges&&initialBadges.HomeMetadataBusy&&!initialBadges.HomeMetadataReady&&!firstBadgeReadChecked){firstBadgeReadChecked=true;Check(initialBadges.HomeDailyBadge=="\u2026"&&initialBadges.HomeCupBadge=="\u2026","Home reward metadata waits for the first read");}if(!flow.CanOpenAppSettings||!home.PresentationInteractable||server.Busy||!initialBadges||initialBadges.HomeMetadataBusy||!initialBadges.HomeMetadataReady||home.State.dailyStatus!="Ready"||home.State.cupStatus!="7/10")return;
+                        HomeRewards("Ready","7/10");Capture("Home_ServerRewardsReady");initialBadgeBatches=initialBadges.HomeMetadataBatches;rewardRevision=server.Wallet.revision;pageAt=EditorApplication.timeSinceStartup+.6;phase=41;return;
                     case 41:
                         if(EditorApplication.timeSinceStartup<pageAt)return;var stableBadges=home.GetComponent<ServerRewardsSession>();Check(stableBadges.HomeMetadataBatches==initialBadgeBatches&&server.Wallet.revision==rewardRevision&&!stableBadges.Coordinator.HasPending,"Idle metadata patches do not create a per-frame request loop, claim intent, or wallet revision");
                         int readEvents=0;Action changed=()=>readEvents++;server.Changed+=changed;ServerAuthorizedContext readContext;bool hasReadContext=server.TryGetReadContext(out readContext);server.Changed-=changed;Check(hasReadContext&&readContext!=null&&readContext.PlayerId==server.PlayerId&&!string.IsNullOrEmpty(readContext.CurrentAccess)&&readEvents==0&&!server.Busy,"Read context uses existing managed access without wallet publication or operation gate");
@@ -227,10 +232,10 @@ namespace HeartOfTheRain.Verification {
                         report.afterWinCoins=server.Wallet.coins;phase=30;return;
                     case 30:
                         if(Field<GameplayScreen>(flow,"gameplay")||server.Busy||VictoryCelebrationPlayer.IsPlaying(home)||!flow.CanOpenAppSettings||!home.PresentationInteractable||home.RewardRevealPlaying)return;
-                        var wonBadges=home.GetComponent<ServerRewardsSession>();if(!wonBadges.HomeMetadataReady||wonBadges.HomeMetadataBusy||home.State.wellworksStatus!="8/10"||home.State.cupStatus!="8/10")return;
+                        var wonBadges=home.GetComponent<ServerRewardsSession>();if(!wonBadges.HomeMetadataReady||wonBadges.HomeMetadataBusy||home.State.cupStatus!="8/10")return;
                         Check(report.naturalVictoryObserved&&report.naturalHomeRevealObserved,"Verified win naturally plays M67 then returns to interactive Home and completes reward reveal");
                         Check(interstitialShows==0,"A replay win and non-milestone level start show no interstitial");
-                        HomeBadge("daily","Ready");HomeBadge("wellworks","8/10");HomeBadge("cup","8/10");Check(server.Wallet.coins==400&&!wonBadges.Coordinator.HasPending,"Progress metadata refresh has no reward or claim side effect");
+                        HomeRewards("Ready","8/10");Check(server.Wallet.coins==400&&!wonBadges.Coordinator.HasPending,"Progress metadata refresh has no reward or claim side effect");
                         Check(home.State.coins==400&&home.State.stars==1&&home.State.completedLevelsInChapter==8,"Natural Home displays authoritative verified win balances");report.portraitWidth=Screen.width;report.portraitHeight=Screen.height;Capture("Home_AfterVerifiedWin");
                         daily=home.GetComponent<DailyGiftPage>();Check(daily!=null,"Ordinary host installs actual DailyGiftPage");daily.Show();pageAt=EditorApplication.timeSinceStartup+.35;phase=31;return;
                     case 31:
@@ -262,14 +267,9 @@ namespace HeartOfTheRain.Verification {
                         Check(report.dailyRevealObserved&&home.PresentationInteractable&&server.Wallet.coins==450&&server.Wallet.revision==rewardRevision&&!rewards.HasPending,"Actual foreground idle Home reveals and acknowledges one deferred receipt without another grant");phase=42;return;
                     case 42:
                         if(server.Busy||home.State.dailyStatus!=DailyGiftText.T("Tomorrow"))return;
-                        HomeBadge("daily",DailyGiftText.T("Tomorrow"));HomeBadge("wellworks","8/10");HomeBadge("cup","8/10");Check(server.Wallet.coins==450&&server.Wallet.revision==rewardRevision,"Collected Home badges reuse successful page metadata without another credit");Capture("Home_AfterDailyGift");
-                        works=home.GetComponent<WellworksPage>();works.Show();pageAt=EditorApplication.timeSinceStartup+.35;phase=35;return;
-                    case 35:
-                        if(server.Busy||Field<bool>(works,"serverBusy")||rewards.Busy||rewards.Wellworks==null||EditorApplication.timeSinceStartup<pageAt)return;
-                        var milestones=Field<WellworksView>(works,"view");Check(works.IsVisible&&!milestones.error&&milestones.enabled&&milestones.player.completed==8&&milestones.schedule.milestones[0].level==10,"Actual Wellworks page projects authenticated completed8 against first milestone10");
-                        Check(milestones.schedule.milestones.All(m=>!WellworksService.Claimed(milestones.player,m.level))&&!works.GetComponentsInChildren<HomeControlLabel>().Any(c=>c.action!=null&&c.action.StartsWith("claim-",StringComparison.Ordinal)),"Locked ordinary milestone page has no enabled or fabricated claim control");PageText(works);Capture("Wellworks_Locked8of10");rewardRevision=server.Wallet.revision;works.Request("claim-10");phase=36;return;
-                    case 36:
-                        if(Field<bool>(works,"serverBusy")||rewards.Busy||server.Busy)return;Check(server.Wallet.coins==450&&server.Wallet.revision==rewardRevision&&!rewards.HasPending,"Locked page's direct action guard cannot mint a milestone or queue an ineligible claim");Click(works,"close");Check(!works.IsVisible&&home.PresentationInteractable,"Actual Wellworks Close restores Home");
+                        HomeRewards(DailyGiftText.T("Tomorrow"),"8/10");Check(server.Wallet.coins==450&&server.Wallet.revision==rewardRevision,"Collected Home rewards reuse successful page metadata without another credit");Capture("Home_AfterDailyGift");
+                        home.Request("wellworks");home.Request("drawer-wellworks");
+                        Check(!home.GetComponent<WellworksPage>()&&home.PresentationInteractable&&!rewards.HasPending&&server.Wallet.revision==rewardRevision,"Retired Wellworks requests leave interactive Home and the server wallet intact");
                         cup=home.GetComponent<RainCupPage>();cup.Show();pageAt=EditorApplication.timeSinceStartup+.35;phase=37;return;
                     case 37:
                         if(server.Busy||Field<bool>(cup,"serverBusy")||rewards.Busy||rewards.Cup==null||EditorApplication.timeSinceStartup<pageAt)return;

@@ -1,0 +1,177 @@
+{
+  "level": 95,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "yygyygCSS",
+    "grrbggCSS",
+    "rygrgyCSS",
+    "gyCCCCCSS",
+    "ybCSSSSSS",
+    "CCCSSSSSS",
+    "##VVVVV##",
+    "##VVVVV##",
+    "##VVVVV##",
+    "##VVVVV##",
+    "##VVVVV##"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 25,
+  "goals": {
+    "coins": 25,
+    "crates": 12,
+    "swords": 50,
+    "purpleFloor": 78
+  },
+  "actors": [
+    {
+      "type": "SwordRack",
+      "anchor": [
+        7,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        7,
+        2
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        3,
+        4
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        5,
+        4
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        7,
+        4
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SafeCoinChamber",
+      "anchor": [
+        2,
+        6
+      ],
+      "footprint": [
+        5,
+        5
+      ],
+      "coins": 25,
+      "initialDial": 15
+    }
+  ],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_85827602-4eb7-487e-b9ea-31b104d5c8e7/Screens/20261122T010241_456327700_L095_OpeningSettled.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_94_100_FIELD_NOTES.md",
+      "sha256": "cb416311e1857d8f39964873ffc6de1df420a4a50f5541816a2dc723876e833d"
+    },
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_85827602-4eb7-487e-b9ea-31b104d5c8e7/Screens/20261122T010739_619335900_L095_M11_Settled.png",
+      "sha256": "14cc2bfd350f26cffec4bf27fe08f7f77f6c1911e1b1dc6ceff99e2c65e6e339",
+      "role": "opened5×5 coin bank directly exposes center purple seed"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      214.0,
+      480.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "Lower5×5 chamber is initially entirely sealed. Green→red→yellow phases are verified in video; exact later phase quotas remain obscured.",
+    "The center coin bank seed atcolumn4,row8 is directly visible in the move11 opened bank."
+  ],
+  "floor": {
+    "type": "purpleCoverage",
+    "initial": [
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "000010000",
+      "000000000",
+      "000000000"
+    ]
+  },
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred",
+  "reinforcedCrateVisualBands": 0,
+  "crateDurabilityEvidence": "Directly transcribed band/rivet stage; one contact per stage remains the runtime contact rule."
+}

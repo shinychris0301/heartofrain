@@ -1,0 +1,57 @@
+{
+  "status": "PASS_REVISION_B_TOOLS_MATERIALIZED",
+  "build": "Build057B",
+  "versionCode": 19,
+  "revision": "level57-original-v2",
+  "priorEvidenceSHA256": "58a8f27b06ca7b53d88ddb5f6c6ef3a9caa5cd8ffaa443978b694311090e4dd7",
+  "files": [
+    {
+      "source": "BuildLevel57.ps1",
+      "sourceSHA256": "61b9d82732e2086ccc7b70741baaca871eaacdc2ae9bb32b5da6b35c1b2014dc",
+      "path": "BuildLevel57.ps1",
+      "sha256": "4f54229550666191a37258b60f2fce48b6d57902b4af94d1684b6b8aa4b8df65"
+    },
+    {
+      "source": "Package-Level57GeneratedGradle.ps1",
+      "sourceSHA256": "e221dbfccf2ec7a7624256965cbd25df6c65d0a9344b2d2b5e094aa5d8f8abc8",
+      "path": "Package-Level57GeneratedGradle.ps1",
+      "sha256": "1960c7e4b45fb142cd4d33c05b835f7d5209ca3b8b4ffabb42643cffd462b384"
+    },
+    {
+      "source": "Verify-Level57Apk.ps1",
+      "sourceSHA256": "d392eb75b144998fc2d701257f414443a9909daf509173d3077974163cc08779",
+      "path": "Verify-Level57Apk.ps1",
+      "sha256": "3066a0ff48fb020b223e3a21907c902efebe55554254219fb394a52a48779b8b"
+    },
+    {
+      "source": "ChapterTwoAndroid57Build.cs",
+      "sourceSHA256": "a107cece5c08e01cadaec60f29a1b3f225f6dfc5015a0c1024a46977e3240bb0",
+      "path": "ChapterTwoAndroid57BBuild.cs",
+      "sha256": "41e3ed1ef64f1981fffca11545381f28c970ff295a559f75c0ef98ae15443593"
+    },
+    {
+      "source": "ChapterTwoAndroid57Probe.cs",
+      "sourceSHA256": "4dbf5859852f91aad9bce4bfdcc1fac28dd7ac349d7cf5bf5805dc2ae84af4dc",
+      "path": "ChapterTwoAndroid57BProbe.cs",
+      "sha256": "013153587992ee6117a9fe66fc9fac49978c2ebc239e3e8d9fa63e1cd203dc4e"
+    },
+    {
+      "source": "BuildLevel57Support.py",
+      "sourceSHA256": "9d539c6d515fec869d6ad721f8b078f3ca28f538e497ea46f65d0decb98df021",
+      "path": "BuildLevel57Support.py",
+      "sha256": "8c99c61a4d4d14da1dc5a6259bdb4638a1e9ee1304983de63525b048944e704f"
+    },
+    {
+      "source": "Freeze-Level57GeneratedProject.py",
+      "sourceSHA256": "f5190e95a81ab0dbaf4c8519e6cd10ae9d5ada848ea04c3643683b97830bd7c1",
+      "path": "Freeze-Level57GeneratedProject.py",
+      "sha256": "f5190e95a81ab0dbaf4c8519e6cd10ae9d5ada848ea04c3643683b97830bd7c1"
+    },
+    {
+      "source": "Invoke-Level57Qa.py",
+      "sourceSHA256": "5664924c4c3fc19ce330897966366a008346adb3afecf19d6b09d2133a18ee1f",
+      "path": "Invoke-Level57Qa.py",
+      "sha256": "9ef2122185329a469490e88da3d8603912d9f3f66a6ce02f29d632710f689be9"
+    }
+  ]
+}

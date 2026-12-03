@@ -29,6 +29,8 @@ namespace HeartOfTheRain.App.Home.Editor
             asset.chapterBackground = AssetDatabase.LoadAssetAtPath<Sprite>(
                 Root + "/Art/HomeChapter01_Portrait.png");
             asset.chapterTwoBackground = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/App/Journey/Art/Chapter02_GoldenHeart.png");
+            asset.chapterThreeBackground = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter003.jpg");
+            asset.chapterFourBackground = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter004.jpg");
             EditorUtility.SetDirty(asset); AssetDatabase.SaveAssets();
             Selection.activeObject = asset;
         }

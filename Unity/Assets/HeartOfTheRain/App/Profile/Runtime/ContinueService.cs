@@ -59,20 +59,64 @@ namespace HeartOfTheRain.App.Profile {
         LevelData LevelFor(AttemptRecord attempt)=>attemptLevel!=null?attemptLevel(attempt):level(attempt.level);
         static AttemptRecord Find(PlayerProfile p,string id)=>p.attempts.First(a=>a.id==id);
         public AttemptRecord Read(string id)=>Find(profiles.Read(),id);
-        public void Capture(string id,BoardCheckpoint board){
+        static string EncodeExhaustedBoard(BoardCheckpoint board){
             if(board.board.status!="Out of moves"||board.board.moves!=0||board.board.goals.All(g=>g.count==0))throw new InvalidOperationException("The board has not exhausted its moves");
-            string json=JsonUtility.ToJson(board);profiles.Change(p=>{var a=Find(p,id);if(a.state!="Started")throw new InvalidOperationException("Attempt ended");var j=a.continuation;
-                if(j.phase=="Awaiting"){if(j.checkpoint!=json)throw new InvalidOperationException("Continue board changed");return false;}
-                if(j.phase=="Purchased"||!string.IsNullOrEmpty(j.pending))throw new InvalidOperationException("Continue requires reconciliation");
-                var restored=BoardModel.FromCheckpoint(LevelFor(a),board);restored.Validate();j.phase="Awaiting";j.checkpoint=json;j.view="offer";j.quote="";return true;});
+            return JsonUtility.ToJson(board);
+        }
+        static bool CaptureBoard(AttemptRecord attempt,BoardCheckpoint board,string json,Func<LevelData> resolve){
+            if(attempt.state!="Started")throw new InvalidOperationException("Attempt ended");
+            var journal=attempt.continuation;
+            if(journal.phase=="Awaiting"){
+                if(journal.checkpoint!=json)throw new InvalidOperationException("Continue board changed");
+                return false;
+            }
+            if(journal.phase=="Purchased"||!string.IsNullOrEmpty(journal.pending))throw new InvalidOperationException("Continue requires reconciliation");
+            BoardModel.FromCheckpoint(resolve(),board).Validate();
+            journal.phase="Awaiting";journal.checkpoint=json;journal.view="offer";journal.quote="";
+            return true;
+        }
+        public void Capture(string id,BoardCheckpoint board){
+            string json=EncodeExhaustedBoard(board);
+            profiles.UpdateSnapshot(p=>{
+                var attempt=Find(p,id);
+                return CaptureBoard(attempt,board,json,()=>LevelFor(attempt));
+            });
+        }
+        bool CanQuote(AttemptRecord attempt)=>enabled&&attempt.state=="Started"&&
+            attempt.continuation.phase=="Awaiting"&&rules.Allows(attempt.continuation.count);
+        bool UpdateQuote(ContinueJournal journal,long time){
+            if(!string.IsNullOrEmpty(journal.quote)&&journal.expires>time)return false;
+            if(!string.IsNullOrEmpty(journal.pending))throw new InvalidOperationException("Pending continue must be reconciled");
+            journal.quote=Guid.NewGuid().ToString("N");journal.expires=checked(time+rules.quoteSeconds);
+            journal.coinCost=rules.coinCost;journal.extraMoves=rules.extraMoves;journal.policy=rules.policy;
+            return true;
+        }
+        static ContinueOffer ViewOffer(AttemptRecord attempt,int balance){
+            var journal=attempt.continuation;
+            return new ContinueOffer{id=journal.quote,attempt=attempt.id,cost=journal.coinCost,moves=journal.extraMoves,
+                policy=journal.policy,expires=journal.expires,balance=balance};
         }
         public ContinueOffer Quote(string id){
-            return profiles.Change(p=>{var a=Find(p,id);var j=a.continuation;if(!enabled||a.state!="Started"||j.phase!="Awaiting"||!rules.Allows(j.count))return null;
-                if(string.IsNullOrEmpty(j.quote)||j.expires<=now()){
-                    if(!string.IsNullOrEmpty(j.pending))throw new InvalidOperationException("Pending continue must be reconciled");
-                    j.quote=Guid.NewGuid().ToString("N");j.expires=checked(now()+rules.quoteSeconds);j.coinCost=rules.coinCost;j.extraMoves=rules.extraMoves;j.policy=rules.policy;
-                }
-                return new ContinueOffer{id=j.quote,attempt=id,cost=j.coinCost,moves=j.extraMoves,policy=j.policy,expires=j.expires,balance=p.coins};});
+            long time=now();
+            var player=profiles.UpdateSnapshot(p=>{
+                var attempt=Find(p,id);
+                return CanQuote(attempt)&&UpdateQuote(attempt.continuation,time);
+            });
+            var saved=Find(player,id);
+            return CanQuote(saved)?ViewOffer(saved,player.coins):null;
+        }
+        // All inputs come from the settled gameplay board. The worker does not
+        // resolve Unity assets or call the gameplay clock.
+        internal (ContinueOffer offer,int balance) PrepareExhaustion(string id,BoardCheckpoint board,LevelData definition,long time){
+            string json=EncodeExhaustedBoard(board);
+            var player=profiles.UpdateSnapshot(p=>{
+                var attempt=Find(p,id);
+                bool captured=CaptureBoard(attempt,board,json,()=>definition);
+                bool quoted=CanQuote(attempt)&&UpdateQuote(attempt.continuation,time);
+                return captured||quoted;
+            });
+            var saved=Find(player,id);
+            return (CanQuote(saved)?ViewOffer(saved,player.coins):null,player.coins);
         }
         public void SetView(string id,string view){if(view!="offer"&&view!="shop")throw new ArgumentException("Invalid continue view");profiles.Change(p=>{var a=Find(p,id);if(a.state!="Started"||a.continuation.phase!="Awaiting"||!string.IsNullOrEmpty(a.continuation.pending))throw new InvalidOperationException("Continue is busy");a.continuation.view=view;return true;});}
         public string Prepare(string id,string quote){

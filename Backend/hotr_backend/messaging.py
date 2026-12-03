@@ -14,6 +14,25 @@ from .guards import require_actor
 from .service import ServiceError
 
 
+# The QA team has real members. Exclude its stable ID from public discovery and standings only.
+STAGING_QA_TEAM_ID = '7b2fa6b0fbdd4303a8ed73bf674e3563'
+
+# Both the team summary and weekly standings use these committed donations.
+VISIBLE_TEAM_HELP_DONATIONS = '''
+    FROM team_life_donations d JOIN team_life_requests r ON r.id=d.request_id
+    LEFT JOIN account_states a ON a.player_id=r.player_id
+    WHERE d.created_at>=? AND d.created_at<? AND COALESCE(a.state,'Active')='Active'
+    AND NOT EXISTS(SELECT 1 FROM social_blocks b WHERE
+        (b.blocker_id=? AND b.blocked_id=r.player_id) OR
+        (b.blocker_id=r.player_id AND b.blocked_id=?))'''
+
+
+def team_help_week(now):
+    # Unix day zero is Thursday; -3 is the preceding Monday.
+    start = ((now // 86400 + 3) // 7 * 7 - 3) * 86400
+    return start, start + 7 * 86400
+
+
 def text(value, maximum, *, empty=False, multiline=False):
     if not isinstance(value, str):
         raise ServiceError(422, 'invalid_text')
@@ -141,11 +160,11 @@ class Messaging:
         # acquire a newly consequential outcome after another member changes.
         return hashlib.sha256(canonical(['team-membership-v3', player, team_id, team['owner_id'], count, events]).encode('ascii')).hexdigest()[:32]
 
-    def teams(self, actor, after='', limit=50, query=''):
+    def teams(self, actor, after='', limit=50, query='', *, available_only=False):
         query = team_query(query)
         if after:
             identity(after)
-        if type(limit) is not int or not 1 <= limit <= 100:
+        if type(limit) is not int or not 1 <= limit <= 100 or type(available_only) is not bool:
             raise ServiceError(422, 'invalid_request')
         with self.database.read() as db:
             self._guard(db, actor)
@@ -155,9 +174,13 @@ class Messaging:
                                lambda name: unicodedata.normalize('NFC', name.casefold()), deterministic=True)
             search = " AND (instr(hotr_team_name109(t.name),?)>0 OR t.id=? OR EXISTS(SELECT 1 FROM team_public_codes c WHERE c.team_id=t.id AND lower(c.code)=?))" if query else ''
             code_query = query[1:] if query.startswith('#') else query
-            parameters = (after, query, query, code_query, limit + 1) if query else (after, limit + 1)
-            rows = db.execute("SELECT t.* FROM social_teams t LEFT JOIN account_states a ON a.player_id=t.owner_id WHERE t.active=1 AND t.id>? AND COALESCE(a.state,'Active')='Active'"
-                              + search + ' ORDER BY t.id LIMIT ?', parameters).fetchall()
+            search_parameters = (query, query, code_query) if query else ()
+            # Capacity is a live membership fact. Filter before the page limit,
+            # keeping the existing literal search and primary-key cursor.
+            available = ' AND (SELECT COUNT(*) FROM social_team_members m WHERE m.team_id=t.id)<?' if available_only else ''
+            parameters = (after, STAGING_QA_TEAM_ID, *((self.capacity,) if available_only else ()), *search_parameters, limit + 1)
+            rows = db.execute("SELECT t.* FROM social_teams t LEFT JOIN account_states a ON a.player_id=t.owner_id WHERE t.active=1 AND t.id>? AND t.id<>? AND COALESCE(a.state,'Active')='Active'"
+                              + available + search + ' ORDER BY t.id LIMIT ?', parameters).fetchall()
             page = rows[:limit]
             own = db.execute('SELECT team_id FROM social_team_members WHERE player_id=?', (actor.player,)).fetchone()
             return {'teams': [self._view_team(db, row) for row in page], 'myTeamId': own['team_id'] if own else None,
@@ -178,6 +201,77 @@ class Messaging:
                 result['members'] = [{'playerId': r['player_id'], 'displayName': r['display_name'] or 'Player',
                                       'isOwner': r['player_id'] == team['owner_id']} for r in db.execute(
                     "SELECT m.player_id,s.display_name FROM social_team_members m LEFT JOIN social_profiles s ON s.player_id=m.player_id LEFT JOIN account_states a ON a.player_id=m.player_id WHERE m.team_id=? AND COALESCE(a.state,'Active')='Active' ORDER BY m.joined_at,m.player_id", (team_id,)) if not blocked(db, actor.player, r['player_id'])]
+            return result
+
+    def removed_team_members(self, actor, team_id, after='', limit=8):
+        """Owner-only visible removal records, without inventing new roles."""
+        if after:
+            identity(after)
+        if type(limit) is not int or not 1 <= limit <= 100:
+            raise ServiceError(422, 'invalid_request')
+        with self.database.read() as db:
+            self._guard(db, actor)
+            self._member(db, actor, team_id, owner=True)
+            rows = db.execute('''SELECT b.player_id,s.display_name FROM social_team_bans b
+                JOIN players p ON p.id=b.player_id LEFT JOIN social_profiles s ON s.player_id=b.player_id
+                LEFT JOIN account_states a ON a.player_id=b.player_id
+                WHERE b.team_id=? AND b.player_id>? AND COALESCE(a.state,'Active')='Active'
+                AND NOT EXISTS(SELECT 1 FROM social_blocks x WHERE
+                    (x.blocker_id=? AND x.blocked_id=b.player_id) OR
+                    (x.blocker_id=b.player_id AND x.blocked_id=?))
+                ORDER BY b.player_id LIMIT ?''', (team_id, after, actor.player, actor.player, limit + 1)).fetchall()
+            page = rows[:limit]
+            return {'teamId': team_id,
+                    'members': [{'playerId': row['player_id'], 'displayName': row['display_name'] or 'Player'} for row in page],
+                    'nextCursor': page[-1]['player_id'] if page else after, 'hasMore': len(rows) > limit}
+
+    def team_summary(self, actor, team_id):
+        """Read-only team facts and this UTC week's durable help activity.
+
+        Legacy team/directory responses stay unchanged. Help totals describe
+        successful donations by the current visible roster, never claims or
+        animation events. No local progress or reward is imported here.
+        """
+        with self.database.read() as db:
+            actor = self.authority._read_actor(db, actor)
+            self._guard(db, actor)
+            team = self._team(db, team_id)
+            result = self._view_team(db, team)
+            member = bool(db.execute('SELECT 1 FROM social_team_members WHERE player_id=? AND team_id=?',
+                                     (actor.player, team_id)).fetchone())
+            week_start, week_end = team_help_week(actor.now)
+            visible = db.execute('''SELECT m.player_id,s.display_name,
+                COALESCE(s.leaderboard_opt_in,0) AS opted_in,p.completed
+                FROM social_team_members m JOIN players p ON p.id=m.player_id
+                LEFT JOIN social_profiles s ON s.player_id=m.player_id
+                LEFT JOIN account_states a ON a.player_id=m.player_id
+                WHERE m.team_id=? AND COALESCE(a.state,'Active')='Active'
+                AND NOT EXISTS(SELECT 1 FROM social_blocks b WHERE
+                    (b.blocker_id=? AND b.blocked_id=m.player_id) OR
+                    (b.blocker_id=m.player_id AND b.blocked_id=?))
+                ORDER BY m.joined_at,m.player_id''', (team_id, actor.player, actor.player)).fetchall()
+            helps = {row['player_id']: row['amount'] for row in db.execute(
+                'SELECT d.player_id,COUNT(*) AS amount' + VISIBLE_TEAM_HELP_DONATIONS +
+                ' AND r.team_id=? GROUP BY d.player_id',
+                (week_start, week_end, actor.player, actor.player, team_id))}
+            owner = next((row for row in visible if row['player_id'] == team['owner_id']), None)
+            score_available = bool(owner and owner['opted_in'] and team_id != STAGING_QA_TEAM_ID)
+            roster = [{'playerId': row['player_id'], 'displayName': row['display_name'] or 'Player',
+                       'isOwner': row['player_id'] == team['owner_id'],
+                       'weeklyHelps': helps.get(row['player_id'], 0),
+                       'score': row['completed'] if row['opted_in'] else 0,
+                       'scoreAvailable': bool(row['opted_in'])} for row in visible]
+            result.update(isMember=member, serverUtc=actor.now, weekStartsAt=week_start, weekEndsAt=week_end,
+                          weeklyHelps=sum(row['weeklyHelps'] for row in roster),
+                          score=sum(row['score'] for row in roster) if score_available else 0,
+                          scoreAvailable=score_available,
+                          scoreSource='server_verified_opted_in_team_completed_levels',
+                          accessType='Open', requiredLevel=0)
+            if member:
+                is_owner = team['owner_id'] == actor.player
+                result.update(members=roster, membershipVersion=self._membership_version(db, actor.player, team_id),
+                              leaveClosesTeam=is_owner and result['memberCount'] == 1,
+                              leaveRestrictionReason='transfer_ownership_first' if is_owner and result['memberCount'] > 1 else '')
             return result
 
     def create_team(self, actor, request):

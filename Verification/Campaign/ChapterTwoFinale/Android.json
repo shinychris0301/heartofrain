@@ -1,0 +1,73 @@
+{
+  "previousBuild": {
+    "versionCode": 367,
+    "completed": 100,
+    "homeArt": {
+      "courtyard": 0.9999,
+      "canal": 0.3297
+    }
+  },
+  "intermediateUpgrade369": {
+    "previousVersionCode": 367,
+    "versionCode": 369,
+    "installedSHA256": "30f3b2543416a68184f07879c005ef02fa146b62c00b4eedc3e787204bbb4890",
+    "completed": 100,
+    "homeArt": {
+      "courtyard": 0.328,
+      "canal": 0.9977
+    },
+    "coins": 8250,
+    "preservedRewards": 2,
+    "preservedAttempts": 100,
+    "android": "14"
+  },
+  "upgrade": {
+    "previousVersionCode": 369,
+    "versionCode": 370,
+    "installedSHA256": "e89398230d96d7c3a2d57ea6cc11d423f63f892237b0a0ffcb439bd54e37beec",
+    "completed": 100,
+    "homeArt": {
+      "courtyard": 0.328,
+      "canal": 0.9977
+    },
+    "coins": 8250,
+    "preservedRewards": 2,
+    "preservedAttempts": 100,
+    "android": "14"
+  },
+  "firstClear": {
+    "seed": 931389732,
+    "gestures": 20,
+    "story": {
+      "opening": {
+        "courtyard": 0.836,
+        "canal": 0.5125
+      },
+      "chapter3": {
+        "courtyard": 0.3259,
+        "canal": 0.9151
+      },
+      "visibleHeadingPixels": 7876
+    },
+    "homeArt": {
+      "courtyard": 0.328,
+      "canal": 0.9977
+    },
+    "interstitialShown": true,
+    "level101Gated": true,
+    "reward": {
+      "earlyStartTapSeconds": [
+        0.25,
+        0.609,
+        1.281,
+        1.953,
+        2.672
+      ],
+      "autoFinishSecondsAfterCreditObserved": 4.688,
+      "noNewAttemptsFromEarlyTaps": true,
+      "coinsBefore": 7250,
+      "coinsAfter": 8250,
+      "frontierAfterAutoFinish": true
+    }
+  }
+}

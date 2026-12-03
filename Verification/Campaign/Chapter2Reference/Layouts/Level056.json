@@ -1,0 +1,174 @@
+{
+  "level": 56,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "ggyyFFFF#",
+    "yyrFFFF##",
+    "?gFFFF##R",
+    "gFFFF##RR",
+    "FFFF##RRR",
+    "FFF##RRRR",
+    "FF##RRRRR",
+    "F##RRRRRR",
+    "##RRRRRRR",
+    "#RRRRRRRR",
+    "#RRRRRRRR"
+  ],
+  "legend": {
+    "#": "outside board",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "?": "regular tile obscured or replaced by external starter/event power",
+    "F": "flower/foliage cover",
+    "R": "emerald/crystal pillar occupied cell"
+  },
+  "moves": 26,
+  "goals": {
+    "crystals": 8,
+    "flowers": 26,
+    "darkFloor": 74
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_fb241dd1-ce44-47ee-beff-5c4b941d7e42/Screens/20261112T003539_400676000_BS_L056_Opening.png",
+      "sha256": "628ae49c3b3c766f6d54a5ebea749dbb9f826a00a6367bc2ef635abb3305b638"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_55_56_FIELD_NOTES.md",
+      "sha256": "ed03aa005afd1791e01f09092f5f4a625a599a068dc98c370dbc67913b898e6d"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      89,
+      416
+    ],
+    "pitch": [
+      90.3,
+      90.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "crystalPillar",
+      "x": 1,
+      "row": 9,
+      "width": 1,
+      "height": 2,
+      "baseRow": 10,
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 2,
+      "row": 8,
+      "width": 1,
+      "height": 3,
+      "baseRow": 10,
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 3,
+      "row": 7,
+      "width": 1,
+      "height": 4,
+      "baseRow": 10,
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 4,
+      "row": 6,
+      "width": 1,
+      "height": 5,
+      "baseRow": 10,
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 5,
+      "row": 5,
+      "width": 1,
+      "height": 6,
+      "baseRow": 10,
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 6,
+      "row": 4,
+      "width": 1,
+      "height": 7,
+      "baseRow": 10,
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 7,
+      "row": 3,
+      "width": 1,
+      "height": 8,
+      "baseRow": 10,
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 8,
+      "row": 2,
+      "width": 1,
+      "height": 9,
+      "baseRow": 10,
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    }
+  ],
+  "uncertainties": [
+    "External Orb starter hides color at column0 row2.",
+    "The six lower-right purple source cells are partially concealed by pillars, but the visible rectangle at source pixels584..850/1187..1360 and80 active cells minus74 targets reconcile their exact positions."
+  ],
+  "initialClearedFloorTopDown": [
+    {
+      "x": 6,
+      "row": 9
+    },
+    {
+      "x": 6,
+      "row": 10
+    },
+    {
+      "x": 7,
+      "row": 9
+    },
+    {
+      "x": 7,
+      "row": 10
+    },
+    {
+      "x": 8,
+      "row": 9
+    },
+    {
+      "x": 8,
+      "row": 10
+    }
+  ]
+}

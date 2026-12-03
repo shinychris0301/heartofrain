@@ -1,5 +1,6 @@
 using System;
 using HeartOfTheRain.App.Localization;
+using HeartOfTheRain.M46;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,8 +10,8 @@ namespace HeartOfTheRain.M47 {
   void UpdateOpeningRam424(){
    if(hud==null||board==null)return;
    bool visible=board.GuidedOpeningRamPending&&CanAct;Vector2 point=Vector2.zero;float pixels=0;Rect bounds=default(Rect);
-   if(visible){point=view.WorldToScreenPoint(root.TransformPoint(Position((board.Level.columns-1)*.5f,board.Level.freeOpeningRamRow)));pixels=view.pixelHeight/(2*view.orthographicSize);var a=view.WorldToScreenPoint(root.TransformPoint(Position(0,board.Level.rows-1)));var b=view.WorldToScreenPoint(root.TransformPoint(Position(board.Level.columns-1,0)));bounds=Rect.MinMaxRect(a.x-pixels*.5f,b.y-pixels*.5f,b.x+pixels*.5f,a.y+pixels*.5f);}
-   hud.SetOpeningRamGuide425(visible,boosterSelection==2,point,pixels,board.Level.columns,bounds,visible&&OpeningRamReducedMotion425!=null&&OpeningRamReducedMotion425());
+   if(visible){bounds=TutorialBoardScreenBounds();pixels=bounds.height/board.Level.rows;point=new Vector2(bounds.center.x,bounds.yMin+(board.Level.freeOpeningRamRow+.5f)*pixels);}
+   hud.SetOpeningRamGuide425(visible,boosterSelection==2,point,pixels,board.Level.columns,bounds,visible&&OpeningRamReducedMotion425!=null&&OpeningRamReducedMotion425(),board.Level);
   }
  }
  public sealed partial class GameplayHUD {
@@ -25,7 +26,7 @@ namespace HeartOfTheRain.M47 {
   public bool OpeningRamTargetReady425=>OpeningRamTutorialPhase425==RamTutorialPhase425.Aim;
   public Vector2 OpeningRamButtonPoint424=>ScreenBounds425(boosterFrames[2].rectTransform).center;
   public Rect OpeningRamCardScreen425=>ramCard425?ScreenBounds425(ramCard425):default(Rect);
-  public bool AllowsOpeningRamTarget425(Vector2 screen)=>OpeningRamTargetReady425&&ramTarget425.Contains(screen);
+  public bool AllowsOpeningRamTarget425(Vector2 screen)=>OpeningRamTargetReady425&&(ramShade425.HasBoardMask?ramShade425.AllowsBoardTarget(screen):ramTarget425.Contains(screen));
   public void ExplainOpeningRam425(){ramExplained425=true;}
   public void ResetOpeningRamTutorial425(){ramExplained425=false;ramPhase425=RamTutorialPhase425.Hidden;if(ramRoot425)ramRoot425.gameObject.SetActive(false);RestoreRamBadge425();}
   void RestoreRamBadge425(){if(!ramBadgeHidden425)return;ramBadgeHidden425=false;counts[2].gameObject.SetActive(true);var badge=boosterButtons[2].transform.Find("Badge_Count");if(badge)badge.gameObject.SetActive(true);}
@@ -44,7 +45,7 @@ namespace HeartOfTheRain.M47 {
    ramTag425=RamNode425("Free Ram activation badge",ramRoot425);var tag=ramTag425.gameObject.AddComponent<RamTutorialCard425>();tag.isFreeBadge=true;tag.raycastTarget=true;var click=ramTag425.gameObject.AddComponent<Button>();click.targetGraphic=tag;click.onClick.AddListener(()=>BoosterPressed?.Invoke(2));ramFree425=RamText425("Free charge label",ramTag425,25,new Color32(255,252,232,255));ramFree425.rectTransform.anchorMin=Vector2.zero;ramFree425.rectTransform.anchorMax=Vector2.one;ramFree425.rectTransform.offsetMin=new Vector2(5,2);ramFree425.rectTransform.offsetMax=new Vector2(-5,-2);
    ramHand425=RamNode425("Animated tap hand",ramRoot425);ramHand425.sizeDelta=new Vector2(64,76);var hand=ramHand425.gameObject.AddComponent<Image>();hand.sprite=assets.Get("Icon_Hand");hand.preserveAspect=true;hand.raycastTarget=false;var outline=ramHand425.gameObject.AddComponent<Outline>();outline.effectColor=new Color32(7,35,51,240);outline.effectDistance=new Vector2(2,-2);
   }
-  public void SetOpeningRamGuide425(bool visible,bool rowSelected,Vector2 rowScreen,float cellPixels,int columns,Rect boardScreen,bool reducedMotion){
+  public void SetOpeningRamGuide425(bool visible,bool rowSelected,Vector2 rowScreen,float cellPixels,int columns,Rect boardScreen,bool reducedMotion,LevelData level=null){
    if(!safe||!visible&&!ramRoot425)return;if(!ramRoot425)BuildRam425();if(ramRoot425.gameObject.activeSelf!=visible)ramRoot425.gameObject.SetActive(visible);
    if(!visible){RestoreRamBadge425();return;}
    ramPhase425=rowSelected?RamTutorialPhase425.Aim:ramExplained425?RamTutorialPhase425.Explain:RamTutorialPhase425.Discover;
@@ -52,11 +53,14 @@ namespace HeartOfTheRain.M47 {
    for(int i=0;i<4;i++)boosterButtons[i].interactable=i==2;
    var tool=ScreenBounds425(boosterFrames[2].rectTransform);float scale=canvas.scaleFactor;var toolHole=tool;toolHole.xMin-=9*scale;toolHole.xMax+=9*scale;toolHole.yMin-=9*scale;toolHole.yMax+=9*scale;
    ramTarget425=Rect.MinMaxRect(rowScreen.x-columns*cellPixels*.5f,rowScreen.y-cellPixels*.52f,rowScreen.x+columns*cellPixels*.5f,rowScreen.y+cellPixels*.52f);
+   var targets=level!=null?new RectInt(0,level.freeOpeningRamRow,level.columns,1):default;
+   ramShade425.SetBoardMask(rowSelected?level:null,LocalRect425(boardScreen),targets);
+   if(ramShade425.HasBoardMask){ramTarget425=ramShade425.TargetScreenBounds;rowScreen=ramTarget425.center;}
    Rect focus=ramPhase425==RamTutorialPhase425.Aim?ramTarget425:toolHole;Rect extra=ramPhase425==RamTutorialPhase425.Explain?boardScreen:ramPhase425==RamTutorialPhase425.Aim?toolHole:default(Rect);
-   ramShade425.Set(LocalRect425(focus),LocalRect425(extra),ramPhase425!=RamTutorialPhase425.Discover,LocalRect425(ScreenBounds425((RectTransform)settings.transform)));
+   ramShade425.Set(LocalRect425(focus),LocalRect425(extra),ramPhase425!=RamTutorialPhase425.Discover,LocalRect425(ScreenBounds425((RectTransform)settings.transform)),level!=null && ramPhase425==RamTutorialPhase425.Explain);
    PositionRam425(ramFocus425,focus.center,focus.size/scale);
-   bool discover=ramPhase425==RamTutorialPhase425.Discover;PositionRam425(ramCard425,discover?new Vector2(Screen.safeArea.center.x,Screen.safeArea.center.y):new Vector2(Screen.safeArea.center.x,Screen.safeArea.yMax-335*scale),new Vector2(600,discover?146:190));
-   ramIcon425.gameObject.SetActive(!discover);ramIcon425.anchoredPosition=new Vector2(-205,0);ramTitle425.rectTransform.anchoredPosition=discover?Vector2.zero:new Vector2(80,53);ramTitle425.rectTransform.sizeDelta=discover?new Vector2(560,112):new Vector2(350,58);ramBody425.gameObject.SetActive(!discover);ramBody425.rectTransform.anchoredPosition=new Vector2(80,-28);ramBody425.rectTransform.sizeDelta=new Vector2(350,102);
+   bool discover=ramPhase425==RamTutorialPhase425.Discover;
+   LayoutLineTutorialCard(ramPhase425,boardScreen,ramTarget425,ramCard425,ramIcon425,ramTitle425,ramBody425);
    PositionRam425(ramTag425,new Vector2(tool.center.x,tool.yMin+15*scale),new Vector2(162,40));
    float bob=reducedMotion?0:6*Mathf.Sin(Time.unscaledTime*3.5f);var tap=ramPhase425==RamTutorialPhase425.Aim?rowScreen:tool.center;ramHand425.localRotation=Quaternion.Euler(0,0,ramPhase425==RamTutorialPhase425.Aim?0:180);PositionRam425(ramHand425,tap+new Vector2(24,(ramPhase425==RamTutorialPhase425.Aim?-47:60)+bob)*scale,new Vector2(64,76));
    if(ramLocale425!=GameLocale.Current||ramWordsPhase425!=ramPhase425){ramLocale425=GameLocale.Current;ramWordsPhase425=ramPhase425;int lang=Mathf.Clamp(ramLocale425,0,4);ramTitle425.text=(discover?new[]{"Let's try the RAM!","¡Probemos el ARIETE!","Essayons le BÉLIER !","Probieren wir den RAMMBOCK!","Давайте попробуем ТАРАН!"}:new[]{"Ram","Ariete","Bélier","Rammbock","Таран"})[lang];ramBody425.text=(ramPhase425==RamTutorialPhase425.Explain?new[]{"Clears an entire row.\nTap the free Ram again to select it.","Despeja una fila entera.\nToca otra vez el ariete gratis para elegirlo.","Efface toute une ligne.\nTouchez encore le bélier gratuit pour le choisir.","Räumt eine ganze Reihe.\nTippe erneut auf den kostenlosen Rammbock.","Очищает целый ряд.\nНажмите бесплатный таран ещё раз, чтобы выбрать его."}:new[]{"Tap the highlighted row.\nThis charge is free.","Toca la fila resaltada.\nEsta carga es gratis.","Touchez la ligne indiquée.\nCette charge est gratuite.","Tippe auf die markierte Reihe.\nDiese Ladung ist kostenlos.","Коснитесь выделенного ряда.\nЭтот заряд бесплатный."})[lang];ramFree425.text=new[]{"Free","Gratis","Gratuit","Gratis","Бесплатно"}[lang];}

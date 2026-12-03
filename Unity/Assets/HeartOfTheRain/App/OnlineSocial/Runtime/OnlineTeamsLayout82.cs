@@ -11,6 +11,8 @@ namespace HeartOfTheRain.App.OnlineSocial
         public int tab;public bool regional,countryLoaded;public string regionCode="",countryError="",countryQuery="";public int countryPage;public SocialTeamLeaderboard89 ranks;
         public SocialTeams82 directory;
         public SocialTeam82 team;
+        public SocialTeamSummary471 summary471;public bool deviceProgress471;
+        public SocialRemovedTeamMembers471 removed471;public bool removedOpen471,removedReady471,removedHasBack471;public string removedStatus471="";
         public SocialMessages82 chat;
         public bool accessCreate,detailsOpen;public int nameCount;public SocialTeam82 details;public string searchQuery="",nameDraft="",descriptionDraft="",badgeId="drop",badgeDraft="drop",inputError="",inputErrorField="",inviteText="",mutationError="";
         public bool giftsOpen110,mail110,composing110,keyboard110,serviceReady110,offline110,hasNewMessages110,composerAvailable110;

@@ -1,0 +1,7 @@
+# Golden Heart 0.9.208 (397)
+
+The subsequent device investigation reproduced a remaining Level 138 timing defect on build 397's background playback path. The correction was verified on the realme in a separate QA package. [Level 138 investigation](../TurtlePowerStrike/README.md#level-138-on-the-realme-note-60x)
+
+A power-up struck by a rolling Turtle stays visible as its activation begins. Follow-on power-ups activate when the parent effect reaches them. A blocked Rocket path can wait for a falling tile while the other direction keeps moving. Unity verified 80 handoffs and rendered the Orb handoff and a follow-on Bomb. The signed package contains the revised playback code and all 150 level definitions. Package checks confirmed the established release signer, ARM64 and 16 KB alignment. [Gameplay verification](../TurtlePowerStrike/README.md) · [Signed APK](../../../Release/RuStore/Builds/GoldenHeart_0.9.208_397.apk) · [Build receipt](Build.json) · [Package audit](PackagedGameplayFixes.json)
+
+The realme Note 60x on Android 16 upgraded in place from build 396. Both save files were byte-identical immediately after installation. The app opened with Level 138 ready and the saved wallet, boosters and gift state intact. [Before installation](Physical/Before.json) · [Installed package and saves](Physical/Installed.json) · [Launch check](Physical/Launched.json) · [Phone screenshot](Physical/Launch.png)

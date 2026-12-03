@@ -31,19 +31,19 @@ namespace HeartOfTheRain.Verification
             var levels=ui.boards.levels.Select(a=>JsonUtility.FromJson<LevelData>(a.text)).ToArray();
             Check(levels.Length==50&&levels.Select(l=>l.globalLevel).OrderBy(n=>n).SequenceEqual(Enumerable.Range(1,50)),"Actual referenced campaign has fifty unique ordered level numbers");
             var all=ObstacleIntroductionRules.All;report.levels=levels.Length;report.descriptors=all.Length;
-            Check(all.Length==17&&all.Select(c=>c.Family).Distinct().Count()==17,"Obstacle and floor families have unique descriptors, including Floor, Violet and Safe");
+            Check(all.Length==20&&all.Select(c=>c.Family).Distinct().Count()==20,"Obstacle and floor families have unique descriptors");
             foreach(var card in all)
             {
                 var appearances=levels.Where(l=>card.Family=="soil"?l.soilMode:card.Family=="floor"?!l.soilMode&&l.coveredFloorCells!=null&&l.coveredFloorCells.Length>0:l.obstacles.Any(o=>o.family==card.Family)).ToArray();
                 // Keep descriptors for saved old attempts, although the
                 // revised active campaign no longer introduces these families.
-                if(appearances.Length==0)Check(card.Family=="case"||card.Family=="stone"||card.Family=="pail"||card.Family=="gate"||card.Family=="moss"||card.Family=="crystal"||card.Family=="pod","Only retained legacy obstacle families may be absent from active levels");
+                if(appearances.Length==0)Check(card.Family=="case"||card.Family=="stone"||card.Family=="pail"||card.Family=="gate"||card.Family=="moss"||card.Family=="crystal"||card.Family=="pod"||(card.Family=="cistern"||card.Family=="millcart"||card.Family=="ironseal")&&card.FirstLevel>levels.Length,"Only legacy and Chapter 2 obstacle families may be absent from Chapter 1");
                 else Check(card.FirstLevel==appearances.Min(l=>l.globalLevel),"Runtime index agrees with actual first appearance: "+card.Family+" configured="+card.FirstLevel+" actual="+appearances.Min(l=>l.globalLevel));
                 var body=ui.boards.bodies.FirstOrDefault(b=>b.key==card.ArtKey);
                 if(card.Family=="floor"){
                     var floor=Resources.Load<Sprite>("HOTR_GameplayR2/Obstacles/Obstacle_CoveredFloor_RainSeal_R1");
                     Check(floor&&floor.texture.width==64&&floor.texture.height==64,"Spreading-floor introduction uses the actual floor sprite");
-                }else if(card.ArtKey=="guardian_3"){using(var bank=new M46AtlasBank(ui.boards))Check(bank.Get(new DrawSprite{bank="body",key=card.ArtKey})!=null,"Guardian introduction uses the live custom body binding");}else Check(body!=null&&(body.texture||!string.IsNullOrEmpty(body.resource)),"Existing approved board obstacle binding exists: "+card.Family);
+                }else if(card.ArtKey=="guardian_3"||card.ArtKey=="cistern_2"||card.ArtKey=="millcart_1"||card.ArtKey=="ironseal_1"){using(var bank=new M46AtlasBank(ui.boards))Check(bank.Get(new DrawSprite{bank="body",key=card.ArtKey})!=null,"Introduction uses the custom body binding: "+card.Family);}else Check(body!=null&&(body.texture||!string.IsNullOrEmpty(body.resource)),"Existing approved board obstacle binding exists: "+card.Family);
                 for(int locale=0;locale<5;locale++)
                 {
                     string title=card.Title(locale),instruction=card.Instruction(locale);report.localeCases++;

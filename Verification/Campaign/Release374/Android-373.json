@@ -1,0 +1,31 @@
+{
+  "build": 373,
+  "apkSHA256": "a51e28b6f148e1dce82ae6606d97099db9afa030e4f34187af908e280312747b",
+  "completed": 100,
+  "android": "14",
+  "screen": [
+    900,
+    1600
+  ],
+  "entry": "Android/373-Entry.webp",
+  "visits": [
+    {
+      "chapter": 3,
+      "buttonY": 982,
+      "readerCorrelation": 0.9561,
+      "reader": "Android/373-CurrentChapter3.webp",
+      "returnMeanPixelDifference": 0.0
+    },
+    {
+      "chapter": 2,
+      "buttonY": 1053,
+      "readerCorrelation": 0.9958,
+      "reader": "Android/373-Reader2.webp",
+      "returnMeanPixelDifference": 0.0
+    }
+  ],
+  "chapter2Panel": "Android/373-Chapter2Panel.webp",
+  "preservedAttempts": 104,
+  "preservedChests": 2,
+  "coins": 8250
+}

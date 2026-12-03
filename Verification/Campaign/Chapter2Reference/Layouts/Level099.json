@@ -1,0 +1,245 @@
+{
+  "level": 99,
+  "columns": 8,
+  "rows": 11,
+  "gridTopDown": [
+    "bgrryybb",
+    "rbbrrygr",
+    "ybyyggyr",
+    "#SSgySS#",
+    "#SSgySS#",
+    "SSSSSSSS",
+    "SSSSSSSS",
+    "#SSWWSS#",
+    "#SSWWSS#",
+    "SSSSSSSS",
+    "SSSSSSSS"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 31,
+  "goals": {
+    "swords": 120,
+    "purpleFloor": 76
+  },
+  "actors": [
+    {
+      "type": "SwordRack",
+      "anchor": [
+        1,
+        3
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        5,
+        3
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        0,
+        5
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        2,
+        5
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        4,
+        5
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        6,
+        5
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        1,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        5,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        0,
+        9
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        2,
+        9
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        4,
+        9
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        6,
+        9
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    }
+  ],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_7b950223-4c19-4202-a71d-46e974aa7faf/Screens/20261123T061128_185374100_L099_OpeningSettled.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_94_100_FIELD_NOTES.md",
+      "sha256": "2c868c73de79a53fcba9e6f968d8952296c07943c8d0962e7cbf649002fd171c"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      243.7,
+      480.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "Four source cells are visually empty at columns3–4,rows7–8; other floor is concealed beneath racks."
+  ],
+  "floor": {
+    "type": "purpleCoverage",
+    "initial": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00011000",
+      "00011000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred"
+}

@@ -1,5 +1,65 @@
 # Heart of the Rain portable backend
 
+## Team summary facts (23 November 2026)
+
+Authenticated `GET /v1/teams/{team_id}/summary` adds a read-only team view while
+preserving the existing directory and team response shapes. It includes current
+member count, capacity, fixed `accessType: Open` / `requiredLevel: 0`, and the
+current Monday-to-Monday UTC help window (`weekStartsAt` inclusive,
+`weekEndsAt` exclusive), sampled from service time. These access facts are not
+configurable admission settings.
+
+Directory requests may opt into `GET /v1/teams?availableOnly=true` to exclude full
+teams before pagination. The omitted/false option retains the legacy directory,
+including full teams found by literal search, ID or public code. Capacity can
+change after a read; joining still uses the existing atomic capacity check.
+
+The current owner can read `GET /v1/teams/{team_id}/removed-members?after=&limit=8`
+to manage existing removal bans. The bounded keyset page contains only
+`playerId`/`displayName`, plus `teamId`, `nextCursor` and `hasMore`; blocked or
+inactive players are omitted before pagination. Outsiders and ordinary members
+cannot read it, and an ownership transfer immediately revokes the former
+owner's access. Existing durable `members/kick` and `members/unban` commands
+remain unchanged. Unbanning permits a future join; it never joins the player
+automatically. `tests/test_team_management471.py` covers these access and state
+transitions while preserving wallet, reward and progression records.
+
+`weeklyHelps` counts committed unique life donations made to this team during
+that window by its current active members visible to the viewer. Retried help
+commands count once; collecting lives is unnecessary. Blocked or inactive donors
+and recipients contribute nothing. Leaving or removal excludes a donor; rejoining
+the same team restores that member's eligible donations from the same week.
+Donations to a different team never carry over.
+
+The score uses the same active, visible, opted-in members' server-verified clears
+as team standings. It is unavailable when the leader has opted out, is blocked,
+or the team is excluded from public standings. It accepts no local progress.
+Only current members receive the visible roster, per-member help counts and
+opted-in scores, plus the existing guarded leave metadata. Outsiders receive
+aggregate facts without a roster or membership token. No reward, wallet grant,
+schema migration or public deployment occurs. Local-economy app builds must
+continue hiding unverified ranking scores.
+
+`tests/test_team_summary471.py` covers actual ASGI/SQLite UTC boundaries,
+deduplication/restart, standings consistency, privacy, current membership,
+authorization and financial-state preservation. These are service tests,
+not native Unity, device or hosted-service evidence.
+
+## Weekly team help standings
+
+`GET /v1/team-leaderboards-weekly/{global|regional}` ranks teams by their
+positive `weeklyHelps` total using the same committed donations and visibility
+rules as Team Summary. The current leader must opt into rankings. The regional
+view uses the leader's selected country, and blocking a leader hides the team
+from that viewer. `memberCount` is the number of active, visible members.
+
+The response uses the team standings refresh format with `scoreSource` set to
+`server_verified_weekly_team_helps`. It adds `serverUtc`, `weekStartsAt` and
+`weekEndsAt` for the Monday-to-Monday UTC window. Equal scores share ranks
+across pages. A team with zero visible donations has no weekly entry. An
+existing membership still sets `hasTeam` in that case. The read grants no
+reward and leaves career standings unchanged.
+
 ## Checkpoint102 VK registration and sign-in
 
 The optional browser flow now supports explicit registration of the current

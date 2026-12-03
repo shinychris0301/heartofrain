@@ -1,0 +1,213 @@
+{
+  "level": 100,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "brgrggyg#",
+    "ygbbgbrg#",
+    "ryybbrybV",
+    "SSSSybygV",
+    "SSSSrybby",
+    "JJSSrrggb",
+    "JJSSgryrb",
+    "JJSSSSrry",
+    "JJSSSSbgb",
+    "##JJJJ###",
+    "##JJJJ###"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 24,
+  "goals": {
+    "cameras": 4,
+    "swords": 50,
+    "locks": 1,
+    "soil": 16
+  },
+  "actors": [
+    {
+      "type": "SwordRack",
+      "anchor": [
+        0,
+        3
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        2,
+        3
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        2,
+        5
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        2,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        4,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "Camera",
+      "anchor": [
+        0,
+        5
+      ],
+      "footprint": [
+        2,
+        2
+      ]
+    },
+    {
+      "type": "Camera",
+      "anchor": [
+        0,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ]
+    },
+    {
+      "type": "Camera",
+      "anchor": [
+        2,
+        9
+      ],
+      "footprint": [
+        2,
+        2
+      ]
+    },
+    {
+      "type": "Camera",
+      "anchor": [
+        4,
+        9
+      ],
+      "footprint": [
+        2,
+        2
+      ]
+    },
+    {
+      "type": "GuardianLock",
+      "anchor": [
+        8,
+        2
+      ],
+      "footprint": [
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_1f87424d-4f55-4adc-8655-bacf42c852be/Screens/20261123T071334_728873800_L100_OpeningSettled.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_94_100_FIELD_NOTES.md",
+      "sha256": "38af4b68c9658f67bb6de375c465f08e82786138b49ba4c57cb5a0249b451c8c"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      214.0,
+      480.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "Star-lock target has visible1×2 footprint and the same HUD icon asLevel90 locks, rather than large lower coin chamber from95.",
+    "16 soil cells are under four2×2 Cameras; partial reveal observed while some Cameras remain.",
+    "Camera capture/power-hit thresholds cannot be inferred from the opening."
+  ],
+  "floor": {
+    "type": "soil",
+    "rows": [
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "110000000",
+      "110000000",
+      "110000000",
+      "110000000",
+      "001111000",
+      "001111000"
+    ]
+  },
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred"
+}

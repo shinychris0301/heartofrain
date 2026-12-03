@@ -32,7 +32,7 @@ namespace HeartOfTheRain.M46 {
             }
             if (Active.Any(key => !Pieces.ContainsKey(key) && !CoveredFloor.Contains(key) && !OpeningRamPending && !OpeningAxePending && !Level.soilStartsBare))
                 throw new InvalidOperationException("Opening contains an unfilled uncovered cell.");
-            if(Level.soilStartsBare&&(Level.globalLevel!=32||Level.columns!=9||Level.rows!=9||
+            if(Level.soilStartsBare&&Level.chapterTwoReferenceVersion!=1&&(Level.globalLevel!=32||Level.columns!=9||Level.rows!=9||
                 Active.Count!=81||Active.Count(key=>!Pieces.ContainsKey(key))!=36||
                 Active.Any(key=>!Pieces.ContainsKey(key)&&CoveredFloor.Contains(key))))
                 throw new InvalidOperationException("Level 32 bare Soil geometry differs.");
@@ -50,10 +50,10 @@ namespace HeartOfTheRain.M46 {
                 Goals.ContainsKey("floor")&&Goals["floor"]==45;
             bool eggEncounter=Level.globalLevel==41&&Goals.Count==1&&Goals.ContainsKey("egg")&&Goals["egg"]==63&&
                 Level.obstacles!=null&&Level.obstacles.Count(o=>o.family=="egg"&&o.hp==1)==63;
-            int minimumTargets=Level.globalLevel>=1&&Level.globalLevel<=7||safeCoinEncounter||emeraldEncounter||ghostEncounter||cabinetEncounter||soilEncounter||eggEncounter?1:2;
-            if (Goals.Count < minimumTargets || Goals.Count > 4 || Goals.Any(g => g.Value <= 0))
+            int minimumTargets=Level.chapterTwoReferenceVersion==1||Level.globalLevel>=1&&Level.globalLevel<=7||safeCoinEncounter||emeraldEncounter||ghostEncounter||cabinetEncounter||soilEncounter||eggEncounter?1:2;
+            if (Goals.Count < minimumTargets || Goals.Count > (Level.chapterTwoReferenceVersion == 1 ? 5 : 4) || Goals.Any(g => g.Value <= 0))
                 throw new InvalidOperationException("Chapter 1 target count is outside its level band.");
-            if (Pieces.Values.Where(p => p.IsAnchor && p.family != "gem" && p.family != "power").Any(p => !Goals.ContainsKey(GoalFamily(p))))
+            if (Pieces.Values.Where(p => p.IsAnchor && p.family != "gem" && p.family != "power").Any(p => !Goals.ContainsKey(GoalFamily(p)) && !(Level.IsChapterThree && p.family=="syrupbottle" && Goals.ContainsKey("floor"))))
                 throw new InvalidOperationException("Obstacle family is missing from the targets.");
             if (Level.activeColors == null || Level.activeColors.Length == 0 || Level.activeColors.Distinct().Count() != Level.activeColors.Length || Level.activeColors.Any(c => c < 0 || c > 5))
                 throw new InvalidOperationException("Invalid active color palette.");

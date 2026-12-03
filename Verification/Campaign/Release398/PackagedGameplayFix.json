@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "versionCode": 398,
+  "package": "com.heartoftherain.game",
+  "apkSHA256": "9be2a54c1ae14dffbd38a5af7973d955d4cece050faa0f8ff686b151ac506c1e",
+  "signerCertificateSHA256": "7257537a5b329cc5b018d93299d748404432c1b49f1b2388444ab843a4ba170d",
+  "arm64": true,
+  "zipAlignment16KB": true,
+  "development": false,
+  "levelCount": 150,
+  "levelPayloadsAndGuidsMatchBuild397": true,
+  "checkedResourceTextures": 466,
+  "checkedAudioBindings": 41,
+  "staging": {
+    "run": "Build-4n11tevx",
+    "inputCount": 1982,
+    "manifestSHA256": "370bdf6476510460f997f0b4665130834690ece5d8fb0c7957c57d0c57543b6d",
+    "onlyChangedStagedAsset": "HeartOfTheRain/M47/Runtime/PlaybackPreparationJob79.cs",
+    "oldWorkerSHA256": "8ff252c981684c4c9bf9f5d45efedbacac8fbefd65c9a024c28ec8fed27ba549",
+    "workerSHA256": "4bb771ae1a8bcc2e0625ec121f76d9757fe102b81abc52c479942d8e9755d075",
+    "matchesPhysicallyTestedFixedWorker": true
+  },
+  "native": {
+    "method": "PlaybackPreparationJob79_CaptureGeometry_m9BAA803C3B3847EB6C6617579315A8646EA3BDC7",
+    "generatedMethodSHA256": "2498929b4e6929b536944fa97907f76c169528442fdf0278891c63391bab1ae9",
+    "generatedWorkerRetainsChapterThreeFieldsAndObstacleCopies": true,
+    "packagedLibraryMatchesCompiledLibrary": true,
+    "arm64Il2CppSHA256": "301977d5063dfdbd67a35e3208f635c39d3ef6749d114ea1d9993f2f86ce76a5",
+    "previousArm64Il2CppSHA256": "95f173d1d9983fc238e0bf7130fb3fad63df9cd6093ecad8c22707e365c9d8ce",
+    "qaHarnessSymbolsAbsent": true
+  }
+}

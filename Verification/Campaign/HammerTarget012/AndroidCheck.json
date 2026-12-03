@@ -1,0 +1,114 @@
+{
+  "version": "0.9.174",
+  "versionCode": 363,
+  "apkSHA256": "8804443036e5038d8ae81cd85b72198bc2b4405a19e5d3fab85a335b1a15c530",
+  "device": "Android 14 emulator",
+  "seed": 1915730497,
+  "targetXY": [
+    4,
+    9
+  ],
+  "firstAim": {
+    "resolution": [
+      900,
+      1600
+    ],
+    "targetXY": [
+      4,
+      9
+    ],
+    "targetBrightnessRatio": 1.0,
+    "shadedTiles": 81,
+    "brightestShadedRatio": 0.3137,
+    "unshadedGaps": 8,
+    "gapBrightnessRange": [
+      1.0,
+      1.0
+    ]
+  },
+  "movesAtAim": 30,
+  "stockAtAim": [
+    3,
+    3,
+    3,
+    3
+  ],
+  "wrongTap": {
+    "cell": [
+      3,
+      9
+    ],
+    "moves": 30,
+    "stock": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "contrast": {
+      "resolution": [
+        900,
+        1600
+      ],
+      "targetXY": [
+        4,
+        9
+      ],
+      "targetBrightnessRatio": 1.0,
+      "shadedTiles": 81,
+      "brightestShadedRatio": 0.3137,
+      "unshadedGaps": 8,
+      "gapBrightnessRange": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "correctTap": {
+    "cell": [
+      4,
+      9
+    ],
+    "moves": 30,
+    "stock": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "targetPixelDifference": 66.37,
+    "medianRestoredBrightness": 1.0,
+    "freeUse": true
+  },
+  "retry": {
+    "seed": 1102960149,
+    "moves": 30,
+    "stock": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "livesBeforeLoss": 5,
+    "livesAfterLoss": 4,
+    "contrast": {
+      "resolution": [
+        900,
+        1600
+      ],
+      "targetXY": [
+        4,
+        9
+      ],
+      "targetBrightnessRatio": 1.0,
+      "shadedTiles": 81,
+      "brightestShadedRatio": 0.3137,
+      "unshadedGaps": 8,
+      "gapBrightnessRange": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "status": "PASS"
+}

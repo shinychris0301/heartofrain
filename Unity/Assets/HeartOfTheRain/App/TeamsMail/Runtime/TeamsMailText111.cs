@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 namespace HeartOfTheRain.App.TeamsMail { public static class TeamsMailText111 {
 static readonly Dictionary<string,string[]> values = new Dictionary<string,string[]> {
+ { "device_claim_unavailable471", new[] { "Collecting team rewards is unavailable while your progress is stored on this device.", "No puedes recoger premios del equipo mientras tu progreso se guarde en este dispositivo.", "La collecte de récompenses d’équipe est indisponible tant que votre progression est enregistrée sur cet appareil.", "Teambelohnungen können nicht abgeholt werden, solange dein Fortschritt auf diesem Gerät gespeichert ist.", "Получение наград команды недоступно, пока ваш прогресс хранится на этом устройстве." } },
+ { "online_collected471", new[] { "Added to your online balance. Device progress uses a separate balance.", "Añadido a tu saldo en línea. El progreso del dispositivo usa otro saldo.", "Ajoutée à votre solde en ligne. La progression sur cet appareil utilise un solde séparé.", "Dem Onlineguthaben hinzugefügt. Gerätefortschritt nutzt ein eigenes Guthaben.", "Добавлено на ваш онлайн-счёт. Прогресс на устройстве использует отдельный баланс." } },
  { "team_reward", new[] { "Team reward", "Recompensa del equipo", "Récompense de l’équipe", "Team-Belohnung", "Награда команды" } },
  { "saved_rewards", new[] { "Saved team rewards", "Premios de equipo guardados", "R\u00e9compenses d\u0027\u00e9quipe sauvegard\u00e9es", "Gespeicherte Team-Belohnungen", "\u0421\u043e\u0445\u0440\u0430\u043d\u0451\u043d\u043d\u044b\u0435 \u043d\u0430\u0433\u0440\u0430\u0434\u044b \u043a\u043e\u043c\u0430\u043d\u0434\u044b" } },
  { "unread_short", new[] { "New", "Nuevo", "Nouveau", "Neu", "\u041d\u043e\u0432\u043e\u0435" } },

@@ -66,6 +66,48 @@ namespace HeartOfTheRain.App.PreLevel
         // Locale order matches the existing stable indices: English, Spanish,
         // French, German, Russian. Artwork keys already exist in M48GameplayUIAssets.
                 static ObstacleIntroductionCard ForLevel(ObstacleIntroductionCard card,LevelData level){
+            if(card.Family=="camera"&&level.cameraBindingVersion==1)return new ObstacleIntroductionCard("camera","camera_4",70,
+                new[]{"Camera","Cámara","Appareil photo","Kamera","Камера"},
+                new[]{"The Camera marks power-ups and locks them on the next move. Match beside a lock or hit it with a power-up to free the item. Four power-up hits break the Camera.",
+                "La cámara marca potenciadores y los bloquea en la jugada siguiente. Combina junto al candado o golpéalo con un potenciador para liberar el objeto. Cuatro golpes de potenciadores rompen la cámara.",
+                "L’appareil photo marque les bonus et les verrouille au coup suivant. Faites un alignement à côté du cadenas ou touchez-le avec un bonus pour libérer l’objet. Quatre coups de bonus brisent l’appareil.",
+                "Die Kamera markiert Extras und sperrt sie im nächsten Zug. Kombiniere neben dem Schloss oder triff es mit einem Extra, um es zu öffnen. Vier Treffer mit Extras zerstören die Kamera.",
+                "Камера метит усилители и блокирует их на следующем ходу. Соберите комбинацию рядом с замком или ударьте по нему усилителем, чтобы снять замок. Четыре удара усилителями ломают камеру."},9);
+            if(card.Family=="millcart"&&level.turtleRollVersion==1)return new ObstacleIntroductionCard("millcart","turtle_1",51,
+                new[]{"Turtle","Tortuga","Tortue","Schildkröte","Черепаха"},
+                new[]{"Match beside it or hit it directly. The Turtle rolls in its shell, clears tiles, hits obstacles and triggers power-ups in its path. Clear below it to reach the bottom.",
+                "Combina a su lado o golpéala. La tortuga rueda en su caparazón, quita fichas, golpea obstáculos y activa los potenciadores que cruza. Despeja debajo para llevarla al fondo.",
+                "Alignez à côté ou frappez-la. La tortue roule dans sa carapace, retire les pièces, frappe les obstacles et active les bonus sur son trajet. Dégagez le chemin vers le bas.",
+                "Bilde eine Kombination neben ihr oder triff sie. Die Schildkröte rollt im Panzer, räumt Steine, trifft Hindernisse und aktiviert dabei Power-ups. Räume den Weg nach unten frei.",
+                "Соберите комбинацию рядом или ударьте черепаху. Она катится в панцире, убирает фишки, бьёт препятствия и активирует бонусы на пути. Освободите путь под ней до нижнего края."},7);
+            if(card.Family=="ironseal"&&level.chapterTwoReferenceVersion==1)return new ObstacleIntroductionCard("ironseal","knight_1",level.globalLevel,
+                new[]{"Knight","Caballero","Chevalier","Ritter","Рыцарь"},
+                new[]{"Hit Knights with power-ups to clear them. Ordinary matches beside them do not break their armour.",
+                "Golpea a los caballeros con potenciadores. Las combinaciones normales no rompen su armadura.",
+                "Frappez les chevaliers avec des bonus. Les alignements voisins ne brisent pas leur armure.",
+                "Triff Ritter mit Extras. Normale Kombinationen daneben brechen ihre Rüstung nicht.",
+                "Убирайте рыцарей усилителями. Обычные комбинации рядом не пробивают их доспехи."},7);
+            if(card.Family=="millcart"&&level.chapterTwoReferenceVersion==1)return new ObstacleIntroductionCard("millcart","armadillo_1",level.globalLevel,
+                new[]{"Armadillo","Armadillo","Tatou","Gürteltier","Броненосец"},
+                new[]{"Make a match next to the armadillo to roll it across the row. Clear its path down to the bottom of the board to collect it.",
+                "Combina junto al armadillo para que ruede por la fila. Despeja el camino hasta el fondo del tablero para recogerlo.",
+                "Alignez des pièces près du tatou pour le faire rouler sur la rangée. Dégagez son chemin jusqu'en bas du plateau pour le récupérer.",
+                "Bilde eine Kombination neben dem Gürteltier, damit es durch die Reihe rollt. Räume den Weg bis zum unteren Spielfeldrand frei.",
+                "Соберите комбинацию рядом с броненосцем, чтобы он прокатился по ряду. Освободите ему путь до нижнего края поля, чтобы собрать его."},7);
+            if(card.Family=="millcart"&&level.IsChapterTwo&&level.millCartEggSweep)return new ObstacleIntroductionCard("millcart","millcart_1",level.globalLevel,
+                new[]{"Two Mill Carts","Dos carros del molino","Deux chariots du moulin","Zwei Mühlenkarren","Две мельничные тележки"},
+                new[]{"Swap the highlighted tiles to send both carts through the eggs. Clear the lanes beneath them to collect both carts at the bottom.",
+                "Intercambia las fichas marcadas para que ambos carros atraviesen los huevos. Despeja sus columnas y recógelos al fondo.",
+                "Échangez les pièces marquées pour lancer les deux chariots à travers les œufs. Dégagez leurs colonnes pour les récupérer en bas.",
+                "Tausche die markierten Steine. Beide Karren rollen durch die Eier. Räume die Spalten unter ihnen frei und sammle die Karren unten ein.",
+                "Поменяйте выделенные фишки, чтобы обе тележки покатились через яйца. Расчистите путь под тележками и соберите их внизу."},7);
+            if(card.Family=="millcart"&&level.IsChapterTwo&&level.millCartCrateSweep)return new ObstacleIntroductionCard("millcart","millcart_1",level.globalLevel,
+                new[]{card.Title(0),card.Title(1),card.Title(2),card.Title(3),card.Title(4)},
+                new[]{"Swap the highlighted tiles to send the cart through the crates. Reinforced crates stop it after a hit. Clear a path for the cart to reach the bottom.",
+                "Intercambia las fichas marcadas para que el carro atraviese las cajas. Las cajas reforzadas lo frenan tras un golpe. Abre un camino hasta el fondo.",
+                "Échangez les pièces marquées pour lancer le chariot à travers les caisses. Les caisses renforcées le freinent après un choc. Ouvrez un chemin jusqu’en bas.",
+                "Tausche die markierten Steine, damit der Karren durch die Kisten rollt. Verstärkte Kisten stoppen ihn nach einem Treffer. Räume den Weg nach unten frei.",
+                "Поменяйте выделенные фишки, чтобы тележка покатилась через ящики. Усиленный ящик останавливает её после удара. Освободите путь до нижней клетки."},7);
             if(card.Family=="egg"&&level.globalLevel==41&&level.fallingEggs)return new ObstacleIntroductionCard("egg","egg_1",41,
                 new[]{"Rainstone Eggs","Huevos de piedra de lluvia","Oeufs de pierre de pluie","Regensteineier","Яйца дождевого камня"},
                 new[]{"Match beside an egg or hit it with a power-up to break it. Eggs fall into empty spaces. Clear all the eggs.",
@@ -97,6 +139,83 @@ namespace HeartOfTheRain.App.PreLevel
                 "Соберите 20 сердец, затем 20 листьев в любой части поля. Дверцы откроют 25 монет: убирайте их комбинациями рядом или усилителями. Удары по закрытому сейфу его не открывают."});
         }
         static readonly ObstacleIntroductionCard[] Cards={
+            new ObstacleIntroductionCard("coil","coil",101,
+                new[]{"Rain Coil","Bobina de lluvia","Bobine de pluie","Regenspule","Дождевая катушка"},
+                new[]{"Make three matches beside a Coil to release Volts. Match Volts or hit them with a power-up to collect them.",
+                "Haz tres combinaciones junto a una bobina para liberar rayos. Combina los rayos o golpéalos con un potenciador para recogerlos.",
+                "Faites trois alignements près d’une bobine pour libérer des éclairs. Alignez les éclairs ou touchez-les avec un bonus pour les collecter.",
+                "Bilde drei Kombinationen neben einer Spule, um Blitze freizusetzen. Sammle die Blitze durch Kombinationen oder mit Extras.",
+                "Составьте три комбинации рядом с катушкой, чтобы выпустить молнии. Собирайте молнии в комбинации или ударяйте по ним усилителем."},7),
+            new ObstacleIntroductionCard("launcher","launcher",121,
+                new[]{"Seed Launcher","Lanzasemillas","Lance-graines","Samenwerfer","Семенная пушка"},
+                new[]{"Make four matches beside the launcher to send its seed pods across the board.",
+                "Haz cuatro combinaciones junto al lanzasemillas para que dispare sus semillas por el tablero.",
+                "Faites quatre alignements près du lance-graines pour lancer ses capsules sur le plateau.",
+                "Bilde vier Kombinationen neben dem Samenwerfer, damit er seine Samenkapseln über das Feld schießt.",
+                "Составьте четыре комбинации рядом с пушкой, чтобы она выстрелила семенными коробочками по полю."},6),
+            new ObstacleIntroductionCard("sculpture","sculpture_3",141,
+                new[]{"Kingfisher Sculpture","Escultura de martín pescador","Sculpture de martin-pêcheur","Eisvogel-Skulptur","Скульптура зимородка"},
+                new[]{"Hit the sandstone three times with power-ups to finish the kingfisher.",
+                "Golpea la arenisca tres veces con potenciadores para tallar el martín pescador.",
+                "Frappez le grès trois fois avec des bonus pour sculpter le martin-pêcheur.",
+                "Triff den Sandstein dreimal mit Extras, um den Eisvogel zu meißeln.",
+                "Трижды ударьте по песчанику усилителями, чтобы высечь зимородка."},5),
+            new ObstacleIntroductionCard("locker","locker",145,
+                new[]{"Jewel Locker","Joyero","Coffret à bijoux","Schmuckfach","Шкатулка"},
+                new[]{"Hit lockers with Rockets or other power-ups to collect jewels. A shining locker releases a Golden Seeker.",
+                "Golpea los joyeros con cohetes u otros potenciadores para recoger joyas. Un joyero brillante libera un buscador dorado.",
+                "Touchez les coffrets avec des fusées ou d’autres bonus pour récolter des bijoux. Un coffret brillant libère un chercheur doré.",
+                "Triff Schmuckfächer mit Raketen oder anderen Extras, um Juwelen zu sammeln. Ein glänzendes Fach setzt einen goldenen Sucher frei.",
+                "Ударяйте по шкатулкам ракетами и другими усилителями, чтобы собирать самоцветы. Сияющая шкатулка выпускает золотого искателя."},7),
+            new ObstacleIntroductionCard("pumpkin","pumpkin_2",61,
+                new[]{"Pumpkin","Calabaza","Citrouille","Kürbis","Тыква"},
+                new[]{"Match beside a Pumpkin twice or hit it with power-ups. The first hit lights it; the second clears it. Pumpkins fall into empty spaces.",
+                "Combina dos veces junto a una calabaza o usa potenciadores. El primer golpe la ilumina y el segundo la elimina. Las calabazas caen a las casillas vacías.",
+                "Alignez deux fois près d'une citrouille ou utilisez des bonus. Le premier coup l'allume, le second l'élimine. Les citrouilles tombent dans les cases vides.",
+                "Triff Kürbisse mit zwei benachbarten Kombinationen oder Extras. Der erste Treffer lässt sie leuchten, der zweite entfernt sie. Kürbisse fallen in freie Felder.",
+                "Ударьте тыкву дважды комбинациями рядом или усилителями. Первый удар зажигает её, второй убирает. Тыквы падают в свободные клетки."},7),
+            new ObstacleIntroductionCard("camera","camera_4",70,
+                new[]{"Camera","Cámara","Appareil photo","Kamera","Камера"},
+                new[]{"Hit the Camera four times with power-ups to break it and open the cells beneath it.",
+                "Golpea la cámara cuatro veces con potenciadores para romperla y abrir las casillas de debajo.",
+                "Frappez quatre fois l'appareil photo avec des bonus pour libérer les cases qu'il occupe.",
+                "Triff die Kamera viermal mit Extras, um die Felder darunter freizugeben.",
+                "Ударьте камеру усилителями четыре раза, чтобы разбить её и освободить клетки под ней."},7),
+            new ObstacleIntroductionCard("syrupbottle","syrupbottle_3",71,
+                new[]{"Syrup Bottle","Botella de sirope","Bouteille de sirop","Sirupflasche","Бутылка сиропа"},
+                new[]{"Hit the bottle three times with nearby matches or power-ups. It clears its row or column and releases syrup. Match on covered cells to spread it.",
+                "Golpea la botella tres veces con combinaciones cercanas o potenciadores. Despeja su fila o columna y libera sirope. Combina sobre él para extenderlo.",
+                "Touchez trois fois la bouteille avec des alignements voisins ou des bonus. Elle dégage sa ligne ou colonne et libère le sirop. Alignez sur le sirop pour le répandre.",
+                "Triff die Flasche dreimal mit benachbarten Kombinationen oder Extras. Sie räumt ihre Reihe oder Spalte und setzt Sirup frei. Verteile ihn mit Kombinationen auf bedeckten Feldern.",
+                "Ударьте бутылку трижды комбинациями рядом или усилителями. Она очистит свой ряд или столбец и выпустит сироп. Собирайте комбинации на сиропе, чтобы распространить его."},7),
+            new ObstacleIntroductionCard("swordrack","swordrack_closed",91,
+                new[]{"Sword Rack","Armero","Râtelier d'épées","Schwertständer","Стойка с мечами"},
+                new[]{"Make a match beside the Sword Rack to open it. Keep matching beside it or use power-ups to collect its ten swords.",
+                "Combina junto al armero para abrirlo. Sigue combinando a su lado o usa potenciadores para recoger sus diez espadas.",
+                "Alignez des pièces près du râtelier pour l'ouvrir. Continuez ou utilisez des bonus pour récupérer ses dix épées.",
+                "Öffne den Schwertständer mit einer Kombination daneben. Sammle seine zehn Schwerter mit weiteren Kombinationen oder Extras.",
+                "Соберите комбинацию рядом со стойкой, чтобы открыть её. Продолжайте собирать комбинации рядом или используйте усилители, чтобы забрать десять мечей."},7),
+            new ObstacleIntroductionCard("millcart","millcart_1",59,
+                new[]{"Mill Cart","Carro del molino","Chariot du moulin","Mühlenkarren","Мельничная тележка"},
+                new[]{"Match beside the cart to make it roll and clear tiles in its path. Collect it at the bottom of a lane or by hitting it with a power-up.",
+                    "Combina junto al carro para que avance y despeje fichas. Recógelo al fondo de una columna o golpéalo con un potenciador.",
+                    "Alignez des pièces près du chariot pour le faire avancer. Récupérez-le en bas d'une colonne ou touchez-le avec un bonus.",
+                    "Bilde eine Kombination neben dem Karren, damit er den Weg räumt. Sammle ihn unten in einer Spalte ein oder triff ihn mit einem Extra.",
+                    "Соберите комбинацию рядом с тележкой, чтобы она покатилась и убрала фишки на пути. Доведите её до низа столбца или ударьте усилителем."}),
+            new ObstacleIntroductionCard("ironseal","ironseal_1",81,
+                new[]{"Iron Seal","Sello de hierro","Sceau de fer","Eisensiegel","Железная печать"},
+                new[]{"Create a power-up and aim it at the seal. A match beside it leaves it intact. Reinforced seals take two direct hits.",
+                    "Crea un potenciador y apunta al sello. Las combinaciones cercanas no lo dañan. Los sellos reforzados necesitan dos golpes directos.",
+                    "Créez un bonus et visez le sceau. Un alignement voisin le laisse intact. Les sceaux renforcés demandent deux coups directs.",
+                    "Erzeuge ein Extra und ziele auf das Siegel. Kombinationen daneben lassen es intakt. Verstärkte Siegel brauchen zwei direkte Treffer.",
+                    "Создайте усилитель и направьте его на печать. Обычная комбинация рядом её не повредит. Усиленная печать выдерживает два прямых удара."}),
+            new ObstacleIntroductionCard("cistern","cistern_2",53,
+                new[]{"Rainwater Cistern","Cisterna de lluvia","Citerne de pluie","Regenzisterne","Дождевая чаша"},
+                new[]{"Match beside the cistern or hit it with a power-up. The first hit charges it. The second wets nearby cells. Match on wet cells to spread the water.",
+                    "Combina junto a la cisterna o usa un potenciador. El primer golpe la carga. El segundo moja las casillas vecinas. Combina en ellas para extender el agua.",
+                    "Alignez des pièces près de la citerne ou utilisez un bonus. Le premier coup la charge. Le second mouille les cases voisines. Alignez-y des pièces pour répandre l'eau.",
+                    "Bilde Kombinationen neben der Zisterne oder nutze ein Extra. Der erste Treffer lädt sie auf. Der zweite benetzt Nachbarfelder. Verteile das Wasser mit Kombinationen.",
+                    "Соберите комбинацию рядом с чашей или примените усилитель. Первый удар заряжает чашу. Второй заливает соседние клетки. Распространяйте воду комбинациями."}),
             new ObstacleIntroductionCard("crate","crate_1",1,
                 new[]{"Supply crates","Cajas de suministros","Caisses de provisions","Vorratskisten","Ящики с припасами"},
                 new[]{"Match beside crates or use power-ups to break their layers.",
@@ -228,8 +347,8 @@ namespace HeartOfTheRain.App.PreLevel
             if(current.soilMode)present.Add("soil");
             else if(current.coveredFloorCells!=null&&Array.Exists(current.coveredFloorCells,c=>c!=null))present.Add("floor");
             var result=new List<ObstacleIntroductionCard>();
-            foreach(var card in Cards)if(card.Family!="crate"&&card.Family!="moss"
-                &&card.FirstLevel==current.globalLevel&&present.Contains(card.Family))result.Add(ForLevel(card,current));
+            foreach(var card in Cards)if(card.Family!="crate"&&card.Family!="moss"&&present.Contains(card.Family)&&!(card.Family=="millcart"&&current.chapterTwoReferenceVersion==1&&current.globalLevel>52)
+                &&(card.FirstLevel==current.globalLevel||card.Family=="millcart"&&current.IsChapterTwo&&current.MillCartSweepCourse&&(current.chapterTwoReferenceVersion!=1||current.globalLevel<=52)))result.Add(ForLevel(card,current));
             if(current.globalLevel==13&&current.emeraldSleeveLayers==2)result.Add(Sleeve419());
             if(current.globalLevel==14&&current.emeraldSleeveLayers==2)result.Add(Columns421());
             if(current.globalLevel==15&&current.safeLockVersion==1)result.Add(Vault422());
@@ -269,8 +388,10 @@ namespace HeartOfTheRain.App.PreLevel
             foreach(var card in Cards)
             {
                 int earliest;
-                if(card.Family!="crate"&&card.Family!="moss"&&present.Contains(card.Family)
-                    &&first.TryGetValue(card.Family,out earliest)&&earliest==current.globalLevel)result.Add(ForLevel(card,current));
+                if(card.Family!="crate"&&card.Family!="moss"&&present.Contains(card.Family)&&!(card.Family=="millcart"&&current.chapterTwoReferenceVersion==1&&current.globalLevel>52)
+                    &&first.TryGetValue(card.Family,out earliest)
+                    &&(earliest==current.globalLevel||card.Family=="millcart"&&
+                        (card.FirstLevel==current.globalLevel||current.IsChapterTwo&&current.MillCartSweepCourse&&(current.chapterTwoReferenceVersion!=1||current.globalLevel<=52))))result.Add(ForLevel(card,current));
             }
             if(current.globalLevel==13&&current.emeraldSleeveLayers==2)result.Add(Sleeve419());
             if(current.globalLevel==14&&current.emeraldSleeveLayers==2)result.Add(Columns421());

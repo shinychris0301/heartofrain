@@ -1,0 +1,190 @@
+{
+  "level": 90,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "yggyrAKKK",
+    "bbggbLKKK",
+    "ggrygLKKK",
+    "grbyrLKKK",
+    "ygrggLKKK",
+    "rrybgLKKK",
+    "yybybLKKK",
+    "RRRRRRRRR",
+    "RRRRRRRRR",
+    "RRRRRRRRR",
+    "RRRRRRRRR"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 21,
+  "goals": {
+    "gems": 4,
+    "locks": 3,
+    "knights": 21,
+    "armadillos": 1,
+    "soil": 36
+  },
+  "actors": [
+    {
+      "type": "Armadillo",
+      "anchor": [
+        5,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "GuardianLock",
+      "anchor": [
+        5,
+        1
+      ],
+      "footprint": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "GuardianLock",
+      "anchor": [
+        5,
+        3
+      ],
+      "footprint": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "GuardianLock",
+      "anchor": [
+        5,
+        5
+      ],
+      "footprint": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        0,
+        7
+      ],
+      "footprint": [
+        9,
+        1
+      ],
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        0,
+        8
+      ],
+      "footprint": [
+        9,
+        1
+      ],
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        0,
+        9
+      ],
+      "footprint": [
+        9,
+        1
+      ],
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        0,
+        10
+      ],
+      "footprint": [
+        9,
+        1
+      ],
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    }
+  ],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_88f5298d-eb12-4d11-a831-ee4b23be34de/Screens/20261121T021833_560150300_L090_Loaded.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_90_FIELD_NOTES.md",
+      "sha256": "863dd48e65fe88854e9e1211638cf5bfa4482dc816302a817aa90248419624f3"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      214.0,
+      480.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [],
+  "floor": {
+    "type": "soil",
+    "rows": [
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "111111111",
+      "111111111",
+      "111111111",
+      "111111111"
+    ]
+  },
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred"
+}

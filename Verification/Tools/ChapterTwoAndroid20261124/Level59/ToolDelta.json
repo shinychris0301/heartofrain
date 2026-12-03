@@ -1,0 +1,61 @@
+{
+  "previousEvidenceSHA256": "17b40267b50669a97261e0550ab684edb375cde106a91e88b081943e823e4579",
+  "build": "Build059A",
+  "versionCode": 23,
+  "files": [
+    {
+      "path": "BuildLevel59.ps1",
+      "prior": "BuildLevel58.ps1",
+      "priorSHA256": "697e51276aa3c1367c8c918e8e7607edbbcf2142eb34e6bb11a5e07e7000fd13",
+      "sha256": "040759d9d1a83f953b1160dd7cc02c75cf2843850c5a31ab040c814ea8f8559f"
+    },
+    {
+      "path": "BuildLevel59Support.py",
+      "prior": "BuildLevel58Support.py",
+      "priorSHA256": "7ec6d5a41b8cfcc7e3ebb8648192dc202a649cdf9101b6146e950d4abf7de869",
+      "sha256": "ce9be6e1e4dc1aaf0f347f02d375a56374b609598cb9beac7a53d117c576670e"
+    },
+    {
+      "path": "ChapterTwoAndroid59ABuild.cs",
+      "prior": "ChapterTwoAndroid58ABuild.cs",
+      "priorSHA256": "7c6c3ad9818eca3ada9bdab365beb4bb8318dc4ca7c4d823401f3fd20046736b",
+      "sha256": "694dfd272e0d3ca4e32240d2e3f3a45e2296210898f68308925d0e32b82f9ab3"
+    },
+    {
+      "path": "ChapterTwoAndroid59AProbe.cs",
+      "prior": "ChapterTwoAndroid58AProbe.cs",
+      "priorSHA256": "8781506f860f51983ea14c5ed6ac817d6d06e84c5f577105c10977e4b37b8b45",
+      "sha256": "6d42bab0fb808972447d694186f70dae46e0f697a65257a321a97be708c4c026"
+    },
+    {
+      "path": "Freeze-Level59DeviceEvidence.py",
+      "prior": "Freeze-Level58DeviceEvidence.py",
+      "priorSHA256": "ba48a88deaeaa7ae11199c9678eda71e51bfe58b6afafc1bc4c6e090099c4c56",
+      "sha256": "582b7cc9c4ac4c2692bf82edbc8bbf210904228c52c534c3504a72dd2e53c5e1"
+    },
+    {
+      "path": "Freeze-Level59GeneratedProject.py",
+      "prior": "Freeze-Level58GeneratedProject.py",
+      "priorSHA256": "c660316ee099367da55a79ffac8149a487c7e8aec686c3392ea587a7d230025e",
+      "sha256": "adaf1ce27c5c9c2cbe6724b9318ea4d7272f479a7f297b6ef18d14c5bfdc97e9"
+    },
+    {
+      "path": "Invoke-Level59Qa.py",
+      "prior": "Invoke-Level58Qa.py",
+      "priorSHA256": "d4bdefbe025ed616b84c633aac586fa9c6c9b512b29c00e4a3135ed193b4b6a3",
+      "sha256": "3e533393e4a77dddf03e7c546f43f2666e697404bd10c7a2287d55be218da63d"
+    },
+    {
+      "path": "Package-Level59GeneratedGradle.ps1",
+      "prior": "Package-Level58GeneratedGradle.ps1",
+      "priorSHA256": "5835659aeb1cdc88b64e41df8862ea72dd919b959e84a97554544b755ca55b56",
+      "sha256": "e17f603ab48d53e71674e385bf03126f5eeab4f4c4da8485417ba9abfb8c4677"
+    },
+    {
+      "path": "Verify-Level59Apk.ps1",
+      "prior": "Verify-Level58Apk.ps1",
+      "priorSHA256": "431a5ec7a9072c15d4224d54784b6e09315db3632e3dfb018761edb46018c638",
+      "sha256": "1a6279ef9439e423e81b143bc2a9703512536c27d97c72bd3277707753926806"
+    }
+  ]
+}

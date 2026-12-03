@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 using HeartOfTheRain.App.Advertising;
 using HeartOfTheRain.App.Home;
@@ -32,22 +33,55 @@ namespace HeartOfTheRain.App.NoMoves {
             request=NoMovesAssets.LoadAsync();
         }
         bool Valid=>game&&current!=null&&current();
-        public void Open(bool restoring=false){if(server){server.Open(restoring);return;}if(active||!Valid)return;if(request==null)request=NoMovesAssets.LoadAsync();active=true;busy=true;quote=null;operation=null;page.Status="";page.RewardedContinueStatus=null;game.ReviewInputBlocked=true;game.SetPause(true);StartCoroutine(Begin(restoring));}
+        // The End Level save failed and the player chose to stay: give the notice back.
+        // The board stays blocked because it has no moves left.
+        public void ExitDeclined(){if(server||!active||!Valid)return;busy=false;page.SetBusy(false);}
+        public void Open(bool restoring=false){
+            if(server){server.Open(restoring);return;}
+            if(active||!Valid)return;
+            if(request==null)request=NoMovesAssets.LoadAsync();
+            active=true;busy=true;quote=null;operation=null;balance=home.State.coins;
+            page.Status="";page.RewardedContinueStatus=null;
+            game.ReviewInputBlocked=true;game.SetPause(true);
+            if(!restoring){
+                if(request.isDone)page.BindArt(request.asset as NoMovesAssets);
+                page.ShowExhaustionNotice(balance);
+            }
+            StartCoroutine(Begin(restoring));
+        }
         IEnumerator Begin(bool restoring){
-            if(!request.isDone)yield return request;if(!active||!Valid)yield break;
-            page.art=request.asset as NoMovesAssets;
+            // Present the notice before preparing the save or applying loaded art.
+            yield return null;
+            if(!request.isDone)yield return request;
+            if(!active||!Valid)yield break;
+            page.BindArt(request.asset as NoMovesAssets);
             bool enabled=profile.LocalEconomyMode;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             enabled=profile.BackendGifts==null;
 #endif
             if(!page.art||!page.art.continuePrefab||!page.art.notice||!page.art.chrome){busy=false;page.Show("error",null,home.State.coins,false);yield break;}
-            if(!restoring)page.ShowExhaustionNotice(home.State.coins);
-            page.Show("loading",null,home.State.coins,true);
-            service=new DevelopmentContinueService(profile.Service,page.art.rules,profile.Now,n=>JsonUtility.FromJson<LevelData>(game.uiAssets.boards.levels[n-1].text),enabled,a=>VersionedLevel117.Resolve(game.uiAssets.boards,a.level,a.config));
-            if(!restoring){if(!Try(()=>service.Capture(attempt,game.Model.Checkpoint()),()=>StartCoroutine(Begin(false))))yield break;}
+            page.Show("loading",null,balance,true);
+            service=new DevelopmentContinueService(profile.Service,page.art.rules,profile.Now,n=>JsonUtility.FromJson<LevelData>(game.uiAssets.boards.levels[n-1].text),enabled,a=>VersionedLevel117.ResolveLocalContinue(game.uiAssets.boards,a.level,a.config));
+            if(!restoring){
+                BoardCheckpoint board=null;
+                long time=0;
+                if(!Try(()=>{board=game.Model.Checkpoint();time=profile.Now();},()=>StartCoroutine(Begin(false))))yield break;
+                var definition=game.Model.Level;
+                var localService=service;
+                string id=attempt;
+                var prepare=Task.Run(()=>localService.PrepareExhaustion(id,board,definition,time));
+                while(!prepare.IsCompleted)yield return null;
+                if(!active||!Valid){_=prepare.Exception;yield break;}
+                if(!Try(()=>{
+                    var prepared=prepare.GetAwaiter().GetResult();
+                    quote=prepared.offer;balance=prepared.balance;
+                },()=>StartCoroutine(Begin(false))))yield break;
+                busy=false;Show("offer");
+                yield break;
+            }
             AttemptRecord saved=null;
             if(!Try(()=>{
-                if(restoring)profile.RewardedInbox?.RecoverContinue(service,profile.Service.Read().playerId,attempt);
+                profile.RewardedInbox?.RecoverContinue(service,profile.Service.Read().playerId,attempt);
                 saved=service.Read(attempt);
             },()=>StartCoroutine(Begin(true))))yield break;
             operation=saved.continuation.pending;
@@ -56,17 +90,16 @@ namespace HeartOfTheRain.App.NoMoves {
                 var receipt=saved.continuation.receipts.Last(r=>r.outcome=="Applied");Apply(receipt);yield break;
             }
             if(!Try(()=>quote=service.Quote(attempt),RefreshOffer))yield break;
-            // The notice is presented once while the quote is prepared.
-            if(!Valid||!active)yield break;busy=false;
-            Show(restoring&&saved.continuation.view=="shop"?"shop":"offer");
+            if(!Valid||!active)yield break;
+            if(quote!=null)balance=quote.balance;
+            busy=false;Show(saved.continuation.view=="shop"?"shop":"offer");
         }
         bool Try(Action action,Action retry){try{action();return true;}catch(Exception){page.SetBusy(true);profile.ShowSaveError(()=>{if(!Valid||!active)return;page.SetBusy(false);retry();});return false;}}
         void Show(string screen){if(!Valid||!active)return;try{
-            balance=profile.Service.Read().coins;
             page.RewardedContinueAvailable=screen=="offer"&&quote!=null&&RewardedAdSupported();
             page.Show(screen,quote,balance,busy);
         }catch(Exception){Unknown();}}
-        void RefreshOffer(){if(!Valid||!active||service==null)return;if(!Try(()=>quote=service.Quote(attempt),RefreshOffer))return;profile.Refresh();busy=false;Show("offer");}
+        void RefreshOffer(){if(!Valid||!active||service==null)return;if(!Try(()=>quote=service.Quote(attempt),RefreshOffer))return;if(profile.Refresh())balance=home.State.coins;else if(quote!=null)balance=quote.balance;busy=false;Show("offer");}
         public void Request(string action){if(server){server.Request(action);return;}try{Handle(action);}catch(Exception){Unknown();}}
         void Handle(string action){
             if(!active||!Valid||busy||page.Screen=="notice"||page.Screen=="waiting")return;
@@ -236,8 +269,10 @@ namespace HeartOfTheRain.App.NoMoves {
         }
         void Update(){
             for(int count=0;count<32&&adCallbacks.TryDequeue(out var callback);count++)callback();
-            if(!active||busy||service==null||!Valid||Time.unscaledTime<nextWalletCheck)return;
-            nextWalletCheck=Time.unscaledTime+.5f;
+            if(!active||busy||service==null||!Valid||(page.Screen!="offer"&&page.Screen!="shop")||Time.unscaledTime<nextWalletCheck)return;
+            // Each check reads, hashes and parses the whole save file. Once a second still shows
+            // coins bought from the shop view promptly.
+            nextWalletCheck=Time.unscaledTime+1f;
             try{int coins=profile.Service.Read().coins;if(coins!=balance){balance=coins;Show(page.Screen);}}catch(Exception){Unknown();}
         }
         void OnDestroy(){adProvider?.Dispose();if(page)page.Hide();}

@@ -1,0 +1,107 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using HeartOfTheRain.M46;
+using HeartOfTheRain.M47;
+using HeartOfTheRain.M48;
+using HeartOfTheRain.App.Profile;
+using UnityEditor;
+using UnityEditor.Android;
+using UnityEditor.Build;
+using UnityEditor.Build.Reporting;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+namespace HeartOfTheRain.Verification {
+    public static class ChapterTwoAndroid60ABuild {
+        const string Package="com.hotr.chaptertwo20261123",Review="Assets/HeartOfTheRain/Verification/ChapterTwoAndroid20261124/Level60",Scene=Review+"/Level060Review.unity",Key="E:/HOTR_BuildTemp/ChapterTwo20261123/qa-debug.keystore";
+        [Serializable] sealed class Result {
+            public string status="FAIL_LEVEL60_QA_PLAYER_EXPORT",error="",unity,generatedProject,revision=ChapterTwoAndroid60AProbe.Revision,package=Package;
+            public string scope="Qualified isolated Unity6 diagnostic export of canonical2022 sources. Exact60 preflight and IL2CPP/Gradle-project generation only; no APK packaging, Android/player or owner-approval claim.";
+            public int versionCode=27,allowedLevel=60,levels=100,errors,warnings,loggedErrors;
+        }
+        [Serializable] sealed class Preflight {
+            public string status, definitionSHA256, routesSHA256, terminal, scope;
+            public int checks, actions, seed, budget;
+        }
+        static void ValidateRoute(GameplayUIAssets ui, TextAsset routes, string output) {
+            if (!ui || !ui.boards || ui.boards.levels.Length < 60 || !routes)
+                throw new InvalidOperationException("The current level and native replay are required.");
+            var definition = ui.boards.levels[59];
+            var level = JsonUtility.FromJson<LevelData>(definition.text);
+            var cohort = ChapterTwoAndroid60AProbe.ValidatedRoutes(level, routes);
+            int checks = 0;
+            void Need(bool good, string reason) {
+                checks++;
+                if (!good) throw new InvalidOperationException(reason);
+            }
+            Need(level.id == "C02_L060" && level.globalLevel == 60, "Wrong catalog level.");
+            Need(level.initialPowerUps.Length == 0, "An authored starter was not expected.");
+            using (var bank = new M46AtlasBank(ui.boards)) {
+                foreach (var art in new[] {
+                    ("guardian_3", "HOTR_Guardian442/Guardian_HP3"),
+                    ("guardian_2", "HOTR_Guardian442/Guardian_HP2"),
+                    ("guardian_1", "HOTR_Guardian442/Guardian_HP1"),
+                    ("egg_1", "HOTR_Level41/Egg_Intact"),
+                    ("turtle_1", "HOTR_Turtle51/Turtle_Idle"),
+                    ("turtle_retract", "HOTR_Turtle51/Turtle_Retracting"),
+                    ("turtle_shell", "HOTR_Turtle51/Turtle_Shell")
+                }) {
+                    var texture = Resources.Load<Texture2D>(art.Item2);
+                    var worldSprite = bank.Get(new DrawSprite { bank = "body", key = art.Item1 });
+                    Need(texture && worldSprite && worldSprite.texture == texture &&
+                         worldSprite.rect == new Rect(0, 0, texture.width, texture.height),
+                         "The imported Android world texture differs for " + art.Item1);
+                }
+            }
+            foreach (var route in cohort) {
+                var board = new BoardModel(level, (uint)route.seed);
+                foreach (var move in route.actions) {
+                    int moves = board.Moves;
+                    Need(CampaignReplayRules.Apply(board, move, out _, out string reason), reason);
+                    board.Validate();
+                    Need(board.Moves == moves - 1, "A replay action must cost one move.");
+                    var cp = board.Checkpoint();
+                    Need(JsonUtility.ToJson(BoardModel.FromCheckpoint(level, cp).Checkpoint()) == JsonUtility.ToJson(cp),
+                        "Checkpoint identity or RNG differs after restore.");
+                }
+                Need(board.Status == "Won" && board.Goals.Values.All(n => n == 0), "Replay did not clear all targets.");
+            }
+            var report = new Preflight {
+                status = "PASS_LEVEL60_PROBE_PREFLIGHT", checks = checks, actions = cohort.Sum(r => r.actions.Length),
+                seed = cohort[0].seed, budget = level.movesProposal, definitionSHA256 = ProfileJson.Hash(definition.text),
+                routesSHA256 = ProfileJson.Hash(routes.text), terminal = cohort[0].actions.Last().after,
+                scope = "Unity6 Android-target Editor validation of all three Level 60 routes, checkpoint round trips, and world sprite resource identity."
+            };
+            File.WriteAllText(Path.Combine(output, "ProbePreflight.json"), JsonUtility.ToJson(report,true));
+        }
+        public static bool IsReviewBuild(BuildReport report)=>Environment.GetEnvironmentVariable("HOTR_CHAPTER_TWO_ANDROID_BUILD")=="1"&&report!=null&&report.summary.platform==BuildTarget.Android&&(report.summary.options&BuildOptions.Development)!=0&&(report.summary.options&BuildOptions.AllowDebugging)==0&&PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android)==Package&&PlayerSettings.Android.bundleVersionCode==27&&PlayerSettings.Android.useCustomKeystore&&PlayerSettings.Android.keystoreName==Key&&PlayerSettings.GetScriptingDefineSymbols(NamedBuildTarget.Android)=="HOTR_INTERNAL_LEVEL_PREVIEW264"&&EditorBuildSettings.scenes.Count(s=>s.enabled)==1&&EditorBuildSettings.scenes.Single(s=>s.enabled).path==Scene;
+        public static void Run() {
+            string output=Environment.GetEnvironmentVariable("HOTR_CHAPTER_TWO_ANDROID_OUTPUT"),generated=Environment.GetEnvironmentVariable("HOTR_CHAPTER_TWO_ANDROID_GENERATED");var result=new Result{unity=Application.unityVersion,generatedProject=generated};int exit=1;
+            Application.LogCallback log=(message,stack,type)=>{if(type==LogType.Error||type==LogType.Exception||type==LogType.Assert)result.loggedErrors++;};Application.logMessageReceived+=log;
+            try {
+                if(Environment.GetEnvironmentVariable("HOTR_CHAPTER_TWO_ANDROID_BUILD")!="1"||Application.unityVersion!="6000.3.27f1"||Path.GetFullPath(Application.dataPath)!=@"E:\HOTR_BuildTemp\ChapterTwo20261123\Game\Assets"||string.IsNullOrEmpty(output)||string.IsNullOrEmpty(generated)||!Path.GetFullPath(generated).StartsWith(@"E:\HOTR_BuildTemp\ChapterTwo20261123\Build060",StringComparison.OrdinalIgnoreCase)||Directory.Exists(generated))throw new InvalidOperationException("Explicit fresh60 export in the qualified isolated E: projection required.");
+                var ui=AssetDatabase.LoadAssetAtPath<GameplayUIAssets>("Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset");
+                var routes=AssetDatabase.LoadAssetAtPath<TextAsset>(Review+"/CheckedRoutes.json");
+                ValidateRoute(ui, routes, output);
+                var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+                var probe=new GameObject("Isolated Level 60 review").AddComponent<ChapterTwoAndroid60AProbe>();
+                probe.uiAssets=ui;
+                probe.checkedRoutes=routes;
+                EditorSceneManager.SaveScene(scene,Scene);
+                if(result.loggedErrors!=0)throw new InvalidOperationException("Probe construction logged a Unity error.");
+                EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Scene,true)};
+                PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android,Package);PlayerSettings.SetScriptingDefineSymbols(NamedBuildTarget.Android,"HOTR_INTERNAL_LEVEL_PREVIEW264");PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android,ScriptingImplementation.IL2CPP);PlayerSettings.Android.targetArchitectures=AndroidArchitecture.ARM64;PlayerSettings.Android.minSdkVersion=(AndroidSdkVersions)26;PlayerSettings.Android.targetSdkVersion=(AndroidSdkVersions)36;
+                PlayerSettings.Android.useCustomKeystore=true;PlayerSettings.Android.keystoreName=Key;PlayerSettings.Android.keystorePass="android";PlayerSettings.Android.keyaliasName="androiddebugkey";PlayerSettings.Android.keyaliasPass="android";PlayerSettings.Android.bundleVersionCode=27;PlayerSettings.bundleVersion="0.9.175-level60d-qa";PlayerSettings.productName="Golden Heart Level60 Apple Storehouse QA";PlayerSettings.companyName="HeartRainChapterTwoQA";HeartOfTheRain.App.Editor.PortraitBuildPolicy.Configure();
+                EditorUserBuildSettings.buildAppBundle=false;EditorUserBuildSettings.development=true;EditorUserBuildSettings.allowDebugging=false;EditorUserBuildSettings.exportAsGoogleAndroidProject=true;
+                string tools=Path.Combine(EditorApplication.applicationContentsPath,"PlaybackEngines/AndroidPlayer");
+                foreach(var property in typeof(AndroidExternalToolsSettings).GetProperties(System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Static).Where(p=>p.CanWrite&&p.PropertyType==typeof(bool)&&new[]{"sdkUseEmbedded","ndkUseEmbedded","jdkUseEmbedded","gradleUseEmbedded"}.Contains(p.Name)))property.SetValue(null,false);
+                AndroidExternalToolsSettings.sdkRootPath=Path.Combine(tools,"SDK");AndroidExternalToolsSettings.ndkRootPath=Path.Combine(tools,"NDK");AndroidExternalToolsSettings.jdkRootPath=Path.Combine(tools,"OpenJDK");var gradle=typeof(AndroidExternalToolsSettings).GetProperty("gradlePath",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Static);if(gradle!=null&&gradle.CanWrite)gradle.SetValue(null,Path.Combine(tools,"Tools/gradle"));
+                AssetDatabase.SaveAssets();var build=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{Scene},locationPathName=generated,target=BuildTarget.Android,options=BuildOptions.Development|BuildOptions.AcceptExternalModificationsToPlayer});result.errors=(int)build.summary.totalErrors;result.warnings=(int)build.summary.totalWarnings;
+                if(build.summary.result!=BuildResult.Succeeded||result.errors!=0||result.loggedErrors!=0||!File.Exists(Path.Combine(generated,"launcher/build.gradle"))||!File.Exists(Path.Combine(generated,"unityLibrary/src/main/AndroidManifest.xml")))throw new InvalidOperationException("Exact60 IL2CPP/Gradle export or Unity error audit failed.");
+                result.status="PASS_LEVEL60_QA_PLAYER_EXPORT";exit=0;
+            }catch(Exception error){result.error=error.ToString();Debug.LogException(error);}finally{Application.logMessageReceived-=log;Directory.CreateDirectory(output);File.WriteAllText(Path.Combine(output,"UnityExportReceipt.json"),JsonUtility.ToJson(result,true));}EditorApplication.Exit(exit);
+        }
+    }
+}
+#endif

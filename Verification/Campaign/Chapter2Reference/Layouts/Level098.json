@@ -1,0 +1,96 @@
+{
+  "level": 98,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "AyrEEEEEE",
+    "rryEEEEEE",
+    "yggEEEEEE",
+    "######EEE",
+    "EEEEEEEEE",
+    "EEEEEEEEE",
+    "EEEEEEEEE",
+    "EEE######",
+    "CKCKCKCKC",
+    "CKCKCKCKC",
+    "CKCKCKCKC"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 23,
+  "goals": {
+    "crates": 15,
+    "knights": 12,
+    "eggs": 101,
+    "armadillos": 1
+  },
+  "actors": [
+    {
+      "type": "Armadillo",
+      "anchor": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_7b950223-4c19-4202-a71d-46e974aa7faf/Screens/20261123T055546_579770200_L098_A3_Loaded.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_94_100_FIELD_NOTES.md",
+      "sha256": "2c71df53bac9bdd93be09b4d62263b1940f711b7e3f3a0fc09c7e73c0ce912e1"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      214.0,
+      480.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "51 opening eggs plus50 additional eggs account for the101 target. Aftermove1,39eggs remain visible andgoal89; aftermove2,40eggs are visible andgoal83. Sevennew eggs entered in that interval. Exact native insertion weights/order remain unknown.",
+    "Crate visual6-rivet stage should not be collapsed to a bare one-hit crate without a contact study."
+  ],
+  "floor": null,
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred",
+  "eggSupply": {
+    "initialVisible": 51,
+    "additionalReserve": 50,
+    "totalTarget": 101,
+    "nativeInsertionWeights": "unknown"
+  },
+  "reinforcedCrateVisualBands": 3,
+  "crateDurabilityEvidence": "Directly transcribed band/rivet stage; one contact per stage remains the runtime contact rule."
+}

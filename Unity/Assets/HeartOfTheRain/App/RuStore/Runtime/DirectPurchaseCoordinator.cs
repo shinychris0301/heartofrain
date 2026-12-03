@@ -19,6 +19,8 @@ namespace HeartOfTheRain.App.RuStore {
         // acknowledgement. The Shop can paint the balance immediately.
         public event Action WalletCredited;
         public string Price(string offer)=>prices.TryGetValue(offer,out var price)?price:null;
+        // True once any provider quote was verified in this process.
+        public bool HasPrices=>prices.Count>0;
         // Only a quote fetched in this process can avoid another discovery pass.
         // Buy always checks its SKU with RuStore again before opening checkout.
         public bool CatalogFresh {
@@ -168,7 +170,8 @@ namespace HeartOfTheRain.App.RuStore {
                 var observed=result.value;var request=DirectPurchaseLedger.Request(player,current);
                 if(!observed.MatchesDirect(request)||observed.locator.purchaseId!=current.purchaseId){End(done,false,"PurchaseCorrelationMismatch");return;}
                 if(observed.status=="REFUNDED"||observed.status=="REVERSED"){
-                    try{if(ledger.Read().directPurchaseReceipts.Any(r=>r.purchaseId==current.purchaseId))ledger.MarkRefundReview(current.purchaseId);}
+                    try{if(ledger.Read().directPurchaseReceipts.Any(r=>r.purchaseId==current.purchaseId))ledger.MarkRefundReview(current.purchaseId);
+                        else ledger.MarkRefundedUncredited(current.orderId,observed);}
                     catch(Exception){End(done,false,"RefundJournalUnavailable");return;}
                     End(done,false,"RefundReview");return;
                 }

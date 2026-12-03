@@ -1,0 +1,387 @@
+{
+  "level": 134,
+  "source": "Match Villains level 134, two recorded attempts",
+  "openingVisible": 28,
+  "openingGoal": 60,
+  "classification": "Same appearance as the initial Knight at zero-based column 3, top-down row 4. Mean absolute RGB error below 29 on a 28 by 24 central patch. Counts exclude the HUD.",
+  "hudReadByEye": [
+    {
+      "beforeMove": 1,
+      "remaining": 60
+    },
+    {
+      "beforeMove": 4,
+      "remaining": 48
+    },
+    {
+      "beforeMove": 7,
+      "remaining": 22
+    },
+    {
+      "beforeMove": 13,
+      "remaining": 18
+    },
+    {
+      "beforeMove": 14,
+      "remaining": 6
+    },
+    {
+      "beforeMove": 15,
+      "remaining": 2
+    }
+  ],
+  "frames": [
+    {
+      "attempt": 1,
+      "beforeMove": 1,
+      "visibleKnights": 28,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065213_076482200_L134_A1_FastV26_1_before.png",
+      "sha256": "4ef2bd6a15f69474a2412d8b43ec835c27cfadd2e92f5728f460d5c5fd8a944f"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 2,
+      "visibleKnights": 28,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065224_408596500_L134_A1_FastV26_2_before.png",
+      "sha256": "c36a2f017b5462ee2eed7dc4039b6b61c322550ee8c7515b18c0c132fe66982a"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 3,
+      "visibleKnights": 28,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065238_851759100_L134_A1_FastV26_3_before.png",
+      "sha256": "8f4b065494b539bc7e37ed77f4312c69beafb915a05be1eaeba5fffb15f84ab5"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 4,
+      "visibleKnights": 26,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065253_935329600_L134_A1_FastV26_4_before.png",
+      "sha256": "19c4cc67346b95f6cd0eaa7550c05522cb1e05e7c962b972056905a43448efd8"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 5,
+      "visibleKnights": 26,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065304_868545900_L134_A1_FastV26_5_before.png",
+      "sha256": "3bb56025c23829dc5f80b7d255fa2086bbea6ee136c524f5a9b617d3a4bc284a"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 6,
+      "visibleKnights": 26,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065322_811319000_L134_A1_FastV26_6_before.png",
+      "sha256": "9538b1ac3847ef1084619e8f33a312fdfe589e66c0be3b7be77fb4640fb86766"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 7,
+      "visibleKnights": 20,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065408_479854000_L134_A1_FastV26_7_before.png",
+      "sha256": "3d1864ada46fe3b7e981d343c6053bc04384d8e1174df9d42256a9e79e80b861"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 8,
+      "visibleKnights": 20,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065425_741232600_L134_A1_FastV26_8_before.png",
+      "sha256": "17f71ad5f3810ea6cd98ffc768880fc1043f9ac2738ba5979f88a18fa899e265"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 9,
+      "visibleKnights": 20,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065448_138157900_L134_A1_FastV26_9_before.png",
+      "sha256": "6d45eccd143f7dfb2a479b80cdae8547cc98abac24641f5b591c11ab72968c55"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 10,
+      "visibleKnights": 20,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065506_753171800_L134_A1_FastV26_10_before.png",
+      "sha256": "9335c7d86d82ca0f8a79cc192654f2764a1d4596eb51dc592f7e8789d5c66c19"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 11,
+      "visibleKnights": 20,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065544_972715700_L134_A1_FastV26_11_before.png",
+      "sha256": "c0d1b9e1ac90cef96e387f211ab2b3be31a43e1cb7e973b095720b19903e7351"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 12,
+      "visibleKnights": 20,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065613_872594900_L134_A1_FastV26_12_before.png",
+      "sha256": "808a6ca2e09abc6c67788e0f7cba8eda10f40f5521ff00505aa0d0a18b12e934"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 13,
+      "visibleKnights": 16,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065637_309488400_L134_A1_FastV26_13_before.png",
+      "sha256": "43158fb7acb364a3a4a5f64147fca34a043ea165f4e4aad8b1da2809960ba218"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 14,
+      "visibleKnights": 6,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065701_084093300_L134_A1_FastV26_14_before.png",
+      "sha256": "996b3aa5686b72f5d6a84b2d0e8730a42bdd81e2405f1dd0696135719b200c5f"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 15,
+      "visibleKnights": 2,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065802_611931200_L134_A1_FastV26_15_before.png",
+      "sha256": "f94381dc4a3252311f93bcd0dd3a548baa4d65bdb255071eb60f5ddcbeadb79c"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 16,
+      "visibleKnights": 2,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065829_038410600_L134_A1_FastV26_16_before.png",
+      "sha256": "0990205f23e0c97e75fe7dab971653d6775b153c2ec57ac23a9082f56718f597"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 17,
+      "visibleKnights": 2,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T065901_411356700_L134_A1_FastV26_17_before.png",
+      "sha256": "053a48dcf1ea45e0214d8c47cc298439c13db39692b07b283067e0ad60ad18e9"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 18,
+      "visibleKnights": 0,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T070016_070485800_L134_A1_FastV26_18_before.png",
+      "sha256": "69237335d58c4899d66e6a72fd54809598c35b001a4d343100e22c6534679e13"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 19,
+      "visibleKnights": 0,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T070037_584261100_L134_A1_FastV26_19_before.png",
+      "sha256": "040e19639e21216c76fd93492f930a66eb9fb5aa150598bf1cd395ccf8d5ca8d"
+    },
+    {
+      "attempt": 1,
+      "beforeMove": 20,
+      "visibleKnights": 0,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T070100_149229300_L134_A1_FastV26_20_before.png",
+      "sha256": "8aec9e9156c70dad7f482afcbdac7f6cdddbbd1f2e589b43d568d9cbe4f58bd8"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 1,
+      "visibleKnights": 28,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071256_140772700_L134_A2_FastV26_1_before.png",
+      "sha256": "3988cafb137005f94a0030ef84b524b2b8acf75186ddf81e140c4fb05c00bdad"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 2,
+      "visibleKnights": 28,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071310_439970300_L134_A2_FastV26_2_before.png",
+      "sha256": "66dc6066bccf5f54c07a1014e60896a27b7bd685b429aca308eb693b6c805f49"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 3,
+      "visibleKnights": 28,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071326_097665100_L134_A2_FastV26_3_before.png",
+      "sha256": "053b258304f341afb43f912a8672b78ea974e058fae6e4b5fdb05f06ebbd4a57"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 4,
+      "visibleKnights": 28,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071340_311140100_L134_A2_FastV26_4_before.png",
+      "sha256": "50105eff5cdc54c058ce67fcf43d88290c2450e3c310d359ff20cc36db343485"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 5,
+      "visibleKnights": 28,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071356_343699900_L134_A2_FastV26_5_before.png",
+      "sha256": "b6ed4630af257e563355b1dd968479630fd097a545c378682058367154fa12b8"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 6,
+      "visibleKnights": 28,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071411_226164000_L134_A2_FastV26_6_before.png",
+      "sha256": "44861167486d31a02c27707309b1b692fac76061ea0c8edafc1dd4fe96c32312"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 7,
+      "visibleKnights": 28,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071442_668576200_L134_A2_FastV26_7_before.png",
+      "sha256": "4623ee0afa76c92b29bfbc6dbf31719431055b2eb3b96ab1e3d792f4f3ccf0a4"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 8,
+      "visibleKnights": 28,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071502_792568900_L134_A2_FastV26_8_before.png",
+      "sha256": "51f26f813f03fd3555c7d8c34539efb4b781cef3c6ac1244dcfe2a3ba381d2c1"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 9,
+      "visibleKnights": 28,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071518_620365300_L134_A2_FastV26_9_before.png",
+      "sha256": "1f7ff38b534299b34d519f9f2df7f1ea8607e7934ecc5e0a0c0a17d93b0d0efe"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 10,
+      "visibleKnights": 28,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071533_887908400_L134_A2_FastV26_10_before.png",
+      "sha256": "2f2c783b79270234f9da5feba5f0dfbe64022554c8062fe86d3bfb66b1040f5b"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 11,
+      "visibleKnights": 25,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071553_449179600_L134_A2_FastV26_11_before.png",
+      "sha256": "fc4d45921d693c1cd296b08762a8bebde7aa7836dd8e9edda5875849857b843f"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 12,
+      "visibleKnights": 25,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071618_461838200_L134_A2_FastV26_12_before.png",
+      "sha256": "50aaddc52d12dbad9754001ac19797747fd4d1f1578a3dd1ed425418d4a03892"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 13,
+      "visibleKnights": 25,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071632_368019600_L134_A2_FastV26_13_before.png",
+      "sha256": "22d0f0be07d65e5da94d9a0e9b59d6b27c113ae9a12f586bf4a4de05168567d1"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 14,
+      "visibleKnights": 24,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071642_133259700_L134_A2_FastV26_14_before.png",
+      "sha256": "a4a14183aa288480125cf5856faf6adc37f547e55d05e154079b6ec23c6bd4da"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 15,
+      "visibleKnights": 24,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071656_285772300_L134_A2_FastV26_15_before.png",
+      "sha256": "8a46ffac8de4989c8f23b6e311da6f968c813f04ff346a17939729c898f1f2a1"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 16,
+      "visibleKnights": 14,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071710_252518100_L134_A2_FastV26_16_before.png",
+      "sha256": "f60b671e3fd9bea33ae5cbfca7c7c37f041c16d5be242bbd366d5e129dcf5056"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 17,
+      "visibleKnights": 14,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071725_264431100_L134_A2_FastV26_17_before.png",
+      "sha256": "8017ea7243703134676831171551161e83f6a3c080ea892534df46e18b62c47b"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 18,
+      "visibleKnights": 14,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071752_786437100_L134_A2_FastV26_18_before.png",
+      "sha256": "9ff3a0102a0eb50b51d414839530e56a5273ae4b5006abf8520e3d08ce9a7167"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 19,
+      "visibleKnights": 5,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071807_808051300_L134_A2_FastV26_19_before.png",
+      "sha256": "52840a123a3c38902cc764255bb05168ee40206e8f0efc0328ab884ee93875ee"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 20,
+      "visibleKnights": 5,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071823_727673700_L134_A2_FastV26_20_before.png",
+      "sha256": "c63c5b1099d09739ae576157edae386f58e0fe5503ff0d9ac353dd7dc536d53b"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 21,
+      "visibleKnights": 4,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071838_363355200_L134_A2_FastV26_21_before.png",
+      "sha256": "074f6abd6d626d9c2a4d0afd6f86a01c58a796581288fad6624e8495940cdb2b"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 22,
+      "visibleKnights": 0,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071858_298853300_L134_A2_FastV26_22_before.png",
+      "sha256": "f219f5a7319a39be693ac8323ae3da7b2c106462d85efcfd25d3904cb91a6e6b"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 23,
+      "visibleKnights": 0,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071915_366465000_L134_A2_FastV26_23_before.png",
+      "sha256": "dabd60d567c42bb5e1eb80ae81d0b8d91d58872f153ac2280c7e656a10cf6637"
+    },
+    {
+      "attempt": 2,
+      "beforeMove": 24,
+      "visibleKnights": 0,
+      "outsideOpening": [],
+      "reference": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071952_498798900_L134_A2_FastV26_24_before.png",
+      "sha256": "1e62670fefad3b500ad59c84088f785b81e9f1da851d3bf5f918df347484e9bc"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "level": 70,
+  "columns": 8,
+  "rows": 11,
+  "gridTopDown": [
+    "brygrbbr",
+    "bygygryr",
+    "rybyrryb",
+    "rbygyygb",
+    "CCCCCCCC",
+    "CCCCCCCC",
+    "CC....CC",
+    "CC....CC",
+    "CC....CC",
+    "CC.QQ.CC",
+    "CC.QQ.CC"
+  ],
+  "legend": {
+    ".": "regular tile; color not transcribed",
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "C": "reinforced crate",
+    "Q": "Camera occupied cell"
+  },
+  "moves": 35,
+  "goals": {
+    "crates": 36,
+    "cameras": 1,
+    "dirt": 56
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_5a25fb37-d8f9-407d-8ec0-7e2e544f3a00/Screens/20261118T093907_516435100_BS_L070_GuidedTNTCreate_before.png",
+      "sha256": "6d6ae4bbe3874a091e7732a0c45238b520376e8c0bcb19c8b6ac1df3b3af82bd"
+    },
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_5a25fb37-d8f9-407d-8ec0-7e2e544f3a00/Screens/20261118T093637_220309200_BS_L070_OpeningSettled.png",
+      "sha256": "53167f26e22aa02883e56bf12ac639c5ccb3703c634f293591afb7e99244cf63"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_70_FIELD_NOTES.md",
+      "sha256": "58f2e9f814696fcf4b67932e6e1cd6de4e55894e1d233fb1b479f22d663f1951"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      242,
+      482
+    ],
+    "pitch": [
+      59.3,
+      59.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "camera",
+      "x": 3,
+      "row": 9,
+      "width": 2,
+      "height": 2,
+      "requiredPowerHits": 4
+    }
+  ],
+  "uncertainties": [
+    "Camera catch/release timing and target selection remain unisolated. Tutorial explicitly states4powerhits and that it catches power-ups.",
+    "Dots on lower dirt are initially empty cells, not regular tiles."
+  ],
+  "dirtCellsTopDown": [
+    {
+      "x": 0,
+      "row": 4
+    },
+    {
+      "x": 0,
+      "row": 5
+    },
+    {
+      "x": 0,
+      "row": 6
+    },
+    {
+      "x": 0,
+      "row": 7
+    },
+    {
+      "x": 0,
+      "row": 8
+    },
+    {
+      "x": 0,
+      "row": 9
+    },
+    {
+      "x": 0,
+      "row": 10
+    },
+    {
+      "x": 1,
+      "row": 4
+    },
+    {
+      "x": 1,
+      "row": 5
+    },
+    {
+      "x": 1,
+      "row": 6
+    },
+    {
+      "x": 1,
+      "row": 7
+    },
+    {
+      "x": 1,
+      "row": 8
+    },
+    {
+      "x": 1,
+      "row": 9
+    },
+    {
+      "x": 1,
+      "row": 10
+    },
+    {
+      "x": 2,
+      "row": 4
+    },
+    {
+      "x": 2,
+      "row": 5
+    },
+    {
+      "x": 2,
+      "row": 6
+    },
+    {
+      "x": 2,
+      "row": 7
+    },
+    {
+      "x": 2,
+      "row": 8
+    },
+    {
+      "x": 2,
+      "row": 9
+    },
+    {
+      "x": 2,
+      "row": 10
+    },
+    {
+      "x": 3,
+      "row": 4
+    },
+    {
+      "x": 3,
+      "row": 5
+    },
+    {
+      "x": 3,
+      "row": 6
+    },
+    {
+      "x": 3,
+      "row": 7
+    },
+    {
+      "x": 3,
+      "row": 8
+    },
+    {
+      "x": 3,
+      "row": 9
+    },
+    {
+      "x": 3,
+      "row": 10
+    },
+    {
+      "x": 4,
+      "row": 4
+    },
+    {
+      "x": 4,
+      "row": 5
+    },
+    {
+      "x": 4,
+      "row": 6
+    },
+    {
+      "x": 4,
+      "row": 7
+    },
+    {
+      "x": 4,
+      "row": 8
+    },
+    {
+      "x": 4,
+      "row": 9
+    },
+    {
+      "x": 4,
+      "row": 10
+    },
+    {
+      "x": 5,
+      "row": 4
+    },
+    {
+      "x": 5,
+      "row": 5
+    },
+    {
+      "x": 5,
+      "row": 6
+    },
+    {
+      "x": 5,
+      "row": 7
+    },
+    {
+      "x": 5,
+      "row": 8
+    },
+    {
+      "x": 5,
+      "row": 9
+    },
+    {
+      "x": 5,
+      "row": 10
+    },
+    {
+      "x": 6,
+      "row": 4
+    },
+    {
+      "x": 6,
+      "row": 5
+    },
+    {
+      "x": 6,
+      "row": 6
+    },
+    {
+      "x": 6,
+      "row": 7
+    },
+    {
+      "x": 6,
+      "row": 8
+    },
+    {
+      "x": 6,
+      "row": 9
+    },
+    {
+      "x": 6,
+      "row": 10
+    },
+    {
+      "x": 7,
+      "row": 4
+    },
+    {
+      "x": 7,
+      "row": 5
+    },
+    {
+      "x": 7,
+      "row": 6
+    },
+    {
+      "x": 7,
+      "row": 7
+    },
+    {
+      "x": 7,
+      "row": 8
+    },
+    {
+      "x": 7,
+      "row": 9
+    },
+    {
+      "x": 7,
+      "row": 10
+    }
+  ],
+  "initiallyEmptyCellsTopDown": [
+    {
+      "x": 2,
+      "row": 6
+    },
+    {
+      "x": 2,
+      "row": 7
+    },
+    {
+      "x": 2,
+      "row": 8
+    },
+    {
+      "x": 2,
+      "row": 9
+    },
+    {
+      "x": 2,
+      "row": 10
+    },
+    {
+      "x": 3,
+      "row": 6
+    },
+    {
+      "x": 3,
+      "row": 7
+    },
+    {
+      "x": 3,
+      "row": 8
+    },
+    {
+      "x": 4,
+      "row": 6
+    },
+    {
+      "x": 4,
+      "row": 7
+    },
+    {
+      "x": 4,
+      "row": 8
+    },
+    {
+      "x": 5,
+      "row": 6
+    },
+    {
+      "x": 5,
+      "row": 7
+    },
+    {
+      "x": 5,
+      "row": 8
+    },
+    {
+      "x": 5,
+      "row": 9
+    },
+    {
+      "x": 5,
+      "row": 10
+    }
+  ],
+  "guidedSwapTopDown": [
+    {
+      "x": 2,
+      "row": 3
+    },
+    {
+      "x": 3,
+      "row": 3
+    }
+  ],
+  "reinforcedCrateVisualBands": 2,
+  "crateDurabilityEvidence": "Visible riveted-band count; the opening alone does not establish the universal contact damage rule."
+}

@@ -29,7 +29,7 @@ namespace HeartOfTheRain.NoMovesUI
         public event Action PlayRequested, ShopRequested, EndConfirmationRequested, RetryQuoteRequested, PackRequested, RewardedRequested;
         public Button RewardedButton { get; private set; }
         Text rewardedLabel, rewardedStatus;
-        RectTransform rewardedIcon;
+        RectTransform rewardedIcon, avatarCrop;
         internal const float ContinueButtonHeight=57f, RewardedButtonGap=8f, RewardedStatusHeight=38f;
         const float ContinueButtonSliceDensity=300f/35;
         const float VideoIconWidth=28f, VideoIconHeight=26f, VideoIconGap=8f, ButtonPadding=42f;
@@ -44,6 +44,7 @@ namespace HeartOfTheRain.NoMovesUI
         bool ShowRewardedStatus => !string.IsNullOrEmpty(labels?.AdStatus);
         void Awake()
         {
+            ConfigureActionFeedback(PlayButton);
             PlayButton.onClick.AddListener(OnPlay);
             CloseButton.onClick.AddListener(OnClose);
             WalletButton.onClick.AddListener(OnShop);
@@ -120,6 +121,7 @@ namespace HeartOfTheRain.NoMovesUI
                 RewardedButton.targetGraphic = node.GetComponent<Image>();
                 RewardedButton.image.sprite = PackButtonImage.sprite;
                 BlueSwatch395.ApplyGreenFaceToBlue(RewardedButton.image);
+                ConfigureActionFeedback(RewardedButton);
                 RewardedButton.onClick.AddListener(OnRewarded);
                 rewardedLabel = RewardedText("Watch ad label",node.transform);
                 rewardedLabel.color = PackPrice.color;
@@ -136,6 +138,17 @@ namespace HeartOfTheRain.NoMovesUI
             rewardedStatus.gameObject.SetActive(ShowRewardedStatus);
             rewardedStatus.text = labels.AdStatus ?? "";
             ApplyFont(rewardedStatus,"status",false);
+        }
+        internal static void ConfigureActionFeedback(Button button)
+        {
+            var colors = button.colors;
+            colors.normalColor = colors.highlightedColor = colors.selectedColor = Color.white;
+            colors.pressedColor = new Color(.8f, .8f, .8f, 1f);
+            colors.colorMultiplier = 1f;
+            // The first pressed frame must be visible even on a short tap.
+            colors.fadeDuration = 0f;
+            button.colors = colors;
+            button.transition = Selectable.Transition.ColorTint;
         }
         static Text RewardedText(string name,Transform parent)
         {
@@ -154,6 +167,29 @@ namespace HeartOfTheRain.NoMovesUI
             Font candidate=FontRoles?FontRoles.NoMoves(role):null;
             if(candidate)foreach(char c in label.text)if(!char.IsControl(c)&&!candidate.HasCharacter(c)){candidate=null;break;}
             if(candidate||fallback)label.font=candidate?candidate:fallback;
+        }
+        internal void SetPlayerAvatar(Sprite portrait, Sprite mask)
+        {
+            Dariya.sprite = portrait;
+            Dariya.enabled = portrait;
+            if (portrait && mask && !avatarCrop) avatarCrop = CropAvatar(Dariya, mask);
+        }
+        internal static RectTransform CropAvatar(Image portrait, Sprite mask)
+        {
+            var imageRect = portrait.rectTransform;
+            var crop = new GameObject("Avatar crop", typeof(RectTransform), typeof(Image), typeof(Mask));
+            crop.transform.SetParent(imageRect.parent, false);
+            crop.transform.SetSiblingIndex(imageRect.GetSiblingIndex());
+            var stencil = crop.GetComponent<Image>();
+            stencil.sprite = mask;
+            stencil.raycastTarget = false;
+            crop.GetComponent<Mask>().showMaskGraphic = false;
+            imageRect.SetParent(crop.transform, false);
+            imageRect.anchorMin = Vector2.zero;
+            imageRect.anchorMax = Vector2.one;
+            imageRect.pivot = new Vector2(.5f, .5f);
+            imageRect.offsetMin = imageRect.offsetMax = Vector2.zero;
+            return (RectTransform)crop.transform;
         }
         public void SetTransactionPending(bool value)
         { if (labels != null) Render(model, wallet, labels, culture.Name, value); }
@@ -198,8 +234,17 @@ namespace HeartOfTheRain.NoMovesUI
             Set(CloseImage.rectTransform, -2, -2, 52, 52);
             Set(Hero, 4, 60, bandWidth - 8, hero);
             float left = (bandWidth - 8) * .46f;
-            float portraitH = Mathf.Min(hero, left * Dariya.sprite.rect.height / Dariya.sprite.rect.width);
-            Set(Dariya.rectTransform, 0, hero - portraitH, left, portraitH);
+            if (avatarCrop)
+            {
+                float side = Mathf.Max(0, Mathf.Min(left, hero) - 20);
+                Set(avatarCrop, (left - side) * .5f, (hero - side) * .5f, side, side);
+            }
+            else
+            {
+                var portrait = Dariya.sprite;
+                float portraitH = portrait ? Mathf.Min(hero, left * portrait.rect.height / portrait.rect.width) : 0;
+                Set(Dariya.rectTransform, 0, hero - portraitH, left, portraitH);
+            }
             Set(Offer, left, 0, Hero.rect.width - left, hero);
             Set(Halo.rectTransform, 0, 0, Offer.rect.width, hero);
             float bw = land ? (shortLand ? 58 : 66) : compact ? 78 : 99;

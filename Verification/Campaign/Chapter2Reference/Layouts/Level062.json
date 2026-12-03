@@ -1,0 +1,120 @@
+{
+  "level": 62,
+  "columns": 8,
+  "rows": 10,
+  "gridTopDown": [
+    "PPPPPPPP",
+    "PPPPPPPP",
+    "PPPPPPPP",
+    "PPPPPPPP",
+    "yyggygbb",
+    "byyrybgg",
+    "bggygbyy",
+    "gbbygyyb",
+    "BBBBBBBB",
+    "BBBBBBBB"
+  ],
+  "legend": {
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "B": "colored-bulb cabinet cell",
+    "P": "pumpkin"
+  },
+  "moves": 18,
+  "goals": {
+    "bulbs": 16,
+    "pumpkins": 32
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_1c23a416-a6e2-456c-bd03-c01367225877/Screens/20261118T001525_149203600_BS_L062_BoardSettled.png",
+      "sha256": "01c53b268e25eb4f48434647c3ab64b55a5e4337bdcde659ca208215b5e6c4eb"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_61_64_FIELD_NOTES.md",
+      "sha256": "bbc07401aab9d4b46cdfc0503d144943cbe4c2372766d87be79d22007460c3e3"
+    },
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_1c23a416-a6e2-456c-bd03-c01367225877/Screens/20261118T001555_134323700_BS_L062_TutorialYellowFour_after.png",
+      "sha256": "1b35df81833e7222ea4f4fd72b031ae847d4d40a2c2fecca51657eac3ddd79d5"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      134,
+      461
+    ],
+    "pitch": [
+      90.3,
+      90.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "bulbCabinet",
+      "x": 0,
+      "row": 8,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 2,
+      "row": 8,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 4,
+      "row": 8,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 6,
+      "row": 8,
+      "width": 2,
+      "height": 2
+    }
+  ],
+  "uncertainties": [],
+  "guidedSwapTopDown": [
+    {
+      "x": 3,
+      "row": 5
+    },
+    {
+      "x": 3,
+      "row": 6
+    }
+  ],
+  "observedGravity": {
+    "family": "pumpkin",
+    "movesBefore": 18,
+    "movesAfter": 17,
+    "goalBefore": 32,
+    "goalAfter": 32,
+    "columnsShiftedDownOneCell": [
+      1,
+      2,
+      4
+    ],
+    "lowerPumpkinRowBefore": 3,
+    "lowerPumpkinRowAfter": 4,
+    "newTopColors": [
+      "blue",
+      "green",
+      "red"
+    ],
+    "createdPower": {
+      "x": 3,
+      "row": 5,
+      "type": "rocketVertical"
+    }
+  }
+}

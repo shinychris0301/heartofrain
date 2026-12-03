@@ -9,7 +9,6 @@ namespace HeartOfTheRain.App.PreLevel
     public static class PreLevelLayout
     {
         const string Ink="#17354E", Secondary="#526777";
-        internal const int VisibleGoalSlots=4;
         static HomeElement Add(HomeFrame f,string id,string kind,float x,float y,float w,float h,string parent="panel")
         {var e=new HomeElement{id=id,kind=kind,parent=parent,x=x,y=y,width=w,height=h};f.elements.Add(e);return e;}
         static void Art(HomeFrame f,string id,string asset,float x,float y,float w,float h,bool sliced=false,string color="#FFFFFF",string parent="panel")
@@ -22,7 +21,7 @@ namespace HeartOfTheRain.App.PreLevel
         static void Goals(HomeFrame f,PreLevelViewData s,float x,float y,float w)
         {
             Label(f,"targets-label","Targets",x,y,w,22,18);
-            int n=Math.Min(VisibleGoalSlots,s.goals.Length);float span=Math.Min(w,n*80),cell=span/Math.Max(1,n);
+            int n=s.goals.Length;float span=Math.Min(w,n*80),cell=span/Math.Max(1,n);
             var artwork=GoalIconLayout106.Artwork(cell);
             var count=GoalIconLayout106.Counter(cell,artwork,artwork.size-Vector2.one*2);
             for(int i=0;i<n;i++)
@@ -47,12 +46,12 @@ namespace HeartOfTheRain.App.PreLevel
         }
         static void Boosters(HomeFrame f,PreLevelViewData s,float x,float y,float w)
         {
-            Label(f,"booster-label","Choose boosters",x,y,w,24,17);
+            Label(f,"booster-label",s.startingPowerCapacity==0?"Starting boosters unavailable":"Choose boosters",x,y,w,24,17);
             const float gap=8;float bw=(w-3*gap)/4,by=y+34;
             string[] names={"Rocket","Bomb","Rainbow Orb","Golden Seeker"};
             for(int i=0;i<4;i++)
             {
-                float bx=x+i*(bw+gap);string prefix="booster-"+i;bool selected=s.selected[i];string tint=s.stock[i]>0&&(!s.retry||s.lives>0)?"#FFFFFF":"#FFFFFF66";
+                float bx=x+i*(bw+gap);string prefix="booster-"+i;bool selected=s.selected[i];string tint=s.CanToggleBooster(i)?"#FFFFFF":"#FFFFFF66";
                 Art(f,prefix+"-socket",selected?"BoosterWellSelected_R2":"BoosterWell_R2",bx,by,bw,bw,true);
                 RewardIconLayout.StartingBooster(f,prefix,i,bx+bw*.14f,by+bw*.10f,bw*.72f,"panel",tint);
                 Art(f,prefix+"-quantity","QuantityBadge_R2",bx+(bw-32)/2,by+bw-11,32,23);

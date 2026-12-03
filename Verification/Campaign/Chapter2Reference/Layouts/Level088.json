@@ -1,0 +1,213 @@
+{
+  "level": 88,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "A###R####",
+    "CCCCR?ryg",
+    "CCCCRyygy",
+    "CCCCR??gg",
+    "CCCCR??yr",
+    "RRRRRRRRR",
+    "CCCCRCCCC",
+    "CCCCRCCCC",
+    "CCCCRCCCC",
+    "CCCCRCCCC",
+    "CCCC#CCCC"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 17,
+  "goals": {
+    "crates": 56,
+    "gems": 3,
+    "armadillos": 1
+  },
+  "actors": [
+    {
+      "type": "Armadillo",
+      "anchor": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        4,
+        0
+      ],
+      "footprint": [
+        1,
+        10
+      ],
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        0,
+        5
+      ],
+      "footprint": [
+        4,
+        1
+      ],
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        5,
+        5
+      ],
+      "footprint": [
+        4,
+        1
+      ],
+      "reverse": true,
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    }
+  ],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_22146cb7-cab0-44f2-a071-20de64d54187/Screens/20261120T061824_595346900_L088_BoardSettled.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_88_FIELD_NOTES.md",
+      "sha256": "d438a3c5f895227ac1a2121ab66e989fa25035dd7eb0ee5a216394158a15a0be"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      214.0,
+      480.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "Central vertical bar has an apparent ten-cell visual footprint including its terminal housing."
+  ],
+  "floor": null,
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred",
+  "reinforcedCrateVisualBands": 1,
+  "crateDurabilityEvidence": "Directly transcribed band/rivet stage; one contact per stage remains the runtime contact rule.",
+  "crateVisualBandsTopDown": [
+    {
+      "x": 0,
+      "row": 1,
+      "bands": 0
+    },
+    {
+      "x": 1,
+      "row": 1,
+      "bands": 0
+    },
+    {
+      "x": 2,
+      "row": 1,
+      "bands": 0
+    },
+    {
+      "x": 3,
+      "row": 1,
+      "bands": 0
+    },
+    {
+      "x": 0,
+      "row": 2,
+      "bands": 0
+    },
+    {
+      "x": 1,
+      "row": 2,
+      "bands": 0
+    },
+    {
+      "x": 2,
+      "row": 2,
+      "bands": 0
+    },
+    {
+      "x": 3,
+      "row": 2,
+      "bands": 0
+    },
+    {
+      "x": 0,
+      "row": 3,
+      "bands": 0
+    },
+    {
+      "x": 1,
+      "row": 3,
+      "bands": 0
+    },
+    {
+      "x": 2,
+      "row": 3,
+      "bands": 0
+    },
+    {
+      "x": 3,
+      "row": 3,
+      "bands": 0
+    },
+    {
+      "x": 0,
+      "row": 4,
+      "bands": 0
+    },
+    {
+      "x": 1,
+      "row": 4,
+      "bands": 0
+    },
+    {
+      "x": 2,
+      "row": 4,
+      "bands": 0
+    },
+    {
+      "x": 3,
+      "row": 4,
+      "bands": 0
+    }
+  ]
+}

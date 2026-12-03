@@ -1,0 +1,211 @@
+{
+  "width": 720,
+  "height": 1600,
+  "level": 2,
+  "tools": [
+    {
+      "kind": "Axe",
+      "beforeFingerprint": "e5e8db33ba4242a3",
+      "afterFingerprint": "76eae3ca0d6e5611",
+      "status": "Playing",
+      "x": 4,
+      "y": 5,
+      "movesBefore": 30,
+      "movesAfter": 30,
+      "stockBefore": 3,
+      "stockAfter": 2,
+      "contacts": [
+        {
+          "x": 4,
+          "y": 9,
+          "time": 0.6399999856948853,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "time": 0.7049999833106995,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "time": 0.7699999809265137,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "time": 0.8349999785423279,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "time": 0.8999999761581421,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "time": 0.9649999737739563,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "time": 1.0299999713897705,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "time": 1.0950000286102295,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "time": 1.159999966621399,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "time": 1.2249999046325684,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        }
+      ]
+    },
+    {
+      "kind": "Ram",
+      "beforeFingerprint": "e5e8db33ba4242a3",
+      "afterFingerprint": "cc10e25fbb46dd86",
+      "status": "Playing",
+      "x": 4,
+      "y": 5,
+      "movesBefore": 30,
+      "movesAfter": 30,
+      "stockBefore": 3,
+      "stockAfter": 2,
+      "contacts": [
+        {
+          "x": 0,
+          "y": 5,
+          "time": 0.6399999856948853,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "time": 0.7049999833106995,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "time": 0.7699999809265137,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "time": 0.8349999785423279,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "time": 0.8999999761581421,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "time": 0.9649999737739563,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "time": 1.0299999713897705,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "time": 1.0950000286102295,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "time": 1.159999966621399,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        }
+      ]
+    },
+    {
+      "kind": "Hammer",
+      "beforeFingerprint": "e5e8db33ba4242a3",
+      "afterFingerprint": "99b1dd3c50a4860b",
+      "status": "Playing",
+      "x": 4,
+      "y": 5,
+      "movesBefore": 30,
+      "movesAfter": 30,
+      "stockBefore": 3,
+      "stockAfter": 2,
+      "contacts": [
+        {
+          "x": 4,
+          "y": 5,
+          "time": 0.800000011920929,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        }
+      ]
+    }
+  ],
+  "status": "PASS",
+  "pairedFrames": 11
+}

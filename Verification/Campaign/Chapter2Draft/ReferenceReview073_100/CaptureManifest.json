@@ -1,0 +1,1486 @@
+{
+    "engine":  "2022.3.62f3",
+    "graphicsDevice":  "Direct3D11",
+    "exitCode":  0,
+    "scope":  "Authored-seed openings from the live campaign catalog on the Unity GameplayScreen at 720 by 1600.",
+    "log":  "Verification/Campaign/Chapter2Draft/ReferenceReview073_100/Unity.log",
+    "logSHA256":  "43bb3ad6c7fbe4b171b8590dbb721928abe6ecc3bd4da389c3001e166609a620",
+    "report":  "Verification/Campaign/Chapter2Draft/ReferenceReview073_100/CaptureReport.json",
+    "reportSHA256":  "b294caccc23fb1afd63cacc4adcf6688ecb84da1eae9e21aa843bba5d651d861",
+    "compiledGameplayAssemblySHA256":  "7d624ccf3e50e87004a1255378b2ce2d500d1b8796f2be0568a80dbdb81b135f",
+    "compiledEditorAssemblySHA256":  "80bdd19ef45bdb91579fd787a874cfa49228f232d58fa472c56d2c208b752c31",
+    "renderingFiles":  [
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/App/PreLevel/PreLevelAssets.asset",
+                               "sha256":  "41c9b5a372e743ca4e40aa9026906298ea016335aa714b37f5afed4dbd66b42e"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/App/PreLevel/Runtime/CampaignFrontierNotice.cs",
+                               "sha256":  "fdef2c527c911e66ae1d7f73a5cf3702ed29b6eb93aa3957dcb1d9887c100c4e"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/App/PreLevel/Runtime/ContinueLevelFlow.cs",
+                               "sha256":  "60fe55f8d25d174cee5920ec6820d0e784ec2e917fd6f3c534cf7e5613bfa747"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/App/PreLevel/Runtime/HomeLevelFlow.cs",
+                               "sha256":  "4f3753a742d23b3e16f6284dbbf35bbaba8871a801c64d2cb163efc1daca5f66"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/App/PreLevel/Runtime/ObstacleIntroductionRules.cs",
+                               "sha256":  "dd3e62580723bbe9698681bd6606fba13a8dfe22b5af4fb94593144952bae9a1"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/App/PreLevel/Runtime/ObstacleIntroductionRules.cs.meta",
+                               "sha256":  "3ea4f90c0df556c06f7426d1162aab9955196acb7b5dc81d874ea8ede3934c54"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/App/PreLevel/Runtime/PreLevelAssets.cs",
+                               "sha256":  "47f8b1a65f2b9704ea0fb80a3429d1df91c7091867256cc1633790a209921109"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/App/PreLevel/Runtime/PreLevelAssets.cs.meta",
+                               "sha256":  "7d98ed52b7272bc49c087aec858a18bad425ba838351253d1134c7d5a53c6377"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/App/PreLevel/Runtime/PreLevelButtonFeedback.cs",
+                               "sha256":  "f6436500173ebc25e4393999c103a9fa4c491e2e312c544b455df5a7ca9a3734"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/App/PreLevel/Runtime/PreLevelLayout.cs",
+                               "sha256":  "36c58f173f7c7e0ee2a78e2b53a97a441697bd491b104d19e4f27953412671da"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/App/PreLevel/Runtime/PreLevelModal.cs",
+                               "sha256":  "44c8183645682585b9b03187614319226da2e59be7026d3296a02dd745548182"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/App/PreLevel/Runtime/PreLevelSession.cs",
+                               "sha256":  "3dac6cd68dde82e163b12127fd0d2e3ea505526fa3fe035e1febf0f81f83452f"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/App/PreLevel/Runtime/ToolSpendReconciliation.cs",
+                               "sha256":  "c856711be535eb75ee74739b854049cb9b8db5ed4b24cddbfef5d0b7b4b972dc"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Boosters/Runtime/BoosterRulesPure.cs",
+                               "sha256":  "ff73d2aa651c2e92444bf49e73f8804286e3ea6b0c8895b79760d55a218c92d1"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/AnimationR1/Resources/HOTR_AnimationR1/Effects/TileStar.png",
+                               "sha256":  "524729d6d24e5788abd81ec441f0cbd9ea11fd06d5d9b1798f7798d6492cb17c"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/AnimationR1/Resources/HOTR_AnimationR1/Effects/TileStar.png.meta",
+                               "sha256":  "3b34b6d6863103e1687c3993a0cd5ed08b2095b9fe7f6715f333a7be5a43474a"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review280/Resources/HOTR_Level10/Safe.png",
+                               "sha256":  "c29c65af5d9b708fdbe7158ebce6462a1584f7aa556fe096051991c78de1a534"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review280/Resources/HOTR_Level10/Safe.png.meta",
+                               "sha256":  "800063a9a71debcc89b87d92bdc1701de93eb314fe18e0b0393c50dcd1978420"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_Fragment.png",
+                               "sha256":  "ceb172da70bd1f45ec950a016eb49a3e6f0f671ec479f6e61093a64869ac30c1"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_Fragment.png.meta",
+                               "sha256":  "83f01902ee2e06116507ddad6d06f3a184f95c25484a0d3c81baee055606a384"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png",
+                               "sha256":  "24d1689b17776bc1e3d87982f7c673eb4b64fb03fc32f30b3840c4e111be2732"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP1.png.meta",
+                               "sha256":  "782da4a0dcfcd66c2c66d89e67f8ce577ffec9bfb56d8e8af0c210abce2db7d1"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP2.png",
+                               "sha256":  "1d5bad9e36358aef0a1828e7a9524da9fc1af7a87cd8fd58d832602c5df503c8"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP2.png.meta",
+                               "sha256":  "2f56734c87208ac9e0e86245f055786b020b45312d35b83cbf059e59189da60d"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP3.png",
+                               "sha256":  "a2154b704566af8b101c7a59274cb0e7ed3f6f83c2a989703361b3e77526be3a"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_HP3.png.meta",
+                               "sha256":  "7fc80c642b511e3e7e0aec99b2988249eb768c9b02954ef2e2c8d29108c78894"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_StrapFragment.png",
+                               "sha256":  "3a44980041920be6bce7e7e419db2ad14b2fa7d7c786f3e22454a82b89de57fb"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/Crate_StrapFragment.png.meta",
+                               "sha256":  "b650748a07816472fc083036461f7554ec305d81f94bd0d6fc26f6e2506ade31"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/GhostBox_Burst.png",
+                               "sha256":  "9e6516e889aceecf2033d70a049cfeac5f16fe5f4bb044ccb77825c1e0b9d65b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/GhostBox_Burst.png.meta",
+                               "sha256":  "40a88c9f9c945a4cb808dd09e18685d084e6f01d17532dd6f60af9a1fb15b971"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/GhostBox_Intact.png",
+                               "sha256":  "0bddba9543e6eaab2e7d670ef2af2b4f10b876a9dba3004580bbcf8d26bfb43a"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/GhostBox_Intact.png.meta",
+                               "sha256":  "d208920972389b52b6f608e7026f5aa5b97418e48a6ebd851efc752a3de716bd"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/GhostSpirit.png",
+                               "sha256":  "696f039ad7e1cde8dddc4ad830d0c041ee13880b7cf5e8d5c39a39a2de49c28d"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review325/Resources/HOTR_Obstacles325/GhostSpirit.png.meta",
+                               "sha256":  "d6cbca1848c9c4e1e555a8eed2a0e6801c725eff3e8cd7f11f30d8b0ccb99ad3"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Cracked.png",
+                               "sha256":  "78231604a7737f8bd0313ee322d6691dc173460689512166ac96f76793ec39d9"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Cracked.png.meta",
+                               "sha256":  "8bbb08e9408d302d4a1fecdcc1be6edfca77a40c28826aa254db9da639897567"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png",
+                               "sha256":  "a78da5dd3e4334eddc53243526d8f9dc606f67e310a046ebf9387fb0576b53f6"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review356/Resources/HOTR_Level41/Egg_Intact.png.meta",
+                               "sha256":  "a6f06f2bc0df129d9f6ddbe7079361f12c313b31cb614029c3573401d571672b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/EggShell_01.png",
+                               "sha256":  "32a45fabf62464bd5e16e3517bbd96c01c6d581bfafdcc84aa224ebd7be4d107"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/EggShell_01.png.meta",
+                               "sha256":  "7238c9a7b963dfdbdc0f13689cc4537f2bf82d79a9ca7ec5aff415f44247f8d6"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/EggShell_02.png",
+                               "sha256":  "ebb1ed4f6af9a1ddbda3034ab272867e5b07643012d9e82e5903ea6f68832929"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/EggShell_02.png.meta",
+                               "sha256":  "0cab552fb3787dfa51a9a7f0be0358ac33f0f614a305ae6846f6da2f24305a49"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/EggShell_03.png",
+                               "sha256":  "91eac4338d915f4cd343e98dcd52e6cab295ccec6067e935edb127ade3ee2176"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/EggShell_03.png.meta",
+                               "sha256":  "d329ed80dbaff9793fb8b0b5c9d662d12e8196f1520afd0d5ee6040667ed31cf"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/EggShell_04.png",
+                               "sha256":  "6e18a75acf55f283a271df1dee316e2e2839b8dbbfcd846df47d0743a0c9b59e"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/EggShell_04.png.meta",
+                               "sha256":  "103469cb7abe95cfe345961dbd60525256daaea7b726ee1b8c7e32989caa8a4f"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/EggShell_05.png",
+                               "sha256":  "a7f241a63a6563d492cb3b34493be054403a06d8608edb112e32744fbb4436a1"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/EggShell_05.png.meta",
+                               "sha256":  "95266510b10d39c7f7e698a32c09da8ccb2cd645ad3510c1bb03eae29a7b906c"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/EggShell_06.png",
+                               "sha256":  "d41f366aca1cf41752fb28c441f89a316c1b7267fcc4815c7f9a610d22ad1521"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/EggShell_06.png.meta",
+                               "sha256":  "d98cb18baa010e1940a5892bf1774c1a900a441be2ee18d31a2c485ce1dc0035"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/SpiritChest_Closed.png",
+                               "sha256":  "2aab1a187d2b65cf40a5f1f297f7c314e8a22e0445b320988e474bcafea2d90f"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/SpiritChest_Closed.png.meta",
+                               "sha256":  "11d94235e5df5169b694557dc9079394ba3164b2af56aad2bac1d2c47db4b87b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/SpiritChest_Open.png",
+                               "sha256":  "49315afbe64e8638960ca684540e6dd62eea9face3fd81bc137249b8d3f83592"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review401/Resources/HOTR_Obstacles401/SpiritChest_Open.png.meta",
+                               "sha256":  "49fb0d2b023d6c669be7192a40304007720f02da4d2f9dd3c999729b8b033419"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review407/Resources/HOTR_Floor407/ConnectedFloor407.shader",
+                               "sha256":  "5e58afc8fc8139fd333b6284f50cf00a58ffb3096d7d18aaa49ce6bd9101aa37"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review407/Resources/HOTR_Floor407/ConnectedFloor407.shader.meta",
+                               "sha256":  "4a1586deae832426f5156f24fa372a6a50e2f7fd964715ed4a9dd431af139923"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Bed.png",
+                               "sha256":  "83586ff6e82f3ed5887e72c448531f02fba2977a328d0e7e2e413ec8ef6814a0"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Bed.png.meta",
+                               "sha256":  "fb8b4d7296e6196077c030fe4273824e2ef407e8ffc45758cf530d9e242b6ad8"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/ConnectedGrass413.shader",
+                               "sha256":  "d09500062e4f9dd9c88e82b5cbe7624f7f612176e216a82c3f5bebccb961caf5"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/ConnectedGrass413.shader.meta",
+                               "sha256":  "579995392960a0d7d516ffd73d86c5c1ab142e596b0d97f277a7913bad1d2aed"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Icon.png",
+                               "sha256":  "655dcb2f8f36883df3ca2cbec345dd521760918281ca956b74f4936e70e9fbee"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Icon.png.meta",
+                               "sha256":  "b4cd59f4de6a4fe7ac41060b99e3b7eaf1e9f4d5d192a0406d09d14181547435"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Leaf.png",
+                               "sha256":  "ccdf31ccbd2921071c0c841124e07f0eee12384ead77ab3afc8a098387b66e66"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review413/Resources/HOTR_Grass413/Leaf.png.meta",
+                               "sha256":  "0b91658d223a1d370e179bf847cbf430b985baec66a75f13a9e71fa8918b2014"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review416/Resources/HOTR_Safe416/Safe.png",
+                               "sha256":  "9fa33f3330162a45d06c9b6e7200b8dc8591d3eb326593158915f808dde698fb"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review416/Resources/HOTR_Safe416/Safe.png.meta",
+                               "sha256":  "1be09b399a266ae8fb19d14128a186b7ada286c2085a74d02f3fa7427423e7b1"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png",
+                               "sha256":  "ce1d49e0a144fe2888bcf93e6b065875dbca978ae753092b4f6870adc382a92b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Atlas.png.meta",
+                               "sha256":  "5a1b10d38b1d163af7d16c2be6a42ba12dc22bcabeee80e93a44c90f87a2c932"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Crystal.shader",
+                               "sha256":  "d328b7385b0e54c6d016c1bb5c14a810e770565a84f46d58f637a3f43d2ccb3e"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Crystal.shader.meta",
+                               "sha256":  "d9dc9e893451c1218a050f212b2fabff8fddfa910701fa5089c5b0db4bdffc21"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Rod.png",
+                               "sha256":  "46f286cec6b3a88c82d3a787d14fccbdd934830d841280f99644446c7314fe06"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review417/Resources/HOTR_Emerald417/Rod.png.meta",
+                               "sha256":  "cf8f5afae06255e61b7007d3f72465fd5dc6d8874bdcdba7012e857ae1cc7d22"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review431/Resources/HOTR_Cabinet431/Light.shader",
+                               "sha256":  "8a4870b748d4475b1dd682b4c03f3fdaf47dbc06c07fb4df128882266d43f7df"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review431/Resources/HOTR_Cabinet431/Light.shader.meta",
+                               "sha256":  "e2eb01c3599bddc3475309e504e93a4f718afa54cd5dd61093b479289a095674"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review442/Resources/HOTR_Guardian442/Guardian_AbsorbBurst_R2.png",
+                               "sha256":  "b5bef8f18dd8f4d5dcafd5e93a51ed82f0fe92dc6b4db066c1940df828ab091d"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review442/Resources/HOTR_Guardian442/Guardian_AbsorbBurst_R2.png.meta",
+                               "sha256":  "9014041bf620e526a6b853c791fd26ad9a2e1780d31343b687cf634373b251dd"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review442/Resources/HOTR_Guardian442/Guardian_Fragment.png",
+                               "sha256":  "1ced21bab0e421afa3256a17106eb939c4a0fddb2c459fc9f892325ec74e994d"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review442/Resources/HOTR_Guardian442/Guardian_Fragment.png.meta",
+                               "sha256":  "a4aa2bc82ec9121463deb2e01640683514c98f85373d9ab8aa562a262082f07f"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review442/Resources/HOTR_Guardian442/Guardian_HP1.png",
+                               "sha256":  "2bd64ef2469d563e68ef752af76d1c8f353f3009143f5a58ec83b44a5f6022e3"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review442/Resources/HOTR_Guardian442/Guardian_HP1.png.meta",
+                               "sha256":  "b56a321fa4c32660bbbb3bcf39028a005f1ff7c5d24d7418c032a3cccb0372b7"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review442/Resources/HOTR_Guardian442/Guardian_HP2.png",
+                               "sha256":  "5785ad79255ee6ea349c995a812ea7507ef6b443e13fc8d8fd170d9c8eda4b4c"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review442/Resources/HOTR_Guardian442/Guardian_HP2.png.meta",
+                               "sha256":  "4dfe3bba0e20791a9315c4076e371f4f83cb6e02c60d15083de81ec354d46fff"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review442/Resources/HOTR_Guardian442/Guardian_HP3.png",
+                               "sha256":  "7376065a36841aeef8fb35f0db2ae75026198d04e0bb647fe8cbd67e11cad7d8"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review442/Resources/HOTR_Guardian442/Guardian_HP3.png.meta",
+                               "sha256":  "18a98543395db50ae0de3328a343a19bd559b5d9ab7be173e252e9f0c657ebee"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/ConnectedSoil443.shader",
+                               "sha256":  "01118e653d6924e7e0e302cf9bd74e0686e402e48aa1705d80edf923b82e2ff6"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/ConnectedSoil443.shader.meta",
+                               "sha256":  "7b6ecc31fd83623ba1a06ff947193ae4e197125a3e64097aa19145530067ed52"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/Soil_Icon_R2.png",
+                               "sha256":  "ae1fc479e43917cbd50744387dfb4845a2329baec39a1993df17cc94fb5c9be2"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/Soil_Icon_R2.png.meta",
+                               "sha256":  "c315f79120830393fc0f36e5172f22087086ef6792578574a70bda7769fa1e1a"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/Soil_Surface_R2.png",
+                               "sha256":  "ad08bbc595f23a6f1ef5dcab2c46f0f803c60a73d2b597cdd66cd450ac7ef23e"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review443/Resources/HOTR_Soil443/Soil_Surface_R2.png.meta",
+                               "sha256":  "3defdc8f222d5b4deb6f3d741a32e8b6a39b4cb57d75de6e26c19c3d307b9dcd"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review447/Resources/HOTR_Flowers447/Flowers.png",
+                               "sha256":  "b1095db30eae26ace06a7f47f1ed7892bbd0ea5f85fa47051da6dedb2c3d25bc"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/Review447/Resources/HOTR_Flowers447/Flowers.png.meta",
+                               "sha256":  "9458667889dfbc4164a6cc3d8d3f781257cf28e13fed30f0b527a3a68c03574d"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_Closed.png",
+                               "sha256":  "7a8ac4fe7bb0a2c0cd6660836a192120c2b3581ff8039d87715961d9053107a2"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_Closed.png.meta",
+                               "sha256":  "a34bbacac730e0645406d88a4eff825259da95d1b73aa36f7c1cd7d23f0e6259"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_OpenEmpty.png",
+                               "sha256":  "ea6325b2b485a97f462ebc08705e61888e5a12b206c919d6334a2db78a1a441b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_OpenEmpty.png.meta",
+                               "sha256":  "9c878fd430c018630ee839d2e035df664c270dad3964519ed4c2f4c3265c9ca6"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child.png",
+                               "sha256":  "81d2c7f3ca97cc7c17cde8f6ae415982df3e345ab652e6f5a530021a9032a1a9"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child.png.meta",
+                               "sha256":  "fdb70a076f21b92b8711199ba7173cf20f1b636a1f3e54a334eaa064be55fca1"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png",
+                               "sha256":  "f49e1f2d87e15f577b5cda077ebd89d7becd341e08194c707b645e2169f24f7a"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Heart.png.meta",
+                               "sha256":  "8b4cfc573cc8abb896c9f232838bc0dc07aedf841181fb626443972dac6fd7da"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png",
+                               "sha256":  "39dd2d0fe0a2363923f5ffd014e7fad849ed344041925304c0278d1b8bdd338c"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Leaf.png.meta",
+                               "sha256":  "289cc89f0abe51909b19ae7303864429ce663833f17054002e98f8617dad625b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png",
+                               "sha256":  "5a6a72ad96c142712217addb7d3609b204a16b0301d5113ed636d97da8fd7693"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_Sun.png.meta",
+                               "sha256":  "f7d905a5e85e35f1980c042732a474147eb869964101cdc13c9c2ca6cd8513f7"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png",
+                               "sha256":  "54a00e75d0ff5ea8b6adbd7038502bcf689a2324617360d873cd3e4d3ff311dd"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Gameplay/Art/RevisionR2/Resources/HOTR_GameplayR2/Tiles/Tile_WaterDrop.png.meta",
+                               "sha256":  "8b2cf7e63c0adaf149d3b824999c1f31cda296e4b0fb0a461de9ee7569ecefe6"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles.meta",
+                               "sha256":  "d640392df97010006f4141399c1d4f1023f6a7f3d50e8357231de144cff39b13"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Armadillo.png",
+                               "sha256":  "2b19c75fef57fd7d2a40310cd0e88664a7a357087f806783bb5d627c37464ea5"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Armadillo.png.meta",
+                               "sha256":  "9ccadf4a1e7d2b01315812784d3180b92e09ffc79759f07b2d38e0f03f998454"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera.png",
+                               "sha256":  "9cae8288a5c22d2d010b483652623b029e1d119e51053c6ce304e268232e024e"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera.png.meta",
+                               "sha256":  "a9b1cb682098fd6cafdff5f6f2d813b81948b897f6fefbedf0658771b0acf6d9"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera_HP1.png",
+                               "sha256":  "39ba1d39348dd4681ca24892e86f9ab8f4d77b6d23b79450d85c169c241ebcae"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera_HP1.png.meta",
+                               "sha256":  "7fa26508624de0fa9f7c7df1ac4e9c4b12c1d51f6203c1b0d8e8eba9bb561410"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera_HP2.png",
+                               "sha256":  "1091387207e9dd8f17da2c4f441586c511758840d476fbf74f51e77c20f74a47"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera_HP2.png.meta",
+                               "sha256":  "adc6d6faebf25add7484d0fe4215eb60e81b3cf231844c9d00c5a452bc43d264"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera_HP3.png",
+                               "sha256":  "138764503d2c9146d181c626f33097bd5129bac748c220144130f8a2fb931e3b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Camera_HP3.png.meta",
+                               "sha256":  "03b969ae3fb9637cf50cfbfd143d443b0364aaf58b5e152f4e7348a6916a1ce0"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Crate_HP4.png",
+                               "sha256":  "58fc50c503e8d50184e3b78f93858b4005ec66146ee0718d302dbc7d0c3c00ea"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Crate_HP4.png.meta",
+                               "sha256":  "4fe14d11781a5d95a9d303c08f8902fb26778a77b4ba2e31853b22b2a5e6db7d"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/IronSeal.png",
+                               "sha256":  "119b22741d497f9e96b45c33ad6bc3c09c00c1883d49d847fbe76d592f76d8a9"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/IronSeal.png.meta",
+                               "sha256":  "170c92941c1da1a5f7e499978f64fd90bc52ff867962a629698704500e23ead6"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png",
+                               "sha256":  "adb20ded620b287aba47bd002c586afbe438e128c6da08601d08af6cb7162970"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Knight.png.meta",
+                               "sha256":  "247be9f4ff97fa7c0cf949821b21d646c74b6f4be93407c0df6fc1bfcea10a83"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/MillCart.png",
+                               "sha256":  "bc472b3445a2aaccc286858515162922ee10e5d4fcfd1c4f751b0b1a8f27a054"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/MillCart.png.meta",
+                               "sha256":  "8899eb6af8a9d8e5bf30a689060d5c69149032e59831a78b72675985afa009f2"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Damaged.png",
+                               "sha256":  "3229a401daf740f941ca7978d197779b8f46b2caa3f31ee023428937d81bd07d"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Damaged.png.meta",
+                               "sha256":  "1d934fa6e2767705c3e1fc88b512e9d6cd281f719e822269860853ecbabfddd2"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png",
+                               "sha256":  "540a04b701c06f8bfd593bf2eb0270aec3f0d68ddd7b03d3240b7c98006e8c03"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Pumpkin_Intact.png.meta",
+                               "sha256":  "2c23dcfd0b5406cdc16927fc16dd96b27daae63d620c69011388c655ccf36cd0"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Sword.png",
+                               "sha256":  "3380aea3383c2bddb234da4f3db45aea13c6882aa6d5954953244be8139e436d"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/Sword.png.meta",
+                               "sha256":  "7914b11c56a16ff72e61041cdfd1b06c856115da1fd20568bc1c4073043afc01"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SwordRack_Closed.png",
+                               "sha256":  "93a6389ce6356ebaf4df25f2386b5f94de1e4e2f7225a6a15f7c43f894a8010e"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SwordRack_Closed.png.meta",
+                               "sha256":  "dc31356f7ac3c4ace10ce42101646c9848880f437dc244cf54ee5694df420d48"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SwordRack_Open.png",
+                               "sha256":  "8400d5585bf4c7a3fb8aee88aef9403fa5eef243c4ee2a332b7583663c7a1690"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SwordRack_Open.png.meta",
+                               "sha256":  "7b7d641d5222366858bdf8d548357c8cdcc114b36a79b4dd32803ff291f4397e"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle.png",
+                               "sha256":  "ba6fc282c1393a8fc73e6ce429ef8e451d6afe962f6f762b631fd8a38beb3fd8"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle.png.meta",
+                               "sha256":  "e1534be2ea3a5b8643c9ddfcd6422935b9f2007f98075433c373e4ce41cc0648"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle_HP1.png",
+                               "sha256":  "b799495cee2680fad0a8055fb6b4e301955888a8aae1c6e2bedef06aecb06289"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle_HP1.png.meta",
+                               "sha256":  "ad889e3eeb697c9af338af84f865a1d27754814b31624cf857c7e1157c9576a8"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle_HP2.png",
+                               "sha256":  "666cfe8ce62ade0163432ff3e089e905119f74173488c00fb5f23d0aabd5058b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterTwoObstacles/SyrupBottle_HP2.png.meta",
+                               "sha256":  "0a3f3b4eaf83facd507372c46659641f9680d3ed81452e5194159939925b9780"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_RainwaterCistern.meta",
+                               "sha256":  "d6b89894107bf5b3bce8b9c798b63b6f344496f7ef863e90e63fbb8d942fada8"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_RainwaterCistern/Cistern_Charged.png",
+                               "sha256":  "2ca43f7b7f7146fb90c7b380cbef76cfbf46d3eaaab79856fd31aae189fcc023"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_RainwaterCistern/Cistern_Charged.png.meta",
+                               "sha256":  "92fedbae148be63d3140f51c07c9610179b1a27a76360e88a7e8702b9db11d11"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_RainwaterCistern/Cistern_Empty.png",
+                               "sha256":  "f2e1975facbd56df588fa88008e1eea8faa067f0aff7805670ecfbb1158cbd42"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_RainwaterCistern/Cistern_Empty.png.meta",
+                               "sha256":  "160d46f8e059e57dfdc6790edc324a37852378112dfc55cfbc784bf057d29ae8"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51.meta",
+                               "sha256":  "2d1f0d2ee7149c4407df7de40de1655274737cfcbf85f26cab760af977218a46"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png",
+                               "sha256":  "eeda9c9b95d90d81bccd8d10f658f21a2a13f8d2a68da8537353da518c012736"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Idle.png.meta",
+                               "sha256":  "98484e7b9039b3355d6766004abe9fdd7ca5dae6d7ab1196ab512474b1841ac9"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Retracting.png",
+                               "sha256":  "eb310eccd1aed2d7e2dfead6b5f3a76ba20aa775f4ab120da11f99390dafdb25"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Retracting.png.meta",
+                               "sha256":  "cf1b00649838866d6a2b45fb10a488f5bfc69a51b999497c71efa3c3d59b413b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Shell.png",
+                               "sha256":  "d8e81f49845bc9f9001fce71e46713d3a630fe7d04a0ae4741ed607b33f1ff3e"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Resources/HOTR_Turtle51/Turtle_Shell.png.meta",
+                               "sha256":  "52d1405065d3ae29256ea8206766f55c6f82a4f1d90063269f92ddf36e5d3b0a"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/BoardContinuation.cs",
+                               "sha256":  "bc21e55d91407be05717429710e6083c3a896a82ccb8578c9e97b72430350a7b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/BoardContinuation.cs.meta",
+                               "sha256":  "2c5d22a026cee33a6330abd6b69d66d2b468d066677c583ed6158d5b8f24e2aa"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/BoardModel.cs",
+                               "sha256":  "3e71e3cdb274242062ed936b6ce2bae3bd72e901031ff3788f89707095b096b5"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/BoardModel.cs.meta",
+                               "sha256":  "ac17cd3811c23fa1b40f2b1114e7e6ec36e07d78b546beec32a8e35802736aaa"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/BoardPlayback.cs",
+                               "sha256":  "d5089ecfad97ea4d3984777e67ff352666df7d4aa0c59d3eefd43caa88a41416"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/BoardPlayback.cs.meta",
+                               "sha256":  "b864db91c1b7cbdff423de8a22865b65cbb924a417c660b7f569e5f8481a2306"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/BoardPresentation.cs",
+                               "sha256":  "0b20874b1966ad829790f6fe843cc94b876e159f730fa6737fa11c870febdcd7"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/BoardPresentation.cs.meta",
+                               "sha256":  "ecd102f93cf4380bcabed620d7125dde7d892bed664d1f81ca212fb656b6d706"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/ColoredCabinet431.cs",
+                               "sha256":  "b3fe64968f7757a5f975ce075219e1c41e38c1a16a4c5c723a53de9d9cf5fd14"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/ColoredCabinet431.cs.meta",
+                               "sha256":  "5535bfa8198ac2c58fc8689e79bf6e03bd647801b7a551439cfbb1873e280287"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/ColoredCabinetPresentation431.cs",
+                               "sha256":  "f8a5b1a6ed2e40bdd1cb9f284bd7e2fc74d71342befc8f847271ac37ce602291"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/ColoredCabinetPresentation431.cs.meta",
+                               "sha256":  "9a39bb56717e96956ec055c2ad281caa4be43674b14bb3b50842c96febf5511b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/CoveredFloorPropagation409.cs",
+                               "sha256":  "023b45a3529234ecc14150ee08757101d0bfb904c957d88199a9f9c380db9a71"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/CoveredFloorPropagation409.cs.meta",
+                               "sha256":  "88b5cbd2c2af1405c0b201fd4cd95786ef0acebf8662222cdc829a072057be3a"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/EmeraldBank451.cs",
+                               "sha256":  "92700f21e62d324dcc4a42664cf9674e930696d519fb1ed2240143c17cefc999"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/EmeraldBank451.cs.meta",
+                               "sha256":  "368cc07cbefd19e04ae7dc6090ce353ef65a41b7a4b3ce0de4d84ad114116b23"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/EmeraldColumns417.cs",
+                               "sha256":  "f33bb8f667d6241b9f9f7a994253da06d4c6f15ba485f407a33ecdef9d343884"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/EmeraldColumns417.cs.meta",
+                               "sha256":  "50fe2217a98fb3b48f43a89865f43ab16c041634939211070a7d77382efe99b8"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/GameplayVisualR1.cs",
+                               "sha256":  "125ec3dddf69d35a8722d7670969368764b01e5e0b2fba27a615bb758334bce8"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/GameplayVisualR1.cs.meta",
+                               "sha256":  "87db0ddfc90c344484b6585c6041ad124993d4b2f578bdf055178c584a50cc24"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/GoldenSeekerComboPlan.cs",
+                               "sha256":  "8be4ba10dc850e04a0fe308f5006ce4a988e4092d2ac135b87298efdc47996da"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/GoldenSeekerComboPlan.cs.meta",
+                               "sha256":  "3d160367d4936b8ff530b1bcd8a26136e655494b358493a2cc80960bf557078e"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/GuardianImpactClock442.cs",
+                               "sha256":  "9020320ecf253423c66206b2bc16a0fa10ef3551d64f78360863d79adb49447c"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/GuardianImpactClock442.cs.meta",
+                               "sha256":  "bcbf64b1526970bbd6f19316ed187cac3c98df2ac0661214cb3d4566e27bf19f"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/LaserBarrier401.cs",
+                               "sha256":  "974706dc7879ac55e9aaf200a87000910b2b9cf340e48f41bef1efe0bfcb9c8e"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/LaserBarrier401.cs.meta",
+                               "sha256":  "4d5332b069970f207e2ff73bc971c81ace35ebb07a9024e367870ac450c15797"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/LivePowerPlan.cs",
+                               "sha256":  "ac0e063b1aa20d7c227cc42f137936f62f35fd527ecb2f2de7d9d2c68dac3e82"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/LivePowerPlan.cs.meta",
+                               "sha256":  "ebc58041517e436c54630d0915108d9a2a857688e5d5842ed42078a1e14f23f0"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/LocalCascadeContinuation.cs",
+                               "sha256":  "a4860a11239684b37cdbc38cc43ca9e1dc832899eea29dec2670bd558a3aa2f2"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/LocalCascadeContinuation.cs.meta",
+                               "sha256":  "91fce7ae0960e418d8dec745912ecae2e11b2c30d1d3ae8c4d3befb0433821e3"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/LocalCascadePlayback.cs",
+                               "sha256":  "5e250112b4fa4b2fff188874ffc6fd89566b329841990e00982a097668c0c44c"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/LocalCascadePlayback.cs.meta",
+                               "sha256":  "6759794f7dc36e3f882962764590d69f3d52dc4ab5cd168374100cc605c36668"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/M46Assets.cs",
+                               "sha256":  "d873f1bbb320ed2c3e7a4f34d16f982c827e41872437f62bbc2f16601550ec71"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/M46Assets.cs.meta",
+                               "sha256":  "a4c7dc13ed4a14b9da202cb3cfa994198d945faf59ced716ee2e247f586b57f5"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/M46AtlasBank.cs",
+                               "sha256":  "026fab3588dfa27d1aff670f81616ffd6970d6e26acd1e0c202fddae8e1d1952"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/M46AtlasBank.cs.meta",
+                               "sha256":  "3c84517c32b2dec8b78271bd69642f0df2ff5749884b3b7d439150c6bc878ad6"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/M46Playground.cs",
+                               "sha256":  "50a906c8c953004028e50a48a3078450d496aaeedcfb4fabef8d673f112b262d"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/M46Playground.cs.meta",
+                               "sha256":  "66386a12d25a57bdb12e27523b7cbce1b0aacfa9479828a2f4051c0bf85a681b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/ReferenceEggReserve.cs",
+                               "sha256":  "e3b25064e75ef4bbab8362f88a50a5746004421b95536aae7aa2045974ad25bc"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/ReferenceEggReserve.cs.meta",
+                               "sha256":  "412fa35f47f446aa831420ca7cb88fc473f9bf98d40243c9561024c7beaae92f"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/RegularTiles402.cs",
+                               "sha256":  "77f5e4d27bff700bf571b74093aad053235554502337739a0e7c7ea91f3edff8"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/RegularTiles402.cs.meta",
+                               "sha256":  "50d6be06f12e437f832d99f31e06d9421e66aa5e332afe3c1cd05bfedeffd945"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/ReviewPlan.cs",
+                               "sha256":  "e1e98a6b01eb2dc1b116e39f9c626e955cfb10584a1998ed14401394cf6db327"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/ReviewPlan.cs.meta",
+                               "sha256":  "e00a5a78eb66abff005cb97128339949eab32322bcf67060bea586c20b092771"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/ReviewScenario.cs",
+                               "sha256":  "ec6c3eed35b5d7dd695d15abf245b0f9b91ea417236ba24f41e642857799479f"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/ReviewScenario.cs.meta",
+                               "sha256":  "b1c2559cfe1e990d77ee6c5b304f4e5f775bafa951868bd882de05c594716422"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/SoilPresentation443.cs",
+                               "sha256":  "7c6846bb8bb840829850964e4462b8fc7ad635a0c370f69d0ff6dc02bdf8811f"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/SoilPresentation443.cs.meta",
+                               "sha256":  "d01e619dd1849b38e5d9eed4b001dc93c88e0f8f96da75337efd25a208cf1e01"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/SpiritRefill439.cs",
+                               "sha256":  "600b18064903386cef9fdd537415e9f3fa0b1bfc372e4b8c177354ef2197d066"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/SpiritRefill439.cs.meta",
+                               "sha256":  "580d417b9834c6015e3e791f338939a91c45a45fdedc4b7e9aeaade91e997771"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/StartingPowersPure.cs",
+                               "sha256":  "7b7b7eb975a03325c10fe9288caf5b4ffb846f220e1b6fa3f1adbdb09f06a6e3"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/StartingPowersPure.cs.meta",
+                               "sha256":  "0640b88f0b6404dce607c4751b60d2a9a40477f288ef0a5412b4cea7d931c2e5"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/TurtlePowerItems51Pure.cs",
+                               "sha256":  "e4aa0fd545dfaa5704b095e15d786c830f7c95259d71ae8dc95e66a820ffd54f"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/TurtlePowerItems51Pure.cs.meta",
+                               "sha256":  "7b87b92296a2868596e44b6ff662122a93946d94c6be893b9a648761c2b89e6e"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/TurtlePowerPlayback51.cs",
+                               "sha256":  "9138d24b6b18dc6e284e59e7f2fa5c3779951e1a2c87c42f0e9510a5cf588ddf"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/TurtlePowerPlayback51.cs.meta",
+                               "sha256":  "dbf956750dac29203dd14a4565d147ba5b4aa2947326581b7c1a9e493247bd18"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/TurtlePresentation51.cs",
+                               "sha256":  "4daca712d1b8a3903ca473da3dfe13dcefde167483a993294c81687df7618de7"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M46/Runtime/TurtlePresentation51.cs.meta",
+                               "sha256":  "9592ba21edb61ab006e9dc7e2227466581e31d834d256d7a05694a09f1fb4301"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/ActiveBoardVisual281.cs",
+                               "sha256":  "f7a78f95753e4e883c1f738aeb6e9043ec8186f2384680da3fa8d1a31669ed7d"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/ActiveBoardVisual281.cs.meta",
+                               "sha256":  "146ec0bdc5898572fd4669203afb572e46f40f272219e2b8eb78c0c8045454fc"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/ConnectedFloorSurface407.cs",
+                               "sha256":  "32bf2b80b64c9fb08285356288c2e6537c4a6c845cec86c72d4cc676e27e1837"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/ConnectedFloorSurface407.cs.meta",
+                               "sha256":  "9c9f26715c23a125e2336bff7bb5147cd41508cb4ca9048c9b78f5408cb6be32"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/ConnectedGrassBed413.cs",
+                               "sha256":  "97f432a7aa0c1e4f3bb8190b55bf3b54fa63c3d85f7f75d64b9799ef80e1e411"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/ConnectedGrassBed413.cs.meta",
+                               "sha256":  "c6cc4a8eabf3d56ed2f44ed10ad67a8a348cac239ae597b18ba9db4f335e1d41"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/ConnectedSoil443.cs",
+                               "sha256":  "d48ca0c19f2f4368c6738c30f67e9c35a9fc1540222384eeb156cd35d5182b49"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/ConnectedSoil443.cs.meta",
+                               "sha256":  "0ade40ed8d40f728fb52d980afbd099aa952c12f04c8f4eb6d396cccfea5357b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/CoveredFloorVisual255.cs",
+                               "sha256":  "703d6fee3ae937c3d65447a7c2e52289a8e07e062834a8f6627ee8c235ac2829"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/CoveredFloorVisual255.cs.meta",
+                               "sha256":  "57a62088859aff65afae82a840b15b97b3aaff6d5c0b1233228dae9283d0e83f"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/EffectMeshBatcher.cs",
+                               "sha256":  "16149340b0973da6dcc46d879c29688f03cb24fb2ba9ba0f61f3437ce3450ccb"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/EffectMeshBatcher.cs.meta",
+                               "sha256":  "3354acc55f1be6e29968f7627baaec06e8771d0db48a040d6384f4c2a6125452"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/EmeraldColumnVisual417.cs",
+                               "sha256":  "271b629aea371e41e6d7e49dffb891dfd1953f101c39b8a2f4cb525a19ecff6e"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/EmeraldColumnVisual417.cs.meta",
+                               "sha256":  "a029a7a3a26eb9d6924d43d2ce6f76d1bf104ae7c3c71b8fca1b32cb02ee8e46"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/EmeraldSleeveGeometry419.cs",
+                               "sha256":  "6ad0e017536400660ffc75320fe867ba0b481120e902f2f604d13c713d27fa6e"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/EmeraldSleeveGeometry419.cs.meta",
+                               "sha256":  "86aaa638b224ed9f6ee78e04cea6eb49a81b2ce1bb9db0a889577006afa07d47"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/FeedbackPlanPure.cs",
+                               "sha256":  "af395529c0475d24ab99a61d32eee6c1757b1d74e2f4b53a303ad0062e86069c"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/FeedbackPlanPure.cs.meta",
+                               "sha256":  "aed350345b6c6420bcac7c6680a8f42686da5ccb5f3c1626a229c29aefc7c0c5"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/FullDisplayBoardView.cs",
+                               "sha256":  "2e11d8879bf30a27fc811580c8fbe3226ca1287e0704e072b95916f990efb29b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/FullDisplayBoardView.cs.meta",
+                               "sha256":  "6d8e0c276a06ff3e0e50cb81987d7e0b93c91ff533a0eebe3fc519c7b4e4020b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayCommandPreparation.cs",
+                               "sha256":  "e6c6d3ebce85ae620832f1b1cc9e4804794e3869587b7b0f4c753dc583f7a170"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayCommandPreparation.cs.meta",
+                               "sha256":  "cabc91ad269e846f4d7590ecf2ba7f490a4ac546da3d018bdf6b32a8ab0af489"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayContinuation.cs",
+                               "sha256":  "22fd2bf1b91c883ef8b8b942d451904b4ef098625821bf6f61d20ec8163c9ccf"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayContinuation.cs.meta",
+                               "sha256":  "a1c3bae6b44fcf7186399264c8b38588094a2eebc5b6041a9de745da5f9a446a"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayFeedback.cs",
+                               "sha256":  "0b0513597438acd0eaf7a1130d770a80bbd2bc04ea3460784364fb1837a93c80"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayFeedback.cs.meta",
+                               "sha256":  "142fda235ff33d1d8e862371608f56fff4ed3d2e8a604db13391b31da0f7a212"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayHUD.cs",
+                               "sha256":  "ee49e929f5d75be9a14ac88267d1641616a8a3c8c929730127a0b355fb116836"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayHUD.cs.meta",
+                               "sha256":  "c184795eb96cb126f53f63a1ce2d050d751b361e5cefadf965c836d812a28fe0"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayHUD.ToolOffer.cs",
+                               "sha256":  "b555fdddf96b0f3941038b1de505122ae78657353187f79c001a46f5e0f98e99"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayHUD.ToolOffer.cs.meta",
+                               "sha256":  "ddb53e22ba04e9e1fe55a6fd878e5db58b41bbcfa42be2807d4be577728b68ad"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayPowerFramePreparation.cs",
+                               "sha256":  "ed890235cae4c191a8e6851aed576701b34918bd4e31fd15fe7bb37551aadf6a"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayPowerFramePreparation.cs.meta",
+                               "sha256":  "7220c4a823fc6cae160d2ac5553d5a55d36323627997a279e345ce9096673520"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayScreen.cs",
+                               "sha256":  "c351cb8392f9723110ad79e0a749452dca17a8530a00931b11d5e5134866ed97"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayScreen.cs.meta",
+                               "sha256":  "80b3682378bfb3511b95fe2bc54950a775ce875a7661ce68ffca1a718169b770"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayStartupPreparation79.cs",
+                               "sha256":  "dc20ab852494c11d2ba8670104831cadfb5fa47ef167678cceafe9286ae52d74"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayStartupPreparation79.cs.meta",
+                               "sha256":  "3c007412a13c5a62eea12a88b3f9ff2d5cbb1289fe17a9794e4b6f4e236dce45"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayUIAssets.cs",
+                               "sha256":  "47810df1dd97a4031d565bbb13499e1eb981d2af0696844ff19b92bbb72c3353"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayUIAssets.cs.meta",
+                               "sha256":  "b740683bdb070143004e8796cab112ace81ef37a8e562aa882983d58e7d2e7f6"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GoalIconLayout106.cs",
+                               "sha256":  "1ad77a321e7fc9f28670861909b56690f33d0b43e40a5bca52c134b8af32c99f"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/GoalIconLayout106.cs.meta",
+                               "sha256":  "f0a14606f383bc07df3007ed08bea85af30165e030ca9b7e265e4faf86b424a0"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/LaserOpeningGuide442.cs",
+                               "sha256":  "e3d564bf9fccdeb3d8f09079141d1a357d7273739bb799919cc64f1eda411aed"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/LaserOpeningGuide442.cs.meta",
+                               "sha256":  "3208dc1c2ca71c8b1f86f34a96aa2851179d0a4fc7c260edd47e185c0166fc0d"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/ObstacleIntroductionVisual.cs",
+                               "sha256":  "e505cdd760a168ed65d1f1b77dae861ee7d01d73688cf249c1b82c8f9555c464"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/ObstacleIntroductionVisual.cs.meta",
+                               "sha256":  "7fb8c9ed839faa30fb943173c04b0cc48fd82ef453d4d92ae94d8f78248bbe3c"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/OpeningAtlasGuide441.cs",
+                               "sha256":  "cf7d02aca074cd062fa30a6dcc916ddcc61a4e6b499edbfe342ad28645c1074f"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/OpeningAtlasGuide441.cs.meta",
+                               "sha256":  "4855be86e123c2b0c913e1fa22060d6844163fd17fb196782ff3a08255c21937"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/OpeningAxeGuide432.cs",
+                               "sha256":  "58ae6d77229b855b5f222401368241fb2051aa18f643dd37fe509d0f20043d48"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/OpeningAxeGuide432.cs.meta",
+                               "sha256":  "cd6d9e77c8ec1bc2ae7b14b5ee84a77a84e443f600436bb9e1a47f3aff49b4bd"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/OpeningHammerGuide418.cs",
+                               "sha256":  "cc51ec3083e1906e8fe18f23198572135ce3dd2fdbe1b22b248172a2473a558c"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/OpeningHammerGuide418.cs.meta",
+                               "sha256":  "ee432bdb133dee50bf26591461d031fb66cbfb6d41c08ee351c76759f4927e3e"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/OpeningRamGuide424.cs",
+                               "sha256":  "085361faba9fab5e57bde798c48526a90f360d7044dbe514e9e007a1082066d1"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/OpeningRamGuide424.cs.meta",
+                               "sha256":  "ce025507857b470b85ad4909ba5fbbc6f8979e7181f452386176798b2fe9182c"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/OpeningRamTutorialGraphics425.cs",
+                               "sha256":  "52103e49007593db128473bb303b3100cb3f036600f3578011b82117a4eaa814"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/OpeningRamTutorialGraphics425.cs.meta",
+                               "sha256":  "530bfe7231220b86a25f3318a799ba425da4fdfd97b709f3b1c1ecbcef7f378c"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/PlaybackPreparationJob79.cs",
+                               "sha256":  "8ff252c981684c4c9bf9f5d45efedbacac8fbefd65c9a024c28ec8fed27ba549"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/PlaybackPreparationJob79.cs.meta",
+                               "sha256":  "1161c30353bde73d11f62cd3153d2864a72a31e5d2e2bfbf1938d3fb82252539"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/SafeCounter280.cs",
+                               "sha256":  "a8738cbb235161e2ad6af0d430e5a8722957f56a3bf007187630480810496ecd"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/SafeCounter280.cs.meta",
+                               "sha256":  "766fb2eaa18d85fe01ffe5ae16ba9d6609af67c6ddf9515f6e019b1bc290858a"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/SafeLockHUD416.cs",
+                               "sha256":  "c9ba5da9eaa181b4c580be9ac3de6c138b801ab8ce642592d18bc35c48846991"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/SafeLockHUD416.cs.meta",
+                               "sha256":  "d65726db7243de36d7bb1fbdc7a86aa592d9a4c382679bbca95fc3ee2bb589c6"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/SafePresentation416.cs",
+                               "sha256":  "8916d1d2bd90c352cce2c57f6261aa6c04d89d4f990a5e42df7217de697c0615"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M47/Runtime/SafePresentation416.cs.meta",
+                               "sha256":  "cf35efe1b3ca350a7d05e985634d776da5f4f34ccb88bbff4b09d3ec1e2fe9db"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/M48Chapter01Boards.asset",
+                               "sha256":  "4059f427d85b6fc40e2dda3e47b2c140dd3ff9d4e3330bad8294a407a350a89f"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/M48Chapter01Boards.asset.meta",
+                               "sha256":  "1f0c386ebf6d333ed3be785f794d2bf64da4199738c94c046a144ce1f51df68f"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset",
+                               "sha256":  "44d553ce48b4d5d90d0970b82b6819a388ed03904566f049879ba9da16625195"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset.meta",
+                               "sha256":  "fdaa2d425a39e4b3a73ff3c66a7400602a0b8b5515e57f81670867f877706f73"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/AdvancedObstaclePresentationPure.cs",
+                               "sha256":  "3ec584ab64726c616efba4703b48ab30b449b82811c099aa422b7f6bc41f6b2a"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/AdvancedObstaclePresentationPure.cs.meta",
+                               "sha256":  "66c99101083c90f8ebfc8fdc23774e46b02db61be7157a12fea9f4908ab0a61d"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/AdvancedObstacleRulesPure.cs",
+                               "sha256":  "893515fe8ee9fa74e4597869e76558d2dd744505923902621840faf6aed04a41"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/AdvancedObstacleRulesPure.cs.meta",
+                               "sha256":  "e11fc4e152ef6234af65ecc6930da583eca71bbd1a8a69f1f1e91518f3cbb362"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/CameraBinding70.cs",
+                               "sha256":  "59d1f26e6cee32c6b9986e20daab27ab03e15dda46705484c929ae7bb83d40fb"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/CameraBinding70.cs.meta",
+                               "sha256":  "f70d2d743ea4e62c74a45f069b16bf3603d656495e66ae8653a113cde14fd59c"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/CameraBindingPresentation.cs",
+                               "sha256":  "96100cbc746c6f2d11052a6216c9bcac5d99f8b691c8a64f731188714c4ab633"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/CameraBindingPresentation.cs.meta",
+                               "sha256":  "4e9b18a49365192bf79f4dad70d5b26967e39e087e55369743b7e58740c64227"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/CampaignReplayPure.cs",
+                               "sha256":  "6ebeedb2d50f323e530a469dfb1dca9008ee14c54a12ccbe95d614d74f397d11"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/CampaignReplayPure.cs.meta",
+                               "sha256":  "ef6f9d5f13b76321f17b5ab79c39434c4a231fe0fb4fb92b5ed817bcd25800eb"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/CampaignValidationPure.cs",
+                               "sha256":  "1629eadd9226d410dd3213d0190d0a59013d97e7d32d600be37b6e38a4b3c252"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/CampaignValidationPure.cs.meta",
+                               "sha256":  "4f9b422ec9ec00602acffd0c113ee972920c27af543ec060058f78dddeb1f1f0"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterTwoReferencePresentation.cs",
+                               "sha256":  "ab13dc3751e259c86b7fd43fd7e923fe72a26ebf00e149da94131015cc339988"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterTwoReferencePresentation.cs.meta",
+                               "sha256":  "19c7c9f3d37b84a9ec5d5bb3503b73d62042ac5714f423a3dbf60f46e8813314"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterTwoReferenceSourcesPure.cs",
+                               "sha256":  "ab32a768791d2c19e0c060b3a6a18ab415244dd6d3d0b7e605274fc7eaea5c8e"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterTwoReferenceSourcesPure.cs.meta",
+                               "sha256":  "1d1d63361a9c0837505eaebeb811157d415f160a632b309f3c17e203b8a83a00"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterTwoReferenceVaultPure.cs",
+                               "sha256":  "a4ca66beffbd70079cd6ef1b81f5f98a8c9213da22b072e7086dabd8813ba7fa"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterTwoReferenceVaultPure.cs.meta",
+                               "sha256":  "cd25517bf8260eb02f3406491eb9017b5f2ea3212dd222751d7e5317ffd47a5b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/DevicePreflightPure.cs",
+                               "sha256":  "8064debf736d429b0fc933d23eaabab4d01ae95253eb564bd13c258b519071d8"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/EffectResourcesPure.cs",
+                               "sha256":  "f9bf159e83fd724ca644cce91d02dc035fc8b5eeaa70b8b860b1cd188e0630c5"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/GameplayManualPlaytest.cs",
+                               "sha256":  "f22c170ab344fe2f19b2e2a734c9af54a89e31941f1a8c600a887e40ea5a2502"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/GameplayReplayController.cs",
+                               "sha256":  "7a65c3c17f8d6fed44fd5318c3f3f2e48be4668924b361132a5afb8c5f2dd2fa"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/GameplayReviewTools.cs",
+                               "sha256":  "3831d7860f315ac4ac2ebc593f231acb5e27ec45e1ea7e2b7ceda97ea412cf24"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/GuardianSealPresentation442.cs",
+                               "sha256":  "5c2e2f22c4412f8794687b10d10d018ef71cce2fb65bd041eac66fdfc3f99c29"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/GuardianSealPresentation442.cs.meta",
+                               "sha256":  "d1cdd765344cd52760b90ed32cd1b7ee13af324935b87b2cbb98d9ebd3fe3160"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/ManualPlaytestPure.cs",
+                               "sha256":  "12139578358930d0b75376f96848bae5538f0856360c7eba54510e46d0ce3c8b"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/ReviewLayoutPure.cs",
+                               "sha256":  "f12da7dd6854c35d464d3e027fcfde3ea4da0fc0087e2f38052e68bb01a59915"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/ReviewSessionPure.cs",
+                               "sha256":  "be000931e7bbcc4d64832c17dc1d92d9fed677a3959286831b0ea7d3f9c31a28"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/SafeCoinRules280.cs",
+                               "sha256":  "03ec535f4cd0e1d2de29457588fdc8f1b477b43285b3a52d6cadddf242d4555a"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/SyrupDurabilityPresentation.cs",
+                               "sha256":  "ff02d43e7eaf25b00977f5dcdefe8ed8740cb7be18f784c26032f3885fa88b75"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/M48/Runtime/SyrupDurabilityPresentation.cs.meta",
+                               "sha256":  "7e1128e0d0c41745216fa4275b56e43ab932350b130f88ef300f94d7d65b9f22"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Verification/Editor/ChapterTwoDraftCapture.cs",
+                               "sha256":  "32fc0cf5481eed4d8920064077476e2ecb96140217144d01dcd5a1b95662cd83"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Verification/Editor/ChapterTwoDraftVerification.cs",
+                               "sha256":  "0ec76ec7113ac8a8f5e0219b3950312f7003773d44bcd84f9e2c1c923952982d"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Verification/Editor/ChapterTwoReferenceObstacleVerification.cs",
+                               "sha256":  "a5a42d474c8f1f8c15beb9973985419aa6bb59282e2cd9d40bedab465c58cdcf"
+                           },
+                           {
+                               "path":  "Unity/Assets/HeartOfTheRain/Verification/Editor/ChapterTwoUpdatedArtVerification.cs",
+                               "sha256":  "300b429edc44934fe421e4fd8ea7429594e501667892723e384d270cdd3ee7d5"
+                           },
+                           {
+                               "path":  "Unity/ProjectSettings/ProjectVersion.txt",
+                               "sha256":  "b51164d22c4d2716ba8aee7f0b59d6b7dd0efa8552fd1db2a8c3b123fae3a1ec"
+                           },
+                           {
+                               "path":  "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayAssetAudit.cs",
+                               "sha256":  "d92ec55642e36131dbcc1db8a1320ba75f559ee279a7e1aa0f3855ea4dd49bfa"
+                           },
+                           {
+                               "path":  "Verification/Campaign/Chapter2Draft/ReferenceReview073_100/CatalogOpeningCapture.cs",
+                               "sha256":  "77513d1b7f1764d655c589a03852fdfcf93c5e7d34c255c5d9f746d0628abaa0"
+                           }
+                       ],
+    "levels":  [
+                   {
+                       "level":  73,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L073.json",
+                       "definitionSHA256":  "757169435915b4c2207ab775af7584251b57b4f8afaef8fec99a522ef35ecd5f",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level73.png",
+                       "imageSHA256":  "5d6a27b69c763fb43bd7ff6a6173279bf75da40a4b503e2dc594d3ecad372a39"
+                   },
+                   {
+                       "level":  74,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L074.json",
+                       "definitionSHA256":  "fa67924310f689b61a2054191e36fd4e47a7a3afe1e3ad0b49c39c1e65f23e5e",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level74.png",
+                       "imageSHA256":  "37571ac11b6a4905c7ba58b32e62417a91d6e359c9594eaa1d6a1b718875276a"
+                   },
+                   {
+                       "level":  75,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L075.json",
+                       "definitionSHA256":  "5e2dc24f926aacc615bc786404b681c1cbe5db0dbf52136d33b7b649366ef255",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level75.png",
+                       "imageSHA256":  "4fa2c2e3162ee06eb4b573d757955527a541b7e7511df44f03486309d6ad75a1"
+                   },
+                   {
+                       "level":  76,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L076.json",
+                       "definitionSHA256":  "fe171a4eac43e3e4596c64d09743eb80508a8cc487197bf44bc41aeddc74f11b",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level76.png",
+                       "imageSHA256":  "ec76e850c5d6ba023ddcf162a4c4f1e0a34c84c6df61acb20182b15240401f3f"
+                   },
+                   {
+                       "level":  77,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L077.json",
+                       "definitionSHA256":  "f94c9c1747619800f26d59d699e5817989caf193acc10268c89a64d3897af47f",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level77.png",
+                       "imageSHA256":  "85cffc261910473e5134dbbd7fe2773e3db889ee815487b1c5ef476c23f4ccdf"
+                   },
+                   {
+                       "level":  78,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L078.json",
+                       "definitionSHA256":  "7663f27bbd3741e7adfd9e68bc12d69ca56c4ef6870fcb97415ef34a64a137de",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level78.png",
+                       "imageSHA256":  "ae92394433b7cdf9acd416ab94f6af3e0ec72be2808336173909f9ca90b92a58"
+                   },
+                   {
+                       "level":  79,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L079.json",
+                       "definitionSHA256":  "f335345ea631ac47e775181e871f203c3ede85ff148dae565dad8de386a6c8bf",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level79.png",
+                       "imageSHA256":  "9a1446bae417c3ed2b0c9b8c4980d77845b519dec196f4324046831cb79392c4"
+                   },
+                   {
+                       "level":  80,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L080.json",
+                       "definitionSHA256":  "a829847877103c271ec286392a12e40544c1556bb0040db44a2fd010b24df53f",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level80.png",
+                       "imageSHA256":  "3dc3b7f4d03be701c883cf4a93404be72ad3dd67e5830c39fc549f24a66a86c3"
+                   },
+                   {
+                       "level":  81,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L081.json",
+                       "definitionSHA256":  "6d0b90c2846e2429446280cf2c63e3a77d7239dde8d57af7629a7ef368fd3298",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level81.png",
+                       "imageSHA256":  "0ce0b2cfb70ef80b1b867390755678de0b5444b67693ae9e378b36bad1df5586"
+                   },
+                   {
+                       "level":  82,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L082.json",
+                       "definitionSHA256":  "0616e09768d82f21e7ef7934e1dfaf550df37be8b7c0273b9a0e7310c3976a00",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level82.png",
+                       "imageSHA256":  "cb5a91195442319b96ce7888e301e71a013e768743d15a5d4a0703c1d109f653"
+                   },
+                   {
+                       "level":  83,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L083.json",
+                       "definitionSHA256":  "53a88cc6974debd0eb0711f5f854cb2a7ac90dfaa4194a6e96ac47ad0db1a2a3",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level83.png",
+                       "imageSHA256":  "1ab54680e14a8fd76ce444fd781348e56ab26eb0f86348b711be011432fdf5da"
+                   },
+                   {
+                       "level":  84,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L084.json",
+                       "definitionSHA256":  "fe1dd0e84f5ceeef2f3aeabbe4cbb1ef27567164b244ede375d45c5390048a56",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level84.png",
+                       "imageSHA256":  "e3256790fe1d24f2fdd6d8809023e3e3c1f3da70710ab4c0884119ad2771e387"
+                   },
+                   {
+                       "level":  85,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L085.json",
+                       "definitionSHA256":  "bdece1f56137cf4e05385757649cb58bddb1b4cfbebc0e21944066b76a38527e",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level85.png",
+                       "imageSHA256":  "5e7aa7f7add41052d2d9c564d4860db35fd1d02110bc427e8e496ba524dec993"
+                   },
+                   {
+                       "level":  86,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L086.json",
+                       "definitionSHA256":  "6f70911ef88b7eaf3ac346bd38d2c277860f54bd5c7d61aa3a067a00d39ebb45",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level86.png",
+                       "imageSHA256":  "6692ce26b1699565b815ed2fb331fd75cc6431beb3f69ab11b73eec04a0c4e27"
+                   },
+                   {
+                       "level":  87,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L087.json",
+                       "definitionSHA256":  "5c4896e072c23d9bbec0a0a15c4aaa2a2134c5309586836badb0d1ee547a7c90",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level87.png",
+                       "imageSHA256":  "d26eab1cc341b87a987a5a3022f7024fd85d21acbd97b20c63f79cb8e19c4d06"
+                   },
+                   {
+                       "level":  88,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L088.json",
+                       "definitionSHA256":  "b6de6c25b12eb99e84bfda375d1b6a44bc91a09cab74cf6ffbc31daa72d31073",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level88.png",
+                       "imageSHA256":  "0fb76ee2c66a66aa751fbb7f6683a68a5c7cbdb1a451a553197ce685ea8913a4"
+                   },
+                   {
+                       "level":  89,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L089.json",
+                       "definitionSHA256":  "d8c98b641937d4de2f8ec0c96fae442f2987a15ef526eae8dfb492c6c458b5fe",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level89.png",
+                       "imageSHA256":  "64ecd005ae23c999b8284c911c609c4a5ff7bdfb6b52deb49ac90341480b4906"
+                   },
+                   {
+                       "level":  90,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L090.json",
+                       "definitionSHA256":  "a0d438781d0f878c6e8bb30d080f4a785c87583c2895c66044b077269d514534",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level90.png",
+                       "imageSHA256":  "5066f2e3c65d7de00a0048c3f7e1d9e6c6cf6e9cb9fde24c5e693975ab592c00"
+                   },
+                   {
+                       "level":  91,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L091.json",
+                       "definitionSHA256":  "c5836a061f0997119d8fd966231e17841529e6db0bbe0df0649c87c18f1c9baa",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level91.png",
+                       "imageSHA256":  "2cfc578d5fcb13448e68ee41b94e714da7f262db62ebdf4c5027d343ab37be23"
+                   },
+                   {
+                       "level":  92,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L092.json",
+                       "definitionSHA256":  "a1fc7844bb2b7e3f6d68e34d8a3f751f79aa9a853b7f3e7d02f3975bc68b4530",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level92.png",
+                       "imageSHA256":  "de799cdb9d4fca7041def5fca5c3a4d6b4caa8200770623c8c1d54e703dd6a98"
+                   },
+                   {
+                       "level":  93,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L093.json",
+                       "definitionSHA256":  "ea3043201585ffca5429e0916a45f8469355bd95bac12f118f88a1c075bc3c09",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level93.png",
+                       "imageSHA256":  "2eaa862f7d5cf84e05189ab6812572fa490009aac4ae9c468bf04850bae53104"
+                   },
+                   {
+                       "level":  94,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L094.json",
+                       "definitionSHA256":  "83213d1c4013a87469033662b99da68e94b246f221b788026d3217b991924302",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level94.png",
+                       "imageSHA256":  "3ffe3a30a90a2db94530a531800e5f9d98253abcb784f5973327359d11275c48"
+                   },
+                   {
+                       "level":  95,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L095.json",
+                       "definitionSHA256":  "bb9213faa0ea9ddce2ff2f38a50fd8548d0664a2e69cb0468cb07a371b78bd22",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level95.png",
+                       "imageSHA256":  "a775ba34e0cc719fe7a4741b6c1ecfb060fb2f54c66fb2ae61d9ee72d5855ea3"
+                   },
+                   {
+                       "level":  96,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L096.json",
+                       "definitionSHA256":  "fe02809f12450e811cb885959ed31f62ce8f9e8d35e3460ef97589c849226e5b",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level96.png",
+                       "imageSHA256":  "67618979db292e228aad15b399345713e60060835bb37939acbea385dc2cedbb"
+                   },
+                   {
+                       "level":  97,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L097.json",
+                       "definitionSHA256":  "8e31170b8ac4f6e38df51ccf7934e023ecf411bf01c81c4c51daacaa6f5a5fcd",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level97.png",
+                       "imageSHA256":  "ae7cd4504472fa004af2af13505ee0346046c37aec55ca11e392f405a469b707"
+                   },
+                   {
+                       "level":  98,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L098.json",
+                       "definitionSHA256":  "33c8613a6a8d1c4cb6a319be635b9eed2aca73130ae269366c0885e567fd2a4e",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level98.png",
+                       "imageSHA256":  "b4eb8cdc8d9cc2053f3d37597fc0b7f0b4d4b1831f72cfaad0b530f77fb986a2"
+                   },
+                   {
+                       "level":  99,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L099.json",
+                       "definitionSHA256":  "1a514cac3804279334efb46cd2570f632f4741a3e0218f2281ae516c8be4851b",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level99.png",
+                       "imageSHA256":  "27553eff0ce8fb8b8e08d79a1c248b1be6c81f5612cc16998ff0f996afcc13d5"
+                   },
+                   {
+                       "level":  100,
+                       "definition":  "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C02_L100.json",
+                       "definitionSHA256":  "736d7ccd0952631f2c71a5e50a607d34156a02112caf79740dc3337e5ca7c9b6",
+                       "image":  "Verification/Campaign/Chapter2Draft/Screenshots/Level100.png",
+                       "imageSHA256":  "7690e4944c9c2a781f8bcdc34fcad4560ed5962514c4468643dcb766a826369c"
+                   }
+               ],
+    "swordFlight":  {
+                        "level":  91,
+                        "report":  "Verification/Campaign/Chapter2Draft/ReferenceReview073_100/SwordLaunch91.json",
+                        "reportSHA256":  "b65e2bf6aaf53dfe605f5f08b487e809bac0196fb5aae3f09d39b6f7e323b2d3",
+                        "image":  "Verification/Campaign/Chapter2Draft/ReferenceReview073_100/SwordLaunch91.png",
+                        "imageSHA256":  "1039af4a1b1768fc3778ffc514c436db18addefd9ab5bfd98059f65bf77ad7ed"
+                    },
+    "swordShelf":  {
+                       "level":  91,
+                       "report":  "Verification/Campaign/Chapter2Draft/ReferenceReview073_100/SwordShelf91.json",
+                       "reportSHA256":  "351f965541f11cf628074bba9cdd32a4a4c01ef3f1233bf5047ebff73c60b8ac",
+                       "image":  "Verification/Campaign/Chapter2Draft/ReferenceReview073_100/SwordShelf91.png",
+                       "imageSHA256":  "c8ac962e41267f4f9b856bee7e28c843001fb71628447f5d944d17877243d42e"
+                   }
+}

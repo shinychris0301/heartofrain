@@ -23,7 +23,7 @@ namespace HeartOfTheRain.App.PreLevel
             {
                 ReleaseGoalArt();
                 data=state;
-                for(int i=0;i<Math.Min(PreLevelLayout.VisibleGoalSlots,state.goals.Length);i++)
+                for(int i=0;i<state.goals.Length;i++)
                     goalSprites.Add("target-"+i,assets.GoalSprite(state.definition,state.goals[i].family,ownedGoalArt));
             }
             if(!canvas)
@@ -82,7 +82,7 @@ namespace HeartOfTheRain.App.PreLevel
                     if(string.IsNullOrEmpty(e.action))continue;
                     var hit=rt.gameObject.AddComponent<Image>();hit.color=Color.clear;
                     var b=rt.gameObject.AddComponent<Button>();b.targetGraphic=hit;b.transition=Selectable.Transition.None;b.interactable=!data.busy&&(e.action!="play"||data.lives>0)&&(e.action!="refill"||data.canRefill);
-                    if(e.action.StartsWith("toggle:",StringComparison.Ordinal)){int index;if(int.TryParse(e.action.Substring(7),out index))b.interactable=b.interactable&&data.stock[index]>0&&(!data.retry||data.lives>0);}
+                    if(e.action.StartsWith("toggle:",StringComparison.Ordinal)){int index;if(int.TryParse(e.action.Substring(7),out index))b.interactable=b.interactable&&data.CanToggleBooster(index);}
                     string action=e.action;b.onClick.AddListener(()=>Requested?.Invoke(action));
                     var a=rt.gameObject.AddComponent<HomeControlLabel>();a.action=action;a.label=e.label;
                 }
@@ -116,7 +116,7 @@ namespace HeartOfTheRain.App.PreLevel
         void FitGoals()
         {
             var gameplay=assets.gameplay;
-            for(int i=0;i<Math.Min(PreLevelLayout.VisibleGoalSlots,data.goals.Length);i++)
+            for(int i=0;i<data.goals.Length;i++)
             {
                 float width=nodes["target-slot-"+i].rect.width;
                 var artwork=GoalIconLayout106.Artwork(width);

@@ -1,0 +1,39 @@
+# Revised Level 51 Turtle Android acceptance plan
+
+Status: Build051G4/code6 passed the full 153-case Android acceptance suite with 72,070 checks, three natural 8/7/6-action wins, 244 actual Turtle pose validations and all 80 power-item contacts. Both one-cell directions were recorded before input and passed contact/continuation; diagnostics encoded all 49 captures after commands and wrote zero reports during playback. The [automated assessment](../../Campaign/Chapter2Reference/Level51Review/Turtle51/Device/Build051G4/AutomatedAssessment.json) and [193-file evidence manifest](../../Campaign/Chapter2Draft/ReferenceParity/Android/Build051G4/AutomatedEvidenceManifest.json) bind the installed APK/report. The app was restored to fresh manual51 and ADB handed to root for a separate OS/palette review. Owner approval remains pending; Level52 is outside review. G3 partial and earlier D/E/F2 evidence are preserved separately.
+
+The new model contract is `turtleRollVersion = 1`, restricted to reference Level 51. Each activation travels in one direction. A match on its left pushes right; a match on its right pushes left. Vertical/direct contacts retain the model's deterministic path choice. The harness will use the final frozen contract and will not invent a two-way wave.
+
+The owner confirmed the barrier rule: one strike against an ordinary-match-damageable obstacle, continuing only when that obstacle is removed; a surviving obstacle stops the shell. A power-only obstacle stops the shell without a strike. A blocked activation still retracts and emerges visibly. Parent model fixtures cover old-definition recovery and same-command fall/reactivation; the device suite verifies exported current component facts independently through real GameplayScreen handlers.
+
+## Required inputs before rebuilding
+
+- Frozen canonical Level 51 definition/model and the final idle/shell sprite keys from root.
+- Newly qualified authored/retry routes for the revised definition. Old fingerprints, old action counts and old clear receipts cannot qualify the revision.
+- Natural gameplay prefixes or full routes that demonstrate lower-row adjacent-match activation. Where available they also demonstrate direct earned-power contact and both directions. Authored clears and natural prefixes retain the exact board, starting powers, moves and tools.
+- Separately labelled clone-only Turtle component definitions and commands exported by the canonical native fixture cover power-only barriers absent authored51 and other focused contracts. Each has its own exact definition hash, `component:true`, on-screen COMPONENT TEST label and Component_* evidence. Such boards do not count as reference layouts or natural clear routes. One explicit sandbox Hammer may be consumed by its labelled component case; owner profiles remain disconnected.
+- Per-action coverage annotations identifying the trigger, actor row, travel direction and expected roll step. Where available, model contact facts will be checked against those annotations; a net position change alone is insufficient proof of a direct power-body contact.
+- Root's Editor/headroom greenlight after the canonical model/GPU lease is free.
+
+## Device acceptance cases
+
+1. Fresh manual opening: exact unchanged mask, crate counts/HP and move budget; the new opt-in flag; idle Turtle body and matching HUD/introduction artwork; no initial powers or inventory mutation.
+2. Real guided Android swipe: the actual first checked gesture, projected from the live camera. The current revision's exact before/after fingerprint and model facts must match its newly qualified route.
+3. Lower-row adjacency: clear ordinary tiles beside the Turtle after it has fallen below the original roof. Require a real `cartTravel` step at that lower row, with its HP and pending collection goal unchanged.
+4. Opposite travel directions: observe separate leftward and rightward activations. At least the lower-row adjacency case must be covered; a top-row opening by itself is insufficient.
+5. Direct power-body contact: create the power naturally, activate it through the normal GameplayScreen handler, establish a real contact at the Turtle body cell, and observe its resulting roll. An adjacent clear without a body contact is a different case.
+6. Shell rendering: every distinct source activation independently requires actual retraction/shell/emergence frames and observed nonzero rotation for travel. Record frame wall/age/texture/angle/local position and frame gaps. Save selected GPU images only for three natural directions/power representatives and the barrier cases; queue a travelling readback only after actual rotation. Time readback, PNG encoding, file/report writes. Matrix component cases retain strict actual frame audits without individual PNGs. Independent Android OS captures remain separate.
+7. Full natural clear: revised authored/retry routes must win within the unchanged budget, spend no tool stock, preserve exact checkpoint/RNG recovery, collect the Turtle once and leave zero runtime/material/model-bounds faults. Route lengths come from current qualification, not old constants.
+8. Retry and Continue: both stay on 51, reset all goals/idle pose correctly, and finish with a fresh interactive Level 51 and its current Turtle introduction. No automatic advancement or Level 52 command is accepted.
+
+The next report/APK identifies revision `level51-turtle-power-v3`, versioncode4, under the same separate QA package. This allows an update install while preserving owner applications. Old per-run JSON files are historical; only the fresh run ID, revision, definition/route/fixture hashes and new APK receipt qualify this attempt.
+
+Power-item cases add `caseType:power_item`, `itemExpectations` and optional SHA-bound `initialCheckpointJson`. The checkpoint is restored only for labelled components via the actual GameplayScreen loader. Tests bind original item ID/kind/cell, roll source ID, one world removal at crossing, detached power source snapshot/activation ID and exact compiled clocks; already queued items preserve their qualified earlier trigger. Every actual Turtle activation retains the strict pose/rotation gate. Representative recordings cover all six solo kinds, while actual world-body, startup and continued-shell frames are audited for every exported item expectation. No items, moves or tools are inserted into natural routes.
+
+Component and natural coverage share the DTO in ChapterTwoAndroidProbe.cs. Inputs are `{version:1,level:51,definitionSHA256,cases:[{name,component,definitionJson,definitionSHA256,route,expectations}]}`. The top-level hash is always authored51 raw UTF-8; optional component definitionJson is an exact string with its separate SHA-256. Every expectation now requires zero-based actionIndex, exact sourceId/fromX/toX, runtime row, direction, sourceKind and requireTravel, with optional barrierX/barrierY/barrierFamily/barrierHpBefore/barrierHpAfter/barrierContact. Matching is one-to-one, even for multiple same-row/same-direction events within one action. Natural cases omit component definitions. Prefix terminal status may be Playing; main clears must be Won. The builder validates native inputs without editing the canonical bank.
+
+## Build reuse and evidence
+
+Reuse the clean isolated Unity 6 projection's imported metadata and Bee native cache. Sync only the newly frozen source/art changes with existing metadata preserved, then record hashes. Keep generated Gradle task caches inside that project; do not copy absolute task state from another workspace or reuse an old APK. A new build label such as Build051E preserves Build051D. No canonical engine/SDK upgrade, store signing/upload or owner-profile operation is part of this work.
+
+Static checks, compiled Editor preflight, actual Android gameplay and owner approval remain separate. A new automated pass will not mark Level 51 approved.

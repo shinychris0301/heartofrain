@@ -1,5 +1,6 @@
 using System;
 using HeartOfTheRain.App.Localization;
+using HeartOfTheRain.M46;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,8 +9,8 @@ namespace HeartOfTheRain.M47 {
   void UpdateOpeningAxe432(){
    if(hud==null||board==null)return;
    bool visible=board.GuidedOpeningAxePending&&CanAct;Vector2 point=Vector2.zero;float pixels=0;Rect bounds=default(Rect);
-   if(visible){point=view.WorldToScreenPoint(root.TransformPoint(Position(board.Level.freeOpeningAxeColumn,(board.Level.rows-1)*.5f)));pixels=view.pixelHeight/(2*view.orthographicSize);var a=view.WorldToScreenPoint(root.TransformPoint(Position(0,board.Level.rows-1)));var b=view.WorldToScreenPoint(root.TransformPoint(Position(board.Level.columns-1,0)));bounds=Rect.MinMaxRect(a.x-pixels*.5f,b.y-pixels*.5f,b.x+pixels*.5f,a.y+pixels*.5f);}
-   hud.SetOpeningAxeGuide432(visible,boosterSelection==1,point,pixels,board.Level.rows,bounds,visible&&OpeningRamReducedMotion425!=null&&OpeningRamReducedMotion425());
+   if(visible){bounds=TutorialBoardScreenBounds();pixels=bounds.width/board.Level.columns;point=new Vector2(bounds.xMin+(board.Level.freeOpeningAxeColumn+.5f)*pixels,bounds.center.y);}
+   hud.SetOpeningAxeGuide432(visible,boosterSelection==1,point,pixels,board.Level.rows,bounds,visible&&OpeningRamReducedMotion425!=null&&OpeningRamReducedMotion425(),board.Level);
   }
  }
  public sealed partial class GameplayHUD {
@@ -24,7 +25,7 @@ namespace HeartOfTheRain.M47 {
   public bool OpeningAxeTargetReady432=>OpeningAxeTutorialPhase432==RamTutorialPhase425.Aim;
   public Vector2 OpeningAxeButtonPoint432=>ScreenBounds432(boosterFrames[1].rectTransform).center;
   public Rect OpeningAxeCardScreen432=>axeCard432?ScreenBounds432(axeCard432):default(Rect);
-  public bool AllowsOpeningAxeTarget432(Vector2 screen)=>OpeningAxeTargetReady432&&axeTarget432.Contains(screen);
+  public bool AllowsOpeningAxeTarget432(Vector2 screen)=>OpeningAxeTargetReady432&&(axeShade432.HasBoardMask?axeShade432.AllowsBoardTarget(screen):axeTarget432.Contains(screen));
   public void ExplainOpeningAxe432(){axeExplained432=true;}
   public void ResetOpeningAxeTutorial432(){axeExplained432=false;axePhase432=RamTutorialPhase425.Hidden;if(axeRoot432)axeRoot432.gameObject.SetActive(false);RestoreAxeBadge432();}
   void RestoreAxeBadge432(){if(!axeBadgeHidden432)return;axeBadgeHidden432=false;counts[1].gameObject.SetActive(true);var badge=boosterButtons[1].transform.Find("Badge_Count");if(badge)badge.gameObject.SetActive(true);}
@@ -43,7 +44,7 @@ namespace HeartOfTheRain.M47 {
    axeTag432=AxeNode432("Free Axe activation badge",axeRoot432);var tag=axeTag432.gameObject.AddComponent<RamTutorialCard425>();tag.isFreeBadge=true;tag.raycastTarget=true;var click=axeTag432.gameObject.AddComponent<Button>();click.targetGraphic=tag;click.onClick.AddListener(()=>BoosterPressed?.Invoke(1));axeFree432=AxeText432("Free charge label",axeTag432,25,new Color32(255,252,232,255));axeFree432.rectTransform.anchorMin=Vector2.zero;axeFree432.rectTransform.anchorMax=Vector2.one;axeFree432.rectTransform.offsetMin=new Vector2(5,2);axeFree432.rectTransform.offsetMax=new Vector2(-5,-2);
    axeHand432=AxeNode432("Animated tap hand",axeRoot432);axeHand432.sizeDelta=new Vector2(64,76);var hand=axeHand432.gameObject.AddComponent<Image>();hand.sprite=assets.Get("Icon_Hand");hand.preserveAspect=true;hand.raycastTarget=false;var outline=axeHand432.gameObject.AddComponent<Outline>();outline.effectColor=new Color32(7,35,51,240);outline.effectDistance=new Vector2(2,-2);
   }
-  public void SetOpeningAxeGuide432(bool visible,bool columnSelected,Vector2 columnScreen,float cellPixels,int rows,Rect boardScreen,bool reducedMotion){
+  public void SetOpeningAxeGuide432(bool visible,bool columnSelected,Vector2 columnScreen,float cellPixels,int rows,Rect boardScreen,bool reducedMotion,LevelData level=null){
    if(!safe||!visible&&!axeRoot432)return;if(!axeRoot432)BuildAxe432();if(axeRoot432.gameObject.activeSelf!=visible)axeRoot432.gameObject.SetActive(visible);
    if(!visible){RestoreAxeBadge432();return;}
    axePhase432=columnSelected?RamTutorialPhase425.Aim:axeExplained432?RamTutorialPhase425.Explain:RamTutorialPhase425.Discover;
@@ -51,11 +52,14 @@ namespace HeartOfTheRain.M47 {
    for(int i=0;i<4;i++)boosterButtons[i].interactable=i==1;
    var tool=ScreenBounds432(boosterFrames[1].rectTransform);float scale=canvas.scaleFactor;var toolHole=tool;toolHole.xMin-=9*scale;toolHole.xMax+=9*scale;toolHole.yMin-=9*scale;toolHole.yMax+=9*scale;
    axeTarget432=Rect.MinMaxRect(columnScreen.x-cellPixels*.52f,columnScreen.y-rows*cellPixels*.5f,columnScreen.x+cellPixels*.52f,columnScreen.y+rows*cellPixels*.5f);
+   var targets=level!=null?new RectInt(level.freeOpeningAxeColumn,0,1,level.rows):default;
+   axeShade432.SetBoardMask(columnSelected?level:null,LocalRect432(boardScreen),targets);
+   if(axeShade432.HasBoardMask){axeTarget432=axeShade432.TargetScreenBounds;columnScreen=axeTarget432.center;}
    Rect focus=axePhase432==RamTutorialPhase425.Aim?axeTarget432:toolHole;Rect extra=axePhase432==RamTutorialPhase425.Explain?boardScreen:axePhase432==RamTutorialPhase425.Aim?toolHole:default(Rect);
-   axeShade432.Set(LocalRect432(focus),LocalRect432(extra),axePhase432!=RamTutorialPhase425.Discover,LocalRect432(ScreenBounds432((RectTransform)settings.transform)));
+   axeShade432.Set(LocalRect432(focus),LocalRect432(extra),axePhase432!=RamTutorialPhase425.Discover,LocalRect432(ScreenBounds432((RectTransform)settings.transform)),level!=null && axePhase432==RamTutorialPhase425.Explain);
    PositionAxe432(axeFocus432,focus.center,focus.size/scale);
-   bool discover=axePhase432==RamTutorialPhase425.Discover;PositionAxe432(axeCard432,discover?new Vector2(Screen.safeArea.center.x,Screen.safeArea.center.y):new Vector2(Screen.safeArea.center.x,Screen.safeArea.yMax-335*scale),new Vector2(600,discover?146:190));
-   axeIcon432.gameObject.SetActive(!discover);axeIcon432.anchoredPosition=new Vector2(-205,0);axeTitle432.rectTransform.anchoredPosition=discover?Vector2.zero:new Vector2(80,53);axeTitle432.rectTransform.sizeDelta=discover?new Vector2(560,112):new Vector2(350,58);axeBody432.gameObject.SetActive(!discover);axeBody432.rectTransform.anchoredPosition=new Vector2(80,-28);axeBody432.rectTransform.sizeDelta=new Vector2(350,102);
+   bool discover=axePhase432==RamTutorialPhase425.Discover;
+   LayoutLineTutorialCard(axePhase432,boardScreen,axeTarget432,axeCard432,axeIcon432,axeTitle432,axeBody432);
    PositionAxe432(axeTag432,new Vector2(tool.center.x,tool.yMin+15*scale),new Vector2(162,40));
    float bob=reducedMotion?0:6*Mathf.Sin(Time.unscaledTime*3.5f);var tap=axePhase432==RamTutorialPhase425.Aim?columnScreen:tool.center;axeHand432.localRotation=Quaternion.Euler(0,0,axePhase432==RamTutorialPhase425.Aim?0:180);PositionAxe432(axeHand432,tap+new Vector2(24,(axePhase432==RamTutorialPhase425.Aim?-47:60)+bob)*scale,new Vector2(64,76));
    if(axeLocale432!=GameLocale.Current||axeWordsPhase432!=axePhase432){axeLocale432=GameLocale.Current;axeWordsPhase432=axePhase432;int lang=Mathf.Clamp(axeLocale432,0,4);axeTitle432.text=(discover?new[]{"Let's try the AXE!","¡Probemos el HACHA!","Essayons la HACHE !","Probieren wir die AXT!","Давайте попробуем ТОПОР!"}:new[]{"Axe","Hacha","Hache","Axt","Топор"})[lang];axeBody432.text=(axePhase432==RamTutorialPhase425.Explain?new[]{"Clears an entire column.\nTap the free Axe again to select it.","Despeja una columna entera.\nToca otra vez el hacha gratis para elegirla.","Efface toute une colonne.\nTouchez encore la hache gratuite pour la choisir.","Räumt eine ganze Spalte.\nTippe erneut auf die kostenlose Axt.","Очищает целый столбец.\nНажмите бесплатный топор ещё раз, чтобы выбрать его."}:new[]{"Tap the highlighted column.\nThis charge is free.","Toca la columna resaltada.\nEsta carga es gratis.","Touchez la colonne indiquée.\nCette charge est gratuite.","Tippe auf die markierte Spalte.\nDiese Ladung ist kostenlos.","Коснитесь выделенного столбца.\nЭтот заряд бесплатный."})[lang];axeFree432.text=new[]{"Free","Gratis","Gratuit","Gratis","Бесплатно"}[lang];}

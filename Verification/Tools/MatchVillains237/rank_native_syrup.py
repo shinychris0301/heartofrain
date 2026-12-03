@@ -18,10 +18,15 @@ def prioritize(hsv, board, geometry, moves):
         action = move.get("action","ordinary_swap")
         endpoints = [tuple(move["from_cell"])] + ([tuple(move["to_cell"])] if "to_cell" in move else [])
         matched = {tuple(cell) for cell in move.get("matched_cells",[])}
-        involved = (set(endpoints)|matched) & covered
         area = set(matched)
         kinds = move.get("power_types",[])
-        for kind,cell in zip(kinds,endpoints):area |= proximity(kind,cell)
+        orb_color_swap = action == "known_power_gem_swap" and kinds == ["Orb"]
+        if orb_color_swap:
+            area |= {(r,c) for r,row in enumerate(board) for c,value in enumerate(row)
+                     if value == move.get("from_gem_color")}
+        else:
+            for kind,cell in zip(kinds,endpoints):area |= proximity(kind,cell)
+        involved = (set(endpoints)|matched|(area if orb_color_swap else set())) & covered
         # For a pair, look at both visible lanes/proximities. This is a ranking
         # proxy only; neither combo footprint nor activation origin is inferred.
         new = (area & active)-covered
@@ -31,9 +36,13 @@ def prioritize(hsv, board, geometry, moves):
         if action == "known_power_combo" and involved and new:score += 40
         crates = {(r,c) for r,c in area if board[r][c] in ("C","A")}
         crates |= {tuple(cell) for cell in move.get("adjacent_crate_cells",[])}
-        score += 32*len(crates)
+        reviewed = {(r,c) for r,c in area if board[r][c] == "U"}
+        reviewed |= {(r+dr,c+dc) for r,c in matched for dr,dc in ((-1,0),(1,0),(0,-1),(0,1))
+                     if 0<=r+dr<rows and 0<=c+dc<cols and board[r+dr][c+dc] == "U"}
+        score += 32*(len(crates)+len(reviewed))
         move["syrup_expansion_priority"] = dict(score=score,visible_covered_involvement=[list(c) for c in sorted(involved)],
             potential_uncovered_cells=[list(c) for c in sorted(new)],remote_opportunity_unmodeled=remote,
             potential_crate_contacts=[list(c) for c in sorted(crates)],
+            potential_reviewed_blocker_contacts=[list(c) for c in sorted(reviewed)],
             qualification="Screenshot corner/line/proximity ranking only; hidden floor, actual propagation, combo/flight targets and damage are not predicted")
     return sorted(moves,key=lambda m:(-m["syrup_expansion_priority"]["score"],-m["confidence"],m["from_cell"]))

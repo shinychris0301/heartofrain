@@ -1,0 +1,369 @@
+{
+  "unity": "2022.3.62f3",
+  "copiedLevel138Board": {
+    "sha256": "e84272798cd153fb9eee42758be67ddc7dd0dee636f775e2c42e37a9ab11ebac",
+    "setupSwap": {
+      "kind": "swap",
+      "before": "e8197c91831d23f2",
+      "after": "d76cb2ad45cad1fb",
+      "ax": 5,
+      "ay": 5,
+      "bx": 6,
+      "by": 5
+    }
+  },
+  "branches": 152,
+  "multiRocketCases": [
+    {
+      "scenario": "Physical398-Board-1",
+      "opening": "e8197c91831d23f2",
+      "settled": "c1429caf7b0ac745",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 2
+    },
+    {
+      "scenario": "Physical398-Board-BirthThenTap-2",
+      "opening": "c1429caf7b0ac745",
+      "settled": "d00bd1e9a86ae7cf",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 2
+    },
+    {
+      "scenario": "Physical398-Board-BirthThenTap-4",
+      "opening": "2823900ca7fce662",
+      "settled": "399a0bf293a7bcf9",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 2
+    },
+    {
+      "scenario": "Physical398-Board-6",
+      "opening": "e8197c91831d23f2",
+      "settled": "c1429caf7b0ac745",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 2
+    },
+    {
+      "scenario": "Physical398-Board-BirthThenTap-7",
+      "opening": "c1429caf7b0ac745",
+      "settled": "d00bd1e9a86ae7cf",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 2
+    },
+    {
+      "scenario": "Physical398-Board-BirthThenTap-10",
+      "opening": "45ae375826314430",
+      "settled": "e2412b4f4ac016fe",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 2
+    },
+    {
+      "scenario": "Physical398-Board-BirthThenTap-12",
+      "opening": "2823900ca7fce662",
+      "settled": "399a0bf293a7bcf9",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 2
+    },
+    {
+      "scenario": "Physical398-Board-14",
+      "opening": "e8197c91831d23f2",
+      "settled": "73a94d010a6c5d3b",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 2
+    },
+    {
+      "scenario": "Physical398-Board-15",
+      "opening": "e8197c91831d23f2",
+      "settled": "3de6c677f48598fc",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 2
+    },
+    {
+      "scenario": "Physical398-Board-21",
+      "opening": "e8197c91831d23f2",
+      "settled": "5569f6e52a3b4dc7",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 2
+    },
+    {
+      "scenario": "Physical398-Board-23",
+      "opening": "e8197c91831d23f2",
+      "settled": "c1429caf7b0ac745",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 2
+    },
+    {
+      "scenario": "Physical398-Board-BirthThenTap-24",
+      "opening": "c1429caf7b0ac745",
+      "settled": "d00bd1e9a86ae7cf",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 2
+    },
+    {
+      "scenario": "Physical398-Board-BirthThenTap-26",
+      "opening": "d76cb2ad45cad1fb",
+      "settled": "6ef865b9a9399f34",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 3
+    },
+    {
+      "scenario": "Physical398-Board-BirthThenTap-27",
+      "opening": "d76cb2ad45cad1fb",
+      "settled": "975a3c024f415c51",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 3
+    },
+    {
+      "scenario": "Physical398-Board-BirthThenTap-28",
+      "opening": "d76cb2ad45cad1fb",
+      "settled": "e2105dc212706ad3",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 2
+    },
+    {
+      "scenario": "Physical397-Board-BirthThenTap-58",
+      "opening": "9517d7a89c584dd4",
+      "settled": "d29bb982c2dfae9a",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 3
+    },
+    {
+      "scenario": "Physical397-Board-BirthThenTap-71",
+      "opening": "efb77f8c316f92c4",
+      "settled": "088eeb60e4c6e841",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 3
+    },
+    {
+      "scenario": "Level138-Injected-HHH",
+      "opening": "4861daecb37d70c6",
+      "settled": "d33759adf902f8a3",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 3
+    },
+    {
+      "scenario": "Level138-Injected-HVH",
+      "opening": "075cac0a6599da0f",
+      "settled": "ed97e3af87e76037",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 3
+    },
+    {
+      "scenario": "Level138-Injected-HHH",
+      "opening": "71aaef5777e6102e",
+      "settled": "01238c924f37dab9",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 3
+    },
+    {
+      "scenario": "Level138-Injected-HVH",
+      "opening": "ad0165decb4e2999",
+      "settled": "dc7be12fe1af3460",
+      "playableClockReachedEnd": true,
+      "terminalBodiesValid": true,
+      "rocketCount": 3
+    }
+  ],
+  "copiedBoardRegressions": [
+    {
+      "scenario": "Physical398-Board-BirthThenTap-26",
+      "attack": {
+        "kind": "tap",
+        "before": "",
+        "after": "",
+        "ax": 4,
+        "ay": 3,
+        "bx": 0,
+        "by": 0
+      },
+      "settled": "6ef865b9a9399f34",
+      "build398": [
+        {
+          "sourceId": 302,
+          "power": 5,
+          "incomingSourceId": 0,
+          "precedingContact": -1.0,
+          "activationStart": 0.0,
+          "ignition": 0.3199999928474426,
+          "wholeTrackHold": 0.0
+        },
+        {
+          "sourceId": 479,
+          "power": 5,
+          "incomingSourceId": 302,
+          "precedingContact": 0.462857186794281,
+          "activationStart": 0.8271429538726807,
+          "ignition": 1.1071429252624512,
+          "wholeTrackHold": 0.0
+        },
+        {
+          "sourceId": 382,
+          "power": 5,
+          "incomingSourceId": 479,
+          "precedingContact": 1.2500001192092896,
+          "activationStart": 1.5428571701049805,
+          "ignition": 1.822857141494751,
+          "wholeTrackHold": 0.0
+        }
+      ],
+      "fixed": [
+        {
+          "sourceId": 302,
+          "power": 5,
+          "incomingSourceId": 0,
+          "precedingContact": -1.0,
+          "activationStart": 0.0,
+          "ignition": 0.3199999928474426,
+          "wholeTrackHold": 0.0
+        },
+        {
+          "sourceId": 479,
+          "power": 5,
+          "incomingSourceId": 302,
+          "precedingContact": 0.462857186794281,
+          "activationStart": 0.462857186794281,
+          "ignition": 0.7428571581840515,
+          "wholeTrackHold": 0.0
+        },
+        {
+          "sourceId": 382,
+          "power": 5,
+          "incomingSourceId": 479,
+          "precedingContact": 0.8857143521308899,
+          "activationStart": 0.8857143521308899,
+          "ignition": 1.1657142639160156,
+          "wholeTrackHold": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "Physical398-Board-BirthThenTap-27",
+      "attack": {
+        "kind": "tap",
+        "before": "",
+        "after": "",
+        "ax": 3,
+        "ay": 5,
+        "bx": 0,
+        "by": 0
+      },
+      "settled": "975a3c024f415c51",
+      "build398": [
+        {
+          "sourceId": 382,
+          "power": 5,
+          "incomingSourceId": 0,
+          "precedingContact": -1.0,
+          "activationStart": 0.0,
+          "ignition": 0.3199999928474426,
+          "wholeTrackHold": 0.0
+        },
+        {
+          "sourceId": 210,
+          "power": 21,
+          "incomingSourceId": 382,
+          "precedingContact": 0.39142853021621704,
+          "activationStart": 0.39142853021621704,
+          "ignition": 0.49142855405807495,
+          "wholeTrackHold": 0.0
+        },
+        {
+          "sourceId": 302,
+          "power": 5,
+          "incomingSourceId": 210,
+          "precedingContact": 0.5164284110069275,
+          "activationStart": 0.5164284110069275,
+          "ignition": 0.796428382396698,
+          "wholeTrackHold": 1.7340788841247559
+        },
+        {
+          "sourceId": 479,
+          "power": 5,
+          "incomingSourceId": 210,
+          "precedingContact": 0.5164284110069275,
+          "activationStart": 0.5164284110069275,
+          "ignition": 0.796428382396698,
+          "wholeTrackHold": 1.7340788841247559
+        }
+      ],
+      "fixed": [
+        {
+          "sourceId": 382,
+          "power": 5,
+          "incomingSourceId": 0,
+          "precedingContact": -1.0,
+          "activationStart": 0.0,
+          "ignition": 0.3199999928474426,
+          "wholeTrackHold": 0.0
+        },
+        {
+          "sourceId": 210,
+          "power": 21,
+          "incomingSourceId": 382,
+          "precedingContact": 0.39142853021621704,
+          "activationStart": 0.39142853021621704,
+          "ignition": 0.49142855405807495,
+          "wholeTrackHold": 0.0
+        },
+        {
+          "sourceId": 302,
+          "power": 5,
+          "incomingSourceId": 210,
+          "precedingContact": 0.5164284110069275,
+          "activationStart": 0.5164284110069275,
+          "ignition": 0.796428382396698,
+          "wholeTrackHold": 0.0
+        },
+        {
+          "sourceId": 479,
+          "power": 5,
+          "incomingSourceId": 210,
+          "precedingContact": 0.5164284110069275,
+          "activationStart": 0.5164284110069275,
+          "ignition": 0.796428382396698,
+          "wholeTrackHold": 0.0
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "RocketClockBaseline.log": "PASS_SUCCESSIVE_ROCKET_PLAYBACK baseline=True launch=0.7429 land=1.0000 hit=1.0000 payloadWait=0.1143 toward=0.0000 away=0.0000",
+    "RocketClockFinalWithBirth.log": "PASS_SUCCESSIVE_ROCKET_PLAYBACK baseline=False launch=0.7429 land=1.0000 hit=1.0000 payloadWait=0.1143 toward=0.1905 away=0.8000",
+    "Level51Order.log": "PASS_LEVEL51_ACTIVATION_BOUNDARY_GRAVITY",
+    "TurtleClock.log": "PASS_LEVEL51_HELD_CLOCK_INTEGRATION",
+    "Handoffs.log": "PASS_TURTLE_POWER_HANDOFFS contacts=80 crossingsBeforePriorHit=0 releasesAfterCrossing=0",
+    "ChapterThreeWorker.log": "PASS_CHAPTER_THREE_TURTLE_WORKER levels=6 level=138 setupMoves=1 swap=(2,8)-(3,8) bomb=(4,7) oldSplit=true workerParity=true contact=0.3500 launch=0.3833"
+  },
+  "mixedSwaps": {
+    "status": "PASS_NATIVE_MIXED_POWER_SWAP",
+    "turns": 360,
+    "existingChainControls": 4
+  },
+  "campaign": {
+    "status": "PASS_CHAIN_ORDER",
+    "levels": 150,
+    "scenarios": 2270,
+    "orderViolations": 0,
+    "removalViolations": 0,
+    "mutations": 0
+  }
+}

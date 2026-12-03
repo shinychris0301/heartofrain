@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "versionCode": 400,
+  "package": "com.heartoftherain.game",
+  "apkSHA256": "4fbd02650c8f334b87f8440e4e105f1e9cc807c6d2bc0e483447737b195e705e",
+  "signerCertificateSHA256": "7257537a5b329cc5b018d93299d748404432c1b49f1b2388444ab843a4ba170d",
+  "arm64": true,
+  "zipAlignment16KB": true,
+  "development": false,
+  "levelCount": 150,
+  "levelPayloadsAndGuidsMatchBuild399": true,
+  "checkedResourceTextures": 466,
+  "checkedAudioBindings": 41,
+  "staging": {
+    "run": "Build-apbsnp66",
+    "inputCount": 1982,
+    "manifestSHA256": "7eaba4e24d739b773e54473263c48aa8d6720b04b50191eff70ff9eb32eca28f",
+    "changedStagedAssets": [
+      {
+        "file": "HeartOfTheRain/M46/Runtime/BoardPresentation.cs",
+        "build399SHA256": "6069bff145815353afc965dae87e9aa310ebf0b56d27b8d2784ae38cd8323e37",
+        "build400SHA256": "693dc80a2499316cf39608be9b21630e88a404669b81325b7484716a1039a10b"
+      },
+      {
+        "file": "HeartOfTheRain/M46/Runtime/TurtlePowerPlayback51.cs",
+        "build399SHA256": "0c64967690203edd5bcb27a8da289f29e477ab7c6de19db2dafcd76f73ca6aac",
+        "build400SHA256": "707af2c0a744d3d0aed1ae864a871e34c55b6284c7768e0d17d83055bb8dc37d"
+      }
+    ],
+    "sameBuild399ReservationAndContactSource": true
+  },
+  "native": {
+    "rocketFlightPassMethod": "TurtlePayloadTiming_EffectAge_m2C2F7AAA24CBC43D87035EE3C25092CC928D5C0B",
+    "generatedFlightPassSHA256": "28611dae27e5b0623dbd06269b5c8441677860c022a7d85054033edc5f28dd72",
+    "rocketPassFadeAndAuthoredSpeedResumeVerified": true,
+    "powerPresentationMethod": "BoardPresentation_PowerEffects_m5D7FF6BAAB6346EA4D2B26262D4E2AA4BFE8E276",
+    "generatedPowerPresentationSHA256": "0958c9b0d83625c49a6211105a43698f1bab06851eef2ed635e56513d749c713",
+    "powerPresentationUsesPassOpacity": true,
+    "causalContactSchedulingMethod": "BoardPlayback_CompileTurtlePart51_mEB9EDDC0E546DAB306192DF0F4BFB1CB93BFAB15",
+    "generatedCausalContactSchedulingSHA256": "f5e0e1c0fb05b7351c4f8c7b2874bf11bce52c948bb750141881747bb1f30c5b",
+    "causalContactSchedulerHasApproachWaitAndContactTime": true,
+    "advancePlaybackMethod": "GameplayScreen_AdvancePlayback_mFB80601B98E17199CC1C0F2B66711B5B0CC4C069",
+    "generatedAdvancePlaybackSHA256": "d47331221e5a39487ea7b2413330e57edb173108777415d187f14a0398ea6c8c",
+    "preservesBuild399PlaybackClock": true,
+    "packagedLibraryMatchesCompiledLibrary": true,
+    "arm64Il2CppSHA256": "2878ed491ce4178d48c2d0796c8fb60efea70847f47aecb25d6b1e8c628428ff",
+    "previousArm64Il2CppSHA256": "14e186b124ca84ea12785dc189554ecc5f766448a0eaa960a7fa66143d897546",
+    "qaHarnessSymbolsAbsent": true
+  }
+}

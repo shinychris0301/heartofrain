@@ -1,0 +1,164 @@
+{
+  "level": 58,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "cccccgy??",
+    "cccccgryr",
+    "ccccc??rr",
+    "cccccbbgb",
+    "RRRRRRRbb",
+    "RRRRRRRyg",
+    "RRRRRRRby",
+    "CCCCRRRgr",
+    "C..CRRRr?",
+    "C..CRRRrr",
+    "CCCCRRR##"
+  ],
+  "legend": {
+    "#": "outside board",
+    ".": "regular tile; color not transcribed",
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "?": "regular tile obscured or replaced by external starter/event power",
+    "c": "plain crate",
+    "C": "reinforced crate",
+    "R": "emerald/crystal pillar occupied cell"
+  },
+  "moves": 20,
+  "goals": {
+    "crates": 32,
+    "crystals": 6,
+    "darkFloor": 93
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_f4e68404-5f3c-449c-a1e6-1b18bdce6e00/Screens/20261112T022746_378271500_BS_L058_Opening.png",
+      "sha256": "14035b91673f7861f552c67931b179f924f263d9fbf95b728efe74ff8df80064"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_58_60_FIELD_NOTES.md",
+      "sha256": "7dd71be790935cfd7cc3c46c0ad61e870e69e73d13fe4155760a3c02234ac235"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      89,
+      416
+    ],
+    "pitch": [
+      90.3,
+      90.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "crystalPillar",
+      "x": 0,
+      "row": 4,
+      "width": 6,
+      "height": 1,
+      "orientation": "horizontal",
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 0,
+      "row": 5,
+      "width": 5,
+      "height": 1,
+      "orientation": "horizontal",
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 0,
+      "row": 6,
+      "width": 4,
+      "height": 1,
+      "orientation": "horizontal",
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 4,
+      "row": 6,
+      "width": 1,
+      "height": 5,
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 5,
+      "row": 5,
+      "width": 1,
+      "height": 6,
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 6,
+      "row": 4,
+      "width": 1,
+      "height": 7,
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    }
+  ],
+  "uncertainties": [
+    "Five external Winged powers obscure ordinary starting colors.",
+    "Four initial cleared-floor cells are empty in the opening screenshot; they are represented by . only as active cells, not regular tiles."
+  ],
+  "initialClearedFloorTopDown": [
+    {
+      "x": 1,
+      "row": 8
+    },
+    {
+      "x": 1,
+      "row": 9
+    },
+    {
+      "x": 2,
+      "row": 8
+    },
+    {
+      "x": 2,
+      "row": 9
+    }
+  ],
+  "initiallyEmptyCellsTopDown": [
+    {
+      "x": 1,
+      "row": 8
+    },
+    {
+      "x": 1,
+      "row": 9
+    },
+    {
+      "x": 2,
+      "row": 8
+    },
+    {
+      "x": 2,
+      "row": 9
+    }
+  ],
+  "reinforcedCrateVisualBands": 2,
+  "crateDurabilityEvidence": "Visible riveted-band count; the opening alone does not establish the universal contact damage rule."
+}

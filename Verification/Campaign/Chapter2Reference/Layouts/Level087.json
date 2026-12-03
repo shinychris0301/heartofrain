@@ -1,0 +1,90 @@
+{
+  "level": 87,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "#bgbbEEEG",
+    "#gbbEEEEG",
+    "#bbEEEEEG",
+    "#gEEEEEEG",
+    "#EEEEEEEG",
+    "GGE###EGG",
+    "GEEEEEEE#",
+    "GEEEEEEE#",
+    "GEEEEEEE#",
+    "GEEEEEEE#",
+    "GEEEEEEE#"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 25,
+  "goals": {
+    "ghosts": 40,
+    "eggs": 62,
+    "purpleFloor": 82
+  },
+  "actors": [],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_7231dfec-c482-46ee-91d5-449e8ec7e316/Screens/20261120T043726_766607700_L087_Opening.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_87_FIELD_NOTES.md",
+      "sha256": "f963306ee9991772fcb6c484fe310f34cbcf6efa729a75221542d49d10f2a125"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      214.0,
+      480.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "White non-playable barrier occupies center row columns3–5.",
+    "Individual ghost reservoir counts are hidden."
+  ],
+  "floor": {
+    "type": "purpleCoverage",
+    "initial": [
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "110000011",
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000"
+    ]
+  },
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred"
+}

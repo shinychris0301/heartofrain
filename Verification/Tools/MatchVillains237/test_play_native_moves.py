@@ -53,6 +53,31 @@ class FakeReader:
 
 
 class NativeStateTests(unittest.TestCase):
+    def test_shapes_guidance_does_not_require_or_infer_a_modeled_goal(self):
+        states=[scene(29)]*4+[scene(28,"B")]*2
+        for sample in states:sample["has_crates"]=False
+        player,adapter,_=self.player(states);player.objective="shapes"
+        self.assertEqual(player.run(29,1,"test")["accepted"],1)
+        self.assertTrue(M.planning_targets_remain(dict(has_crates=False,has_violets=False),"shapes"))
+    def test_orb_gem_swap_needs_both_opt_ins_and_exact_checked_endpoints(self):
+        geometry=dict(x0=90,y0=508,dx=90,dy=90)
+        move=dict(action="known_power_gem_swap",from_cell=[0,1],to_cell=[0,0],
+                  from_pixel=[180,508],to_pixel=[90,508],power_types=["Orb"],from_gem_color="G")
+        sample=dict(cells=[dict(row=0,col=1,symbol="G",confidence=.99),
+                           dict(row=0,col=0,power=dict(type="Orb",accepted=True,accepted_tier="strict"))])
+        for powers,orbs in ((False,False),(True,False),(False,True)):
+            with self.assertRaises(M.StopNative):M.authorize_candidate(move,sample,geometry,powers,orbs)
+        M.authorize_candidate(move,sample,geometry,True,True)
+        sample["cells"][0]["symbol"]="R"
+        with self.assertRaises(M.StopNative):M.authorize_candidate(move,sample,geometry,True,True)
+
+    def test_native_orb_opt_in_still_rejects_orb_taps_and_double_orb(self):
+        geometry=dict(x0=90,y0=508,dx=90,dy=90)
+        sample=dict(cells=[dict(row=0,col=c,power=dict(type="Orb",accepted=True,accepted_tier="strict")) for c in (0,1)])
+        for move in (dict(action="known_power_tap",from_cell=[0,0],from_pixel=[90,508],power_types=["Orb"]),
+                     dict(action="known_power_combo",from_cell=[0,0],to_cell=[0,1],from_pixel=[90,508],
+                          to_pixel=[180,508],power_types=["Orb","Orb"])):
+            with self.assertRaises(M.StopNative):M.authorize_candidate(move,sample,geometry,True,True)
     def test_declared_syrup_can_plan_without_crates(self):
         states = [scene(29)]*4 + [scene(28,"B")]*2
         for s in states:s["has_crates"] = False
@@ -257,6 +282,56 @@ class NativeStateTests(unittest.TestCase):
 
 
 class AppearanceTests(unittest.TestCase):
+    class Blockers:
+        native_validated=True
+        native_validation_evidence=[]
+        allow_fallback=False
+        def classify(self,picture,x,y,size):
+            return dict(accepted=x==180,strict_feature_match=x==180,accepted_tier="strict",
+                        native_validated=True,confidence=.96,family="Coin")
+
+    def test_explicit_native_blocker_is_unswappable_even_if_it_looks_like_a_gem(self):
+        sample=M.NativeInspector(self.geometry,self.source,powers=self.Powers(),allow_blockers=True,
+                                 blockers=self.Blockers(),objective="obstacles")(self.source)
+        self.assertEqual(sample["matrix"],["PV U B"])
+        self.assertTrue(sample["has_blockers"])
+        self.assertEqual(sample["candidates"],[])
+
+    def test_unadmitted_legacy_family_cannot_fall_through_to_ordinary_gem(self):
+        bank=self.Blockers();original=bank.classify
+        def classify(*args):
+            result=original(*args)
+            if result["accepted"]:result.update(accepted=False,native_validated=False,family="GhostBox")
+            return result
+        bank.classify=classify
+        with self.assertRaisesRegex(M.StopNative,"native family validation"):
+            M.NativeInspector(self.geometry,self.source,powers=self.Powers(),allow_blockers=True,
+                              blockers=bank,objective="obstacles")(self.source)
+
+    def test_blocker_guidance_requires_native_admission_and_explicit_opt_in(self):
+        with self.assertRaises(M.StopNative):M.NativeInspector(self.geometry,self.source,powers=self.Powers(),objective="obstacles")
+        bank=self.Blockers();bank.native_validated=False
+        with self.assertRaises(M.StopNative):
+            M.NativeInspector(self.geometry,self.source,powers=self.Powers(),allow_blockers=True,blockers=bank)
+    def test_double_crate_bank_is_only_an_unknown_cell_fallback(self):
+        class Crates:
+            native_validated=True
+            allow_fallback=False
+            calls=0
+            def classify(self,*_):
+                self.calls+=1
+                return dict(accepted=True,accepted_tier="strict",native_validated=True,confidence=.96)
+        bank=Crates()
+        inspector=M.NativeInspector(self.geometry,self.source,powers=self.Powers(),double_crates=bank)
+        self.assertEqual(inspector(self.source)["matrix"],["PV B B"])
+        self.assertEqual(bank.calls,0)
+        purple=self.directory/"purple.png";Image.new("RGB",(900,1600),(110,20,150)).save(purple)
+        class NoPowers:
+            allow_fallback=False
+            def classify(self,*_):return dict(accepted=False,template_distance=1.)
+        sample=M.NativeInspector(self.geometry,purple,powers=NoPowers(),double_crates=bank)(purple)
+        self.assertEqual(sample["matrix"],["A A A"])
+        self.assertEqual(sample["candidates"],[])
     def setUp(self):
         self.cache = (M.ROOT / ".verification-cache/MatchVillains237/NativeMoveTests").resolve()
         self.cache.mkdir(parents=True,exist_ok=True)
@@ -392,6 +467,14 @@ class AppearanceTests(unittest.TestCase):
         with patch.object(adapter,"call",return_value={"file":str(self.source)}), self.assertRaises(M.StopNative):
             adapter.capture("test")
 
+    def test_guarded_cli_carries_an_explicit_dedicated_server_to_every_observer_call(self):
+        target=M.BlueStacksTarget("127.0.0.1:6610",1,r"C:\BlueStacks\HD-Player.exe",1,
+                                  "dd089020-8abf-40bf-b4d5-b71fde84af1d",self.directory/"hold.json")
+        adapter=M.GuardedCLI(target,self.directory/"adb.exe",server_port=5041)
+        self.assertEqual(adapter.prefix[-2:],["--adb-server-port","5041"])
+        self.assertEqual(adapter.server_port,5041)
+        with self.assertRaises(M.StopNative):M.GuardedCLI(target,self.directory/"adb.exe",server_port=0)
+
     def rotation_adapter(self,elapsed=20,status="recording"):
         hold = self.directory / "hold.json"
         boot = "dd089020-8abf-40bf-b4d5-b71fde84af1d"
@@ -432,6 +515,30 @@ class AppearanceTests(unittest.TestCase):
                 patch.object(adapter,"call",return_value=dict(status="error",pending={"file":"unrecovered"})) as call, \
                 self.assertRaises(M.StopNative):adapter.rotate_before_action("test")
         self.assertEqual(call.call_count,1)
+
+
+class NativeArmadilloEvidenceTests(unittest.TestCase):
+    def test_reviewed_actor_template_follows_recorded_drop_without_swapping_it(self):
+        root = Path(__file__).resolve().parents[3]
+        screens = root / ("Verification/Evidence/MatchVillains237/ADBBlueStacks/"
+                          "Boot_2e610b82-875d-436e-8639-e27593ed64d9/Screens")
+        first = screens / "20261111T151114_550464300_BS_L051_SelectRed_after.png"
+        second = screens / "20261111T151325_785277400_BS_L051_CrateBatch1_1_after_retry_4.png"
+        later_screens = root / ("Verification/Evidence/MatchVillains237/ADBBlueStacks/"
+                                "Boot_aac4cef0-cadc-4f31-8864-59796380a4c5/Screens")
+        animated = later_screens / "20261111T202935_867794300_BS_L051_CrateBatch4_3_before_4.png"
+        geometry = dict(rows=9, cols=9, x0=90, y0=508, dx=90, dy=90, radius=29)
+        inspector = M.NativeInspector(geometry, first, allow_powers=True,
+                                      allow_empty=True, allow_native_vacancies=True,
+                                      actor_reference=first, actor_cell=(0, 0))
+        for path, expected in ((first, (0, 0)), (second, (1, 0)), (animated, (5, 0))):
+            scene = inspector(path)
+            actors = [(cell["row"], cell["col"]) for cell in scene["cells"]
+                      if cell.get("reason") == "unique_reviewed_unswappable_actor"]
+            self.assertEqual(actors, [expected])
+            self.assertEqual(scene["matrix"][expected[0]].split()[expected[1]], "X")
+            self.assertTrue(all(expected not in (tuple(move.get("from_cell", ())), tuple(move.get("to_cell", ())))
+                                for move in scene["candidates"]))
 
 
 if __name__ == "__main__":

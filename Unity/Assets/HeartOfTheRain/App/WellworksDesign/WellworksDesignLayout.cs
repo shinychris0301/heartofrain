@@ -9,7 +9,9 @@ namespace HeartOfTheRain.App.Profile {
         public static List<KeyValuePair<string,int>> Rewards(RewardGrant g){var list=new List<KeyValuePair<string,int>>();if(g.coins>0)list.Add(new KeyValuePair<string,int>("DG_Coin",g.coins));string[] starts={"DG_Rocket","DG_Bomb","DG_Orb","WW_Golden"};for(int i=0;i<4;i++)if(g.starting[i]>0)list.Add(new KeyValuePair<string,int>(starts[i],g.starting[i]));string[] tools={"DG_Hammer","boosterAxe","boosterRam","boosterAtlas"};for(int i=0;i<4;i++)if(g.tools[i]>0)list.Add(new KeyValuePair<string,int>(tools[i],g.tools[i]));return list;}
         public static HomeFrame Build(float width,float height,WellworksView v){
             float w=Math.Max(320,width),h=Math.Max(300,height);bool wide=w>=650&&h<=550;float pw=Math.Min(wide?720:440,w-24),pad=pw<=321?17:20,bw=pw-pad*2;bool small=pw<=321,shortView=h<=650;
-            var stages=v.schedule?.milestones??new WellworksMilestone[0];int progress=v.player?.completed??0,collected=v.player==null?0:stages.Count(m=>WellworksService.Claimed(v.player,m.level)),ready=v.player==null||!v.enabled?0:stages.Count(m=>progress>=m.level&&!WellworksService.Claimed(v.player,m.level));
+            const int chapterGoal=CampaignProgression.LevelsPerChapter;
+            int progress=Math.Max(0,Math.Min(v.player?.completed??0,chapterGoal));
+            var stages=v.schedule?.milestones??new WellworksMilestone[0];int collected=v.player==null?0:stages.Count(m=>WellworksService.Claimed(v.player,m.level)),ready=v.player==null||!v.enabled?0:stages.Count(m=>progress>=m.level&&!WellworksService.Claimed(v.player,m.level));
             float heroH=shortView?124:128,rowGap=8,headingH=32,rowsH=stages.Length*73+Math.Max(0,stages.Length-1)*rowGap+5;
             float introH=36,heroW=wide?bw*.4f-8:bw,listW=wide?bw-heroW-16:bw,listX=wide?heroW+16:0,listY=wide?introH:introH+heroH+12,bodyH=v.error?155:wide?introH+Math.Max(heroH,headingH+rowsH)+4:listY+headingH+rowsH+4;
             float footerH=70,ph=Math.Min(67+bodyH+footerH+22,h-58),py=Math.Max(44,(h-ph)/2);var f=new HomeFrame{width=w,height=h};
@@ -22,9 +24,10 @@ namespace HeartOfTheRain.App.Profile {
                 Add(f,"hero","body","group","",0,introH,heroW,heroH);Add(f,"hero-well","hero","sprite","DG_Hero",0,0,heroW,heroH,sliced:true);
                 float left=heroW*.44f,right=heroW-left-12;Add(f,"well","hero","sprite","WW_Well",3,3,left-3,heroH-6);
                 Add(f,"progress-label","hero","text",WellworksDesignText.T("completedLevels"),left,2,right,32,13,"#88662D");
-                Add(f,"progress-count","hero","text",progress+" / 50",left,30,right,38,small?27:32);
+                Add(f,"progress-count","hero","text",progress+" / "+chapterGoal,left,30,right,38,small?27:32);
                 Add(f,"progress-track","hero","group","",left,69,right,21);Add(f,"track","progress-track","sprite","WW_Track",0,0,right,21,sliced:true);
-                Add(f,"progress-clip","progress-track","group","",4,4,(right-8)*Math.Max(0,Math.Min(1,progress/50f)),13);Add(f,"fill","progress-clip","sprite","WW_Fill",0,0,Math.Max(12,(right-8)*Math.Max(0,Math.Min(1,progress/50f))),13,sliced:true);
+                float fillWidth=(right-8)*progress/chapterGoal;
+                Add(f,"progress-clip","progress-track","group","",4,4,fillWidth,13);Add(f,"fill","progress-clip","sprite","WW_Fill",0,0,Math.Max(12,fillWidth),13,sliced:true);
                 var next=stages.FirstOrDefault(m=>progress<m.level);string key=collected==stages.Length&&stages.Length>0?"complete":ready==1?"oneReady":ready>1?"manyReady":"next";
                 string heroStatus=!v.enabled?WellworksText.T("Rewards coming soon"):WellworksDesignText.N(key,ready>0?ready:next==null?0:next.level-progress);
                 Add(f,"progress-status","hero","text",heroStatus,left,92,right,heroH-94,small?10:12,"#56834A");

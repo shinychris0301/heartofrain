@@ -1,0 +1,55 @@
+{
+  "verifiedAgainstBuild": 374,
+  "signedBuild": 375,
+  "certificateSHA256": "7257537a5b329cc5b018d93299d748404432c1b49f1b2388444ab843a4ba170d",
+  "verifiedSourceFiles": 1868,
+  "changedRuntimeSources": [
+    "HeartOfTheRain/App/Home/Runtime/ChapterChestView.cs",
+    "HeartOfTheRain/App/Profile/Runtime/ChapterCompletionRewards.cs",
+    "HeartOfTheRain/App/Profile/Runtime/PlayerProfile.cs"
+  ],
+  "packagedGameplay": {
+    "levels": 100,
+    "resources": 453,
+    "bindings": 41
+  },
+  "uploadFolder": "Release/RuStore/Upload/0.9.186-375",
+  "files": [
+    {
+      "file": "GoldenHeart_0.9.186_375.apk",
+      "bytes": 268248638,
+      "sha256": "87d984e081bc823c64529ceb3c626ce23b30091475f768c8677eead24a3198c2"
+    },
+    {
+      "file": "PhoneScreenshots/01_Turtle.jpg",
+      "bytes": 824702,
+      "sha256": "37239b43de674d648889c680599f04e946c539eb1ce67d15c2ba80fac4afec45"
+    },
+    {
+      "file": "PhoneScreenshots/02_Knight.jpg",
+      "bytes": 802140,
+      "sha256": "b4649f21ec49166a5dedbeaa7966e4777613c095abc75992c5bcc4b497565384"
+    },
+    {
+      "file": "PhoneScreenshots/03_SwordRack.jpg",
+      "bytes": 718366,
+      "sha256": "a8240f0518cf6eb177945172ceb8b2c2235c249bb5025e210ba48519a8f67c7d"
+    },
+    {
+      "file": "PhoneScreenshots/04_RamTutorial.jpg",
+      "bytes": 549909,
+      "sha256": "3615fd904cce250b60798bcc5079d230e8488956594acc9f38b6f4bea7fba57e"
+    },
+    {
+      "file": "PhoneScreenshots/05_Journey.jpg",
+      "bytes": 803906,
+      "sha256": "35b91dc8e2571a759c81c000ac7995bb688e54f826a48fca63acf0add5972206"
+    },
+    {
+      "file": "WhatsNew.ru.txt",
+      "bytes": 768,
+      "sha256": "28d2c6715c714a23a4160f64afa6f0740fb5cb5b1aee46e9973f77ecab09f27f"
+    }
+  ],
+  "submitted": false
+}

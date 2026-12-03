@@ -25,7 +25,35 @@ MonoBehaviour:
     restoration: {fileID: 21300000, guid: a5e299aed9dd4525885db3cb9ea03bf2, type: 3}
     hook: {fileID: 21300000, guid: 9f44d1169fff47b89d6cc307f1dd7700, type: 3}
     title: Two Voices by the Well
+    speakers:
+    - Village restored
+    - Daria
+    - The Golden Heart
     captions:
     - The village well is restored.
     - You did it! The well is working again.
     - The Golden Heart welcomes Peter and Daria to the royal courtyard.
+  - chapter: 2
+    restoration: {fileID: 21300000, guid: 9f44d1169fff47b89d6cc307f1dd7700, type: 3}
+    hook: {fileID: 21300000, guid: 2019e78c97524b208a82040366e82d04, type: 3}
+    title: The Golden Heart of Murom
+    speakers:
+    - Keeper Orel
+    - Daria
+    - Chapter 3 · A Channel Toward Home
+    captions:
+    - The Heart shines brightest when its blessing reaches everyone.
+    - Let's bring the Heart's blessing to the farms beyond Murom.
+    - Daria maps a channel from the river to the farms. Boris checks the slope.
+  - chapter: 3
+    restoration: {fileID: 21300000, guid: 2019e78c97524b208a82040366e82d04, type: 3}
+    hook: {fileID: 21300000, guid: 7f0a6c91310444e5b3979b9a447d0edb, type: 3}
+    title: A Channel Toward Home
+    speakers:
+    - Daria
+    - Boris
+    - Chapter 4 · The First Clear Stream
+    captions:
+    - By evening, the first trickle reaches a dry furrow.
+    - A good canal begins with a truthful measure.
+    - Daria designs a gate to share the water. Boris forges its hinges.

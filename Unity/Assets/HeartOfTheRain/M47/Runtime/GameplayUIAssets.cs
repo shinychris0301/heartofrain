@@ -8,7 +8,7 @@ namespace HeartOfTheRain.M47 {
   public Shader boardSurfaceShader,headerChromeShader,footerControlsShader;
   public Shader backdropShader;
   public HeartOfTheRain.Branding.Fonts.OptionFFontRoles fontRoles;
-  public Sprite Get(string key){var b=Array.Find(sprites,v=>v.id==key);return b==null?null:b.sprite;}
+  public Sprite Get(string key){if(M46AtlasBank.ChapterThreeArt(key))return M46AtlasBank.ChapterThreeSprite(key);if(key=="cistern_2")return M46AtlasBank.CisternGoalSprite();if(key!=null&&(key=="millcart_1"||key=="ironseal_1"||key=="armadillo_1"||key=="knight_1"||key.StartsWith("turtle_",StringComparison.Ordinal)||key.StartsWith("pumpkin_",StringComparison.Ordinal)||key.StartsWith("sword",StringComparison.Ordinal)||key.StartsWith("camera_",StringComparison.Ordinal)||key.StartsWith("syrupbottle_",StringComparison.Ordinal)))return M46AtlasBank.ChapterTwoGoalSprite(key);var b=Array.Find(sprites,v=>v.id==key);return b==null?null:b.sprite;}
   public AudioClip Sound(string key){var b=Array.Find(sounds,v=>v.id==key);return b==null?null:b.clip;}
  }
 }

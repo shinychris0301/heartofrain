@@ -1,0 +1,320 @@
+{
+  "status": "PASS",
+  "rocketSetup": "Editor review injection followed by the live board's normal tap activation",
+  "width": 720,
+  "height": 1600,
+  "level": 2,
+  "framesPerSecond": 30,
+  "cases": [
+    {
+      "name": "RocketVertical",
+      "beforeFingerprint": "e5e8db33ba4242a3",
+      "afterFingerprint": "61efadb7ece4f1c3",
+      "status": "Playing",
+      "motionFolder": "Motion-RocketVertical",
+      "targetX": 4,
+      "targetY": 5,
+      "movesBefore": 30,
+      "movesAfter": 29,
+      "stockBefore": -1,
+      "stockAfter": -1,
+      "motionFrames": 33,
+      "launchAge": 0.3199999928474426,
+      "motionStartAge": 0.16999998688697815,
+      "contacts": [],
+      "samples": [
+        {
+          "path": "RocketVertical-LeadIn.png",
+          "requestedAge": 0.23999999463558197,
+          "observedAge": 0.24000000953674316
+        },
+        {
+          "path": "RocketVertical-Launch.png",
+          "requestedAge": 0.36500000953674316,
+          "observedAge": 0.36500000953674316
+        },
+        {
+          "path": "RocketVertical-Sweep.png",
+          "requestedAge": 0.5399999618530273,
+          "observedAge": 0.5399999618530273
+        },
+        {
+          "path": "RocketVertical-Impact.png",
+          "requestedAge": 0.6299999952316284,
+          "observedAge": 0.6299999952316284
+        }
+      ]
+    },
+    {
+      "name": "Axe",
+      "beforeFingerprint": "e5e8db33ba4242a3",
+      "afterFingerprint": "76eae3ca0d6e5611",
+      "status": "Playing",
+      "motionFolder": "Motion-Axe",
+      "targetX": 4,
+      "targetY": 5,
+      "movesBefore": 30,
+      "movesAfter": 30,
+      "stockBefore": 3,
+      "stockAfter": 2,
+      "motionFrames": 33,
+      "launchAge": 0.6399999856948853,
+      "motionStartAge": 0.4899999797344208,
+      "contacts": [
+        {
+          "x": 4,
+          "y": 9,
+          "time": 0.6399999856948853,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "time": 0.7049999833106995,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "time": 0.7699999809265137,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "time": 0.8349999785423279,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "time": 0.8999999761581421,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "time": 0.9649999737739563,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "time": 1.0299999713897705,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "time": 1.0950000286102295,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "time": 1.159999966621399,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "time": 1.2249999046325684,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        }
+      ],
+      "samples": [
+        {
+          "path": "Axe-LeadIn.png",
+          "requestedAge": 0.5600000023841858,
+          "observedAge": 0.5600000023841858
+        },
+        {
+          "path": "Axe-Launch.png",
+          "requestedAge": 0.6850000023841858,
+          "observedAge": 0.6850000023841858
+        },
+        {
+          "path": "Axe-Sweep.png",
+          "requestedAge": 0.8600000143051147,
+          "observedAge": 0.8600000739097595
+        },
+        {
+          "path": "Axe-Impact.png",
+          "requestedAge": 0.949999988079071,
+          "observedAge": 0.949999988079071
+        }
+      ]
+    },
+    {
+      "name": "RocketHorizontal",
+      "beforeFingerprint": "e5e8db33ba4242a3",
+      "afterFingerprint": "0cbe3cfd80491e44",
+      "status": "Playing",
+      "motionFolder": "Motion-RocketHorizontal",
+      "targetX": 4,
+      "targetY": 5,
+      "movesBefore": 30,
+      "movesAfter": 29,
+      "stockBefore": -1,
+      "stockAfter": -1,
+      "motionFrames": 33,
+      "launchAge": 0.3199999928474426,
+      "motionStartAge": 0.16999998688697815,
+      "contacts": [],
+      "samples": [
+        {
+          "path": "RocketHorizontal-LeadIn.png",
+          "requestedAge": 0.23999999463558197,
+          "observedAge": 0.23999999463558197
+        },
+        {
+          "path": "RocketHorizontal-Launch.png",
+          "requestedAge": 0.36500000953674316,
+          "observedAge": 0.36500000953674316
+        },
+        {
+          "path": "RocketHorizontal-Sweep.png",
+          "requestedAge": 0.5399999618530273,
+          "observedAge": 0.5399999618530273
+        },
+        {
+          "path": "RocketHorizontal-Impact.png",
+          "requestedAge": 0.6299999952316284,
+          "observedAge": 0.6299999952316284
+        }
+      ]
+    },
+    {
+      "name": "Ram",
+      "beforeFingerprint": "e5e8db33ba4242a3",
+      "afterFingerprint": "cc10e25fbb46dd86",
+      "status": "Playing",
+      "motionFolder": "Motion-Ram",
+      "targetX": 4,
+      "targetY": 5,
+      "movesBefore": 30,
+      "movesAfter": 30,
+      "stockBefore": 3,
+      "stockAfter": 2,
+      "motionFrames": 33,
+      "launchAge": 0.6399999856948853,
+      "motionStartAge": 0.4899999797344208,
+      "contacts": [
+        {
+          "x": 0,
+          "y": 5,
+          "time": 0.6399999856948853,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "time": 0.7049999833106995,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "time": 0.7699999809265137,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "time": 0.8349999785423279,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "time": 0.8999999761581421,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "time": 0.9649999737739563,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "time": 1.0299999713897705,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "time": 1.0950000286102295,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "time": 1.159999966621399,
+          "activation": "booster",
+          "adjacentColorClear": false,
+          "color": -1
+        }
+      ],
+      "samples": [
+        {
+          "path": "Ram-LeadIn.png",
+          "requestedAge": 0.5600000023841858,
+          "observedAge": 0.5600000619888306
+        },
+        {
+          "path": "Ram-Launch.png",
+          "requestedAge": 0.6850000023841858,
+          "observedAge": 0.6850000619888306
+        },
+        {
+          "path": "Ram-Sweep.png",
+          "requestedAge": 0.8600000143051147,
+          "observedAge": 0.8600000143051147
+        },
+        {
+          "path": "Ram-Impact.png",
+          "requestedAge": 0.949999988079071,
+          "observedAge": 0.9500000476837158
+        }
+      ]
+    }
+  ]
+}

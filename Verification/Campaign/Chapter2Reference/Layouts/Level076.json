@@ -1,0 +1,97 @@
+{
+  "level": 76,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "#A#####A#",
+    "GPPgbgPPG",
+    "GPPgryPPG",
+    "GPPybrPPG",
+    "GPPgbgPPG",
+    "GPPyggPPG",
+    "###yby###",
+    "GPPPPPPPG",
+    "GPPPPPPPG",
+    "GPPPPPPPG",
+    "GGGGGGGGG"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 23,
+  "goals": {
+    "ghosts": 60,
+    "pumpkins": 41,
+    "armadillos": 2
+  },
+  "actors": [
+    {
+      "type": "Armadillo",
+      "anchor": [
+        1,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "Armadillo",
+      "anchor": [
+        7,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_04319157-439a-413e-9bc5-ed5eb2789050/Screens/20261119T040109_734460800_BS_L076_OpeningBoard.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_76_FIELD_NOTES.md",
+      "sha256": "f3517b0edbe644d22057d37c0b1df950aba511c4934b5d7a26647dc42cc85bf8"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      214.0,
+      480.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "Ghost total 60 is distributed over 25 visible housings; individual housing contents are not visible."
+  ],
+  "floor": null,
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred"
+}

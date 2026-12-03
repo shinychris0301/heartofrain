@@ -1,0 +1,38 @@
+﻿[
+    {
+        "suite":  "NoMovesTransactions",
+        "method":  "HeartOfTheRain.Verification.NoMovesVerification.Run",
+        "exitCode":  0,
+        "timedOut":  false,
+        "seconds":  56.6,
+        "output":  "NoMovesTransactions",
+        "requiredReportPresent":  true
+    },
+    {
+        "suite":  "ProfileTransactions",
+        "method":  "HeartOfTheRain.Verification.ProfileTransactionVerification.Run",
+        "exitCode":  0,
+        "timedOut":  false,
+        "seconds":  25.8,
+        "output":  "ProfileTransactions",
+        "requiredReportPresent":  true
+    },
+    {
+        "suite":  "RewardedContinuePlay",
+        "method":  "HeartOfTheRain.Verification.NoMovesPlayReview.Run",
+        "exitCode":  0,
+        "timedOut":  false,
+        "seconds":  30.8,
+        "output":  "RewardedContinuePlay",
+        "requiredReportPresent":  true
+    },
+    {
+        "suite":  "AppPlay",
+        "method":  "HeartOfTheRain.Verification.NativePlaySmoke.Run",
+        "exitCode":  0,
+        "timedOut":  false,
+        "seconds":  51.1,
+        "output":  "AppPlay",
+        "requiredReportPresent":  true
+    }
+]

@@ -1,0 +1,3003 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 45
+        }
+      ],
+      "difficulty": "Gentle",
+      "moves": 30,
+      "movesLeft": 24,
+      "actions": 6,
+      "resent": 1,
+      "confirmedAfterReconnect": 0,
+      "sha256": "242b2dfc35256c33bff254681145a7d903e511e7ea314e6284b8777a7723f897",
+      "source": "Stages/L001.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/SetupSession_dd089020/Game_Maximized_Tutorial.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "crate": 45
+        }
+      }
+    },
+    {
+      "level": 2,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 69
+        }
+      ],
+      "difficulty": "Gentle",
+      "moves": 30,
+      "movesLeft": 21,
+      "actions": 9,
+      "resent": 6,
+      "confirmedAfterReconnect": 0,
+      "sha256": "96bd18cf2387a7f2696b25d4cf455b33fe8d56f011814350d41122ca2e00510d",
+      "source": "Stages/L002.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_dd089020-8abf-40bf-b4d5-b71fde84af1d/Screens/20261109T081847_997093000_BS_L002_Opening_NoStarters.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "crate": 69
+        }
+      }
+    },
+    {
+      "level": 3,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 40
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 30,
+      "movesLeft": 24,
+      "actions": 6,
+      "resent": 1,
+      "confirmedAfterReconnect": 0,
+      "sha256": "f3f674680586803a436064c8c73fd353c0ada9efee2c983aa2b5f93ecc7ef20a",
+      "source": "Stages/L003.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_dd089020-8abf-40bf-b4d5-b71fde84af1d/Screens/20261109T085240_775464800_BS_L003_Play_NoStarters_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "crate": 40
+        }
+      }
+    },
+    {
+      "level": 4,
+      "goals": [
+        {
+          "family": "floor",
+          "count": 76
+        }
+      ],
+      "difficulty": "Gentle",
+      "moves": 30,
+      "movesLeft": 24,
+      "actions": 6,
+      "resent": 0,
+      "confirmedAfterReconnect": 0,
+      "sha256": "1416301023c349b6ff26049b8e24809da29a007e29d94696777597333cbf45a0",
+      "source": "Stages/L004.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_dd089020-8abf-40bf-b4d5-b71fde84af1d/Screens/20261109T092048_854316900_BS_L004_A01_Syrup_Tutorial_before.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "floor": 76
+        }
+      }
+    },
+    {
+      "level": 5,
+      "goals": [
+        {
+          "family": "floor",
+          "count": 58
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 25,
+      "movesLeft": 19,
+      "actions": 6,
+      "resent": 0,
+      "confirmedAfterReconnect": 0,
+      "sha256": "a55fb879590e89abbdd65720eed62059c810dbd0504d4768a81134b9224fc2f3",
+      "source": "Stages/L005.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_dd089020-8abf-40bf-b4d5-b71fde84af1d/Screens/20261109T095130_776377000_BS_L005_A01_Snitch_Square_Tutorial_before.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "floor": 58
+        }
+      }
+    },
+    {
+      "level": 6,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 36
+        },
+        {
+          "family": "floor",
+          "count": 72
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 36,
+      "movesLeft": 25,
+      "actions": 11,
+      "resent": 0,
+      "confirmedAfterReconnect": 0,
+      "sha256": "d4550c32cf8842e78152f85960e7065b3a5847cef573ac9be3da89283d00ee55",
+      "source": "Stages/L006.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_dd089020-8abf-40bf-b4d5-b71fde84af1d/Screens/20261109T100325_951027300_BS_L006_Play_NoStarters_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "crate": 36,
+          "floor": 72
+        }
+      }
+    },
+    {
+      "level": 7,
+      "goals": [
+        {
+          "family": "violet",
+          "count": 63
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 30,
+      "movesLeft": 23,
+      "actions": 7,
+      "resent": 2,
+      "confirmedAfterReconnect": 0,
+      "sha256": "ba40dc5238ae6fc61fd9e2ec179fa81b1754690089af1d2115859c5baf322856",
+      "source": "Stages/L007.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0757f069-1bf9-4f4c-96b0-f49e651e01cc/Screens/20261109T112144_832759500_BS_L007_R2_Intro_Dismiss_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "violet": 63
+        }
+      }
+    },
+    {
+      "level": 8,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "violet",
+          "count": 40
+        }
+      ],
+      "difficulty": "Gentle",
+      "moves": 34,
+      "movesLeft": 26,
+      "actions": 8,
+      "resent": 2,
+      "confirmedAfterReconnect": 0,
+      "sha256": "f7a58ad794ec1fecac448d2ab4ad4f06adb85ec77a197270d64c1c6956e63cec",
+      "source": "Stages/L008.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0757f069-1bf9-4f4c-96b0-f49e651e01cc/Screens/20261109T115829_284880800_BS_L008_Play_ThreeFreeStarters_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "crate": 20,
+          "violet": 40
+        }
+      }
+    },
+    {
+      "level": 9,
+      "goals": [
+        {
+          "family": "floor",
+          "count": 86
+        },
+        {
+          "family": "violet",
+          "count": 78
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 26,
+      "movesLeft": 12,
+      "actions": 14,
+      "resent": 4,
+      "confirmedAfterReconnect": 0,
+      "sha256": "2227ac26911b99fe933185d70fea10c566452db4212cafbb89861352664b0233",
+      "source": "Stages/L009.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0757f069-1bf9-4f4c-96b0-f49e651e01cc/Screens/20261109T123538_781598000_BS_L009_Start_All3Owned_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "floor": 86,
+          "violet": 78
+        }
+      }
+    },
+    {
+      "level": 10,
+      "goals": [
+        {
+          "family": "coin",
+          "count": 25
+        }
+      ],
+      "difficulty": "Gentle",
+      "moves": 28,
+      "movesLeft": 11,
+      "actions": 17,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "1444b0e3a1631d35d4b0fd30ef15bb12487fa8bea5c85ca0ecda6f92e1b34ad3",
+      "source": "Stages/L010.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0757f069-1bf9-4f4c-96b0-f49e651e01cc/Screens/20261109T124656_208978500_BS_L010_A01_TutorialRedRight_before.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "coin": 25
+        }
+      }
+    },
+    {
+      "level": 11,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 5
+        }
+      ],
+      "difficulty": "Gentle",
+      "moves": 30,
+      "movesLeft": 21,
+      "actions": 9,
+      "resent": 1,
+      "confirmedAfterReconnect": 0,
+      "sha256": "e9641c512f4019a64e89de1ef28f070f0e355606bec83349676e2f5edfe69d1f",
+      "source": "Stages/L011.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0757f069-1bf9-4f4c-96b0-f49e651e01cc/Screens/20261109T130140_573051800_BS_L011_DismissEmeraldIntro_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "emerald": 5
+        }
+      }
+    },
+    {
+      "level": 12,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 26
+        },
+        {
+          "family": "emerald",
+          "count": 4
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 30,
+      "movesLeft": 22,
+      "actions": 9,
+      "resent": 0,
+      "confirmedAfterReconnect": 0,
+      "sha256": "5acbadbccf2fdcb95bab4d20741a8e685333ddb8ecccd765858723030937caa4",
+      "source": "Stages/L012.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0757f069-1bf9-4f4c-96b0-f49e651e01cc/Screens/20261109T131440_914889400_BS_L012_Start_NoStarters_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "crate": 26,
+          "emerald": 4
+        }
+      }
+    },
+    {
+      "level": 13,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 8
+        },
+        {
+          "family": "floor",
+          "count": 95
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 39,
+      "movesLeft": 31,
+      "actions": 8,
+      "resent": 2,
+      "confirmedAfterReconnect": 0,
+      "sha256": "0a128385fb943847bd3432b984b19dec932188565e12a62f61a9ee4a4f7f388d",
+      "source": "Stages/L013.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0757f069-1bf9-4f4c-96b0-f49e651e01cc/Screens/20261109T132504_692307700_BS_L013_Advance_prelevel_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "emerald": 8,
+          "floor": 95
+        }
+      }
+    },
+    {
+      "level": 14,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 2
+        },
+        {
+          "family": "violet",
+          "count": 66
+        }
+      ],
+      "difficulty": "Gentle",
+      "moves": 27,
+      "movesLeft": 15,
+      "actions": 12,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "a3f2b14f5f8c2fa9b58fa679efd69f0a1962bff8fe1b831737e5a0b8fe0dbb33",
+      "source": "Stages/L014.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0757f069-1bf9-4f4c-96b0-f49e651e01cc/Screens/20261109T134350_432949100_BS_L014_Advance_prelevel_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "emerald": 2,
+          "violet": 66
+        }
+      }
+    },
+    {
+      "level": 15,
+      "goals": [
+        {
+          "family": "coin",
+          "count": 20
+        },
+        {
+          "family": "crate",
+          "count": 27
+        },
+        {
+          "family": "emerald",
+          "count": 3
+        },
+        {
+          "family": "floor",
+          "count": 84
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 35,
+      "movesLeft": 21,
+      "actions": 14,
+      "resent": 0,
+      "confirmedAfterReconnect": 0,
+      "sha256": "a8dcba9d0bbd000922da56b99fbad5234e3ebae69198573da318b4a8c38efb9b",
+      "source": "Stages/L015.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0757f069-1bf9-4f4c-96b0-f49e651e01cc/Screens/20261109T140317_035488000_BS_L015_RootPlay_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "coin": 20,
+          "crate": 27,
+          "emerald": 3,
+          "floor": 84
+        }
+      }
+    },
+    {
+      "level": 16,
+      "goals": [
+        {
+          "family": "ghost",
+          "count": 55
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 25,
+      "movesLeft": 19,
+      "actions": 6,
+      "resent": 0,
+      "confirmedAfterReconnect": 0,
+      "sha256": "6b6ef7d9c73a51492b1a5da35564879888dbfb7d18e7406629b0959f4cd08b53",
+      "source": "Stages/L016.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0757f069-1bf9-4f4c-96b0-f49e651e01cc/Screens/20261109T142038_064349300_BS_L016_RootDismiss_GhostIntro_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "ghost": 55
+        }
+      }
+    },
+    {
+      "level": 17,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 29
+        },
+        {
+          "family": "ghost",
+          "count": 36
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 30,
+      "movesLeft": 16,
+      "actions": 15,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "c5083656ad0605068f52f59b8c49b37f3bee39e3826c2c9810129ec8708dbc57",
+      "source": "Stages/L017.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0757f069-1bf9-4f4c-96b0-f49e651e01cc/Screens/20261109T142732_865172000_BS_L017_RootPlay_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "crate": 29,
+          "ghost": 36
+        }
+      }
+    },
+    {
+      "level": 18,
+      "goals": [
+        {
+          "family": "ghost",
+          "count": 35
+        },
+        {
+          "family": "violet",
+          "count": 45
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 30,
+      "movesLeft": 23,
+      "actions": 7,
+      "resent": 2,
+      "confirmedAfterReconnect": 0,
+      "sha256": "725d74b6e654397b585ca2640ed076761c41d5a3d0a024a82913126a95e4bd6f",
+      "source": "Stages/L018.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0757f069-1bf9-4f4c-96b0-f49e651e01cc/Screens/20261109T144736_897698800_BS_L018_RootPlay_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "ghost": 35,
+          "violet": 45
+        }
+      }
+    },
+    {
+      "level": 19,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 5
+        },
+        {
+          "family": "ghost",
+          "count": 30
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 29,
+      "movesLeft": 16,
+      "actions": 13,
+      "resent": 5,
+      "confirmedAfterReconnect": 0,
+      "sha256": "3fafbae38fa002241060e42def7429c2dcf8004423cf934f6698fbaf152f7896",
+      "source": "Stages/L019.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0757f069-1bf9-4f4c-96b0-f49e651e01cc/Screens/20261109T145401_160484400_BS_L019_RootPlay_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "emerald": 5,
+          "ghost": 30
+        }
+      }
+    },
+    {
+      "level": 20,
+      "goals": [
+        {
+          "family": "coin",
+          "count": 35
+        },
+        {
+          "family": "floor",
+          "count": 80
+        },
+        {
+          "family": "ghost",
+          "count": 32
+        },
+        {
+          "family": "violet",
+          "count": 30
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 31,
+      "movesLeft": 15,
+      "actions": 16,
+      "resent": 5,
+      "confirmedAfterReconnect": 0,
+      "sha256": "c09c2327a28631d4b33f86c644bfd62713e68e453eedaeadd1c3df382484d80d",
+      "source": "Stages/L020.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0757f069-1bf9-4f4c-96b0-f49e651e01cc/Screens/20261109T150315_157981500_BS_L020_RootPlay_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "coin": 35,
+          "floor": 80,
+          "ghost": 32,
+          "violet": 30
+        }
+      }
+    },
+    {
+      "level": 21,
+      "goals": [
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ],
+      "difficulty": "Gentle",
+      "moves": 27,
+      "movesLeft": 22,
+      "actions": 5,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "6ad58308cb9d54268279f17d53107c62ebad6ccf2fb70cb0a78d4eeb94aee0db",
+      "source": "Stages/L021.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0f415119-3164-452e-8305-369785ae5694/Screens/20261109T162405_185519200_BS_L021_RootRetryBulbGuide_after.png",
+        "comparison": "authored board dimensions or cell count",
+        "difference": "",
+        "goals": {
+          "rainlight": 16
+        }
+      }
+    },
+    {
+      "level": 22,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 53
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 27,
+      "movesLeft": 20,
+      "actions": 8,
+      "resent": 4,
+      "confirmedAfterReconnect": 0,
+      "sha256": "c6202baa57a0892a1f3a62f4f6a272a83e946a256a221c9ba1f1ab3cfa23c8a0",
+      "source": "Stages/L022.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0f415119-3164-452e-8305-369785ae5694/Screens/20261109T163204_840615500_BS_L022_RootAdvance_prelevel_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "crate": 53,
+          "rainlight": 16
+        }
+      }
+    },
+    {
+      "level": 23,
+      "goals": [
+        {
+          "family": "floor",
+          "count": 74
+        },
+        {
+          "family": "rainlight",
+          "count": 24
+        },
+        {
+          "family": "violet",
+          "count": 40
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 34,
+      "movesLeft": 20,
+      "actions": 14,
+      "resent": 1,
+      "confirmedAfterReconnect": 0,
+      "sha256": "9957ba6bc31078f5366da8d8d719b229b159ff3a5ec3e8f2726e7f1a2b941b46",
+      "source": "Stages/L023.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0f415119-3164-452e-8305-369785ae5694/Screens/20261109T164618_042730300_BS_L023_RootPlay_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "floor": 74,
+          "rainlight": 24,
+          "violet": 40
+        }
+      }
+    },
+    {
+      "level": 24,
+      "goals": [
+        {
+          "family": "ghost",
+          "count": 40
+        },
+        {
+          "family": "rainlight",
+          "count": 32
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 32,
+      "movesLeft": 20,
+      "actions": 12,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "efdaddd5c9c253542d8a2dfc9599d684c38cd56235689b4e6c03c2e9a9c96eff",
+      "source": "Stages/L024.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0f415119-3164-452e-8305-369785ae5694/Screens/20261109T170209_107426000_BS_L024_PilotAdvance_prelevel_after.png",
+        "comparison": "authored board dimensions or cell count",
+        "difference": "",
+        "goals": {
+          "ghost": 40,
+          "rainlight": 32
+        }
+      }
+    },
+    {
+      "level": 25,
+      "goals": [
+        {
+          "family": "coin",
+          "count": 8
+        },
+        {
+          "family": "floor",
+          "count": 72
+        },
+        {
+          "family": "rainlight",
+          "count": 8
+        },
+        {
+          "family": "violet",
+          "count": 44
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 38,
+      "movesLeft": 23,
+      "actions": 15,
+      "resent": 0,
+      "confirmedAfterReconnect": 0,
+      "sha256": "3eb00c0ecf692776159669da0020740a1eac3b792f91f4565a683d644a16d920",
+      "source": "Stages/L025.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0f415119-3164-452e-8305-369785ae5694/Screens/20261109T171152_328499300_BS_L025_PilotPlay_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "coin": 8,
+          "floor": 72,
+          "rainlight": 8,
+          "violet": 44
+        }
+      }
+    },
+    {
+      "level": 26,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 39
+        },
+        {
+          "family": "emerald",
+          "count": 6
+        },
+        {
+          "family": "floor",
+          "count": 97
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 21,
+      "movesLeft": 6,
+      "actions": 15,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "1c401867eb65f952bafbfe38064b57ea957511e2de472e9628e9059f9f34a15d",
+      "source": "Stages/L026.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0f415119-3164-452e-8305-369785ae5694/Screens/20261109T173023_056729000_BS_L026_PilotAdvance_prelevel_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "crate": 39,
+          "emerald": 6,
+          "floor": 97
+        }
+      }
+    },
+    {
+      "level": 27,
+      "goals": [
+        {
+          "family": "ghost",
+          "count": 45
+        },
+        {
+          "family": "violet",
+          "count": 54
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 16,
+      "movesLeft": 10,
+      "actions": 6,
+      "resent": 0,
+      "confirmedAfterReconnect": 0,
+      "sha256": "87f231e1a3855986765dbc84313e04188392216f7d5ca7ddfef993f1b30cfddb",
+      "source": "Stages/L027.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0f415119-3164-452e-8305-369785ae5694/Screens/20261109T175641_703286600_BS_L027_PilotAdvance_prelevel_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "ghost": 45,
+          "violet": 54
+        }
+      }
+    },
+    {
+      "level": 28,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 10
+        },
+        {
+          "family": "emerald",
+          "count": 8
+        },
+        {
+          "family": "floor",
+          "count": 68
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 26,
+      "movesLeft": 14,
+      "actions": 12,
+      "resent": 2,
+      "confirmedAfterReconnect": 0,
+      "sha256": "7496988dff7f57321089e3720782faf0c707709b7a4774e013e66535b80fa58a",
+      "source": "Stages/L028.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0f415119-3164-452e-8305-369785ae5694/Screens/20261109T182138_713480800_BS_L028_PilotPlay_NoOwnedStarters_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "crate": 10,
+          "emerald": 8,
+          "floor": 68
+        }
+      }
+    },
+    {
+      "level": 29,
+      "goals": [
+        {
+          "family": "rainlight",
+          "count": 64
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 35,
+      "movesLeft": 22,
+      "actions": 14,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "80c55aeab1aad2893bfdb74dd0ac6c3305c2cb863d080ce0e356837fe1c72c2c",
+      "source": "Stages/L029.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0be74dd5-3570-407a-b938-f3c46382b1ff/Screens/20261109T205326_035537000_BS_L029_PilotRetryAdvance_prelevel_after.png",
+        "comparison": "authored board dimensions or cell count",
+        "difference": "",
+        "goals": {
+          "rainlight": 64
+        }
+      }
+    },
+    {
+      "level": 30,
+      "goals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 30,
+      "movesLeft": 20,
+      "actions": 10,
+      "resent": 5,
+      "confirmedAfterReconnect": 0,
+      "sha256": "a64489b62841004242819fcf755ccd0ee1d4c40d3066dd1bc448ab3b9ff170b5",
+      "source": "Stages/L030.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0be74dd5-3570-407a-b938-f3c46382b1ff/Screens/20261109T212312_029391300_BS_L030_PilotPlay_after.png",
+        "comparison": "authored board dimensions or cell count",
+        "difference": "",
+        "goals": {
+          "laser": 2,
+          "rainlight": 16
+        }
+      }
+    },
+    {
+      "level": 31,
+      "goals": [
+        {
+          "family": "floor",
+          "count": 45
+        }
+      ],
+      "difficulty": "Gentle",
+      "moves": 17,
+      "movesLeft": 13,
+      "actions": 4,
+      "resent": 1,
+      "confirmedAfterReconnect": 0,
+      "sha256": "c73aaa56cb631fd7ff135095ef6738e8f01b09506754ec9558df4e91c552d241",
+      "source": "Stages/L031.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0be74dd5-3570-407a-b938-f3c46382b1ff/Screens/20261109T213057_201295600_BS_L031_PilotSoilGuide_before.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "floor": 45
+        }
+      }
+    },
+    {
+      "level": 32,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 2
+        },
+        {
+          "family": "floor",
+          "count": 36
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 18,
+      "movesLeft": 11,
+      "actions": 7,
+      "resent": 1,
+      "confirmedAfterReconnect": 0,
+      "sha256": "03d5701c1a4d950a327210e3783e346a763202bcb94f659e179c611854b7c660",
+      "source": "Stages/L032.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0be74dd5-3570-407a-b938-f3c46382b1ff/Screens/20261109T215959_065231600_BS_L032_PilotAdvance_prelevel_after.png",
+        "comparison": "authored board dimensions or cell count, authored goal totals",
+        "difference": "36 soil cells across the nine-column board",
+        "goals": {
+          "emerald": 2,
+          "floor": 36
+        }
+      }
+    },
+    {
+      "level": 33,
+      "goals": [
+        {
+          "family": "floor",
+          "count": 45
+        },
+        {
+          "family": "ghost",
+          "count": 100
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 20,
+      "movesLeft": 9,
+      "actions": 11,
+      "resent": 4,
+      "confirmedAfterReconnect": 0,
+      "sha256": "a34864c5fbe11f8859a19f0968f233b22e2e402c7aa42a8706e7fbb8edf35c9e",
+      "source": "Stages/L033.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_0be74dd5-3570-407a-b938-f3c46382b1ff/Screens/20261109T221044_992589300_BS_L033_PilotAdvance_prelevel_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "floor": 45,
+          "ghost": 100
+        }
+      }
+    },
+    {
+      "level": 34,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 24
+        },
+        {
+          "family": "floor",
+          "count": 24
+        },
+        {
+          "family": "rainlight",
+          "count": 24
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 26,
+      "movesLeft": 12,
+      "actions": 14,
+      "resent": 6,
+      "confirmedAfterReconnect": 0,
+      "sha256": "f5e2bb73e5c459b98c285568b106886a119fb789d277dddeb17696f1f23b70ec",
+      "source": "Stages/L034.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_df2a2ad7-9ba6-4c3e-86e1-fdaf68951418/Screens/20261109T223457_577510800_BS_L034_PilotOpening.png",
+        "comparison": "authored board dimensions or cell count",
+        "difference": "",
+        "goals": {
+          "crate": 24,
+          "floor": 24,
+          "rainlight": 24
+        }
+      }
+    },
+    {
+      "level": 35,
+      "goals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "violet",
+          "count": 50
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 18,
+      "movesLeft": 9,
+      "actions": 9,
+      "resent": 0,
+      "confirmedAfterReconnect": 0,
+      "sha256": "219c6dc95ccd32c7c66dc0d614b66c001263192610a3748f762e8956d85cc91e",
+      "source": "Stages/L035.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_ba5273e4-ddde-4a44-bc6f-5242248a89c2/Screens/20261110T002214_255002200_BS_L035_PilotOpening.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "laser": 2,
+          "violet": 50
+        }
+      }
+    },
+    {
+      "level": 36,
+      "goals": [
+        {
+          "family": "floor",
+          "count": 79
+        },
+        {
+          "family": "ghost",
+          "count": 24
+        },
+        {
+          "family": "rainlight",
+          "count": 40
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 30,
+      "movesLeft": 9,
+      "actions": 21,
+      "resent": 10,
+      "confirmedAfterReconnect": 0,
+      "sha256": "6d306b628575668b1bf7f04e22ee00f5b2775fd5cdbc1caa2ff4e77c80ff8ee4",
+      "source": "Stages/L036.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_ba5273e4-ddde-4a44-bc6f-5242248a89c2/Screens/20261110T003243_595346400_BS_L036_PilotAdvance_prelevel_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "floor": 79,
+          "ghost": 24,
+          "rainlight": 40
+        }
+      }
+    },
+    {
+      "level": 37,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 15
+        },
+        {
+          "family": "emerald",
+          "count": 5
+        },
+        {
+          "family": "violet",
+          "count": 48
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 17,
+      "movesLeft": 4,
+      "actions": 13,
+      "resent": 6,
+      "confirmedAfterReconnect": 0,
+      "sha256": "1adfd389b55c758dab2c93f551eabfb4b6069c1d998e4b188e7410992c0c2893",
+      "source": "Stages/L037.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_ba5273e4-ddde-4a44-bc6f-5242248a89c2/Screens/20261110T005355_283119700_BS_L037_PilotAdvance_prelevel_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "crate": 15,
+          "emerald": 5,
+          "violet": 48
+        }
+      }
+    },
+    {
+      "level": 38,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 40
+        },
+        {
+          "family": "floor",
+          "count": 95
+        },
+        {
+          "family": "rainlight",
+          "count": 20
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 27,
+      "movesLeft": 16,
+      "actions": 11,
+      "resent": 6,
+      "confirmedAfterReconnect": 0,
+      "sha256": "9c88e29ad5abce1eb4113aa2aa3bed603d8fac406173151f829432eafc5f44f8",
+      "source": "Stages/L038.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_ba5273e4-ddde-4a44-bc6f-5242248a89c2/Screens/20261110T010158_181630800_BS_L038_PilotAdvance_prelevel_after.png",
+        "comparison": "authored board dimensions or cell count, authored goal totals",
+        "difference": "95 floor cells across the nine-column board",
+        "goals": {
+          "crate": 40,
+          "floor": 95,
+          "rainlight": 20
+        }
+      }
+    },
+    {
+      "level": 39,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 13
+        },
+        {
+          "family": "floor",
+          "count": 50
+        },
+        {
+          "family": "ghost",
+          "count": 42
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 25,
+      "movesLeft": 15,
+      "actions": 10,
+      "resent": 4,
+      "confirmedAfterReconnect": 0,
+      "sha256": "e389c741d0760dc13db53dde1a5e05b5e6db23b448f7aca9b820c5d6c258fbec",
+      "source": "Stages/L039.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_24f2749b-596c-4ca4-a414-c9e2d6a40bec/Screens/20261110T072107_932501800_BS_L039_A02_Opening.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "emerald": 13,
+          "floor": 50,
+          "ghost": 42
+        }
+      }
+    },
+    {
+      "level": 40,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 28
+        },
+        {
+          "family": "floor",
+          "count": 28
+        },
+        {
+          "family": "laser",
+          "count": 2
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 18,
+      "movesLeft": 12,
+      "actions": 6,
+      "resent": 2,
+      "confirmedAfterReconnect": 0,
+      "sha256": "15cbf25638b53698dc0fddc2634d315190b58a18f3d72c49b73c79ce41ac9eb4",
+      "source": "Stages/L040.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_24f2749b-596c-4ca4-a414-c9e2d6a40bec/Screens/20261110T074809_991178700_BS_L040_A01_PlayBigHeist_after.png",
+        "comparison": "authored board dimensions or cell count",
+        "difference": "",
+        "goals": {
+          "crate": 28,
+          "floor": 28,
+          "laser": 2
+        }
+      }
+    },
+    {
+      "level": 41,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 63
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 18,
+      "movesLeft": 7,
+      "actions": 11,
+      "resent": 2,
+      "confirmedAfterReconnect": 0,
+      "sha256": "da3000b43ccbae6a819d66b463f3e62f4e16fb7a58a7125eb86ccbf08862b579",
+      "source": "Stages/L041.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_8c0c70ee-51b7-49f8-9d24-42ad74929477/Screens/20261110T090050_140165700_BS_L041_A01_GothicEggIntro_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "egg": 63
+        }
+      }
+    },
+    {
+      "level": 42,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 40
+        },
+        {
+          "family": "egg",
+          "count": 40
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 16,
+      "movesLeft": 10,
+      "actions": 6,
+      "resent": 4,
+      "confirmedAfterReconnect": 0,
+      "sha256": "50cafc98083706bde46ceab518927e13ef18d9426fb79d6838b46c81308f34ee",
+      "source": "Stages/L042.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_f6c67ea0-7541-4db4-b9fe-784117dc5724/Screens/20261110T203217_037811800_BS_L042_A02_OpeningThreeOwned.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "crate": 40,
+          "egg": 40
+        }
+      }
+    },
+    {
+      "level": 43,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 36
+        },
+        {
+          "family": "violet",
+          "count": 36
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 16,
+      "movesLeft": 9,
+      "actions": 7,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "4e3e402bdecdec05991945a179b4e1b482557c69a601bff797c2af77041cfd52",
+      "source": "Stages/L043.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_f6c67ea0-7541-4db4-b9fe-784117dc5724/Screens/20261110T205042_025182000_BS_L043_PlayNoStarters_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "egg": 36,
+          "violet": 36
+        }
+      }
+    },
+    {
+      "level": 44,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 48
+        },
+        {
+          "family": "rainlight",
+          "count": 24
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 19,
+      "movesLeft": 7,
+      "actions": 12,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "33558ce8e426b0b20f2bd455903abe205b26bf700642b1ceed397cb0005012e8",
+      "source": "Stages/L044.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_f6c67ea0-7541-4db4-b9fe-784117dc5724/Screens/20261110T210728_065064600_BS_L044_PlayTimedTNT_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "egg": 48,
+          "rainlight": 24
+        }
+      }
+    },
+    {
+      "level": 45,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 63
+        },
+        {
+          "family": "floor",
+          "count": 81
+        },
+        {
+          "family": "laser",
+          "count": 2
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 20,
+      "movesLeft": 3,
+      "actions": 17,
+      "resent": 7,
+      "confirmedAfterReconnect": 0,
+      "sha256": "52fb072774827cf613fc67fd5267f9cef9313e84154aa0a57adca431eee3a5d9",
+      "source": "Stages/L045.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_f6c67ea0-7541-4db4-b9fe-784117dc5724/Screens/20261110T214137_331633500_BS_L045_PlayNoOwnedStarters_after.png",
+        "comparison": "recorded fields agree",
+        "difference": "",
+        "goals": {
+          "egg": 63,
+          "floor": 81,
+          "laser": 2
+        }
+      }
+    },
+    {
+      "level": 46,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 36
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 24,
+      "movesLeft": 11,
+      "actions": 13,
+      "resent": 4,
+      "confirmedAfterReconnect": 0,
+      "sha256": "54c3b093dc9c59838fb9b87fbacbf07b949dd01cb7606303c0c0040e7de378b2",
+      "source": "Stages/L046.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_f6c67ea0-7541-4db4-b9fe-784117dc5724/Screens/20261110T235456_451460200_BS_L046_EntrySettled.png",
+        "comparison": "authored board dimensions or cell count",
+        "difference": "",
+        "goals": {
+          "emerald": 2,
+          "rainlight": 36
+        }
+      }
+    },
+    {
+      "level": 47,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 34
+        },
+        {
+          "family": "floor",
+          "count": 40
+        },
+        {
+          "family": "ghost",
+          "count": 30
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 24,
+      "movesLeft": 8,
+      "actions": 16,
+      "resent": 2,
+      "confirmedAfterReconnect": 0,
+      "sha256": "271d222f646d3c09ad44a24f71ef39b062153d3dcdf707012f07c45ad66f6121",
+      "source": "Stages/L047.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_96b23a8c-29b1-42c3-a759-2f3f8d5711af/Screens/20261111T001823_352257400_BS_L047_Opening.png",
+        "comparison": "authored board dimensions or cell count, authored goal totals, authored move allowance",
+        "difference": "approved 24-move setup includes 34 crates",
+        "goals": {
+          "crate": 34,
+          "floor": 40,
+          "ghost": 30
+        }
+      }
+    },
+    {
+      "level": 48,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 1
+        },
+        {
+          "family": "floor",
+          "count": 89
+        },
+        {
+          "family": "violet",
+          "count": 56
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 22,
+      "movesLeft": 11,
+      "actions": 11,
+      "resent": 6,
+      "confirmedAfterReconnect": 0,
+      "sha256": "b04295335604687df4b546002c2c1e058fec924a4ed61b2acaad24ef694cb67a",
+      "source": "Stages/L048.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_96b23a8c-29b1-42c3-a759-2f3f8d5711af/Screens/20261111T004943_360422000_BS_L048_PlayNoStarters_after.png",
+        "comparison": "authored board dimensions or cell count",
+        "difference": "",
+        "goals": {
+          "emerald": 1,
+          "floor": 89,
+          "violet": 56
+        }
+      }
+    },
+    {
+      "level": 49,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 34
+        },
+        {
+          "family": "egg",
+          "count": 37
+        },
+        {
+          "family": "floor",
+          "count": 87
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 31,
+      "movesLeft": 14,
+      "actions": 17,
+      "resent": 0,
+      "confirmedAfterReconnect": 0,
+      "sha256": "bc312d0da3eee342ce92c6c4e2b9a425f01d0aeec205856d125efa9a83879bb2",
+      "source": "Stages/L049.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_96b23a8c-29b1-42c3-a759-2f3f8d5711af/Screens/20261111T005945_951482700_BS_L049_PlayNoStarters_after.png",
+        "comparison": "authored goal totals, authored move allowance",
+        "difference": "authored playable opening corresponds to the reference after its Orb pair removed 51 crates",
+        "goals": {
+          "crate": 34,
+          "egg": 37,
+          "floor": 87
+        }
+      }
+    },
+    {
+      "level": 50,
+      "goals": [
+        {
+          "family": "coin",
+          "count": 12
+        },
+        {
+          "family": "egg",
+          "count": 55
+        },
+        {
+          "family": "floor",
+          "count": 79
+        },
+        {
+          "family": "rainlight",
+          "count": 4
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 24,
+      "movesLeft": 12,
+      "actions": 12,
+      "resent": 2,
+      "confirmedAfterReconnect": 0,
+      "sha256": "2012315f4dbe012bff4cc8deb4ff98f8bc91af13c2b13b2bc296fd26c02c27a3",
+      "source": "Stages/L050.json",
+      "reference": {
+        "link": "../../Evidence/MatchVillains237/ADBBlueStacks/Boot_c2d7c907-fdeb-416b-90e0-cb5693b19d2b/Screens/20261111T011809_698954900_BS_L050_OpeningSettled.png",
+        "comparison": "authored move allowance",
+        "difference": "approved 24-move opening starts without event powers",
+        "goals": {
+          "coin": 12,
+          "egg": 55,
+          "floor": 79,
+          "rainlight": 4
+        }
+      }
+    },
+    {
+      "level": 51,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 44
+        },
+        {
+          "family": "millcart",
+          "count": 1
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 23,
+      "movesLeft": 14,
+      "actions": 9,
+      "resent": 4,
+      "confirmedAfterReconnect": 0,
+      "sha256": "68154c5a5bf09548470ad807144b0f5ed75df02aec040fc5e448a3d533565826",
+      "source": "Stages/L051.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level51",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 52,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 74
+        },
+        {
+          "family": "millcart",
+          "count": 3
+        }
+      ],
+      "difficulty": "Gentle",
+      "moves": 40,
+      "movesLeft": 34,
+      "actions": 6,
+      "resent": 5,
+      "confirmedAfterReconnect": 0,
+      "sha256": "4a7eca98c3deb8a9be07e32a52c837c00103ee10fd2d43a359d5635e2d998871",
+      "source": "Stages/L052.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level52",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 53,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 21
+        },
+        {
+          "family": "egg",
+          "count": 48
+        },
+        {
+          "family": "millcart",
+          "count": 3
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 18,
+      "movesLeft": 4,
+      "actions": 14,
+      "resent": 4,
+      "confirmedAfterReconnect": 0,
+      "sha256": "c09b0910c12deeab2178630650b313a35a37f214f12e6078fb663d331aa29ea0",
+      "source": "Stages/L053.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level53",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 54,
+      "goals": [
+        {
+          "family": "millcart",
+          "count": 4
+        },
+        {
+          "family": "rainlight",
+          "count": 32
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 18,
+      "movesLeft": 12,
+      "actions": 6,
+      "resent": 5,
+      "confirmedAfterReconnect": 0,
+      "sha256": "284971dc3f400ac01bcf414e45e7901b9d6edf5d553db8e311194c22367472e8",
+      "source": "Stages/L054.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level54",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 55,
+      "goals": [
+        {
+          "family": "coin",
+          "count": 18
+        },
+        {
+          "family": "crate",
+          "count": 10
+        },
+        {
+          "family": "egg",
+          "count": 44
+        },
+        {
+          "family": "millcart",
+          "count": 2
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 21,
+      "movesLeft": 6,
+      "actions": 15,
+      "resent": 6,
+      "confirmedAfterReconnect": 0,
+      "sha256": "cde4c842ba46e09a4b5e7367a3f57d696ce6f6f6ef92f8d7cca158b5aed1196d",
+      "source": "Stages/L055.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level55",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 56,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 8
+        },
+        {
+          "family": "floor",
+          "count": 74
+        },
+        {
+          "family": "violet",
+          "count": 26
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 26,
+      "movesLeft": 5,
+      "actions": 21,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "e9b506fe5e24bb7ca5ca6f92848a3801a6fa882ee4d12a98f2a488a9b024a474",
+      "source": "Stages/L056.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level56",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 57,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 16
+        },
+        {
+          "family": "ghost",
+          "count": 12
+        },
+        {
+          "family": "rainlight",
+          "count": 12
+        }
+      ],
+      "difficulty": "Gentle",
+      "moves": 23,
+      "movesLeft": 15,
+      "actions": 8,
+      "resent": 1,
+      "confirmedAfterReconnect": 0,
+      "sha256": "525c8800390e87fef28eaecffaaa8d4dd03ff562bbe5b8ae19e2e22e92671b7c",
+      "source": "Stages/L057.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level57",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 58,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 32
+        },
+        {
+          "family": "emerald",
+          "count": 6
+        },
+        {
+          "family": "floor",
+          "count": 93
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 20,
+      "movesLeft": 4,
+      "actions": 16,
+      "resent": 6,
+      "confirmedAfterReconnect": 0,
+      "sha256": "769e378c860f55118afb3bf5fc206f38fd9443080bb643e4e39a14a00895df33",
+      "source": "Stages/L058.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level58",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 59,
+      "goals": [
+        {
+          "family": "ghost",
+          "count": 45
+        },
+        {
+          "family": "millcart",
+          "count": 4
+        },
+        {
+          "family": "violet",
+          "count": 57
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 22,
+      "movesLeft": 14,
+      "actions": 8,
+      "resent": 0,
+      "confirmedAfterReconnect": 0,
+      "sha256": "b27ca0ee60548e93d3111174e78efc6dcfcf2b036e39c2d7ff0e4659bdc261e2",
+      "source": "Stages/L059.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level59",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 60,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 32
+        },
+        {
+          "family": "emerald",
+          "count": 4
+        },
+        {
+          "family": "floor",
+          "count": 36
+        },
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "millcart",
+          "count": 2
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 23,
+      "movesLeft": 5,
+      "actions": 18,
+      "resent": 5,
+      "confirmedAfterReconnect": 0,
+      "sha256": "92782f1067cb9a416685289c5b1f77e8785534808e542f52bce752c12572f522",
+      "source": "Stages/L060.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level60",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 61,
+      "goals": [
+        {
+          "family": "pumpkin",
+          "count": 42
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 24,
+      "movesLeft": 15,
+      "actions": 9,
+      "resent": 2,
+      "confirmedAfterReconnect": 0,
+      "sha256": "879804e71e298820e8cf2256f680da21e82658db2fd744e976641062bb639b69",
+      "source": "Stages/L061.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level61",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 62,
+      "goals": [
+        {
+          "family": "pumpkin",
+          "count": 32
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 18,
+      "movesLeft": 8,
+      "actions": 10,
+      "resent": 5,
+      "confirmedAfterReconnect": 0,
+      "sha256": "761f584d769a12001bf539f069c3ea65cf54ff878534ba098aca8ab91ae69a94",
+      "source": "Stages/L062.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level62",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 63,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 30
+        },
+        {
+          "family": "floor",
+          "count": 27
+        },
+        {
+          "family": "pumpkin",
+          "count": 27
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 21,
+      "movesLeft": 3,
+      "actions": 18,
+      "resent": 11,
+      "confirmedAfterReconnect": 0,
+      "sha256": "3c3de5b684c8a5c8f495aa003286ca307948380b6f4792dd389df0023056504a",
+      "source": "Stages/L063.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level63",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 64,
+      "goals": [
+        {
+          "family": "millcart",
+          "count": 2
+        },
+        {
+          "family": "pumpkin",
+          "count": 32
+        },
+        {
+          "family": "violet",
+          "count": 40
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 18,
+      "movesLeft": 11,
+      "actions": 7,
+      "resent": 2,
+      "confirmedAfterReconnect": 0,
+      "sha256": "849273b5a4e887493bc49662e96d803fa094dba0c7b3108996f2353052e5353e",
+      "source": "Stages/L064.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level64",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 65,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 40
+        },
+        {
+          "family": "floor",
+          "count": 92
+        },
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "pumpkin",
+          "count": 27
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 23,
+      "movesLeft": 7,
+      "actions": 16,
+      "resent": 10,
+      "confirmedAfterReconnect": 0,
+      "sha256": "236d156a557f5899ac7eff6d345cdaaecf7bc466071ab142979d0873d1c45df1",
+      "source": "Stages/L065.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level65",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 66,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 3
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 20,
+      "movesLeft": 2,
+      "actions": 18,
+      "resent": 7,
+      "confirmedAfterReconnect": 0,
+      "sha256": "7dcfa3d4d984a76c7647c459d216a5d9352befb334f30f9189ec8e9a34f54331",
+      "source": "Stages/L066.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level66",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 67,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 28
+        },
+        {
+          "family": "floor",
+          "count": 28
+        },
+        {
+          "family": "millcart",
+          "count": 4
+        },
+        {
+          "family": "violet",
+          "count": 40
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 24,
+      "movesLeft": 10,
+      "actions": 14,
+      "resent": 9,
+      "confirmedAfterReconnect": 0,
+      "sha256": "15ed4fa0d29369d01be2ef8788638f803706dc225f626827beb14d4158d675d4",
+      "source": "Stages/L067.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level67",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 68,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 50
+        },
+        {
+          "family": "floor",
+          "count": 70
+        },
+        {
+          "family": "rainlight",
+          "count": 8
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 19,
+      "movesLeft": 6,
+      "actions": 13,
+      "resent": 5,
+      "confirmedAfterReconnect": 0,
+      "sha256": "fdd04d252c80b38cbba81fc2c543e656db299e70499e710bbaf56a18120fc667",
+      "source": "Stages/L068.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level68",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 69,
+      "goals": [
+        {
+          "family": "pumpkin",
+          "count": 52
+        },
+        {
+          "family": "violet",
+          "count": 78
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 29,
+      "movesLeft": 17,
+      "actions": 12,
+      "resent": 6,
+      "confirmedAfterReconnect": 0,
+      "sha256": "abc4da82ca977545ea6550aa605903c007d0cae13dea7b014f6edfeb7a68f142",
+      "source": "Stages/L069.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level69",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 70,
+      "goals": [
+        {
+          "family": "camera",
+          "count": 1
+        },
+        {
+          "family": "crate",
+          "count": 36
+        },
+        {
+          "family": "floor",
+          "count": 56
+        }
+      ],
+      "difficulty": "Gentle",
+      "moves": 35,
+      "movesLeft": 24,
+      "actions": 11,
+      "resent": 8,
+      "confirmedAfterReconnect": 0,
+      "sha256": "b6916801413ec8ef96f97e4f4fec623c51ee786a7def53157375e85bc539df8a",
+      "source": "Stages/L070.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level70",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 71,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 24
+        },
+        {
+          "family": "floor",
+          "count": 90
+        },
+        {
+          "family": "syrupbottle",
+          "count": 3
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 20,
+      "movesLeft": 15,
+      "actions": 5,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "29c2360f47c9436f04da11795dd1b832da2a775cbc6345f3a930164132855c11",
+      "source": "Stages/L071.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level71",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 72,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 44
+        },
+        {
+          "family": "floor",
+          "count": 73
+        },
+        {
+          "family": "syrupbottle",
+          "count": 4
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 23,
+      "movesLeft": 13,
+      "actions": 10,
+      "resent": 5,
+      "confirmedAfterReconnect": 0,
+      "sha256": "394c9750e842d4bb4ba34c20fc89276f9fd8ce1f81dfa331e2001bccdf2088cf",
+      "source": "Stages/L072.json",
+      "reference": {
+        "link": "../Chapter2Draft/Review051_072/Comparison.html#level72",
+        "comparison": "Owner-reviewed opening"
+      }
+    },
+    {
+      "level": 73,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 79
+        },
+        {
+          "family": "floor",
+          "count": 86
+        },
+        {
+          "family": "syrupbottle",
+          "count": 2
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 18,
+      "movesLeft": 12,
+      "actions": 6,
+      "resent": 1,
+      "confirmedAfterReconnect": 0,
+      "sha256": "757169435915b4c2207ab775af7584251b57b4f8afaef8fec99a522ef35ecd5f",
+      "source": "Stages/L073.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level73",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 74,
+      "goals": [
+        {
+          "family": "floor",
+          "count": 90
+        },
+        {
+          "family": "rainlight",
+          "count": 40
+        },
+        {
+          "family": "syrupbottle",
+          "count": 2
+        },
+        {
+          "family": "violet",
+          "count": 30
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 22,
+      "movesLeft": 6,
+      "actions": 16,
+      "resent": 16,
+      "confirmedAfterReconnect": 0,
+      "sha256": "fa67924310f689b61a2054191e36fd4e47a7a3afe1e3ad0b49c39c1e65f23e5e",
+      "source": "Stages/L074.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level74",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 75,
+      "goals": [
+        {
+          "family": "camera",
+          "count": 2
+        },
+        {
+          "family": "crate",
+          "count": 19
+        },
+        {
+          "family": "emerald",
+          "count": 6
+        },
+        {
+          "family": "floor",
+          "count": 95
+        },
+        {
+          "family": "syrupbottle",
+          "count": 2
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 23,
+      "movesLeft": 11,
+      "actions": 12,
+      "resent": 6,
+      "confirmedAfterReconnect": 0,
+      "sha256": "5e2dc24f926aacc615bc786404b681c1cbe5db0dbf52136d33b7b649366ef255",
+      "source": "Stages/L075.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level75",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 76,
+      "goals": [
+        {
+          "family": "ghost",
+          "count": 60
+        },
+        {
+          "family": "millcart",
+          "count": 2
+        },
+        {
+          "family": "pumpkin",
+          "count": 41
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 23,
+      "movesLeft": 11,
+      "actions": 12,
+      "resent": 6,
+      "confirmedAfterReconnect": 0,
+      "sha256": "fe171a4eac43e3e4596c64d09743eb80508a8cc487197bf44bc41aeddc74f11b",
+      "source": "Stages/L076.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level76",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 77,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 32
+        },
+        {
+          "family": "floor",
+          "count": 32
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 24,
+      "movesLeft": 5,
+      "actions": 19,
+      "resent": 2,
+      "confirmedAfterReconnect": 0,
+      "sha256": "f94c9c1747619800f26d59d699e5817989caf193acc10268c89a64d3897af47f",
+      "source": "Stages/L077.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level77",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 78,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 3
+        },
+        {
+          "family": "ghost",
+          "count": 36
+        },
+        {
+          "family": "millcart",
+          "count": 3
+        },
+        {
+          "family": "violet",
+          "count": 38
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 17,
+      "movesLeft": 11,
+      "actions": 6,
+      "resent": 2,
+      "confirmedAfterReconnect": 0,
+      "sha256": "7663f27bbd3741e7adfd9e68bc12d69ca56c4ef6870fcb97415ef34a64a137de",
+      "source": "Stages/L078.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level78",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 79,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 30
+        },
+        {
+          "family": "floor",
+          "count": 75
+        },
+        {
+          "family": "pumpkin",
+          "count": 28
+        },
+        {
+          "family": "syrupbottle",
+          "count": 1
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 32,
+      "movesLeft": 11,
+      "actions": 21,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "f335345ea631ac47e775181e871f203c3ede85ff148dae565dad8de386a6c8bf",
+      "source": "Stages/L079.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level79",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 80,
+      "goals": [
+        {
+          "family": "camera",
+          "count": 3
+        },
+        {
+          "family": "egg",
+          "count": 36
+        },
+        {
+          "family": "floor",
+          "count": 86
+        },
+        {
+          "family": "rainlight",
+          "count": 24
+        },
+        {
+          "family": "syrupbottle",
+          "count": 1
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 23,
+      "movesLeft": 3,
+      "actions": 20,
+      "resent": 9,
+      "confirmedAfterReconnect": 0,
+      "sha256": "a829847877103c271ec286392a12e40544c1556bb0040db44a2fd010b24df53f",
+      "source": "Stages/L080.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level80",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 81,
+      "goals": [
+        {
+          "family": "ironseal",
+          "count": 45
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 20,
+      "movesLeft": 11,
+      "actions": 9,
+      "resent": 4,
+      "confirmedAfterReconnect": 0,
+      "sha256": "6d0b90c2846e2429446280cf2c63e3a77d7239dde8d57af7629a7ef368fd3298",
+      "source": "Stages/L081.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level81",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 82,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 26
+        },
+        {
+          "family": "ironseal",
+          "count": 40
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 20,
+      "movesLeft": 6,
+      "actions": 14,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "0616e09768d82f21e7ef7934e1dfaf550df37be8b7c0273b9a0e7310c3976a00",
+      "source": "Stages/L082.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level82",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 83,
+      "goals": [
+        {
+          "family": "ironseal",
+          "count": 40
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 17,
+      "movesLeft": 3,
+      "actions": 14,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "53a88cc6974debd0eb0711f5f854cb2a7ac90dfaa4194a6e96ac47ad0db1a2a3",
+      "source": "Stages/L083.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level83",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 84,
+      "goals": [
+        {
+          "family": "ironseal",
+          "count": 36
+        },
+        {
+          "family": "pumpkin",
+          "count": 20
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 18,
+      "movesLeft": 11,
+      "actions": 7,
+      "resent": 1,
+      "confirmedAfterReconnect": 0,
+      "sha256": "fe1dd0e84f5ceeef2f3aeabbe4cbb1ef27567164b244ede375d45c5390048a56",
+      "source": "Stages/L084.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level84",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 85,
+      "goals": [
+        {
+          "family": "camera",
+          "count": 2
+        },
+        {
+          "family": "egg",
+          "count": 33
+        },
+        {
+          "family": "floor",
+          "count": 83
+        },
+        {
+          "family": "ironseal",
+          "count": 38
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 21,
+      "movesLeft": 13,
+      "actions": 8,
+      "resent": 4,
+      "confirmedAfterReconnect": 0,
+      "sha256": "bdece1f56137cf4e05385757649cb58bddb1b4cfbebc0e21944066b76a38527e",
+      "source": "Stages/L085.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level85",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 86,
+      "goals": [
+        {
+          "family": "pumpkin",
+          "count": 24
+        },
+        {
+          "family": "rainlight",
+          "count": 24
+        },
+        {
+          "family": "violet",
+          "count": 32
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 22,
+      "movesLeft": 8,
+      "actions": 14,
+      "resent": 5,
+      "confirmedAfterReconnect": 0,
+      "sha256": "6f70911ef88b7eaf3ac346bd38d2c277860f54bd5c7d61aa3a067a00d39ebb45",
+      "source": "Stages/L086.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level86",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 87,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 62
+        },
+        {
+          "family": "floor",
+          "count": 82
+        },
+        {
+          "family": "ghost",
+          "count": 40
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 25,
+      "movesLeft": 11,
+      "actions": 14,
+      "resent": 8,
+      "confirmedAfterReconnect": 0,
+      "sha256": "5c4896e072c23d9bbec0a0a15c4aaa2a2134c5309586836badb0d1ee547a7c90",
+      "source": "Stages/L087.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level87",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 88,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 56
+        },
+        {
+          "family": "emerald",
+          "count": 3
+        },
+        {
+          "family": "millcart",
+          "count": 1
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 17,
+      "movesLeft": 3,
+      "actions": 14,
+      "resent": 5,
+      "confirmedAfterReconnect": 0,
+      "sha256": "b6de6c25b12eb99e84bfda375d1b6a44bc91a09cab74cf6ffbc31daa72d31073",
+      "source": "Stages/L088.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level88",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 89,
+      "goals": [
+        {
+          "family": "floor",
+          "count": 30
+        },
+        {
+          "family": "ironseal",
+          "count": 30
+        },
+        {
+          "family": "violet",
+          "count": 53
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 17,
+      "movesLeft": 11,
+      "actions": 6,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "d8c98b641937d4de2f8ec0c96fae442f2987a15ef526eae8dfb492c6c458b5fe",
+      "source": "Stages/L089.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level89",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 90,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 4
+        },
+        {
+          "family": "floor",
+          "count": 36
+        },
+        {
+          "family": "ironseal",
+          "count": 21
+        },
+        {
+          "family": "laser",
+          "count": 3
+        },
+        {
+          "family": "millcart",
+          "count": 1
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 21,
+      "movesLeft": 11,
+      "actions": 10,
+      "resent": 6,
+      "confirmedAfterReconnect": 0,
+      "sha256": "a0d438781d0f878c6e8bb30d080f4a785c87583c2895c66044b077269d514534",
+      "source": "Stages/L090.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level90",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 91,
+      "goals": [
+        {
+          "family": "sword",
+          "count": 40
+        }
+      ],
+      "difficulty": "Gentle",
+      "moves": 20,
+      "movesLeft": 15,
+      "actions": 5,
+      "resent": 4,
+      "confirmedAfterReconnect": 0,
+      "sha256": "c5836a061f0997119d8fd966231e17841529e6db0bbe0df0649c87c18f1c9baa",
+      "source": "Stages/L091.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level91",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 92,
+      "goals": [
+        {
+          "family": "egg",
+          "count": 35
+        },
+        {
+          "family": "sword",
+          "count": 80
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 23,
+      "movesLeft": 7,
+      "actions": 16,
+      "resent": 4,
+      "confirmedAfterReconnect": 0,
+      "sha256": "a1fc7844bb2b7e3f6d68e34d8a3f751f79aa9a853b7f3e7d02f3975bc68b4530",
+      "source": "Stages/L092.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level92",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 93,
+      "goals": [
+        {
+          "family": "floor",
+          "count": 48
+        },
+        {
+          "family": "sword",
+          "count": 80
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 21,
+      "movesLeft": 5,
+      "actions": 16,
+      "resent": 5,
+      "confirmedAfterReconnect": 0,
+      "sha256": "ea3043201585ffca5429e0916a45f8469355bd95bac12f118f88a1c075bc3c09",
+      "source": "Stages/L093.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level93",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 94,
+      "goals": [
+        {
+          "family": "millcart",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 32
+        },
+        {
+          "family": "sword",
+          "count": 60
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 26,
+      "movesLeft": 12,
+      "actions": 14,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "83213d1c4013a87469033662b99da68e94b246f221b788026d3217b991924302",
+      "source": "Stages/L094.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level94",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 95,
+      "goals": [
+        {
+          "family": "coin",
+          "count": 25
+        },
+        {
+          "family": "crate",
+          "count": 12
+        },
+        {
+          "family": "floor",
+          "count": 78
+        },
+        {
+          "family": "sword",
+          "count": 50
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 25,
+      "movesLeft": 12,
+      "actions": 13,
+      "resent": 2,
+      "confirmedAfterReconnect": 0,
+      "sha256": "bb9213faa0ea9ddce2ff2f38a50fd8548d0664a2e69cb0468cb07a371b78bd22",
+      "source": "Stages/L095.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level95",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 96,
+      "goals": [
+        {
+          "family": "ghost",
+          "count": 50
+        },
+        {
+          "family": "ironseal",
+          "count": 25
+        },
+        {
+          "family": "pumpkin",
+          "count": 32
+        }
+      ],
+      "difficulty": "Hard",
+      "moves": 29,
+      "movesLeft": 7,
+      "actions": 22,
+      "resent": 2,
+      "confirmedAfterReconnect": 0,
+      "sha256": "fe02809f12450e811cb885959ed31f62ce8f9e8d35e3460ef97589c849226e5b",
+      "source": "Stages/L096.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level96",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 97,
+      "goals": [
+        {
+          "family": "emerald",
+          "count": 9
+        },
+        {
+          "family": "floor",
+          "count": 65
+        },
+        {
+          "family": "violet",
+          "count": 35
+        }
+      ],
+      "difficulty": "Moderate",
+      "moves": 23,
+      "movesLeft": 13,
+      "actions": 10,
+      "resent": 3,
+      "confirmedAfterReconnect": 0,
+      "sha256": "8e31170b8ac4f6e38df51ccf7934e023ecf411bf01c81c4c51daacaa6f5a5fcd",
+      "source": "Stages/L097.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level97",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 98,
+      "goals": [
+        {
+          "family": "crate",
+          "count": 15
+        },
+        {
+          "family": "egg",
+          "count": 101
+        },
+        {
+          "family": "ironseal",
+          "count": 12
+        },
+        {
+          "family": "millcart",
+          "count": 1
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 23,
+      "movesLeft": 3,
+      "actions": 20,
+      "resent": 5,
+      "confirmedAfterReconnect": 0,
+      "sha256": "33c8613a6a8d1c4cb6a319be635b9eed2aca73130ae269366c0885e567fd2a4e",
+      "source": "Stages/L098.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level98",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 99,
+      "goals": [
+        {
+          "family": "floor",
+          "count": 76
+        },
+        {
+          "family": "sword",
+          "count": 120
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 31,
+      "movesLeft": 11,
+      "actions": 20,
+      "resent": 6,
+      "confirmedAfterReconnect": 0,
+      "sha256": "1a514cac3804279334efb46cd2570f632f4741a3e0218f2281ae516c8be4851b",
+      "source": "Stages/L099.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level99",
+        "comparison": "Technical visual review"
+      }
+    },
+    {
+      "level": 100,
+      "goals": [
+        {
+          "family": "camera",
+          "count": 4
+        },
+        {
+          "family": "floor",
+          "count": 16
+        },
+        {
+          "family": "laser",
+          "count": 1
+        },
+        {
+          "family": "sword",
+          "count": 50
+        }
+      ],
+      "difficulty": "Very hard",
+      "moves": 24,
+      "movesLeft": 14,
+      "actions": 10,
+      "resent": 5,
+      "confirmedAfterReconnect": 0,
+      "sha256": "736d7ccd0952631f2c71a5e50a607d34156a02112caf79740dc3337e5ca7c9b6",
+      "source": "Stages/L100.json",
+      "reference": {
+        "link": "../Chapter2Draft/Comparison.html#level100",
+        "comparison": "Technical visual review"
+      }
+    }
+  ],
+  "androidWins": 100,
+  "completedGoals": true,
+  "totalActions": 1170,
+  "firstClearCoins": 5000,
+  "firstClearStars": 100
+}

@@ -1,0 +1,907 @@
+{
+  "status": "PASS",
+  "unity": "2022.3.62f3",
+  "graphics": "Direct3D11",
+  "levels": [
+    {
+      "level": 1,
+      "seed": 36001,
+      "config": "242b2dfc35256c33bff254681145a7d903e511e7ea314e6284b8777a7723f897",
+      "fingerprint": "c59fd7d17bcf0457",
+      "image": "NativeOpenings/L001.png",
+      "sha256": "e4ff047ff2cd1e43269b8d00a6ac395a5d8ace8f0139ae9b286467886b3f5f1f",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 2,
+      "seed": 36002,
+      "config": "96bd18cf2387a7f2696b25d4cf455b33fe8d56f011814350d41122ca2e00510d",
+      "fingerprint": "e5e8db33ba4242a3",
+      "image": "NativeOpenings/L002.png",
+      "sha256": "a8ebf8909da932a90e92396dc89a47af27441028c1d820801d92f668be7ba897",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 3,
+      "seed": 36003,
+      "config": "f3f674680586803a436064c8c73fd353c0ada9efee2c983aa2b5f93ecc7ef20a",
+      "fingerprint": "42a09330d8ea502b",
+      "image": "NativeOpenings/L003.png",
+      "sha256": "dd7cd51f636d2187cf893e5822d067dcc91932ef023342b9e94520e60bf1d5c0",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 4,
+      "seed": 759,
+      "config": "1416301023c349b6ff26049b8e24809da29a007e29d94696777597333cbf45a0",
+      "fingerprint": "b2f5d53bafae8711",
+      "image": "NativeOpenings/L004.png",
+      "sha256": "1be5861dd68c77835f7b109ae6305d7d12654e21a7570f6ccf6f7e6acb2ab184",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 5,
+      "seed": 4,
+      "config": "a55fb879590e89abbdd65720eed62059c810dbd0504d4768a81134b9224fc2f3",
+      "fingerprint": "3f794b4b432795ff",
+      "image": "NativeOpenings/L005.png",
+      "sha256": "5395a89f962955e62fa4b37c0bee859bc5cad2feecd5edd8ddad9caaf3a4741d",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 6,
+      "seed": 268,
+      "config": "d4550c32cf8842e78152f85960e7065b3a5847cef573ac9be3da89283d00ee55",
+      "fingerprint": "b28f7d52e92ff05a",
+      "image": "NativeOpenings/L006.png",
+      "sha256": "c90338b55121ed937ab844579135134f29f5156a0473983aa6c2a5b2498ffc43",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 7,
+      "seed": 802403,
+      "config": "ba40dc5238ae6fc61fd9e2ec179fa81b1754690089af1d2115859c5baf322856",
+      "fingerprint": "262ae5d3c6122861",
+      "image": "NativeOpenings/L007.png",
+      "sha256": "f8ec9d512294a8749024f46f2bac921576cfdf04abc059a00c696aa70314a56f",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 8,
+      "seed": 277008,
+      "config": "f7a58ad794ec1fecac448d2ab4ad4f06adb85ec77a197270d64c1c6956e63cec",
+      "fingerprint": "09b0462a116f8e7b",
+      "image": "NativeOpenings/L008.png",
+      "sha256": "9fcf4e8f85b68d1d2fadd74d26f3d4f23078b12408f5c311d8af0ac86a8f79f0",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 9,
+      "seed": 277009,
+      "config": "2227ac26911b99fe933185d70fea10c566452db4212cafbb89861352664b0233",
+      "fingerprint": "7a9ec669f4380b89",
+      "image": "NativeOpenings/L009.png",
+      "sha256": "cfc5aae3bc664577db6d87833270f5c192a973881fe69d936a8cef3857df85a0",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 10,
+      "seed": 280010,
+      "config": "1444b0e3a1631d35d4b0fd30ef15bb12487fa8bea5c85ca0ecda6f92e1b34ad3",
+      "fingerprint": "167848b2733e496e",
+      "image": "NativeOpenings/L010.png",
+      "sha256": "18e8d0dec5e312d16a4288be7eaffd5964b73c0312100bae10c9e869e8ad013f",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 11,
+      "seed": 281011,
+      "config": "e9641c512f4019a64e89de1ef28f070f0e355606bec83349676e2f5edfe69d1f",
+      "fingerprint": "a6ba0f2602cee7f3",
+      "image": "NativeOpenings/L011.png",
+      "sha256": "b2d1ee1edcd2e7ed3968acae40d4ca2f6c1ca2e61cdd0ae046408ca3ac17705b",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 12,
+      "seed": 282012,
+      "config": "5acbadbccf2fdcb95bab4d20741a8e685333ddb8ecccd765858723030937caa4",
+      "fingerprint": "9ba651fdd7c189ed",
+      "image": "NativeOpenings/L012.png",
+      "sha256": "8e3d63ebbee6ee7cb53ecf5582860e9b658dc21bd65d50b01c3616b2d3e7cef2",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 13,
+      "seed": 283013,
+      "config": "0a128385fb943847bd3432b984b19dec932188565e12a62f61a9ee4a4f7f388d",
+      "fingerprint": "ebc7a676fc79bfa1",
+      "image": "NativeOpenings/L013.png",
+      "sha256": "9cb3b3ae86a5feaafa8d1bb18ea36550f35c3e65532e4f739fd72df0b2792337",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 14,
+      "seed": 423951,
+      "config": "a3f2b14f5f8c2fa9b58fa679efd69f0a1962bff8fe1b831737e5a0b8fe0dbb33",
+      "fingerprint": "ae28bfe1324ea7c3",
+      "image": "NativeOpenings/L014.png",
+      "sha256": "21f0b308b22c39ee717a5e76a0c670086c7b7e3794a68426d7b2e11c1c213588",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 15,
+      "seed": 36015,
+      "config": "a8dcba9d0bbd000922da56b99fbad5234e3ebae69198573da318b4a8c38efb9b",
+      "fingerprint": "d6bb7a45ef4cd9f3",
+      "image": "NativeOpenings/L015.png",
+      "sha256": "ff5723f085d1e9cc94d107bfd28db670febf03e1c932e3cbf40aae7b3cee073a",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 16,
+      "seed": 36016,
+      "config": "6b6ef7d9c73a51492b1a5da35564879888dbfb7d18e7406629b0959f4cd08b53",
+      "fingerprint": "97bb81f67dc1dd72",
+      "image": "NativeOpenings/L016.png",
+      "sha256": "4af5919b42a69b0793eeb59921527f860b6c6b740b7dcb3e663362dee3c8ac97",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 17,
+      "seed": 36005,
+      "config": "c5083656ad0605068f52f59b8c49b37f3bee39e3826c2c9810129ec8708dbc57",
+      "fingerprint": "f4214b2653f6ef6f",
+      "image": "NativeOpenings/L017.png",
+      "sha256": "80ab1ab9fa5b78381cd56f657cd79cde5531f3671cd2c9ce231b8e31d1bb016e",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 18,
+      "seed": 36032,
+      "config": "725d74b6e654397b585ca2640ed076761c41d5a3d0a024a82913126a95e4bd6f",
+      "fingerprint": "10f0e78c733b89c5",
+      "image": "NativeOpenings/L018.png",
+      "sha256": "855c1df7e32aaaca5cd991a33b21598439a55a981e88e0ef8ee6830259aebea2",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 19,
+      "seed": 36020,
+      "config": "3fafbae38fa002241060e42def7429c2dcf8004423cf934f6698fbaf152f7896",
+      "fingerprint": "67e9dbc01f3fd565",
+      "image": "NativeOpenings/L019.png",
+      "sha256": "700996b757017e7fbeeaa18fa1a841aa79edc930bcfd46dda01ca7e2b13c76d9",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 20,
+      "seed": 36023,
+      "config": "c09c2327a28631d4b33f86c644bfd62713e68e453eedaeadd1c3df382484d80d",
+      "fingerprint": "5a6dd828d0f319a3",
+      "image": "NativeOpenings/L020.png",
+      "sha256": "913f061e4f591663d3e3651c92c7259f2983843e3473a549425769f542e68b53",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 21,
+      "seed": 58221,
+      "config": "6ad58308cb9d54268279f17d53107c62ebad6ccf2fb70cb0a78d4eeb94aee0db",
+      "fingerprint": "3c5f9939ccc11bc4",
+      "image": "NativeOpenings/L021.png",
+      "sha256": "ad679c7df40f2c74deda3d0a7a641e211dcc68a54c01316f7af6690a4588cae0",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 22,
+      "seed": 58259,
+      "config": "c6202baa57a0892a1f3a62f4f6a272a83e946a256a221c9ba1f1ab3cfa23c8a0",
+      "fingerprint": "83eafe5e7c9d6554",
+      "image": "NativeOpenings/L022.png",
+      "sha256": "f6f4bafd85c9f71a979d28358b11b3af18edd898135fd9d9e73016ec64d8caa8",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 23,
+      "seed": 58223,
+      "config": "9957ba6bc31078f5366da8d8d719b229b159ff3a5ec3e8f2726e7f1a2b941b46",
+      "fingerprint": "b0f5331cff6f3fa0",
+      "image": "NativeOpenings/L023.png",
+      "sha256": "eab09ee2b4c4fcc5371dcbbefac44365d03c84179c3947a2e29a1ee851ba9118",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 24,
+      "seed": 58224,
+      "config": "efdaddd5c9c253542d8a2dfc9599d684c38cd56235689b4e6c03c2e9a9c96eff",
+      "fingerprint": "7a975ebc3e0576a3",
+      "image": "NativeOpenings/L024.png",
+      "sha256": "e904d98f7c32cb1d5eabbc6d6fbaee55cb89f44c0d39af7e8a330641869b17e0",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 25,
+      "seed": 58358,
+      "config": "3eb00c0ecf692776159669da0020740a1eac3b792f91f4565a683d644a16d920",
+      "fingerprint": "29bf5fdf6db63ee9",
+      "image": "NativeOpenings/L025.png",
+      "sha256": "de50fc61065b3ad93578a07cd972e20c94dd7045fcf4666cd831b833996d595c",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 26,
+      "seed": 58229,
+      "config": "1c401867eb65f952bafbfe38064b57ea957511e2de472e9628e9059f9f34a15d",
+      "fingerprint": "f0dd09df0f69caca",
+      "image": "NativeOpenings/L026.png",
+      "sha256": "3151a452f530e7fde54bbf8654640e78ccffe6a5963edec04cc32cb89035ea7d",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 27,
+      "seed": 58315,
+      "config": "87f231e1a3855986765dbc84313e04188392216f7d5ca7ddfef993f1b30cfddb",
+      "fingerprint": "6eafa041a27015c8",
+      "image": "NativeOpenings/L027.png",
+      "sha256": "89d6e081b5d5db77e37ae651b846e7c4a6183b7ac1a3ab8129f804d87b0e2920",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 28,
+      "seed": 58228,
+      "config": "7496988dff7f57321089e3720782faf0c707709b7a4774e013e66535b80fa58a",
+      "fingerprint": "0e3ee22a0ab06b3b",
+      "image": "NativeOpenings/L028.png",
+      "sha256": "49baa86f4f09effe97d626a0992ef358629a612829b52c3955399b51da60098b",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 29,
+      "seed": 58229,
+      "config": "80c55aeab1aad2893bfdb74dd0ac6c3305c2cb863d080ce0e356837fe1c72c2c",
+      "fingerprint": "864f8a0ad59aac93",
+      "image": "NativeOpenings/L029.png",
+      "sha256": "575fd7ec63a19b97c742398d0cabb083d3f638d69d7cc9949d010938b0f9673d",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 30,
+      "seed": 58230,
+      "config": "a64489b62841004242819fcf755ccd0ee1d4c40d3066dd1bc448ab3b9ff170b5",
+      "fingerprint": "41075e321454113a",
+      "image": "NativeOpenings/L030.png",
+      "sha256": "5f744e626e6f7b61b544bd6a251b85b4549d041ba997dddadb9f7cc8c924d398",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 31,
+      "seed": 58331,
+      "config": "c73aaa56cb631fd7ff135095ef6738e8f01b09506754ec9558df4e91c552d241",
+      "fingerprint": "e2d7bc66bc1c4558",
+      "image": "NativeOpenings/L031.png",
+      "sha256": "97d9534c16ba0eaa0ae9d6df2bff7f05a1d6f6aa4f6d6e2907651022c90bf472",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 32,
+      "seed": 58332,
+      "config": "03d5701c1a4d950a327210e3783e346a763202bcb94f659e179c611854b7c660",
+      "fingerprint": "f961916c7359658e",
+      "image": "NativeOpenings/L032.png",
+      "sha256": "6eb6f8468a4db531ed0af80b750c6ff9d0529060eebcc0c18b3147096532b808",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 33,
+      "seed": 58333,
+      "config": "a34864c5fbe11f8859a19f0968f233b22e2e402c7aa42a8706e7fbb8edf35c9e",
+      "fingerprint": "386bdc9088f640a1",
+      "image": "NativeOpenings/L033.png",
+      "sha256": "6034cfd74e83c396dc3adcfe86179520ea5155873fc07d1f14c0b38a0772335a",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 34,
+      "seed": 58334,
+      "config": "f5e2bb73e5c459b98c285568b106886a119fb789d277dddeb17696f1f23b70ec",
+      "fingerprint": "21d5c99b7960d0e5",
+      "image": "NativeOpenings/L034.png",
+      "sha256": "dfb3f9f917c4788b6ea8aedbce896307d05ac74fa018bd1e867c9fca5e696d40",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 35,
+      "seed": 35035,
+      "config": "219c6dc95ccd32c7c66dc0d614b66c001263192610a3748f762e8956d85cc91e",
+      "fingerprint": "98ce4e3ca367bda3",
+      "image": "NativeOpenings/L035.png",
+      "sha256": "bde10efc282b407e7a301f83c60480bc3049ec678cba2765cfe5f94b2a4340b4",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 36,
+      "seed": 35036,
+      "config": "6d306b628575668b1bf7f04e22ee00f5b2775fd5cdbc1caa2ff4e77c80ff8ee4",
+      "fingerprint": "ada6594bd6c28950",
+      "image": "NativeOpenings/L036.png",
+      "sha256": "d9430f450c16a4caec47ada83b12554a132fe917e33e7a11e2a22d85c0b6192c",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 37,
+      "seed": 35037,
+      "config": "1adfd389b55c758dab2c93f551eabfb4b6069c1d998e4b188e7410992c0c2893",
+      "fingerprint": "c41fa4c517574f2e",
+      "image": "NativeOpenings/L037.png",
+      "sha256": "6d03b9380801ba78d0d166fda1e0423a8fdc33fb8f17838266db221ec30d8161",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 38,
+      "seed": 35038,
+      "config": "9c88e29ad5abce1eb4113aa2aa3bed603d8fac406173151f829432eafc5f44f8",
+      "fingerprint": "cb8a0a1823b379db",
+      "image": "NativeOpenings/L038.png",
+      "sha256": "df26d8409c5f65be29a03f8843b656722da0a719db7bb5c202da9d3e18448683",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 39,
+      "seed": 35039,
+      "config": "e389c741d0760dc13db53dde1a5e05b5e6db23b448f7aca9b820c5d6c258fbec",
+      "fingerprint": "d3ef23b064104e6b",
+      "image": "NativeOpenings/L039.png",
+      "sha256": "12d9b96fc1e112b733c38151966bd1c87a27cd7fe58e438a17fc5741d6922a9f",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 40,
+      "seed": 355040,
+      "config": "15cbf25638b53698dc0fddc2634d315190b58a18f3d72c49b73c79ce41ac9eb4",
+      "fingerprint": "cb9903741953e5db",
+      "image": "NativeOpenings/L040.png",
+      "sha256": "2886a0c02e313339da461ae3aed64ef9bac9a5195acad76a869f3243b14be10e",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 41,
+      "seed": 356041,
+      "config": "da3000b43ccbae6a819d66b463f3e62f4e16fb7a58a7125eb86ccbf08862b579",
+      "fingerprint": "72c5b765df20329c",
+      "image": "NativeOpenings/L041.png",
+      "sha256": "70825ddbee2c9d5355ceebbd8a7d8429cdd134ec5442adf68ae755080d187f36",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 42,
+      "seed": 358042,
+      "config": "50cafc98083706bde46ceab518927e13ef18d9426fb79d6838b46c81308f34ee",
+      "fingerprint": "1bafce93cc495e5f",
+      "image": "NativeOpenings/L042.png",
+      "sha256": "cff17e0ab344a65da1225261a2feae2119060b412b788b66377d738606a62626",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 43,
+      "seed": 359043,
+      "config": "4e3e402bdecdec05991945a179b4e1b482557c69a601bff797c2af77041cfd52",
+      "fingerprint": "bf41a1c68bf16142",
+      "image": "NativeOpenings/L043.png",
+      "sha256": "6f295cdd4d5347cdfc392bd5a6e29b6e81b8ff8b7ca232895a2377b1f4fa06a6",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 44,
+      "seed": 360044,
+      "config": "33558ce8e426b0b20f2bd455903abe205b26bf700642b1ceed397cb0005012e8",
+      "fingerprint": "68b476992d9d24ec",
+      "image": "NativeOpenings/L044.png",
+      "sha256": "7a12c2ff176f16c04496f0c7884b9b7b7ba8722bd04919ad3b39fd40f96c7a4b",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 45,
+      "seed": 361045,
+      "config": "52fb072774827cf613fc67fd5267f9cef9313e84154aa0a57adca431eee3a5d9",
+      "fingerprint": "87afc1404d660dc2",
+      "image": "NativeOpenings/L045.png",
+      "sha256": "d5ca15239dd689fc8734bebfd54511dbc15198dba61f72e5cf66b4bd6ed4905c",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 46,
+      "seed": 362046,
+      "config": "54c3b093dc9c59838fb9b87fbacbf07b949dd01cb7606303c0c0040e7de378b2",
+      "fingerprint": "352b05e2c9b812ee",
+      "image": "NativeOpenings/L046.png",
+      "sha256": "39c1e7c575edcbfdad2f6d5d619ae1017ce09387d68cd0e2acd34ecbf2ec9386",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 47,
+      "seed": 363047,
+      "config": "271d222f646d3c09ad44a24f71ef39b062153d3dcdf707012f07c45ad66f6121",
+      "fingerprint": "4b2c3d846521934f",
+      "image": "NativeOpenings/L047.png",
+      "sha256": "698c73f9c48d12c3e9952a44dfde14aa9aba55ad1ec89ef5b156d608b67b4e0f",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 48,
+      "seed": 364048,
+      "config": "b04295335604687df4b546002c2c1e058fec924a4ed61b2acaad24ef694cb67a",
+      "fingerprint": "93c97f997aeac8fa",
+      "image": "NativeOpenings/L048.png",
+      "sha256": "d59c8ede68dde98fe687aec4c2b88faa12a2a8c983accdafee13059628583cdf",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 49,
+      "seed": 365049,
+      "config": "bc312d0da3eee342ce92c6c4e2b9a425f01d0aeec205856d125efa9a83879bb2",
+      "fingerprint": "d81cfc3d918eaad4",
+      "image": "NativeOpenings/L049.png",
+      "sha256": "dee5bbb9fba68cefe8b45df4c752bee0f638d93644b890b5055311dfec5e2d18",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 50,
+      "seed": 467050,
+      "config": "2012315f4dbe012bff4cc8deb4ff98f8bc91af13c2b13b2bc296fd26c02c27a3",
+      "fingerprint": "2b8fd46dc1045540",
+      "image": "NativeOpenings/L050.png",
+      "sha256": "0cbc11e90096060417840a2d90982470d4a49321d628fed76572d24a6d85424c",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 51,
+      "seed": 51023,
+      "config": "68154c5a5bf09548470ad807144b0f5ed75df02aec040fc5e448a3d533565826",
+      "fingerprint": "451df87462b4bff7",
+      "image": "NativeOpenings/L051.png",
+      "sha256": "f18fee6abc330f1c817e7a50e206494510ae30fbebaee0a9f4b6c61fbdc6c5db",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 52,
+      "seed": 52017,
+      "config": "4a7eca98c3deb8a9be07e32a52c837c00103ee10fd2d43a359d5635e2d998871",
+      "fingerprint": "5429235ed2025244",
+      "image": "NativeOpenings/L052.png",
+      "sha256": "1b57aa6bf89255bde326e7d6a44db1445f6698e120ef2b8369d1af8cb416a19a",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 53,
+      "seed": 53027,
+      "config": "c09b0910c12deeab2178630650b313a35a37f214f12e6078fb663d331aa29ea0",
+      "fingerprint": "6ee1972cfa1c0c2a",
+      "image": "NativeOpenings/L053.png",
+      "sha256": "005085028955da5c7147942122feecf555e4716b9c62b7716fbebfe57232c5aa",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 54,
+      "seed": 67238,
+      "config": "284971dc3f400ac01bcf414e45e7901b9d6edf5d553db8e311194c22367472e8",
+      "fingerprint": "12c9ebf026a7f653",
+      "image": "NativeOpenings/L054.png",
+      "sha256": "b7c98727f27ac9a65d5f9b82c74bed0e1fc07752d821ae47b25a86b93e700f9e",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 55,
+      "seed": 67335,
+      "config": "cde4c842ba46e09a4b5e7367a3f57d696ce6f6f6ef92f8d7cca158b5aed1196d",
+      "fingerprint": "8a739522c295e37e",
+      "image": "NativeOpenings/L055.png",
+      "sha256": "cc25e110a6cd88c47f676a64c3ac93a8fc73f84de98503216e8e3d8880cd0e2f",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 56,
+      "seed": 67432,
+      "config": "e9b506fe5e24bb7ca5ca6f92848a3801a6fa882ee4d12a98f2a488a9b024a474",
+      "fingerprint": "1a9841cb389abf00",
+      "image": "NativeOpenings/L056.png",
+      "sha256": "d5e2e4390226cde4d4414f1e2132dbde4ce37bcb27e44be9a6d86630485fff5f",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 57,
+      "seed": 213571,
+      "config": "525c8800390e87fef28eaecffaaa8d4dd03ff562bbe5b8ae19e2e22e92671b7c",
+      "fingerprint": "f28d5a6780e6e697",
+      "image": "NativeOpenings/L057.png",
+      "sha256": "1016d486c7e7514759bf39e65fc7ee39f6ec829c72687cd283c2576736b98808",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 58,
+      "seed": 67626,
+      "config": "769e378c860f55118afb3bf5fc206f38fd9443080bb643e4e39a14a00895df33",
+      "fingerprint": "3aceffef6f3aa988",
+      "image": "NativeOpenings/L058.png",
+      "sha256": "ba159eb593ea6a82ad746f2044bbd23adefd4b37a35a0cd6538ac7f68e10adf4",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 59,
+      "seed": 67723,
+      "config": "b27ca0ee60548e93d3111174e78efc6dcfcf2b036e39c2d7ff0e4659bdc261e2",
+      "fingerprint": "c04279f9901987d9",
+      "image": "NativeOpenings/L059.png",
+      "sha256": "fea0032a583a4b79416208340dbc27711fb875aff16542f161936f69c73900f3",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 60,
+      "seed": 67820,
+      "config": "92782f1067cb9a416685289c5b1f77e8785534808e542f52bce752c12572f522",
+      "fingerprint": "3be077d76079e720",
+      "image": "NativeOpenings/L060.png",
+      "sha256": "d48a40d87a62fe0ec654589de67986d29e63b1bf4e4de8a894f0d83b8e43ccb5",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 61,
+      "seed": 67917,
+      "config": "879804e71e298820e8cf2256f680da21e82658db2fd744e976641062bb639b69",
+      "fingerprint": "c937e7113c0ac120",
+      "image": "NativeOpenings/L061.png",
+      "sha256": "9653f1c8e4f15592ea02cbbb72922bcdf4f4b9cfe810887465fd4ed8e48dc51d",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 62,
+      "seed": 68014,
+      "config": "761f584d769a12001bf539f069c3ea65cf54ff878534ba098aca8ab91ae69a94",
+      "fingerprint": "642f00466eae28c7",
+      "image": "NativeOpenings/L062.png",
+      "sha256": "4dbbcbabe17802d3538d374b74d2fa45badf17fd5bf88823fc8cf90260e36779",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 63,
+      "seed": 68111,
+      "config": "3c3de5b684c8a5c8f495aa003286ca307948380b6f4792dd389df0023056504a",
+      "fingerprint": "81f37b81d59ad185",
+      "image": "NativeOpenings/L063.png",
+      "sha256": "b385967dcc0b878a481139e819022e0fa20219331fb7bc752c1a6371443b699e",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 64,
+      "seed": 68208,
+      "config": "849273b5a4e887493bc49662e96d803fa094dba0c7b3108996f2353052e5353e",
+      "fingerprint": "e50ab218528bf306",
+      "image": "NativeOpenings/L064.png",
+      "sha256": "02e77b69903a529edef11ea17e078bdeb7659fef96b2541e29c41ba4d9d4cb79",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 65,
+      "seed": 68305,
+      "config": "236d156a557f5899ac7eff6d345cdaaecf7bc466071ab142979d0873d1c45df1",
+      "fingerprint": "d283b034c9334612",
+      "image": "NativeOpenings/L065.png",
+      "sha256": "4ca9214f89f2575cb627d1747599824930d229c7532d203b9ddab21ffe4380cd",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 66,
+      "seed": 68402,
+      "config": "7dcfa3d4d984a76c7647c459d216a5d9352befb334f30f9189ec8e9a34f54331",
+      "fingerprint": "0ec072743489ecd3",
+      "image": "NativeOpenings/L066.png",
+      "sha256": "73b5877ef38e95015659894ab019638e812c68b0548e81851a88e3ac4053a1fa",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 67,
+      "seed": 68499,
+      "config": "15ed4fa0d29369d01be2ef8788638f803706dc225f626827beb14d4158d675d4",
+      "fingerprint": "47fc0d080be5a122",
+      "image": "NativeOpenings/L067.png",
+      "sha256": "cba8817b5f4d5df9ea301ff218bab5eea8099a725b6224a65b100d342abd7b36",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 68,
+      "seed": 76789,
+      "config": "fdd04d252c80b38cbba81fc2c543e656db299e70499e710bbaf56a18120fc667",
+      "fingerprint": "2d10af2c6b5ac907",
+      "image": "NativeOpenings/L068.png",
+      "sha256": "971c84ad09f535e0e1604bc4dc4413c387491e11494c6ea21584f13efac47c62",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 69,
+      "seed": 77918,
+      "config": "abc4da82ca977545ea6550aa605903c007d0cae13dea7b014f6edfeb7a68f142",
+      "fingerprint": "a12c5e7fb4efdc40",
+      "image": "NativeOpenings/L069.png",
+      "sha256": "385f4cc5e0ca10d697e458ee1e81be176a717b63a24f10fb979ce75a10222f10",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 70,
+      "seed": 79047,
+      "config": "b6916801413ec8ef96f97e4f4fec623c51ee786a7def53157375e85bc539df8a",
+      "fingerprint": "2a0b4978b8d80913",
+      "image": "NativeOpenings/L070.png",
+      "sha256": "a09a66924ff6b91c4e73a3bb9e8fd12db4c09f3a418d17b0c473b84fa0bb5f0d",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 71,
+      "seed": 80176,
+      "config": "29c2360f47c9436f04da11795dd1b832da2a775cbc6345f3a930164132855c11",
+      "fingerprint": "0ac6ee329efb8612",
+      "image": "NativeOpenings/L071.png",
+      "sha256": "fdb3f14ad251f9039cfc83ffd022ece64daae867ce1853a2881d7c5667839ef3",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 72,
+      "seed": 81305,
+      "config": "394c9750e842d4bb4ba34c20fc89276f9fd8ce1f81dfa331e2001bccdf2088cf",
+      "fingerprint": "f0e2812390e0687d",
+      "image": "NativeOpenings/L072.png",
+      "sha256": "f68b7445cf9746214aef62ce8630faca2285b230e00ad7833351ad115e6f00d6",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 73,
+      "seed": 82434,
+      "config": "757169435915b4c2207ab775af7584251b57b4f8afaef8fec99a522ef35ecd5f",
+      "fingerprint": "7f810620d17a5155",
+      "image": "NativeOpenings/L073.png",
+      "sha256": "82a8cb0bbd3aa7e15c6e1d9bd13f4524a8a12afc3be05189d47527dfa3b0d200",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 74,
+      "seed": 83563,
+      "config": "fa67924310f689b61a2054191e36fd4e47a7a3afe1e3ad0b49c39c1e65f23e5e",
+      "fingerprint": "ea84920bb47f5352",
+      "image": "NativeOpenings/L074.png",
+      "sha256": "bde13b8b97d39e1da7c7bb28ad25f6a6b6917950aed27b1adf3dd4d0b0fd6c7d",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 75,
+      "seed": 84692,
+      "config": "5e2dc24f926aacc615bc786404b681c1cbe5db0dbf52136d33b7b649366ef255",
+      "fingerprint": "3395d116a787174f",
+      "image": "NativeOpenings/L075.png",
+      "sha256": "1a743e2684b4f58a2c06a9d1114cffb94555428071f783e3074a766eeb9cc40b",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 76,
+      "seed": 85821,
+      "config": "fe171a4eac43e3e4596c64d09743eb80508a8cc487197bf44bc41aeddc74f11b",
+      "fingerprint": "5d8e1cdabc9d3f1e",
+      "image": "NativeOpenings/L076.png",
+      "sha256": "f0d947911ef7487d6e7649f2225987f65fc560c718fce48eb81c248f77b8a1be",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 77,
+      "seed": 86950,
+      "config": "f94c9c1747619800f26d59d699e5817989caf193acc10268c89a64d3897af47f",
+      "fingerprint": "b8c7a243663855de",
+      "image": "NativeOpenings/L077.png",
+      "sha256": "2d7d51a020fffe0f2ce08158e9ad7b528bc170bc86ee931c18083e615e4bb483",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 78,
+      "seed": 88079,
+      "config": "7663f27bbd3741e7adfd9e68bc12d69ca56c4ef6870fcb97415ef34a64a137de",
+      "fingerprint": "a9300a5411a8ef37",
+      "image": "NativeOpenings/L078.png",
+      "sha256": "17cb4df467b240d885e54f293fde6daf0c5a08dcac9b98adbe1c1c29736e6bf7",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 79,
+      "seed": 89208,
+      "config": "f335345ea631ac47e775181e871f203c3ede85ff148dae565dad8de386a6c8bf",
+      "fingerprint": "22109a220db77416",
+      "image": "NativeOpenings/L079.png",
+      "sha256": "e8b0cab8064a335717062ea27e640016b20269291ff3d0c68f5fabac6cef48c9",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 80,
+      "seed": 90337,
+      "config": "a829847877103c271ec286392a12e40544c1556bb0040db44a2fd010b24df53f",
+      "fingerprint": "bbcbb4aa464e43e3",
+      "image": "NativeOpenings/L080.png",
+      "sha256": "9128d1c4ec2f908cde0c5186d2a485ebfb1051235278b16d1e8f4d2cd402b95b",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 81,
+      "seed": 91466,
+      "config": "6d0b90c2846e2429446280cf2c63e3a77d7239dde8d57af7629a7ef368fd3298",
+      "fingerprint": "13445b3bfe3b24bc",
+      "image": "NativeOpenings/L081.png",
+      "sha256": "8639e08ed2e94ca2656dce15f7eafd5bd7864dc3d53fcd8e42a0079a1b08a887",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 82,
+      "seed": 92595,
+      "config": "0616e09768d82f21e7ef7934e1dfaf550df37be8b7c0273b9a0e7310c3976a00",
+      "fingerprint": "36c17d386acf4efe",
+      "image": "NativeOpenings/L082.png",
+      "sha256": "c9d0925a71eabd080897241583f0baab3ddefa7077aabb94227e31f211e57fe1",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 83,
+      "seed": 93724,
+      "config": "53a88cc6974debd0eb0711f5f854cb2a7ac90dfaa4194a6e96ac47ad0db1a2a3",
+      "fingerprint": "55ef7ff052a71a24",
+      "image": "NativeOpenings/L083.png",
+      "sha256": "a8e0ee2badbe54072472209c1dc9b7dd45c9751f861cf3d472c7583378492611",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 84,
+      "seed": 84257,
+      "config": "fe1dd0e84f5ceeef2f3aeabbe4cbb1ef27567164b244ede375d45c5390048a56",
+      "fingerprint": "a8048f11ff510a2c",
+      "image": "NativeOpenings/L084.png",
+      "sha256": "df15b66393d28b8e0ac56a44fe54348cef32147f2e9561bfb46f634ea11a9575",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 85,
+      "seed": 85257,
+      "config": "bdece1f56137cf4e05385757649cb58bddb1b4cfbebc0e21944066b76a38527e",
+      "fingerprint": "3e1321ce0ee98b5c",
+      "image": "NativeOpenings/L085.png",
+      "sha256": "07fd7be7835a6687db288f97c2feae8607287edd7c8baa08aa8415bc0e85f032",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 86,
+      "seed": 86257,
+      "config": "6f70911ef88b7eaf3ac346bd38d2c277860f54bd5c7d61aa3a067a00d39ebb45",
+      "fingerprint": "bc791c3a107fecc5",
+      "image": "NativeOpenings/L086.png",
+      "sha256": "07e9ef5c3c2f10bb81ae20dd49c957686ec0b216ce95c25af80f73af609c0339",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 87,
+      "seed": 87257,
+      "config": "5c4896e072c23d9bbec0a0a15c4aaa2a2134c5309586836badb0d1ee547a7c90",
+      "fingerprint": "0459ef2320abb2a7",
+      "image": "NativeOpenings/L087.png",
+      "sha256": "afe06706c3aabc2011ad33895fc49579d72fc4939af08e026c39c2374411673b",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 88,
+      "seed": 88257,
+      "config": "b6de6c25b12eb99e84bfda375d1b6a44bc91a09cab74cf6ffbc31daa72d31073",
+      "fingerprint": "d6b1ec406ef7194f",
+      "image": "NativeOpenings/L088.png",
+      "sha256": "73bd8f27c629e978254f6f40eaad2175fe9a73b5ca1fed1d073a61067d28858e",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 89,
+      "seed": 89257,
+      "config": "d8c98b641937d4de2f8ec0c96fae442f2987a15ef526eae8dfb492c6c458b5fe",
+      "fingerprint": "87d24a577003804a",
+      "image": "NativeOpenings/L089.png",
+      "sha256": "1011849ba64c84169df0bd6a104bd5c9c597d9a41c1ee5b27c1a503acb3fcc74",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 90,
+      "seed": 90257,
+      "config": "a0d438781d0f878c6e8bb30d080f4a785c87583c2895c66044b077269d514534",
+      "fingerprint": "0ac48da049a90c81",
+      "image": "NativeOpenings/L090.png",
+      "sha256": "47a08817f41a6e0c18949966be63e2effb7c907f8bb6d06c8554a0ec8e9878f8",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 91,
+      "seed": 91257,
+      "config": "c5836a061f0997119d8fd966231e17841529e6db0bbe0df0649c87c18f1c9baa",
+      "fingerprint": "feef62c44fdcdd42",
+      "image": "NativeOpenings/L091.png",
+      "sha256": "ead2f9806b1d2ae3c9143be39b383c027ca862acdff0fe653f738d1fa326f7b3",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 92,
+      "seed": 92257,
+      "config": "a1fc7844bb2b7e3f6d68e34d8a3f751f79aa9a853b7f3e7d02f3975bc68b4530",
+      "fingerprint": "6c997d57505e685d",
+      "image": "NativeOpenings/L092.png",
+      "sha256": "c6e5d57983745b206b25dc00179fbd6a3fae9d6320b66ca7bc3737b4f9b42c83",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 93,
+      "seed": 93257,
+      "config": "ea3043201585ffca5429e0916a45f8469355bd95bac12f118f88a1c075bc3c09",
+      "fingerprint": "5b3833734801c4a4",
+      "image": "NativeOpenings/L093.png",
+      "sha256": "52d2e30d774b031d93b444f72600ed6983d59276d51e70f1e645f5aabc34b09f",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 94,
+      "seed": 94257,
+      "config": "83213d1c4013a87469033662b99da68e94b246f221b788026d3217b991924302",
+      "fingerprint": "480daceb9c4e92e5",
+      "image": "NativeOpenings/L094.png",
+      "sha256": "fad59856a663e901da8763417b6d15d18900c6395d35aeee2a152e77b2d36872",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 95,
+      "seed": 95257,
+      "config": "bb9213faa0ea9ddce2ff2f38a50fd8548d0664a2e69cb0468cb07a371b78bd22",
+      "fingerprint": "da8a9df469108c18",
+      "image": "NativeOpenings/L095.png",
+      "sha256": "a18469f1957ed359c6cc2002010cbbeaa448b5b55539250089333362ae76e84b",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 96,
+      "seed": 96257,
+      "config": "fe02809f12450e811cb885959ed31f62ce8f9e8d35e3460ef97589c849226e5b",
+      "fingerprint": "a61249a7c30cc60d",
+      "image": "NativeOpenings/L096.png",
+      "sha256": "cfef690bff9f3870420a8220e4b57efe9512be2721383a3d17fecccd032aebb5",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 97,
+      "seed": 97257,
+      "config": "8e31170b8ac4f6e38df51ccf7934e023ecf411bf01c81c4c51daacaa6f5a5fcd",
+      "fingerprint": "bde9fb6d892d9c74",
+      "image": "NativeOpenings/L097.png",
+      "sha256": "f8cc412322b0cb88ae3500edf2398a6231c70063f2f3264bfd7ed37a50e82ac9",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 98,
+      "seed": 98257,
+      "config": "33c8613a6a8d1c4cb6a319be635b9eed2aca73130ae269366c0885e567fd2a4e",
+      "fingerprint": "142b51b8e7358a38",
+      "image": "NativeOpenings/L098.png",
+      "sha256": "0e493ef3cbd00b808f433a8a93504ab77bf64af2f20537ab101dde0d29f0182c",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 99,
+      "seed": 99257,
+      "config": "1a514cac3804279334efb46cd2570f632f4741a3e0218f2281ae516c8be4851b",
+      "fingerprint": "fdd0642a20b374f7",
+      "image": "NativeOpenings/L099.png",
+      "sha256": "1d2a4f7b85f6048f6c469d4175649c8e6bc4ba8669722b0d0d4ac824e9ce498c",
+      "saturatedMagentaPixels": 0
+    },
+    {
+      "level": 100,
+      "seed": 100257,
+      "config": "736d7ccd0952631f2c71a5e50a607d34156a02112caf79740dc3337e5ca7c9b6",
+      "fingerprint": "78127229af37c26e",
+      "image": "NativeOpenings/L100.png",
+      "sha256": "8930c194bb85dd886a3f61f2951351575e8f066c1be7835ce6f2f853c99591c8",
+      "saturatedMagentaPixels": 0
+    }
+  ]
+}

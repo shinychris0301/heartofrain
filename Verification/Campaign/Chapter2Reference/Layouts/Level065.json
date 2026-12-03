@@ -1,0 +1,93 @@
+{
+  "level": 65,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "EEEEEEEE#",
+    "EEEEEEEE#",
+    "EEyb?gEE#",
+    "EEbrbyEED",
+    "EEbb?yEED",
+    "EEyybgEED",
+    "EEbyryEED",
+    "EEgrryEE#",
+    "PPPPPPPPP",
+    "PPPPPPPPP",
+    "PPPPPPPPP"
+  ],
+  "legend": {
+    "#": "outside board",
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "?": "regular tile obscured or replaced by external starter/event power",
+    "E": "Gothic Egg",
+    "P": "pumpkin",
+    "D": "two-cell side device/Guardian Seal"
+  },
+  "moves": 23,
+  "goals": {
+    "pumpkins": 27,
+    "eggs": 40,
+    "sideDevices": 2,
+    "darkFloor": 92
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_1cc7bb23-5758-41c0-b149-a35a962a212a/Screens/20261118T023413_035841500_BS_L065_OpeningSettled.png",
+      "sha256": "d7c5b6f607400906f5a3fd0f6cd4b7615dd0a7772d77ef4b4ffdf90cbafd7e09"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_65_FIELD_NOTES.md",
+      "sha256": "25b846a0d7275e15fda62ded2261a2930cb7f3f98a452b47bd28c3b44cfc065a"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      89,
+      416
+    ],
+    "pitch": [
+      90.3,
+      90.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "sideDevice",
+      "x": 8,
+      "row": 3,
+      "width": 1,
+      "height": 2,
+      "direction": "left"
+    },
+    {
+      "type": "sideDevice",
+      "x": 8,
+      "row": 5,
+      "width": 1,
+      "height": 2,
+      "direction": "left"
+    }
+  ],
+  "uncertainties": [
+    "Owned Rocket/TNT starters hide colors at column4 rows2 and4.",
+    "Ninety-five active cells minus three lower-right purple source cells reconcile92 floor targets."
+  ],
+  "initialClearedFloorTopDown": [
+    {
+      "x": 8,
+      "row": 8
+    },
+    {
+      "x": 8,
+      "row": 9
+    },
+    {
+      "x": 8,
+      "row": 10
+    }
+  ]
+}

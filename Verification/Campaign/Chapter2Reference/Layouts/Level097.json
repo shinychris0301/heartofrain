@@ -1,0 +1,221 @@
+{
+  "level": 97,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "ggygb####",
+    "?rbrgRRRR",
+    "bbgyyRRRR",
+    "FFFFFRRRR",
+    "FFFFFRRRR",
+    "FFFFFRRRR",
+    "RRRRRFFFF",
+    "RRRRRFFFF",
+    "RRRRRFFFF",
+    "RRRRRFFFF",
+    "RRRRRFFFF"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 23,
+  "goals": {
+    "gems": 9,
+    "foliage": 35,
+    "soil": 65
+  },
+  "actors": [
+    {
+      "type": "GemBar",
+      "anchor": [
+        5,
+        1
+      ],
+      "footprint": [
+        1,
+        5
+      ],
+      "reverse": true,
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        6,
+        1
+      ],
+      "footprint": [
+        1,
+        5
+      ],
+      "reverse": true,
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        7,
+        1
+      ],
+      "footprint": [
+        1,
+        5
+      ],
+      "reverse": true,
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        8,
+        1
+      ],
+      "footprint": [
+        1,
+        5
+      ],
+      "reverse": true,
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        0,
+        6
+      ],
+      "footprint": [
+        5,
+        1
+      ],
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        0,
+        7
+      ],
+      "footprint": [
+        5,
+        1
+      ],
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        0,
+        8
+      ],
+      "footprint": [
+        5,
+        1
+      ],
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        0,
+        9
+      ],
+      "footprint": [
+        5,
+        1
+      ],
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        0,
+        10
+      ],
+      "footprint": [
+        5,
+        1
+      ],
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    }
+  ],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_dd218e44-b491-4395-a4dc-8522bd3078f5/Screens/20261123T005123_315167500_L097_Opening.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_94_100_FIELD_NOTES.md",
+      "sha256": "220aa1e8921da04d78d346880689ab4ea48d375ab04958cc823cd7f059c4dde8"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      214.0,
+      480.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "65 soil targets include45 cells beneath bars and20 under lower-right foliage.",
+    "Selected/free TNT in first opening has no clean under-color."
+  ],
+  "floor": {
+    "type": "soil",
+    "rows": [
+      "000000000",
+      "000001111",
+      "000001111",
+      "000001111",
+      "000001111",
+      "000001111",
+      "111111111",
+      "111111111",
+      "111111111",
+      "111111111",
+      "111111111"
+    ]
+  },
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred"
+}

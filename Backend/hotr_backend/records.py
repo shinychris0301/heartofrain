@@ -1,5 +1,6 @@
 """Private records and opt-in standings derived solely from trusted progression."""
 from .guards import require_actor
+from .messaging import STAGING_QA_TEAM_ID, VISIBLE_TEAM_HELP_DONATIONS, team_help_week
 from .service import ServiceError
 from .regions import owner_region
 
@@ -80,13 +81,14 @@ class Records:
                 result['hasSelfEntry'] = own is not None
             return result
 
-    def team_leaderboard(self, actor, scope='global', offset=0, limit=50, *, include_self=False):
+    def team_leaderboard(self, actor, scope='global', offset=0, limit=50, *, include_self=False, weekly=False):
         """Visible teams ranked by opted-in, active members' trusted clears.
 
         Team country follows its current leader's optional country preference.
         The leader must opt into standings. Blocked/inactive members contribute
         no score or visible count; a blocked/inactive leader hides the team.
         Existing /leaderboards/team remains the player's own member standings.
+        Weekly standings instead count positive, committed help by the visible roster.
         """
         if scope not in ('global', 'regional') or type(offset) is not int or not 0 <= offset <= 10_000 or type(limit) is not int or not 1 <= limit <= 100:
             raise ServiceError(422, 'invalid_request')
@@ -97,24 +99,44 @@ class Records:
                 raise ServiceError(409, 'region_required')
             # Rank the complete visible aggregate once, before pagination. A
             # shared-score tie keeps the same rank across page boundaries.
-            conditions = ["t.active=1", "os.leaderboard_opt_in=1", "COALESCE(oa.state,'Active')='Active'",
+            conditions = ["t.active=1", 't.id<>?', "os.leaderboard_opt_in=1", "COALESCE(oa.state,'Active')='Active'",
                           'NOT EXISTS(SELECT 1 FROM social_blocks b WHERE (b.blocker_id=? AND b.blocked_id=t.owner_id) OR (b.blocker_id=t.owner_id AND b.blocked_id=?))']
-            parameters = [actor.player, actor.player]
+            parameters = [STAGING_QA_TEAM_ID, actor.player, actor.player]
             if scope == 'regional':
                 conditions.append('EXISTS(SELECT 1 FROM player_regions r WHERE r.player_id=t.owner_id AND r.country_code=?)')
                 parameters.append(region)
-            base = '''WITH visible_members AS (
-                SELECT m.team_id,p.completed FROM social_team_members m
-                JOIN players p ON p.id=m.player_id JOIN social_profiles s ON s.player_id=p.id
-                LEFT JOIN account_states a ON a.player_id=p.id
-                WHERE s.leaderboard_opt_in=1 AND COALESCE(a.state,'Active')='Active'
-                AND NOT EXISTS(SELECT 1 FROM social_blocks b WHERE (b.blocker_id=? AND b.blocked_id=p.id)
-                    OR (b.blocker_id=p.id AND b.blocked_id=?))), standings AS (
-                SELECT t.id,t.name,t.badge_id,COALESCE(SUM(vm.completed),0) AS score,COUNT(vm.team_id) AS member_count
-                FROM social_teams t JOIN social_profiles os ON os.player_id=t.owner_id
-                LEFT JOIN account_states oa ON oa.player_id=t.owner_id
-                LEFT JOIN visible_members vm ON vm.team_id=t.id WHERE ''' + ' AND '.join(conditions) + ' GROUP BY t.id,t.name) '
-            bindings = [actor.player, actor.player, *parameters]
+            if weekly:
+                actor = self.authority._read_actor(db, actor)
+                week_start, week_end = team_help_week(actor.now)
+                base = '''WITH visible_teams AS (
+                    SELECT t.id,t.name,t.badge_id FROM social_teams t
+                    JOIN social_profiles os ON os.player_id=t.owner_id
+                    LEFT JOIN account_states oa ON oa.player_id=t.owner_id WHERE ''' + ' AND '.join(conditions) + '''
+                ), donations AS (
+                    SELECT r.team_id,d.player_id,COUNT(*) AS amount''' + VISIBLE_TEAM_HELP_DONATIONS + '''
+                    AND r.team_id IN (SELECT id FROM visible_teams) GROUP BY r.team_id,d.player_id
+                ), standings AS (
+                    SELECT t.id,t.name,t.badge_id,SUM(COALESCE(d.amount,0)) AS score,COUNT(m.player_id) AS member_count
+                    FROM visible_teams t JOIN social_team_members m ON m.team_id=t.id
+                    LEFT JOIN account_states a ON a.player_id=m.player_id
+                    LEFT JOIN donations d ON d.team_id=t.id AND d.player_id=m.player_id
+                    WHERE COALESCE(a.state,'Active')='Active' AND NOT EXISTS(SELECT 1 FROM social_blocks b WHERE
+                        (b.blocker_id=? AND b.blocked_id=m.player_id) OR (b.blocker_id=m.player_id AND b.blocked_id=?))
+                    GROUP BY t.id,t.name HAVING SUM(COALESCE(d.amount,0))>0) '''
+                bindings = [*parameters, week_start, week_end, actor.player, actor.player, actor.player, actor.player]
+            else:
+                base = '''WITH visible_members AS (
+                    SELECT m.team_id,p.completed FROM social_team_members m
+                    JOIN players p ON p.id=m.player_id JOIN social_profiles s ON s.player_id=p.id
+                    LEFT JOIN account_states a ON a.player_id=p.id
+                    WHERE s.leaderboard_opt_in=1 AND COALESCE(a.state,'Active')='Active'
+                    AND NOT EXISTS(SELECT 1 FROM social_blocks b WHERE (b.blocker_id=? AND b.blocked_id=p.id)
+                        OR (b.blocker_id=p.id AND b.blocked_id=?))), standings AS (
+                    SELECT t.id,t.name,t.badge_id,COALESCE(SUM(vm.completed),0) AS score,COUNT(vm.team_id) AS member_count
+                    FROM social_teams t JOIN social_profiles os ON os.player_id=t.owner_id
+                    LEFT JOIN account_states oa ON oa.player_id=t.owner_id
+                    LEFT JOIN visible_members vm ON vm.team_id=t.id WHERE ''' + ' AND '.join(conditions) + ' GROUP BY t.id,t.name) '
+                bindings = [actor.player, actor.player, *parameters]
             rows = db.execute(base + '''SELECT * FROM (
                 SELECT *,RANK() OVER (ORDER BY score DESC) AS position FROM standings)
                 ORDER BY score DESC,id LIMIT ? OFFSET ?''',
@@ -130,6 +152,9 @@ class Records:
                       'tiesShareRank': True, 'entries': [view(row) for row in page], 'nextOffset': offset + len(page),
                       'hasMore': len(rows) > limit, 'rewardGranted': False,
                       'teamRegionSource': 'current_leader_selected_country'}
+            if weekly:
+                result.update(scoreSource='server_verified_weekly_team_helps', serverUtc=actor.now,
+                              weekStartsAt=week_start, weekEndsAt=week_end)
             if include_self:
                 member = db.execute('''SELECT m.team_id FROM social_team_members m
                     JOIN social_teams t ON t.id=m.team_id

@@ -1,0 +1,87 @@
+{
+  "device": "Dedicated Android 14 QA emulator",
+  "previousVersion": 375,
+  "versionCode": 377,
+  "previouslyCompleted": 100,
+  "saveSHA256BeforeAndAfterInstall": "75c61ed2b95ba09609da2773827e6f2344bd7e55e69c58f733fdade7cfa133a7",
+  "installedAPK": "85a19c529a52857383e0adfd0b09bb8121cda085e5c12d6352ec8870ad0ca006",
+  "fixture": "100-clear QA save",
+  "level": 101,
+  "movesUsed": 11,
+  "budget": 27,
+  "actualAttemptSeed": 1234824064,
+  "completedAfter": 101,
+  "attemptState": "Won",
+  "startingBoosters": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "toolDebits": [],
+  "rendering": "Signed Android player",
+  "inputs": [
+    [
+      1,
+      "swap",
+      26
+    ],
+    [
+      2,
+      "swap",
+      25
+    ],
+    [
+      3,
+      "swap",
+      24
+    ],
+    [
+      4,
+      "swap",
+      23
+    ],
+    [
+      5,
+      "swap",
+      22
+    ],
+    [
+      6,
+      "swap",
+      21
+    ],
+    [
+      7,
+      "swap",
+      20
+    ],
+    [
+      8,
+      "swap",
+      19
+    ],
+    [
+      9,
+      "tap",
+      18
+    ],
+    [
+      10,
+      "swap",
+      17
+    ],
+    [
+      11,
+      "swap",
+      16
+    ]
+  ],
+  "fixtureSetup": "The APK upgrade retained the exact staged save bytes. The QA fixture had been installed before the old app first launched. The initially shell-owned profile directory blocked app writes. The identical fixture was then loaded from the app-created directory, both deferred chests were presented, and normal play cleared level 101.",
+  "evidence": [
+    "Android101-Tutorial.webp",
+    "Android101-Opening.webp",
+    "Android101-Win.webp",
+    "Android101-VoltRelease.mp4"
+  ]
+}

@@ -193,9 +193,12 @@ namespace HeartOfTheRain.Verification {
             Check(jade&&jade.texture.width<=512&&jade.border==Vector4.zero&&reviewAssets.Get("Booster_JadeBrass")==jade,
                 "Production and gameplay review share the approved compact sprite");
             var quickSettings=AssetDatabase.LoadAssetAtPath<GameplaySettingsAssets>("Assets/HeartOfTheRain/App/Settings/GameplaySettingsAssets.asset");
-            var settingsDisc=quickSettings.Find("ToggleOn");
-            Check(settingsDisc&&assets.Get("Settings_Disc")==settingsDisc&&reviewAssets.Get("Settings_Disc")==settingsDisc,
-                "Production and gameplay review share the Quick Settings action disc");
+            var settingsDisc=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/M47/Art/Settings_EnamelBrass.png");
+            var settingsIcon=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/M47/Art/Icon_Settings_Ivory.png");
+            Check(settingsDisc&&settingsDisc!=quickSettings.Find("ToggleOn")&&assets.Get("Settings_Disc")==settingsDisc&&
+                reviewAssets.Get("Settings_Disc")==settingsDisc&&settingsIcon&&assets.Get("Icon_Settings")==settingsIcon&&
+                reviewAssets.Get("Icon_Settings")==settingsIcon,
+                "Production and gameplay review share the dedicated Settings artwork");
             var goals=Goals(0,4);
             foreach(var size in new[]{new Vector2Int(720,1600),new Vector2Int(390,844),new Vector2Int(320,720)})
             using(var f=new Fixture(assets,goals,size.x,size.y,new Rect(0,18,size.x,size.y-36))){
@@ -266,9 +269,9 @@ namespace HeartOfTheRain.Verification {
             Check(glyph.sprite==assets.Get("Icon_Settings")&&glyph.preserveAspect&&!glyph.raycastTarget&&
                 Inside(glyph.rectTransform,bounds)&&
                 Vector3.Distance(bounds.TransformPoint(bounds.rect.center),glyph.rectTransform.TransformPoint(glyph.rectTransform.rect.center))<=1.1f,
-                "The gear remains centered over the round face");
-            Check(face.material.HasProperty("_GreenFaceToBlue")&&face.material.GetFloat("_GreenFaceToBlue")==1,
-                "Settings uses the approved blue variation of the Quick Settings button");
+                "The gear remains centered over the enamel face");
+            Check(face.material==face.defaultMaterial,
+                "The dedicated Settings artwork renders with its painted palette");
             var pixels=Render(fixture,face);
             var painted=Bounds(pixels,fixture.width,fixture.height);
             var center=pixels[(int)painted.center.y*fixture.width+(int)painted.center.x];

@@ -1,0 +1,511 @@
+{
+  "gameplayRuleBuild": 379,
+  "winningScreenSourceBuild": 379,
+  "personalScreenSourceBuild": 380,
+  "unity": "2022.3.62f3",
+  "surface": "GameplayScreen, D3D11, 720x1600",
+  "personalGestures": 1136,
+  "clearGestures": 658,
+  "levels": [
+    {
+      "level": 101,
+      "manualMoves": 27,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 7,
+      "terminal": "Terminals/Level101.webp",
+      "nativeMasterSHA256": "a518d337750ef4cebbc52d47565e60ecab2b3618ad607ca35658a59fdda2b1f5",
+      "webpSHA256": "c9024dfd2a90ee793fdfffee4ce49ed71503379d309afa7bcf2458b29f95db2f"
+    },
+    {
+      "level": 102,
+      "manualMoves": 23,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 6,
+      "terminal": "Terminals/Level102.webp",
+      "nativeMasterSHA256": "ee8b8aeeae51272c98fafce30cbb02a9cf3185275d73262fe56f69724704efa7",
+      "webpSHA256": "d2c04eabd195060be1af69f4568b719255856b6c24d67f49e2cdc98499c06e2d"
+    },
+    {
+      "level": 103,
+      "manualMoves": 21,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 19,
+      "terminal": "Terminals/Level103.webp",
+      "nativeMasterSHA256": "b2f8f676766f7678246acf0ab03651c431108d1dea19c989a759404ca446f800",
+      "webpSHA256": "e004954cd5e0dac7f34e4d089d38c5f4cb2b5657ab3da34010c00484a51e1f27"
+    },
+    {
+      "level": 104,
+      "manualMoves": 26,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 13,
+      "terminal": "Terminals/Level104.webp",
+      "nativeMasterSHA256": "b36542eccca4e0a7158ef77c786c2431fe2170105e5589081b0ec255b4016a0e",
+      "webpSHA256": "912c3a1416a33445e3b565a92f09d7975907acbc5d4e2d11cc58d3759dd217a1"
+    },
+    {
+      "level": 105,
+      "manualMoves": 22,
+      "manualStatus": "Won",
+      "manualRemaining": 7,
+      "clearRouteMoves": 17,
+      "terminal": "Terminals/Level105.webp",
+      "nativeMasterSHA256": "cc1e5acbbf287a206c686112581000786155a9b39163f507d8790c11d2a12588",
+      "webpSHA256": "ecdfadea2c0671bde72a9b3e1559f96e76ba771f35f5551c187e89f398a3e005"
+    },
+    {
+      "level": 106,
+      "manualMoves": 27,
+      "manualStatus": "Won",
+      "manualRemaining": 0,
+      "clearRouteMoves": 11,
+      "terminal": "Terminals/Level106.webp",
+      "nativeMasterSHA256": "02797f5a61984248a57a27b4e5769ec76912d3b22d3a245625167d55ff52fe5c",
+      "webpSHA256": "1a5092b8659d66810522b11e656958e8cd059910f63eaae740f1e0caff985efa"
+    },
+    {
+      "level": 107,
+      "manualMoves": 20,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 12,
+      "terminal": "Terminals/Level107.webp",
+      "nativeMasterSHA256": "b80499b524ca3c5842e5928a0c1cb4576537459505780101bd467ea8c97f3319",
+      "webpSHA256": "4db52c1f88414a93feac821991cc17c143a9dcbec7c4fa3de26c761a976cfc0a"
+    },
+    {
+      "level": 108,
+      "manualMoves": 22,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 11,
+      "terminal": "Terminals/Level108.webp",
+      "nativeMasterSHA256": "2d5e6c600008511d4850e8663fb0489d3f8bde9d664f698651f9dad62b8086cc",
+      "webpSHA256": "0c973b89ab64a43f16352e08f8469234e8a9254a789395507f2ada89146210da"
+    },
+    {
+      "level": 109,
+      "manualMoves": 26,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 16,
+      "terminal": "Terminals/Level109.webp",
+      "nativeMasterSHA256": "e30a6fa3c0be984389bc294d119321a8c62a49f42728b36134d1f06cddea15b1",
+      "webpSHA256": "c250744ece49e754582aa802d8f5ff829bfffc6b23ccae2a033eeea3ef021d62"
+    },
+    {
+      "level": 110,
+      "manualMoves": 24,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 8,
+      "terminal": "Terminals/Level110.webp",
+      "nativeMasterSHA256": "27cccb612a24f292c24b42b238c16b6f4e92d7a5ce96280c7c8274805c716271",
+      "webpSHA256": "092dadd513704619a1f8c2b11cb38d1b0eda0a7dcd0fecebad6d9506d6a801e8"
+    },
+    {
+      "level": 111,
+      "manualMoves": 26,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 14,
+      "terminal": "Terminals/Level111.webp",
+      "nativeMasterSHA256": "5121bb08284cc396cbd82f70a1c5e4a171335efd054dd2acf94cd6ef831c4796",
+      "webpSHA256": "7c40db7551fa24b6ec0fd7d48fb814fe7005ef61ca709c402273cb57ed343110"
+    },
+    {
+      "level": 112,
+      "manualMoves": 22,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 11,
+      "terminal": "Terminals/Level112.webp",
+      "nativeMasterSHA256": "2c76c05d16121d860e0708a6dc1998637372fd95ce5e7acf1a1331dd66d35372",
+      "webpSHA256": "6647af2d8e3bb6973a6aa892be3fea08bfdd23bd9b5d8b714e712e27094f40ec"
+    },
+    {
+      "level": 113,
+      "manualMoves": 25,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 20,
+      "terminal": "Terminals/Level113.webp",
+      "nativeMasterSHA256": "2c47e5124bdd1991f6fc83d18704234ec064db00528672f68920d825800f1da0",
+      "webpSHA256": "3543b3a78dc667c5e711442bc967aaaf55c6eab7f2ddcda41f2dcf604d893dc5"
+    },
+    {
+      "level": 114,
+      "manualMoves": 21,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 10,
+      "terminal": "Terminals/Level114.webp",
+      "nativeMasterSHA256": "2e57b493168bd42eb83409f965d7e32e2c7da31bb080c858b98f06a1346dbf9b",
+      "webpSHA256": "07f31f66922843f64d97be654c615b38a3481223de61bca0ddc1c5809594a2fb"
+    },
+    {
+      "level": 115,
+      "manualMoves": 23,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 12,
+      "terminal": "Terminals/Level115.webp",
+      "nativeMasterSHA256": "922f7625cf8b0bedaf3a197d362a7502687207c7fc1de25a372fa32b85e1b2ec",
+      "webpSHA256": "93d347cf71765a1bf8402cd469187cda912e607fc86dd4a1f9b988e897fcec17"
+    },
+    {
+      "level": 116,
+      "manualMoves": 30,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 21,
+      "terminal": "Terminals/Level116.webp",
+      "nativeMasterSHA256": "cc215abbbc8ac44f7ac5aaa8349935512ca036ac157b42e6fe777ddf61cdab8c",
+      "webpSHA256": "9f8ccbd70b2f75b362aef981f37eeea22936ce22302e2300811dd6b7656ac94f"
+    },
+    {
+      "level": 117,
+      "manualMoves": 22,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 13,
+      "terminal": "Terminals/Level117.webp",
+      "nativeMasterSHA256": "e844c8e61b6fa5653d1c88077b7660f10da805d921f796fb6aad029a772c5ef8",
+      "webpSHA256": "b0d590711c33a9d1f1b9dc8fd4c31a1289edc632bfcb543a14ffdf947aed74fd"
+    },
+    {
+      "level": 118,
+      "manualMoves": 20,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 15,
+      "terminal": "Terminals/Level118.webp",
+      "nativeMasterSHA256": "9f27be2a16bd4ddbfbacb40b5778e9de427c3a88e68290a7a068ded254bce068",
+      "webpSHA256": "591c5f2371f1e8e78f5c1e9439ecf094e84f687a6614ce0a476feefa7e4fee78"
+    },
+    {
+      "level": 119,
+      "manualMoves": 20,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 12,
+      "terminal": "Terminals/Level119.webp",
+      "nativeMasterSHA256": "698254f2077dc66247e5b38ee27ba7b9084fd06f755e42d29ff8b1947fda7eb4",
+      "webpSHA256": "d6c60557cdfc55ba13e9750b3fbe7a72d67a619bcf2eadca6227c5b643d1b6d2"
+    },
+    {
+      "level": 120,
+      "manualMoves": 21,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 12,
+      "terminal": "Terminals/Level120.webp",
+      "nativeMasterSHA256": "1488c54891f6fd9c61915d58def09be68f10e98311346a214f83dd22aad1f4c8",
+      "webpSHA256": "8395c75428288ec0c2a615c8dd447772bed61fe373c602a361636648a6801943"
+    },
+    {
+      "level": 121,
+      "manualMoves": 17,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 9,
+      "terminal": "Terminals/Level121.webp",
+      "nativeMasterSHA256": "1aec977790e8aa60d7f9924404775aa1896f5fb45a50e76d6fbfc37784025500",
+      "webpSHA256": "155f7cef60b2bcb7f798244f75d3eee5c5105da1954b97d5b06aa09362f7add0"
+    },
+    {
+      "level": 122,
+      "manualMoves": 16,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 7,
+      "terminal": "Terminals/Level122.webp",
+      "nativeMasterSHA256": "5d9f8d16c28a2014c8e7f51fc9d16d44eb0514b0a372f6911f9a38d513c07809",
+      "webpSHA256": "4eede74feb3a6daae4a377a65eb33284912f9e3f9cac126d65c190b4b00b92d5"
+    },
+    {
+      "level": 123,
+      "manualMoves": 18,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 18,
+      "terminal": "Terminals/Level123.webp",
+      "nativeMasterSHA256": "d53cef4152d147080447584b3c923af6de7f713cabc0da0cdc1091158c8a30e2",
+      "webpSHA256": "91d4c8411b9f59c76e529bd4c3cb5c48703cea77d1231823869f80f7b4415d42"
+    },
+    {
+      "level": 124,
+      "manualMoves": 23,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 22,
+      "terminal": "Terminals/Level124.webp",
+      "nativeMasterSHA256": "a1d799d3e02c13b5325aba0b24e0abca71fd0e70f120a0c8455a31d33e364a23",
+      "webpSHA256": "9f64c24caeca29d1e287c9e16d40044cc8b90df5f5191160f38a48f7545d8713"
+    },
+    {
+      "level": 125,
+      "manualMoves": 21,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 9,
+      "terminal": "Terminals/Level125.webp",
+      "nativeMasterSHA256": "bda5f4bfae4da23d434dde095d4e76415d640f694a8af21405f9401585770182",
+      "webpSHA256": "2d5e6236f2cc468428348852af55a475300fb30468f553007f7525181246f9ae"
+    },
+    {
+      "level": 126,
+      "manualMoves": 25,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 10,
+      "terminal": "Terminals/Level126.webp",
+      "nativeMasterSHA256": "2ea3188c7ced76b16c24a81c0d4c00858f16a4719c3f799d5818da1351a76a88",
+      "webpSHA256": "ffbf08393398870f52eb4eab428e971e30c24d9925e723428977ffbd407225cb"
+    },
+    {
+      "level": 127,
+      "manualMoves": 22,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 18,
+      "terminal": "Terminals/Level127.webp",
+      "nativeMasterSHA256": "421b0e4f2ca59540f915b01ccf04fe1f90d223e482a8410f24fa6920c9fc3af4",
+      "webpSHA256": "c79fe6fde3da00de5fcccc32b02177cc0bbbbc2321c006836180170d615f1411"
+    },
+    {
+      "level": 128,
+      "manualMoves": 19,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 7,
+      "terminal": "Terminals/Level128.webp",
+      "nativeMasterSHA256": "ae13dc01eb9a130a6baa7f367a16606579a16f5ef08d940c4c524b3d02fa4e58",
+      "webpSHA256": "94122c1e7b26c62036a0f2b3c6f82e22cef157bd680b11cfe4dd64096c33036c"
+    },
+    {
+      "level": 129,
+      "manualMoves": 24,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 21,
+      "terminal": "Terminals/Level129.webp",
+      "nativeMasterSHA256": "953945a0db95f13e2c6b89a9a40a3baf8586dea5a56bdb5744452c5b53df39e7",
+      "webpSHA256": "3f10c2d5c60df395101ea74dd6eb265c12d10584fead1fdad8ad23b4838e038b"
+    },
+    {
+      "level": 130,
+      "manualMoves": 19,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 9,
+      "terminal": "Terminals/Level130.webp",
+      "nativeMasterSHA256": "7c0ed54b29d89c33e57941ca3f2680cd210d1ea3b085701063c233a5674f10c2",
+      "webpSHA256": "4541049dede8e2232ebdebb72494aac8bfe632ef09d39d25ddf36995023ba4c4"
+    },
+    {
+      "level": 131,
+      "manualMoves": 30,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 17,
+      "terminal": "Terminals/Level131.webp",
+      "nativeMasterSHA256": "9c33f5d675b2781573d42903718e69b1d0f389d573b81c9a42184d4277493931",
+      "webpSHA256": "5c2861db9788de4527afdd3d83b95e0888e089223881fd3407953ae31ced87c3"
+    },
+    {
+      "level": 132,
+      "manualMoves": 23,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 14,
+      "terminal": "Terminals/Level132.webp",
+      "nativeMasterSHA256": "20adf3e29f12af544bba1944a832726874843c68ad654f9643d2b1c64b98fa64",
+      "webpSHA256": "02abe14fdb1fdd29793fa996196d2c589089956a7866d7d8710924773327c72c"
+    },
+    {
+      "level": 133,
+      "manualMoves": 23,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 11,
+      "terminal": "Terminals/Level133.webp",
+      "nativeMasterSHA256": "19fc918e4271d1a924690cceb14556788f78041015a119185250e58e081a713d",
+      "webpSHA256": "9393a6c601cdce00a9a80ea7e486665fda2366d409293d9f60a2a4bf76339a17"
+    },
+    {
+      "level": 134,
+      "manualMoves": 26,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 21,
+      "terminal": "Terminals/Level134.webp",
+      "nativeMasterSHA256": "74708018e62649d2a9c102f81c14ef161bccf59e2015f2fa09585a0a494b7dba",
+      "webpSHA256": "d7e4be3edae6d0d8a9c65a97903159e8bbc428a87100b83e31e063a87aa632f6"
+    },
+    {
+      "level": 135,
+      "manualMoves": 24,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 15,
+      "terminal": "Terminals/Level135.webp",
+      "nativeMasterSHA256": "886473ad9ef04f41b43f58859174f6418882cab09375ef1b1f27525be4a141a6",
+      "webpSHA256": "ac359b6cba8376eceb4cc81647504ba836b226558da648777717db5bc93f2b13"
+    },
+    {
+      "level": 136,
+      "manualMoves": 24,
+      "manualStatus": "Won",
+      "manualRemaining": 1,
+      "clearRouteMoves": 11,
+      "terminal": "Terminals/Level136.webp",
+      "nativeMasterSHA256": "2e3900ab48dcae95fcee7b1a6805ba03da0f989666bee61d83c6ee5872994f9a",
+      "webpSHA256": "ebb2dfa2049f55fbb67ce19236b7ef6c09391b90fe511fcdee5136954591db3e"
+    },
+    {
+      "level": 137,
+      "manualMoves": 27,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 14,
+      "terminal": "Terminals/Level137.webp",
+      "nativeMasterSHA256": "1c7ea3b1760c2ef57ceb0d793470848ffa53b3060065adbd9f03c746f5572a86",
+      "webpSHA256": "c261489e0b42275d5b4e7950de62cc9f030b15a3a10535c7909f74270910dcef"
+    },
+    {
+      "level": 138,
+      "manualMoves": 21,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 16,
+      "terminal": "Terminals/Level138.webp",
+      "nativeMasterSHA256": "07e5d0b340118a5cdf126572466d60723642dd94d395b7e7f6579f79fc519745",
+      "webpSHA256": "33b65d0d04dc81658b8efb5b53a80a507eee258f737e4b3254dea1216de8d072"
+    },
+    {
+      "level": 139,
+      "manualMoves": 20,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 13,
+      "terminal": "Terminals/Level139.webp",
+      "nativeMasterSHA256": "f325cf14d7f8c70046f92b75524f5b268538820ab81e7481ddd141203b0156b8",
+      "webpSHA256": "03df6b9b7dd794ef681d2775f7aac10e6123a375181b73a92eb4d25f54e87d15"
+    },
+    {
+      "level": 140,
+      "manualMoves": 26,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 25,
+      "terminal": "Terminals/Level140.webp",
+      "nativeMasterSHA256": "00a19dac4f1963889f73a2711c786e4c86fa54c0fc116c09aa9651ed4d04e789",
+      "webpSHA256": "9b794827570611ae3df8e41871e86fad362756972615e50d82a197500574d647"
+    },
+    {
+      "level": 141,
+      "manualMoves": 35,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 10,
+      "terminal": "Terminals/Level141.webp",
+      "nativeMasterSHA256": "d824fa4695569a55f2b3a8b9f3a689fbc6551d2b4edaa60adf3397d4383dcd9c",
+      "webpSHA256": "ee71fdb4206d93bcde6015870c116c854d14bc599908415f45b844155f946e1b"
+    },
+    {
+      "level": 142,
+      "manualMoves": 24,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 9,
+      "terminal": "Terminals/Level142.webp",
+      "nativeMasterSHA256": "f6443e072a69585c31f158ff16a390eca0d565fd1d631bc5445d8bcf93088686",
+      "webpSHA256": "78092e5dde29cddc8bc87dee3943b26a15698bf40b44d9637935dab95171a9be"
+    },
+    {
+      "level": 143,
+      "manualMoves": 19,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 9,
+      "terminal": "Terminals/Level143.webp",
+      "nativeMasterSHA256": "f250040a0f058ee352ac990bf28b773184ae24bbbd411431cfa41f7cabb40a33",
+      "webpSHA256": "7cb81bd2abc278be43388fec24fea03651e4715085c9b72b747d71c0f1913477"
+    },
+    {
+      "level": 144,
+      "manualMoves": 24,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 12,
+      "terminal": "Terminals/Level144.webp",
+      "nativeMasterSHA256": "c44b901181a76252db1b587931c4522a03ba8ad3a3bcc794c5273a36af709b57",
+      "webpSHA256": "43b8d81e480cf85f491e59ebb60af4a1868e57462d53d48501df47a7b47000a9"
+    },
+    {
+      "level": 145,
+      "manualMoves": 18,
+      "manualStatus": "Won",
+      "manualRemaining": 17,
+      "clearRouteMoves": 8,
+      "terminal": "Terminals/Level145.webp",
+      "nativeMasterSHA256": "119284c29c77137e73f0b6b2efe69ad6101e84d65adfd4293440925905b7672b",
+      "webpSHA256": "1392c30e156b23a5a04fcfa549227ea93c53f85ece37ed3ef98408d9c477423d"
+    },
+    {
+      "level": 146,
+      "manualMoves": 21,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 7,
+      "terminal": "Terminals/Level146.webp",
+      "nativeMasterSHA256": "d5b17c8cc08683f4caabab0a0b06a3b32ff4d254a6a0a12d8a441f70ff79cd80",
+      "webpSHA256": "92da14b4a9c0daaed4fef5c35473e62e08697ccdd145b20aa90787e316845257"
+    },
+    {
+      "level": 147,
+      "manualMoves": 26,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 18,
+      "terminal": "Terminals/Level147.webp",
+      "nativeMasterSHA256": "69abbb5257753dc6771d01b6f30264aa316e220ac867e03963e52b2170075713",
+      "webpSHA256": "7d12ef4481e5a7019e26a0c69a50c77e1a8dfc538e048f655523da14cbc69e7f"
+    },
+    {
+      "level": 148,
+      "manualMoves": 22,
+      "manualStatus": "Out of moves",
+      "manualRemaining": 0,
+      "clearRouteMoves": 15,
+      "terminal": "Terminals/Level148.webp",
+      "nativeMasterSHA256": "2a568d2ac2fa3a9e018be23f1327741d04d02bc013171727c474a8782e8ee174",
+      "webpSHA256": "b10e5aeba40e69ce6c9c9a9556830b1b2017fa4cdddf98b2cabf4aed05b15a2e"
+    },
+    {
+      "level": 149,
+      "manualMoves": 20,
+      "manualStatus": "Won",
+      "manualRemaining": 4,
+      "clearRouteMoves": 11,
+      "terminal": "Terminals/Level149.webp",
+      "nativeMasterSHA256": "a8cf7fc5e47e6e1fd1ebc20ae26980df452b52b42bd27e2078fa713a616b85c7",
+      "webpSHA256": "563c366b97329feefc115854dc6f988f063aae0cb9d42879e0b443ee64b8b0b4"
+    },
+    {
+      "level": 150,
+      "manualMoves": 11,
+      "manualStatus": "Won",
+      "manualRemaining": 10,
+      "clearRouteMoves": 12,
+      "terminal": "Terminals/Level150.webp",
+      "nativeMasterSHA256": "05f8982b86ca2a740a247c1c8cc2a3274efe9acc0ea51680595bb57f07ad6252",
+      "webpSHA256": "81e9c1c25bec29d767ff569cc8fbc4b4ba14db03072baab56864461ec893063d"
+    }
+  ]
+}

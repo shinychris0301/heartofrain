@@ -7,6 +7,8 @@ namespace HeartOfTheRain.App.TeamsSocial
     public static class TeamsSocialText110
     {
         static readonly Dictionary<string,string[]> Copy = new Dictionary<string,string[]>(StringComparer.Ordinal) {
+            { "device_request_unavailable471", new[] { "Team lives cannot be requested while your progress is stored on this device.", "No puedes pedir vidas del equipo mientras tu progreso se guarde en este dispositivo.", "Les demandes de vies d’équipe sont indisponibles tant que votre progression est enregistrée sur cet appareil.", "Teamleben können nicht angefragt werden, solange dein Fortschritt auf diesem Gerät gespeichert ist.", "Запрос жизней команды недоступен, пока ваш прогресс хранится на этом устройстве." } },
+            { "device_claim_unavailable471", new[] { "Collecting team lives is unavailable while your progress is stored on this device.", "No puedes recoger vidas del equipo mientras tu progreso se guarde en este dispositivo.", "La collecte de vies d’équipe est indisponible tant que votre progression est enregistrée sur cet appareil.", "Teamleben können nicht abgeholt werden, solange dein Fortschritt auf diesem Gerät gespeichert ist.", "Получение жизней команды недоступно, пока ваш прогресс хранится на этом устройстве." } },
             { "invalid_message", new[] { "Remove invalid characters", "Elimina los caracteres no válidos", "Retirez les caractères non valides", "Ungültige Zeichen entfernen", "Удалите недопустимые символы" } },
             { "teams", new[] { "Teams", "Equipos", "Équipes", "Teams", "Команды" } },
             { "chat", new[] { "Chat", "Chat", "Discussion", "Chat", "Чат" } },

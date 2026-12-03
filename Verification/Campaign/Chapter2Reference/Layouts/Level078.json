@@ -1,0 +1,152 @@
+{
+  "level": 78,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "?yFFFA###",
+    "yyFFFRAGG",
+    "y?FFFRRAG",
+    "?yFFFRRRG",
+    "ybFFFRRRG",
+    "??FFFRRRG",
+    "FFFFFRRRG",
+    "FFFFFRRRG",
+    "FFFFFRRRG",
+    "FFFFFRRRG",
+    "#####GGGG"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 17,
+  "goals": {
+    "ghosts": 36,
+    "gems": 3,
+    "armadillos": 3,
+    "foliage": 38
+  },
+  "actors": [
+    {
+      "type": "GemBar",
+      "anchor": [
+        5,
+        1
+      ],
+      "footprint": [
+        1,
+        9
+      ],
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        6,
+        2
+      ],
+      "footprint": [
+        1,
+        8
+      ],
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "GemBar",
+      "anchor": [
+        7,
+        3
+      ],
+      "footprint": [
+        1,
+        7
+      ],
+      "color": 3,
+      "casingLayers": 2,
+      "approvedVariant": "Chapter1PurpleCasing419"
+    },
+    {
+      "type": "Armadillo",
+      "anchor": [
+        5,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "Armadillo",
+      "anchor": [
+        6,
+        1
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "Armadillo",
+      "anchor": [
+        7,
+        2
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_17b9c09f-0dfc-4544-99d4-a6b096644af4/Screens/20261119T050430_531311200_BS_L078_InitialSettled.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_78_FIELD_NOTES.md",
+      "sha256": "5684f5103b77b8fb13a134afc6750ad2cfd09accdc275b261b88a5916728d047"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      214.0,
+      480.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "Per-housing ghost contents and per-bar casing/gem hit sequence remain unknown.",
+    "Opening left-lane powers are event-affected; their placement is not an ordinary tile-color observation."
+  ],
+  "floor": null,
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred"
+}

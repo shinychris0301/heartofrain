@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willow Lantern Court revision</title>
+<style>
+  body { margin: 0; background: #f5f1e7; color: #243443; font: 16px/1.5 system-ui; }
+  main { max-width: 1000px; margin: auto; padding: 24px; }
+  .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  figure { margin: 0; padding: 12px; background: white; border-radius: 8px; }
+  figcaption { margin-bottom: 8px; font-weight: 600; }
+  img { display: block; max-width: 100%; max-height: 760px; margin: auto; }
+  a { color: #126481; }
+  @media (max-width: 700px) { .screens { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <h1>Willow Lantern Court revision</h1>
+  <p>Level 57 now has 29 starting tiles and two match-forming opening swaps. Three staggered cabinets, eight Spirit Boxes and seventeen eggs fit the existing 66-cell board. The budget is 23 moves.</p>
+  <p><a href="README.md">Design and test evidence</a> · <a href="../Comparison.html#level57">Chapter 2 gallery</a></p>
+  <div class="screens">
+    <figure>
+      <figcaption>Previous opening in the Android test app</figcaption>
+      <img src="../ReferenceParity/Android/Build057A/Device/FinalManualOpeningOs.png" alt="Previous level 57 with two cabinets and a wider starting play area">
+    </figure>
+    <figure>
+      <figcaption>Revised opening in the Unity GameplayScreen</figcaption>
+      <img src="Visual/GameplayScreen/Seed194573_Opening.png" alt="Revised level 57 with three staggered cabinets and grouped eggs and Spirit Boxes">
+    </figure>
+  </div>
+  <p><a href="Visual/GameplayScreen/Seed194573_AfterFirstAction.png">Revised board after the first swap</a> · <a href="Visual/GameplayScreen/Seed194573_MovingEgg_54.png">Captured egg fall</a></p>
+</main>
+</html>

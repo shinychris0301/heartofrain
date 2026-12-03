@@ -5,7 +5,15 @@ namespace HeartOfTheRain.App.Profile {
         const string Navy="#163A61",Muted="#708497",Cream="#FFF4D7";
         static string T(string k)=>RainCupDesignText.T(k);
         static void Add(HomeFrame f,string id,string parent,string kind,string value,float x,float y,float w,float h,int font=14,string color=Navy,bool sliced=false){var e=new HomeElement{id=id,parent=parent,kind=kind,x=x,y=y,width=w,height=h,fontSize=font,color=color,sliced=sliced,preserveAspect=!sliced};if(kind=="text")e.text=value;else if(kind=="sprite"){e.asset=value;e.color="#FFFFFF";}else e.action=value;f.elements.Add(e);}
-        public static string Action(RainCupView v){var s=v.snapshot;return v.error?"retry":s==null||s.state=="Unavailable"?"close":s.state=="Finished"?"claim":s.state=="Claimed"?"close":s.canJoin?"join":s.state=="Active"&&s.completed<50?"play":"disabled";}
+        public static string Action(RainCupView v){
+            var s=v.snapshot;
+            if(v.error)return "retry";
+            if(s==null||s.state=="Unavailable")return "close";
+            if(s.state=="Finished")return "claim";
+            if(s.state=="Claimed")return s.canJoin&&!v.received?"join":"close";
+            if(s.canJoin)return "join";
+            return s.state=="Active"&&s.completed<s.lastPlayableLevel?"play":"disabled";
+        }
         public static HomeFrame Build(float width,float height,RainCupView v){
             var s=v.snapshot??new RainCupSnapshot();bool unavailable=s.state=="Unavailable",error=v.error||unavailable,locked=s.state=="Locked",active=s.state=="Active",finished=s.state=="Finished",claimed=s.state=="Claimed";
             float w=Math.Max(320,width),h=Math.Max(300,height);bool wide=w>=650&&h<=550;float pw=Math.Min(wide?720:440,w-24),pad=pw<=321?17:20,bw=pw-2*pad;bool small=pw<=321;float heroH=116,introH=wide?20:34;

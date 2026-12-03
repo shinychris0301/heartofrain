@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "apkSHA256": "5c84f77be4e7d6cd4e28a54b874116f8e54521a54c19ae056265d7261c3e5c77",
+  "levelCount": 150,
+  "allLevelPayloadsAndGUIDsMatchBuild396": true,
+  "changedLevelsSinceBuild396": [],
+  "staging": {
+    "buildRun": "Build-yhk81pjg",
+    "stagedManifestSHA256": "a3c363c89969d2cf4948a76d6edc1a07d116ef69def03c5be1812612c6e52184",
+    "sourceSHA256": {
+      "HeartOfTheRain/M46/Runtime/BoardPlayback.cs": "8ae821d8f7cfb562b29383bd6cb260130c2e1278941191b6922637cb0ef7039d",
+      "HeartOfTheRain/M46/Runtime/TurtlePowerPlayback51.cs": "d525388c2b7b7ea218d4336f5efeae97582c2d6363a7bda4de45f29ce86efde7",
+      "HeartOfTheRain/M46/Runtime/BoardPresentation.cs": "6069bff145815353afc965dae87e9aa310ebf0b56d27b8d2784ae38cd8323e37",
+      "HeartOfTheRain/M46/Runtime/TurtlePresentation51.cs": "dd6024681a8104ac233457127d66407cb0da310a1250583958917eb72364a20a",
+      "HeartOfTheRain/M47/Runtime/FeedbackPlanPure.cs": "34ca77b514f186fb72c22754b41cf065dfeb19c33e76040f1aa3b4c42306be68",
+      "HeartOfTheRain/M46/Runtime/BoardModel.cs": "7233cdcab3eaceac0dae085914be11f0192dcc6c792538b1d4170687c7fd47fd",
+      "HeartOfTheRain/M46/Runtime/BoardContinuation.cs": "e5956fe8a525af2a0979f8d86d657c8a023893d8f32925a0a18e696bf32dc8cd",
+      "HeartOfTheRain/M46/Runtime/ReferenceEggReserve.cs": "cba61669898be9623fbff384ca70025e16054157bb415b012d64e73c37a7be3d",
+      "HeartOfTheRain/M48/Runtime/ChapterThreeObstacles.cs": "ebd120f73ed848023b06039b0ea02f78ef6d03066d9a324f7878caeac26b052b",
+      "HeartOfTheRain/M47/Data/Levels/C03_L134.json": "a41a3a646caa279957f48cb2fe883d3ae067d424702c7a38fc73001e9a3f75fc"
+    },
+    "newTurtleRuntimeInputs": [
+      "HeartOfTheRain/M46/Runtime/BoardPlayback.cs",
+      "HeartOfTheRain/M46/Runtime/TurtlePowerPlayback51.cs",
+      "HeartOfTheRain/M46/Runtime/BoardPresentation.cs",
+      "HeartOfTheRain/M46/Runtime/TurtlePresentation51.cs",
+      "HeartOfTheRain/M47/Runtime/FeedbackPlanPure.cs"
+    ],
+    "unchangedModelInputs": [
+      "HeartOfTheRain/M46/Runtime/BoardModel.cs",
+      "HeartOfTheRain/M46/Runtime/BoardContinuation.cs",
+      "HeartOfTheRain/M46/Runtime/ReferenceEggReserve.cs",
+      "HeartOfTheRain/M48/Runtime/ChapterThreeObstacles.cs",
+      "HeartOfTheRain/M47/Data/Levels/C03_L134.json"
+    ]
+  },
+  "newCompiledSymbols": [
+    "TurtlePayloadTiming",
+    "turtlePayload",
+    "turtleChain",
+    "get_DurationAdded",
+    "ApproachAge",
+    "DirectContactTime",
+    "BeamAge",
+    "laneDelay"
+  ],
+  "retainedCompiledSymbols": [
+    "SimultaneousPowerReleases",
+    "PowerLaunchEffect",
+    "HeldPowerLaunch",
+    "simultaneousRelease",
+    "referenceKnightReserveByColumn",
+    "InitializeKnightReserve",
+    "RestoreKnightReserve"
+  ],
+  "retiredCompiledSymbolsAbsent": [
+    "HeldTurtleStrikeLaunch",
+    "TurtleStrikeLaunchEffect",
+    "HitReservedKnight"
+  ],
+  "arm64Il2CppSha256": "95f173d1d9983fc238e0bf7130fb3fad63df9cd6093ecad8c22707e365c9d8ce"
+}

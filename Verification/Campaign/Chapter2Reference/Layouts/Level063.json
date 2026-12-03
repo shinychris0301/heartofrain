@@ -1,0 +1,166 @@
+{
+  "level": 63,
+  "columns": 9,
+  "rows": 9,
+  "gridTopDown": [
+    "PPP#ggrgy",
+    "PPP#rrggr",
+    "PPP#yybrg",
+    "PPP#rrbrg",
+    "PPPcccccc",
+    "PPPcccccc",
+    "PPPcccccc",
+    "PPPcccccc",
+    "PPPcccccc"
+  ],
+  "legend": {
+    "#": "outside board",
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "c": "plain crate",
+    "P": "pumpkin"
+  },
+  "moves": 21,
+  "goals": {
+    "pumpkins": 27,
+    "crates": 30,
+    "dirt": 27
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_1c23a416-a6e2-456c-bd03-c01367225877/Screens/20261118T005036_106537500_BS_L063_RetryStart_after.png",
+      "sha256": "e407d6c3014a84a66dbf3f191c7cfdb330d5d6995650c16074dbb28651ded299"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_61_64_FIELD_NOTES.md",
+      "sha256": "bbc07401aab9d4b46cdfc0503d144943cbe4c2372766d87be79d22007460c3e3"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      89,
+      506
+    ],
+    "pitch": [
+      90.3,
+      90.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [],
+  "uncertainties": [
+    "Regular colors are from the clean second attempt; the obstacle mask and counts are unchanged from attempt1."
+  ],
+  "dirtCellsTopDown": [
+    {
+      "x": 0,
+      "row": 0
+    },
+    {
+      "x": 0,
+      "row": 1
+    },
+    {
+      "x": 0,
+      "row": 2
+    },
+    {
+      "x": 0,
+      "row": 3
+    },
+    {
+      "x": 0,
+      "row": 4
+    },
+    {
+      "x": 0,
+      "row": 5
+    },
+    {
+      "x": 0,
+      "row": 6
+    },
+    {
+      "x": 0,
+      "row": 7
+    },
+    {
+      "x": 0,
+      "row": 8
+    },
+    {
+      "x": 1,
+      "row": 0
+    },
+    {
+      "x": 1,
+      "row": 1
+    },
+    {
+      "x": 1,
+      "row": 2
+    },
+    {
+      "x": 1,
+      "row": 3
+    },
+    {
+      "x": 1,
+      "row": 4
+    },
+    {
+      "x": 1,
+      "row": 5
+    },
+    {
+      "x": 1,
+      "row": 6
+    },
+    {
+      "x": 1,
+      "row": 7
+    },
+    {
+      "x": 1,
+      "row": 8
+    },
+    {
+      "x": 2,
+      "row": 0
+    },
+    {
+      "x": 2,
+      "row": 1
+    },
+    {
+      "x": 2,
+      "row": 2
+    },
+    {
+      "x": 2,
+      "row": 3
+    },
+    {
+      "x": 2,
+      "row": 4
+    },
+    {
+      "x": 2,
+      "row": 5
+    },
+    {
+      "x": 2,
+      "row": 6
+    },
+    {
+      "x": 2,
+      "row": 7
+    },
+    {
+      "x": 2,
+      "row": 8
+    }
+  ]
+}

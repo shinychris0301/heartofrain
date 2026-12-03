@@ -16,6 +16,78 @@ namespace HeartOfTheRain.Verification
             public string utc,status,scope="Native Unity live-model and playback checks. Device input/rendering/performance evidence is separate.";
             public int checks,turns,chainedBirths,protectedBirths,sourceHitBirthCells,existingChainControls;public List<string> failures=new List<string>();public List<CaseResult> cases=new List<CaseResult>();
         }
+        [Serializable] sealed class ComboTimingReport
+        {
+            public string status,unity=Application.unityVersion;
+            public int checks,cases;
+            public List<string> failures=new List<string>();
+        }
+
+        public static void RunComboTiming()
+        {
+            var report=new ComboTimingReport();
+            void Check(bool ok,string label){report.checks++;if(!ok)report.failures.Add(label);}
+            bool Near(float a,float b)=>Math.Abs(a-b)<.0002f;
+            try{
+                var recipes=new (int a,int b,float release)[]{
+                    (4,21,47f/30),(21,21,47f/30),(4,5,1.3f),(7,4,1.25f+8f/30),
+                    (7,21,1.25f+8f/30),(7,7,1.05f+8f/30+.8f),(11,4,1.05f),
+                    (11,21,1.05f),(11,11,1.05f),(7,11,.85f+8f/30),(16,4,32f/30),
+                    (16,21,32f/30),(16,11,32f/30),(16,7,.85f+8f/30)};
+                foreach(var recipe in recipes){
+                    var level=MixedPowerSwapFixtures.Match(4);
+                    var board=new BoardModel(level);
+                    Check(board.InjectReviewPower(3,4,recipe.a)&&board.InjectReviewPower(4,4,recipe.b),"Install combo sources");
+                    if(recipe.a==4&&recipe.b==5)Check(board.InjectReviewPower(6,4,21),"Install chained Bomb");
+                    var turn=board.Swap(3,4,4,4);
+                    int kind=BoardModel.Combo(recipe.a,recipe.b);
+                    Check(turn.accepted&&board.Moves==19&&board.Turn==1,"Combo still settles one move "+kind);
+                    var raw=turn.steps.First(step=>step.powerPlan?.kind==kind);
+                    string before=JsonUtility.ToJson(turn);
+                    foreach(bool turtle in new[]{false,true}){
+                        // The same immutable turn also exercises the separate Turtle compiler.
+                        var geometry=MixedPowerSwapFixtures.Match(4);
+                        if(turtle){geometry.globalLevel=51;geometry.turtleRollVersion=1;}
+                        var queue=BoardPlayback.Build(turn.steps,geometry,false);
+                        var composite=queue.Single(step=>step.playbackTracks?.Any(track=>ReferenceEquals(track.step,raw))==true);
+                        var track=composite.playbackTracks.Single(child=>ReferenceEquals(child.step,raw));
+                        string label=kind+"/"+(turtle?"turtle":"ordinary");
+                        float release=BoardPlayback.TrackTime(track,recipe.release);
+                        Check(Near(release-track.start,recipe.release/2),label+": release halves its authored windup");
+                        Check(Near(BoardPlayback.TrackAge(track,track.start+recipe.release/4),recipe.release/2),label+": windup poses play twice as fast");
+                        Check(Near(BoardPlayback.TrackAge(track,release+.12f),recipe.release+.12f),label+": post-release poses retain authored speed");
+                        foreach(var effect in raw.powerPlan.effects.Where(effect=>effect.start>=recipe.release))
+                            Check(Near(BoardPlayback.TrackTime(track,effect.start+effect.duration)-BoardPlayback.TrackTime(track,effect.start),effect.duration),label+": release effect duration "+effect.clip);
+                        foreach(var contact in raw.damage){
+                            float time=BoardPlayback.TrackTime(track,contact.time);
+                            Check(composite.damage.Any(d=>d.id==contact.id&&d.activation==contact.activation&&d.afterHP==contact.afterHP&&Near(d.time,time)),label+": compiled damage matches the effect clock");
+                        }
+                        var presentation=new BoardPresentation();
+                        const float start=5;
+                        presentation.Add(composite,start);
+                        var history=presentation.history.Single(item=>ReferenceEquals(item.step,raw));
+                        Check(Near(history.LocalAge(start+release),recipe.release)&&Near(history.EventTime(recipe.release),start+release),label+": renderer samples the same release as playback");
+                        foreach(var child in composite.playbackTracks.Where(item=>item.step.triggerOriginId!=0&&raw.removed.Any(removal=>removal.cause=="source"&&removal.piece.id==item.step.triggerOriginId))){
+                            float contact=BoardPlayback.TrackTime(track,child.step.triggerTime-raw.triggerTime);
+                            Check(child.windup==0&&child.start>=contact-.0002f,label+": chained solo power starts at or after the translated parent hit");
+                        }
+                        Check(JsonUtility.ToJson(turn)==before,label+": clock changes leave model outcome and raw contacts unchanged");
+                        report.cases++;
+                    }
+                }
+                var solo=new BoardModel(MixedPowerSwapFixtures.Match(4));
+                Check(solo.InjectReviewPower(4,4,4),"Install standalone Rocket");
+                var soloTurn=solo.Tap(4,4);
+                var soloTrack=BoardPlayback.Build(soloTurn.steps,solo.Level,false).Where(step=>step.playbackTracks!=null)
+                    .SelectMany(step=>step.playbackTracks).First(track=>track.step.powerPlan?.kind==4);
+                Check(soloTrack.windup==0&&Near(BoardPlayback.TrackTime(soloTrack,1)-soloTrack.start,.32f),"Standalone Rocket keeps the existing shortened lead-in");
+            }catch(Exception error){report.failures.Add(error.ToString());}
+            report.status=report.failures.Count==0?"PASS_NATIVE_COMBO_TIMING":"FAIL_NATIVE_COMBO_TIMING";
+            string folder=Path.GetFullPath(Environment.GetEnvironmentVariable("HOTR_REVIEW93_OUT")??"../Verification/Campaign/ObstacleLayers");
+            Directory.CreateDirectory(folder);
+            File.WriteAllText(Path.Combine(folder,"Combo_Timing_Checks.json"),JsonUtility.ToJson(report,true));
+            EditorApplication.Exit(report.failures.Count==0?0:1);
+        }
         public static void Run()
         {
             var report=new Report{utc=DateTime.UtcNow.ToString("o")};

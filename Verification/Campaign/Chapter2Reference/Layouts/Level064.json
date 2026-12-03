@@ -1,0 +1,69 @@
+{
+  "level": 64,
+  "columns": 9,
+  "rows": 10,
+  "gridTopDown": [
+    "FFFFFFFAA",
+    "FFFFFFFPP",
+    "yrbgFFFPP",
+    "y?ggFFFPP",
+    "grgrFFFPP",
+    "grrgFFFPP",
+    "FFFFFFFPP",
+    "FFFFFFFPP",
+    "PPPPPPPPP",
+    "PPPPPPPPP"
+  ],
+  "legend": {
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "?": "regular tile obscured or replaced by external starter/event power",
+    "A": "Armadillo",
+    "F": "flower/foliage cover",
+    "P": "pumpkin"
+  },
+  "moves": 18,
+  "goals": {
+    "pumpkins": 32,
+    "armadillos": 2,
+    "foliage": 40
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_1c23a416-a6e2-456c-bd03-c01367225877/Screens/20261118T011308_954336800_BS_L064_Start_after.png",
+      "sha256": "af7e8d5a585be9cede20af6ada990a42a8a64afcc1d14a46b069f89896b5bdac"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_61_64_FIELD_NOTES.md",
+      "sha256": "bbc07401aab9d4b46cdfc0503d144943cbe4c2372766d87be79d22007460c3e3"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      89,
+      461
+    ],
+    "pitch": [
+      90.3,
+      90.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "armadillo",
+      "x": 7,
+      "row": 0
+    },
+    {
+      "type": "armadillo",
+      "x": 8,
+      "row": 0
+    }
+  ],
+  "uncertainties": [
+    "External timed TNT starter hides color at column1 row3. Foliage conceals the other regular colors."
+  ]
+}

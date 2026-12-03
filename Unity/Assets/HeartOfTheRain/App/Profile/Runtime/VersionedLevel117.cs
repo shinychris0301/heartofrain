@@ -12,9 +12,30 @@ namespace HeartOfTheRain.App.Profile {
     // Retained versions are read-only and never silently replace unknown hashes.
     public static class VersionedLevel117 {
         public static bool MatchesNumber(LevelData level,int number)=>
-            level!=null&&level.globalLevel==number&&level.id=="C01_L"+number.ToString("D3");
+            level!=null&&number>=1&&number<=CampaignProgression.MaxSupportedLevel&&level.globalLevel==number&&
+            level.id==($"C{(number-1)/CampaignProgression.LevelsPerChapter+1:D2}_L")+number.ToString("D3");
 
         static TextAsset PalettePredecessor402(int number,string config){var prior=Resources.Load<TextAsset>("HOTR_LegacyLevels402/C01_L"+number.ToString("D3"));return prior&&ProfileJson.Hash(prior.text)==config?prior:null;}
+        static TextAsset RefillPredecessor(int number,string config){
+            string path=number switch {
+                138 => "HOTR_LegacyLevels400/C03_L138",
+                146 => "HOTR_LegacyLevels401/C03_L146",
+                _ => null
+            };
+            if(path==null)return null;
+            var prior=Resources.Load<TextAsset>(path);
+            return prior&&ProfileJson.Hash(prior.text)==config?prior:null;
+        }
+
+        static LevelData CompatibleRefill(TextAsset current,LevelData prior){
+            if(!current)return null;
+            var updated=JsonUtility.FromJson<LevelData>(current.text);
+            var entrances=updated.spawnPoints;
+            updated.spawnPoints=prior.spawnPoints;
+            bool compatible=JsonUtility.ToJson(updated)==JsonUtility.ToJson(prior);
+            updated.spawnPoints=entrances;
+            return compatible?updated:null;
+        }
         static TextAsset FloorPredecessor409(int number,string config){
             if(number==50){
                 foreach(var folder in new[]{"HOTR_LegacyLevels469","HOTR_LegacyLevels468","HOTR_LegacyLevels467"}){
@@ -101,6 +122,12 @@ namespace HeartOfTheRain.App.Profile {
         public static LegacyLevelGraphics117 ResolveGraphics(M46Assets assets,int number,string config){
             if(!assets||assets.levels==null||number<1||number>assets.levels.Length||string.IsNullOrEmpty(config))throw new InvalidOperationException("Saved board configuration is unavailable");
             var current=assets.levels[number-1];if(current&&ProfileJson.Hash(current.text)==config)return null;
+            var refillPrior=RefillPredecessor(number,config);
+            if(refillPrior){
+                if(CompatibleRefill(current,JsonUtility.FromJson<LevelData>(refillPrior.text))==null)
+                    throw new InvalidOperationException("Saved refill board geometry changed");
+                return null;
+            }
             var floorPrior=FloorPredecessor409(number,config);
             if(floorPrior){
                 // Archived Level45 definitions generate their own floor surface and mask
@@ -481,11 +508,21 @@ namespace HeartOfTheRain.App.Profile {
             if(manifest==null||manifest.entries==null||manifest.entries.Length!=50)throw new InvalidOperationException("Saved board graphics are unavailable");
             var graphics=manifest.entries[number-1];ValidateGraphics(graphics,number,config);return graphics;
         }
+        // Local Continue may apply the refill fix while keeping the checkpoint
+        // and its original attempt receipt. Server attempts remain hash-pinned.
+        public static LevelData ResolveLocalContinue(M46Assets assets,int number,string config){
+            var saved=Resolve(assets,number,config);
+            return RefillPredecessor(number,config)
+                ?CompatibleRefill(assets.levels[number-1],saved)??saved
+                :saved;
+        }
+
         public static LevelData Resolve(M46Assets assets,int number,string config){
             if(!assets||assets.levels==null||number<1||number>assets.levels.Length||string.IsNullOrEmpty(config))
                 throw new InvalidOperationException("Saved board configuration is unavailable");
             var current=assets.levels[number-1];
             TextAsset selected=current&&ProfileJson.Hash(current.text)==config?current:null;
+            if(!selected)selected=RefillPredecessor(number,config);
             if(!selected)selected=FloorPredecessor409(number,config);
             if(!selected)selected=PalettePredecessor402(number,config);
             if(!selected){

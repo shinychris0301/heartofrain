@@ -1,0 +1,143 @@
+{
+  "version": "0.9.177",
+  "code": 366,
+  "device": "Android 14 emulator (x86_64, ARM64 release APK)",
+  "upgrade": {
+    "fromBuild": 362,
+    "completed": 51,
+    "installationPreservedSave": true,
+    "before": {
+      "coins": 3800,
+      "stars": 51,
+      "lives": 5,
+      "completed": 51,
+      "currentLevel": 52,
+      "tools": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "starting": [
+        5,
+        5,
+        3,
+        2
+      ]
+    },
+    "after": {
+      "coins": 4800,
+      "stars": 51,
+      "lives": 5,
+      "completed": 51,
+      "currentLevel": 52,
+      "tools": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "starting": [
+        8,
+        8,
+        6,
+        5
+      ]
+    },
+    "reopenedAfterForceStop": true,
+    "acknowledgedByTouch": true,
+    "reenteredHomeWithoutRepeat": true
+  },
+  "level100": {
+    "prerequisite": "99 first-clear receipts from the earlier Unity playthrough",
+    "seed": 993146991,
+    "levelHash": "736d7ccd0952631f2c71a5e50a607d34156a02112caf79740dc3337e5ca7c9b6",
+    "androidGestures": 14,
+    "clearedOnDevice": true,
+    "settled": {
+      "coins": 7250,
+      "stars": 100,
+      "lives": 5,
+      "completed": 100,
+      "currentLevel": 100,
+      "tools": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "starting": [
+        7,
+        7,
+        6,
+        5
+      ]
+    },
+    "after": {
+      "coins": 8250,
+      "stars": 100,
+      "lives": 5,
+      "completed": 100,
+      "currentLevel": 100,
+      "tools": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "starting": [
+        10,
+        10,
+        9,
+        8
+      ]
+    },
+    "acknowledgedByTouch": true,
+    "frontierAfterChest": true
+  },
+  "legacy100": {
+    "before": {
+      "coins": 6250,
+      "stars": 100,
+      "lives": 5,
+      "completed": 100,
+      "currentLevel": 100,
+      "tools": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "starting": [
+        4,
+        4,
+        3,
+        2
+      ]
+    },
+    "after": {
+      "coins": 8250,
+      "stars": 100,
+      "lives": 5,
+      "completed": 100,
+      "currentLevel": 100,
+      "tools": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "starting": [
+        10,
+        10,
+        9,
+        8
+      ]
+    },
+    "chaptersInOrder": [
+      1,
+      2
+    ],
+    "secondChestLeftOpenForReview": true
+  }
+}

@@ -11,6 +11,7 @@ namespace HeartOfTheRain.App.PreLevel
     {
         public HomePageAssets home;public GameplayUIAssets gameplay;
         public HomeSprite[] sprites;public Sprite retryLifeIcon;
+        public AudioClip startGameplaySound, boosterSelectSound;
         [Tooltip("Review stock: Rocket, Bomb, Rainbow Orb, Golden Seeker. Connect production inventory before release.")]
         public int[] initialStock={5,5,3,2};
         [Tooltip("First-clear reward values shared with M66. Balances remain local review state until a production save service is connected.")]
@@ -19,6 +20,12 @@ namespace HeartOfTheRain.App.PreLevel
         {
             if(level!=null)
             {
+                if (family == "millcart" && level.UsesTurtleRoll)
+                    return M46AtlasBank.ChapterTwoGoalSprite("turtle_1");
+                if (family == "millcart" && level.chapterTwoReferenceVersion == 1)
+                    return M46AtlasBank.ChapterTwoGoalSprite("armadillo_1");
+                if (family == "ironseal" && level.chapterTwoReferenceVersion == 1)
+                    return M46AtlasBank.ChapterTwoGoalSprite("knight_1");
                 if(family=="floor")return CoveredFloorVisual255.LoadTile(level,owned);
                 if(family=="laser"&&level.guardianSealVersion442==1)return M46AtlasBank.GuardianGoalSprite();
                 Sprite variant=null;

@@ -1,0 +1,125 @@
+{
+    "level": 39,
+    "seed": 1555357820,
+    "budget": 25,
+    "expectedStatus": "Won",
+    "actions": [
+        {
+            "kind": "tap",
+            "before": "d3ef23b064104e6b",
+            "after": "7b01869be6c5ea57",
+            "ax": 1,
+            "ay": 9,
+            "bx": 0,
+            "by": 0
+        },
+        {
+            "kind": "swap",
+            "before": "7b01869be6c5ea57",
+            "after": "9c252f830cba5d6b",
+            "ax": 4,
+            "ay": 7,
+            "bx": 5,
+            "by": 7
+        },
+        {
+            "kind": "swap",
+            "before": "9c252f830cba5d6b",
+            "after": "e1f283ffda1668cb",
+            "ax": 4,
+            "ay": 8,
+            "bx": 4,
+            "by": 9
+        },
+        {
+            "kind": "swap",
+            "before": "e1f283ffda1668cb",
+            "after": "67329765731e52cb",
+            "ax": 3,
+            "ay": 6,
+            "bx": 4,
+            "by": 6
+        },
+        {
+            "kind": "swap",
+            "before": "67329765731e52cb",
+            "after": "dc32074a546edbf5",
+            "ax": 5,
+            "ay": 3,
+            "bx": 5,
+            "by": 4
+        },
+        {
+            "kind": "swap",
+            "before": "dc32074a546edbf5",
+            "after": "c4dc4b307b8d2539",
+            "ax": 3,
+            "ay": 6,
+            "bx": 3,
+            "by": 7
+        },
+        {
+            "kind": "swap",
+            "before": "c4dc4b307b8d2539",
+            "after": "b8ea3ac5741c9a0e",
+            "ax": 6,
+            "ay": 5,
+            "bx": 6,
+            "by": 6
+        },
+        {
+            "kind": "swap",
+            "before": "b8ea3ac5741c9a0e",
+            "after": "8bc908a28f5e35d3",
+            "ax": 3,
+            "ay": 5,
+            "bx": 3,
+            "by": 6
+        },
+        {
+            "kind": "swap",
+            "before": "8bc908a28f5e35d3",
+            "after": "df35d0bff5a17352",
+            "ax": 6,
+            "ay": 1,
+            "bx": 6,
+            "by": 2
+        },
+        {
+            "kind": "swap",
+            "before": "df35d0bff5a17352",
+            "after": "16e0790dbe94e128",
+            "ax": 0,
+            "ay": 8,
+            "bx": 1,
+            "by": 8
+        },
+        {
+            "kind": "swap",
+            "before": "16e0790dbe94e128",
+            "after": "d02d7ed697f7971a",
+            "ax": 3,
+            "ay": 0,
+            "bx": 4,
+            "by": 0
+        },
+        {
+            "kind": "swap",
+            "before": "d02d7ed697f7971a",
+            "after": "260b22f5cb37e026",
+            "ax": 5,
+            "ay": 6,
+            "bx": 5,
+            "by": 7
+        },
+        {
+            "kind": "swap",
+            "before": "260b22f5cb37e026",
+            "after": "04caa3c767e959b2",
+            "ax": 6,
+            "ay": 3,
+            "bx": 7,
+            "by": 3
+        }
+    ]
+}

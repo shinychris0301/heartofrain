@@ -1,0 +1,15 @@
+{
+  "candidateSHA256": "f111695936dae9ecbeca02dcef5032c3f0a99c6d27f7f86b77a3a35e6b4e205e",
+  "correctedSHA256": "cf79c8ed138f23d6690d1622ac0d1b92294f1a4cd8ea47cf988bac1f83a543ac",
+  "identicalPackagedBoards": 100,
+  "identicalPackagedArt": 453,
+  "stagedInputs": 1860,
+  "changedInputs": [
+    "HeartOfTheRain/App/PreLevel/Runtime/PreLevelAssets.cs",
+    "HeartOfTheRain/M48/Editor/M48ReviewMenu.cs",
+    "HeartOfTheRain/Verification/Editor/ChapterFinalePortraitPlayVerification.cs"
+  ],
+  "changedRuntime": [
+    "HeartOfTheRain/App/PreLevel/Runtime/PreLevelAssets.cs"
+  ]
+}

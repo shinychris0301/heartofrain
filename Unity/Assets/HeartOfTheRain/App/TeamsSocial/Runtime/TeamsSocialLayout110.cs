@@ -90,7 +90,7 @@ namespace HeartOfTheRain.App.TeamsSocial
             bool own=request.playerId==v.selfId;string id="online-life-"+request.requestId;float aw=saved?0:46,gap=saved?0:12,bw=width-aw-gap,bx=own?x:x+aw+gap;
             if(!saved){Art(r.content,id+"-avatar-base","TA_Badge_Cell",own?x+width-aw:x,y+5,aw,aw);Art(r.content,id+"-neutral-avatar","TA_Icon_People",own?x+width-aw+9:x+9,y+14,28,28,false,"#E7F6FC");}
             float actionW=Math.Min(124,bw*.47f),actionX=bx+bw-actionW-10;float heartsW=bw-actionW-28,hs=Math.Min(19,(heartsW-4*(float)Math.Min(3,heartsW*.025))/5),step=hs+Math.Min(3,heartsW*.025f);
-            string hint=own&&request.remaining>0&&request.state!="Open"&&!request.canCollect?T(request.collectBlockedReason=="FullLives"?"lives_full_hint":"service_unavailable"):"";
+            string hint=own&&v.deviceProgress471?T("device_claim_unavailable471"):own&&request.remaining>0&&request.state!="Open"&&!request.canCollect?T(request.collectBlockedReason=="FullLives"?"lives_full_hint":"service_unavailable"):"";
             float hintHeight=hint.Length==0?0:BodyHeight(hint,bw-28,12,v.font110)+8;
             float h=158+hintHeight;Art(r.content,id+"-base","TA_Panel_Cream",bx,y,bw,h);
             Text(r.content,id+"-name",own?T("you"):request.displayName,bx+14,y+8,bw-28,24,15,"#073354");
@@ -102,7 +102,7 @@ namespace HeartOfTheRain.App.TeamsSocial
             bool enabled=v.connected&&!v.busy&&!v.pending&&!v.offline110&&v.serviceReady110;
             string caption,action="disabled",tone="Green";
             if(pending){caption=T(v.lifePendingOperation110=="life.claim"?"claim_pending":v.lifePendingOperation110=="life.help"?"sending":"request_pending");if(!string.IsNullOrEmpty(v.lifeError110)){caption=T("retry");action="resume-pending";}}
-            else if(own){if(request.canCollect){caption=T("claim");action="claim-life:"+request.requestId;}else if(request.remaining>0&&request.state!="Open"){caption=T("collect_later");}else caption=T(request.state=="Claimed"?"claimed":request.state=="Open"?"waiting":"request_closed");}
+            else if(own){if(request.canCollect&&!v.deviceProgress471){caption=T("claim");action="claim-life:"+request.requestId;}else if(request.remaining>0&&request.state!="Open"){caption=T("collect_later");}else caption=T(request.state=="Claimed"?"claimed":request.state=="Open"?"waiting":"request_closed");}
             else if(request.canHelp){caption=T("help");action="help-life:"+request.requestId;}
             else caption=T(request.helped?"help_sent":request.state=="Open"?"waiting":request.received>=request.required?"request_full":"request_expired");
             Button(r.content,id+"-action",action,caption,actionX,y+74,actionW,48,(enabled||pending&&action=="resume-pending"&&v.connected&&!v.busy)&&action!="disabled",tone);
@@ -137,7 +137,8 @@ namespace HeartOfTheRain.App.TeamsSocial
             }
             long phase=System.Diagnostics.Stopwatch.GetTimestamp();NavigationDiagnostics124.Shared.Record(NavigationEvent124.TeamsChatHeader,(int)Math.Round((phase-started)*1000.0/System.Diagnostics.Stopwatch.Frequency));
             float status=v.pending?154:string.IsNullOrEmpty(v.lifeError110)&&string.IsNullOrEmpty(v.status)?0:64;
-            float actions=v.giftsOpen110||v.mail110||v.pending?0:v.composing110?98:60;float bottom=v.keyboard110?10:dh;
+            float deviceNote=v.deviceProgress471&&!v.giftsOpen110&&!v.mail110&&!v.pending&&!v.composing110?BodyHeight(T("device_request_unavailable471"),cw-12,12,v.font110)+8:0;
+            float actions=(v.giftsOpen110||v.mail110||v.pending?0:v.composing110?98:60)+deviceNote;float bottom=v.keyboard110?10:dh;
             r.viewportY=top;r.viewportHeight=Math.Max(0,h-bottom-actions-status-top-9);float y=5;
             if(v.giftsOpen110){foreach(var request in v.ownedLives110?.requests??new SocialLifeRequest110[0])y+=RequestCard(r,v,request,x,y,cw,true);if(v.ownedLives110?.hasMore==true){Button(r.content,"online-saved-more","more-saved-lives",OnlineTeamsText82.T("More"),x,y,cw,48,enabled);y+=58;}if(v.ownedLives110!=null&&v.ownedLives110.requests.Length==0)Text(r.content,"online-saved-empty",T("claimed"),x+12,y,cw-24,48,17,"#E7F6FC",false);}
             else if(v.mail110){HeartOfTheRain.App.TeamsMail.TeamsMailLayout111.Content(r,v,x,ref y,cw);}
@@ -154,7 +155,7 @@ namespace HeartOfTheRain.App.TeamsSocial
                 float ay=h-bottom-status-actions;
                 if(!v.pending&&v.composing110){Art(r.chrome,"online-composer-base","TA_Panel_Cream",x,ay,cw,92);Art(r.chrome,"online-message-input-art","TA_Field",x+9,ay+9,cw-80,64);var input=Add(r.chrome,"online-message-input","input",x+20,ay+17,cw-103,46);input.label=T("compose_placeholder");input.fontSize=15;input.color="#073354";input.action=v.composerAvailable110?"":"disabled";
                     string clean;Button(r.chrome,"online-compose-send","send","",x+cw-66,ay+10,56,56,v.composerAvailable110&&SocialBackendClient82.TryMessageDraft110(v.messageDraft110,out clean));Art(r.chrome,"online-compose-send-icon","TC_Icon_Send",x+cw-54,ay+22,32,32,false,"#FFFFFF");bool invalid;string count=DraftCount110(v.messageDraft110,out invalid);Text(r.chrome,"online-message-count",count,x+12,ay+72,cw-24,18,11,invalid?"#B2412C":"#688CA5");
-                }else if(!v.pending){float half=(cw-12)/2;long wait=(v.life110?.nextRequestAt??0)-v.now110;string caption=v.lifePendingOperation110=="life.request"?T("request_pending"):wait>0?T("request_again")+"\n"+Countdown(wait):T("request_lives");bool existing=v.life110?.ownRequest?.state=="Open";Button(r.chrome,"online-request-lives","request-lives",caption,x,ay,half,48,enabled&&v.serviceReady110&&(wait<=0||existing),"Green");Button(r.chrome,"online-compose","compose",T("message"),x+half+12,ay,half,48,v.composerAvailable110);}
+                }else if(!v.pending){float half=(cw-12)/2;long wait=(v.life110?.nextRequestAt??0)-v.now110;string caption=v.lifePendingOperation110=="life.request"?T("request_pending"):wait>0?T("request_again")+"\n"+Countdown(wait):T("request_lives");bool existing=v.life110?.ownRequest?.state=="Open";Button(r.chrome,"online-request-lives","request-lives",caption,x,ay,half,48,enabled&&v.serviceReady110&&!v.deviceProgress471&&(wait<=0||existing),"Green");Button(r.chrome,"online-compose","compose",T("message"),x+half+12,ay,half,48,v.composerAvailable110);if(deviceNote>0)Text(r.chrome,"online-device-life-note471",T("device_request_unavailable471"),x+6,ay+54,cw-12,deviceNote-8,12,"#E7F6FC",true,"chatbody110");}
             }
             r.content.height=Math.Max(r.viewportHeight,y+8);
             long next=System.Diagnostics.Stopwatch.GetTimestamp();NavigationDiagnostics124.Shared.Record(NavigationEvent124.TeamsChatContent,(int)Math.Round((next-phase)*1000.0/System.Diagnostics.Stopwatch.Frequency));

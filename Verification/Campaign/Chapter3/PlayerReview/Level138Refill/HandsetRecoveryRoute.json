@@ -1,0 +1,35 @@
+{
+    "level": 138,
+    "seed": 0,
+    "budget": 5,
+    "expectedStatus": "Won",
+    "actions": [
+        {
+            "kind": "swap",
+            "before": "816e63483d73a4b8",
+            "after": "0022c93284ef2ddb",
+            "ax": 6,
+            "ay": 4,
+            "bx": 6,
+            "by": 5
+        },
+        {
+            "kind": "tap",
+            "before": "0022c93284ef2ddb",
+            "after": "1432e20bb20e3555",
+            "ax": 6,
+            "ay": 7,
+            "bx": 0,
+            "by": 0
+        },
+        {
+            "kind": "swap",
+            "before": "1432e20bb20e3555",
+            "after": "b80c4ea42ab1bf32",
+            "ax": 2,
+            "ay": 7,
+            "bx": 3,
+            "by": 7
+        }
+    ]
+}

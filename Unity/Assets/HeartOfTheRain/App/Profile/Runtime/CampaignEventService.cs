@@ -17,12 +17,12 @@ namespace HeartOfTheRain.App.Profile {
         public CampaignEventTier[] tiers=new CampaignEventTier[0];
         public void Validate(){
             if(!CampaignEventModel.Id(eventId)||!CampaignEventModel.Id(instanceId)||!CampaignEventModel.Id(configVersion)||
-               unlockClears<0||unlockClears>=50||startsAt<0||endsAt<=startsAt||endsAt>CampaignEventModel.MaxTime||
+               unlockClears<0||unlockClears>=CampaignProgression.MaxSupportedLevel||startsAt<0||endsAt<=startsAt||endsAt>CampaignEventModel.MaxTime||
                claimGraceSeconds<0||claimGraceSeconds>CampaignEventModel.MaxTime-endsAt||tiers==null||tiers.Length<1||tiers.Length>50)
                 throw new InvalidOperationException("Invalid local event definition");
             var ids=new HashSet<string>();int previous=0;
             foreach(var tier in tiers){
-                if(tier==null||!CampaignEventModel.Id(tier.id)||!ids.Add(tier.id)||tier.wins<=previous||tier.wins>50-unlockClears||tier.grant==null)
+                if(tier==null||!CampaignEventModel.Id(tier.id)||!ids.Add(tier.id)||tier.wins<=previous||tier.wins>CampaignProgression.MaxSupportedLevel-unlockClears||tier.grant==null)
                     throw new InvalidOperationException("Invalid local event tier");
                 tier.grant.Validate();
                 if(tier.grant.stars!=0||tier.grant.coins==0&&!tier.grant.starting.Any(n=>n>0)&&!tier.grant.tools.Any(n=>n>0))
@@ -119,7 +119,7 @@ namespace HeartOfTheRain.App.Profile {
                 if(!identities.Add(rules.eventId+"/"+rules.instanceId)||run.definitionHash!=Hash(rules)||
                    run.joinedAt<rules.startsAt||run.joinedAt>=rules.endsAt||run.lastObserved<run.joinedAt||run.lastObserved>MaxTime||
                    run.joinedCompleted<rules.unlockClears||run.joinedCompleted>p.completed||
-                   rules.tiers.Last().wins>50-run.joinedCompleted||run.contributions==null||run.pendingContributions==null||run.claimedTiers==null||
+                   rules.tiers.Last().wins>CampaignProgression.MaxSupportedLevel-run.joinedCompleted||run.contributions==null||run.pendingContributions==null||run.claimedTiers==null||
                    run.contributions.Count>rules.tiers.Last().wins||run.claimedTiers.Distinct().Count()!=run.claimedTiers.Count)
                     throw new InvalidOperationException("Invalid frozen event run");
                 var contributionIds=new HashSet<string>();long previous=run.joinedAt;int expected=run.joinedCompleted;
@@ -132,7 +132,7 @@ namespace HeartOfTheRain.App.Profile {
                         throw new InvalidOperationException("Invalid event contribution receipt");
                     previous=contribution.observedAt;
                 }
-                if(run.pendingContributions.Count>50-run.joinedCompleted-run.contributions.Count)throw new InvalidOperationException("Invalid pending event journal");
+                if(run.pendingContributions.Count>CampaignProgression.MaxSupportedLevel-run.joinedCompleted-run.contributions.Count)throw new InvalidOperationException("Invalid pending event journal");
                 if(run.pendingContributions.Count>0&&(Complete(run)||run.contributions.Count>=rules.tiers.Last().wins))throw new InvalidOperationException("Completed event retains pending points");
                 foreach(var pending in run.pendingContributions){
                     AttemptRecord attempt;
@@ -169,7 +169,7 @@ namespace HeartOfTheRain.App.Profile {
             long? captured=profile.TryCampaignEventTime();
             if(!captured.HasValue)return new CampaignEventSnapshot{state="TimeUnavailable",completed=p.completed,target=definition.tiers.Last().wins,remaining=-1,claimRemaining=-1};
             long now=captured.Value;
-            string state=p.completed<definition.unlockClears?"Locked":definition.tiers.Last().wins>50-p.completed?"Exhausted":
+            string state=p.completed<definition.unlockClears?"Locked":definition.tiers.Last().wins>CampaignProgression.MaxSupportedLevel-p.completed?"Exhausted":
                 now<definition.startsAt?"Scheduled":now>=definition.endsAt?"Expired":"Ready";
             return new CampaignEventSnapshot{state=state,clockAvailable=true,canJoin=state=="Ready"&&!p.attempts.Any(a=>a.state=="Started"||a.state=="Reserved"),completed=p.completed,
                 target=definition.tiers.Last().wins,observedNow=now,remaining=Math.Max(0,definition.endsAt-now)};
@@ -186,7 +186,7 @@ namespace HeartOfTheRain.App.Profile {
                 if(command!=null)throw new InvalidOperationException("Event command was reused");
                 long now=observed??(observed=profile.CampaignEventTime()).Value;
                 if(p.attempts.Any(a=>a.state=="Started"||a.state=="Reserved")||p.completed<frozen.unlockClears||
-                   frozen.tiers.Last().wins>50-p.completed||now<frozen.startsAt||now>=frozen.endsAt)
+                   frozen.tiers.Last().wins>CampaignProgression.MaxSupportedLevel-p.completed||now<frozen.startsAt||now>=frozen.endsAt)
                     throw new InvalidOperationException("Cannot join this local event");
                 var run=new CampaignEventRun{commandId=commandId,definition=frozen.Copy(),definitionHash=hash,joinedAt=now,lastObserved=now,joinedCompleted=p.completed};
                 p.campaignEvents.Add(run);return run;

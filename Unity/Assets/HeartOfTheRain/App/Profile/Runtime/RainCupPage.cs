@@ -17,14 +17,21 @@ namespace HeartOfTheRain.App.Profile {
         readonly Dictionary<string,RectTransform> nodes=new Dictionary<string,RectTransform>();RainCupView view;bool busy;string joinCommand;long lastSecond=-1;int lastRivalHash;int revision;Vector2Int dimensions;Rect lastSafe;float scale;
         public bool IsVisible=>canvas&&canvas.gameObject.activeSelf;
         public void Configure(HomePage home,PreLevelAssets assets,PlayerProfileHost profile){this.home=home;this.assets=assets;this.profile=profile;home.NavigationRequested.AddListener(Route);}
-        void Route(string route){if(route=="cup"||route=="drawer-cup")Show();else if(route=="home"||route=="journey"||route=="leaderboard"||route=="teams"||route=="team"||route=="shop"||route=="settings"||route=="coins"||route=="daily"||route=="drawer-daily"||route=="wellworks"||route=="drawer-wellworks")Hide(false);}
+        void Route(string route){if(route=="cup"||route=="drawer-cup")Show();else if(route=="home"||route=="journey"||route=="leaderboard"||route=="teams"||route=="team"||route=="shop"||route=="settings"||route=="coins"||route=="daily"||route=="drawer-daily")Hide(false);}
         // First use from Home loads the art off the tap frame, so Home stays responsive.
         // A switch from another open page keeps its immediate hand-over.
         bool designLoading;
-        System.Collections.IEnumerator LoadDesignThenShow(){designLoading=true;yield return RainCupDesignAssets.LoadAsync();designLoading=false;design=RainCupDesignAssets.Load();Show();}
+        System.Collections.IEnumerator LoadDesignThenShow(){designLoading=true;yield return RainCupDesignAssets.LoadAsync();designLoading=false;design=RainCupDesignAssets.Load();if(!PlayerOpenedOtherPage(home))Show();}
+        // While the first design load runs, Home stays interactive. If the player has since opened a page this
+        // one does not close (Settings, Shop, Prize Wheel, Profile), opening on top would stack two overlays.
+        // Rain Cup can replace an automatic Daily Gift.
+        internal static bool PlayerOpenedOtherPage(HomePage home){
+            var settings=home.GetComponent<HeartOfTheRain.App.AppSettings.AppSettingsPage>();var shop=home.GetComponent<HeartOfTheRain.App.Shop.ShopPage>();
+            var wheel=home.GetComponent<PrizeWheelPage>();var profile=home.GetComponent<ProfilePage>();
+            return settings&&settings.IsVisible||shop&&shop.IsVisible||wheel&&wheel.IsVisible||profile&&profile.IsVisible;
+        }
         public void Show(){var flow=home.GetComponent<HomeLevelFlow>();if(!flow||!flow.CanOpenAppSettings||designLoading)return;if(!design&&home.PresentationInteractable){StartCoroutine(LoadDesignThenShow());return;}presentationEpoch++;LoadView();
             var gift=home.GetComponent<DailyGiftPage>();if(gift)gift.Hide(false);
-            var works=home.GetComponent<WellworksPage>();if(works)works.Hide(false);
             var journey=home.GetComponent<HeartOfTheRain.App.Journey.JourneyPage>();if(journey)journey.Hide(false);
             var ranks=home.GetComponent<HeartOfTheRain.App.Leaderboard.LeaderboardPage>();if(ranks)ranks.Hide(false);
             var teams=home.GetComponent<HeartOfTheRain.App.Teams.TeamsPage>();if(teams)teams.Hide(false);

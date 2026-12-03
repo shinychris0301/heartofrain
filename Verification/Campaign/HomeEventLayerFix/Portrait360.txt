@@ -1,0 +1,4 @@
+PASS: 506 native Unity Home checks at 360x800. Unity 2022.3.62f3.
+Accent pixels changed by 16 RGB levels or more (normalized animation time): daily 0.33: 118, daily 0.77: 44, daily 0.88: 33, wellworks 0.23: 200, wellworks 0.50: 18, cup 0.32: 87, cup 0.65: 30, cup 0.82: 25, prize-wheel 0.28: 98, prize-wheel 0.44: 91, prize-wheel 0.60: 39, prize-wheel 0.87: 103, team 0.22: 118, team 0.49: 145, team 0.80: 105
+Motion-only contrast pixels: daily=1528, wellworks=1656, cup=1979, prize-wheel=1196, team=1626
+Verified old icon pixels replaced by the clean plate: daily=1680 (38 beyond the old aperture, 134 vacated in motion, 0 neighboring backing matches), wellworks=1448 (54 beyond the old aperture, 123 vacated in motion, 6 neighboring backing matches), cup=1330 (31 beyond the old aperture, 96 vacated in motion, 0 neighboring backing matches), team=1398 (82 beyond the old aperture, 71 vacated in motion, 0 neighboring backing matches)

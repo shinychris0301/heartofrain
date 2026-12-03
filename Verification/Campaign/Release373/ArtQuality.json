@@ -1,0 +1,106 @@
+{
+  "masterSHA256": "621751a58174a6afe1657fb85b9d6246bce9d60332d193600c5db2592e69063a",
+  "gallerySHA256": "0e89a32eba930a5e40cecf9e6a0ad8bd1598bcd1eb8d3c1dc60897814bc06dbb",
+  "runtimeJpegSHA256": "593586598d90f922989ce13393ef98ac59adc0c7d0243dc96ac9defc1a33efc1",
+  "runtimeJpegPSNR": 50.32,
+  "packagedRGB24PSNR": 50.32,
+  "oldTexture": {
+    "width": 576,
+    "height": 1024,
+    "bytes": 147456,
+    "format": 51,
+    "mipCount": 1
+  },
+  "newTexture": {
+    "width": 941,
+    "height": 1672,
+    "bytes": 4720056,
+    "format": 3,
+    "mipCount": 1
+  },
+  "otherIdenticalChapterTextures": 97,
+  "androidHome": [
+    {
+      "size": [
+        900,
+        1600
+      ],
+      "comparison": [
+        {
+          "region": "Peter's face",
+          "bounds": [
+            333,
+            403,
+            523,
+            573
+          ],
+          "beforePSNR": 27.22,
+          "afterPSNR": 49.64
+        },
+        {
+          "region": "village",
+          "bounds": [
+            219,
+            172,
+            664,
+            321
+          ],
+          "beforePSNR": 26.23,
+          "afterPSNR": 49.56
+        },
+        {
+          "region": "embroidery",
+          "bounds": [
+            270,
+            594,
+            661,
+            811
+          ],
+          "beforePSNR": 26.51,
+          "afterPSNR": 49.12
+        },
+        {
+          "region": "hands and map",
+          "bounds": [
+            245,
+            816,
+            633,
+            1026
+          ],
+          "beforePSNR": 27.84,
+          "afterPSNR": 49.63
+        }
+      ]
+    },
+    {
+      "size": [
+        1080,
+        2400
+      ],
+      "comparison": [
+        {
+          "region": "upper village",
+          "bounds": [
+            360,
+            260,
+            722,
+            485
+          ],
+          "beforePSNR": 26.25,
+          "afterPSNR": 51.32
+        },
+        {
+          "region": "central figures",
+          "bounds": [
+            360,
+            580,
+            720,
+            1080
+          ],
+          "beforePSNR": 26.27,
+          "afterPSNR": 51.27
+        }
+      ]
+    }
+  ]
+}

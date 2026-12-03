@@ -225,7 +225,10 @@ namespace HeartOfTheRain.App.OnlineSocial
         }
         public void GetTeams(string after, int limit, Action<SocialReply82<SocialTeams82>> done)=>GetTeams(after,limit,"",done);
         public void GetTeams(string after, int limit,string search, Action<SocialReply82<SocialTeams82>> done) {
-            string query = null; if(!Input(done, () => {string clean;Need(TryTeamSearch109(search,out clean));query=PageQuery(after,limit)+(clean.Length==0?"":"&query="+Uri.EscapeDataString(clean));})) return;
+            GetTeams(after,limit,search,false,done);
+        }
+        public void GetTeams(string after,int limit,string search,bool availableOnly,Action<SocialReply82<SocialTeams82>> done) {
+            string query = null; if(!Input(done, () => {string clean;Need(TryTeamSearch109(search,out clean));query=PageQuery(after,limit)+(clean.Length==0?"":"&query="+Uri.EscapeDataString(clean))+(availableOnly?"&availableOnly=true":"");})) return;
             Send("GET", "/v1/teams" + query, null, json => Read<SocialTeams82>(json, row => {
                 Page(row); object own = SocialJson82.Field(row, "myTeamId"); Need(own == null || own is string && Id((string)own)); foreach(var item in Array(row, "teams", limit)) Team(Obj(item));
             }), done);

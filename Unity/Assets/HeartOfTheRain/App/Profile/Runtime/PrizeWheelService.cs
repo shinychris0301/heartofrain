@@ -58,10 +58,13 @@ namespace HeartOfTheRain.App.Profile {
 
     /// <summary>Atomically settles a spin in the local economy profile.</summary>
     public sealed class PrizeWheelService {
-        public const int PaidSpinCoins = 300;
-        const int Version = 2;
+        public const int PaidSpinCoins = 100;
+        const int Version = 3;
+        const int PreviousVersion = 2;
+        const int PreviousPaidSpinCoins = 300;
         const int LegacyVersion = 1;
         const int LegacyPaidSpinCoins = 200;
+        const int CoinSlot = 0;
         const int LifeSlot = 3;
         const long LastUtcDay = 2932896;
 
@@ -75,8 +78,8 @@ namespace HeartOfTheRain.App.Profile {
             new PrizeWheelPrize(PrizeWheelKind.Bomb, 1),
             new PrizeWheelPrize(PrizeWheelKind.GoldenSeeker, 1)
         });
-        static readonly IReadOnlyList<PrizeWheelPrize> LegacyFullLivesPrizes = WithCoinSubstitute(LegacyPrizes, 25);
-        static readonly IReadOnlyList<PrizeWheelPrize> StandardPrizes = Array.AsReadOnly(new[] {
+        static readonly IReadOnlyList<PrizeWheelPrize> LegacyFullLivesPrizes = WithCoinPrize(LegacyPrizes, LifeSlot, 25);
+        static readonly IReadOnlyList<PrizeWheelPrize> PreviousPrizes = Array.AsReadOnly(new[] {
             new PrizeWheelPrize(PrizeWheelKind.Coins, 100),
             new PrizeWheelPrize(PrizeWheelKind.Hammer, 2),
             new PrizeWheelPrize(PrizeWheelKind.Rocket, 3),
@@ -86,11 +89,15 @@ namespace HeartOfTheRain.App.Profile {
             new PrizeWheelPrize(PrizeWheelKind.Bomb, 2),
             new PrizeWheelPrize(PrizeWheelKind.RainbowOrb, 1)
         });
-        static readonly IReadOnlyList<PrizeWheelPrize> FullLivesPrizes = WithCoinSubstitute(StandardPrizes, 150);
+        static readonly IReadOnlyList<PrizeWheelPrize> PreviousFullLivesPrizes = WithCoinPrize(PreviousPrizes, LifeSlot, 150);
+        static readonly IReadOnlyList<PrizeWheelPrize> StandardPrizes = WithCoinPrize(PreviousPrizes, CoinSlot, 200);
+        static readonly IReadOnlyList<PrizeWheelPrize> FullLivesPrizes = WithCoinPrize(StandardPrizes, LifeSlot, 150);
 
-        static IReadOnlyList<PrizeWheelPrize> WithCoinSubstitute(IReadOnlyList<PrizeWheelPrize> prizes, int coins) =>
-            Array.AsReadOnly(prizes.Select((prize, slot) =>
-                slot == LifeSlot ? new PrizeWheelPrize(PrizeWheelKind.Coins, coins) : prize).ToArray());
+        static IReadOnlyList<PrizeWheelPrize> WithCoinPrize(IReadOnlyList<PrizeWheelPrize> prizes, int slot, int coins) {
+            var updated = prizes.ToArray();
+            updated[slot] = new PrizeWheelPrize(PrizeWheelKind.Coins, coins);
+            return Array.AsReadOnly(updated);
+        }
 
         readonly ProfileService profile;
         readonly Func<long> utcNow;
@@ -222,16 +229,18 @@ namespace HeartOfTheRain.App.Profile {
             var commands = new HashSet<string>();
             long latestFree = -1;
             foreach (var receipt in receipts) {
-                bool legacy = receipt?.CatalogVersion == LegacyVersion;
-                int paidCost = legacy ? LegacyPaidSpinCoins : PaidSpinCoins;
-                var catalog = legacy
-                    ? (receipt.LifePrizeAvailable ? LegacyPrizes : LegacyFullLivesPrizes)
-                    : (receipt?.LifePrizeAvailable == true ? StandardPrizes : FullLivesPrizes);
                 if (receipt == null || !Guid.TryParseExact(receipt.CommandId, "N", out var id)
                     || id.ToString("N") != receipt.CommandId || !commands.Add(receipt.CommandId)
-                    || (!legacy && receipt.CatalogVersion != Version) || receipt.Day < 0 || receipt.Day > LastUtcDay
-                    || (receipt.Cost != 0 && receipt.Cost != paidCost)
-                    || (receipt.Cost == 0 ? receipt.Day <= latestFree : receipt.Day > latestFree)
+                    || receipt.Day < 0 || receipt.Day > LastUtcDay
+                    || (receipt.Cost == 0 ? receipt.Day <= latestFree : receipt.Day > latestFree))
+                    throw new InvalidOperationException("Invalid Prize Wheel receipt");
+                var (paidCost, catalog) = receipt.CatalogVersion switch {
+                    LegacyVersion => (LegacyPaidSpinCoins, receipt.LifePrizeAvailable ? LegacyPrizes : LegacyFullLivesPrizes),
+                    PreviousVersion => (PreviousPaidSpinCoins, receipt.LifePrizeAvailable ? PreviousPrizes : PreviousFullLivesPrizes),
+                    Version => (PaidSpinCoins, receipt.LifePrizeAvailable ? StandardPrizes : FullLivesPrizes),
+                    _ => throw new InvalidOperationException("Invalid Prize Wheel receipt")
+                };
+                if ((receipt.Cost != 0 && receipt.Cost != paidCost)
                     || receipt.PrizeIndex < 0 || receipt.PrizeIndex >= catalog.Count)
                     throw new InvalidOperationException("Invalid Prize Wheel receipt");
                 var prize = catalog[receipt.PrizeIndex];

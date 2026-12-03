@@ -1,0 +1,143 @@
+{
+  "level": 74,
+  "columns": 9,
+  "rows": 10,
+  "gridTopDown": [
+    "BBFFFFFBB",
+    "BBFFFFFBB",
+    "BBFFFFFBB",
+    "BBFFFFFBB",
+    "BBFFFFFBB",
+    "BBFFFFFBB",
+    "BBrrgrgBB",
+    "BBgbbgyBB",
+    "JBBrggBBJ",
+    "JBBbbrBBJ"
+  ],
+  "legend": {
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "F": "flower/foliage cover",
+    "B": "colored-bulb cabinet cell",
+    "J": "jar"
+  },
+  "moves": 22,
+  "goals": {
+    "syrupBottles": 2,
+    "bulbs": 40,
+    "foliage": 30,
+    "darkFloor": 90
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_7e7bd2ec-9444-4742-826d-2f9983c5b8c6/Screens/20261119T014806_214638700_BS_L074_OpeningBoard.png",
+      "sha256": "091f6ea56c07f54c8bfe7ef1dac928d58b31d5bbde9f598514f3abdb20881f31"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_74_FIELD_NOTES.md",
+      "sha256": "c1dd65416e487012af137b6be18d528b7077a69ea557e2428b761ea5576bdffc"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      213,
+      512
+    ],
+    "pitch": [
+      59.3,
+      59.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "syrupBottle",
+      "x": 0,
+      "row": 8,
+      "width": 1,
+      "height": 2
+    },
+    {
+      "type": "syrupBottle",
+      "x": 8,
+      "row": 8,
+      "width": 1,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 0,
+      "row": 0,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 0,
+      "row": 2,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 0,
+      "row": 4,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 0,
+      "row": 6,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 7,
+      "row": 0,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 7,
+      "row": 2,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 7,
+      "row": 4,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 7,
+      "row": 6,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 1,
+      "row": 8,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 6,
+      "row": 8,
+      "width": 2,
+      "height": 2
+    }
+  ],
+  "uncertainties": [
+    "Foliage conceals underlying regular colors."
+  ]
+}

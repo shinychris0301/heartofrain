@@ -49,23 +49,43 @@ namespace HeartOfTheRain.App.Celebrations
     }
     [Serializable] public struct CelebrationGeometry
     {
+        public const float PlaqueTop=12f;
+        public const float PortraitPlaqueHeight=88f;
         public float width,height,stageX,stageY,stageW,stageH,captionX,captionY,captionW,captionH;
-        public float dariaX,dariaY,dariaSize,buttonX,buttonY,buttonW;
+        public float dariaX,dariaY,dariaSize,buttonX,buttonY,buttonW,buttonH;
         public bool landscape;
         public static CelebrationGeometry Build(float width,float height)
         {
             var g=new CelebrationGeometry {width=Math.Max(320,width),height=Math.Max(320,height)};
             g.landscape=g.width/g.height>1.25f;
             g.captionW=g.landscape?Math.Min(330,g.width*.43f):Math.Min(520,g.width-28);
-            g.captionH=g.landscape?Math.Min(210,g.height-110):182;
+            g.captionH=g.landscape?Math.Min(210,g.height-110):138;
             g.captionX=g.landscape?g.width-g.captionW-16:(g.width-g.captionW)/2;
-            g.captionY=g.height-g.captionH-18;
+            g.captionY=g.height-g.captionH-(g.landscape?18:12);
             g.stageX=0;g.stageY=0;g.stageW=g.landscape?g.width-g.captionW-28:g.width;g.stageH=g.height;
-            g.dariaSize=g.landscape?Math.Min(g.stageW*.73f,g.height*.70f):Math.Min(g.stageW*.77f,Math.Max(1,g.captionY-100));
-            g.dariaX=Math.Max(6,(g.stageW-g.dariaSize)*.12f);
-            g.dariaY=(g.landscape?g.height-18:g.captionY+4)-g.dariaSize;
+            if(g.landscape)
+            {
+                g.dariaSize=Math.Min(g.stageW*.73f,g.height*.70f);
+                g.dariaX=Math.Max(6,(g.stageW-g.dariaSize)*.12f);
+                g.dariaY=g.height-18-g.dariaSize;
+            }
+            else
+            {
+                // The transparent padding varies across the mesh poses. Frame their
+                // combined visible bounds, which also contain the reduced-motion still.
+                const float left=.122f,right=.84f,top=.086f,bottom=.892f;
+                float topLimit=PlaqueTop+PortraitPlaqueHeight+4;
+                float availableHeight=Math.Max(1,g.captionY-8-topLimit);
+                float visibleHeight=bottom-top;
+                g.dariaSize=Math.Min(g.stageW*1.26f,availableHeight/visibleHeight);
+                g.dariaX=(g.stageW-g.dariaSize*(left+right))*.5f;
+                // Tuck the bottom of the portrait behind the dialogue card so the
+                // cropped waist has a natural edge on tall displays as well.
+                g.dariaY=g.captionY+22-bottom*g.dariaSize;
+            }
             g.buttonW=Math.Min(226,g.captionW-36);g.buttonX=g.captionX+(g.captionW-g.buttonW)/2;
-            g.buttonY=g.captionY+g.captionH-66;
+            g.buttonH=g.landscape?56:48;
+            g.buttonY=g.captionY+g.captionH-g.buttonH-(g.landscape?10:8);
             return g;
         }
     }

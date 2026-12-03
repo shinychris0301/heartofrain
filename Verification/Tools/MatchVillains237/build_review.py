@@ -9,6 +9,9 @@ Windows captures retain their host capture identity.
 Levels.csv is the manual coverage registry. Only status=completed plus an existing
 local completion_evidence file counts; screenshot names never imply a completion.
 The file is initialized to 100 pending rows ONLY when it does not already exist.
+An optional CoverageUnionSelection.json explicitly pins a cross-profile union.
+Its bound audits/registry/ledgers are rechecked before it can supply the primary
+unique-level count; invalid selections visibly fall back to the original registry.
 Optional Findings.json: {"blocker_status": "...", "known_gaps": ["..."],
 "observations": [{"category": "Power-ups", "title": "...", "summary": "...",
 "qualification": "Observed", "evidence": ["Screens/example.png"]}]}.
@@ -26,6 +29,7 @@ from pathlib import Path
 import re
 import tempfile
 from urllib.parse import quote
+from audit_native_campaign import reviewed_progression_completion
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_EVIDENCE = ROOT / "Verification/Evidence/MatchVillains237"
@@ -107,6 +111,82 @@ class Review:
         except OSError as error:
             self.warnings.append(f"{path.name}: {error}")
         return rows
+
+    def selected_coverage(self, original_completed):
+        """Recheck an explicit frozen union; never discover a 'latest' audit."""
+        original_completed = set(original_completed)
+        fallback = {"authority": "manual_registry", "selection_status": "absent",
+                    "completed_levels": sorted(original_completed),
+                    "completed_level_count": len(original_completed),
+                    "missing_levels": sorted(set(range(1, 101)) - original_completed)}
+        selection_path = self.evidence / "CoverageUnionSelection.json"
+        if not selection_path.exists():
+            return fallback
+        try:
+            from audit_campaign_union import CoverageUnion
+            verifier = CoverageUnion(self.evidence)
+            selection = json.loads(verifier.local("CoverageUnionSelection.json").read_text(encoding="utf-8-sig"))
+            if (not isinstance(selection, dict) or type(selection.get("schema_version")) is not int
+                    or selection["schema_version"] != 1):
+                raise ValueError("unsupported coverage selection contract")
+            pin = selection["union_report"]
+            report, proof = verifier.report(pin["file"], pin["sha256"])
+            if (type(report.get("schema_version")) is not int or report["schema_version"] != 1
+                    or report.get("audit_kind") != "offline_cross_profile_coverage_union"):
+                raise ValueError("unsupported selected union contract")
+            sources = report["sources"]
+            original, native = sources["original_audit"], sources["native_audit"]
+            rebuilt = verifier.combine(original["file"], original["sha256"],
+                                       native["file"], native["sha256"],
+                                       registry="Levels.csv", current_sidecar="ObservedLevels.json")
+            if set(rebuilt["original_completed_levels"]) != original_completed:
+                raise ValueError("selected original audit differs from eligible registry rows")
+
+            def stable(value):
+                value = json.loads(json.dumps(value))
+                value.pop("created_utc", None)
+                # This later sidecar supplies no completions. Preserve its frozen
+                # audit hash/qualification while allowing new pending observations.
+                sidecar = value["sources"]["original_sidecar_binding"]
+                sidecar.pop("current_sidecar", None)
+                sidecar.pop("matches_frozen_audit", None)
+                # JSON comparison also rejects bool/int or int/float forgeries.
+                return json.dumps(value, sort_keys=True, separators=(",", ":"))
+
+            if stable(report) != stable(rebuilt):
+                raise ValueError("selected union differs from rechecked source assertions")
+            return {"authority": "audited_cross_profile_union", "selection_status": "verified",
+                    "selection": "CoverageUnionSelection.json", "union_report": proof,
+                    "completed_levels": rebuilt["completed_levels"],
+                    "completed_level_count": rebuilt["completed_level_count"],
+                    "missing_levels": rebuilt["missing_levels"],
+                    "original_completed_levels": rebuilt["original_completed_levels"],
+                    "native_completed_levels": rebuilt["native_completed_levels"],
+                    "replayed_levels_counted_once": rebuilt["replayed_levels_counted_once"],
+                    "new_native_levels": rebuilt["new_native_levels"],
+                    "target_complete": rebuilt["target_complete"],
+                    "current_sidecar_matches_selected_snapshot": (
+                        sources["original_sidecar_binding"]["current_sidecar"]
+                        == rebuilt["sources"]["original_sidecar_binding"]["current_sidecar"])}
+        except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+            warning = "Selected cross-profile coverage rejected: " + str(error)
+            self.warnings.append(warning)
+            return {**fallback, "selection_status": "rejected", "selection_error": warning}
+
+    def coverage_note(self, coverage):
+        if coverage["authority"] == "audited_cross_profile_union":
+            return ("<p>Count is the unique union of explicitly selected, hash-bound original and native profile audits. "
+                    "Repeated level clears count once; per-profile attempts remain separate. "
+                    + self.link(coverage["union_report"]["file"], "Selected coverage union") + " · "
+                    + self.link(coverage["selection"], "Explicit selection")
+                    + ". Audit/registry/ledger bindings were rechecked; this generator does not recognize wins inside pixels, "
+                    "rerun the underlying source audits, or establish continuous footage, timing, sound or human difficulty.</p>")
+        rejection = ("<p class='missing'>" + esc(coverage["selection_error"])
+                     + ". The primary count uses only the eligible original manual registry.</p>"
+                     if coverage["selection_status"] == "rejected" else "")
+        return (rejection + "<p>Count comes exclusively from unique manual <code>Levels.csv</code> rows with <code>status=completed</code> "
+                "and an existing local <code>completion_evidence</code> file. Filename patterns are never used to infer progress. "
+                "The registry is a reviewer's assertion; this generator does not inspect a win inside images or video.</p>")
 
     def source_record(self, row, prefix, journal=None):
         """Normalize paths without changing the underlying source receipts."""
@@ -588,7 +668,7 @@ class Review:
                           + ". Host samples are not native Android timing.</p></details>")
         return "".join(pieces)
 
-    def native_campaign(self):
+    def native_campaign(self, union_selected=False):
         """Render explicitly maintained native ledgers without merging their journals/counts."""
         directory = self.evidence / "ADBBlueStacks/NativeCampaign/Levels"
         rows = []
@@ -669,10 +749,22 @@ class Review:
             opening = value.get("opening") if isinstance(value.get("opening"), dict) else {}
             outcome = value.get("outcome") if isinstance(value.get("outcome"), dict) else {}
             sessions = value.get("video_sessions") if isinstance(value.get("video_sessions"), list) else []
+            priors = value.get("prior_attempts", [])
+            prior_refs_bound = isinstance(priors, list) and all(bound(item) for item in priors)
+            idle_history = value.get("zero_input_source_history", [])
+            history_refs_bound = (isinstance(idle_history, list) and all(isinstance(item, dict)
+                                  and item.get("reviewed_input_dispatches") == 0
+                                  and bound({"file": item.get("receipt_snapshot"), "sha256": item.get("receipt_sha256")})
+                                  and all(bound(segment) for segment in item.get("segments", [])) for item in idle_history))
             final_sources = bool(sessions) and all(final_source(item) for item in sessions)
-            verified_terminal_refs = (outcome.get("result") == "win" and outcome.get("all_goals_checked") is True
+            counter_refs_bound = all(bound(outcome[key]) for key in ("win_frame_evidence", "moves_remaining_evidence",
+                                     "counter_extraction_evidence", "counter_observation_evidence") if key in outcome)
+            progression_completion = reviewed_progression_completion(outcome, number)
+            verified_terminal_refs = (outcome.get("result") == "win"
+                                      and (outcome.get("all_goals_checked") is True or progression_completion)
                                       and bound(outcome.get("terminal_evidence"))
-                                      and bound(outcome.get("home_evidence")) and final_sources)
+                                      and bound(outcome.get("home_evidence")) and final_sources
+                                      and prior_refs_bound and history_refs_bound and counter_refs_bound)
             duplicate = identities[value["study_id"], number] > 1
             claimed_completed = value.get("status") == "completed"
             counted = claimed_completed and verified_terminal_refs and not duplicate
@@ -686,10 +778,15 @@ class Review:
                 self.warnings.append(f"Native level{number}: completed assertion lacks terminal/final-source references.")
             target = value.get("target") if isinstance(value.get("target"), dict) else {}
             identity = (f"Level {number} · {value.get('status', 'unknown')}" + status_note
-                        + "\n" + value["study_id"] + "\nPlay version " + str(target.get("version_code", "unknown")))
+                        + "\n" + value["study_id"] + "\nPlay version " + str(target.get("version_code", "unknown"))
+                        + " · attempt " + str(value.get("attempt_number", 1))
+                        + "\nBoot " + str(target.get("boot_id", "unobserved"))
+                        + " · host PID " + str(target.get("host_pid", "unobserved")))
+            grid = opening.get("grid") if isinstance(opening.get("grid"), dict) else {}
             opening_text = (str(opening.get("moves", "unknown")) + " moves · " + stringify(opening.get("goals", {}))
-                            + " · " + str(opening.get("columns", "?")) + "×" + str(opening.get("rows", "?"))
-                            + " · " + str(opening.get("active_cells", "?")) + " active")
+                            + " · " + str(opening.get("columns", grid.get("cols", grid.get("columns", "?"))))
+                            + "×" + str(opening.get("rows", grid.get("rows", "?")))
+                            + " · " + str(opening.get("active_cells", grid.get("active_cells", "?"))) + " active")
             action_count = len(value.get("accepted_actions", []))
             blocked_count = len(value.get("blocked_requests", []))
             preflight_count = len(value.get("preflight_abstentions", []))
@@ -698,15 +795,36 @@ class Review:
             action_text = (f"{action_count} reviewed accepted; {no_debit_count} delivered without observed debit; "
                            f"{blocked_count} blocked; {preflight_count} preflight abstentions; "
                            f"{observed_count} unattributed observed counter transitions.")
+            aids = value.get("aids") if isinstance(value.get("aids"), dict) else {}
+            starters = value.get("starting_aids") if isinstance(value.get("starting_aids"), dict) else {}
+            if "starting_boosters_selected" in aids:
+                action_text += (" Selected starters " + str(aids["starting_boosters_selected"])
+                                + "; in-level tools " + str(aids.get("in_level_tools_used", "unobserved"))
+                                + "; continues " + str(aids.get("continues", "unobserved")) + ".")
+            if starters.get("used"):
+                action_text += " Starting-aid offer: " + str(starters.get("offer_label", "unobserved")) + "."
+                if starters.get("numeric_stock_observed") is False and starters.get("numeric_debit_observed") is False:
+                    action_text += " Numeric stock/debit unobserved."
+                elif starters.get("numeric_stock_observed") is False:
+                    action_text += " Numeric stock unobserved."
+                elif starters.get("numeric_debit_observed") is False:
+                    action_text += " Numeric debit unobserved."
             outcome_text = (str(outcome.get("moves_remaining", "unknown")) + " moves left; Home "
                             + str(outcome.get("home_level", "unknown")) + "; wallet "
                             + str(outcome.get("home_wallet", "unobserved"))) if outcome else "Outcome pending."
+            if progression_completion:
+                outcome_text += (" Completion reviewed from win and next Home; final HUD check not separately visible. "
+                                 + outcome["goal_check_visibility_qualification"])
             sources = []
             for item in sessions:
                 if not isinstance(item, dict):
                     continue
                 receipt = item.get("receipt_snapshot") or item.get("receipt")
                 source = "<strong>" + esc(item.get("status", "unknown")) + "</strong> · " + esc(item.get("session", "unknown"))
+                if item.get("target_epoch"):
+                    source += " · epoch " + esc(item["target_epoch"])
+                if item.get("adb_server_port") is not None:
+                    source += " · ADB server " + esc(item["adb_server_port"])
                 if receipt:
                     source += " · " + self.link(receipt, "receipt")
                 if item.get("error"):
@@ -721,16 +839,56 @@ class Review:
                     if segment.get("recovered_after_error"):
                         source += " · recovered after error"
                 sources.append(source)
+            for item in idle_history if isinstance(idle_history, list) else []:
+                if not isinstance(item, dict):
+                    continue
+                source = ("<details><summary>Zero-input source history · " + esc(item.get("session"))
+                          + " · " + esc(item.get("status")) + "</summary><p>"
+                          + self.link(item.get("receipt_snapshot"), "Retained ERROR receipt")
+                          + " · excluded from accepted-action source coverage.</p>")
+                if item.get("pending"):
+                    source += "<p>Pending clip remains unrecovered; recording is unresolved.</p>"
+                for chunk, segment in enumerate(item.get("segments", []), 1):
+                    source += evidence_link(segment, "Retained MP4 chunk " + str(chunk)) + " "
+                sources.append(source + "</details>")
             links = [self.link(str(path), "Action/outcome JSON"), evidence_link(opening.get("evidence"), "Opening"),
                      evidence_link(outcome.get("terminal_evidence"), "Terminal"),
-                     evidence_link(outcome.get("home_evidence"), "Home")]
+                     evidence_link(outcome.get("home_evidence"), "Home"),
+                     evidence_link(outcome.get("moves_remaining_evidence"), "Decoded counter/goal frame"),
+                     evidence_link(outcome.get("counter_extraction_evidence"), "Frame extraction")]
+            history = []
+            for ref in priors if isinstance(priors, list) else []:
+                if not bound(ref):
+                    history.append("<p>Prior attempt reference missing or changed; retained source cannot be verified.</p>")
+                    continue
+                prior = self.read_json(self.local(ref["file"]))
+                prior_target = prior.get("target") if isinstance(prior.get("target"), dict) else {}
+                caption = ("Prior attempt " + str(prior.get("attempt_number", "unknown")) + " · "
+                           + str(prior.get("status", "unknown")) + " · contributes no completion")
+                detail = ("<details><summary>" + esc(caption) + "</summary><p>"
+                          + evidence_link(ref, "Prior action/outcome JSON") + " · "
+                          + esc(len(prior.get("accepted_actions", []))) + " reviewed accepted actions; boot "
+                          + esc(prior_target.get("boot_id", "unobserved")) + "</p>")
+                for old_source in prior.get("video_sessions", []):
+                    if not isinstance(old_source, dict):
+                        continue
+                    detail += "<p>" + esc(old_source.get("session")) + " · " + esc(old_source.get("status"))
+                    if old_source.get("provisional"):
+                        detail += " · unresolved/provisional recovery"
+                    detail += " · " + self.link(old_source.get("receipt_snapshot") or old_source.get("receipt"), "receipt")
+                    for chunk, segment in enumerate(old_source.get("segments", []), 1):
+                        detail += " · " + evidence_link(segment, "MP4 chunk " + str(chunk))
+                    detail += "</p>"
+                history.append(detail + "</details>")
             table.append("<tr><td>" + esc(identity).replace("\n", "<br>") + "</td><td>" + esc(opening_text)
                          + "</td><td>" + esc(action_text) + "<br>" + " · ".join(filter(None, links))
-                         + "</td><td>" + esc(outcome_text) + "</td><td>" + "<hr>".join(sources) + "</td></tr>")
+                         + "".join(history) + "</td><td>" + esc(outcome_text) + "</td><td>" + "<hr>".join(sources) + "</td></tr>")
         navigation = self.evidence / "ADBBlueStacks/NativeCampaign/Navigation.json"
+        count_scope = ("The primary metric uses only the explicitly selected union's audited rows, with duplicate levels counted once. "
+                       if union_selected else "These rows do not change the primary unique-level metric. ")
         contents = ("<h2 id='native'>Separate native profile</h2><p>" + str(completed)
-                    + " manually completed native-profile rows. These rows do not change the primary unique-level metric, "
-                    "the original journal tables, or the verified browser-copy count. Repeated clears of already covered levels stay separate. "
+                    + " manually completed native-profile rows. " + count_scope
+                    + "The original journal tables and verified browser-copy count remain separate. Repeated clears of already covered levels stay separate. "
                     "This table checks ledger identity, retained receipt finality and terminal/source hashes, not the win inside pixels.</p>"
                     "<p>BlueStacks guest captures and AI-assisted reviews retain their own profile/version. "
                     "Encoded time is not exact Android game presentation timing. ERROR/recovered and active sources retain their qualifications; "
@@ -746,6 +904,8 @@ class Review:
         self.evidence.mkdir(parents=True, exist_ok=True)
         self.output.parent.mkdir(parents=True, exist_ok=True)
         levels, completed = self.levels()
+        coverage = self.selected_coverage(completed)
+        union_selected = coverage["authority"] == "audited_cross_profile_union"
         prior_levels = self.prior_attempt_evidence()
         journals = [(self.evidence / "Actions.jsonl", "")]
         windows = self.evidence / "Windows"
@@ -874,7 +1034,10 @@ class Review:
         gaps = findings.get("known_gaps", [])
         if not isinstance(gaps, list):
             gaps = [gaps]
-        gaps = [f"{100 - len(completed)} of 100 levels lack a documented completion in the manual registry.",
+        coverage_gap = (f"{len(coverage['missing_levels'])} of 100 levels lack an audited completion in the selected unique-profile union."
+                        if union_selected else
+                        f"{100 - len(completed)} of 100 levels lack a documented completion in the manual registry.")
+        gaps = [coverage_gap,
                 "Captured access screens and a protected Level 890 snapshot do not establish fresh-player progression.",
                 "Video and action receipts do not prove that an input was accepted; visible results require review.",
                 *map(stringify, gaps)]
@@ -882,20 +1045,22 @@ class Review:
         figure_receipt = self.evidence / "Derived/Progression/OpeningMoveLimits.json"
         figure_samples = self.read_json(figure_receipt).get("samples") if figure_receipt.is_file() else None
         figure_sample_count = len(figure_samples) if isinstance(figure_samples, list) else "unknown"
-        native_html, native_summary = self.native_campaign()
+        native_html, native_summary = self.native_campaign(union_selected=union_selected)
         pieces = ["<!doctype html><html lang='en'><meta charset='utf-8'>",
                   "<meta name='viewport' content='width=device-width,initial-scale=1'>",
                   "<title>Match Villains · Review 237 evidence</title>", STYLE,
                   "<body><main><h1>Match Villains · player observation</h1>",
                   "<p>Local evidence index · generated " + esc(dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")) + "</p>",
-                  f"<div class='metric'><strong>{len(completed)} / 100</strong><span>documented level completions</span></div>",
-                  "<p>Count comes exclusively from unique manual <code>Levels.csv</code> rows with <code>status=completed</code> "
-                  "and an existing local <code>completion_evidence</code> file. Filename patterns are never used to infer progress. "
-                  "The registry is a reviewer's assertion; this generator does not inspect a win inside images or video.</p>",
+                  f"<div class='metric'><strong>{coverage['completed_level_count']} / 100</strong><span>"
+                  + ("unique documented level completions" if union_selected else "documented level completions") + "</span></div>",
+                  self.coverage_note(coverage),
                   "<div class='callout'><h2>Current blocker status</h2><p>" + esc(blocker) + "</p></div>",
                   "<nav><a href='#gallery'>Captures</a><a href='#actions'>Actions</a><a href='#visual'>Visual helper</a><a href='#video'>Video</a>"
                   "<a href='#levels'>Levels 1–100</a><a href='#native'>Native profile</a><a href='#budgets'>Move budgets</a><a href='#findings'>Findings</a><a href='#setup'>Setup</a><a href='#gaps'>Gaps</a></nav>",
                   native_html,
+                  ("<p>The opening-budget chart and original level table use only the original <code>Levels.csv</code> registry ("
+                   + str(len(completed)) + " completed levels). Native-profile budgets and outcomes remain in their separate ledgers.</p>"
+                   if union_selected else ""),
                   budget_html,
                   ("<figure><a href='" + esc(self.href(self.evidence / "Derived/Progression/OpeningMoveLimits.png"))
                    + "'><img style='width:100%;height:auto' src='" + esc(self.href(self.evidence / "Derived/Progression/OpeningMoveLimits.png"))
@@ -1011,20 +1176,22 @@ class Review:
                           "campaign companion began during Level 14, so it does not provide full Level 14 audio "
                           "or a synchronized mux. Running WAV/CSV data remain provisional until a final receipt."
                           + tool_link + "</p>")
-        pieces.extend(["<h2 id='levels'>Levels 1–100</h2><p>" + self.link("Levels.csv", "Manual coverage registry")
+        pieces.extend([("<h2 id='levels'>Original profile registry · Levels 1–100</h2><p>" if union_selected
+                        else "<h2 id='levels'>Levels 1–100</h2><p>") + self.link("Levels.csv", "Manual coverage registry")
                        + " · Existing rows are never overwritten by this generator. Blank fields remain unknown.</p>",
                        ("<p>" + self.link("ObservedLevels.json", "Reviewed per-level observation sidecar")
                         + " · Additional manual observations only; never used to count completions.</p>"
                         if (self.evidence / "ObservedLevels.json").is_file() else ""),
                        ("<p>" + self.link("CoverageAudit.json", "Artifact reconciliation report")
                         + " &middot; Snapshot of file/receipt checks only; manual screen review remains required. "
-                        "This report is never used to count completions.</p>"
+                        + ("The explicitly selected union rechecks this frozen audit's bindings; underlying source checks are not rerun here.</p>"
+                           if union_selected else "This report is never used to count completions.</p>")
                         if (self.evidence / "CoverageAudit.json").is_file() else ""),
                        ("<p>" + self.link("HOTRComparison.json", "Current HOTR source comparison")
                         + " &middot; Source audit and proposed adaptations only; no runtime migration or native validation.</p>"
                         if (self.evidence / "HOTRComparison.json").is_file() else ""),
                        ("<p>" + self.link("FrameworkIntegrationRoadmap.json", "Requested framework: evidence, gaps and implementation roadmap")
-                        + " &middot; Nine workstreams and proposed component acceptance; research and proposals, not implemented behavior.</p>"
+                        + " &middot; Reference adaptations remain component proposals. Review253 implements and validates the configurable local event foundation; active event configuration/UI and automatic board bonuses remain pending.</p>"
                         if (self.evidence / "FrameworkIntegrationRoadmap.json").is_file() else ""),
                        ("<p>" + self.link("PublishedSupport.json", "Publisher rule library")
                         + " &middot; Published article summaries are separate from installed encounters and level completion. "
@@ -1092,7 +1259,8 @@ class Review:
                          {"journal_records": sum(row.get("_journal") == str(path.relative_to(self.evidence)).replace("\\", "/") for row in actions),
                           "input_requests": sum(row.get("_journal") == str(path.relative_to(self.evidence)).replace("\\", "/") for row in inputs)}
                          for path, _ in journals}
-        return {"output": str(self.output), "completed_levels": len(completed), "requested_levels": 100,
+        return {"output": str(self.output), "completed_levels": coverage["completed_level_count"], "requested_levels": 100,
+                "original_registry_completed_levels": len(completed), "unique_coverage": coverage,
                 "input_requests": len(inputs), "journal_records": len(actions), "captures": len(captures),
                 "visual_helper_records": len(visual),
                 "visual_helper_decisions": sum(row.get("phase") == "decision" for row in visual),

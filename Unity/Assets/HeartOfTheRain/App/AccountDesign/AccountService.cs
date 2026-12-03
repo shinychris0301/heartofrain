@@ -7,13 +7,15 @@ namespace HeartOfTheRain.App.AccountDesign {
     public enum AccountLinkResult { Completed, Cancelled, Failed }
     public sealed class AccountStatus {
         public bool linked,online=true,localSaved,canLink,managed,serverSaved;
+        // Local-economy release: progress, coins and purchases live only in the device profile.
+        public bool deviceProgress;
         public string playerId="",provider="";
         public AccountSync sync;
         // Only a service-confirmed server timestamp can substantiate cloud saved.
         public long confirmedCloudSaveUtc,confirmedServerSaveUtc;
         public bool ServerSaved=>managed&&serverSaved&&sync==AccountSync.Synced&&confirmedServerSaveUtc>0&&confirmedServerSaveUtc<=253402300799L;
         public bool CloudSaved=>linked&&sync==AccountSync.Synced&&confirmedCloudSaveUtc>0&&confirmedCloudSaveUtc<=253402300799L;
-        public string StatusKey=>managed?(ServerSaved?"serverSaved":"serverUnavailable"):CloudSaved?"saveCloudStatus":linked?(sync==AccountSync.Failed?"syncFailed":"syncPending"):localSaved?"saveLocalStatus":"localUnverified";
+        public string StatusKey=>managed?(deviceProgress?"serverDeviceSaved":ServerSaved?"serverSaved":"serverUnavailable"):CloudSaved?"saveCloudStatus":linked?(sync==AccountSync.Failed?"syncFailed":"syncPending"):localSaved?"saveLocalStatus":"localUnverified";
         public string EntryStatusKey=>managed?StatusKey:!linked&&!localSaved?"saveUnavailable":linked&&sync==AccountSync.Failed?"syncFailedBadge":StatusKey;
         public AccountStatus Copy()=>(AccountStatus)MemberwiseClone();
     }

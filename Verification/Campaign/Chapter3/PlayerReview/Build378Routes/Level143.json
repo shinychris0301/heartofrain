@@ -1,0 +1,89 @@
+{
+    "level": 143,
+    "seed": 143023,
+    "budget": 19,
+    "expectedStatus": "Won",
+    "actions": [
+        {
+            "kind": "swap",
+            "before": "54258175d69bfcfb",
+            "after": "cea6a956b9353764",
+            "ax": 4,
+            "ay": 6,
+            "bx": 4,
+            "by": 7
+        },
+        {
+            "kind": "swap",
+            "before": "cea6a956b9353764",
+            "after": "c657647c567e05d5",
+            "ax": 3,
+            "ay": 6,
+            "bx": 4,
+            "by": 6
+        },
+        {
+            "kind": "swap",
+            "before": "c657647c567e05d5",
+            "after": "950ac6abb133b689",
+            "ax": 2,
+            "ay": 8,
+            "bx": 3,
+            "by": 8
+        },
+        {
+            "kind": "swap",
+            "before": "950ac6abb133b689",
+            "after": "9b2b36f6c6ef8540",
+            "ax": 0,
+            "ay": 8,
+            "bx": 0,
+            "by": 9
+        },
+        {
+            "kind": "swap",
+            "before": "9b2b36f6c6ef8540",
+            "after": "a52adf5e4bf70bc8",
+            "ax": 0,
+            "ay": 5,
+            "bx": 0,
+            "by": 6
+        },
+        {
+            "kind": "swap",
+            "before": "a52adf5e4bf70bc8",
+            "after": "e4831945229f38f0",
+            "ax": 4,
+            "ay": 8,
+            "bx": 4,
+            "by": 9
+        },
+        {
+            "kind": "swap",
+            "before": "e4831945229f38f0",
+            "after": "0e3d0a5399782168",
+            "ax": 1,
+            "ay": 5,
+            "bx": 1,
+            "by": 6
+        },
+        {
+            "kind": "swap",
+            "before": "0e3d0a5399782168",
+            "after": "20a6b1cd3a0d8368",
+            "ax": 3,
+            "ay": 5,
+            "bx": 3,
+            "by": 6
+        },
+        {
+            "kind": "swap",
+            "before": "20a6b1cd3a0d8368",
+            "after": "f350c630e16abb92",
+            "ax": 2,
+            "ay": 10,
+            "bx": 3,
+            "by": 10
+        }
+    ]
+}

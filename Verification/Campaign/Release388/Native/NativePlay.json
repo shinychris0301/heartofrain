@@ -1,0 +1,19 @@
+{
+    "status": "PASS_NO_MOVES_NATIVE_PLAY",
+    "utc": "2026-11-30T20:43:58.4134555Z",
+    "error": "",
+    "scope": "Native Unity Play Mode on the live Out of Moves and Retry screens. A one-move fixture drives the gameplay swap handler. UGUI pointer callbacks exercise the actual controls. An isolated disk profile holds each write before atomic replacement.",
+    "checks": 23,
+    "layouts": 0,
+    "noticeFramesDuringCheckpoint": 2,
+    "exitFramesDuringCheckpoint": 2,
+    "frames": [
+        "ExitReview_Notice_DuringSave.png",
+        "ExitReview_Confirmation_DuringSave.png",
+        "ExitReview_Retry.png",
+        "ExitReview_Home.png"
+    ],
+    "flow": [
+        "Last swap / visible notice during held checkpoint / one capture and quote write / live Exit button / held loss write / Retry / Home"
+    ]
+}

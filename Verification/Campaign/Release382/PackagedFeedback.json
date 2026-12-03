@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "versionCode": 382,
+  "apkSha256": "141952699e7aef7dbc3f69ef80d0004256d9fb448e9d2cf2ff969a99d39fb19d",
+  "stagedInputs": "Build-mxax0jym",
+  "sourceHashes": {
+    "App/Celebrations/Runtime/VictoryMotion.cs": "f4e3f6560859e186b75ffad63820b8b819067e0742aca2a0f266ce5452eb5817",
+    "App/Celebrations/Runtime/VictoryCelebrationPlayer.cs": "d3f6880022b826e147a02a522cd0565cfa36e767218a35fc681a26d94dde78cc",
+    "App/PreLevel/Runtime/HomeLevelFlow.cs": "0907d5530823fc92b973f14e2ff02c3cb071bc9d73ad7dd8ac1a9ccfe4bd821b",
+    "App/Profile/Runtime/PlayerProfileHost.cs": "05bdbdb5f15aa2e905f7f57e8f0667b4ab87fa0ff5502ff8954be7c0d2895a12",
+    "App/PreLevel/Audio/Booster_Select.wav": "8510abc3cc54719ab12784f03dcb105dcb2e96d4fa1679d570d7bb45c1dc529c"
+  },
+  "preLevelAudio": [
+    {
+      "binding": "startGameplaySound",
+      "assetGuid": "fa3f65af1e274dc3aa6cbfd08df6b677",
+      "source": "Unity/Assets/HeartOfTheRain/App/PreLevel/Audio/Start_Gameplay.wav",
+      "frames": 3360,
+      "sampleRate": 48000,
+      "pcmSha256": "ccd890aa31c48069eae74e63d21a11a589de4c52103a377dbf4911ea6a0c62bb"
+    },
+    {
+      "binding": "boosterSelectSound",
+      "assetGuid": "bd5a5e8c067d4f39af0b4852ae9d30d5",
+      "source": "Unity/Assets/HeartOfTheRain/App/PreLevel/Audio/Booster_Select.wav",
+      "frames": 8640,
+      "sampleRate": 48000,
+      "pcmSha256": "c47569d5b7a14becd816dd454d941da95b85a7491c26cc7f544abc93c5463de8"
+    }
+  ],
+  "il2cppMethods": [
+    "ClipTime",
+    "ReadLevelPreview"
+  ]
+}

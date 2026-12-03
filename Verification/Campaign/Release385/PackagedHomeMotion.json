@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "package": "com.heartoftherain.game",
+  "version": "0.9.196",
+  "versionCode": 385,
+  "apkSha256": "cea000413fa8c76d23de6c956d464e6974be69024a0cb96395a1eafbafedb09a",
+  "stagedInputs": "Build-v2td32a4",
+  "stagedManifestSha256": "15bdc61704bd92b6b7859e3d294796e2a4f3a6c0d929238a499e360f4b40ef37",
+  "shader": {
+    "guid": "bee8d0d232c4459a907a4ef867dc1b10",
+    "entry": "assets/bin/Data/bee8d0d232c4459a907a4ef867dc1b10",
+    "name": "HeartOfTheRain/UI/HomeEventBody"
+  },
+  "mattes": {
+    "daily": {
+      "guid": "8e40c3365b4dd3344a7d298d9bb8e0ad",
+      "entry": "assets/bin/Data/8e40c3365b4dd3344a7d298d9bb8e0ad",
+      "compressedBytes": 24275,
+      "sha256": "09f8bd16b7fdae827d79a5bdaac4a2e3c1ff3a1d79b007ea2e1bbe99fac8c4f6",
+      "width": 224,
+      "height": 256
+    },
+    "wellworks": {
+      "guid": "6d0944aed6bd1d74e8eb591161fbb5f1",
+      "entry": "assets/bin/Data/6d0944aed6bd1d74e8eb591161fbb5f1",
+      "compressedBytes": 39346,
+      "sha256": "87ba8938b01ea5d958346414b5a7fa051bc6d7b522ac0300fd8851bd077232a6",
+      "width": 224,
+      "height": 256
+    },
+    "cup": {
+      "guid": "8ab658fc021570443b90246b93a077f0",
+      "entry": "assets/bin/Data/8ab658fc021570443b90246b93a077f0",
+      "compressedBytes": 31974,
+      "sha256": "46921aaf78f8b4c00aea455b4167d56832746b4a19fb57ef4066992a29dae8fc",
+      "width": 224,
+      "height": 256
+    },
+    "team": {
+      "guid": "d88a642a4a0c97a4b8f01396590b4481",
+      "entry": "assets/bin/Data/d88a642a4a0c97a4b8f01396590b4481",
+      "compressedBytes": 36829,
+      "sha256": "244233c7f36e6369aee3771a5ce0400b50cede75060135729779791bb4697811",
+      "width": 224,
+      "height": 256
+    }
+  },
+  "il2cppHomeMotionTypes": [
+    "HomeEventBodyLayer",
+    "HomeEventBodyMatte",
+    "HomeEventIconStencil",
+    "HomeEventMotion"
+  ],
+  "checkedSourceHashes": {
+    "HeartOfTheRain/App/Home/Runtime/HomeEventBodyLayer.cs": "b621bc903a5a0e44f1bf390811375b9ff46668002f2128c7f7591978b30f93c6",
+    "HeartOfTheRain/App/Home/Runtime/HomeEventBodyMatte.cs": "ef98b4ad416996ab516a848459838b486ae3e7af65d7d7d5734dd41bc99302f7",
+    "HeartOfTheRain/App/Home/Runtime/HomeEventIconStencil.cs": "e113dd1f1c946daa5218b1915db62e408f955e92642619997ac750c4550c5aac",
+    "HeartOfTheRain/App/Home/Runtime/HomeEventMotion.cs": "d26e1f9353246d396f7700776dd911462f85259f98941ff83577e00b9058372c",
+    "HeartOfTheRain/App/Home/Art/R4_Daily.png": "92186f09d49d807d89e7a9b54df411c5acb169e35271bb1db62f5b4b2a724844",
+    "HeartOfTheRain/App/Home/Art/R4_Wellworks.png": "69b1d9e95594a460347144bec1317473912194af7651ed4a7df5fdfa9bac7810",
+    "HeartOfTheRain/App/Home/Art/R4_Cup.png": "1409dcb4cd5390efa53d8f6182849a135c3ed936d48a8ea3a5ba7742519b4c39",
+    "HeartOfTheRain/App/Home/Art/R4_Team.png": "46c98b334a046933ff1e7b963d0c0d987e226597c2475fe5f91f6fe43858a905",
+    "HeartOfTheRain/App/Home/Art/R3_Medallion.png": "a401100227ae60aaf966d8888f9d27b19e3dd233aaebde02919aa4f8e6159c27",
+    "HeartOfTheRain/App/Home/Art/PrizeWheelHomeIllustration.png": "03d9d873bce8c6bae3da8897edbb66238562d25e991cbad9ed9601fae035cfdd",
+    "HeartOfTheRain/App/Home/Resources/HOTR_HomeEventBody.shader": "0ab5a03ba91f782d42538684eda315e74d404ac582bc07093f0b1321fd203afc",
+    "HeartOfTheRain/App/Home/Resources/HomeEventMatte_daily.bytes": "09f8bd16b7fdae827d79a5bdaac4a2e3c1ff3a1d79b007ea2e1bbe99fac8c4f6",
+    "HeartOfTheRain/App/Home/Resources/HomeEventMatte_wellworks.bytes": "87ba8938b01ea5d958346414b5a7fa051bc6d7b522ac0300fd8851bd077232a6",
+    "HeartOfTheRain/App/Home/Resources/HomeEventMatte_cup.bytes": "46921aaf78f8b4c00aea455b4167d56832746b4a19fb57ef4066992a29dae8fc",
+    "HeartOfTheRain/App/Home/Resources/HomeEventMatte_team.bytes": "244233c7f36e6369aee3771a5ce0400b50cede75060135729779791bb4697811"
+  }
+}

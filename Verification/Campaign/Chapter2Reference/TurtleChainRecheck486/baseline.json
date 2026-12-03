@@ -1,0 +1,549 @@
+{
+    "status": "RECHECK_DONE",
+    "utc": "2026-12-01T21:10:15.5367215Z",
+    "mode": "verify",
+    "routes": [
+        {
+            "level": 59,
+            "seed": 67723,
+            "budget": 22,
+            "actions": 20,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 9
+        },
+        {
+            "level": 59,
+            "seed": 67723,
+            "budget": 22,
+            "actions": 20,
+            "source": "Verification/Campaign/Chapter2Draft/Level059DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 9
+        },
+        {
+            "level": 59,
+            "seed": 167742,
+            "budget": 22,
+            "actions": 7,
+            "source": "Verification/Campaign/Chapter2Draft/Level059DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 2
+        },
+        {
+            "level": 59,
+            "seed": 267756,
+            "budget": 22,
+            "actions": 7,
+            "source": "Verification/Campaign/Chapter2Draft/Level059DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 1
+        },
+        {
+            "level": 60,
+            "seed": 67820,
+            "budget": 23,
+            "actions": 21,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 2
+        },
+        {
+            "level": 60,
+            "seed": 67820,
+            "budget": 23,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter2Draft/Level060DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 5
+        },
+        {
+            "level": 60,
+            "seed": 167839,
+            "budget": 23,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter2Draft/Level060DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 5
+        },
+        {
+            "level": 60,
+            "seed": 267853,
+            "budget": 23,
+            "actions": 8,
+            "source": "Verification/Campaign/Chapter2Draft/Level060DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 5
+        },
+        {
+            "level": 64,
+            "seed": 68208,
+            "budget": 18,
+            "actions": 8,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 1
+        },
+        {
+            "level": 64,
+            "seed": 68208,
+            "budget": 18,
+            "actions": 6,
+            "source": "Verification/Campaign/Chapter2Draft/Level064DeviceReview/Native/CurrentReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 64,
+            "seed": 168227,
+            "budget": 18,
+            "actions": 6,
+            "source": "Verification/Campaign/Chapter2Draft/Level064DeviceReview/Native/CurrentReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 64,
+            "seed": 268241,
+            "budget": 18,
+            "actions": 6,
+            "source": "Verification/Campaign/Chapter2Draft/Level064DeviceReview/Native/CurrentReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 67,
+            "seed": 68499,
+            "budget": 24,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 3
+        },
+        {
+            "level": 67,
+            "seed": 68499,
+            "budget": 24,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter2Draft/Level067DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 3
+        },
+        {
+            "level": 67,
+            "seed": 168518,
+            "budget": 24,
+            "actions": 8,
+            "source": "Verification/Campaign/Chapter2Draft/Level067DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 5
+        },
+        {
+            "level": 67,
+            "seed": 268532,
+            "budget": 24,
+            "actions": 8,
+            "source": "Verification/Campaign/Chapter2Draft/Level067DeviceReview/Native/CurrentReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 2
+        },
+        {
+            "level": 76,
+            "seed": 85821,
+            "budget": 23,
+            "actions": 12,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 76,
+            "seed": 85821,
+            "budget": 23,
+            "actions": 12,
+            "source": "Verification/Campaign/Chapter2Reference/LateModelReview/Replays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 76,
+            "seed": 85821,
+            "budget": 23,
+            "actions": 12,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 76,
+            "seed": 185840,
+            "budget": 23,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 76,
+            "seed": 285854,
+            "budget": 23,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 78,
+            "seed": 88079,
+            "budget": 17,
+            "actions": 6,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 78,
+            "seed": 88079,
+            "budget": 17,
+            "actions": 6,
+            "source": "Verification/Campaign/Chapter2Reference/LateModelReview/Replays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 78,
+            "seed": 88079,
+            "budget": 17,
+            "actions": 6,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 78,
+            "seed": 188098,
+            "budget": 17,
+            "actions": 8,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 78,
+            "seed": 288112,
+            "budget": 17,
+            "actions": 9,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 88,
+            "seed": 88257,
+            "budget": 17,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 88,
+            "seed": 88257,
+            "budget": 17,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter2Reference/LateModelReview/Replays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 88,
+            "seed": 88257,
+            "budget": 17,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 88,
+            "seed": 188276,
+            "budget": 17,
+            "actions": 8,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 88,
+            "seed": 288290,
+            "budget": 17,
+            "actions": 9,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 90,
+            "seed": 90257,
+            "budget": 21,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 4
+        },
+        {
+            "level": 90,
+            "seed": 90257,
+            "budget": 21,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter2Reference/LateModelReview/Replays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 4
+        },
+        {
+            "level": 90,
+            "seed": 90257,
+            "budget": 21,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 4
+        },
+        {
+            "level": 90,
+            "seed": 190276,
+            "budget": 21,
+            "actions": 8,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 2
+        },
+        {
+            "level": 90,
+            "seed": 290290,
+            "budget": 21,
+            "actions": 6,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 2
+        },
+        {
+            "level": 94,
+            "seed": 94257,
+            "budget": 26,
+            "actions": 12,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 94,
+            "seed": 94257,
+            "budget": 26,
+            "actions": 12,
+            "source": "Verification/Campaign/Chapter2Reference/LateModelReview/Replays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 94,
+            "seed": 94257,
+            "budget": 26,
+            "actions": 12,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 94,
+            "seed": 194276,
+            "budget": 26,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 94,
+            "seed": 294290,
+            "budget": 26,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 98,
+            "seed": 98257,
+            "budget": 23,
+            "actions": 23,
+            "source": "Verification/Campaign/Chapter2Draft/CheckedReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 98,
+            "seed": 98257,
+            "budget": 23,
+            "actions": 23,
+            "source": "Verification/Campaign/Chapter2Reference/LateModelReview/Replays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 98,
+            "seed": 98257,
+            "budget": 23,
+            "actions": 23,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 98,
+            "seed": 198278,
+            "budget": 23,
+            "actions": 20,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 98,
+            "seed": 298290,
+            "budget": 23,
+            "actions": 22,
+            "source": "Verification/Campaign/Chapter2Draft/AssetReview074_100/GameplayReplays.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 108,
+            "seed": 108023,
+            "budget": 22,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter3/Replays/Level108.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 108,
+            "seed": 108023,
+            "budget": 22,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter3/PlayerReview/Build378Routes/Level108.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 6
+        },
+        {
+            "level": 114,
+            "seed": 114023,
+            "budget": 21,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter3/Replays/Level114.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 126,
+            "seed": 126023,
+            "budget": 25,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter3/Replays/Level126.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 126,
+            "seed": 126023,
+            "budget": 25,
+            "actions": 10,
+            "source": "Verification/Campaign/Chapter3/PlayerReview/Build378Routes/Level126.json",
+            "status": "DIVERGES",
+            "error": "Replay stopped: board differs after action.",
+            "failedAction": 4
+        },
+        {
+            "level": 133,
+            "seed": 133023,
+            "budget": 23,
+            "actions": 11,
+            "source": "Verification/Campaign/Chapter3/Replays/Level133.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 138,
+            "seed": 138023,
+            "budget": 21,
+            "actions": 16,
+            "source": "Verification/Campaign/Chapter3/Replays/Level138.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        },
+        {
+            "level": 146,
+            "seed": 146023,
+            "budget": 21,
+            "actions": 7,
+            "source": "Verification/Campaign/Chapter3/Replays/Level146.json",
+            "status": "REPRODUCES",
+            "error": "",
+            "failedAction": -1
+        }
+    ],
+    "solved": [],
+    "errors": []
+}

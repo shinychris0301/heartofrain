@@ -1,0 +1,120 @@
+{
+  "oldSeed": 198276,
+  "playingStates": 3,
+  "acceptedInputs": 6,
+  "noMovesStates": 1,
+  "movesRemaining": 20,
+  "previousDefinitionSHA256": "8e7bd981bcb51ce5286f8eb48bb3a49d8af4852a4d0af629be40d535e312fee7",
+  "remainingGemCells": [
+    {
+      "x": 0,
+      "y": 8
+    },
+    {
+      "x": 1,
+      "y": 8
+    },
+    {
+      "x": 3,
+      "y": 8
+    },
+    {
+      "x": 1,
+      "y": 9
+    },
+    {
+      "x": 3,
+      "y": 9
+    },
+    {
+      "x": 0,
+      "y": 10
+    },
+    {
+      "x": 3,
+      "y": 10
+    },
+    {
+      "x": 7,
+      "y": 10
+    }
+  ],
+  "acceptedGestures": [
+    {
+      "kind": "swap",
+      "before": "142b51b8e7358a38",
+      "after": "0ec05d2848b4f237",
+      "ax": 2,
+      "ay": 9,
+      "bx": 2,
+      "by": 10
+    },
+    {
+      "kind": "swap",
+      "before": "142b51b8e7358a38",
+      "after": "0ec05d2848b4f237",
+      "ax": 2,
+      "ay": 10,
+      "bx": 2,
+      "by": 9
+    },
+    {
+      "kind": "swap",
+      "before": "0ec05d2848b4f237",
+      "after": "ac0063254dffab15",
+      "ax": 2,
+      "ay": 10,
+      "bx": 3,
+      "by": 10
+    },
+    {
+      "kind": "swap",
+      "before": "0ec05d2848b4f237",
+      "after": "ac0063254dffab15",
+      "ax": 3,
+      "ay": 10,
+      "bx": 2,
+      "by": 10
+    },
+    {
+      "kind": "swap",
+      "before": "ac0063254dffab15",
+      "after": "b7f3b35b985a5952",
+      "ax": 0,
+      "ay": 8,
+      "bx": 0,
+      "by": 9
+    },
+    {
+      "kind": "swap",
+      "before": "ac0063254dffab15",
+      "after": "b7f3b35b985a5952",
+      "ax": 0,
+      "ay": 9,
+      "bx": 0,
+      "by": 8
+    }
+  ],
+  "remainingGoals": [
+    {
+      "family": "crate",
+      "count": 15
+    },
+    {
+      "family": "egg",
+      "count": 90
+    },
+    {
+      "family": "ironseal",
+      "count": 12
+    },
+    {
+      "family": "millcart",
+      "count": 1
+    }
+  ],
+  "unity": "2022.3.62f3",
+  "utc": "2026-11-26T14:36:47.1286383Z",
+  "modelAssemblySHA256": "e3cff1e036af64749f920bd8b4df77086ea8d6a7ca76852e169067e15c0e028f",
+  "scope": "Exhaustive in-bounds taps and cardinal neighbor swaps on the pre-recovery level 98 seed. Identical resulting full checkpoints were merged."
+}

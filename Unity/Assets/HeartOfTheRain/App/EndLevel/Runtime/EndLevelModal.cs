@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using HeartOfTheRain.App.Home;
+using HeartOfTheRain.App.Localization;
 using HeartOfTheRain.App.PreLevel;
 using HeartOfTheRain.Branding.Fonts;
 namespace HeartOfTheRain.App.EndLevel
@@ -13,41 +14,85 @@ namespace HeartOfTheRain.App.EndLevel
         public EndLevelAssets assets;public HomePage home;public Action<string> Requested;
         Canvas canvas;CanvasScaler scaler;RectTransform safe,content;ScrollRect scroll;CanvasGroup fade;
         EndLevelViewData data;Vector2Int lastSize;Rect lastSafe;float lastScale,opened;Vector2 panelOrigin;
+        int lastLevel,lastLivesVariant,lastLocale;
+        bool lastReduceMotion,confirming;
+        Sprite lastAvatar;
         readonly Dictionary<string,RectTransform> nodes=new Dictionary<string,RectTransform>();
         public bool IsVisible {get{return canvas&&canvas.gameObject.activeSelf;}}
-        public void Show(EndLevelViewData state)
+        public void Prepare(int level,int lives)
         {
-            data=state;
-            if(!canvas)
-            {
-                var root=Rect("End Level Canvas",transform);canvas=root.gameObject.AddComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=230;
-#if UNITY_2022_3_OR_NEWER
-                canvas.vertexColorAlwaysGammaSpace=true;
-#endif
-                scaler=root.gameObject.AddComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ConstantPixelSize;
-                root.gameObject.AddComponent<GraphicRaycaster>();fade=root.gameObject.AddComponent<CanvasGroup>();
-                var dim=Rect("Modal shade",root);dim.anchorMin=Vector2.zero;dim.anchorMax=Vector2.one;dim.sizeDelta=Vector2.zero;
-                var shade=dim.gameObject.AddComponent<Image>();shade.color=new Color(.02f,.04f,.08f,.74f);shade.raycastTarget=true;
-                safe=Rect("Safe area",root);safe.gameObject.AddComponent<RectMask2D>();scroll=safe.gameObject.AddComponent<ScrollRect>();scroll.viewport=safe;scroll.movementType=ScrollRect.MovementType.Clamped;
-                content=Rect("Modal content",safe);scroll.content=content;
-            }
-            bool wasVisible=canvas.gameObject.activeSelf&&opened>0;canvas.gameObject.SetActive(true);if(!wasVisible)opened=Time.unscaledTime;
+            if(IsVisible||LayoutCurrent(level,lives))return;
+            data=new EndLevelViewData{level=level,lives=lives};
+            EnsureCanvas();
             Reflow();
         }
-        public void Hide(){if(canvas)canvas.gameObject.SetActive(false);opened=0;}
+        public void Show(EndLevelViewData state)
+        {
+            bool wasVisible=IsVisible;
+            data=state;
+            EnsureCanvas();
+            bool needsLayout=!LayoutCurrent(state.level,state.lives);
+            if(needsLayout)Reflow();
+            if(!wasVisible)
+            {
+                opened=Time.unscaledTime;
+                ApplyOpening(home.State.reduceMotion?1:0);
+                canvas.gameObject.SetActive(true);
+            }
+            if((needsLayout||!wasVisible)&&EventSystem.current)EventSystem.current.SetSelectedGameObject(nodes["close"].gameObject);
+        }
+        void EnsureCanvas()
+        {
+            if(canvas)return;
+            var root=Rect("End Level Canvas",transform);
+            root.gameObject.SetActive(false);
+            canvas=root.gameObject.AddComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=230;
+#if UNITY_2022_3_OR_NEWER
+            canvas.vertexColorAlwaysGammaSpace=true;
+#endif
+            scaler=root.gameObject.AddComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ConstantPixelSize;
+            root.gameObject.AddComponent<GraphicRaycaster>();fade=root.gameObject.AddComponent<CanvasGroup>();
+            var dim=Rect("Modal shade",root);dim.anchorMin=Vector2.zero;dim.anchorMax=Vector2.one;dim.sizeDelta=Vector2.zero;
+            var shade=dim.gameObject.AddComponent<Image>();shade.color=new Color(.02f,.04f,.08f,.74f);shade.raycastTarget=true;
+            safe=Rect("Safe area",root);safe.gameObject.AddComponent<RectMask2D>();scroll=safe.gameObject.AddComponent<ScrollRect>();scroll.viewport=safe;scroll.movementType=ScrollRect.MovementType.Clamped;
+            content=Rect("Modal content",safe);scroll.content=content;
+        }
+        static int LivesVariant(int lives)=>Mathf.Clamp(lives,0,2);
+        bool LayoutCurrent(int level,int lives)=>nodes.Count>0&&lastSize.x==Screen.width&&lastSize.y==Screen.height&&
+            lastSafe==Screen.safeArea&&Mathf.Abs(lastScale-home.CurrentUIScale)<=.01f&&lastLevel==level&&
+            lastLivesVariant==LivesVariant(lives)&&lastAvatar==home.PlayerAvatar&&lastLocale==GameLocale.Revision&&
+            lastReduceMotion==home.State.reduceMotion;
+        public void LockConfirmation()
+        {
+            if(!IsVisible)return;
+            confirming=true;
+            fade.interactable=false;
+        }
+        public void Hide()
+        {
+            if(canvas){canvas.gameObject.SetActive(false);fade.interactable=true;}
+            confirming=false;
+            opened=0;
+        }
         void Update()
         {
             if(!IsVisible)return;
-            if(lastSize.x!=Screen.width||lastSize.y!=Screen.height||lastSafe!=Screen.safeArea||Mathf.Abs(lastScale-home.CurrentUIScale)>.01f)Reflow();
+            if(!LayoutCurrent(data.level,data.lives))Show(data);
             float progress=home.State.reduceMotion?1:Mathf.Clamp01((Time.unscaledTime-opened)/.22f);
-            fade.alpha=Mathf.Min(1,progress*1.5f);
-            RectTransform panel;if(nodes.TryGetValue("panel",out panel))panel.anchoredPosition=panelOrigin+new Vector2(0,-8*Mathf.Pow(1-progress,3));
+            ApplyOpening(progress);
+            if(confirming)return;
 #if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
             bool back=UnityEngine.InputSystem.Keyboard.current!=null&&UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame;
 #else
             bool back=Input.GetKeyDown(KeyCode.Escape);
 #endif
             if(back)Requested?.Invoke("cancel");
+        }
+        void ApplyOpening(float progress)
+        {
+            // Show the confirmation on the first frame and settle the panel into place.
+            fade.alpha=Mathf.Lerp(.72f,1,Mathf.Min(1,progress*1.5f));
+            nodes["panel"].anchoredPosition=panelOrigin+new Vector2(0,-8*Mathf.Pow(1-progress,3));
         }
         void Reflow()
         {
@@ -102,8 +147,9 @@ namespace HeartOfTheRain.App.EndLevel
                 nodes[e.id].gameObject.AddComponent<PreLevelButtonFeedback>().Configure(visuals.ToArray(),home.State.reduceMotion);
             }
             panelOrigin=nodes["panel"].anchoredPosition;
-            if(EventSystem.current)EventSystem.current.SetSelectedGameObject(nodes["close"].gameObject);
             lastSize=new Vector2Int(Screen.width,Screen.height);lastSafe=Screen.safeArea;lastScale=scale;
+            lastLevel=data.level;lastLivesVariant=LivesVariant(data.lives);lastAvatar=home.PlayerAvatar;lastLocale=GameLocale.Revision;
+            lastReduceMotion=home.State.reduceMotion;
         }
         void AddPlayerAvatar(RectTransform host,Sprite portrait)
         {

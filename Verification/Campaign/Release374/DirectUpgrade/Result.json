@@ -1,0 +1,64 @@
+{
+  "package": "com.heartoftherain.game",
+  "android": "14",
+  "environment": "Dedicated Android emulator",
+  "method": "Install the previous signed APK, load a QA profile earned from 50 previous first clears, open its campaign end, replace with adb install -r, launch Home, open level 51 and cold restart.",
+  "fromVersion": "0.9.171",
+  "fromCode": 360,
+  "fromInstalledSHA256": "368eb9d51e51757d1dbc0baf32b5681c43ea1a0eb5ce90e965e509eca2bc27d9",
+  "toVersion": "0.9.185",
+  "toCode": 374,
+  "toInstalledSHA256": "222b05c40d78c4a9f6fc72b0ea7fab47aceed5a51b7cafa1a2bfdf6615160c25",
+  "retainedSavesAfterPackageReplacement": {
+    "primary": "e66d657a9d9afef31c5043064f6107248ad2e87fbb294136044791233d691c4d",
+    "backup": "e66d657a9d9afef31c5043064f6107248ad2e87fbb294136044791233d691c4d"
+  },
+  "preservedAttempts": 50,
+  "walletBefore": {
+    "coins": 3750,
+    "stars": 50,
+    "lives": 5,
+    "completed": 50,
+    "currentLevel": 50,
+    "tools": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "starting": [
+      4,
+      4,
+      3,
+      2
+    ]
+  },
+  "walletAfter": {
+    "coins": 4750,
+    "stars": 50,
+    "lives": 5,
+    "completed": 50,
+    "currentLevel": 50,
+    "tools": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "starting": [
+      7,
+      7,
+      6,
+      5
+    ]
+  },
+  "chapterRewardsBefore": 0,
+  "chapterRewardsAfter": 1,
+  "level51PreviewOpened": true,
+  "coldRestartPreservedWalletAttemptsAndRewards": true,
+  "images": [
+    "L051-PreviousCampaignEnd.webp",
+    "L051-UpdatedHome.webp",
+    "L051-LevelPreview.webp"
+  ]
+}

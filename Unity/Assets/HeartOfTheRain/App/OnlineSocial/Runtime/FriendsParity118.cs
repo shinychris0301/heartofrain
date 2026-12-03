@@ -54,7 +54,7 @@ namespace HeartOfTheRain.App.OnlineSocial
                 Art(f, id + "-portrait", portrait, 0, 0, size - 6, size - 6, false, id + "-mask");
             }
         }
-        static void FriendRow(HomeFrame f, SocialProfile82 p, float x, float y, float w, bool enabled, bool search, SocialRelationship82 relation = null, string portrait = null, string team = null)
+        static void FriendRow(HomeFrame f, SocialProfile82 p, float x, float y, float w, bool enabled, bool search, bool localProgress, SocialRelationship82 relation = null, string portrait = null, string team = null)
         {
             string id = (search ? "online-search-result115-" : "online-friend-") + p.playerId;
             const float h = 76;
@@ -68,8 +68,11 @@ namespace HeartOfTheRain.App.OnlineSocial
             // No peer-team field exists in the service contract yet, so show
             // an honest localized label instead of repeating that count.
             else Text(f, id + "-cleared", L("Level", "Nivel", "Niveau", "Level", "\u0423\u0440\u043e\u0432\u0435\u043d\u044c"), x + 74, y + 36, textWidth, 19, 11, "#527487", true);
-            Art(f, id + "-up", "TA_Stat_up", x + 74, y + 57, 12, 12, false);
-            Text(f, id + "-level", Num(p.completedLevels), x + 89, y + 54, 50, 17, 11, "#174C69", true);
+            if (!localProgress)
+            {
+                Art(f, id + "-up", "TA_Stat_up", x + 74, y + 57, 12, 12, false);
+                Text(f, id + "-level", Num(p.completedLevels), x + 89, y + 54, 50, 17, 11, "#174C69", true);
+            }
             if (!search)
             {
                 Art(f, id + "-manage-base", "TA_Button_Blue", x + w - 57, y + 14, 48, 48);
@@ -126,7 +129,7 @@ namespace HeartOfTheRain.App.OnlineSocial
             {
                 foreach (var p in friends)
                 {
-                    FriendRow(f, p, x, y, w, enabled, false, null, FixturePortrait(v, p), FixtureTeam(v, p));
+                    FriendRow(f, p, x, y, w, enabled, false, v.localProgress, null, FixturePortrait(v, p), FixtureTeam(v, p));
                     y += 80;
                 }
                 if (friends.Length == 0)
@@ -181,7 +184,7 @@ namespace HeartOfTheRain.App.OnlineSocial
                 foreach (var p in page.players)
                 {
                     var relation = page.relationships?.FirstOrDefault(q => q.playerId == p.playerId);
-                    FriendRow(f, p, x, y, w, enabled && relation != null, true, relation, FixturePortrait(v, p), FixtureTeam(v, p));
+                    FriendRow(f, p, x, y, w, enabled && relation != null, true, v.localProgress, relation, FixturePortrait(v, p), FixtureTeam(v, p));
                     y += 81;
                 }
                 if (page.players.Length == 0 && !page.hasMore)
@@ -257,11 +260,13 @@ namespace HeartOfTheRain.App.OnlineSocial
         {
             y += 14;
             Button(f, "online-friends-list115", "friends-list115", L("Friends list", "Lista de amigos", "Liste des amis", "Freundesliste", "\u0421\u043f\u0438\u0441\u043e\u043a \u0434\u0440\u0443\u0437\u0435\u0439"), x, y, w, 48, enabled); y += 61;
+            if(v.localProgress){string note=HeartOfTheRain.App.Teams.TeamsText.Wrap(T("DeviceRankingNote"),w-20,13);float height=note.Split('\n').Length*20;Text(f,"online-device-ranking-note",note,x+8,y,w-16,height,13,"#E7F6FC",true);y+=height+16;}
             var page = v.friendsRanks115;
             bool matches = page?.entries != null && page.scope == "friends" && page.nextOffset - page.entries.Length == v.friendsRankOffset115;
             if (v.friendsRankOffset115 > 0) { Button(f, "online-friends-rank-first115", "friends-rank-first115", T("Back"), x, y, w, 48, enabled); y += 58; }
             if (!matches) return y;
-            foreach (var p in page.entries)
+            var rows=v.localProgress?page.entries.Where(p=>p.score>0).ToArray():page.entries;
+            foreach (var p in rows)
             {
                 string id = "online-rank-" + p.playerId;
                 Art(f, id + "-base", "TA_Panel_Cream", x, y, w, 72);
@@ -273,8 +278,8 @@ namespace HeartOfTheRain.App.OnlineSocial
                 Hit(f, id, "player:" + p.playerId, p.displayName, x, y, w, 72, enabled);
                 y += 82;
             }
-            if (page.entries.Length == 0) { Text(f, "online-friends-ranks-empty115", T("EmptyRanks"), x + 8, y + 10, w - 16, 70, 15, "#E7F6FC"); y += 90; }
-            if (page.hasMore) { Button(f, "online-friends-rank-more115", "friends-rank-more115", T("More"), x, y, w, 48, enabled); y += 58; }
+            if (rows.Length == 0) { Text(f, "online-friends-ranks-empty115", T(v.localProgress?"EmptyVerifiedRanks":"EmptyRanks"), x + 8, y + 10, w - 16, 70, 15, "#E7F6FC"); y += 90; }
+            if (page.hasMore&&(!v.localProgress||page.entries.All(p=>p.score>0))) { Button(f, "online-friends-rank-more115", "friends-rank-more115", T("More"), x, y, w, 48, enabled); y += 58; }
             return y;
         }
 

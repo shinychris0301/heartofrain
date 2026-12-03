@@ -1,0 +1,52 @@
+{
+  "build": "Build059C",
+  "versionCode": 24,
+  "priorDeviceEvidenceSHA256": "461f7962ead4842ad4476af2fbf2124eecbbebb88eff71e7d5baaa19c0f97334",
+  "files": [
+    {
+      "path": "BuildLevel59.ps1",
+      "priorSHA256": "4dd0c3bc2a62590f5389908aeaa993d019c2a2d9d174a307b476b6d80ba7e18a",
+      "sha256": "d71f81248bf643f895cdf054470e6629156f05e54c0c0cba2d491e67f84bdf33"
+    },
+    {
+      "path": "BuildLevel59Support.py",
+      "priorSHA256": "04918d553fd7c553af4c11b5248558b9a217c16893f62a6e647a200c1573513f",
+      "sha256": "2661c9a5c94a144e277715532c38a17467633d848231fcb779b1e99aefd72fd2"
+    },
+    {
+      "path": "ChapterTwoAndroid59CBuild.cs",
+      "priorSHA256": "4f6e2ee01b7b69921925a4cfe1b64c4916063760dd0a227a173ea9d71cfbbc1d",
+      "sha256": "c7a0091ae27e14b3e42273134d15c7c0452e4ca72ba034138ab7cc635125b585"
+    },
+    {
+      "path": "ChapterTwoAndroid59CProbe.cs",
+      "priorSHA256": "07bfc61106821eb8df17c380a371b3a9fff6baf8c272dfe5ecece1e31405477b",
+      "sha256": "0ca7dd8089d2f87721dcd625f2b9de9fd7f82f0fa6c66cb021f9436a7d00b92e"
+    },
+    {
+      "path": "Freeze-Level59DeviceEvidence.py",
+      "priorSHA256": "a65ef5886a4dbd79f1ebbb155928dad59024aa87dea1e2ae3a92e454a34097a5",
+      "sha256": "dc4db90dce6f77c515638a217b9b4b8dd17bf3dfe5f8a1430a9619ba93e1ff0a"
+    },
+    {
+      "path": "Freeze-Level59GeneratedProject.py",
+      "priorSHA256": "adaf1ce27c5c9c2cbe6724b9318ea4d7272f479a7f297b6ef18d14c5bfdc97e9",
+      "sha256": "adaf1ce27c5c9c2cbe6724b9318ea4d7272f479a7f297b6ef18d14c5bfdc97e9"
+    },
+    {
+      "path": "Invoke-Level59Qa.py",
+      "priorSHA256": "7edbfa0a54c6784d04dccfd5597faca020c01334193614362334e34b0ed04fb0",
+      "sha256": "e506b0340d6d2624275948873389cb895bad89e63b35b64a3f043e0e1a544dcc"
+    },
+    {
+      "path": "Package-Level59GeneratedGradle.ps1",
+      "priorSHA256": "6de0146f9f8bde86ca0e63627065cb79879666765a4c212269bd020f491c2100",
+      "sha256": "cbad6fb794754bce5079653e33f4de111eacad093708d773a0fc23778e604198"
+    },
+    {
+      "path": "Verify-Level59Apk.ps1",
+      "priorSHA256": "904ee69535aeca380aa1af07833520dd9301e35fb9eb984c5da3ca2f2630d1b0",
+      "sha256": "e63fd26bf2d7e59822c0e4768f7e495c34c36c6d939b25c7836635f7f99ef230"
+    }
+  ]
+}

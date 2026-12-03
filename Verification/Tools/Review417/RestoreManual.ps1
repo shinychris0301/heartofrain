@@ -1,0 +1,28 @@
+$ErrorActionPreference='Stop'
+$root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'));$out=Join-Path $root 'Verification\Evidence\GoldenHeart\Review417';$adb='E:\AndroidDev\Sdk\platform-tools\adb.exe';$serial='0O65604F32201CFE';$pkg='com.heartoftherain.review417';$remote='/sdcard/Android/data/'+$pkg+'/files'
+$r=((& $adb -s $serial shell cat ($remote+'/Review417_Device.json'))-join "`n")|ConvertFrom-Json
+if($r.status -ne 'PASS_LEVEL11_DEVICE417' -or $r.actions.Count -ne 13){throw 'Device no longer at the completed automatic review/retry; preserve any owner input'}
+$build=Get-Content (Join-Path $out 'BuildB\BuildReceipt.json') -Raw|ConvertFrom-Json
+$packagePath=(& $adb -s $serial shell pm path $pkg)-join ''
+$installedPath=$packagePath.Trim().Replace('package:','')
+if(!$installedPath.StartsWith('/data/app/') -or !$installedPath.EndsWith('/base.apk')){throw 'Unexpected installed package path'}
+$hashLine=(& $adb -s $serial shell sha256sum $installedPath)-join ''
+$hash=$hashLine.Split(' ')[0].ToLowerInvariant()
+if($hash -ne $build.apkSha256){throw 'Installed APK differs from final signed review artifact'}
+& $adb -s $serial shell am force-stop $pkg
+& $adb -s $serial push (Join-Path $out 'ManualMode.txt') ($remote+'/Mode417.txt')
+if($LASTEXITCODE -ne 0){throw 'Manual mode not saved'}
+& $adb -s $serial shell am start -W -n ($pkg+'/com.unity3d.player.UnityPlayerActivity')
+if($LASTEXITCODE -ne 0){throw 'Manual launch failed'}
+$ready=$false
+foreach($i in 1..25){Start-Sleep -Seconds 2;$old=$ErrorActionPreference;$ErrorActionPreference='Continue';$raw=(& $adb -s $serial shell cat ($remote+'/Review417_Manual.json') 2>$null)-join "`n";$code=$LASTEXITCODE;$ErrorActionPreference=$old;if($code -ne 0){continue};try{$r=$raw|ConvertFrom-Json}catch{continue};if($r.status -eq 'MANUAL_LEVEL11_READY'){$ready=$true;break}}
+if(!$ready -or $r.mode -ne 'manual' -or $r.error -or $r.actions.Count -ne 0){throw 'Untouched manual Level 11 opening not verified'}
+$windows=& $adb -s $serial shell dumpsys window;$focus=($windows|Select-String 'mCurrentFocus='|Select-Object -First 1).Line
+if($focus -notmatch 'com\.heartoftherain\.review417/'){throw 'Another app owns the screen; no screenshot captured'}
+& $adb -s $serial shell screencap -p ($remote+'/ManualOpening.png')
+$old=$ErrorActionPreference;$ErrorActionPreference='Continue';& $adb -s $serial pull ($remote+'/ManualOpening.png') (Join-Path $out 'Phone\ManualOpening.png') 2>&1|Out-Null;$code=$LASTEXITCODE;$ErrorActionPreference=$old
+if($code -ne 0){throw 'Manual opening capture missing'}
+[IO.File]::WriteAllText((Join-Path $out 'Phone\ManualChecks.json'),$raw,[Text.UTF8Encoding]::new($false))
+$receipt=[ordered]@{status='PASS_MANUAL_INSTALL417';package=$pkg;label='Golden Heart - Level 11 Test';apkSHA256=$hash;mode='manual';level=11;acceptedActions=0;automaticInput=$false;timeout=$false;screen='Phone/ManualOpening.png'}
+[IO.File]::WriteAllText((Join-Path $out 'Phone\InstalledReceipt.json'),($receipt|ConvertTo-Json)+[Environment]::NewLine,[Text.UTF8Encoding]::new($false))
+'Final APK verified on phone and left at untouched manual Level 11 opening.'

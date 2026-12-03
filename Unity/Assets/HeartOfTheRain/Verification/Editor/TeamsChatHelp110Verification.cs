@@ -309,6 +309,9 @@ namespace HeartOfTheRain.Verification {
      Check(session.YieldReadForForeground()&&!session.Busy,"Repeated foreground preemption leaves no stuck loading lease");report.cases++;
      Check(session.CreateTeam(Id(),"QA team","Test team","drop")&&session.Busy&&!session.ReadInFlight,"Durable mutation holds a distinct write lease");
      Check(!session.YieldReadForForeground()&&session.Busy,"Foreground chat never cancels or supersedes a durable mutation");report.cases++;
+     double writeStarted=now;now=writeStarted+44;Check(!session.FailStalledRead()&&session.Busy,"A durable write keeps its lease past the read deadline");
+     now=writeStarted+45.1;Check(session.FailStalledRead()&&!session.Busy&&session.Status(SocialPane82.Teams).state==SocialViewState82.CommitUnknown,"A write stalled by suspension releases the page as commit-unknown");
+     Check(client.PendingCommand!=null,"The stalled write keeps its durable command for recovery");report.cases++;
     }finally{(held as IDisposable)?.Dispose();session.Dispose();}
    }
   }
@@ -396,7 +399,33 @@ namespace HeartOfTheRain.Verification {
    if(art!=null&&page.VerificationNodes.TryGetValue(art,out parent))padding=4;
    else if(element.id=="online-chat-welcome"){parent=Field<RectTransform>(page,"content");padding=8;}
    bool painted=false;if(parent){var p=vertices.Select(v=>parent.InverseTransformPoint(node.TransformPoint(v))).ToArray();Rect inner=parent.rect;inner.xMin+=padding;inner.xMax-=padding;inner.yMin+=padding;inner.yMax-=padding;painted=p.All(v=>v.x>=inner.xMin-.25f&&v.x<=inner.xMax+.25f&&v.y>=inner.yMin-.25f&&v.y<=inner.yMax+.25f);}
-   Check(ordinary||bearing<0&&measured&&painted,"Actual chat glyph vertices remain contained "+element.id+" rect="+box+" mesh="+vertices.Min(v=>v.x)+","+vertices.Min(v=>v.y)+".."+vertices.Max(v=>v.x)+","+vertices.Max(v=>v.y)+" actualFirstGlyphBearing="+bearing+" paintedParent="+painted+" font="+text.fontSize+" lines="+text.cachedTextGenerator.lineCount);
+   // The renderer mesh contains the Outline and Shadow copies as well as the font
+   // faces. Their authored offsets must still fit the visible button or dock cell.
+   bool styled=false;
+   if(!ordinary&&!(bearing<0&&measured&&painted)){
+    var ink=box;
+    ink.xMin+=Math.Min(0,bearing);
+    bool effects=false;
+    foreach(var effect in text.GetComponents<Shadow>().Where(s=>s.isActiveAndEnabled)){
+     effects=true;var offset=effect.effectDistance;
+     if(effect is Outline){ink.xMin-=Math.Abs(offset.x);ink.xMax+=Math.Abs(offset.x);ink.yMin-=Math.Abs(offset.y);ink.yMax+=Math.Abs(offset.y);}
+     else{ink.xMin+=Math.Min(0,offset.x);ink.xMax+=Math.Max(0,offset.x);ink.yMin+=Math.Min(0,offset.y);ink.yMax+=Math.Max(0,offset.y);}
+    }
+    if(!painted&&parent&&effects){
+     var panel=parent.rect;
+     panel.xMin+=Math.Max(0,padding-(box.xMin+bearing-ink.xMin));panel.xMax-=Math.Max(0,padding-(ink.xMax-box.xMax));
+     panel.yMin+=Math.Max(0,padding-(box.yMin-ink.yMin));panel.yMax-=Math.Max(0,padding-(ink.yMax-box.yMax));
+     painted=vertices.Select(v=>parent.InverseTransformPoint(node.TransformPoint(v))).All(v=>v.x>=panel.xMin-.25f&&v.x<=panel.xMax+.25f&&v.y>=panel.yMin-.25f&&v.y<=panel.yMax+.25f);
+    }
+    if(!painted&&element.id.StartsWith("nav-",StringComparison.Ordinal)&&element.id.EndsWith("-label",StringComparison.Ordinal)&&
+       page.VerificationNodes.TryGetValue(element.id.Substring(0,element.id.Length-6),out var cell)){
+     painted=vertices.Select(v=>cell.InverseTransformPoint(node.TransformPoint(v))).All(v=>cell.rect.Contains(new Vector2(v.x,v.y)));
+     if(!painted&&page.VerificationNodes.TryGetValue(element.id.Substring(0,element.id.Length-6)+"-plate",out var plate))
+      painted=vertices.Select(v=>plate.InverseTransformPoint(node.TransformPoint(v))).All(v=>plate.rect.Contains(new Vector2(v.x,v.y)));
+    }
+    styled=effects&&painted&&vertices.All(v=>v.x>=ink.xMin-1&&v.x<=ink.xMax+1&&v.y>=ink.yMin-1&&v.y<=ink.yMax+1);
+   }
+   Check(ordinary||bearing<0&&measured&&painted||styled,"Actual chat glyph vertices remain contained "+element.id+" rect="+box+" mesh="+vertices.Min(v=>v.x)+","+vertices.Min(v=>v.y)+".."+vertices.Max(v=>v.x)+","+vertices.Max(v=>v.y)+" actualFirstGlyphBearing="+bearing+" paintedParent="+painted+" font="+text.fontSize+" lines="+text.cachedTextGenerator.lineCount);
   }
   public static void Run()=>RunCore(false);
   public static void RunImport()=>RunCore(true);

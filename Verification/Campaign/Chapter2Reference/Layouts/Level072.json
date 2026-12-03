@@ -1,0 +1,90 @@
+{
+  "level": 72,
+  "columns": 9,
+  "rows": 9,
+  "gridTopDown": [
+    "CCCCryr##",
+    "CCCCrgb##",
+    "CCCCyryby",
+    "CCCCrg?gy",
+    "CCCC?gr?b",
+    "JJCCCCCCC",
+    "JJCCCCCCC",
+    "##JJCCCCC",
+    "##JJCCCCC"
+  ],
+  "legend": {
+    "#": "outside board",
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "?": "regular tile obscured or replaced by external starter/event power",
+    "C": "reinforced crate",
+    "J": "jar"
+  },
+  "moves": 23,
+  "goals": {
+    "syrupBottles": 4,
+    "crates": 44,
+    "darkFloor": 73
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_da95614a-8410-46e4-9145-67340fcac4fe/Screens/20261118T234516_709059500_BS_L072_RetryAllStarterBoosters_after.png",
+      "sha256": "fa2937d929b547054269f01954b1aa839001bfb0a222be5693d9c6f7f9e1305b"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_72_FIELD_NOTES.md",
+      "sha256": "ac0bb86bd12b8da223d780c177bbc5e2992c66d217f1268436e2b982717ef9e0"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      213,
+      542
+    ],
+    "pitch": [
+      59.3,
+      59.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "syrupBottle",
+      "x": 0,
+      "row": 5,
+      "width": 1,
+      "height": 2
+    },
+    {
+      "type": "syrupBottle",
+      "x": 1,
+      "row": 5,
+      "width": 1,
+      "height": 2
+    },
+    {
+      "type": "syrupBottle",
+      "x": 2,
+      "row": 7,
+      "width": 2,
+      "height": 1,
+      "orientation": "horizontal"
+    },
+    {
+      "type": "syrupBottle",
+      "x": 2,
+      "row": 8,
+      "width": 2,
+      "height": 1,
+      "orientation": "horizontal"
+    }
+  ],
+  "uncertainties": [
+    "Three selected starter powers hide original regular colors in this retry frame."
+  ],
+  "reinforcedCrateVisualBands": 1,
+  "crateDurabilityEvidence": "Visible riveted-band count; the opening alone does not establish the universal contact damage rule."
+}

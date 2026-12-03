@@ -10,7 +10,11 @@ namespace HeartOfTheRain.App.ShopCheckout86 {
     // It never creates an HTTP order or asks the game backend to credit a sale.
     [DisallowMultipleComponent] public sealed class DirectShopCheckoutHost132:MonoBehaviour {
         readonly ConcurrentQueue<Action> callbacks=new ConcurrentQueue<Action>();
-        HomePage home;PlayerProfileHost profile;DirectPurchaseCoordinator flow;bool reading,canDefer,prewarming,backgroundRecovery,startupCatalogRequested;int displayedLocalDay;float nextDayCheck,nextAuditAt,nextDeferredScanAt;
+        HomePage home;PlayerProfileHost profile;DirectPurchaseCoordinator flow;bool reading,canDefer,prewarming,backgroundRecovery,startupCatalogRequested;int displayedLocalDay;float nextDayCheck,nextAuditAt,nextDeferredScanAt,nextEmptyCatalogRetryAt;
+        // A failed startup discovery (RuStore still binding, offline, signed out)
+        // must not leave every pack Unavailable until the app restarts. Opening
+        // a checkout surface retries only while no quote exists, at most this often.
+        const float EmptyCatalogRetrySeconds=10f;
         public event Action Changed;
         public event Action Deferred;
         public bool Configured=>flow!=null;public bool Busy=>flow!=null&&flow.Busy;public bool Reading=>reading;public bool BackgroundRecovery=>backgroundRecovery;
@@ -75,8 +79,10 @@ namespace HeartOfTheRain.App.ShopCheckout86 {
                 canDefer=!recovered&&Pending&&flow.CanDefer;
                 Changed?.Invoke();Prewarm();
             });
-            // The bundled offer catalogue paints immediately. No provider call
-            // is started by a tab switch, even after an old quote has aged.
+            else if(!flow.Busy&&!prewarming&&!flow.HasPrices&&Time.realtimeSinceStartup>=nextEmptyCatalogRetryAt){
+                nextEmptyCatalogRetryAt=Time.realtimeSinceStartup+EmptyCatalogRetrySeconds;RefreshPrices();}
+            // The bundled offer catalogue paints immediately. Once any quote is
+            // loaded, no provider call is started by a tab switch, even after it ages.
             AuditReceiptsIfDue();
         }
         void RefreshPrices(){if(flow.Busy)return;reading=true;Changed?.Invoke();

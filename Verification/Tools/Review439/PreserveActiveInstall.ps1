@@ -1,0 +1,14 @@
+param([ValidateSet('0O65604F32201CFE')][string]$Serial='0O65604F32201CFE',[string]$BuildSuffix='A')
+$ErrorActionPreference='Stop';$root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'));$out=Join-Path $root 'Verification\Evidence\GoldenHeart\Review439';$adb='E:\AndroidDev\Sdk\platform-tools\adb.exe';$pkg='com.heartoftherain.review439';$remote='/sdcard/Android/data/'+$pkg+'/files'
+$d=Get-Content -LiteralPath (Join-Path $out 'Phone\DeviceChecks.json') -Raw|ConvertFrom-Json;$n=Get-Content -LiteralPath (Join-Path $out 'NativeChecks.json') -Raw|ConvertFrom-Json;$b=Get-Content -LiteralPath (Join-Path $out ('Build'+$BuildSuffix+'\BuildReceipt.json')) -Raw|ConvertFrom-Json
+if($d.status -ne 'PASS_LEVEL27_DEVICE439' -or !$d.finalWon -or !$d.retryPassed -or ($d.actions|ConvertTo-Json -Compress) -ne ($n.actions|ConvertTo-Json -Compress)){throw 'Archived full-clear/retry qualification must match native first'}
+$raw=(& $adb -s $Serial shell cat ($remote+'/Review439_Device.json'))-join "`n";$active=$raw|ConvertFrom-Json
+if($active.actions.Count -le $n.routeActions -or (($active.actions|Select-Object -First $n.routeActions)|ConvertTo-Json -Compress) -ne ($d.actions|ConvertTo-Json -Compress)){throw 'Additional play after the exact qualified route must be verified'}
+$packagePath=((& $adb -s $Serial shell pm path $pkg)-join '').Trim().Replace('package:','');if(!$packagePath.StartsWith('/data/app/') -or !$packagePath.EndsWith('/base.apk')){throw 'Unexpected installed package path'}
+$hash=((& $adb -s $Serial shell sha256sum $packagePath)-join '').Split(' ')[0].ToLowerInvariant();if($hash -ne $b.apkSha256){throw 'Installed APK differs from final artifact'}
+[IO.File]::WriteAllText((Join-Path $out 'Phone\AdditionalPlayPreserved.json'),$raw,[Text.UTF8Encoding]::new($false))
+& $adb -s $Serial push (Join-Path $out 'ManualMode.txt') ($remote+'/Mode439.txt');if($LASTEXITCODE -ne 0){throw 'Next-launch manual mode not saved'}
+$mode=((& $adb -s $Serial shell cat ($remote+'/Mode439.txt'))-join '').Trim();if($mode -ne 'manual'){throw 'Manual next-launch mode verification failed'}
+$receipt=[ordered]@{status='PASS_PRESERVED_INSTALL439';package=$pkg;label='Golden Heart - Level 27 Test';apkSHA256=$hash;mode='active attempt preserved; next launch manual';level=27;qualifiedRouteActions=$n.routeActions;additionalAcceptedActions=$active.actions.Count-$n.routeActions;activeAttemptReset=$false;forceStopped=$false;nextLaunchAutomaticInput=$false;nextLaunchTimeout=$false;screen='Phone/Opening.png';currentAtCapture=$active.actions[-1]}
+[IO.File]::WriteAllText((Join-Path $out 'Phone\InstalledReceipt.json'),($receipt|ConvertTo-Json -Depth 5),[Text.UTF8Encoding]::new($false))
+'PASS: installed hash verified; additional active play preserved, next launch manual. No stop, reset or gameplay input sent.'

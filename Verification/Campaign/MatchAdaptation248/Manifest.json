@@ -1,0 +1,1095 @@
+{
+    "source":  "Verification/Campaign/NineColumns228/Levels",
+    "levels":  [
+                   {
+                       "level":  1,
+                       "levelSHA256":  "842e21fd4b40f231b0c131277f06763ba1eb5119df0cdf848d1b6e5ba0493ac0",
+                       "changed":  true,
+                       "moves":  30,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  45
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  2,
+                       "levelSHA256":  "e38f7cb844e5342a52d60e082f3546904e9e637b11eecea419535c020289a52b",
+                       "changed":  true,
+                       "moves":  30,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  21
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  3,
+                       "levelSHA256":  "26e87f4e6bdca08a840d471090bff02e9a603f00e8238003b484f7e458c31f5c",
+                       "changed":  true,
+                       "moves":  38,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  18
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  4,
+                       "levelSHA256":  "b3756e4e1ed3b2496647542d2219112dbc7bc90f50b62ad0a0c0b85d09487240",
+                       "changed":  true,
+                       "moves":  30,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "moss",
+                                         "count":  14
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  5,
+                       "levelSHA256":  "97c98677e5aa7a5ab60feb1bf25ef2ab28b2a5aa2af5ed8782031aa5689adbfd",
+                       "changed":  true,
+                       "moves":  30,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "moss",
+                                         "count":  12
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  6,
+                       "levelSHA256":  "f4f9149cfa4ebf644504928694211194f95dc532e22c7c21aaf959b34f58f911",
+                       "changed":  true,
+                       "moves":  36,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  20
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "moss",
+                                         "count":  13
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  7,
+                       "levelSHA256":  "00eca76843c3f57cadf57f212dd4be195bdc6cd7310f1fdccc9193e1a532dc1a",
+                       "changed":  true,
+                       "moves":  36,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "stone",
+                                         "count":  10
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  8,
+                       "levelSHA256":  "4135b9a5c4aad0e54e42788d552dbc296819fa0b7bedd9f22c343e532552a6b0",
+                       "changed":  true,
+                       "moves":  40,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  19
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "stone",
+                                         "count":  11
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  9,
+                       "levelSHA256":  "9167441a7974e10da4bdeb2dcbaa992d65cc7803ed30d0ad3dda6c35c0871715",
+                       "changed":  true,
+                       "moves":  30,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "moss",
+                                         "count":  13
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "stone",
+                                         "count":  10
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  10,
+                       "levelSHA256":  "4f139a4319a918c5b936cc1bc8bd48da2f32f89609c1312aa6df78300cf7a3ad",
+                       "changed":  true,
+                       "moves":  30,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  27
+                                     },
+                                     {
+                                         "type":  "deliver",
+                                         "family":  "pail",
+                                         "count":  2
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  11,
+                       "levelSHA256":  "92b9e8428ec065c6f3713c22de9fca6a6121faac8a9ec4e2a2cb9caf84ad0064",
+                       "changed":  true,
+                       "moves":  42,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  37
+                                     },
+                                     {
+                                         "type":  "deliver",
+                                         "family":  "pail",
+                                         "count":  2
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  12,
+                       "levelSHA256":  "e32f864103d0158876b97d2edffbe42e64db6ece1dd1d3e5030c15bda81bc941",
+                       "changed":  true,
+                       "moves":  30,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  38
+                                     },
+                                     {
+                                         "type":  "deliver",
+                                         "family":  "pail",
+                                         "count":  2
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  13,
+                       "levelSHA256":  "396a2be885f8e4a810b0e32f168c291d19e3f72132041adec197d1e212e5a09b",
+                       "changed":  true,
+                       "moves":  36,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  33
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "stone",
+                                         "count":  13
+                                     },
+                                     {
+                                         "type":  "deliver",
+                                         "family":  "pail",
+                                         "count":  2
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  14,
+                       "levelSHA256":  "996f66dffdd62672061474412c929c57d13b3ba18ae116e07653346c148c9d58",
+                       "changed":  true,
+                       "moves":  40,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  30
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "case",
+                                         "count":  6
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  15,
+                       "levelSHA256":  "c21f3eef813072bd7df886afb094c1b8dfe12714e7ae6b2be341971d877ca46c",
+                       "changed":  true,
+                       "moves":  40,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  23
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "stone",
+                                         "count":  11
+                                     },
+                                     {
+                                         "type":  "deliver",
+                                         "family":  "pail",
+                                         "count":  2
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "case",
+                                         "count":  6
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  16,
+                       "levelSHA256":  "353d7f6dc490c10d44cbabf3559e21ffeedd25188a2e099d2d5cf536e8f00a95",
+                       "changed":  false,
+                       "moves":  30,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  31
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "moss",
+                                         "count":  12
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "case",
+                                         "count":  6
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  17,
+                       "levelSHA256":  "72033a91ff820de7577d52222d627b90fd89d13054d0a2125d019040dd58c1e6",
+                       "changed":  false,
+                       "moves":  32,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  25
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "moss",
+                                         "count":  12
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "stone",
+                                         "count":  16
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "case",
+                                         "count":  6
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  18,
+                       "levelSHA256":  "87bf9f7c1d3f26000f8729d470ef15fe1c75478c3f9d0c99d07ccfd3325be217",
+                       "changed":  false,
+                       "moves":  26,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  27
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "gate",
+                                         "count":  6
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  19,
+                       "levelSHA256":  "8f4bbd9e1e30e5db9e69841f93f7ff1809a1e0aaa730ead22cfbf475e3ba648d",
+                       "changed":  false,
+                       "moves":  32,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  25
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "moss",
+                                         "count":  12
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "gate",
+                                         "count":  6
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  20,
+                       "levelSHA256":  "b156b9de2882ea23a03d111956f3765bd21ce9b2cb13fe7b1e895c29bb3d14de",
+                       "changed":  false,
+                       "moves":  30,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  11
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "moss",
+                                         "count":  20
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "stone",
+                                         "count":  17
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "gate",
+                                         "count":  6
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  21,
+                       "levelSHA256":  "432f15b2a0c0c5fa9ce7979dab77be561ac3f08f0591f8133e78cef3f2078dc1",
+                       "changed":  false,
+                       "moves":  30,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  28
+                                     },
+                                     {
+                                         "type":  "clear_column",
+                                         "family":  "crystal",
+                                         "count":  1
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  22,
+                       "levelSHA256":  "7a146715ceb3b3cd3547be127a5162d5172d0dd54999def1bad9fb22ec6e748b",
+                       "changed":  false,
+                       "moves":  36,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  17
+                                     },
+                                     {
+                                         "type":  "clear_column",
+                                         "family":  "crystal",
+                                         "count":  1
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "stone",
+                                         "count":  6
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  23,
+                       "levelSHA256":  "dcecc6982c98542250db7fcfe9834158110f0824d1152d9f8cacdc8982cd39e1",
+                       "changed":  false,
+                       "moves":  40,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  24
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "moss",
+                                         "count":  5
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "gate",
+                                         "count":  4
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  24,
+                       "levelSHA256":  "4ea1ecd2dc26a870b2b8445e6a62a3ec03c8e776effce582d195ec10c4f3768d",
+                       "changed":  false,
+                       "moves":  34,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  10
+                                     },
+                                     {
+                                         "type":  "clear_column",
+                                         "family":  "crystal",
+                                         "count":  2
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "case",
+                                         "count":  4
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  25,
+                       "levelSHA256":  "cbacb458f7d513da8d77caac7ace941481da76755a8bce6062134135cfb8574b",
+                       "changed":  false,
+                       "moves":  39,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  21
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "stone",
+                                         "count":  5
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "case",
+                                         "count":  3
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "gate",
+                                         "count":  3
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  26,
+                       "levelSHA256":  "b1771982912a8993da96d6f8d37050af788c59e00bf5851ba3205fb65edbdde3",
+                       "changed":  false,
+                       "moves":  28,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  30
+                                     },
+                                     {
+                                         "type":  "deliver",
+                                         "family":  "pail",
+                                         "count":  2
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  27,
+                       "levelSHA256":  "e720a8ede56951421e257fd496163e3dc8580628dc260734af59a2b413ecf838",
+                       "changed":  false,
+                       "moves":  36,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  19
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "moss",
+                                         "count":  6
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "case",
+                                         "count":  3
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  28,
+                       "levelSHA256":  "a7fbf8dd4fc985783e764336cddb344aa3c1bbe94c79d7a8c691aa9ef03ad373",
+                       "changed":  false,
+                       "moves":  32,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  20
+                                     },
+                                     {
+                                         "type":  "release_spirit",
+                                         "family":  "pod",
+                                         "count":  5
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  29,
+                       "levelSHA256":  "7e0767be3ce31eee234b148738e0c7b2b60c2ffb18ed49fef96904a1693483b0",
+                       "changed":  false,
+                       "moves":  40,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  12
+                                     },
+                                     {
+                                         "type":  "release_spirit",
+                                         "family":  "pod",
+                                         "count":  5
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "stone",
+                                         "count":  5
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "case",
+                                         "count":  3
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  30,
+                       "levelSHA256":  "ac89886181e887b7e06c39ee11604010230b9d72d8d7188e318b0c3b645f9531",
+                       "changed":  false,
+                       "moves":  44,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  14
+                                     },
+                                     {
+                                         "type":  "clear_column",
+                                         "family":  "crystal",
+                                         "count":  2
+                                     },
+                                     {
+                                         "type":  "release_spirit",
+                                         "family":  "pod",
+                                         "count":  5
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "stone",
+                                         "count":  5
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  31,
+                       "levelSHA256":  "48dfb1c8a3ad25f1ada7cc447ae26f73e98cdefabdd43d9f5e2c0319c5f86ea9",
+                       "changed":  false,
+                       "moves":  36,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  19
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "moss",
+                                         "count":  16
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "gate",
+                                         "count":  8
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  32,
+                       "levelSHA256":  "35819bcf51fcdcf3ba5b6593578998be237aa5a71c02e234466e2199eb690471",
+                       "changed":  false,
+                       "moves":  34,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  18
+                                     },
+                                     {
+                                         "type":  "release_spirit",
+                                         "family":  "pod",
+                                         "count":  6
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "gate",
+                                         "count":  9
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  33,
+                       "levelSHA256":  "8f561b648fbc22e758fed0d19956abbeba8103ce3fecfb0fb00ad4c8d347483e",
+                       "changed":  false,
+                       "moves":  38,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  26
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "stone",
+                                         "count":  12
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "gate",
+                                         "count":  8
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  34,
+                       "levelSHA256":  "c5e3562225c4a01c6117270ecb7177b991df9cdd85382f29181c1573372b29d5",
+                       "changed":  false,
+                       "moves":  34,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  21
+                                     },
+                                     {
+                                         "type":  "release_spirit",
+                                         "family":  "pod",
+                                         "count":  6
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "case",
+                                         "count":  6
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  35,
+                       "levelSHA256":  "928fdc6943a088d3db7aa7dd4ac46a001341b02d7ea5908291eb1c18fe8bae9b",
+                       "changed":  false,
+                       "moves":  40,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  16
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "stone",
+                                         "count":  16
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "case",
+                                         "count":  8
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "gate",
+                                         "count":  10
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  36,
+                       "levelSHA256":  "19792b0eec55c914d5a19ab6e0246a206c4bfa0f72942cade894b21191296888",
+                       "changed":  false,
+                       "moves":  30,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  26
+                                     },
+                                     {
+                                         "type":  "collect_rainlight",
+                                         "family":  "rainlight",
+                                         "count":  4
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  37,
+                       "levelSHA256":  "b193c998dd81e299004e9746ba29d5a99f7d12fba8f7d22262b131245c15d124",
+                       "changed":  false,
+                       "moves":  36,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  26
+                                     },
+                                     {
+                                         "type":  "clear_column",
+                                         "family":  "crystal",
+                                         "count":  1
+                                     },
+                                     {
+                                         "type":  "collect_rainlight",
+                                         "family":  "rainlight",
+                                         "count":  4
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  38,
+                       "levelSHA256":  "b6be3c9380ed806f12d7f42021ad3420634677255b0e12d12dd25516a143038d",
+                       "changed":  false,
+                       "moves":  42,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  23
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "stone",
+                                         "count":  16
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "gate",
+                                         "count":  8
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  39,
+                       "levelSHA256":  "3f4b6f81921fa7a274effffceb61199d22eae6be4a0f16290b3aedc5978afae1",
+                       "changed":  false,
+                       "moves":  38,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  21
+                                     },
+                                     {
+                                         "type":  "release_spirit",
+                                         "family":  "pod",
+                                         "count":  12
+                                     },
+                                     {
+                                         "type":  "collect_rainlight",
+                                         "family":  "rainlight",
+                                         "count":  4
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "case",
+                                         "count":  6
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  40,
+                       "levelSHA256":  "4f65c81a5a2f6df82a5958b116961c4431105bc4d0bd782f6a5a05aae2073eee",
+                       "changed":  false,
+                       "moves":  40,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  8
+                                     },
+                                     {
+                                         "type":  "release_spirit",
+                                         "family":  "pod",
+                                         "count":  12
+                                     },
+                                     {
+                                         "type":  "collect_rainlight",
+                                         "family":  "rainlight",
+                                         "count":  8
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "stone",
+                                         "count":  14
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  41,
+                       "levelSHA256":  "a3edec48ac71a104780130f2350dbf301bc908aec325606aca9b4dfa8d4a545e",
+                       "changed":  false,
+                       "moves":  40,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  20
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "moss",
+                                         "count":  9
+                                     },
+                                     {
+                                         "type":  "deliver",
+                                         "family":  "pail",
+                                         "count":  3
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  42,
+                       "levelSHA256":  "7d73bd9462eaa8fd1f2999f03c76bf4e525411eb89c8af325d0859a49a4fc3f7",
+                       "changed":  false,
+                       "moves":  42,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  31
+                                     },
+                                     {
+                                         "type":  "deliver",
+                                         "family":  "pail",
+                                         "count":  4
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "gate",
+                                         "count":  5
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  43,
+                       "levelSHA256":  "10deb3418d544a99f0f38482b064c0e0c9e30c954dcd1e02e13139c501878b44",
+                       "changed":  false,
+                       "moves":  44,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  13
+                                     },
+                                     {
+                                         "type":  "clear_column",
+                                         "family":  "crystal",
+                                         "count":  2
+                                     },
+                                     {
+                                         "type":  "release_spirit",
+                                         "family":  "pod",
+                                         "count":  4
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "gate",
+                                         "count":  3
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  44,
+                       "levelSHA256":  "d04cefeb2b1cefb575939d901a1507e85c70efb71d21e1294ecaa9f999b85126",
+                       "changed":  false,
+                       "moves":  38,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  17
+                                     },
+                                     {
+                                         "type":  "collect_rainlight",
+                                         "family":  "rainlight",
+                                         "count":  4
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "moss",
+                                         "count":  7
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  45,
+                       "levelSHA256":  "c328b3ec9a8cba0c9cd6551a187a9abcd5eceb1d759ccbd2fcda97313ee3fd47",
+                       "changed":  false,
+                       "moves":  44,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  16
+                                     },
+                                     {
+                                         "type":  "release_spirit",
+                                         "family":  "pod",
+                                         "count":  1
+                                     },
+                                     {
+                                         "type":  "collect_rainlight",
+                                         "family":  "rainlight",
+                                         "count":  8
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "gate",
+                                         "count":  4
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  46,
+                       "levelSHA256":  "2f9ddcafb880d02061abe988eaa62aa92b06671ea181296476c60c2814905be8",
+                       "changed":  false,
+                       "moves":  30,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  21
+                                     },
+                                     {
+                                         "type":  "release_spirit",
+                                         "family":  "pod",
+                                         "count":  6
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  47,
+                       "levelSHA256":  "d0f18580474223e5d94594d9bb2cb10e0731b57ca4aacb858dba834bb30132e7",
+                       "changed":  false,
+                       "moves":  36,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  14
+                                     },
+                                     {
+                                         "type":  "collect_rainlight",
+                                         "family":  "rainlight",
+                                         "count":  8
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "gate",
+                                         "count":  5
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  48,
+                       "levelSHA256":  "191bc2caf92c9750fbc14020db140be44066a2f3ca6d9b2f9d15a20332c2a780",
+                       "changed":  false,
+                       "moves":  44,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  21
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "moss",
+                                         "count":  8
+                                     },
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "gate",
+                                         "count":  5
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  49,
+                       "levelSHA256":  "cf5a58ec0be3ed806f188e5812210fc4a39805d107a59fcc3d8d2d2ef97c27d3",
+                       "changed":  false,
+                       "moves":  44,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  17
+                                     },
+                                     {
+                                         "type":  "clear_column",
+                                         "family":  "crystal",
+                                         "count":  2
+                                     },
+                                     {
+                                         "type":  "release_spirit",
+                                         "family":  "pod",
+                                         "count":  5
+                                     },
+                                     {
+                                         "type":  "collect_rainlight",
+                                         "family":  "rainlight",
+                                         "count":  4
+                                     }
+                                 ]
+                   },
+                   {
+                       "level":  50,
+                       "levelSHA256":  "8a76138b73af1ec992ba3981d9898839c8dcad582fa38a1090510fbc7eea64ba",
+                       "changed":  false,
+                       "moves":  44,
+                       "goals":  [
+                                     {
+                                         "type":  "clear_obstacle",
+                                         "family":  "crate",
+                                         "count":  6
+                                     },
+                                     {
+                                         "type":  "clear_column",
+                                         "family":  "crystal",
+                                         "count":  2
+                                     },
+                                     {
+                                         "type":  "release_spirit",
+                                         "family":  "pod",
+                                         "count":  3
+                                     },
+                                     {
+                                         "type":  "collect_rainlight",
+                                         "family":  "rainlight",
+                                         "count":  4
+                                     }
+                                 ]
+                   }
+               ]
+}

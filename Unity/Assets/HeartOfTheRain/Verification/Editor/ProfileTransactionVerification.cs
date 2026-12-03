@@ -57,6 +57,27 @@ namespace HeartOfTheRain.Verification {
             Case("Compare-and-swap, identity and balance validation",()=>{
                 var r=Files("cas");var a=r.Read();var b=Files("cas").Read();a.coins++;r.Commit(a.revision,a);Throws<ProfileConflictException>(()=>Files("cas").Commit(b.revision,b),"Stale repository rejected");b=r.Read();b.playerId=Id();Throws<InvalidOperationException>(()=>r.Commit(b.revision,b),"Identity cannot change");b=r.Read();b.tools[0]=-1;Throws<InvalidOperationException>(()=>r.Commit(b.revision,b),"Negative inventory rejected");Check(r.Read().tools[0]==3,"Invalid commit leaves file unchanged");
             });
+            Case("Ended attempts drop continue boards; active continues and receipts stay",()=>{
+                var repo=Files("compact-continues");var s=new ProfileService(repo);string id=Reserve(s);s.CommitStart(id);
+                string board=new string('b',16000),after=new string('a',15600),op=Id();
+                s.Change(p=>{var j=p.attempts.First(a=>a.id==id).continuation;j.phase="Purchased";j.checkpoint=after;j.count=1;
+                    j.receipts.Add(new ContinueReceipt{operation=op,attempt=id,quote=Id(),outcome="Applied",cost=900,movesAfter=5,coinsAfter=350,beforeHash=ProfileJson.Hash(board),afterCheckpoint=after});return true;});
+                var live=s.Read().attempts.First(a=>a.id==id);
+                Check(ContinueJournal.Restorable(live)&&live.continuation.checkpoint==after&&live.continuation.receipts[0].afterCheckpoint==after,"A started attempt keeps its resumable board and receipt");
+                s.Lose(id);
+                var ended=repo.Read().attempts.First(a=>a.id==id);var r=ended.continuation.receipts.Single();
+                Check(ended.state=="Lost"&&ended.continuation.phase==""&&ended.continuation.checkpoint==""&&!ContinueJournal.Restorable(ended),"A lost attempt no longer stores its board");
+                Check(r.operation==op&&r.outcome=="Applied"&&r.afterCheckpoint==PlayerProfile.CompactBoardPrefix+ProfileJson.Hash(after),"The applied receipt survives with its board hash");
+                Check(new FileInfo(Path.Combine(root,"compact-continues","profile.json")).Length<8000,"The saved profile no longer carries board snapshots");
+                long revision=repo.Read().revision;Check(!repo.Read().CompactSettledContinues(),"Compaction is idempotent");Check(repo.Read().revision==revision,"Reading does not rewrite the save");
+            });
+            Case("An empty primary save recovers from the backup",()=>{
+                var r=Files("empty-primary");var a=r.Read();a.coins=1400;r.Commit(a.revision,a);var b=r.Read();b.coins=1500;r.Commit(b.revision,b);
+                string folder=Path.Combine(root,"empty-primary");File.WriteAllText(Path.Combine(folder,"profile.json"),"");
+                var reopened=Files("empty-primary");var recovered=reopened.Read();
+                Check(reopened.RecoveredBackup&&recovered.coins==1400&&recovered.playerId==a.playerId,"The backup replaces an empty primary save");
+                Check(Directory.GetFiles(folder,"profile.corrupt.*.json").Length==1,"The empty primary is kept for diagnosis");
+            });
             Case("Explicit nullable pending claim survives Unity serialization",()=>{
                 var p=PlayerProfile.New(new[]{5,5,3,2});Check(ProfileJson.Copy(p).pendingGift==null,"Absent claim remains absent");p.pendingGift=new PendingGift{requestId=Id(),offerId="one",day=100,step=0,schedule="v1",expectedGrant=new RewardGrant{coins=50}};Check(ProfileJson.Copy(p).pendingGift.expectedGrant.coins==50,"Present claim survives roundtrip");p.pendingGift=null;Check(ProfileJson.Copy(p).pendingGift==null,"Cleared claim remains absent");var invalid=JsonUtility.FromJson<PlayerProfile>(JsonUtility.ToJson(p).Replace("\"hasPendingGift\":false","\"hasPendingGift\":true"));Throws<InvalidOperationException>(()=>invalid.Validate(),"Present but invalid claim is not silently discarded");
             });
@@ -65,6 +86,26 @@ namespace HeartOfTheRain.Verification {
             });
             Case("Crash after commit and duplicate credit replay",()=>{
                 var r=Files("after");var s=new ProfileService(r);r.Read();r.Checkpoint=phase=>{if(phase=="Committed")throw new IOException("Injected response loss");};Throws<IOException>(()=>s.Grant("one","test",new RewardGrant{coins=50}),"Postcommit response loss");s=new ProfileService(Files("after"));Check(!s.Grant("one","test",new RewardGrant{coins=50}),"Duplicate returns no new grant");Check(s.Read().coins==1300&&s.Read().rewards.Count==1,"Exactly one durable credit");Throws<InvalidOperationException>(()=>s.Grant("one","test",new RewardGrant{coins=99}),"Conflicting receipt payload rejected");
+            });
+            Case("Confirmed exit settles once and returns the saved life timer",()=>{
+                const long now=200000;
+                foreach(string cut in new[]{"TempFlushed","Committed"}){
+                    var repository=Files("exit-"+cut);var service=new ProfileService(repository);
+                    string id=Reserve(service);service.CommitStart(id);
+                    long priorRevision=service.Read().revision;
+                    repository.Checkpoint=phase=>{if(phase==cut)throw new IOException("Simulated exit save interruption");};
+                    var save=System.Threading.Tasks.Task.Run(()=>service.SettleExit(id,now));
+                    Throws<IOException>(()=>save.GetAwaiter().GetResult(),"Save reports failure at "+cut);
+                    var reopened=new ProfileService(Files("exit-"+cut));
+                    var saved=reopened.SettleExit(id,now);
+                    Check(saved.revision==priorRevision+1&&saved.lives==4&&saved.attempts.Single().state=="Lost","Exit and life debit are one durable commit");
+                    Check(saved.livesRefillDueUnix==now+LifeRules.RegenerationSeconds,"Exit starts life recovery in the same commit");
+                    Check(reopened.SettleExit(id,now).revision==saved.revision&&reopened.Read().lives==4,"Repeated confirmation is a read of the settled state");
+                }
+                var won=new ProfileService(Files("exit-won"));string wonId=Reserve(won);
+                won.CommitStart(wonId);won.Win(wonId);long wonRevision=won.Read().revision;
+                var protectedWin=won.SettleExit(wonId,now);
+                Check(protectedWin.revision==wonRevision&&protectedWin.lives==5&&protectedWin.attempts.Single().state=="Won","Exit preserves an already committed win");
             });
             Case("Corrupt primary recovery preserves backup; corrupt/future saves fail closed",()=>{
                 var r=Files("backup");var s=new ProfileService(r);s.Grant("a","test",new RewardGrant{coins=50});s.Grant("b","test",new RewardGrant{coins=25});File.WriteAllText(Path.Combine(root,"backup/profile.json"),"broken");r=Files("backup");Check(r.Read().coins==1300&&r.RecoveredBackup,"Recover last known good snapshot");Check(r.Read().coins==1300,"Recovery is stable on second read");Check(Directory.GetFiles(Path.Combine(root,"backup"),"profile.corrupt.*.json").Length==1,"Corrupt primary quarantined");
@@ -137,7 +178,8 @@ namespace HeartOfTheRain.Verification {
                 Check(s.RegenerateLives(t+10*interval)==1&&s.Read().lives==5&&s.Read().livesRefillDueUnix==0,"A long gap credits only up to max and clears the timer");
                 Check(s.Read().lifeCredits.Count==2&&s.Read().lifeCredits.Sum(c=>c.lives)==2,"Each credit occurrence is one receipt");
                 lose();s.RegenerateLives(t+10*interval);long due=s.Read().livesRefillDueUnix;
-                Check(s.RegenerateLives(t+9*interval)==0&&s.Read().livesRefillDueUnix==due,"A clock that moved backwards stalls the timer without rewriting it");
+                Check(s.RegenerateLives(t+10*interval+60)==0&&s.Read().livesRefillDueUnix==due,"A small clock correction leaves the running timer unchanged");
+                Check(s.RegenerateLives(t+9*interval)==0&&s.Read().livesRefillDueUnix==t+9*interval+LifeRules.RegenerationSeconds,"A clock moved back by more than one period waits at most one period");
                 Check(s.RegenerateLives(due)==1&&s.Read().lives==5,"The stalled timer resumes when the clock catches up");
                 s.Read().Validate();var snapshot=feed.Capture();Check(snapshot.events.Count(e=>e.kind=="lives_regenerated")==3&&snapshot.opening[2]<=5,"Regeneration receipts reconcile the audit opening balance");
                 Throws<InvalidOperationException>(()=>s.RefillLives(Id(),t+20*interval),"Refill refused while lives remain");

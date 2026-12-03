@@ -1,0 +1,28 @@
+{
+    "unity": "2022.3.62f3",
+    "passed": [
+        "Level 49 cannot claim a chapter",
+        "Losing level 50 leaves the chest locked",
+        "Win settlement alone grants only the level reward",
+        "A failed pre-commit write grants nothing",
+        "Restart after a lost commit reply reopens the same paid chest",
+        "Acknowledgement retries and a replay cannot pay again",
+        "A completed legacy campaign starts with the first unpaid chapter",
+        "The second legacy chest follows the first",
+        "Both historical chapters pay exactly once",
+        "Level 50 live board cleared, chapter reward held throughout settlement and celebration",
+        "Level 50 Home credits and opens the filled progress-bar chest before navigation",
+        "Level 50 open lid mesh, all reward icons and all eight quantities render",
+        "Chapter 1 framebuffer shows the lined lid and gold in the opened chest",
+        "Home reflow during chapter 1 preserves the open chest and balance",
+        "Chapter 1 Continue acknowledges the receipt and restores Home input",
+        "The campaign frontier has the correct visibility after level 50",
+        "Level 100 live board cleared, chapter reward held throughout settlement and celebration",
+        "Level 100 Home credits and opens the filled progress-bar chest before navigation",
+        "Level 100 open lid mesh, all reward icons and all eight quantities render",
+        "Chapter 2 framebuffer shows the lined lid and gold in the opened chest",
+        "Home reflow during chapter 2 preserves the open chest and balance",
+        "Chapter 2 Continue acknowledges the receipt and restores Home input",
+        "The campaign frontier has the correct visibility after level 100"
+    ]
+}

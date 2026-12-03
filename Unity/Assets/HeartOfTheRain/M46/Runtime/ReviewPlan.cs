@@ -37,7 +37,7 @@ namespace HeartOfTheRain.M46
         public static ReviewPlan Build(int c,int r,int kind,Vector2Int origin,bool blockers,int targetColor=5,Vector2Int? targetCell=null,bool rocketVertical=false,LiveBoardInput live=null)
         {
             if(kind>=17&&kind<=20)return GoldenSeekerComboPlan.Build(c,r,kind,origin,blockers,targetColor,targetCell,rocketVertical,live);
-            c=Mathf.Clamp(c,3,15);r=Mathf.Clamp(r,3,15);kind=Mathf.Clamp(kind,0,21);bool autoColor=(kind==8||kind==9||kind==15)&&targetColor<0;targetColor=Mathf.Clamp(targetColor,0,5);
+            c=Mathf.Clamp(c,3,15);r=Mathf.Clamp(r,3,15);kind=Mathf.Clamp(kind,0,21);bool autoColor=(kind==8||kind==9||kind==15)&&targetColor<0;targetColor=live!=null&&kind==7&&targetColor==BoardModel.VoltColor?targetColor:Mathf.Clamp(targetColor,0,5);
             int ox=origin.x<0?c/2:Mathf.Clamp(origin.x,0,c-1),oy=origin.y<0?r/2:Mathf.Clamp(origin.y,0,r-1),partner=live!=null?live.PartnerX:ox+1<c?ox+1:ox-1,partnerY=live!=null?live.PartnerY:oy;
             var requested=targetCell??new Vector2Int(-1,-1);ReviewFlight flight=null;var flights=new List<ReviewFlight>();var seekerLaunches=new List<ReviewSeekerLaunch>();float launchTime=0;var aimedTargets=new HashSet<int>();var covered=new HashSet<int>();var converted=new Dictionary<int,float>();var beams=new List<ReviewBeam>();int[,] grid=live!=null?live.Grid:Layout.MakeLayout(c,r);if(live!=null)covered.UnionWith(live.Obstacles);float activation=0;
             var fx=new List<ReviewFx>();var tiles=new List<ReviewTile>();var powers=new List<ReviewPower>();var blasts=new List<ReviewBlast>();var hits=new Dictionary<int,Hit>();float speed=kind==2?22:(kind==4||kind==5)?14:24;

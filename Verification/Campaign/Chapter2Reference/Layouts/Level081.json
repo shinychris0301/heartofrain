@@ -1,0 +1,70 @@
+{
+  "level": 81,
+  "columns": 9,
+  "rows": 9,
+  "gridTopDown": [
+    "KKKKKKy?y",
+    "KKKKKKbyr",
+    "KKKKKKbyy",
+    "g?gKKKgbb",
+    "gybKKKbyr",
+    "bybKKK???",
+    "ygyKKKKKK",
+    "gybKKKKKK",
+    "ggbKKKKKK"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 20,
+  "goals": {
+    "knights": 45
+  },
+  "actors": [],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e77dfeed-5e26-4eb9-b6e8-ebb8771f3f9a/Screens/20261119T072958_884148900_BS_L081_KnightTutorialDismiss_after.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_81_FIELD_NOTES.md",
+      "sha256": "568ca3f462cf803ffe461573f215b1d8492f3a20d16f512fa443459731993157"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      214.0,
+      540.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "Several Winged bodies are present in the open cells; ordinary under-colors cannot be recovered from the entry."
+  ],
+  "floor": null,
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred"
+}

@@ -1,0 +1,42 @@
+{
+  "level": 143,
+  "column": 1,
+  "rowFromTop": 6,
+  "authoredSeed": 143023,
+  "priorBuild": 378,
+  "priorRegressionFailure": "The Hammer that removed the Knight also removed its soil",
+  "priorNativeTraceSHA256": "3f0f9ce1cca78b4c9a313d6812e7b28f410a4a80fd834ac8a121fee067d6abe6",
+  "correctedBuild": 379,
+  "correctedNativeTraceSHA256": "f6e595f22d3db4802358bee6e56c4a1457f5cb4370b27b19503391b02ac02a96",
+  "opening": {
+    "resident": "ironseal",
+    "mudPresent": true,
+    "remaining": {
+      "floor": 27,
+      "ironseal": 27,
+      "sculpture": 27
+    },
+    "hammerClearedMud": false
+  },
+  "firstHammer": {
+    "resident": "gem",
+    "mudPresent": true,
+    "remaining": {
+      "floor": 27,
+      "ironseal": 26,
+      "sculpture": 27
+    },
+    "hammerClearedMud": false
+  },
+  "secondHammer": {
+    "resident": "gem",
+    "mudPresent": false,
+    "remaining": {
+      "floor": 26,
+      "ironseal": 26,
+      "sculpture": 27
+    },
+    "hammerClearedMud": true
+  },
+  "checkpoint": "Repeated with the board restored between the two Hammers."
+}

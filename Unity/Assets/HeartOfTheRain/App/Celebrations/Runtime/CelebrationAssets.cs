@@ -8,6 +8,7 @@ namespace HeartOfTheRain.App.Celebrations
         public int chapter=1;
         public Sprite restoration, hook;
         public string title="Two Voices by the Well";
+        public string[] speakers={"Village restored","Daria","The Golden Heart"};
         public string[] captions={"The village well is restored.","You did it! The well is working again.","The Golden Heart welcomes Peter and Daria to the royal courtyard."};
     }
     [CreateAssetMenu(menuName="Heart of the Rain/App/Celebration assets")]

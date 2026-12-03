@@ -1,0 +1,43 @@
+{
+  "build": "Build058A",
+  "versionCode": 22,
+  "baselineManifestSHA256": "ba29431d20fe6f060adb1eec78efe75f794204a14133750b8936ff0f272e8e14",
+  "files": [
+    {
+      "name": "BuildLevel58.ps1",
+      "baseline": "BuildLevel57.ps1",
+      "baselineSHA256": "54a8f2f57d5dd33d02eb227cb05b5bb8311c66b48258df1fb378a84a4c62cb9a",
+      "sha256": "510e2a14c50451380e5ec0d227b056894353dd73c99d09b74d38ff0a316849bc"
+    },
+    {
+      "name": "BuildLevel58Support.py",
+      "baseline": "BuildLevel57Support.py",
+      "baselineSHA256": "33da7144932ef84d371fed3f286a3563b298ce725627d95666bcc3ccdde18c9b",
+      "sha256": "829dd687744e701cae232aa86c27ee0a5f2ee21c5ce9c41497fbb8f75a303c78"
+    },
+    {
+      "name": "ChapterTwoAndroid58ABuild.cs",
+      "baseline": "ChapterTwoAndroid57DBuild.cs",
+      "baselineSHA256": "a473495c01b7c6e83aebbb6c97a9f7bce7196241760b29264fd7edcb7ef8e79f",
+      "sha256": "575f43c72dbb619dae055c893d508c1791cef6716c91309c744973eabe43f455"
+    },
+    {
+      "name": "Freeze-Level58GeneratedProject.py",
+      "baseline": "Freeze-Level57GeneratedProject.py",
+      "baselineSHA256": "f5190e95a81ab0dbaf4c8519e6cd10ae9d5ada848ea04c3643683b97830bd7c1",
+      "sha256": "c660316ee099367da55a79ffac8149a487c7e8aec686c3392ea587a7d230025e"
+    },
+    {
+      "name": "Package-Level58GeneratedGradle.ps1",
+      "baseline": "Package-Level57GeneratedGradle.ps1",
+      "baselineSHA256": "be20e45c3fd21f148d45354e111a21a3262c96ebc4a8af8470120334da63dc1b",
+      "sha256": "0017fee670f53f311fda36e7f33ada7227508b49b3ce6b5b7d1824e19e5b5f76"
+    },
+    {
+      "name": "Verify-Level58Apk.ps1",
+      "baseline": "Verify-Level57Apk.ps1",
+      "baselineSHA256": "112213f2ca76c7741882313d535bd3a26f0f006a7629125128c9eaaf7d50c1a7",
+      "sha256": "5f5be95f90e32f814f384c125f51f6856c0c193befddaacb70a20a550093754c"
+    }
+  ]
+}

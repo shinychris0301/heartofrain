@@ -1,0 +1,23 @@
+param([ValidatePattern('^Build055[A-Za-z0-9]+$')][string]$RunLabel='Build055C')
+$ErrorActionPreference='Stop';$root='E:/Projects/Heart_of_the_Rain';$work='E:/HOTR_BuildTemp/ChapterTwo20261123';$output=$root+'/Verification/Campaign/Chapter2Draft/ReferenceParity/Android/'+$RunLabel
+$launch=Get-Content -LiteralPath ($output+'/PackagingLaunch.json') -Raw -Encoding UTF8|ConvertFrom-Json
+$generated=[IO.Path]::GetFullPath($launch.generatedProject)
+if($generated -ne 'E:\HOTR_BuildTemp\ChapterTwo20261123\Game\Library\Bee\Android\Prj\IL2CPP\Gradle' -or $launch.versionCode -ne 12 -or $launch.upstream -ne 'Build055B'){throw 'Exact frozen generated C packaging inputs required.'}
+if(@(Get-CimInstance Win32_Process|Where-Object {$_.Name -eq 'Unity.exe' -or $_.Name -eq 'java.exe' -and $_.CommandLine -like '*GradleDaemon 9.3.1*'}).Count -ne 0){throw 'Editor and single-use Gradle must have exited.'}
+$text=[IO.File]::ReadAllText($output+'/Gradle.stdout.log')
+if($text -notmatch 'BUILD SUCCESSFUL in' -or $text -match 'BUILD FAILED'){throw 'Actual Gradle success summary is required; the nullable PowerShell process property is not success evidence.'}
+$env:PYTHONPYCACHEPREFIX=$work+'/PythonCache'
+& python3.14 ($PSScriptRoot+'/Freeze-Level55GeneratedProject.py') verify $generated ($output+'/GeneratedGradleInputs.json')
+if($LASTEXITCODE -ne 0){throw 'A frozen generated project input changed.'}
+$built=$generated+'/launcher/build/outputs/apk/debug/launcher-debug.apk';$apk=$work+'/GoldenHeart_Level055_'+$RunLabel+'.apk'
+if(Test-Path -LiteralPath $apk){throw 'Fresh external APK filename required.'}
+if(-not (Test-Path -LiteralPath $built) -or (Get-Item -LiteralPath $built).LastWriteTimeUtc -lt [DateTime]::Parse($launch.utc).ToUniversalTime()){throw 'A fresh APK from this exact packaging run is required.'}
+Copy-Item -LiteralPath $built -Destination $apk
+$hash=(Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash.ToLowerInvariant();if($hash -ne (Get-FileHash -LiteralPath $built -Algorithm SHA256).Hash.ToLowerInvariant()){throw 'External APK copy mismatch.'}
+$utf8=[Text.UTF8Encoding]::new($false)
+[IO.File]::WriteAllText($output+'/PackagingPostcheckNote.json',([pscustomobject]@{status='COMPLETED_AFTER_NULL_PROCESS_EXITCODE';scope='Original wrapper stopped after actual BUILD SUCCESSFUL because PowerShell5 Process.ExitCode was null after WaitForExit. No Gradle, Editor or compilation rerun. Completion verifies immutable generated inputs and fresh same-run APK; identity/signature are separate.';originalWrapper='FrozenHarness/Package-Level55GeneratedGradle.ps1';source=(Get-FileHash -LiteralPath ($output+'/FrozenHarness/Package-Level55GeneratedGradle.ps1')).Hash.ToLowerInvariant();processExitCodeAvailable=$false;gradleSuccessfulSummary=$true}|ConvertTo-Json -Depth 4),$utf8)
+$upstream=$root+'/Verification/Campaign/Chapter2Draft/ReferenceParity/Android/Build055B';$b=Get-Content -LiteralPath ($upstream+'/BuildReceipt.json') -Raw -Encoding UTF8|ConvertFrom-Json
+$receipt=[pscustomobject]@{status='PASS_ANDROID_QA_BUILD';error='';unity='6000.3.27f1';package='com.hotr.chaptertwo20261123';apk=$apk;sha256=$hash;bytes=(Get-Item -LiteralPath $apk).Length;allowedLevel=55;versionCode=12;levels=100;errors=0;loggedErrors=0;warnings=1;knownWarnings=@('Gradle deprecation summary; same qualified Gradle9.3.1 retained.','Javac notes deprecated API use in UnityPlayerActivity; no SDK/source change.');revision='level55-vault-turtles-v1';packagingMethod='standalone_offline_gradle_1536m_one_worker_after_editor_exit';scope='Actual standalone Gradle BUILD SUCCESSFUL and fresh APK from exact frozen Unity6-generated B project. B passed42173 preflight, then its4GB JVM failed to start; that failed Unity build remains preserved. C is lower-memory packaging, not a new Editor/BuildPipeline pass. Nullable-process-property wrapper error is documented separately.';upstream='Build055B';upstreamUnityBuildStatus=$b.status;upstreamPreflightSHA256=(Get-FileHash -LiteralPath ($upstream+'/ProbePreflight.json')).Hash.ToLowerInvariant();generatedInputsSHA256=(Get-FileHash -LiteralPath ($output+'/GeneratedGradleInputs.json')).Hash.ToLowerInvariant();sourceManifestSHA256=(Get-FileHash -LiteralPath ($output+'/ProductionSourceManifest.json')).Hash.ToLowerInvariant();checkedReplaysSHA256=$b.checkedReplaysSHA256;checkedRetryReplaysSHA256=$b.checkedRetryReplaysSHA256;checkedTurtleFixturesSHA256=$b.checkedTurtleFixturesSHA256}
+[IO.File]::WriteAllText($output+'/BuildReceipt.json',($receipt|ConvertTo-Json -Depth 4),$utf8)
+Copy-Item -LiteralPath $PSCommandPath -Destination ($output+'/FrozenHarness/Complete-Level55GeneratedPackage.ps1')
+$receipt|ConvertTo-Json -Depth 4

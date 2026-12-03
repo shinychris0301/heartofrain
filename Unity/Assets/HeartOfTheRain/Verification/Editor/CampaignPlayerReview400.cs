@@ -119,7 +119,7 @@ namespace HeartOfTheRain.Verification {
             var owners=new HashSet<int>();
             foreach(int key in matched){int x=key%b.Level.columns,y=key/b.Level.columns;
                 foreach(var d in new[]{new Cell(-1,0),new Cell(1,0),new Cell(0,-1),new Cell(0,1)}){
-                    var p=b.At(x+d.x,y+d.y);if(p==null||p.family=="gem"||p.family=="power"||p.family=="safe"||p.family=="laser"||p.family=="case")continue;
+                    var p=b.At(x+d.x,y+d.y);if(p==null||p.family=="gem"||p.family=="power"||p.family=="safe"||p.family=="laser"||p.family=="case"||p.family=="ironseal")continue;
                     owners.Add(p.ownerId==0?p.id:p.ownerId);
                 }
             }
@@ -187,6 +187,40 @@ namespace HeartOfTheRain.Verification {
                 Complete(trial,board);
             }catch(Exception e){trial.status="FAULT";trial.error=e.ToString();}
             return trial;
+        }
+
+        internal static CampaignReplay RecordDraftReplay(LevelData level, int seed = 0, bool allowLoss = false)
+        {
+            if (seed == 0) seed = level.tileSeed;
+            var trial = Play(level, (uint)seed, "visible");
+            Need((trial.status == "Won" || allowLoss && trial.status == "Out of moves") && trial.freeActions == 0,
+                $"Level {level.globalLevel} seed {seed} needs a verified unaided route. {trial.status}: {trial.error}");
+
+            var board = new BoardModel(level, (uint)seed);
+            var moves = new List<ReplayMove>();
+            foreach (var action in trial.path)
+            {
+                var move = new ReplayMove
+                {
+                    kind = action.kind, ax = action.ax, ay = action.ay, bx = action.bx, by = action.by,
+                    before = CampaignReplayRules.Fingerprint(board)
+                };
+                Need(Apply(board, action).accepted, $"Level {level.globalLevel} could not reproduce an accepted action.");
+                move.after = CampaignReplayRules.Fingerprint(board);
+                moves.Add(move);
+            }
+            return new CampaignReplay
+            {
+                level = level.globalLevel, seed = seed, budget = level.movesProposal,
+                expectedStatus = trial.status, actions = moves.ToArray()
+            };
+        }
+
+        internal static int SampleDraftClear(LevelData level, uint seed, string policy = "visible")
+        {
+            var trial = Play(level, seed, policy);
+            Need(trial.status != "FAULT", $"Level {level.globalLevel} model fault for {policy} at seed {seed}: {trial.error}");
+            return trial.status == "Won" ? trial.actions : 0;
         }
 
         static Trial ReplayReviewed(LevelData level,string root){
@@ -263,15 +297,15 @@ namespace HeartOfTheRain.Verification {
                 var ui=AssetDatabase.LoadAssetAtPath<GameplayUIAssets>("Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset");
                 var pre=AssetDatabase.LoadAssetAtPath<PreLevelAssets>("Assets/HeartOfTheRain/App/PreLevel/PreLevelAssets.asset");
                 var boards=AssetDatabase.LoadAssetAtPath<M46Assets>("Assets/HeartOfTheRain/M48/M48Chapter01Boards.asset");
-                Need(pre&&ui&&boards&&pre.gameplay==ui&&ui.boards==boards&&ui.boards.levels.Length==50,
-                    "Main PreLevel and M48 assets do not share a 50-level campaign");
+                Need(pre&&ui&&boards&&pre.gameplay==ui&&ui.boards==boards&&ui.boards.levels.Length==HeartOfTheRain.App.Profile.CampaignProgression.MaxSupportedLevel,
+                    "Main PreLevel and M48 assets do not share the complete campaign");
                 report.mainAssetsLinked=true;
                 var dimensionBlockers=HeartOfTheRain.App.RuStore.Editor.RuStoreReleasePreflight.CampaignDimensionBlockers();
                 if(dimensionBlockers.Count!=0)throw new InvalidOperationException(string.Join(", ",dimensionBlockers));
                 report.releaseDimensionsPassed=true;
                 string routeRoot=Environment.GetEnvironmentVariable("HOTR_REVIEWED_ROUTE_ROOT")??"../Verification/Evidence/GoldenHeart";
                 using(var atlas=new M46AtlasBank(boards))
-                foreach(var asset in ui.boards.levels){
+                foreach(var asset in ui.boards.levels.Take(HeartOfTheRain.App.Profile.CampaignProgression.LevelsPerChapter)){
                     var level=JsonUtility.FromJson<LevelData>(asset.text);
                     Need(level.globalLevel==report.levels.Count+1&&AssetDatabase.GetAssetPath(asset)==
                         $"Assets/HeartOfTheRain/M47/Data/Levels/C01_L{level.globalLevel:D3}.json","Unexpected campaign index or authored asset path");

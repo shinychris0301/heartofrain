@@ -21,12 +21,21 @@ namespace HeartOfTheRain.App.ServerGameplay {
             art=NoMovesAssets.LoadAsync();
         }
         public void Open(bool restoring=false){
-            if(active||!Valid)return;if(art==null)art=NoMovesAssets.LoadAsync();active=true;busy=true;game.ReviewInputBlocked=true;game.SetPause(true);StartCoroutine(Begin(restoring));
+            if(active||!Valid)return;
+            if(art==null)art=NoMovesAssets.LoadAsync();
+            active=true;busy=true;game.ReviewInputBlocked=true;game.SetPause(true);
+            if(!restoring){
+                if(art.isDone)page.BindArt(art.asset as NoMovesAssets);
+                page.ShowExhaustionNotice(home.State.coins);
+            }
+            StartCoroutine(Begin());
         }
-        IEnumerator Begin(bool restoring){
-            if(!art.isDone)yield return art;if(!Valid||!active)yield break;page.art=art.asset as NoMovesAssets;
+        IEnumerator Begin(){
+            yield return null;
+            if(!art.isDone)yield return art;
+            if(!Valid||!active)yield break;
+            page.BindArt(art.asset as NoMovesAssets);
             if(!page.art||!page.art.continuePrefab||!page.art.notice||!page.art.chrome){Error();yield break;}
-            if(!restoring)page.ShowExhaustionNotice(home.State.coins);
             page.Show("loading",null,home.State.coins,true);
             if(session.HasPending){Reconcile();yield break;}
             if(session.HasRestorableContinue){Ready();yield break;}

@@ -131,6 +131,21 @@ namespace HeartOfTheRain.App.RuStore.Editor {
                     launchStore.productReadFails=false;launchStore.wrongPrice=true;launchHost.Request("checkout:retry");
                     Check(launchHost.Price("coins-1000")==null&&!launchFlow.CanBuy("coins-1000"),"ChangedUnapprovedPriceRemovesOldQuote");
                 }finally{UnityEngine.Object.DestroyImmediate(launchObject);}
+                // Startup discovery can fail while RuStore is still binding. The coin
+                // shop opened from Play On has no retry button, so opening it must retry.
+                var emptyStore=new FakeStore{productReadFails=true};var emptyLedger=new DirectPurchaseLedger(new ProfileService(new MemoryProfileRepository(PlayerProfile.New(new[]{5,5,3,2}))));
+                var emptyFlow=new DirectPurchaseCoordinator(emptyLedger,emptyStore,true);var emptyObject=new GameObject("EmptyCatalogRetryVerification");
+                try{
+                    var emptyHost=emptyObject.AddComponent<DirectShopCheckoutHost132>();
+                    typeof(DirectShopCheckoutHost132).GetField("flow",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(emptyHost,emptyFlow);
+                    emptyHost.Prewarm();Check(emptyStore.productReads==1&&!emptyFlow.HasPrices&&!emptyFlow.CanBuy("coins-1000"),"FailedStartupDiscoveryLeavesNoQuote");
+                    emptyHost.Show();Check(emptyStore.productReads==2,"CheckoutOpenRetriesFailedStartupDiscovery");
+                    emptyHost.Show();Check(emptyStore.productReads==2,"EmptyCatalogRetryIsThrottled");
+                    emptyStore.productReadFails=false;
+                    typeof(DirectShopCheckoutHost132).GetField("nextEmptyCatalogRetryAt",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(emptyHost,0f);
+                    emptyHost.Show();Check(emptyStore.productReads==3&&emptyHost.Price("coins-1000")!=null&&emptyFlow.CanBuy("coins-1000"),"RetriedDiscoveryEnablesPurchase");
+                    emptyHost.Show();emptyHost.Show();Check(emptyStore.productReads==3,"LoadedCatalogStopsOpenRetries");
+                }finally{UnityEngine.Object.DestroyImmediate(emptyObject);}
                 var builtInSession=new ShopSession(new ShopCatalog{schemaVersion=2,isPreview=false,offers=new[]{new ShopOffer{
                     id="coins-1000",title="1,000 Coins",section="coins",art="RewardCoin",coins=1000,priceLabel="99 ₽",available=true}}});
                 var offlineView=new CheckoutUiState86{configured=true,deviceOnly=true,sandbox=false,price=_=>null,canBuy=_=>false};
@@ -169,6 +184,16 @@ namespace HeartOfTheRain.App.RuStore.Editor {
                 reversedStore.status="REVERSED";
                 reversedFlow.AuditAcknowledged(0,1,(next,flagged)=>Check(flagged==1,"ReversalDetected"));
                 Check(reversedLedger.Read().coins==2250,"ReversalDoesNotSilentlyClawBackWallet");
+                var refundLedger=new DirectPurchaseLedger(new ProfileService(new MemoryProfileRepository(PlayerProfile.New(new[]{5,5,3,2}))));
+                var refundStore=new FakeStore{callbackLost=true};var refundFlow=Ready(refundLedger,refundStore);int refundCoins=refundLedger.Read().coins;
+                refundFlow.Buy("coins-1000",(ok,error)=>Check(!ok,"UncreditedRefundFixtureLosesCallback"));
+                Check(refundLedger.Pending()!=null&&!refundFlow.CanBuy("coins-1000"),"UncreditedRefundFixtureHoldsShop");
+                refundStore.callbackLost=false;refundStore.status="REFUNDED";
+                refundFlow.Recover((ok,error)=>Check(!ok&&error=="RefundReview","UncreditedRefundReported"));
+                Check(refundLedger.Pending()==null&&refundFlow.CanBuy("coins-1000"),"UncreditedRefundReleasesShop");
+                Check(refundLedger.Read().coins==refundCoins&&refundLedger.Read().directPurchaseReceipts.Count==0&&
+                    refundLedger.Read().directPurchaseIntents.Single().phase=="RefundReview","UncreditedRefundGrantsNothing");
+                refundFlow.Recover((ok,error)=>Check(ok,"ClosedRefundNotRecheckedOnNextLaunch"));
                 var rotatingLedger=new DirectPurchaseLedger(new ProfileService(new MemoryProfileRepository(PlayerProfile.New(new[]{5,5,3,2}))));
                 var rotatingStore=new FakeStore();var rotatingFlow=Ready(rotatingLedger,rotatingStore);
                 for(int n=0;n<3;n++){rotatingStore.purchaseId=Guid.NewGuid().ToString("D");
@@ -502,7 +527,7 @@ namespace HeartOfTheRain.App.RuStore.Editor {
             var lateUpdate=pageType.GetMethod("LateUpdate",ShopFixtureFields);
             var nodes=(Dictionary<string,RectTransform>)pageType.GetField("nodes",ShopFixtureFields).GetValue(page);
             RequireShop(lateUpdate!=null&&nodes!=null,"Shop lifecycle fixture seam is missing.");
-            var store=new FakeStore();
+            var store=new FakeStore{productReadFails=true};
             var ledger=new DirectPurchaseLedger(new ProfileService(new MemoryProfileRepository(PlayerProfile.New(new[]{5,5,3,2}))));
             var direct=page.gameObject.AddComponent<DirectShopCheckoutHost132>();
             typeof(DirectShopCheckoutHost132).GetField("flow",ShopFixtureFields)
@@ -510,6 +535,8 @@ namespace HeartOfTheRain.App.RuStore.Editor {
             pageType.GetField("directCheckout",ShopFixtureFields).SetValue(page,direct);
             var checkoutChanged=pageType.GetMethod("CheckoutChanged",ShopFixtureFields);
             direct.Changed+=(Action)Delegate.CreateDelegate(typeof(Action),page,checkoutChanged);
+            direct.Prewarm();
+            RequireShop(store.productReads==1&&direct.Price("coins-1000")==null,"Failed startup discovery should leave the catalogue unquoted.");
 
             int previousLocale=GameLocale.Current;
             try{
@@ -534,7 +561,7 @@ namespace HeartOfTheRain.App.RuStore.Editor {
                 shopOpen.scrollAfter=scroll.verticalNormalizedPosition;
                 shopOpen.scrollRetained=Mathf.Abs(shopOpen.scrollAfter-shopOpen.scrollBefore)<.015f;
                 RequireShop(shopOpen.scrollRetained,"Reopening Shop changed the saved scroll position.");
-                RequireShop(store.productReads==0,"Shop navigation fetched the catalogue.");
+                RequireShop(store.productReads==2,"An empty catalogue should retry once and throttle the immediate reopen.");
 
                 var beforeOpen=nodes[bodyId];
                 var headerBeforeOpen=nodes["title"];
@@ -544,7 +571,8 @@ namespace HeartOfTheRain.App.RuStore.Editor {
                 shopOpen.offerOpenRetained=beforeOpen==nodes[bodyId]&&headerBeforeOpen==nodes["title"];
                 RequireShop(nodes["detail-back"].GetComponent<HomeControlLabel>().action=="checkout:retry",
                     "An offer without a provider quote authorized purchase.");
-                direct.Prewarm();
+                store.productReadFails=false;
+                page.Request("checkout:retry");
                 lateUpdate.Invoke(page,null);
                 Canvas.ForceUpdateCanvases();
                 string price=direct.Price("coins-1000");
@@ -570,7 +598,7 @@ namespace HeartOfTheRain.App.RuStore.Editor {
                 shopOpen.localeUpdated=title?title.text=="Shop":nodes["title"].GetComponent<Text>().text=="Shop";
                 RequireShop(shopOpen.localeUpdated,"Reopening Shop used the previous language.");
                 shopOpen.catalogReads=store.productReads;
-                RequireShop(store.productReads==1&&store.purchaseCalls==0,"Only the explicit fixture prewarm may contact its scripted store.");
+                RequireShop(store.productReads==3&&store.purchaseCalls==0,"Startup, the empty-open retry and the explicit retry are the only catalogue reads. Warm navigation must not refetch or buy.");
                 if(!shopOpen.baseline){
                     RequireShop(shopOpen.firstOpenNotificationRetained,"An unchanged checkout notification rebuilt the first Shop panel.");
                     RequireShop(shopOpen.unchangedReopenRetained,"An unchanged reopen rebuilt the Shop panel.");

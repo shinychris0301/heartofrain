@@ -1,0 +1,75 @@
+{
+  "device": "Android 14, dedicated LDPlayer QA emulator, 900 × 1600",
+  "apkSHA256": "85a19c529a52857383e0adfd0b09bb8121cda085e5c12d6352ec8870ad0ca006",
+  "versionCode": 377,
+  "fixture": "Level 101 followed the retained 100-clear test save. Levels 121, 141 and 145 used separate staged campaign entry points and normal player input. The dedicated 101-clear QA profile was restored byte for byte afterward.",
+  "stages": [
+    {
+      "level": 101,
+      "input": "Eleven taps and swipes",
+      "remainingMoves": 16,
+      "attemptState": "Won",
+      "hammerDebits": 0,
+      "inspection": "Actual level-101 clear with taps and swipes",
+      "clip": "Android101-VoltRelease.mp4",
+      "sourceRecordingSHA256": "d62daf8fa0fd49d3b061f081ac845f9f371421aa2c603321c8f1f2f97efb464d",
+      "startSeconds": 29.4,
+      "playbackRate": 1,
+      "clipSHA256": "90a82fe713f9a9a9c80f03c92e6ced20b67b3d218ac13f30ca51f1cb7c013b61"
+    },
+    {
+      "level": 121,
+      "fixtureEntry": 120,
+      "attemptSeed": 823911629,
+      "hammerDebits": 4,
+      "remainingMoves": 17,
+      "input": "Normal Hammer selection and board tap",
+      "inspection": "Fourth Hammer hit to the same launcher",
+      "clip": "Android121-PodVolley.mp4",
+      "sourceRecordingSHA256": "ff44c000ba22a32100d23372044a3b8ea0b20be0db4d1c44d2e59145d51776c2",
+      "startSeconds": 1.42,
+      "playbackRate": 1,
+      "clipSHA256": "201b2e64e4b9d2bedf2d9dafe441ad04a84c63f649d8a4b6f383450ab4f1df6c",
+      "settledObjectives": {
+        "launcher": 2,
+        "crate": 27
+      }
+    },
+    {
+      "level": 141,
+      "fixtureEntry": 140,
+      "attemptSeed": 906709086,
+      "hammerDebits": 3,
+      "remainingMoves": 35,
+      "input": "Normal Hammer selection and board tap",
+      "inspection": "Third Hammer hit to the same kingfisher sculpture, cropped close-up",
+      "clip": "Android141-StoneImpact.mp4",
+      "sourceRecordingSHA256": "a59bc7f6744bdd5e29fe81b1d72f1a230f901d3edfd9cc706388b1fb29ddf54e",
+      "startSeconds": 1.45,
+      "playbackRate": 0.5,
+      "clipSHA256": "4dc3604210ad7a0d19cc992b4160c7d320c7ea147f6c1264b5d26711cd602a2e",
+      "settledObjectives": {
+        "sculpture": 35
+      }
+    },
+    {
+      "level": 145,
+      "fixtureEntry": 144,
+      "attemptSeed": 1959383467,
+      "hammerDebits": 0,
+      "remainingMoves": 33,
+      "input": "Two guided Rocket taps",
+      "inspection": "Second guided Rocket and automatic Seeker releases",
+      "clip": "Android145-LockerRelease.mp4",
+      "sourceRecordingSHA256": "7b69fbbd118f6d20bc298e33b16799400a3567f02eb15d418315197eebeb23b9",
+      "startSeconds": 0,
+      "playbackRate": 1,
+      "clipSHA256": "8a54c476ee71cbdda1ab501fa8e6d4b3ef75a6a70d3fca4c0b984f58a259f961",
+      "lockerJewelsAfterEachGuidedRocket": [
+        100,
+        95,
+        84
+      ]
+    }
+  ]
+}

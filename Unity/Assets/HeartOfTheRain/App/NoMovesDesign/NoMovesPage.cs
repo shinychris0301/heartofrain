@@ -51,6 +51,17 @@ namespace HeartOfTheRain.App.NoMoves {
             noticePending=false;nextScreen=null;Show("notice",null,balance,true);noticePending=true;
             noticeTimer=StartCoroutine(CompleteNotice());
         }
+        internal void BindArt(NoMovesAssets value){
+            if(art==value)return;
+            art=value;
+            if(Screen!="notice"||!Visible)return;
+            var band=Nodes["Notice band"].GetComponent<Image>();
+            band.sprite=art?art.notice:null;
+            band.color=band.sprite?Color.white:Color.clear;
+            band.type=band.sprite&&band.sprite.border!=Vector4.zero?Image.Type.Sliced:Image.Type.Simple;
+            var title=Nodes["Notice title"].GetComponent<Text>();
+            title.font=FontFor("notice-title",title.text,Title);
+        }
         IEnumerator CompleteNotice(){
             float shown=0;yield return null;
             while(shown<NoticeDuration){if(!applicationPaused)shown+=Mathf.Min(Time.unscaledDeltaTime,.1f);yield return null;}
@@ -94,7 +105,12 @@ namespace HeartOfTheRain.App.NoMoves {
                 float total=ph+54,top=Mathf.Max(38,(h-total)/2);Place(body,(w-pw)/2,top,pw,total);
                 Wallet(body,pw,0);var panel=R("Continue panel",body);Place(panel,0,54,pw,ph);Picture(panel,"Continue band",art?art.band:null,0,0,pw,ph,true);
                 Label(panel,"Continue title",NoMovesText.T("continue"),24,4,pw-48,52,30,true,new Color32(255,247,225,255));Close(panel,pw);
-                float left=pw*.46f;Picture(panel,"Dariya",art?art.hero:null,8,60,left-8,hero,false,true);
+                float left=pw*.46f;
+                float side=Mathf.Max(0,Mathf.Min(left,hero)-20);
+                float avatarX=(left-side)*.5f,avatarY=60+(hero-side)*.5f;
+                var avatar=Picture(panel,"Player avatar",home.PlayerAvatar,avatarX,avatarY,side,side,false,true);
+                if(home.PlayerAvatar&&home.PlayerAvatarMask)
+                    Place(NoMovesOverlayView.CropAvatar(avatar,home.PlayerAvatarMask),avatarX,avatarY,side,side);
                 float bw=compact?78:99,bh=compact?88:112,ox=left+(pw-left-bw)/2;Picture(panel,"Offer halo",art?art.halo:null,left,60,pw-left,hero,false,true);Picture(panel,"Moves badge",art?art.badge:null,ox,64,bw,bh,false,true);
                 int extraMoves=quote!=null?quote.moves:ShowRewarded?5:0;
                 string moves=extraMoves==0?"\u2014":"+"+extraMoves;Label(panel,"Extra move count",moves,ox,64,bw,bh,compact?36:44,true,Color.white);
@@ -103,6 +119,7 @@ namespace HeartOfTheRain.App.NoMoves {
                 const float buttonInset=18f;
                 float actionWidth=pw-2*buttonInset;
                 var play=Button(panel,"Play on",action,(key=="retry"?GameLocale.T("Try again"):NoMovesText.T(key)),buttonInset,basePanelHeight-69,actionWidth,buttonHeight,art?art.primary:null,24);
+                NoMovesOverlayView.ConfigureActionFeedback(play);
                 if(quote!=null&&Screen!="unknown"){Place(play.transform.Find("Play on label").GetComponent<RectTransform>(),5,0,actionWidth*.61f,buttonHeight);Picture(play.transform,"Price coin",art?art.coin:null,actionWidth*.65f,17,22,22,false,true);Label(play.transform,"Move price",quote.cost.ToString(),actionWidth*.73f,0,actionWidth*.24f,buttonHeight,22,true,Color.white);}
                 float adY=basePanelHeight-12;
                 if(ShowRewarded){
@@ -112,6 +129,7 @@ namespace HeartOfTheRain.App.NoMoves {
                         BlueSwatch395.ApplyGreenFaceToBlue(watch.image);
                         watch.image.pixelsPerUnitMultiplier=play.image.pixelsPerUnitMultiplier;
                     }
+                    NoMovesOverlayView.ConfigureActionFeedback(watch);
                     var label=watch.transform.Find("Watch ad label").GetComponent<Text>();
                     NoMovesOverlayView.LayoutRewardedContents(label,VideoPlayGlyph.AddTo(watch.transform,label.color),actionWidth);
                     adY+=buttonHeight;
@@ -121,7 +139,9 @@ namespace HeartOfTheRain.App.NoMoves {
                 if(Screen=="unknown")Label(body,"Purchase reconciliation",string.IsNullOrEmpty(AdStatusText)?NoMovesText.T("checking"):AdStatusText,4,total+8,pw-8,62,14,false,Color.white);
                 if(!string.IsNullOrEmpty(Status))Label(body,"Continue status",Status,4,total+6,pw-8,50,13,false,Color.white);
             }
-            SetBusy(busy);Canvas.ForceUpdateCanvases();size=new Vector2Int(UnityEngine.Screen.width,UnityEngine.Screen.height);safeRect=UnityEngine.Screen.safeArea;locale=GameLocale.Revision;
+            SetBusy(busy);
+            if(Screen!="notice"&&Screen!="confirm")Canvas.ForceUpdateCanvases();
+            size=new Vector2Int(UnityEngine.Screen.width,UnityEngine.Screen.height);safeRect=UnityEngine.Screen.safeArea;locale=GameLocale.Revision;
             if(EventSystem.current){var target=Nodes.ContainsKey(Screen=="shop"?"Shop back":"Play on")?Nodes[Screen=="shop"?"Shop back":"Play on"].gameObject:null;EventSystem.current.SetSelectedGameObject(target);}
         }
         void Wallet(Transform root,float width,float y){var wallet=Button(root,"Wallet","shop","",Mathf.Max(0,width-158),y,158,42,art?art.wallet:null);Picture(wallet.transform,"Wallet coin",art?art.coin:null,9,9,24,24,false,true);Label(wallet.transform,"Wallet amount",coins.ToString("N0"),37,0,112,42,19,true,Color.white);}

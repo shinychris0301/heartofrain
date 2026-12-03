@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "versionCode": 383,
+  "apkSha256": "95ac86e8d07b1f386d1ea16dd3c94d13d708cb664bfb6d53989bc0d82c491d85",
+  "stagedInputs": "Build-qucnyfh2",
+  "stagedManifestSha256": "4236703427dc552e98bbe0a77e8333d9c33fad82486c589533d060850d641243",
+  "checkedSourceCount": 15,
+  "sourceHashes": {
+    "App/Home/Runtime/HomeEventMotion.cs": "08d49275dbf240bff12a1bda7e466dfee6f3ac5390bfd569facf939b13207c94",
+    "App/Home/Runtime/HomePage.cs": "c61731a6c13e2f9d4ebd304ed6660d097b2d46ee33bb212807cb5dd55ef1eef9",
+    "App/Journey/Runtime/JourneyAssets.cs": "6b1f454da235f342150684cea5aadbd90cb8f9a7dc4c3f2a32b3eb7f2149ceb2",
+    "App/Journey/Runtime/JourneyPage.cs": "07ab5cff649539cb6a7079e6bc4073f17bcc4bb40bc493db12469758ff3692b2",
+    "Boosters/Runtime/BoosterTimelinePure.cs": "75333788a391c0eef483bb7d19a19343706c9b3aa354e8014f0aefa26aec1cf7",
+    "M46/Runtime/GameplayVisualR1.cs": "ff55187db3c097ec7cf58f05de7a07dcc15727d97f1e724960e3f859d47159f1",
+    "Resources/GoldenHeart/JourneyIllustrations/Chapter003.jpg": "c518a3d281eedd63d384fa63e1e27c9fe4c6a2b0072bf35f49979c525c273f60",
+    "Resources/GoldenHeart/JourneyIllustrations/Chapter004.jpg": "4c0fc6c38f6daf2647dfc8826e84102fb8bc21c63eb6265b1241489575f8bcd0",
+    "Resources/GoldenHeart/ChapterIllustrations/Chapter005.jpg": "6d7c2071e912abef67c99a0e3ad080ca7a99aefb08ca6806533390a2766a3ba3",
+    "Resources/GoldenHeart/ChapterIllustrations/Chapter006.jpg": "9f373d1bebf94d904b9a0a3110c7945cbe2c3ce9c257c87a00883ce0ae9d88f2",
+    "Resources/GoldenHeart/ChapterIllustrations/Chapter007.jpg": "f6345d715422214c3d1d44dede06e7e15b4e0407c9453e14b939748b9a6b2e3f",
+    "Resources/GoldenHeart/ChapterIllustrations/Chapter008.jpg": "9d0f16c2f33c5daedc9c4800fe187d9d7c8b8411f55a900c91eb3ec97011318c",
+    "Resources/GoldenHeart/ChapterIllustrations/Chapter009.jpg": "e21075b1974d874b1dccb7582b3400e01397a38d867f2f2748612ccf1be464fb",
+    "Resources/GoldenHeart/ChapterIllustrations/Chapter010.jpg": "20f702784c0a861f562fd32881631661db4a1b8661b92c53e7cadc24d1f0475e",
+    "M68Celebration/Resources/M68Dariya/GemstoneGlint.png": "2338ad50c60bf9863c9e02981e59ba0a429c416fcebdf6f9ee42e95b2fff9eac"
+  },
+  "il2cppMetadata": {
+    "path": "assets/bin/Data/Managed/Metadata/global-metadata.dat",
+    "formatVersion": 39,
+    "compiledIdentifiers": [
+      "HomeEventMotion",
+      "UpdateIdlePresentation",
+      "AddBoosterResources"
+    ]
+  },
+  "packagedResources": {
+    "index": "assets/bin/Data/globalgamemanagers",
+    "journeyChapterKeys": {
+      "3": "GoldenHeart/JourneyIllustrations/Chapter003",
+      "4": "GoldenHeart/JourneyIllustrations/Chapter004",
+      "5": "GoldenHeart/ChapterIllustrations/Chapter005",
+      "6": "GoldenHeart/ChapterIllustrations/Chapter006",
+      "7": "GoldenHeart/ChapterIllustrations/Chapter007",
+      "8": "GoldenHeart/ChapterIllustrations/Chapter008",
+      "9": "GoldenHeart/ChapterIllustrations/Chapter009",
+      "10": "GoldenHeart/ChapterIllustrations/Chapter010"
+    },
+    "glint": "M68Dariya/GemstoneGlint"
+  }
+}

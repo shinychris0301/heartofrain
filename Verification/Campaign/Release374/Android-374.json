@@ -1,0 +1,57 @@
+{
+  "build": 374,
+  "apkSHA256": "222b05c40d78c4a9f6fc72b0ea7fab47aceed5a51b7cafa1a2bfdf6615160c25",
+  "completed": 100,
+  "android": "14",
+  "screen": [
+    900,
+    1600
+  ],
+  "entry": "Android/374-Entry.webp",
+  "visits": [
+    {
+      "chapter": 3,
+      "buttonY": 982,
+      "readerCorrelation": 0.9561,
+      "reader": "Android/374-CurrentChapter3.webp",
+      "returnMeanPixelDifference": 0.0
+    },
+    {
+      "chapter": 2,
+      "buttonY": 911,
+      "readerCorrelation": 0.9958,
+      "reader": "Android/374-Reader2.webp",
+      "returnMeanPixelDifference": 0.002
+    },
+    {
+      "chapter": 1,
+      "buttonY": 839,
+      "readerCorrelation": 0.9912,
+      "reader": "Android/374-Reader1.webp",
+      "returnMeanPixelDifference": 0.0
+    },
+    {
+      "chapter": 3,
+      "buttonY": 982,
+      "readerCorrelation": 0.9561,
+      "reader": "Android/374-ReopenedReader3.webp",
+      "returnMeanPixelDifference": 0.0
+    }
+  ],
+  "chapter2Panel": "Android/374-Chapter2Panel.webp",
+  "chapter1Panel": "Android/374-Chapter1Panel.webp",
+  "reopened": "Android/374-Reopened.webp",
+  "twoColumns": {
+    "screen": [
+      1080,
+      1440
+    ],
+    "chapter": 3,
+    "entry": "Android/374-TwoColumnEntry.webp",
+    "reader": "Android/374-TwoColumnReader.webp",
+    "readerCorrelation": 0.951
+  },
+  "preservedAttempts": 104,
+  "preservedChests": 2,
+  "coins": 8250
+}

@@ -1,0 +1,84 @@
+{
+  "level": 69,
+  "columns": 9,
+  "rows": 9,
+  "gridTopDown": [
+    "FFFFFFFFF",
+    "FFFFFFFFF",
+    "FFFF!FFFF",
+    "FFFFFFFFF",
+    "FFFF!FFFF",
+    "FFFFFFFFF",
+    "FFFF!FFFF",
+    "FFFFFFFFF",
+    "FFFFFFFFF"
+  ],
+  "legend": {
+    "F": "flower/foliage cover",
+    "!": "authored starting power"
+  },
+  "moves": 29,
+  "goals": {
+    "pumpkins": 52,
+    "foliage": 78
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_7ab0223b-451f-44f5-9552-aa4781c03531/Screens/20261118T072109_732200400_BS_L069_OpeningSettled.png",
+      "sha256": "a3491037aa7270ce112d48a8510cc8269c6fcde57e323ec52487517d7d3a5c96"
+    },
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_7ab0223b-451f-44f5-9552-aa4781c03531/Screens/20261118T072225_865870600_BS_L069_CenterTNTOpening_after.png",
+      "sha256": "7b41acbbc54acfbb1cacb98ba1aeaa7ed004b2f9ba53d83b2a8c5fe1cd586cca"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_66_69_FIELD_NOTES.md",
+      "sha256": "1d90723b4b3a2fcaab49dafb20d183b5d0047feb24979881a1d175f359f91dcf"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      213,
+      542
+    ],
+    "pitch": [
+      59.3,
+      59.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [],
+  "uncertainties": [
+    "The hidden Pumpkin positions are inferred from the complete settled first-action occupancy and unchanged52-Pumpkin counter, rather than directly visible at entry.",
+    "Three authored entry powers recur on the clean retry; they are not external starters."
+  ],
+  "authoredPowersTopDown": [
+    {
+      "x": 4,
+      "row": 2,
+      "type": "rocketVertical"
+    },
+    {
+      "x": 4,
+      "row": 4,
+      "type": "bomb"
+    },
+    {
+      "x": 4,
+      "row": 6,
+      "type": "rocketVertical"
+    }
+  ],
+  "hiddenOccupantsTopDown": [
+    "PPPP.PPPP",
+    "PPPP.PPPP",
+    "PP.....PP",
+    "PP.....PP",
+    "PP.....PP",
+    "PP.....PP",
+    "PP.....PP",
+    "PPPP.PPPP",
+    "PPPP.PPPP"
+  ],
+  "hiddenOccupantInference": "The first settled TNT clears26 foliage and no Pumpkins. Exactly52 foliage cells remain, with52 Pumpkin goals unchanged and no uncovered Pumpkin. All29 uncovered cells are regular tiles; every remaining covered cell must therefore contain one of the52 Pumpkins. The central regular region is the5x5 square at columns2-6/rows2-6 plus the four remaining column4 cells."
+}

@@ -1,0 +1,279 @@
+{
+  "date": "2026-11-27",
+  "projectRoot": "E:\\Projects\\Heart_of_the_Rain",
+  "buildWorkspace": "E:\\HOTR_BuildTemp",
+  "removed": {
+    "project": {
+      "files": 19700,
+      "bytes": 7269156951
+    },
+    "buildWork": {
+      "files": 52619,
+      "bytes": 21176969496
+    }
+  },
+  "projectInventory": {
+    "before": {
+      "files": 183882,
+      "bytes": 153295600912
+    },
+    "afterBeforeWritingThisReceipt": {
+      "files": 164188,
+      "bytes": 146027625792
+    },
+    "measurement": "Logical lengths of regular files in the project, including Git and evidence. Added verification and release documents are included in the after scan."
+  },
+  "entries": [
+    {
+      "scope": "buildWork",
+      "path": "ChapterTwo20261123/PlayerReviewFullCampaignA/Gradle",
+      "category": "packaged QA Gradle export",
+      "bytes": 3183825198,
+      "files": 8403
+    },
+    {
+      "scope": "buildWork",
+      "path": "ChapterTwo20261123/PlayerReviewFullCampaignC/Gradle",
+      "category": "packaged QA Gradle export",
+      "bytes": 3183851795,
+      "files": 8403
+    },
+    {
+      "scope": "buildWork",
+      "path": "ChapterTwo20261123/PlayerReviewFullCampaignD/Gradle",
+      "category": "packaged QA Gradle export",
+      "bytes": 3183864793,
+      "files": 8403
+    },
+    {
+      "scope": "buildWork",
+      "path": "ChapterTwo20261123/Game/Library",
+      "category": "retired Unity import and build cache",
+      "bytes": 11625427710,
+      "files": 27410
+    },
+    {
+      "scope": "project",
+      "path": "Unity/Library",
+      "category": "Unity import and build cache",
+      "bytes": 3399451976,
+      "files": 11137
+    },
+    {
+      "scope": "project",
+      "path": "Unity/Logs",
+      "category": "Unity editor cache logs",
+      "bytes": 204,
+      "files": 1
+    },
+    {
+      "scope": "project",
+      "path": ".verification-cache/PlayerTest1122/logcat_full.txt",
+      "category": "old local player debug log",
+      "bytes": 382657935,
+      "files": 1
+    },
+    {
+      "scope": "project",
+      "path": ".runtime/RewardedRecoveryAndroid/UnityProject/GradleExport",
+      "category": "packaged QA Gradle export",
+      "bytes": 1016999863,
+      "files": 3222
+    },
+    {
+      "scope": "project",
+      "path": ".runtime/RewardedRecoveryAndroid/UnityProject/Library",
+      "category": "Unity import and build cache",
+      "bytes": 192216607,
+      "files": 1188
+    },
+    {
+      "scope": "project",
+      "path": ".verification-cache/Review272/Project/Library",
+      "category": "retired Unity import and build cache",
+      "bytes": 14390478,
+      "files": 584
+    },
+    {
+      "scope": "project",
+      "path": ".verification-cache/PinnedReplay83/Project/Library",
+      "category": "retired Unity import and build cache",
+      "bytes": 14214350,
+      "files": 586
+    },
+    {
+      "scope": "project",
+      "path": ".verification-cache/Live293/Game/Library",
+      "category": "retired Unity import and build cache",
+      "bytes": 0,
+      "files": 0
+    },
+    {
+      "scope": "project",
+      "path": ".verification-cache/VkNative209/AndroidProbe/.gradle",
+      "category": "retired internal Gradle cache",
+      "bytes": 86802,
+      "files": 15
+    },
+    {
+      "scope": "project",
+      "path": ".runtime/RewardedNativeViewProbe/.gradle",
+      "category": "retired internal Gradle cache",
+      "bytes": 1110370,
+      "files": 21
+    },
+    {
+      "scope": "project",
+      "path": ".runtime/AdDiagnostics344/.gradle",
+      "category": "retired internal Gradle cache",
+      "bytes": 1149738,
+      "files": 23
+    },
+    {
+      "scope": "project",
+      "path": ".runtime/IntegratedBaseline/b20261119a/Game/Assets",
+      "category": "byte-identical copies of game artwork in a retired test project",
+      "bytes": 429608873,
+      "files": 1213
+    },
+    {
+      "scope": "project",
+      "path": ".runtime/IntegratedBaseline/b20261119b/Game/Assets",
+      "category": "byte-identical copies of game artwork in a retired test project",
+      "bytes": 429608873,
+      "files": 1213
+    },
+    {
+      "scope": "project",
+      "path": ".runtime/HeaderRelease344/PreviousGradlePackaging/ObjectiveStage/launcher-release.apk",
+      "category": "duplicate APK in a packaging intermediate",
+      "files": 1,
+      "bytes": 267942229
+    },
+    {
+      "scope": "project",
+      "path": ".runtime/ShopRelease343/PreviousGradlePackaging/ObjectiveStage/launcher-release.apk",
+      "category": "duplicate APK in a packaging intermediate",
+      "files": 1,
+      "bytes": 267391843
+    },
+    {
+      "scope": "project",
+      "path": ".runtime/ShopRelease342/PreviousGradlePackaging/ObjectiveStage/launcher-release.apk",
+      "category": "duplicate APK in a packaging intermediate",
+      "files": 1,
+      "bytes": 267391123
+    },
+    {
+      "scope": "project",
+      "path": ".runtime/ObjectiveParityAndroid/Release340GradlePackagingBackup/VerifiedRelease340Stage/launcher-release.apk",
+      "category": "duplicate APK in a packaging intermediate",
+      "files": 1,
+      "bytes": 267389227
+    },
+    {
+      "scope": "project",
+      "path": ".verification-cache/RuStore81/Toolchain/jdk-17.0.20.1+1",
+      "category": "old extracted JDK, complete original archive verified",
+      "files": 492,
+      "bytes": 317546460
+    }
+  ],
+  "retiredArt": {
+    "gitCommit": "4f5ca9835ed03d0f5401131b9e64be2c5db4c8eb",
+    "originalRoot": "Unity/Assets",
+    "distinctGameAssets": 1213,
+    "assetCopiesRemoved": 2426,
+    "source": "The test project preparation scripts copied Assets from the canonical Unity project. Removed only duplicate game artwork whose current asset and .meta matched the retired copies and their committed Git blobs. The original assets and all GUID metadata are retained.",
+    "individualPaths": "RetiredArtCopies.sha256",
+    "individualPathsSHA256": "548976a63dd20fc4b5c126c034c5c371f7b2190aff4b9ed28857f7ffaa9dd930"
+  },
+  "retainedSignedPackages": [
+    {
+      "path": ".runtime/HeaderRelease344/PreviousGradlePackaging/ObjectiveStage/launcher-release.apk",
+      "retained": "Release/RuStore/Builds/GoldenHeart_0.9.171_343.apk",
+      "sha256": "a8cb8d9912244706942eb0fd422cf0a9dd5b3945349009e35c467fbe364d8e93",
+      "bytes": 267942229
+    },
+    {
+      "path": ".runtime/ShopRelease343/PreviousGradlePackaging/ObjectiveStage/launcher-release.apk",
+      "retained": "Release/RuStore/Builds/GoldenHeart_0.9.171_342.apk",
+      "sha256": "952c9d3ff68706d19f7b2fa7531e27af70d825df9f9c3c4269b4699bcc38d97b",
+      "bytes": 267391843
+    },
+    {
+      "path": ".runtime/ShopRelease342/PreviousGradlePackaging/ObjectiveStage/launcher-release.apk",
+      "retained": "Release/RuStore/Builds/GoldenHeart_0.9.171_341.apk",
+      "sha256": "86285029c297ce73d0ce39abad0576ea3b8d2c81d69502f37d4a633a64d814f8",
+      "bytes": 267391123
+    },
+    {
+      "path": ".runtime/ObjectiveParityAndroid/Release340GradlePackagingBackup/VerifiedRelease340Stage/launcher-release.apk",
+      "retained": "Release/RuStore/Builds/GoldenHeart_0.9.171_340.apk",
+      "sha256": "7eb485858b270a7007126ea83cc3eb83d726c4d5b35768ae0ff43f01d965c852",
+      "bytes": 267389227
+    }
+  ],
+  "archivedToolchain": {
+    "path": ".verification-cache/RuStore81/Toolchain/jdk-17.0.20.1+1",
+    "files": 492,
+    "bytes": 317546460,
+    "restorableArchive": ".verification-cache/RuStore81/Toolchain/OpenJDK17U-jdk_x64_windows_hotspot_17.0.20.1_1.zip",
+    "archiveSHA256": "e53a79c3c3d86865bd7e787903884331068e71321714ffd44f145785affc7cb0"
+  },
+  "matchVillains": {
+    "files": 33511,
+    "bytes": 91676657445,
+    "identityMethod": "For each tree, SHA-256 over ordered relative paths, file sizes, nanosecond modification times and Windows file IDs was identical before and after cleanup.",
+    "trees": {
+      "Verification/Evidence/MatchVillains237": {
+        "files": 25340,
+        "bytes": 82880658784,
+        "treeIdentitySHA256": "d2fb6e317cef51815e87349d4a478e231ba3b46708a3ee781c8943eb780804ff"
+      },
+      ".verification-cache/MatchVillains237": {
+        "files": 6080,
+        "bytes": 8097366014,
+        "treeIdentitySHA256": "ea4acae9d7c3c65e6c64366c3e0166f9cdd8bafb39a43343573676b8a5471d0f"
+      },
+      "Verification/Campaign/Chapter2Reference/Layouts": {
+        "files": 50,
+        "bytes": 156099,
+        "treeIdentitySHA256": "2974aa6b0f47f67ef9d986f0b6ddcecb7f65a6a1426d731df7f9954d7e4e5f01"
+      },
+      "Verification/Campaign/Chapter2Reference/LateModelReview": {
+        "files": 5,
+        "bytes": 123714,
+        "treeIdentitySHA256": "06bd8d9d6b2843caacc84b7cb84fea2f0fe1d55ab73fc5655bfca09f500a7e04"
+      },
+      "Verification/Campaign/Chapter2Draft/ReferenceParity": {
+        "files": 1876,
+        "bytes": 571469578,
+        "treeIdentitySHA256": "f2a9c5dce640d21fdba0846b4b9b9f58b202b0e774a63fa4f0b3b59f2884b801"
+      },
+      ".runtime/Chapter2Reference": {
+        "files": 160,
+        "bytes": 126883256,
+        "treeIdentitySHA256": "7147c534380bdcd7944c55476553dcc4ed53d5b1dcefb76ca080d2d65a8ac160"
+      }
+    },
+    "ledgerSourcesContentChecked": 72,
+    "levelLedgersChecked": 50
+  },
+  "release": {
+    "version": "0.9.184",
+    "versionCode": 373,
+    "package": "com.heartoftherain.game",
+    "apkSHA256": "a51e28b6f148e1dce82ae6606d97099db9afa030e4f34187af908e280312747b",
+    "certificateSHA256": "7257537a5b329cc5b018d93299d748404432c1b49f1b2388444ab843a4ba170d",
+    "verifiedStagedSourceFiles": 1868,
+    "existingProjectionImporterGUIDsChecked": 2048,
+    "canonicalImportersAvailableToCopyWhenStaging": 104,
+    "packagedLevels": 100,
+    "packagedArtResources": 453,
+    "audioBindings": 41,
+    "approvedDefinitionsAndNativeOpeningsChecked": 28,
+    "directUpgrade": "DirectUpgrade/Result.json",
+    "lastCompleteAndroidPlaythrough": "../Release372/Levels.md"
+  }
+}

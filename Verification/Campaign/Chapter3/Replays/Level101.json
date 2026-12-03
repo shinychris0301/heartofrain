@@ -1,0 +1,71 @@
+{
+    "level": 101,
+    "seed": 101023,
+    "budget": 27,
+    "expectedStatus": "Won",
+    "actions": [
+        {
+            "kind": "swap",
+            "before": "e5554d284bfa5178",
+            "after": "bbd603828b29b7bf",
+            "ax": 3,
+            "ay": 2,
+            "bx": 4,
+            "by": 2
+        },
+        {
+            "kind": "swap",
+            "before": "bbd603828b29b7bf",
+            "after": "47b8cf69f0ae5ef2",
+            "ax": 1,
+            "ay": 1,
+            "bx": 2,
+            "by": 1
+        },
+        {
+            "kind": "swap",
+            "before": "47b8cf69f0ae5ef2",
+            "after": "942d54dc9fa6e52d",
+            "ax": 3,
+            "ay": 1,
+            "bx": 3,
+            "by": 2
+        },
+        {
+            "kind": "swap",
+            "before": "942d54dc9fa6e52d",
+            "after": "8cf7a4be7aa6867a",
+            "ax": 2,
+            "ay": 6,
+            "bx": 3,
+            "by": 6
+        },
+        {
+            "kind": "swap",
+            "before": "8cf7a4be7aa6867a",
+            "after": "7f5b7733688a4266",
+            "ax": 0,
+            "ay": 2,
+            "bx": 0,
+            "by": 3
+        },
+        {
+            "kind": "swap",
+            "before": "7f5b7733688a4266",
+            "after": "0b4124b637033d90",
+            "ax": 4,
+            "ay": 1,
+            "bx": 4,
+            "by": 2
+        },
+        {
+            "kind": "swap",
+            "before": "0b4124b637033d90",
+            "after": "270a32c1047829bd",
+            "ax": 6,
+            "ay": 1,
+            "bx": 7,
+            "by": 1
+        }
+    ]
+}

@@ -1,0 +1,98 @@
+{
+  "engine": "Unity 2022.3.62f3",
+  "surface": "GameplayScreen",
+  "graphics": "Direct3D 11",
+  "input": "Recorded winning swaps and taps",
+  "clips": [
+    {
+      "level": 101,
+      "move": 4,
+      "clip": "Coil.mp4",
+      "frames": 38,
+      "fps": 24,
+      "width": 720,
+      "height": 1600,
+      "sha256": "9374155f545a8635b1a50b440464f90e562dd6cf004a164b1272f46a8eb84442",
+      "reference": {
+        "level": 101,
+        "action": "L101_M03_BottomGreen_ThreeCoils",
+        "video": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_8e04a929-fa11-4e98-a9ba-25ac88471e50/Video/MV237_20261124T233222_834761400_0001.mp4",
+        "startSeconds": 3.64,
+        "seconds": 5,
+        "sha256": "d7649acaf2eb52206838ef67ef2b6b1b118a5cf8139a893f3da1e2f9e884349f"
+      }
+    },
+    {
+      "level": 121,
+      "move": 2,
+      "clip": "Launcher.mp4",
+      "frames": 38,
+      "fps": 24,
+      "width": 720,
+      "height": 1600,
+      "sha256": "51bf60f6786eef24d265bf5b60c3aa16d8a1ccbe81ce3b5b83cb66db12293595",
+      "reference": {
+        "level": 121,
+        "action": "L121_A1_LaunchersV15_3",
+        "video": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_231adaad-2aac-49b9-aabf-2d7228193291/Video/MV237_20261128T213917_784616100_0001.mp4",
+        "startSeconds": 56.912,
+        "seconds": 5,
+        "sha256": "a2f8c88c826960e19e46998d8ef094b3892965b42c6f973a900b5077b999e894"
+      }
+    },
+    {
+      "level": 141,
+      "move": 4,
+      "clip": "Carving.mp4",
+      "frames": 38,
+      "fps": 24,
+      "width": 720,
+      "height": 1600,
+      "sha256": "fb2b909ff4bc7bda9a5d46a631d5668d49e3ec69211cf7f57e89fae2e750cd88",
+      "reference": {
+        "level": 141,
+        "action": "L141_A1_M01_TNTIntoSculptureBank",
+        "video": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_4f562221-412e-42d0-9c4d-64a2275c2b29/Video/MV237_20261129T111612_675377400_0001.mp4",
+        "startSeconds": 2.845,
+        "seconds": 5,
+        "sha256": "74a31474ed05e066d4f2f2c4407d5b9a13e01ac559dd1d70758ea48c15176562"
+      }
+    },
+    {
+      "level": 141,
+      "move": 4,
+      "clip": "Kingfisher.mp4",
+      "frames": 38,
+      "fps": 24,
+      "width": 720,
+      "height": 1600,
+      "sha256": "3a043d0c0d5ded6d7e4d795ba4c756efc42551f8b61912b2152e94f9b50a9fdb",
+      "reference": {
+        "level": 141,
+        "action": "L141_A1_M01_TNTIntoSculptureBank",
+        "video": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_4f562221-412e-42d0-9c4d-64a2275c2b29/Video/MV237_20261129T111612_675377400_0001.mp4",
+        "startSeconds": 2.845,
+        "seconds": 5,
+        "sha256": "74a31474ed05e066d4f2f2c4407d5b9a13e01ac559dd1d70758ea48c15176562"
+      }
+    },
+    {
+      "level": 145,
+      "move": 2,
+      "clip": "Locker.mp4",
+      "frames": 38,
+      "fps": 24,
+      "width": 720,
+      "height": 1600,
+      "sha256": "fd25b8419e8b9b2bed637c0a2e53ecbd6d23d683516aa39bbd805c24968e05ff",
+      "reference": {
+        "level": 145,
+        "action": "L145_A1_M02_GuidedRocketShiningLockers",
+        "video": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_d250123d-2ce6-4c11-9550-66ed1f2f79f7/Video/MV237_20261129T140338_393633700_0001.mp4",
+        "startSeconds": 3.26,
+        "seconds": 5,
+        "sha256": "4e96a784485d0120e543be61d795bf9323ecd134559a1544d6ee047e02b57e86"
+      }
+    }
+  ]
+}

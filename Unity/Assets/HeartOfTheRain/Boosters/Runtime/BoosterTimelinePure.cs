@@ -12,6 +12,7 @@ namespace HeartOfTheRain.M46 {
         public static readonly Vector2 HammerGrip=new Vector2(330f/1254f-.5f,.5f-875f/1254f);
         public static readonly Vector2 HammerFace=new Vector2(1031.614286f/1254f-.5f,.5f-785.157143f/1254f);
         public const float HammerSize=2.95f,HammerContactAngle=-45f;
+        internal const int RocketWakeAtlas=1,RocketSparkAtlas=12;
         static Vector2 Rotate(Vector2 v,float degrees){float a=degrees*Mathf.Deg2Rad;return new Vector2(v.x*Mathf.Cos(a)-v.y*Mathf.Sin(a),v.x*Mathf.Sin(a)+v.y*Mathf.Cos(a));}
         public static Vector2 HammerLocalToWorld(DrawSprite d,Vector2 point){return new Vector2(d.x,d.y)+Rotate(new Vector2(point.x*d.sx,point.y*d.sy),d.angle);}
         public static DrawSprite HammerPose(BoosterPlan p,float t){
@@ -31,7 +32,7 @@ namespace HeartOfTheRain.M46 {
         static DrawSprite Add(List<DrawSprite> a,string bank,string key,int atlas,float age,float x,float y,float sx,float sy,int order=34,float alpha=1,float angle=0){
             var d=new DrawSprite{bank=bank,key=key,atlas=atlas,age=age,x=x,y=y,sx=sx,sy=sy,order=order,alpha=alpha,angle=angle};a.Add(d);return d;
         }
-        // The tool effects use the updated R1 visuals; board power-ups use their original atlas bank.
+        // The shared tool glints use R1. The lane tools also borrow the Rocket's animated atlas clips.
         static DrawSprite FX(List<DrawSprite> a,int atlas,string key,float age,float x,float y,float scale,int order=34,float alpha=1,float angle=0){return Add(a,"power",key,atlas,age,x,y,scale,scale,order,alpha,angle);}
         static void Tint(DrawSprite d,float r,float g,float b){d.red=r;d.green=g;d.blue=b;}
         // A small, damped displacement of the board, never of the HUD.
@@ -46,11 +47,17 @@ namespace HeartOfTheRain.M46 {
         }
         static void Shockwave(List<DrawSprite> a,float age,float x,float y,float radius,float alpha=1){
             if(age<0||age>.38f)return;float u=Mathf.Clamp01(age/.38f),scale=.24f+radius*(1-Mathf.Pow(1-u,3));
-            var ring=FX(a,20,"OR_Target",.16f,x,y,scale,55,alpha*(1-u)*(1-u));ring.sy*=.68f;
+            var flash=FX(a,5,"Shockwave",.16f,x,y,scale,55,alpha*(1-u)*(1-u));flash.sy*=.68f;
         }
-        static void Link(List<DrawSprite> a,float x0,float y0,float x1,float y1,float age,float width,float alpha=1,bool teal=false){
+        static void Link(List<DrawSprite> a,float x0,float y0,float x1,float y1,float age,float width,float alpha=1){
             float dx=x1-x0,dy=y1-y0,length=Mathf.Sqrt(dx*dx+dy*dy);if(length<.01f)return;
-            var d=Add(a,"power","OR_Link",20,age,(x0+x1)*.5f,(y0+y1)*.5f,length,width,31,alpha,Mathf.Atan2(dy,dx)*Mathf.Rad2Deg);if(teal)Tint(d,.62f,1,1);
+            Add(a,"power","OR_Link",20,age,(x0+x1)*.5f,(y0+y1)*.5f,length,width,31,alpha,Mathf.Atan2(dy,dx)*Mathf.Rad2Deg);
+        }
+        static void RocketWake(List<DrawSprite> a,float age,float x,float y,float angle,float opacity){
+            // Jet's long axis points along flight. Keep its bright end beneath the tool.
+            if(age<=0)return;
+            Add(a,"originalPower","Jet",RocketWakeAtlas,age,x,y,.94f,.70f,48,
+                opacity*.86f*E(age/.08f),angle);
         }
         public static Vector2 TilePoint(Motion m,float t){
             float u=E((t-.78f-(m.id%5)*.035f)/1.18f),s=Mathf.Sin(u*Mathf.PI);
@@ -86,18 +93,31 @@ namespace HeartOfTheRain.M46 {
         public static void Effects(List<DrawSprite> a,BoardStep s,float t){
             var p=s.booster;if(t<0||t>p.duration+.5f)return;
             if(p.kind==BoosterKind.Atlas){Atlas(a,s,t);return;}
+            bool hammer=p.kind==BoosterKind.Hammer;
             foreach(var c in p.contacts){
-                var piece=s.before.pieces.First(q=>q.x==c.x&&q.y==c.y);if(piece.family=="pail")continue;
-                if(t<c.time&&t<.63f){var ring=FX(a,20,"OR_Target",t%.4f,c.x,c.y,.72f,15,.58f*E(t/.15f));ring.masked=true;}
+                // Exposed mud is a valid tool target even when no tile occupies it.
+                var piece=s.before.pieces.FirstOrDefault(q=>q.x==c.x&&q.y==c.y);if(piece?.family=="pail")continue;
                 float hit=t-c.time;
-                // Hammer light radiates from the face beneath its opaque silhouette.
-                if(hit>=0&&hit<.24f)FX(a,0,"Flash",hit*.83f,c.x,c.y,p.kind==BoosterKind.Hammer?.50f:.29f,p.kind==BoosterKind.Hammer?54:64);
-                if(hit>=0&&hit<.16f)FX(a,1,"Contact",hit*.82f,c.x,c.y,p.kind==BoosterKind.Hammer?1.15f:.82f,p.kind==BoosterKind.Hammer?56:65,1,p.kind==BoosterKind.Axe?-90:0);
-                if(hit>=.02f&&hit<.55f)FX(a,12,"StarBurst",(hit-.02f)*.88f,c.x,c.y,p.kind==BoosterKind.Hammer?1.42f:.92f,63);
-                Shockwave(a,hit,c.x,c.y,p.kind==BoosterKind.Hammer?2.45f:1.13f,p.kind==BoosterKind.Hammer?1:.75f);
-                if(p.kind==BoosterKind.Hammer&&hit>=.01f&&hit<.47f)FX(a,0,"Rays",hit-.01f,c.x,c.y,.62f,33);
+                if(hammer){
+                    // Hammer light radiates from the face beneath its opaque silhouette.
+                    if(hit>=0&&hit<.24f)FX(a,0,"Flash",hit*.83f,c.x,c.y,.50f,54);
+                    if(hit>=0&&hit<.16f)FX(a,1,"Contact",hit*.82f,c.x,c.y,1.15f,56);
+                    if(hit>=.02f&&hit<.55f)FX(a,12,"StarBurst",(hit-.02f)*.88f,c.x,c.y,1.42f,63);
+                }else{
+                    if(hit>=0&&hit<.24f){
+                        float fade=E(hit/.24f);
+                        FX(a,12,"StarHit1",hit,c.x,c.y,.72f+.18f*fade,63,1-fade);
+                    }
+                    // The Rocket's sparks follow the hit, after the target glint.
+                    float sparks=hit-.035f;
+                    if(sparks>=0&&sparks<10f/30f)
+                        Add(a,"originalPower","StarTrail",RocketSparkAtlas,sparks,c.x,c.y,.8f,.8f,52,.84f,
+                            p.kind==BoosterKind.Axe?270:0);
+                }
+                Shockwave(a,hit,c.x,c.y,hammer?2.45f:1.13f,hammer?1:.75f);
+                if(hammer&&hit>=.01f&&hit<.47f)FX(a,0,"Rays",hit-.01f,c.x,c.y,.62f,33);
             }
-            if(p.kind==BoosterKind.Hammer)Hammer(a,p,t);
+            if(hammer)Hammer(a,p,t);
             else if(p.kind==BoosterKind.Axe)Axe(a,p,t);
             else Ram(a,p,t);
         }
@@ -118,11 +138,7 @@ namespace HeartOfTheRain.M46 {
             else{hy=top-(t-.64f)/.065f;angle=-50+10*Mathf.Sin(Mathf.Clamp01((t-.64f)/.5f)*Mathf.PI);}
             if(hy<-2.2f)return;
             float alpha=E((t-.04f)/.17f)*(1-E((-hy-1)/1.1f));
-            if(t>=.64f){float end=Mathf.Min(top+.6f,hy+4.1f);Link(a,p.x,hy,p.x,end,t,1.75f,alpha,true);Link(a,p.x,hy,p.x,end,t,.55f,alpha);
-                Link(a,p.x-.20f,hy+.65f,p.x-.20f,end,t,.38f,alpha*.7f,true);Link(a,p.x+.20f,hy+.65f,p.x+.20f,end,t,.38f,alpha*.7f,true);
-                for(int k=1;k<=3;k++)Tool(a,"Axe",p.x,hy+k*.29f,angle,2.95f,alpha*.085f*(4-k),49);
-                FX(a,12,"StarTrail",(t-.64f)%.3f,p.x,hy+.45f,1.10f,54,alpha,-90);
-            }
+            RocketWake(a,t-.64f,p.x,hy+1.12f,270,alpha);
             Tool(a,"Axe",p.x,hy,angle,2.95f,alpha);
         }
         static void Ram(List<DrawSprite> a,BoosterPlan p,float t){
@@ -130,12 +146,7 @@ namespace HeartOfTheRain.M46 {
             float hx=t<.64f?-.65f-.65f*E((t-.1f)/.4f):(t-.64f)/.065f;
             float alpha=E((t-.04f)/.17f)*(1-E((hx-p.columns-.4f)/1.6f));if(alpha<=0)return;
             float sy=t<.64f?1+.22f*E((t-.25f)/.3f):1,sx=t<.64f?1-.20f*E((t-.25f)/.3f):1.12f;
-            if(t>=.64f){Link(a,hx-4.3f,p.y,hx-.1f,p.y,t,1.9f,alpha);Link(a,hx-4.3f,p.y,hx-.1f,p.y,t,.60f,alpha);
-                Link(a,hx-3.7f,p.y-.22f,hx-.5f,p.y-.22f,t,.44f,alpha*.8f);Link(a,hx-3.7f,p.y+.22f,hx-.5f,p.y+.22f,t,.44f,alpha*.8f);
-                var glow=FX(a,1,"Jet",(t-.64f)%.4f,hx-1.6f,p.y,.95f,32,alpha);Tint(glow,.66f,.8f,1);
-                for(int k=1;k<=3;k++)Tool(a,"Ram",hx-k*.3f,p.y,0,2.95f,alpha*.08f*(4-k),49);
-                FX(a,12,"StarTrail",(t-.64f)%.3f,hx-1.1f,p.y,.8f,61,alpha);
-            }
+            RocketWake(a,t-.64f,hx-1.98f,p.y,0,alpha);
             Tool(a,"Ram",hx,p.y,0,2.95f,alpha,58,sx,sy);
         }
         static void Atlas(List<DrawSprite> a,BoardStep s,float t){
@@ -158,7 +169,6 @@ namespace HeartOfTheRain.M46 {
                     var prev=TilePoint(m,t-.035f);float direction=Mathf.Atan2(pos.y-prev.y,pos.x-prev.x)*Mathf.Rad2Deg;
                     // Small tapered sprites follow the sampled curve, avoiding rigid bars.
                     for(int tail=1;tail<=4;tail++){var q=TilePoint(m,t-tail*.035f);var d=FX(a,12,"StarTrail",.08f+tail*.035f,q.x,q.y,.62f-tail*.075f,17,(1-tail*.17f),direction);Tint(d,1,.82f,1);}
-                    FX(a,20,"OR_Packet",.08f,pos.x,pos.y,.50f,30,.88f,direction);
                 }
                 float land=local-1.18f;if(land>=0&&land<.38f&&m.id%2==0)FX(a,12,"StarHit2",land*.87f,m.toX,m.toY,.63f,31,.95f);
             }

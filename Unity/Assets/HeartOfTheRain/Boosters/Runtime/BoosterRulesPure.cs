@@ -16,11 +16,31 @@ namespace HeartOfTheRain.M46 {
         public static BoosterPlan Build(BoardModel b,BoosterKind k,int x,int y){
             var p=new BoosterPlan{kind=k,x=x,y=y,columns=b.Level.columns,rows=b.Level.rows};
             p.duration=k==BoosterKind.Hammer?1.55f:k==BoosterKind.Atlas?2.75f:1.3f+Math.Max(p.columns,p.rows)*.065f;
-            p.contacts=k==BoosterKind.Atlas?new Contact[0]:b.Pieces.Values.Where(q=>k==BoosterKind.Hammer?q.x==x&&q.y==y:k==BoosterKind.Axe?q.x==x:q.y==y).Select(q=>new Contact{x=q.x,y=q.y,time=HitTime(k,q.x,q.y,p.rows),activation="booster"}).OrderBy(c=>c.time).ToArray();
+            if(k==BoosterKind.Atlas){p.contacts=Array.Empty<Contact>();return p;}
+            var contacts=new List<Contact>();
+            foreach(int cell in b.Active){
+                int cx=cell%p.columns,cy=cell/p.columns;
+                if(k!=BoosterKind.Ram&&cx!=x||k!=BoosterKind.Axe&&cy!=y)continue;
+                if(!b.Pieces.ContainsKey(cell)&&!b.IsExposedBoosterSoil(cell))continue;
+                contacts.Add(new Contact{x=cx,y=cy,time=HitTime(k,cx,cy,p.rows),activation="booster"});
+            }
+            p.contacts=contacts.OrderBy(c=>c.time).ToArray();
             return p;
         }
     }
     public sealed partial class BoardModel {
+        internal bool IsExposedBoosterSoil(int cell)=>Level.soilClearVersion443>0&&CanClearSoilWithPower&&
+            !CoveredFloor.Contains(cell)&&!Pieces.ContainsKey(cell);
+
+        bool CanAffectWithBooster(Contact contact){
+            var piece=At(contact.x,contact.y);
+            if(piece==null)return IsExposedBoosterSoil(Key(contact.x,contact.y));
+            if(TurtleRollEnabled&&piece.family=="millcart")return true;
+            // Same rule as power damage: a finished Locker or an emptied Coil cannot react,
+            // so a tool aimed only at such pieces is refused instead of being spent.
+            if(Level.IsChapterThree&&!ChapterThreeTargetNeeded(piece))return false;
+            return !IgnoresObstacleHit(piece)&&(!CameraBindingEnabled||piece.family!="camera"&&!piece.CameraBound);
+        }
         // This tutorial action is part of the board state, not player stock.
         // A settled checkpoint records it so a resumed attempt cannot repeat it.
         public TurnResult UseFreeOpeningAtlas(){
@@ -65,7 +85,9 @@ namespace HeartOfTheRain.M46 {
         // inventory is charged exactly once after a valid plan has been accepted.
         public TurnResult UseBooster(BoosterKind kind,int x,int y,BoosterInventory inventory,Func<bool> authorizeSpend=null){
             var result=new TurnResult();
+            if(LockerLessonRocket()!=null){result.reason="Tap the highlighted Rocket";return result;}
             if(LaserOpeningPending442){result.reason="Complete the laser tutorial first";return result;}
+            if(MillCartOpeningPending){result.reason="Use the highlighted tutorial swap";return result;}
             if(OpeningAtlasPending&&!usingOpeningAtlas){result.reason="Use the free Atlas first";return result;}
             if(OpeningHammerPending&&!usingOpeningHammer){result.reason="Use the free Hammer first";return result;}
             if(OpeningRamPending&&!usingOpeningRam){result.reason="Use the free Ram first";return result;}
@@ -73,8 +95,11 @@ namespace HeartOfTheRain.M46 {
             if(!Enum.IsDefined(typeof(BoosterKind),kind)||inventory==null||inventory.Count(kind)<=0){result.reason="No booster available";return result;}
             if(Status!="Playing"){result.reason="The board is not ready";return result;}
             if(kind!=BoosterKind.Atlas&&!Inside(x,y)){result.reason="Choose an active cell";return result;}
+            // Same-turn protections end when the previous move settles (BeginTurn clears them
+            // for a swap). Without this, coins a Safe revealed last move refused the Hammer.
+            protectedSafeCoins.Clear();protectedSwapBirths.Clear();
             var plan=BoosterPlan.Build(this,kind,x,y);
-            if(kind!=BoosterKind.Atlas&&!plan.contacts.Any(c=>At(c.x,c.y)!=null&&At(c.x,c.y).family!="pail")){result.reason="No affected pieces";return result;}
+            if(kind!=BoosterKind.Atlas&&!plan.contacts.Any(CanAffectWithBooster)){result.reason="No affected pieces";return result;}
             var step=Start("booster",plan.duration,BoosterPlan.Name(kind));step.booster=plan;
             if(kind==BoosterKind.Atlas){
                 var originals=authorizeSpend==null?null:Pieces.Values.Where(p=>p.Swappable).Select(p=>new {piece=p,x=p.x,y=p.y}).ToArray();uint beforeRandom=random;
@@ -86,9 +111,10 @@ namespace HeartOfTheRain.M46 {
                 result.accepted=true;inventory.Spend(kind);Finish(step,result);return result;
             }
             if(!Authorize(authorizeSpend)){result.reason="Could not save. Please try again.";return result;}
-            activationSerial=0;ghostsReleasedThisTurn=0;acceptedDamage.Clear();pending.Clear();queued.Clear();mossHit=false;
+            activationSerial=0;ghostsReleasedThisTurn=0;cabinetHitsThisTurn=0;acceptedDamage.Clear();pending.Clear();pendingTurtleRolls.Clear();queued.Clear();mossHit=false;
+            floorCarriers.Clear();ResetFloorWaves409();
             result.accepted=true;inventory.Spend(kind);string id=ActivationId("manual_"+kind);
-            foreach(var c in plan.contacts){Hit(At(c.x,c.y),step,c.time,id,true,-1);if(Level.soilClearVersion443>0)CoverFloor(new[]{Key(c.x,c.y)},step,c.time);}
+            foreach(var c in plan.contacts){Hit(At(c.x,c.y),step,c.time,id,true,-1);if(Level.soilClearVersion443>0)CoverFloor(new[]{Key(c.x,c.y)},step,c.time,id);}
             // A tool does not advance the overgrowth clock, but moss it damaged
             // breaks the quiet streak exactly as a move would.
             Finish(step,result);Settle(result,new HashSet<int>(),false);if(mossHit)QuietMoves=0;return result;
@@ -100,13 +126,21 @@ namespace HeartOfTheRain.M46 {
             var pieces=Pieces.Values.Where(p=>p.Swappable).OrderBy(p=>p.id).ToArray();
             if(pieces.Length<3)return false;
             uint priorRandom=random;var cells=pieces.Select(p=>new Cell(p.x,p.y)).ToArray();
-            for(int attempt=0;attempt<800;attempt++){
+            // A rejected paid shuffle retains the charge. The mandatory opening has
+            // to succeed before the board accepts any move. Its authored seed has a
+            // verified legal permutation for every selectable starting-power set.
+            const int attemptsPerSeed=800;
+            uint refillRandom=priorRandom;
+            int limit=usingOpeningAtlas?2*attemptsPerSeed:attemptsPerSeed;
+            for(int attempt=0;attempt<limit;attempt++){
+                if(attempt==attemptsPerSeed){refillRandom=random;random=(uint)Math.Max(1,Level.tileSeed);}
                 foreach(var p in pieces)Pieces.Remove(Key(p.x,p.y));
                 var order=Enumerable.Range(0,pieces.Length).ToArray();
                 for(int i=order.Length-1;i>0;i--){int j=Rand(i+1),tmp=order[i];order[i]=order[j];order[j]=tmp;}
                 int moved=0;
                 for(int i=0;i<pieces.Length;i++){var p=pieces[i];p.x=cells[order[i]].x;p.y=cells[order[i]].y;Pieces.Add(Key(p.x,p.y),p);if(order[i]!=i)moved++;}
                 if(moved>=Math.Max(2,pieces.Length/2)&&Matches(null).Count==0&&LegalSwaps().Count>0){
+                    if(attempt>=attemptsPerSeed)random=refillRandom;
                     for(int i=0;i<pieces.Length;i++)step.motion.Add(new Motion{id=pieces[i].id,fromX=cells[i].x,fromY=cells[i].y,toX=pieces[i].x,toY=pieces[i].y});
                     return true;
                 }

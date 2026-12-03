@@ -1,0 +1,27 @@
+# Chapter reward timing at levels 50 and 100
+
+Build 370 adds the Chapter 2 story finale and canal painting at level 100. This report records the reward timing in build 367. [Chapter 2 finale and Chapter 3 Home](../ChapterTwoFinale/README.md)
+
+In signed build 367 the final move settles the level, the celebration plays, and any scheduled interstitial finishes. The first visible Home frame shows the full chapter progress bar with its chest beginning to open. The level button is dimmed and disabled throughout the reveal. Taps on it are discarded. After the card closes, a fresh tap opens the level 51 preview. At level 100 the campaign completion notice appears after the card closes.
+
+The standard sequence opens the lid and reveals the rewards over 1.35 seconds, leaves the contents readable for 2.5 seconds, and fades out over 0.2 seconds. Continue or Back can shorten the reading interval after the reveal. With reduced motion the contents appear immediately and close after the reading interval. Background time does not advance the sequence. The profile service credits 1,000 coins and three of each of the four starting boosters and four in-level tools once per chapter. If the app closes after crediting the reward, the chest can be shown again without another deposit. [Profile transactions](../../../Unity/Assets/HeartOfTheRain/App/Profile/Runtime/ChapterCompletionRewards.cs)
+
+## Unity verification
+
+All 33 checks passed in Unity 2022.3.62f3. The tests cleared the two chapter-ending boards through the live gameplay screen. They checked the actual Start button on the first foreground Home frame, sent taps both through the event system and through the level-launch entry points, rebuilt Home while the card was open and verified the next screen. The level 50 case held an interstitial open using a scripted provider and dismissed it while the app was unfocused. The level 100 case covered an unavailable interstitial and reduced motion. The same run exercised file-backed save failures, restart, replay and older completed chapters. [Check results](Unity.json) · [Test source](../ChapterCompletionReward/ChapterRewardChecks.cs) · [Chest opening at level 50](L50-ChestOpening.webp) · [Open chest](L50-HomeChest.webp) · [Level 100 with reduced motion](L100-HomeChest.webp)
+
+## Android playtests
+
+On a dedicated Android 14 emulator, build 366 still displayed a paid chest six seconds after it had opened. An in-place upgrade to 367 preserved the save. On relaunch the paid chest closed automatically. The wallet, inventory and attempt history matched their previous values. [Android results](Android.json) · [Previous behavior](Device/366-still-waiting.webp) · [Home after recovery](Device/367-recovered-home.webp)
+
+The chapter-boundary tests start from isolated saves containing the preceding first-clear records. Each level is then played through the signed APK with Android touches. For level 50, 18 gestures cleared the board. After the story and interstitial, five taps on the level 51 button during the chest animation opened no preview and created no attempt. The game credited 1,000 coins and three of each booster. The card closed on its own. A fresh tap then opened the preview, and pressing Play started level 51. The recording begins after the ad closes and runs through the first level 51 screen. [Watch the transition](Device/Level50-to-51.mp4) · [Chest opening](Device/L050-Opening.webp) · [Start enabled](Device/L051-Start-enabled.webp) · [Level 51 preview](Device/L051-Fresh-tap.webp)
+
+Level 100 cleared in 12 gestures. After the victory and interstitial, five taps on Start during the reward produced no new attempt. The balance went from 7,250 to 8,250 and each of the eight inventory counts increased by three. The campaign completion notice appeared after the chest closed automatically. [Watch the level 100 transition](Device/Level100-completion.mp4) · [Reward](Device/L100-Reward.webp) · [Campaign completion notice](Device/L100-Frontier.webp)
+
+## Build and changed files
+
+The signed arm64 APK is version 0.9.178, build 367. The release checks verified the signature, package identity and 16 KB alignment. The build reported zero errors and zero warnings. The four staged runtime source files matched the project by SHA-256. [Signed APK](../../../Release/RuStore/Builds/GoldenHeart_0.9.178_367.apk) · [Build verification](Build.json) · [Runtime source hashes](ReleaseInputs.json)
+
+- Home and the level-launch flow now respect an outstanding chapter reward through settlement, return to Home, and acknowledgement. [Level flow](../../../Unity/Assets/HeartOfTheRain/App/PreLevel/Runtime/HomeLevelFlow.cs) · [Home input](../../../Unity/Assets/HeartOfTheRain/App/Home/Runtime/HomePage.cs) · [Start button state and tint](../../../Unity/Assets/HeartOfTheRain/App/Home/Runtime/HomeLayoutEngine.cs)
+- The existing progress-bar chest now opens on Home, pauses when the app loses focus, and releases input after it finishes. [Chest animation](../../../Unity/Assets/HeartOfTheRain/App/Home/Runtime/ChapterChestView.cs)
+- The release version and evidence directory identify build 367. Separate Unity and Android regressions exercise the chapter transition. [Player settings](../../../Unity/ProjectSettings/ProjectSettings.asset) · [Release builder](../../../Release/RuStore/BuildCampaignUpdate.py) · [Unity checks](../ChapterCompletionReward/ChapterRewardChecks.cs) · [Android checks](check_device.py)

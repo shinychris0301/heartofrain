@@ -38,6 +38,7 @@ namespace HeartOfTheRain.Verification
         static HomePage home;
         static GameplayScreen screen;
         static Sprite selectedPortrait;
+        static Transform preparedExitPanel;
         static int phase, moves, lives, reviewCompleted, reviewCurrentLevel;
         static bool expectFault, faultLogged;
         static uint firstSeed;
@@ -160,9 +161,9 @@ namespace HeartOfTheRain.Verification
                     case 0:
                         home = UnityEngine.Object.FindFirstObjectByType<HomePage>();
                         flow = UnityEngine.Object.FindFirstObjectByType<HomeLevelFlow>();
-                        if (!home || !flow) return;
-                        report.bootLevel = home.State.currentLevel;
                         var boot = UnityEngine.Object.FindFirstObjectByType<FirstStartPage>();
+                        if (!home || !flow || (boot && !boot.Initialized)) return;
+                        report.bootLevel = home.State.currentLevel;
                         report.bootStage = boot ? boot.Stage.ToString() : "NO_FIRST_START_PAGE";
                         report.width = Screen.width; report.height = Screen.height;
                         report.checks.Add("Boot scene created Home and HomeLevelFlow; initial level/stage recorded without changing saved preferences.");
@@ -200,6 +201,7 @@ namespace HeartOfTheRain.Verification
                     case 13:
                         var replayPreview = home.GetComponent<PreLevelModal>();
                         replayPreview.Requested("close");
+                        VerifyPreLevelFeedback(replayPreview);
                         flow.Open(27);
                         var grassIndex = Array.FindIndex(flow.Preview.goals, goal => goal.family == "violet");
                         var grassIcon = replayPreview.GetComponentsInChildren<Image>()
@@ -246,7 +248,7 @@ namespace HeartOfTheRain.Verification
                         Next(); break;
                     case 2:
                         screen = UnityEngine.Object.FindFirstObjectByType<GameplayScreen>();
-                        if (!screen || !screen.InitializationComplete || !screen.Ready || screen.ReviewInputBlocked) return;
+                        if (!screen || !screen.InitializationComplete || !screen.Ready || screen.ReviewInputBlocked || screen.Busy) return;
                         if(FindNode(screen.transform,"Player avatar").GetComponent<Image>().sprite!=selectedPortrait)
                             throw new InvalidOperationException("The board did not use the selected player portrait.");
                         report.checks.Add("The live gameplay header renders the same selected portrait as Home.");
@@ -257,7 +259,7 @@ namespace HeartOfTheRain.Verification
                             throw new InvalidOperationException("The live board does not match the reserved level.");
                         firstSeed = screen.CurrentSeed;
                         if (firstSeed != ProfileService.AttemptSeed(LastAttempt.id) || firstSeed != (uint)LastAttempt.seed) throw new InvalidOperationException("Connected launch did not use the attempt's recorded seed.");
-                        if (!screen.ReviewNaturalMove()) throw new InvalidOperationException("Programmatic legal action was rejected.");
+                        if (!screen.ReviewNaturalMove()) throw new InvalidOperationException($"Programmatic legal action was rejected. CanAct={screen.CanAct}, paused={screen.Paused}, status={screen.Model.Status}.");
                         report.startupMode="default79-leading-swap-awaiting-own-camera";
                         if(!screen.VerificationStartup.eligible)throw new InvalidOperationException("Connected smoke did not exercise the default leading-swap startup path.");
                         report.checks.Add("Connected launch completed with the attempt's recorded refill seed; real GameplayScreen accepted a natural model move.");
@@ -283,19 +285,26 @@ namespace HeartOfTheRain.Verification
                         var settings = screen.GetComponent<GameplaySettingsController>();
                         if (!settings) throw new InvalidOperationException("Connected settings controller missing.");
                         lives = home.State.lives;
-                        screen.GetComponent<GameplayHUD>().ShowPause();
+                        screen.GetComponentsInChildren<Button>().Single(button => button.name == "Settings").onClick.Invoke();
                         Next(15); break;
                     case 15:
                         var settingsModal = screen.GetComponent<GameplaySettingsModal>();
                         if (!settingsModal || !settingsModal.IsVisible || !screen.Paused)
                             throw new InvalidOperationException("Gameplay Settings did not open and pause the board.");
+                        var preparedExit = screen.GetComponent<EndLevelModal>();
+                        var hiddenConfirmation = screen.transform.Find("End Level Canvas");
+                        preparedExitPanel = hiddenConfirmation ? hiddenConfirmation.Find("Safe area/Modal content/panel") : null;
+                        if (!preparedExit || preparedExit.IsVisible || !preparedExitPanel)
+                            throw new InvalidOperationException("Quick Settings did not prepare a hidden End Level hierarchy.");
                         var settingsCanvas = settingsModal.transform.Find("Gameplay Settings Canvas");
                         var exitButton = VerifyQuickSettings(settingsModal, settingsCanvas);
                         CaptureFrame(Path.Combine(Output, "Gameplay_Quick_Settings.png"));
                         exitButton.onClick.Invoke();
-                        if (settingsModal.IsVisible || !screen.GetComponent<GameplaySettingsController>().IsEndLevelVisible)
-                            throw new InvalidOperationException("The Settings Exit button did not open the End Level confirmation.");
+                        if (settingsModal.IsVisible || !preparedExit.IsVisible || FindNode(hiddenConfirmation,"panel") != preparedExitPanel ||
+                            hiddenConfirmation.GetComponent<CanvasGroup>().alpha < .7f)
+                            throw new InvalidOperationException("The Settings Exit button did not immediately present the prepared confirmation.");
                         report.checks.Add("The gear opens a black overlay and three stacked quick controls. Music and sound toggle independently and save their preferences. The gear closes the overlay and Exit opens End Level.");
+                        report.checks.Add("The actual Settings Exit tap immediately reveals its prepared panel without rebuilding it, and the hidden panel does not replace Settings.");
                         Next(4); break;
                     case 4:
                         var exit = screen.GetComponent<EndLevelModal>();
@@ -313,7 +322,7 @@ namespace HeartOfTheRain.Verification
                         confirmationButtons.Single(b => b.name == "close").onClick.Invoke();
                         if (home.State.lives != lives || screen.Paused) throw new InvalidOperationException("Cancel exit changed lives or left gameplay paused.");
                         report.checks.Add("The End Level confirmation shows the red Exit Level action. Its close button preserved lives and resumed gameplay.");
-                        screen.GetComponent<GameplaySettingsController>().ShowEndLevel();
+                        VerifyExitWithdrawal(exit, confirmationCanvas);
                         Next(); break;
                     case 5:
                         screen.transform.Find("End Level Canvas").GetComponentsInChildren<Button>().Single(b => b.name == "exit").onClick.Invoke();
@@ -405,6 +414,44 @@ namespace HeartOfTheRain.Verification
             catch (Exception ex) { report.errors.Add(ex.ToString()); Finish(); }
         }
         static void Next(int? index=null) { phase = index ?? phase + 1; phaseAt = EditorApplication.timeSinceStartup; }
+        static void VerifyExitWithdrawal(EndLevelModal exit, Transform confirmation)
+        {
+            var controller = screen.GetComponent<GameplaySettingsController>();
+            controller.ShowEndLevel();
+            if (!exit.IsVisible || FindNode(confirmation,"panel") != preparedExitPanel)
+                throw new InvalidOperationException("Reopening End Level rebuilt the unchanged confirmation.");
+
+            var callback = typeof(GameplaySettingsController).GetField("exitConfirmed", BindingFlags.Instance | BindingFlags.NonPublic);
+            var connected = (Action<EndLevelDecision>)callback.GetValue(controller);
+            int confirmations = 0;
+            callback.SetValue(controller,(Action<EndLevelDecision>)(_ => confirmations++));
+            try
+            {
+                var button = confirmation.GetComponentsInChildren<Button>().Single(control => control.name == "exit");
+                button.onClick.Invoke();
+                if (!exit.IsVisible || !screen.Paused || !screen.ReviewInputBlocked ||
+                    !confirmation.GetComponent<CanvasGroup>().blocksRaycasts ||
+                    confirmation.GetComponentsInChildren<Button>().Any(control => control.IsInteractable()))
+                    throw new InvalidOperationException("The End Level modal must hold and block input during settlement.");
+                button.onClick.Invoke();
+                exit.Requested("cancel");
+                if (!exit.IsVisible || confirmations != 1)
+                    throw new InvalidOperationException("Repeated confirmation or cancel changed the pending exit.");
+            }
+            finally { callback.SetValue(controller,connected); }
+            controller.CancelExit();
+            screen.SetPause(false);
+            if (controller.IsVisible || screen.Paused || screen.ReviewInputBlocked ||
+                home.State.lives != lives || LastAttempt.state != "Started")
+                throw new InvalidOperationException("Withdrawing a simulated unsubmitted exit must preserve the live attempt.");
+
+            controller.ShowEndLevel();
+            if (!exit.IsVisible || !screen.Paused || FindNode(confirmation,"panel") != preparedExitPanel)
+                throw new InvalidOperationException("A withdrawn exit must allow a new confirmation using the same view.");
+            report.checks.Add("While an exit awaits settlement, the modal remains visible and blocks input. Repeated confirm and cancel are ignored.");
+            report.checks.Add("Cancel and a simulated unsubmitted exit withdrawal preserve the active attempt. A later exit opens normally and reuses the unchanged view.");
+        }
+
         // Reflow leaves the previous nodes inactive until Destroy runs at end of frame; only live nodes count.
         static Button VerifyQuickSettings(GameplaySettingsModal modal, Transform canvas)
         {
@@ -419,23 +466,31 @@ namespace HeartOfTheRain.Verification
             var hudIcon = modal.gear.transform.Find("Icon_Settings").GetComponent<Image>();
             var overlayIcon = gear.transform.Find("Settings icon").GetComponent<Image>();
             if (!hudFace.sprite || hudFace.sprite != hud.assets.Get("Settings_Disc") ||
-                hudFace.sprite != modal.assets.Find("ToggleOn") || hudFace.type != Image.Type.Simple ||
+                hudFace.sprite == modal.assets.Find("ToggleOn") || hudFace.type != Image.Type.Simple ||
                 !hudFace.preserveAspect || hudFace.rectTransform.sizeDelta != new Vector2(98, 98) ||
-                !hudFace.material.HasProperty("_GreenFaceToBlue") || hudFace.material.GetFloat("_GreenFaceToBlue") != 1 ||
+                hudFace.material != hudFace.defaultMaterial ||
                 !hudIcon.sprite || hudIcon.sprite != hud.assets.Get("Icon_Settings") ||
                 hudIcon.color.r < .9f || hudIcon.color.g < .9f || hudIcon.color.b < .9f)
-                throw new InvalidOperationException("The HUD gear must use the blue quick-control disc with a bright settings icon and full touch area.");
+                throw new InvalidOperationException("The HUD gear must use its dedicated enamel and brass face with an ivory gear and full touch area.");
+            Canvas.ForceUpdateCanvases();
+            float hudIconRatio = hudIcon.rectTransform.rect.width / hudFace.rectTransform.rect.width;
+            float overlayIconRatio = overlayIcon.rectTransform.rect.width / gear.image.rectTransform.rect.width;
             if (gear.image.sprite != hudFace.sprite || gear.image.material != hudFace.material ||
-                gear.image.color != hudFace.color || overlayIcon.sprite != hudIcon.sprite || overlayIcon.color != hudIcon.color)
+                gear.image.color != hudFace.color || overlayIcon.sprite != hudIcon.sprite || overlayIcon.color != hudIcon.color ||
+                Mathf.Abs(hudIconRatio - overlayIconRatio) > .001f)
                 throw new InvalidOperationException("The overlay gear must match the HUD gear face and icon.");
-            report.checks.Add("The HUD and overlay gears share the circular quick-control art, blue face and bright gear glyph.");
+            report.checks.Add("The HUD and overlay gears share the same enamel and brass face and ivory gear at the same proportions.");
             var shade = canvas.Find("Settings shade").GetComponent<Image>();
             if (!shade.raycastTarget || shade.color.r != 0 || shade.color.g != 0 || shade.color.b != 0 ||
                 shade.color.a < .5f || shade.rectTransform.anchorMin != Vector2.zero || shade.rectTransform.anchorMax != Vector2.one)
                 throw new InvalidOperationException("Gameplay Settings requires a full-screen, input-blocking black shade.");
-            if (exitButton.image.material != modal.assets.exitButtonMaterial ||
-                exitButton.image.material.GetFloat("_GreenFaceToRed") != 1)
-                throw new InvalidOperationException("The Exit control must use the red button material.");
+            var on = modal.assets.Find("QuickControlOn");
+            var off = modal.assets.Find("QuickControlMuted");
+            var red = modal.assets.Find("QuickControlExit");
+            if (!on || !off || !red || on == off || on == red || off == red ||
+                new[] { on, off, red }.Any(face => face.rect.size != hudFace.sprite.rect.size) ||
+                exitButton.image.sprite != red || exitButton.image.material != exitButton.image.defaultMaterial)
+                throw new InvalidOperationException("The quick controls need dedicated matching circular faces for active audio, muted audio and Exit.");
             Canvas.ForceUpdateCanvases();
             var exitGlyph = exitButton.GetComponentInChildren<GameplayExitGlyph>();
             var exitMesh = exitGlyph ? exitGlyph.canvasRenderer.GetMesh() : null;
@@ -463,20 +518,28 @@ namespace HeartOfTheRain.Verification
             bool muted = audio.mute, soundEnabled = feedback.soundEnabled;
             try
             {
+                if (musicButton.image.sprite != (muted ? off : on) || soundButton.image.sprite != (soundEnabled ? on : off))
+                    throw new InvalidOperationException("The quick controls must open with the faces for the saved audio states.");
                 musicButton.onClick.Invoke();
                 if (audio.mute == muted || feedback.soundEnabled != soundEnabled ||
                     PlayerPrefs.GetInt(musicKey, -1) != (audio.mute ? 0 : 1) ||
-                    musicButton.image.sprite != modal.assets.Find(audio.mute ? "ToggleOff" : "ToggleOn") ||
+                    musicButton.image.sprite != (audio.mute ? off : on) ||
                     musicButton.transform.Find("Music off").gameObject.activeSelf != audio.mute)
                     throw new InvalidOperationException("The music button did not update music, its icon and its saved preference independently.");
                 musicButton.onClick.Invoke();
                 soundButton.onClick.Invoke();
                 if (audio.mute != muted || feedback.soundEnabled == soundEnabled ||
                     PlayerPrefs.GetInt(soundKey, -1) != (feedback.soundEnabled ? 1 : 0) ||
-                    soundButton.image.sprite != modal.assets.Find(feedback.soundEnabled ? "ToggleOn" : "ToggleOff") ||
+                    soundButton.image.sprite != (feedback.soundEnabled ? on : off) ||
                     soundButton.transform.Find("Sound off").gameObject.activeSelf == feedback.soundEnabled)
                     throw new InvalidOperationException("The sound button did not update SFX, its icon and its saved preference independently.");
                 soundButton.onClick.Invoke();
+                if (!audio.mute) musicButton.onClick.Invoke();
+                if (feedback.soundEnabled) soundButton.onClick.Invoke();
+                CaptureFrame(Path.Combine(Output, "Gameplay_Quick_Settings_Muted.png"));
+                if (audio.mute != muted) musicButton.onClick.Invoke();
+                if (feedback.soundEnabled != soundEnabled) soundButton.onClick.Invoke();
+                report.checks.Add("Circular brass controls render green audio, slate muted audio with a slash and red Exit.");
                 if (!game.Paused || game.Model.Moves != movesBefore)
                     throw new InvalidOperationException("Toggling audio changed gameplay.");
                 gear.onClick.Invoke();
@@ -509,6 +572,51 @@ namespace HeartOfTheRain.Verification
             if (root.name == name) return root;
             foreach (Transform child in root) { var found = FindNode(child, name); if (found) return found; }
             return null;
+        }
+        static void VerifyPreLevelFeedback(PreLevelModal modal)
+        {
+            const string soundKey="HeartOfTheRain.Settings.v1.sound";
+            bool hadSoundSetting=PlayerPrefs.HasKey(soundKey);
+            int soundSetting=PlayerPrefs.GetInt(soundKey,1);
+            var soundField=typeof(HomeLevelFlow).GetField("preLevelSound",BindingFlags.Instance|BindingFlags.NonPublic);
+            var start=home.GetComponentsInChildren<HomeControlLabel>().Single(control=>control.action=="prelevel");
+            var button=start.GetComponent<Button>();
+            var stock=Profile.Service.Read().starting;
+            var sound=(AudioSource)soundField.GetValue(flow);
+            try
+            {
+                PlayerPrefs.SetInt(soundKey,1);
+                if(sound)sound.Stop();
+                button.onClick.Invoke();
+                sound=(AudioSource)soundField.GetValue(flow);
+                if(!modal.IsVisible||!start.gameObject.activeInHierarchy||!sound||!sound.isPlaying)
+                    throw new InvalidOperationException("The Home button must open the modal without rebuilding Home and play its cue.");
+                report.checks.Add("With the saved profile already displayed, the Home button opens the preview in the same call, retains its Home node, and plays the tap cue.");
+
+                sound.Stop();
+                var rocket=modal.GetComponentsInChildren<HomeControlLabel>().Single(control=>control.action=="toggle:0").GetComponent<Button>();
+                rocket.onClick.Invoke();
+                if(!sound.isPlaying||!flow.Preview.selected[0]||!flow.Preview.stock.SequenceEqual(stock))
+                    throw new InvalidOperationException("Selecting an available booster must play its cue without changing stock.");
+
+                sound.Stop();
+                PlayerPrefs.SetInt(soundKey,0);
+                rocket=modal.GetComponentsInChildren<HomeControlLabel>().Single(control=>control.action=="toggle:0").GetComponent<Button>();
+                rocket.onClick.Invoke();
+                if(sound.isPlaying||flow.Preview.selected[0]||!Profile.Service.Read().starting.SequenceEqual(stock))
+                    throw new InvalidOperationException("Booster deselection must respect Sound Off and preserve saved stock.");
+                modal.Requested("close");
+                button.onClick.Invoke();
+                if(!modal.IsVisible||sound.isPlaying)
+                    throw new InvalidOperationException("The Home button must open the preview silently with Sound Off.");
+                modal.Requested("close");
+                report.checks.Add("The booster cue plays on selection without spending stock. Sound Off keeps booster and Home taps silent.");
+            }
+            finally
+            {
+                if(hadSoundSetting)PlayerPrefs.SetInt(soundKey,soundSetting);
+                else PlayerPrefs.DeleteKey(soundKey);
+            }
         }
         static void VerifyPreLevelPresentation(PreLevelModal modal, PreLevelViewData preview)
         {

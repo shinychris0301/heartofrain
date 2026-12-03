@@ -17,6 +17,25 @@ MonoBehaviour:
   reduced: {fileID: 2800000, guid: fe784759b4fb54068ec2a57387b74146, type: 3}
   halo: {fileID: 2800000, guid: ee971ded73c85e89bec68ec422f0a170, type: 3}
   star: {fileID: 2800000, guid: 9dba5b3c28935a8caa31e8bdfdbc4fa8, type: 3}
+  crystal: {fileID: 2800000, guid: d9a17b9cc942538898a8742c1287f2e1, type: 3}
+  crystalContact: {fileID: 2800000, guid: 51d4d8131a785196901835d85db42831, type: 3}
+  crystalGlint: {fileID: 2800000, guid: 222839f1b5dd592a967327cc96822236, type: 3}
+  crystalGlow: {fileID: 2800000, guid: d7fe1a4159695090981cb0840cb73538, type: 3}
+  crystalGrip: {fileID: 4800000, guid: 990b907360895f328da55b385b2a0599, type: 3}
+  victoryPortraits:
+  - resourcePath: M68Dariya/VictoryPortraits/Dariya_Victory_01
+    pivot: {x: 0.497, y: 0.488}
+  - resourcePath: M68Dariya/VictoryPortraits/Dariya_Victory_02
+    pivot: {x: 0.493624, y: 0.433273}
+  - resourcePath: M68Dariya/VictoryPortraits/Dariya_Victory_03
+    pivot: {x: 0.489904, y: 0.5}
+  - resourcePath: M68Dariya/VictoryPortraits/Dariya_Victory_04
+    pivot: {x: 0.476621, y: 0.490425}
+  - resourcePath: M68Dariya/VictoryPortraits/Dariya_Victory_05
+    pivot: {x: 0.493624, y: 0.491323}
+  - resourcePath: M68Dariya/VictoryPortraits/Dariya_Victory_06
+    pivot: {x: 0.48831, y: 0.474267}
+  victoryTitleFont: {fileID: 11400000, guid: 357c43c7ec65ae34d9debf5b73894782, type: 2}
   clipJson: {fileID: 4900000, guid: d04d05647108555dadf4430536e43328, type: 3}
   effectsJson: {fileID: 4900000, guid: 542e6e857eed5b758cac9ea8af95a505, type: 3}
   designJson: {fileID: 4900000, guid: c5e44572fe185fc3a4002feb7b1bb109, type: 3}

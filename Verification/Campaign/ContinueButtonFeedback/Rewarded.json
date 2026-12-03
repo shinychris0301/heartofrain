@@ -1,0 +1,23 @@
+{
+    "status": "PASS_NO_MOVES_NATIVE_PLAY",
+    "utc": "2026-12-01T10:23:59.4561405Z",
+    "error": "",
+    "scope": "Native Unity gameplay and Out of Moves UI with a transient profile and scripted rewarded-ad provider. No real ad request or device check.",
+    "checks": 54,
+    "layouts": 0,
+    "noticeFramesDuringCheckpoint": 0,
+    "exitFramesDuringCheckpoint": 0,
+    "frames": [
+        "Connected_Notice_EN.png",
+        "Connected_Offer_EN.png",
+        "Rewarded_Offer_RU.png",
+        "ContinuePress_Rest.png",
+        "ContinuePress_PlayHeld.png",
+        "ContinuePress_WatchAdHeld.png",
+        "Rewarded_Resumed.png"
+    ],
+    "flow": [
+        "Live Continue Play On and Watch Ad faces darken on pointer down and recover on release",
+        "Normal move exhaustion, ad no-fill, skipped ad, late and duplicate callbacks, exact five-move grant, and restoration"
+    ]
+}

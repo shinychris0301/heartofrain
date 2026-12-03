@@ -17,6 +17,7 @@ namespace HeartOfTheRain.M46 {
         }
 
         void CollectSafeColor(int color,BoardStep step,float time){
+            if(CollectReferenceVaultColor(color,step,time))return;
             if(!Goals.ContainsKey("coin"))return;
             var safe=Pieces.Values.FirstOrDefault(p=>p.family=="safe"&&p.IsAnchor);
             if(safe==null||safe.color!=color)return;

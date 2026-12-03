@@ -1,3 +1,4 @@
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -9,11 +10,13 @@ using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.PreLevel;
 using HeartOfTheRain.App.Localization;
 using HeartOfTheRain.App.ServerRewards;
+using HeartOfTheRain.App.Shop;
 using HeartOfTheRain.Branding.Fonts;
 namespace HeartOfTheRain.App.Profile {
     [DisallowMultipleComponent] public sealed class WellworksPage:MonoBehaviour {
         HomePage home;PreLevelAssets assets;PlayerProfileHost profile;Canvas canvas;CanvasScaler scaler;RectTransform safe,content,panel,viewport;ScrollRect scroll;CanvasGroup fade,panelFade;WellworksDesignAssets design;RawImage backdrop;RenderTexture blurred;Sprite backdropSource;Coroutine motion,opening,progressMotion;int shownProgress=-1;
         ServerRewardsSession serverRewards;bool serverBusy,serverError,serverReceived;int presentationEpoch;bool ServerMode=>profile&&profile.ServerSession&&!profile.LocalEconomyMode;
+        ClaimCoinRewardPresentation coinRewards;
         readonly Dictionary<string,RectTransform> nodes=new Dictionary<string,RectTransform>();WellworksView view;Action retry;bool busy;int revision;Vector2Int dimensions;Rect lastSafe;float scale;
         public bool IsVisible=>canvas&&canvas.gameObject.activeSelf;
         public void Configure(HomePage home,PreLevelAssets assets,PlayerProfileHost profile){this.home=home;this.assets=assets;this.profile=profile;home.NavigationRequested.AddListener(Route);}
@@ -21,7 +24,7 @@ namespace HeartOfTheRain.App.Profile {
         // First use from Home loads the art off the tap frame, so Home stays responsive.
         // A switch from another open page keeps its immediate hand-over.
         bool designLoading;
-        System.Collections.IEnumerator LoadDesignThenShow(){designLoading=true;yield return WellworksDesignAssets.LoadAsync();designLoading=false;design=WellworksDesignAssets.Load();Show();}
+        System.Collections.IEnumerator LoadDesignThenShow(){designLoading=true;yield return WellworksDesignAssets.LoadAsync();designLoading=false;design=WellworksDesignAssets.Load();if(!RainCupPage.PlayerOpenedOtherPage(home))Show();}
         public void Show(){var flow=home.GetComponent<HomeLevelFlow>();if(!flow||!flow.CanOpenAppSettings||designLoading)return;if(!design&&home.PresentationInteractable){StartCoroutine(LoadDesignThenShow());return;}presentationEpoch++;retry=null;LoadView();
             var cup=home.GetComponent<RainCupPage>();if(cup)cup.Hide(false);
             var gift=home.GetComponent<DailyGiftPage>();if(gift)gift.Hide(false);
@@ -47,7 +50,7 @@ namespace HeartOfTheRain.App.Profile {
             var dim=Rect("Modal shade",root);Stretch(dim);dim.gameObject.AddComponent<Image>().color=new Color(7/255f,18/255f,40/255f,.439f);
             safe=Rect("Safe area",root);content=Rect("Wellworks content",safe);
         }
-        public void Hide(bool restore=true){if(!IsVisible||busy)return;presentationEpoch++;CancelMotion();canvas.gameObject.SetActive(false);if(design)design.ReleaseArt();if(restore)home.SetPresentation(true,true);}
+        public void Hide(bool restore=true){if(!IsVisible||busy)return;presentationEpoch++;coinRewards?.Cancel();CancelMotion();canvas.gameObject.SetActive(false);if(design)design.ReleaseArt();if(restore)home.SetPresentation(true,true);}
         public void Request(string action){
             if(!IsVisible||busy||string.IsNullOrEmpty(action)||action=="disabled")return;
             if(action=="close"){Hide();return;}
@@ -55,23 +58,23 @@ namespace HeartOfTheRain.App.Profile {
             if(action=="retry"){var callback=retry;retry=null;if(callback!=null)callback();else{profile.Refresh();LoadView();Render();}return;}
             int level;if(!action.StartsWith("claim-",StringComparison.Ordinal)||!int.TryParse(action.Substring(6),out level))return;
             if(ServerMode){if(!serverBusy)BeginServer(level);return;}
-            float position=scroll?scroll.verticalNormalizedPosition:1;busy=true;
+            var source=CoinSource(level);float position=scroll?scroll.verticalNormalizedPosition:1;busy=true;
             try{
                 var grant=profile.Wellworks.Claim(level);profile.Refresh();LoadView();view.received=grant!=null;Render();scroll.verticalNormalizedPosition=position;Focus("close");
                 // The service commits the receipt and balances before cosmetics.
-                if(grant!=null){home.PlayRewardReveal(grant.coins,grant.stars,home.State.completedLevelsInChapter);PlayCollection(level);}
+                if(grant!=null&&!view.error){if(grant.stars>0)home.PlayRewardReveal(0,grant.stars,home.State.completedLevelsInChapter);PlayCollection(level,grant,source);}
             }catch(Exception){profile.Refresh();LoadView();bool saved=!view.error&&view.player!=null&&WellworksService.Claimed(view.player,level);view.received=saved;view.claimError=!view.error&&!saved;Render();scroll.verticalNormalizedPosition=position;Focus("close");}
             finally{busy=false;}
         }
-        void BeginServer(int level){serverBusy=true;serverError=false;serverReceived=false;LoadView();if(IsVisible){Render();Focus("close");}StartCoroutine(ServerRemote(level,presentationEpoch));}
-        IEnumerator ServerRemote(int level,int epoch){
+        void BeginServer(int level){var source=CoinSource(level);serverBusy=true;serverError=false;serverReceived=false;LoadView();if(IsVisible){Render();Focus("close");}StartCoroutine(ServerRemote(level,presentationEpoch,source));}
+        IEnumerator ServerRemote(int level,int epoch,Vector2? source){
             var session=profile.ServerSession;var coordinator=ServerRewardsSession.Select(session).Coordinator;RewardCompletion completion=null;float position=scroll?scroll.verticalNormalizedPosition:1;
             try{yield return level>0?coordinator.ClaimWellworks(level,value=>completion=value):coordinator.Refresh("Wellworks",value=>completion=value);}finally{serverBusy=false;}
             if(!this||profile.ServerSession!=session)yield break;serverError=completion==null||!completion.ok;serverReceived=!serverError&&completion.kind=="Wellworks"&&completion.grant!=null;
-            if(IsVisible){LoadView();Render();if(scroll)scroll.verticalNormalizedPosition=position;Focus("close");if(serverReceived&&epoch==presentationEpoch&&int.TryParse(completion.target,out var receivedLevel))PlayCollection(receivedLevel);}
+            if(IsVisible){LoadView();Render();if(scroll)scroll.verticalNormalizedPosition=position;Focus("close");if(serverReceived&&epoch==presentationEpoch&&int.TryParse(completion.target,out var receivedLevel))PlayCollection(receivedLevel,completion.grant,receivedLevel==level?source:CoinSource(receivedLevel));}
         }
         float DesiredScale(Rect area)=>Mathf.Max(.25f,Mathf.Min(home.CurrentUIScale,Mathf.Min((area.width>0?area.width:Screen.width)/320,(area.height>0?area.height:Screen.height)/300)));
-        void Update(){if(!IsVisible)return;if(dimensions.x!=Screen.width||dimensions.y!=Screen.height||lastSafe!=Screen.safeArea||revision!=GameLocale.Revision||Mathf.Abs(scale-DesiredScale(Screen.safeArea))>.01f)Render();
+        void Update(){if(!IsVisible)return;if(dimensions.x!=Screen.width||dimensions.y!=Screen.height||lastSafe!=Screen.safeArea||revision!=GameLocale.Revision||Mathf.Abs(scale-DesiredScale(Screen.safeArea))>.01f)Render();coinRewards?.Tick(Time.unscaledDeltaTime);
 #if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
             bool back=UnityEngine.InputSystem.Keyboard.current!=null&&UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame;
 #else
@@ -119,7 +122,17 @@ namespace HeartOfTheRain.App.Profile {
         IEnumerator OpenMotion(){var start=panel.anchoredPosition;for(float t=0;t<.25f;t+=Time.unscaledDeltaTime){float u=1-Mathf.Pow(1-t/.25f,3);panelFade.alpha=u;panel.localScale=Vector3.one*Mathf.Lerp(.98f,1,u);panel.anchoredPosition=start+Vector2.down*10*(1-u);yield return null;}panelFade.alpha=1;panel.localScale=Vector3.one;panel.anchoredPosition=start;opening=null;}
         IEnumerator Progress(int from,int to){for(float t=0;t<.4f;t+=Time.unscaledDeltaTime){SetProgress(Mathf.Lerp(from,to,1-Mathf.Pow(1-t/.4f,3))/50);yield return null;}SetProgress(to/50f);progressMotion=null;}
         void SetProgress(float value){if(!nodes.TryGetValue("progress-clip",out var clip))return;float width=(nodes["progress-track"].rect.width-8)*Mathf.Clamp01(value);clip.gameObject.SetActive(width>0);clip.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,width);nodes["fill"].SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,Mathf.Max(12,width));}
-        void PlayCollection(int level){if(home.State.reduceMotion||!IsVisible)return;if(motion!=null)StopCoroutine(motion);int i=Array.FindIndex(view.schedule.milestones,m=>m.level==level);if(i>=0)motion=StartCoroutine(Collection(i));}
+        int MilestoneIndex(int level)=>view?.schedule?.milestones==null?-1:Array.FindIndex(view.schedule.milestones,m=>m.level==level);
+        Vector2? CoinSource(int level){int i=MilestoneIndex(level);return i>=0&&nodes.TryGetValue("reward-"+i+"-0",out var icon)?ShopCoinRewardReveal.VisibleSource(safe,icon,viewport):null;}
+        void PlayCollection(int level,RewardGrant grant,Vector2? source){
+            if(!IsVisible)return;
+            if(grant.coins>0){
+                if(coinRewards==null)coinRewards=new ClaimCoinRewardPresentation(home,safe,assets.home.boldFont,design.shared);
+                coinRewards.Play(grant.coins,home.State.coins,source);
+            }
+            if(home.State.reduceMotion)return;
+            if(motion!=null)StopCoroutine(motion);int i=MilestoneIndex(level);if(i>=0)motion=StartCoroutine(Collection(i));
+        }
         IEnumerator Collection(int index){
             var row=nodes["stage-"+index];var reward=nodes["rewards-"+index];bool final=true;foreach(var m in view.schedule.milestones)if(!WellworksService.Claimed(view.player,m.level))final=false;
             var fx=Rect("Milestone effects",panel);Stretch(fx);var origin=(Vector2)panel.InverseTransformPoint(row.TransformPoint(new Vector3(row.rect.width*.54f,-row.rect.height*.5f,0)));int count=final?14:10;var stars=new Image[count];
@@ -137,3 +150,4 @@ namespace HeartOfTheRain.App.Profile {
         static void Place(RectTransform rt,float x,float y,float w,float h){rt.anchorMin=rt.anchorMax=rt.pivot=new Vector2(0,1);rt.anchoredPosition=new Vector2(x,-y);rt.sizeDelta=new Vector2(w,h);}
     }
 }
+#endif

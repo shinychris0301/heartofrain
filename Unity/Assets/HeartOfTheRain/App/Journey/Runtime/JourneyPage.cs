@@ -11,7 +11,7 @@ namespace HeartOfTheRain.App.Journey
  {
   public HomePage home;public JourneyAssets assets;public bool openOnStart;
   JourneySession session;Canvas canvas;CanvasScaler scaler;CanvasGroup fade,readerText;RectTransform safe,storyBleed,backdropRoot,chrome,viewport,content,readerArt;RawImage storyImage;ScrollRect scroll;
-  int localeRevision=-1;int campaignProgress=-1;Vector2Int lastSize;Rect lastSafe;float lastScale,opened,archivePosition=1;
+  int localeRevision=-1;int campaignProgress=-1;int layoutProgress=-1;Vector2Int lastSize;Rect lastSafe;float lastScale,opened,archivePosition=1;bool layoutReducedMotion;
   readonly Dictionary<string,RectTransform> nodes=new Dictionary<string,RectTransform>();
   JourneyFrame archiveFrame;
   int firstArchiveCard=-1,lastArchiveCard=-1;
@@ -21,7 +21,9 @@ namespace HeartOfTheRain.App.Journey
   readonly Dictionary<RawImage,ChapterArtPlacement> chapterArtTargets=new Dictionary<RawImage,ChapterArtPlacement>();
   readonly Dictionary<string,Texture2D> loadedChapterArt=new Dictionary<string,Texture2D>(StringComparer.Ordinal);
   readonly HashSet<string> unavailableChapterArt=new HashSet<string>(StringComparer.Ordinal);
-  readonly List<string> unusedChapterArt=new List<string>();
+  const int RetiredChapterArtAllowance=2;
+  const float ChapterArtRetireInterval=.08f, HiddenChapterArtGrace=.35f;
+  float chapterArtRetireAt=float.PositiveInfinity;
   ResourceRequest chapterArtRequest;
   public bool IsVisible=>canvas&&canvas.gameObject.activeSelf;
   public bool Reading=>session!=null&&session.Reading;
@@ -40,14 +42,19 @@ namespace HeartOfTheRain.App.Journey
   public void Show()
   {
    if(session==null)return;var flow=home.GetComponent<HomeLevelFlow>();var modal=home.GetComponent<PreLevelModal>();if((flow&&flow.Playing)||(modal&&modal.IsVisible))return;
-   RefreshProgress();session.Close();Build();canvas.gameObject.SetActive(true);opened=Time.unscaledTime;home.SetPresentation(false,false);Reflow(true);Focus("chapter-"+session.Cards()[0].number+"-view");
+   RefreshProgress();session.Close();Build();canvas.gameObject.SetActive(true);opened=Time.unscaledTime;home.SetPresentation(false,false);
+   if(archiveFrame==null||LayoutChanged()){Reflow(true);return;}
+   CurrentArchivePosition(archiveFrame,out float position,out string focus);
+   scroll.StopMovement();
+   float top=(1-position)*Mathf.Max(0,archiveFrame.content.height-archiveFrame.viewportHeight);
+   if(Mathf.Abs(content.anchoredPosition.y-top)>.01f)scroll.verticalNormalizedPosition=position;
+   UpdateArchiveWindow();RefreshChapterArt();
+   if(!string.IsNullOrEmpty(focus))Focus(focus);
   }
   public void Hide(bool showHome=true)
   {
-   if(!IsVisible)return;session.Close();canvas.gameObject.SetActive(false);archiveFrame=null;
-   foreach(var card in archiveCards.Values)RemoveArchiveCard(card);
-   archiveCards.Clear();
-   ClearChapterArtTargets();RefreshChapterArt();unavailableChapterArt.Clear();
+   if(!IsVisible)return;session.Close();canvas.gameObject.SetActive(false);unavailableChapterArt.Clear();
+   chapterArtRetireAt=Time.unscaledTime+HiddenChapterArtGrace;
    if(!showHome)return;home.SetPresentation(true,true);
    if(EventSystem.current)foreach(var c in home.GetComponentsInChildren<HomeControlLabel>())if(c.action=="journey"){var b=c.GetComponent<Button>();if(b&&b.interactable){EventSystem.current.SetSelectedGameObject(b.gameObject);break;}}
   }
@@ -82,8 +89,9 @@ namespace HeartOfTheRain.App.Journey
   }
   void Update()
   {
+   RetireChapterArt();
    if(!IsVisible||ChapterCelebrationPlayer.IsPlaying(home)||ChapterCelebrationPlayer.ConsumedInputThisFrame)return;
-   if(localeRevision!=GameLocale.Revision||lastSize.x!=Screen.width||lastSize.y!=Screen.height||lastSafe!=Screen.safeArea||Mathf.Abs(lastScale-home.CurrentUIScale)>.01f)Reflow(false);
+   if(LayoutChanged())Reflow(false);
    fade.alpha=home.State.reduceMotion?1:Mathf.Clamp01((Time.unscaledTime-opened)/.2f);
    AnimateReader();
 #if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
@@ -93,6 +101,17 @@ namespace HeartOfTheRain.App.Journey
 #endif
    if(back){if(Reading)Request("reader-close");else Hide();}
   }
+  bool LayoutChanged()=>localeRevision!=GameLocale.Revision||lastSize.x!=Screen.width||lastSize.y!=Screen.height||lastSafe!=Screen.safeArea||Mathf.Abs(lastScale-home.CurrentUIScale)>.01f||layoutProgress!=session.State.completedLevels||layoutReducedMotion!=home.State.reduceMotion;
+  void CurrentArchivePosition(JourneyFrame frame,out float position,out string focus)
+  {
+   position=1;focus="";
+   var archive=frame.archive;
+   int currentIndex=Array.FindLastIndex(archive.cards,chapter=>session.Unlocked(chapter.number));
+   if(currentIndex<0)return;
+   float scrollRange=frame.content.height-frame.viewportHeight;
+   if(scrollRange>0)position=Mathf.Clamp01(1f-(currentIndex/archive.columns)*archive.RowStride/scrollRange);
+   focus="chapter-"+archive.cards[currentIndex].number+"-view";
+  }
   void Reflow(bool reset,float restore=-1)
   {
    float position=restore>=0?restore:reset?1:scroll.verticalNormalizedPosition;
@@ -101,6 +120,7 @@ namespace HeartOfTheRain.App.Journey
    foreach(var root in new[]{backdropRoot,chrome,content})foreach(Transform t in root){t.gameObject.SetActive(false);Destroy(t.gameObject);}nodes.Clear();
    float scale=home.CurrentUIScale;scaler.scaleFactor=scale;canvas.scaleFactor=scale;Rect sr=Screen.safeArea;if(sr.width<=0||sr.height<=0)sr=new Rect(0,0,Screen.width,Screen.height);
    float w=sr.width/scale,h=sr.height/scale;Place(safe,sr.x/scale,(Screen.height-sr.yMax)/scale,w,h);var frame=JourneyLayout.Build(w,h,session,Reading&&ChapterCelebrationPlayer.Available(session.State.readingChapter),false);
+   if(reset&&frame.archive!=null)CurrentArchivePosition(frame,out position,out focus);
    storyBleed.gameObject.SetActive(Reading);backdropRoot.gameObject.SetActive(!Reading);
    Place(backdropRoot,0,0,frame.width,frame.height);Place(chrome,0,0,frame.width,frame.height);Place(viewport,0,frame.viewportY,frame.width,frame.viewportHeight);Place(content,0,0,frame.content.width,frame.content.height);
    scroll.enabled=!Reading;
@@ -139,6 +159,7 @@ namespace HeartOfTheRain.App.Journey
    archiveFrame=frame.archive==null?null:frame;
    if(archiveFrame!=null)UpdateArchiveWindow();else RefreshChapterArt();
    localeRevision=GameLocale.Revision;lastSize=new Vector2Int(Screen.width,Screen.height);lastSafe=Screen.safeArea;lastScale=scale;
+   layoutProgress=session.State.completedLevels;layoutReducedMotion=home.State.reduceMotion;
    if(!string.IsNullOrEmpty(focus))Focus(focus);
   }
   void UpdateArchiveWindow()
@@ -181,13 +202,17 @@ namespace HeartOfTheRain.App.Journey
   void AssignCover(RawImage image,string art,float width,float height)
   {
    string path=JourneyAssets.ChapterArtPath(art);
-   var sprite=assets.Find(path==null?art:"Unrevealed");
-   image.texture=sprite?sprite.texture:null;
-   image.uvRect=sprite?CoverUV(sprite,width,height):new Rect(0,0,1,1);
+   SetCoverSprite(image,path==null?art:"Unrevealed",width,height);
    if(path==null)return;
    var placement=new ChapterArtPlacement{path=path,width=width,height=height};
    chapterArtTargets.Add(image,placement);
    if(loadedChapterArt.TryGetValue(path,out var texture))SetChapterArt(image,texture,placement);
+  }
+  void SetCoverSprite(RawImage image,string art,float width,float height)
+  {
+   var sprite=assets.Find(art);
+   image.texture=sprite?sprite.texture:null;
+   image.uvRect=sprite?CoverUV(sprite,width,height):new Rect(0,0,1,1);
   }
   void ReleaseCover(RawImage image)
   {
@@ -206,15 +231,9 @@ namespace HeartOfTheRain.App.Journey
   }
   void RefreshChapterArt()
   {
-   unusedChapterArt.Clear();
-   foreach(var entry in loadedChapterArt)if(!ChapterArtWanted(entry.Key))unusedChapterArt.Add(entry.Key);
-   foreach(string path in unusedChapterArt)
-   {
-    var texture=loadedChapterArt[path];
-    loadedChapterArt.Remove(path);
-    if(texture)Resources.UnloadAsset(texture);
-   }
-   if(!IsVisible||chapterArtRequest!=null)return;
+   if(!IsVisible)return;
+   if(loadedChapterArt.Count>0&&float.IsPositiveInfinity(chapterArtRetireAt))chapterArtRetireAt=Time.unscaledTime+ChapterArtRetireInterval;
+   if(chapterArtRequest!=null||loadedChapterArt.Count>=chapterArtTargets.Count+RetiredChapterArtAllowance)return;
    foreach(var target in chapterArtTargets)
    {
     string path=target.Value.path;
@@ -225,22 +244,38 @@ namespace HeartOfTheRain.App.Journey
     return;
    }
   }
+  void RetireChapterArt()
+  {
+   if(Time.unscaledTime<chapterArtRetireAt)return;
+   bool visible=IsVisible;
+   string path=null;
+   foreach(var entry in loadedChapterArt)
+    if(!visible||!ChapterArtWanted(entry.Key)){path=entry.Key;break;}
+   if(path==null){chapterArtRetireAt=float.PositiveInfinity;return;}
+   // Keep the virtualized archive for a quick return, even after its textures are released.
+   if(!visible)
+    foreach(var target in chapterArtTargets)
+     if(target.Key&&target.Value.path==path)SetCoverSprite(target.Key,"Unrevealed",target.Value.width,target.Value.height);
+   var texture=loadedChapterArt[path];
+   loadedChapterArt.Remove(path);
+   chapterArtRetireAt=Time.unscaledTime+ChapterArtRetireInterval;
+   if(texture)Resources.UnloadAsset(texture);
+   if(visible)RefreshChapterArt();
+  }
   void FinishChapterArtRequest(ResourceRequest request,string path)
   {
    chapterArtRequest=null;
    var texture=request.asset as Texture2D;
    // A fast scroll or page exit can retire a request before Unity completes it.
-   if(this&&IsVisible&&ChapterArtWanted(path))
+   if(!this){if(texture)Resources.UnloadAsset(texture);return;}
+   if(texture)
    {
-    if(texture)
-    {
-     loadedChapterArt.Add(path,texture);
-     foreach(var target in chapterArtTargets)if(target.Key&&target.Value.path==path)SetChapterArt(target.Key,texture,target.Value);
-    }
-    else unavailableChapterArt.Add(path);
+    loadedChapterArt.Add(path,texture);
+    foreach(var target in chapterArtTargets)if(target.Key&&target.Value.path==path)SetChapterArt(target.Key,texture,target.Value);
+    if(float.IsPositiveInfinity(chapterArtRetireAt))chapterArtRetireAt=Time.unscaledTime+ChapterArtRetireInterval;
    }
-   else if(texture)Resources.UnloadAsset(texture);
-   if(this&&IsVisible)RefreshChapterArt();
+   else if(IsVisible&&ChapterArtWanted(path))unavailableChapterArt.Add(path);
+   RefreshChapterArt();
   }
   static void SetChapterArt(RawImage image,Texture2D texture,ChapterArtPlacement placement)
   {
@@ -321,6 +356,6 @@ namespace HeartOfTheRain.App.Journey
   static Color ColorOf(string s){Color c;return ColorUtility.TryParseHtmlString(s,out c)?c:Color.white;}
   static RectTransform Rect(string name,Transform parent){var go=new GameObject(name,typeof(RectTransform));go.transform.SetParent(parent,false);return (RectTransform)go.transform;}
   static void Place(RectTransform r,float x,float y,float w,float h){r.anchorMin=r.anchorMax=r.pivot=new Vector2(0,1);r.anchoredPosition=new Vector2(x,-y);r.sizeDelta=new Vector2(w,h);}
-  void OnDestroy(){if(home)home.NavigationRequested.RemoveListener(Route);ClearChapterArtTargets();RefreshChapterArt();}
+  void OnDestroy(){if(home)home.NavigationRequested.RemoveListener(Route);ClearChapterArtTargets();foreach(var texture in loadedChapterArt.Values)if(texture)Resources.UnloadAsset(texture);loadedChapterArt.Clear();}
  }
 }

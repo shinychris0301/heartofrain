@@ -1,0 +1,40 @@
+{
+  "device": "Dedicated Android 14 QA emulator",
+  "before": {
+    "build": 374,
+    "sha256": "222b05c40d78c4a9f6fc72b0ea7fab47aceed5a51b7cafa1a2bfdf6615160c25",
+    "completed": 50,
+    "grants": 1,
+    "playerInputs": 0,
+    "markedSeenWithoutInput": true,
+    "secondsBetweenCreditAndSeenObservations": 4.24
+  },
+  "migration": {
+    "build": 375,
+    "sha256": "87d984e081bc823c64529ceb3c626ce23b30091475f768c8677eead24a3198c2",
+    "chapter": 1,
+    "visibleWithoutInputSeconds": 8,
+    "earlyStartTapDiscarded": true,
+    "rewardConfirmedByContinue": true,
+    "reopenedLevel51AfterColdStart": true,
+    "additionalCoins": 0,
+    "additionalBoosters": 0,
+    "screenshot": "Android375-MigratedChapter1.webp"
+  },
+  "unpaidChapters": {
+    "build": 375,
+    "completed": 100,
+    "awardedInOrder": [
+      1,
+      2
+    ],
+    "resumeAfterHomeAndForceStop": true,
+    "chapter1Confirmation": "Continue",
+    "chapter2Confirmation": "Android Back",
+    "coinsPerChapter": 1000,
+    "eachOfEightBoostersPerChapter": 3,
+    "receiptsAfterRestart": 2,
+    "attemptsPreserved": 100,
+    "screenshot": "Android375-NewChapter2.webp"
+  }
+}

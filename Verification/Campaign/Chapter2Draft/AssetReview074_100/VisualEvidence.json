@@ -1,0 +1,55 @@
+{
+    "graphicsManifest":  {
+                             "path":  "Verification/Campaign/Chapter2Draft/ReferenceReview073_100/CaptureManifest.json",
+                             "sha256":  "8e2a87632cf708e015d34fa677b96ddd59b56870d5cf4d2265835fb5b7e9d6cc"
+                         },
+    "nativeReport":  {
+                         "path":  "Verification/Campaign/Chapter2Draft/AssetReview074_100/VisualAudit.json",
+                         "sha256":  "a44587d04011bc0dacd2f8ce760ecc241ff9f2952d2308b5d124a3794d1722b9"
+                     },
+    "openingsDirectory":  "Verification/Campaign/Chapter2Draft/Screenshots",
+    "prelevelsAndIntroductions":  [
+                                      {
+                                          "path":  "Verification/Campaign/Chapter2Draft/AssetReview074_100/PreLevel75.png",
+                                          "sha256":  "f0dfd6f61e4f6a158517e670da39f55a8c57bb83c6949190e77f37f8ef4482d1"
+                                      },
+                                      {
+                                          "path":  "Verification/Campaign/Chapter2Draft/AssetReview074_100/Introduction81.png",
+                                          "sha256":  "cadf3a453b09003fe5c3f6e6202f669233cee2025b4923c1e539096e2ac64140"
+                                      },
+                                      {
+                                          "path":  "Verification/Campaign/Chapter2Draft/AssetReview074_100/PreLevel81.png",
+                                          "sha256":  "bb4d5a73031b5a501ed33be7e7d590c242ec0dfee3101edaa81f10071ea84194"
+                                      },
+                                      {
+                                          "path":  "Verification/Campaign/Chapter2Draft/AssetReview074_100/Introduction91.png",
+                                          "sha256":  "aeb0ec6764d9d66fffbc96d432ac2624f4a2c0ed843db8e4573efe9d1ecd24b8"
+                                      },
+                                      {
+                                          "path":  "Verification/Campaign/Chapter2Draft/AssetReview074_100/PreLevel91.png",
+                                          "sha256":  "5e7d8a2f91aa307b110db53150378f08e26ffc6af89adcb9e4d887b450538cd4"
+                                      }
+                                  ],
+    "shelfAndFlight":  {
+                           "swordShelf":  {
+                                              "image":  {
+                                                            "path":  "Verification/Campaign/Chapter2Draft/ReferenceReview073_100/SwordShelf91.png",
+                                                            "sha256":  "c8ac962e41267f4f9b856bee7e28c843001fb71628447f5d944d17877243d42e"
+                                                        },
+                                              "report":  {
+                                                             "path":  "Verification/Campaign/Chapter2Draft/ReferenceReview073_100/SwordShelf91.json",
+                                                             "sha256":  "351f965541f11cf628074bba9cdd32a4a4c01ef3f1233bf5047ebff73c60b8ac"
+                                                         }
+                                          },
+                           "swordFlight":  {
+                                               "image":  {
+                                                             "path":  "Verification/Campaign/Chapter2Draft/ReferenceReview073_100/SwordLaunch91.png",
+                                                             "sha256":  "1039af4a1b1768fc3778ffc514c436db18addefd9ab5bfd98059f65bf77ad7ed"
+                                                         },
+                                               "report":  {
+                                                              "path":  "Verification/Campaign/Chapter2Draft/ReferenceReview073_100/SwordLaunch91.json",
+                                                              "sha256":  "b65e2bf6aaf53dfe605f5f08b487e809bac0196fb5aae3f09d39b6f7e323b2d3"
+                                                          }
+                                           }
+                       }
+}

@@ -1,0 +1,45 @@
+# Golden Heart release verification, build 371
+
+Build 371 is the pre-fix playtest. Testing at 82 clears exposed an overfilled Wellworks counter and a disabled Play button in an active practice Rain Cup. Fault injection also exposed a second exception during recovery from a failed Home refresh after an ordinary win. Build 372 contains the corrections. [Chapter 2 event reproduction](Features/ChapterTwoEventIssues.json) · [Wellworks](Features/WellworksEligible.webp) · [Rain Cup](Features/RainCupPlayBlockedAt82.webp)
+
+## Android release package
+
+Golden Heart 0.9.182 contains both 50-level chapters in the order used by Home. The package uses the existing application ID and release certificate. All 100 serialized level definitions match the project files. The package audit also verified 453 imported gameplay art resources, 41 audio bindings, the RuStore Pay and Yandex Ads integrations, ZIP integrity, arm64 libraries and 16 KiB alignment. The build reported zero errors and zero warnings. [Signed APK](../../../Release/RuStore/Builds/GoldenHeart_0.9.182_371.apk) · [Build receipt](Build.json) · [Manifest, signature and native libraries](Package.json) · [Boards](PackagedLevels.json) · [Artwork](PackagedArtwork.json) · [Audio](PackagedAudio.json)
+
+All 1,868 staged source and asset hashes match build 370. Compared with the earlier 100-level build 362, all 100 boards, 453 packaged gameplay art resources and 41 audio bindings match. The existing player-chosen difficulty notes and reference comparisons apply to these board definitions. Owner artwork and layout approvals are recorded through level 72. [Source comparison](SourceComparison.json) · [Difficulty assessments](../PlayerReview001_100/Difficulty.md) · [Reference comparisons](../PlayerReview001_100/Reference.md) · [Owner review record](../Chapter2Draft/ReviewProgress.json)
+
+The campaign retains its documented adaptations of the Match Villains layouts. For example, Golden Heart level 49 opens with 34 crates after the reference's guided opening, and level 50 allows 24 moves compared with 22 in the reference. The later comparison identifies 39 ordinary tile colors obscured by powers in the reference footage. The corresponding openings use a deterministic fill. [Opening differences](../PlayerReview001_100/Reference.md) · [Levels 73–100 comparison](../Chapter2Draft/ReferenceReview073_100/README.md)
+
+## Native Unity playthrough
+
+One fresh profile cleared levels 1 through 100 in sequence in Unity 2022.3.62f3. The test entered through Home, used the live GameplayScreen, checked the board state after each move and verified all goals at settlement. Its final wallet held 8,250 coins and 100 stars after both chapter chests. The completion notice opened again after returning to Home. I reviewed the 100 opening captures, including obstacle placement, the goal displays and booster controls. [Native campaign journal](NativeCampaign.json) · [Openings 1–20](Openings-001-020.jpg) · [21–40](Openings-021-040.jpg) · [41–60](Openings-041-060.jpg) · [61–80](Openings-061-080.jpg) · [81–100](Openings-081-100.jpg)
+
+## Android installation and upgrade
+
+An isolated Android 14 emulator upgraded from build 362 with its 52 completed levels and exact saved-profile bytes intact. It then started the campaign from a fresh install state with 1,250 coins and five lives. [Install receipt](Install.json) · [Fresh player](Fresh.json)
+
+A separate Android 14 emulator reproduced the old completion notice in build 360 with a saved profile containing 50 first clears. Installing build 371 preserved the exact save. On first entering Home, the player received the previously unavailable Chapter 1 chest. Their wallet went from 3,750 to 4,750 coins and each booster increased by three. The original 50 attempts and 50 stars were preserved. The player then opened Chapter 2 and cleared level 51. [Old completion notice](Returning/Images/L051-OldFrontier.webp) · [Install verification](Returning/Installed.json) · [Upgrade and inventory](Returning/Upgrade.json) · [Level 51](Returning/Stages/L051.json)
+
+That returning player went on to clear levels 51–100. At level 100 a Yandex interstitial appeared after the story. Its skip control appeared beneath the first video and near the top of the second. After dismissal, the Home chest granted 1,000 coins and three of every booster. Five taps on Start during the opening created zero attempts. Journey then opened Chapter 3 and replayed Chapter 2’s finale with the same wallet and attempt history. [Interstitial skip control](Features/InterstitialSkip.png) · [Level 100](Returning/Stages/L100.json) · [Start timing](Returning/StartLock100.json) · [Journey replay](Returning/Journey.json)
+
+## Features played
+
+The signed app opened Journey, Leaderboard, Teams, Shop, Settings, Daily Gift, Wellworks, Prize Wheel and Rain Cup. Team Quest opened Teams for a player without a team. The settings check switched among Russian, English, Spanish, French and German. A cold launch retained English and the disabled music, sound and hints switches. Restoring Russian and the switches preserved the wallet and attempts. Inventory and Help opened from Settings. [Home screens](Features/Screens.jpg) · [Navigation checks](Features/Pages.json) · [Language and preference checks](Features/Settings.json)
+
+On a separate QA player, the first daily gift credited 50 coins. A free Prize Wheel spin awarded two Bombs. Both transactions persisted across a cold launch. The local backend suite reported 1,162 tests, one skipped and zero failures. [Daily gift and wheel receipts](Features/HomeRewards.json) · [Daily gift](Features/DailyGiftClaimed.webp) · [Wheel result](Features/FreeWheelResult.webp) · [Backend results](Backend.json)
+
+The Shop's 50-coin video offer handled two requests for which Yandex reported that no ads were available. It displayed the retry message, retained the 6,300-coin balance and issued no reward. A completed live rewarded video remains unverified on this build. The 199 ₽ Rainy Day Bundle showed 3,500 coins, two of each booster and the RuStore sign-in requirement on this emulator. Closing the offer preserved the wallet. [Video requests](Features/RewardedVideo.json) · [Shop retry message](Features/ShopVideoUnavailable.webp) · [Offer details](Features/ShopOfferSignIn.webp) · [Wallet check](Features/ShopOffer.json)
+
+All four free tools rejected the wrong target, accepted the indicated target or Shuffle confirmation, and preserved owned stock and moves. Ordinary selection, switching, cancellation, Settings while aiming, and four stock debits were exercised. The selected panel and playable tiles stayed bright. Opening and dismissing the empty Atlas offer preserved the wallet. [Free and stocked tool results](Boosters/Results.json) · [Hammer](Boosters/L012-Aim.webp) · [Ram](Boosters/L017-Aim.webp) · [Axe](Boosters/L022-Aim.webp) · [Atlas](Boosters/L029-Aim.webp)
+
+In a player-chosen level 3 attempt, matching four Leaves created a Bomb. Combining power-ups, using a Rainbow Orb with Leaves and then tapping the final homing power-up cleared the 40 crates in eight moves. The signed app awarded 50 coins and one star. [Move record](Manual/Level003.json) · [Opening](Manual/Frame-00.webp) · [Clear](Manual/Frame-08.webp)
+
+On level 81, the player selected all four starting boosters and played from the Knight introduction. The Rocket and Bomb started next to one another. Combining them removed 21 of 45 Knights. A match of four Water Drops created another Rocket, and a four-Sun match placed a Rocket beside the Rainbow Orb. Their combination cleared the last seven Knights with nine moves left. Selection in the preview preserved the inventory, starting play charged one of each starting booster, and the clear awarded 50 coins and one star. [Player-selected inputs and wallet](Manual/Level081/Level081.json) · [Starter selection](Manual/Level081/FourStartersSelected.webp) · [Knight lesson](Manual/Level081/KnightIntroduction.webp) · [Board](Manual/Level081/Frame-00.webp) · [Finishing combination](Manual/Level081/Frame-11.webp)
+
+On level 82, sending the game to the background after the first move opened the pause drawer on return. Swiping behind the drawer preserved the remaining 19 moves. Closing it restored the same board and attempt. The subsequent clear awarded 50 coins and one star. [Pause, resume and clear](Resume/Stages/L082.json)
+
+One QA emulator halted in its virtualization engine during the Settings check. It restarted with its two cleared levels and 1,350 coins intact, then cleared level 3. Settings verification finished on a separate emulator. [Emulator recovery](EmulatorRecovery.json)
+
+## RuStore preparation
+
+The release packet provides the Russian update text and the signed APK. The package preserves the Android permissions declared by build 360. The existing privacy, terms and support URLs each returned HTTP 200 with the expected published content. The release packet is prepared locally. Console submission and moderation are pending. [RuStore release packet](../../../Release/RuStore/GOLDEN_HEART_0_9_182_371.md) · [Public page verification](PublicPages.json)

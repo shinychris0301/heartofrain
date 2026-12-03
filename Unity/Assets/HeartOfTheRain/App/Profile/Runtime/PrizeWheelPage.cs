@@ -82,7 +82,7 @@ namespace HeartOfTheRain.App.Profile
             else if (route == "journey" || route == "leaderboard" || route == "teams" ||
                      route == "team" || route == "shop" || route == "coins" ||
                      route == "settings" || route == "profile" || route == "cup" ||
-                     route == "daily" || route == "wellworks" || route == "video")
+                     route == "daily" || route == "video")
                 Hide(false);
         }
 
@@ -330,7 +330,7 @@ namespace HeartOfTheRain.App.Profile
 
             safe = RectNode("Safe area", root);
             panel = RectNode("Prize Wheel panel", safe);
-            // Shared Daily Gift, Rain Cup and Wellworks modal skin.
+            // Shared Daily Gift and Rain Cup modal skin.
             var shell = ImageNode("DG_Chrome", panel, shared.chrome);
             shell.type = Image.Type.Sliced;
             shell.preserveAspect = false;

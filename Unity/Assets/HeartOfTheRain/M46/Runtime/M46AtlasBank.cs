@@ -11,7 +11,9 @@ namespace HeartOfTheRain.M46 {
     public sealed class M46AtlasBank : IDisposable {
         sealed class TextureEntry { public Texture2D texture; public float used; public long bytes; }
         sealed class SpriteEntry { public Sprite sprite; public int frame; public bool pinned; public TextureEntry owner; public SpriteEntry[] slots; public int slot; }
-        readonly M46Assets assets;Texture2D soilCrumb443;
+        readonly M46Assets assets;Texture2D soilCrumb443, cameraBindingLatch, cameraBindingTarget, cameraBindingHalo, cameraBindingFitting;
+        readonly Texture2D[] syrupDurability = new Texture2D[4];
+        Texture2D coilFill;
         readonly Dictionary<string,SpriteEntry> sprites=new Dictionary<string,SpriteEntry>();
         readonly Dictionary<string,TextureEntry> textures=new Dictionary<string,TextureEntry>();
         readonly Dictionary<Texture2D,TextureEntry> textureOwners=new Dictionary<Texture2D,TextureEntry>();
@@ -85,7 +87,68 @@ namespace HeartOfTheRain.M46 {
         public string LoadError { get; private set; }
         static string GuardianPath(int hp)=>"HOTR_Guardian442/Guardian_HP"+hp;
         internal static Sprite GuardianGoalSprite()=>Resources.Load<Sprite>(GuardianPath(3));
-        public M46AtlasBank(M46Assets a) {
+        static string CisternPath(int hp) => hp == 1 ? "HOTR_RainwaterCistern/Cistern_Charged" : "HOTR_RainwaterCistern/Cistern_Empty";
+        internal static Sprite CisternGoalSprite() => Resources.Load<Sprite>(CisternPath(2));
+        const string MillCartPath = "HOTR_ChapterTwoObstacles/MillCart";
+        const string IronSealPath = "HOTR_ChapterTwoObstacles/IronSeal";
+        const string ArmadilloPath = "HOTR_ChapterTwoObstacles/Armadillo";
+        internal const string TurtleIdlePath = "HOTR_Turtle51/Turtle_Idle";
+        internal const string TurtleRetractPath = "HOTR_Turtle51/Turtle_Retracting";
+        internal const string TurtleShellPath = "HOTR_Turtle51/Turtle_Shell";
+        const string KnightPath = "HOTR_ChapterTwoObstacles/Knight";
+        const string PumpkinIntactPath = "HOTR_ChapterTwoObstacles/Pumpkin_Intact";
+        const string PumpkinDamagedPath = "HOTR_ChapterTwoObstacles/Pumpkin_Damaged";
+        const string SwordRackClosedPath = "HOTR_ChapterTwoObstacles/SwordRack_Closed";
+        const string SwordRackOpenPath = "HOTR_ChapterTwoObstacles/SwordRack_Open";
+        const string SwordPath = "HOTR_ChapterTwoObstacles/Sword";
+        const string CameraPath = "HOTR_ChapterTwoObstacles/Camera";
+        const string SyrupBottlePath = "HOTR_ChapterTwoObstacles/SyrupBottle";
+        static string CameraStagePath(int hp) => hp >= 4 ? CameraPath : CameraPath + "_HP" + hp;
+        static string SyrupBottleStagePath(int hp) => hp >= 3 ? SyrupBottlePath : SyrupBottlePath + "_HP" + hp;
+        const string CrateHp4Path = "HOTR_ChapterTwoObstacles/Crate_HP4";
+        bool turtle51;
+        public void ConfigureChapterTwoReference(bool enabled)
+        {
+            bodies["millcart_1"].resource = enabled ? ArmadilloPath : MillCartPath;
+            bodies["ironseal_1"].resource = enabled ? KnightPath : IronSealPath;
+            bodies["ironseal_2"].resource = enabled ? KnightPath : IronSealPath;
+        }
+        public void ConfigureTurtle51(bool enabled)
+        {
+            turtle51=enabled;
+            if(enabled)bodies["millcart_1"].resource=TurtleIdlePath;
+        }
+        internal static Sprite ChapterTwoGoalSprite(string key)
+        {
+            switch (key)
+            {
+                case "millcart_1": return Resources.Load<Sprite>(MillCartPath);
+                case "ironseal_1": return Resources.Load<Sprite>(IronSealPath);
+                case "armadillo_1": return Resources.Load<Sprite>(ArmadilloPath);
+                case "turtle_1": return Resources.Load<Sprite>(TurtleIdlePath);
+                case "turtle_retract": return Resources.Load<Sprite>(TurtleRetractPath);
+                case "turtle_shell": return Resources.Load<Sprite>(TurtleShellPath);
+                case "knight_1": return Resources.Load<Sprite>(KnightPath);
+                case "pumpkin_1": return Resources.Load<Sprite>(PumpkinDamagedPath);
+                case "pumpkin_2": return Resources.Load<Sprite>(PumpkinIntactPath);
+                case "sword_1": return Resources.Load<Sprite>(SwordPath);
+                case "swordrack_closed": return Resources.Load<Sprite>(SwordRackClosedPath);
+                case "swordrack_open": return Resources.Load<Sprite>(SwordRackOpenPath);
+                case "camera_1": return Resources.Load<Sprite>(CameraStagePath(1));
+                case "camera_2": return Resources.Load<Sprite>(CameraStagePath(2));
+                case "camera_3": return Resources.Load<Sprite>(CameraStagePath(3));
+                case "camera_4": return Resources.Load<Sprite>(CameraStagePath(4));
+                case "syrupbottle_1": return Resources.Load<Sprite>(SyrupBottleStagePath(1));
+                case "syrupbottle_2": return Resources.Load<Sprite>(SyrupBottleStagePath(2));
+                case "syrupbottle_3": return Resources.Load<Sprite>(SyrupBottleStagePath(3));
+                default: return null;
+            }
+        }
+
+        public static bool ChapterThreeArt(string key) => key=="coil" || key=="volt" || key=="launcher" ||
+            key=="locker" || key=="lockergem" || key=="sculpture_1" || key=="sculpture_2" || key=="sculpture_3";
+        public static Sprite ChapterThreeSprite(string key) => Resources.Load<Sprite>("HOTR_ChapterThreeObstacles/"+key);
+        public M46AtlasBank(M46Assets a, bool referenceObstacles = false) {
             assets=a;
             powers=a.powerManifests.Select(m=>JsonUtility.FromJson<Manifest>(m.text)).ToArray();
             powerPreparationQueued=new bool[powers.Length];powerPreparationIndex=new int[powers.Length];
@@ -102,6 +165,27 @@ namespace HeartOfTheRain.M46 {
             for(int hp=1;hp<=3;hp++)bodies["guardian_"+hp]=new BodyAsset{key="guardian_"+hp,resource=GuardianPath(hp),canvasCells=1};
             bodies["guardianAbsorbR2"]=new BodyAsset{key="guardianAbsorbR2",resource="HOTR_Guardian442/Guardian_AbsorbBurst_R2",canvasCells=1};
             bodies["guardianShard442"]=new BodyAsset{key="guardianShard442",resource="HOTR_Guardian442/Guardian_Fragment",canvasCells=.42f};
+            bodies["cistern_1"] = new BodyAsset { key = "cistern_1", resource = CisternPath(1), canvasCells = 1, pivotX = .5f, pivotY = .5f };
+            bodies["cistern_2"] = new BodyAsset { key = "cistern_2", resource = CisternPath(2), canvasCells = 1, pivotX = .5f, pivotY = .5f };
+            bodies["millcart_1"] = new BodyAsset { key = "millcart_1", resource = referenceObstacles ? ArmadilloPath : MillCartPath, canvasCells = 1, pivotX = .5f, pivotY = .5f };
+            bodies["armadillo_1"] = new BodyAsset { key = "armadillo_1", resource = ArmadilloPath, canvasCells = 1, pivotX = .5f, pivotY = .5f };
+            bodies["turtle_1"] = new BodyAsset { key = "turtle_1", resource = TurtleIdlePath, canvasCells = 1, pivotX = .5f, pivotY = .5f };
+            bodies["turtle_retract"] = new BodyAsset { key = "turtle_retract", resource = TurtleRetractPath, canvasCells = 1, pivotX = .5f, pivotY = .5f };
+            bodies["turtle_shell"] = new BodyAsset { key = "turtle_shell", resource = TurtleShellPath, canvasCells = 1, pivotX = .5f, pivotY = .5f };
+            bodies["referenceVault416"] = new BodyAsset { key = "referenceVault416", resource = "HOTR_Safe416/Safe", canvasCells = 5, pivotX = .5f, pivotY = .5f };
+            bodies["ironseal_1"] = new BodyAsset { key = "ironseal_1", resource = referenceObstacles ? KnightPath : IronSealPath, canvasCells = 1, pivotX = .5f, pivotY = .5f };
+            bodies["ironseal_2"] = new BodyAsset { key = "ironseal_2", resource = referenceObstacles ? KnightPath : IronSealPath, canvasCells = 1, pivotX = .5f, pivotY = .5f };
+            bodies["knight_1"] = new BodyAsset { key = "knight_1", resource = KnightPath, canvasCells = 1, pivotX = .5f, pivotY = .5f };
+            bodies["pumpkin_1"] = new BodyAsset { key = "pumpkin_1", resource = PumpkinDamagedPath, canvasCells = 1, pivotX = .5f, pivotY = .5f };
+            bodies["pumpkin_2"] = new BodyAsset { key = "pumpkin_2", resource = PumpkinIntactPath, canvasCells = 1, pivotX = .5f, pivotY = .5f };
+            bodies["crate_4"] = new BodyAsset { key = "crate_4", resource = CrateHp4Path, canvasCells = 1.16f, pivotX = .5f, pivotY = .5f };
+            bodies["swordrack_closed"] = new BodyAsset { key = "swordrack_closed", resource = SwordRackClosedPath, canvasCells = 2, pivotX = .5f, pivotY = .5f };
+            bodies["swordrack_open"] = new BodyAsset { key = "swordrack_open", resource = SwordRackOpenPath, canvasCells = 2, pivotX = .5f, pivotY = .5f };
+            bodies["sword_1"] = new BodyAsset { key = "sword_1", resource = SwordPath, canvasCells = .74f, pivotX = .5f, pivotY = .5f };
+            for(int hp=1;hp<=4;hp++)bodies["camera_"+hp]=new BodyAsset{key="camera_"+hp,resource=CameraStagePath(hp),canvasCells=2,pivotX=.5f,pivotY=.5f};
+            for(int hp=1;hp<=3;hp++)bodies["syrupbottle_"+hp]=new BodyAsset{key="syrupbottle_"+hp,resource=SyrupBottleStagePath(hp),canvasCells=2,pivotX=.5f,pivotY=.5f};
+            foreach(var key in new[]{"coil","volt","launcher","locker","lockergem","sculpture_1","sculpture_2","sculpture_3"})
+                bodies[key]=new BodyAsset {key=key, resource="HOTR_ChapterThreeObstacles/"+key, canvasCells=key=="launcher"?2:1,pivotX=.5f,pivotY=.5f};
             clips=a.obstacleClips.ToDictionary(c=>c.key);
             clipData=a.obstacleClips.ToDictionary(c=>c.key,c=>JsonUtility.FromJson<ClipData>(c.metadata.text));
             foreach(var c in clipData){obstacleKeys[c.Key]=Enumerable.Range(0,c.Value.frames.Length).Select(n=>"o/"+c.Key+"/"+n).ToArray();obstacleFrames[c.Key]=new SpriteEntry[c.Value.frames.Length];}
@@ -272,6 +356,8 @@ namespace HeartOfTheRain.M46 {
                 for(int i=1;i<=Math.Max(1,hp);i++){var key=BoardPresentation.BodyKey(new Piece{family=family,hp=i});if(bodies.ContainsKey(key)&&!keys.Contains(key))keys.Add(key);}
             }
             if(families.Contains("crate")&&bodies.ContainsKey("crateBurst325"))keys.Add("crateBurst325");
+            if(families.Contains("coil")&&!keys.Contains("volt"))keys.Add("volt");
+            if(turtle51&&families.Contains("millcart"))keys.AddRange(new[]{"turtle_1","turtle_retract","turtle_shell"});
             if(snapshot.pieces.Any(p=>p.family=="cabinet"&&p.color>0))keys.AddRange(new[]{"cabinetClosed431","cabinetFrame431","cabinetLight431"});
             if(families.Contains("ghostbox"))foreach(var key in new[]{"ghostbox_open","ghostBoxBurst325","ghostSpirit325"})if(bodies.ContainsKey(key))keys.Add(key);
             if(families.Contains("violet")){if(bodies.ContainsKey("violetPetals324"))keys.Add("violetPetals324");keys.Add("grassLeaf413");}
@@ -318,6 +404,9 @@ namespace HeartOfTheRain.M46 {
                 Get(new DrawSprite{bank="body",key=key});
                 if(++work>=Math.Max(1,batch)){work=0;yield return null;}
             }
+            if (families.Contains("coil"))
+                for (int i = 0; i < RainCoilArtwork.StageCount; i++)
+                    Get(new DrawSprite { bank = "primitive", key = RainCoilArtwork.FillKey, atlas = i });
             // The pinned authored set is never evicted; keep the bounded
             // working set for powers and tiles the same size on top of it.
             SpriteLimit=Math.Max(SpriteLimit,WorkingSetSpriteLimit+pinnedSprites);
@@ -410,9 +499,87 @@ namespace HeartOfTheRain.M46 {
         public Sprite BoardSurface(int i,string resource,int width,int height){var t=Texture(null,resource);if(t.width!=width||t.height!=height)throw new InvalidOperationException("Saved board surface dimensions differ");return Whole("surface/"+i+"/"+resource,t,t.width/64f,true);}
         public Sprite BoardMask(int i,string resource,int width,int height){var t=Texture(null,resource);if(t.width!=width||t.height!=height)throw new InvalidOperationException("Saved board mask dimensions differ");return Whole("mask/"+i+"/"+resource,t,t.width/64f,true);}
         Texture2D SoilCrumbTexture443(){if(soilCrumb443)return soilCrumb443;const int size=24;var tex=new Texture2D(size,size,TextureFormat.RGBA32,false){name="Soil pebble shape",filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};var pixels=new Color[size*size];for(int y=0;y<size;y++)for(int x=0;x<size;x++){float dx=(x+.5f)*2/size-1,dy=(y+.5f)*2/size-1;float edge=Mathf.Min(.86f-Mathf.Abs(dx),.77f-Mathf.Abs(dy),1.13f-Mathf.Abs(dx*.72f+dy*.70f),1.05f-Mathf.Abs(dx*.85f-dy*.48f));float shade=.75f+.20f*(dy+.8f)/1.6f;pixels[y*size+x]=new Color(shade,shade,shade,Mathf.Clamp01(edge*12));}tex.SetPixels(pixels);tex.Apply(false,true);return soilCrumb443=tex;}
+        // Sprite rects are in bottom-left texture space. The meshes reuse the
+        // imported textures and the same eviction lifecycle as other board art.
+        static readonly Dictionary<string,(string source,Rect rect)> chapterCuts = new Dictionary<string,(string,Rect)> {
+            {"sandstoneEdge",("sculpture_3",new Rect(.20f,.53f,.28f,.28f))},
+            {"sandstoneFace",("sculpture_2",new Rect(.44f,.30f,.26f,.25f))},
+            {"sandstoneGrain",("sculpture_3",new Rect(.54f,.67f,.22f,.23f))},
+            {"podBrass",("launcher",new Rect(.15f,.72f,.25f,.18f))},
+            {"podEnamel",("launcher",new Rect(.36f,.10f,.29f,.23f))},
+            {"podLip",("launcher",new Rect(.59f,.47f,.26f,.18f))},
+            {"knightCrown",("knight_1",new Rect(.26f,.58f,.16f,.10f))},
+            {"knightTrim",("knight_1",new Rect(.31f,.55f,.15f,.065f))},
+            {"knightPlate",("knight_1",new Rect(.44f,.14f,.15f,.15f))},
+            {"voltFacet",("volt",new Rect(.43f,.51f,.18f,.24f))},
+            {"voltEdge",("volt",new Rect(.47f,.34f,.17f,.19f))},
+            {"jewelFacet",("lockergem",new Rect(.22f,.47f,.24f,.28f))},
+            {"jewelEdge",("lockergem",new Rect(.50f,.36f,.25f,.23f))},
+            {"podCollar",("launcher",new Rect(.115f,.67f,.335f,.30f))},
+            {"lockerDoor",("locker",new Rect(.20f,.14f,.60f,.70f))}
+        };
+        static readonly ushort[] cutTriangles = {0,1,2,0,2,3,0,3,4};
+        Sprite ChapterCut(string key)
+        {
+            if(Cached(key,out Sprite cached))return cached;
+            var cut=chapterCuts[key];
+            var texture=Texture(null,bodies[cut.source].resource);
+            var r=Rect.MinMaxRect(Mathf.Round(cut.rect.xMin*texture.width),Mathf.Round(cut.rect.yMin*texture.height),
+                Mathf.Round(cut.rect.xMax*texture.width),Mathf.Round(cut.rect.yMax*texture.height));
+            var sprite=Frame(key,texture,r,r.width);
+            if(key=="podCollar")
+            {
+                var lip=new Vector2[10];
+                for(int i=0;i<lip.Length;i++)
+                {
+                    float a=-2*Mathf.PI*i/lip.Length;
+                    lip[i]=new Vector2(r.width*(.5f+.48f*Mathf.Cos(a)),r.height*(.5f+.46f*Mathf.Sin(a)));
+                }
+                sprite.OverrideGeometry(lip,new ushort[]{0,1,2,0,2,3,0,3,4,0,4,5,0,5,6,0,6,7,0,7,8,0,8,9});
+            }
+            else if(key!="lockerDoor")
+            {
+                float w=r.width,h=r.height;
+                sprite.OverrideGeometry(new[]{new Vector2(.02f*w,.60f*h),new Vector2(.37f*w,.98f*h),
+                    new Vector2(.98f*w,.76f*h),new Vector2(.77f*w,.15f*h),new Vector2(.24f*w,.02f*h)},cutTriangles);
+            }
+            return sprite;
+        }
         public Sprite Get(DrawSprite d) {
+            if(d.bank=="chapterCut")return ChapterCut(d.key);
             Sprite cached;if(d.bank=="primitive"&&d.key=="soilCrumb443"){if(Cached(d.key,out cached))return cached;var tex=SoilCrumbTexture443();return Frame(d.key,tex,new Rect(0,0,tex.width,tex.height),tex.width);}
-            if(d.bank=="primitive"&&(d.key=="laserBeam401"||d.key=="guardianThread442")){if(Cached(d.key,out cached))return cached;var white=Texture2D.whiteTexture;return Frame(d.key,white,new Rect(0,0,white.width,white.height),white.width);}
+            if (d.bank == "primitive" && d.key == RainCoilArtwork.FillKey)
+            {
+                string key = d.key + "/" + d.atlas;
+                if (Cached(key, out cached)) return cached;
+                if (!coilFill) coilFill = RainCoilArtwork.Create();
+                int size = RainCoilArtwork.Size;
+                return Frame(key, coilFill, new Rect(0, d.atlas * size, size, size), size);
+            }
+            if (d.bank == "primitive" && (d.key == BoardPresentation.CameraBindingLatchKey || d.key == BoardPresentation.CameraBindingTargetKey))
+            {
+                if (Cached(d.key, out cached)) return cached;
+                bool targeted = d.key == BoardPresentation.CameraBindingTargetKey;
+                if (targeted && !cameraBindingTarget) cameraBindingTarget = CameraBindingArtwork.CreateMarker(true);
+                if (!targeted && !cameraBindingLatch) cameraBindingLatch = CameraBindingArtwork.CreateMarker(false);
+                return Whole(d.key, targeted ? cameraBindingTarget : cameraBindingLatch, 1f);
+            }
+            if (d.bank == "primitive" && (d.key == BoardPresentation.CameraBindingHaloKey || d.key == BoardPresentation.CameraBindingFittingKey))
+            {
+                if (Cached(d.key, out cached)) return cached;
+                bool halo = d.key == BoardPresentation.CameraBindingHaloKey;
+                if (halo && !cameraBindingHalo) cameraBindingHalo = CameraBindingArtwork.CreateHalo();
+                if (!halo && !cameraBindingFitting) cameraBindingFitting = CameraBindingArtwork.CreateFitting();
+                return Whole(d.key, halo ? cameraBindingHalo : cameraBindingFitting, 1f);
+            }
+            if (d.bank == "primitive" && d.key == BoardPresentation.SyrupDurabilityKey)
+            {
+                string key = d.key + "/" + d.atlas;
+                if (Cached(key, out cached)) return cached;
+                if (!syrupDurability[d.atlas]) syrupDurability[d.atlas] = SyrupDurabilityArtwork.Create(d.atlas);
+                return Whole(key, syrupDurability[d.atlas], .68f);
+            }
+            if(d.bank=="primitive"&&(d.key=="laserBeam401"||d.key=="guardianThread442"||d.key==BoardPresentation.CameraBindingBeamKey||d.key==BoardPresentation.SyrupStreamKey)){if(Cached(d.key,out cached))return cached;var white=Texture2D.whiteTexture;return Frame(d.key,white,new Rect(0,0,white.width,white.height),white.width);}
             if(d.bank=="body"){if(Cached(d.key,out cached))return cached;return WholeBody(d.key,bodies[d.key]);}
             GameplayVisualR1.Spec replacement;
             if(GameplayVisualR1.TryResolve(d,out replacement)){
@@ -460,6 +627,20 @@ namespace HeartOfTheRain.M46 {
         }
         static void ReleaseSprite431(Sprite sprite){if(Application.isPlaying)UnityEngine.Object.Destroy(sprite);else UnityEngine.Object.DestroyImmediate(sprite);}
         void RemoveSprite(string key){var entry=sprites[key];if(entry.slots!=null)entry.slots[entry.slot]=null;ReleaseSprite431(entry.sprite);sprites.Remove(key);SpriteEvictions++;}
-        public void Dispose(){if(soilCrumb443){if(Application.isPlaying)UnityEngine.Object.Destroy(soilCrumb443);else UnityEngine.Object.DestroyImmediate(soilCrumb443);soilCrumb443=null;}disposed=true;powerPreparationQueue.Clear();Array.Clear(powerPreparationQueued,0,powerPreparationQueued.Length);Array.Clear(powerPreparationIndex,0,powerPreparationIndex.Length);powerGeometryOwner=null;powerPreparationRunning=false;foreach(var e in sprites.Values){if(e.slots!=null)e.slots[e.slot]=null;ReleaseSprite431(e.sprite);}sprites.Clear();pinnedTextures.Clear();pinnedSprites=0;foreach(var e in textures.Values)if(!externalTextures.Contains(e.texture))Resources.UnloadAsset(e.texture);textures.Clear();textureOwners.Clear();externalTextures.Clear();textureBytes=0;}
+        public void Dispose(){
+            DestroyRuntimeTexture(ref cameraBindingLatch);
+            DestroyRuntimeTexture(ref cameraBindingTarget);
+            DestroyRuntimeTexture(ref cameraBindingHalo);
+            DestroyRuntimeTexture(ref cameraBindingFitting);
+            DestroyRuntimeTexture(ref coilFill);
+            for (int hp = 0; hp < syrupDurability.Length; hp++) DestroyRuntimeTexture(ref syrupDurability[hp]);
+            if(soilCrumb443){if(Application.isPlaying)UnityEngine.Object.Destroy(soilCrumb443);else UnityEngine.Object.DestroyImmediate(soilCrumb443);soilCrumb443=null;}disposed=true;powerPreparationQueue.Clear();Array.Clear(powerPreparationQueued,0,powerPreparationQueued.Length);Array.Clear(powerPreparationIndex,0,powerPreparationIndex.Length);powerGeometryOwner=null;powerPreparationRunning=false;foreach(var e in sprites.Values){if(e.slots!=null)e.slots[e.slot]=null;ReleaseSprite431(e.sprite);}sprites.Clear();pinnedTextures.Clear();pinnedSprites=0;foreach(var e in textures.Values)if(!externalTextures.Contains(e.texture))Resources.UnloadAsset(e.texture);textures.Clear();textureOwners.Clear();externalTextures.Clear();textureBytes=0;}
+        static void DestroyRuntimeTexture(ref Texture2D texture)
+        {
+            if (!texture) return;
+            if (Application.isPlaying) UnityEngine.Object.Destroy(texture);
+            else UnityEngine.Object.DestroyImmediate(texture);
+            texture = null;
+        }
     }
 }

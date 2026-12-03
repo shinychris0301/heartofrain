@@ -1,0 +1,123 @@
+{
+  "level": 91,
+  "columns": 8,
+  "rows": 9,
+  "gridTopDown": [
+    "gbryybgb",
+    "rrbbgbbg",
+    "rSSybSSb",
+    "ySSgrSSy",
+    "ryybgrry",
+    "rSSbgSSg",
+    "bSSyrSSy",
+    "rbbgbrrb",
+    "yyggygrg"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 20,
+  "goals": {
+    "swords": 40
+  },
+  "actors": [
+    {
+      "type": "SwordRack",
+      "anchor": [
+        1,
+        2
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        5,
+        2
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        1,
+        5
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        5,
+        5
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    }
+  ],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_1f008e3b-6ecb-4b89-aadb-d643d9bf294e/Screens/20261121T031324_277309400_L091_DismissSwordRackTutorial_after.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_91_93_FIELD_NOTES.md",
+      "sha256": "fbf6de381cecf5159d632478ca87a2b092f94913616862390e1234ee8ad723f2"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      243.7,
+      540.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "Tutorial specifically says adjacent matches break Sword Rack. Per-distinct-contact opening/depletion stages are not isolated by the opening alone."
+  ],
+  "floor": null,
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred"
+}

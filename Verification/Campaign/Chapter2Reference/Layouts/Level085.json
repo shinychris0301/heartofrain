@@ -1,0 +1,114 @@
+{
+  "level": 85,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "##EEEyr##",
+    "#KEEEryK#",
+    "KKEEEyrKK",
+    "KKEEE?yKK",
+    "KKEEEyrKK",
+    "KKEEEryKK",
+    "KKEEEEEKK",
+    "JJEEEEEJJ",
+    "JJEEEEEJJ",
+    "#KKKKKKK#",
+    "KKKKKKKKK"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 21,
+  "goals": {
+    "knights": 38,
+    "cameras": 2,
+    "eggs": 33,
+    "purpleFloor": 83
+  },
+  "actors": [
+    {
+      "type": "Camera",
+      "anchor": [
+        0,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ]
+    },
+    {
+      "type": "Camera",
+      "anchor": [
+        7,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_8072e26a-2a2e-473e-82f4-95f824e43c38/Screens/20261120T023122_348165000_L085_OpeningSettled.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_85_FIELD_NOTES.md",
+      "sha256": "4299de2b2998ce73047c4ea2d7d2f837a8238666e19f2be419e6e18bc9deee4c"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      214.0,
+      480.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "Attempt-one timed starter TNT replaces one regular position. Attempt two provides a clean regular opening.",
+    "Two Hammer contacts altered the left outer ring without completing it; exact durability remains unknown."
+  ],
+  "floor": {
+    "type": "purpleCoverage",
+    "initial": [
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "000000000",
+      "110000011",
+      "110000011",
+      "000000000",
+      "000000000"
+    ]
+  },
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred"
+}

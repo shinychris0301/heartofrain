@@ -11,7 +11,7 @@ namespace HeartOfTheRain.App.Profile {
         // coins, stars, lives, first clears, starting[4], tools[4]. Signed deltas.
         public long[] delta=new long[12];
         public void Validate(){
-            if(schema!=1||!ProfileEventFeed.Digest(stream)||!ProfileEventFeed.Digest(receipt)||!ProfileEventFeed.Digest(aggregate)||id!=ProfileEventFeed.EventId(stream,kind,receipt)||delta==null||delta.Length!=12||level<0||level>50||rank<0||rank>5||points<0||points>1)throw new InvalidOperationException("Invalid audit event");
+            if(schema!=1||!ProfileEventFeed.Digest(stream)||!ProfileEventFeed.Digest(receipt)||!ProfileEventFeed.Digest(aggregate)||id!=ProfileEventFeed.EventId(stream,kind,receipt)||delta==null||delta.Length!=12||level<0||level>CampaignProgression.MaxSupportedLevel||rank<0||rank>5||points<0||points>1)throw new InvalidOperationException("Invalid audit event");
             var allowed=new HashSet<string>{"attempt_reserved","attempt_started","attempt_cancelled","attempt_won","attempt_lost","attempt_interrupted","tool_spent","level_completed","reward_granted","cup_joined","cup_point","cup_finished","cup_claimed","lives_regenerated","lives_refilled","attempt_released","prize_wheel_spun"};
             if(!allowed.Contains(kind)||!new[]{"campaign","daily_gift","wellworks","rain_cup","other"}.Contains(category))throw new InvalidOperationException("Unknown audit schema value");
             bool wheelSpin=kind=="prize_wheel_spun";
@@ -107,7 +107,7 @@ namespace HeartOfTheRain.App.Profile {
             // This residual is explicitly an opening balance, never invented income.
             var current=new long[]{p.coins,p.stars,p.lives,p.completed,p.starting[0],p.starting[1],p.starting[2],p.starting[3],p.tools[0],p.tools[1],p.tools[2],p.tools[3]};
             var opening=(long[])current.Clone();foreach(var e in events)for(int i=0;i<12;i++)opening[i]=checked(opening[i]-e.delta[i]);
-            if(opening.Any(n=>n<0||n>int.MaxValue)||opening[2]>p.maxLives||opening[3]>50)throw new InvalidOperationException("Audit balances do not reconcile with receipts");
+            if(opening.Any(n=>n<0||n>int.MaxValue)||opening[2]>p.maxLives||opening[3]>CampaignProgression.MaxSupportedLevel)throw new InvalidOperationException("Audit balances do not reconcile with receipts");
             return new ProfileEventSnapshot{stream=stream,sourceRevision=p.revision,current=current,opening=opening,events=events};
         }
     }

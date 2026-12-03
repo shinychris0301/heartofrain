@@ -1,6 +1,7 @@
 using System;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.Localization;
+using HeartOfTheRain.M47;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -51,19 +52,21 @@ namespace HeartOfTheRain.App.Settings
             shade.color = new Color(0f, 0f, 0f, .62f);
             shade.raycastTarget = true;
 
-            var disc = assets.Find("ToggleOn");
+            var disc = assets.Find("QuickControlOn");
             music = Control(root, "music", "toggle:music", disc);
             sound = Control(root, "sound", "toggle:sound", disc);
-            exit = Control(root, "exit", "exit", disc, assets.exitButtonMaterial);
+            exit = Control(root, "exit", "exit", assets.Find("QuickControlExit"));
             exit.GetComponent<HomeControlLabel>().label = GameLocale.T("Exit");
-            SpriteIcon(music.transform, "Music icon", assets.Find("MusicGlyph"), .55f);
-            SpriteIcon(sound.transform, "Sound icon", assets.Find("SoundGlyph"), .55f);
+            var ivory = new Color32(255, 249, 230, 255);
+            SpriteIcon(music.transform, "Music icon", assets.Find("MusicGlyph"), GameplayHUD.SettingsIconRatio).color = ivory;
+            SpriteIcon(sound.transform, "Sound icon", assets.Find("SoundGlyph"), GameplayHUD.SettingsIconRatio).color = ivory;
             var slash = assets.Find("OffSlash");
             musicSlash = SpriteIcon(music.transform, "Music off", slash, .60f).gameObject;
             soundSlash = SpriteIcon(sound.transform, "Sound off", slash, .60f).gameObject;
             var exitIcon = Node("Exit icon", exit.transform).gameObject.AddComponent<GameplayExitGlyph>();
+            exitIcon.color = ivory;
             exitIcon.raycastTarget = false;
-            CenterIcon(exitIcon.rectTransform, .56f);
+            CenterIcon(exitIcon.rectTransform, GameplayHUD.SettingsIconRatio);
 
             // Put a matching gear above the shade so this same location can close the flyout.
             var originalFace = gear.image;
@@ -71,7 +74,7 @@ namespace HeartOfTheRain.App.Settings
             resume.image.color = originalFace.color;
             resume.GetComponent<HomeControlLabel>().label = GameLocale.T("Settings") + " (" + GameLocale.T("Close") + ")";
             var originalIcon = gear.transform.Find("Icon_Settings").GetComponent<Image>();
-            SpriteIcon(resume.transform, "Settings icon", originalIcon.sprite, .51f).color = originalIcon.color;
+            SpriteIcon(resume.transform, "Settings icon", originalIcon.sprite, GameplayHUD.SettingsIconRatio).color = originalIcon.color;
         }
 
         Button Control(Transform parent, string name, string action, Sprite sprite, Material material = null)
@@ -83,6 +86,7 @@ namespace HeartOfTheRain.App.Settings
             image.preserveAspect = true;
             var button = node.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
+            button.colors = gear.colors;
             button.onClick.AddListener(() => Requested?.Invoke(action));
             var label = node.gameObject.AddComponent<HomeControlLabel>();
             label.action = action;
@@ -91,7 +95,7 @@ namespace HeartOfTheRain.App.Settings
 
         void RefreshToggle(Button button, GameObject slash, string label, bool enabled)
         {
-            button.image.sprite = assets.Find(enabled ? "ToggleOn" : "ToggleOff");
+            button.image.sprite = assets.Find(enabled ? "QuickControlOn" : "QuickControlMuted");
             slash.SetActive(!enabled);
             button.GetComponent<HomeControlLabel>().label =
                 GameLocale.T(label) + " (" + GameLocale.T(enabled ? "On" : "Off") + ")";

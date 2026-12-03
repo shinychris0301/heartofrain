@@ -45,7 +45,7 @@ namespace HeartOfTheRain.Verification
             string error=null;
             try
             {
-                Check(PlayerSettings.productName=="Golden Heart: Legend of Murom","Player display name",ref checks);
+                Check(PlayerSettings.productName=="Золотое сердце: Легенда Мурома","Player display name",ref checks);
                 var loading=AssetDatabase.LoadAssetAtPath<Texture2D>(LaunchSetup.LoadingPath);
                 Check(loading&&loading.width==941&&loading.height==1672,"Approved loading artwork and dimensions",ref checks);
                 var loadingImporter=AssetImporter.GetAtPath(LaunchSetup.LoadingPath) as TextureImporter;
@@ -75,6 +75,14 @@ namespace HeartOfTheRain.Verification
                 var chapterTwo=journey.Find("Chapter02_GoldenHeart");
                 Check(chapterTwo&&home.chapterTwoBackground==chapterTwo&&chapterTwo.texture.width==720&&chapterTwo.texture.height==1280,
                     "Chapter 2 Home/Journey art",ref checks);
+                var canal=Resources.Load<Sprite>("GoldenHeart/ChapterIllustrations/Chapter003");
+                Check(canal&&home.chapterThreeBackground==canal&&canal.texture.width==941&&canal.texture.height==1672,
+                    "Chapter 3 Home and Journey use the full-size canal painting",ref checks);
+                var canalImporter=(TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(canal));
+                var canalAndroid=canalImporter.GetPlatformTextureSettings("Android");
+                Check(canalAndroid.overridden&&canalAndroid.maxTextureSize>=canal.texture.height&&
+                    canalAndroid.format==TextureImporterFormat.RGB24&&!canalImporter.mipmapEnabled,
+                    "Android preserves the canal painting at full size without block compression",ref checks);
                 var settings=AssetDatabase.LoadAssetAtPath<GameplaySettingsAssets>(
                     "Assets/HeartOfTheRain/App/Settings/GameplaySettingsAssets.asset");
                 var victory=Resources.Load<M68CelebrationAssets>("M68_RuntimeAssets");
@@ -112,8 +120,10 @@ namespace HeartOfTheRain.Verification
                         Check(!opening.Contains("Ivan")&&!opening.Contains("Moscow")&&!ending.Contains("Ivan")&&!ending.Contains("Moscow"),"Legacy story leaked in chapter "+chapter+" locale "+locale,ref checks);
                         if(locale==4)Check(title==source.russianTitle&&opening==source.russianOpening&&ending==source.russianEnding,
                             "Russian text follows the approved manuscript for Chapter "+chapter,ref checks);
-                        else if(locale==0||chapter>2)Check(title==source.title&&opening==source.opening&&ending==source.ending,
+                        else if(locale==0||chapter>3)Check(title==source.title&&opening==source.opening&&ending==source.ending,
                             "English source is selected for Chapter "+chapter+" locale "+locale,ref checks);
+                        else if(chapter==3)Check(title!=source.title&&opening!=source.opening&&ending!=source.ending,
+                            "Chapter 3 has a localized title and both story beats in locale "+locale,ref checks);
                     }
                 }
                 var scene=EditorSceneManager.OpenScene(LaunchPage.ScenePath);

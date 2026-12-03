@@ -1,0 +1,346 @@
+{
+  "status": "PASS",
+  "signedReceipt": {
+    "apkSHA256": "5336c7c2aaa58196f20aa4eee00cabae9123aaf0f140332306f442f46bca3932",
+    "matchesBuild401Certificate": true,
+    "zipAlignment16KB": true,
+    "package": "com.heartoftherain.game",
+    "version": "0.9.213",
+    "versionCode": 402,
+    "sha256": "5336c7c2aaa58196f20aa4eee00cabae9123aaf0f140332306f442f46bca3932",
+    "bytes": 277083882,
+    "certificate": "7257537a5b329cc5b018d93299d748404432c1b49f1b2388444ab843a4ba170d",
+    "arm64": true,
+    "aligned16KB": true,
+    "debuggable": false,
+    "unity": "6000.3.27f1",
+    "errors": 0,
+    "warnings": 0
+  },
+  "staging": {
+    "run": "Build-c82x0a_n",
+    "baseline": "Build-b6y994rz",
+    "assetCount": 1995,
+    "manifestSHA256": "2c97cb281ac85f6af07c6e28a7458d63dc1d5361a174b3577d3332dde8224a33",
+    "currentRequiredSource": [
+      "App/Celebrations/Fonts/Lobster-Regular.ttf",
+      "App/Celebrations/Fonts/Lobster_Victory_Title_Bitmap.asset",
+      "App/Celebrations/Resources/M68_RuntimeAssets.asset",
+      "App/Celebrations/Runtime/CelebrationText.cs",
+      "App/Celebrations/Runtime/DariyaFeatheredPoseImage.cs",
+      "App/Celebrations/Runtime/M68CelebrationAssets.cs",
+      "App/Celebrations/Runtime/VictoryCelebrationPlayer.cs",
+      "App/Profile/Runtime/VersionedLevel117.cs",
+      "Boosters/Runtime/BoosterTimelinePure.cs",
+      "Branding/Fonts/OptionF/OptionFBitmapOutline.shader",
+      "M46/Runtime/BoardModel.cs",
+      "M46/Runtime/BoardPlayback.cs",
+      "M46/Runtime/BoardPresentation.cs",
+      "M47/Data/Levels/C03_L146.json",
+      "M48/Runtime/EffectResourcesPure.cs",
+      "M68Celebration/Resources/M68Dariya/VictoryPortraits/Dariya_Victory_01.png",
+      "M68Celebration/Resources/M68Dariya/VictoryPortraits/Dariya_Victory_02.png",
+      "M68Celebration/Resources/M68Dariya/VictoryPortraits/Dariya_Victory_03.png",
+      "M68Celebration/Resources/M68Dariya/VictoryPortraits/Dariya_Victory_04.png",
+      "M68Celebration/Resources/M68Dariya/VictoryPortraits/Dariya_Victory_05.png",
+      "M68Celebration/Resources/M68Dariya/VictoryPortraits/Dariya_Victory_06.png",
+      "Resources/HOTR_LegacyLevels401/C03_L146.json",
+      "StreamingAssets/ThirdPartyNotices/Lobster-OFL.txt"
+    ],
+    "assetChanges": [
+      {
+        "file": "HeartOfTheRain/App/Celebrations/Fonts/Lobster-Regular.ttf",
+        "build401SHA256": null,
+        "build402SHA256": "d6568e697fd50cedc0be04d8aae4127fe95add607e7bff954ca88604be80c205"
+      },
+      {
+        "file": "HeartOfTheRain/App/Celebrations/Fonts/Lobster_Victory_Title_Bitmap.asset",
+        "build401SHA256": null,
+        "build402SHA256": "0ad5bf7d22b47123f77c956eac717775f4053359b9f463af129220cab38d5922"
+      },
+      {
+        "file": "HeartOfTheRain/App/Celebrations/Resources/M68_RuntimeAssets.asset",
+        "build401SHA256": "94e4eb6f87638d2070a748158a9f08cd24c94f060167b08ab2e7550708c20876",
+        "build402SHA256": "d2e65b61f0c4116acb5fedf00062eb64ee32ca6acbcae8aaad69ad8dfd5a266d"
+      },
+      {
+        "file": "HeartOfTheRain/App/Celebrations/Runtime/CelebrationText.cs",
+        "build401SHA256": "880d3c11927166314329d73779b6099fa7ca21f4a5c9afc76ae7d50dde56bda7",
+        "build402SHA256": "a5f57c3a90e58e182bb954ec69d150e99a58588121b58584e0b628cb1f63be58"
+      },
+      {
+        "file": "HeartOfTheRain/App/Celebrations/Runtime/DariyaFeatheredPoseImage.cs",
+        "build401SHA256": null,
+        "build402SHA256": "2459006ac999ed9a5d16093064bdda41ef58368603eda242efb2524a46ef6b74"
+      },
+      {
+        "file": "HeartOfTheRain/App/Celebrations/Runtime/M68CelebrationAssets.cs",
+        "build401SHA256": "5bcdacf2b507e9504e7e40a49efe419bb37b47435c21f81407c5b70ef7059d14",
+        "build402SHA256": "a3236a3adfb4d54dc5fde10a14f8d5d57b4d5dca77a6ae556788dc2c68f7c4e7"
+      },
+      {
+        "file": "HeartOfTheRain/App/Celebrations/Runtime/VictoryCelebrationPlayer.cs",
+        "build401SHA256": "d3f6880022b826e147a02a522cd0565cfa36e767218a35fc681a26d94dde78cc",
+        "build402SHA256": "849ab191ff9c92179e2172640de0b95d13ed35cdd88c4286447f17a029b1fa97"
+      },
+      {
+        "file": "HeartOfTheRain/App/Profile/Runtime/VersionedLevel117.cs",
+        "build401SHA256": "d771f1522b9c8f4004518c5780f5f26aaffb38162bacf9a5849855be8ecf16db",
+        "build402SHA256": "92d80496ad58b7785174944b8c5a057f380ef978590a7379c9b1be707048bdd1"
+      },
+      {
+        "file": "HeartOfTheRain/Boosters/Data/Booster_Timelines.json",
+        "build401SHA256": "9218f5a49e7cacf04d50ef3e8d5438daa26e37633ecac8ac08d5cba040979ad5",
+        "build402SHA256": "8b93e33fbe7e1c1647dfe10cd4c91851b616445958cedc3edfbf1c1763425496"
+      },
+      {
+        "file": "HeartOfTheRain/Boosters/Runtime/BoosterTimelinePure.cs",
+        "build401SHA256": "75333788a391c0eef483bb7d19a19343706c9b3aa354e8014f0aefa26aec1cf7",
+        "build402SHA256": "405ecd13d0ca7d16e9cbfe4fba60b20c38a97781a477c0c1e43929fa19521cd2"
+      },
+      {
+        "file": "HeartOfTheRain/Branding/Fonts/OptionF/OptionFBitmapOutline.shader",
+        "build401SHA256": null,
+        "build402SHA256": "a512b03e8528f9c98669c9592048f774fcf19d71f22ca96de2ad9a2a7a234d9f"
+      },
+      {
+        "file": "HeartOfTheRain/M46/Runtime/BoardModel.cs",
+        "build401SHA256": "7233cdcab3eaceac0dae085914be11f0192dcc6c792538b1d4170687c7fd47fd",
+        "build402SHA256": "d6601f1b769dbaa558d6687d32a004ce30d7184dd1de992a5c1ffb94dee333c8"
+      },
+      {
+        "file": "HeartOfTheRain/M46/Runtime/BoardPlayback.cs",
+        "build401SHA256": "75be775714911f4d5ae8038110b3fe92e3083d00f513f709d849b6711e195f39",
+        "build402SHA256": "cf19e9e643dd056730595dc4ca1b797a6cb39010e6ea09ee7d29050692fa85cc"
+      },
+      {
+        "file": "HeartOfTheRain/M46/Runtime/BoardPresentation.cs",
+        "build401SHA256": "016e4ed1076f220222d71971a7da9d3b46f2e6fb307417590c9cd42ddbe0a605",
+        "build402SHA256": "dbd6e8dbb70ee5027c995782e2ce8bce8cea133f36d94cd403de8ca6a7132ae4"
+      },
+      {
+        "file": "HeartOfTheRain/M46/Runtime/GameplayVisualR1.cs",
+        "build401SHA256": "ff55187db3c097ec7cf58f05de7a07dcc15727d97f1e724960e3f859d47159f1",
+        "build402SHA256": "18aec1247abc39ad9efd81976c51a42028237ed9dbf88de8b373d915332cbe51"
+      },
+      {
+        "file": "HeartOfTheRain/M47/Data/Levels/C03_L146.json",
+        "build401SHA256": "ae58eb874d4c544ad2681ecdde09138325cce4c7d7b7807d0d521d60cb7bb45c",
+        "build402SHA256": "2fdece2cb4864b6ec6bcef3848c57a7a2737244b7505309459048d34c1365544"
+      },
+      {
+        "file": "HeartOfTheRain/M48/Runtime/EffectResourcesPure.cs",
+        "build401SHA256": "f9bf159e83fd724ca644cce91d02dc035fc8b5eeaa70b8b860b1cd188e0630c5",
+        "build402SHA256": "60547893703a5ba509fdba23a179ab00a384f6b91c81474264dabc05b1ad401b"
+      },
+      {
+        "file": "HeartOfTheRain/M68Celebration/Resources/M68Dariya/VictoryPortraits/Dariya_Victory_01.png",
+        "build401SHA256": null,
+        "build402SHA256": "2841e703f233649afdd4be455cc3f12525add1c06a24b00f70d3de1e8164469e"
+      },
+      {
+        "file": "HeartOfTheRain/M68Celebration/Resources/M68Dariya/VictoryPortraits/Dariya_Victory_02.png",
+        "build401SHA256": null,
+        "build402SHA256": "f9907e84d19bca22062216b3f18bdae675f26e7e55299bcf52e359d89b757b64"
+      },
+      {
+        "file": "HeartOfTheRain/M68Celebration/Resources/M68Dariya/VictoryPortraits/Dariya_Victory_03.png",
+        "build401SHA256": null,
+        "build402SHA256": "c4543f30e368cfab9331bc7a2ced55fe4ccd30e25ceb0367841e5aaad7ed2412"
+      },
+      {
+        "file": "HeartOfTheRain/M68Celebration/Resources/M68Dariya/VictoryPortraits/Dariya_Victory_04.png",
+        "build401SHA256": null,
+        "build402SHA256": "004490f7c7baebad66edd5231577e9c3851e428b25aa7dd13fd701de48e5c485"
+      },
+      {
+        "file": "HeartOfTheRain/M68Celebration/Resources/M68Dariya/VictoryPortraits/Dariya_Victory_05.png",
+        "build401SHA256": null,
+        "build402SHA256": "1abfae9d6efbc205fcb0b7c177e8d3be231026906a62966777f6c29def4aec3c"
+      },
+      {
+        "file": "HeartOfTheRain/M68Celebration/Resources/M68Dariya/VictoryPortraits/Dariya_Victory_06.png",
+        "build401SHA256": null,
+        "build402SHA256": "b50fa1c0af9b048652ef4d3b3f79ff17918ce3415274e1266ff6a20173442772"
+      },
+      {
+        "file": "HeartOfTheRain/Resources/HOTR_LegacyLevels401/C03_L146.json",
+        "build401SHA256": null,
+        "build402SHA256": "ae58eb874d4c544ad2681ecdde09138325cce4c7d7b7807d0d521d60cb7bb45c"
+      },
+      {
+        "file": "StreamingAssets/ThirdPartyNotices/Lobster-OFL.txt",
+        "build401SHA256": null,
+        "build402SHA256": "88aece7d90f2bb7049719f11619a560af22af3451af141f12aa4f46bb157a99b"
+      }
+    ]
+  },
+  "levels": {
+    "liveLevels": 150,
+    "unchangedLiveLevels": 149,
+    "changedLiveLevels": [
+      146
+    ],
+    "legacy146MatchesBuild401": true,
+    "legacy138MatchesBuild401": true,
+    "level146": {
+      "liveGUID": "634ce101fcac56fba9d3ad8c7b93a5a5",
+      "liveSHA256": "2fdece2cb4864b6ec6bcef3848c57a7a2737244b7505309459048d34c1365544",
+      "legacyGUID": "16e27c5d03de4822aa4d36b592d6bbbc",
+      "legacySHA256": "ae58eb874d4c544ad2681ecdde09138325cce4c7d7b7807d0d521d60cb7bb45c",
+      "entrances": [
+        {
+          "x": 2,
+          "y": 10
+        },
+        {
+          "x": 6,
+          "y": 10
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 1,
+          "y": 9
+        },
+        {
+          "x": 3,
+          "y": 9
+        },
+        {
+          "x": 4,
+          "y": 9
+        },
+        {
+          "x": 5,
+          "y": 9
+        },
+        {
+          "x": 7,
+          "y": 9
+        },
+        {
+          "x": 8,
+          "y": 9
+        }
+      ],
+      "removedEntrances": [
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          1
+        ]
+      ]
+    }
+  },
+  "resources": {
+    "matchingPriorTextures": 466,
+    "priorTexturesWithPackageByteChanges": [],
+    "matchingPriorAudio": 41,
+    "rocketAtlasGUIDsUnchanged": [
+      "551406bb4c4c5b688c141469b421f936",
+      "760c0349237b501793b95d32e6f630f8"
+    ],
+    "victoryPortraits": {
+      "Dariya_Victory_01": {
+        "guid": "126e5fb8bb6a53f1800ffc867483a61d",
+        "packagedSHA256": "7b6be41e63151cefa790aad1223aec079bedebfacda039179c7b3dc0fafbd5ff"
+      },
+      "Dariya_Victory_02": {
+        "guid": "f10cbf10699b55ada44f2273c3a1b44e",
+        "packagedSHA256": "57bec77b09e679dfe5172b1518abf875f65963ebe4e53579f8196788e0069e4d"
+      },
+      "Dariya_Victory_03": {
+        "guid": "da6c95b7c69851b8ad42bc7d0de33411",
+        "packagedSHA256": "f092290350f2507ac2a75cb11ef0d3a1081ae1a94b1bf2221f7a8b86549f35c0"
+      },
+      "Dariya_Victory_04": {
+        "guid": "6830445bf2f7563eaf2a86304a578e69",
+        "packagedSHA256": "7460e9ee20e217459392863646f33879fc5cb45c6f423a134a9426b80cf0b344"
+      },
+      "Dariya_Victory_05": {
+        "guid": "27339e28dedc520383d70c5fa8eff64f",
+        "packagedSHA256": "4aa5761ba264411d85ace86c5e4efeef05dc8ad5e50c4da1aae051d47d83290a"
+      },
+      "Dariya_Victory_06": {
+        "guid": "72f4daaf5baf500899614b2397502034",
+        "packagedSHA256": "5e8ff80281d2103706ed5f8b7d2103819de725f708163b1bd6ada58fb3e4ea3c"
+      }
+    },
+    "victoryFontGUID": "357c43c7ec65ae34d9debf5b73894782",
+    "victoryFontSHA256": "81159f4cb71f67042cbdebd1b40a637d77909df7a4629814594ebd891d740f3e",
+    "fontNoticeSHA256": "88aece7d90f2bb7049719f11619a560af22af3451af141f12aa4f46bb157a99b",
+    "victoryFontShaderGUID": "53929d8c29d28274f8e571125f39c87c",
+    "victoryFontShaderSHA256": "24e5640a0566b84941131f2bc7ed5d9e28843d6b89f8c5171dbc3f4f1c219e9a"
+  },
+  "compiledCode": {
+    "arm64Only": true,
+    "compiledLibraryMatchesAPK": true,
+    "arm64LibrarySHA256": "be03be4c90c494b89cdfa8de239904cfc11f48f8c3e40b72e2600b7df0fc9d96",
+    "turtleTimingSourceMatchesBuild401": true,
+    "turtleTimingGeneratedBodyMatchesBuild401": true,
+    "methods": {
+      "EffectResources_ForSteps": {
+        "generatedSymbol": "EffectResources_ForSteps_mCE374DDC53685F9D21400926D62A033579D512F9",
+        "generatedMethodSHA256": "6b4fb7269eddaaf5a21eb531704d6eca42047963b44c17e72934d5aa6cc24855"
+      },
+      "GameplayScreen_Render": {
+        "generatedSymbol": "GameplayScreen_Render_m88B3BDE4EBC5A7F03A8B5FE29584ED87F720AC5E",
+        "generatedMethodSHA256": "0fb8ced5db2e5faa67a29d49bf51a058e3bc2c4e39c818f01a47b18bb127abc8"
+      },
+      "BoardPresentation_ConfigureGapTransit": {
+        "generatedSymbol": "BoardPresentation_ConfigureGapTransit_m14B0C2F40C062A21175C7185C5254B590ADA6FBD",
+        "generatedMethodSHA256": "3ff0b69ba53b7e40741deda57b830b74896229ce7a6eb67df14a77fba4393eca"
+      },
+      "TurtlePayloadTiming_EffectAge": {
+        "generatedSymbol": "TurtlePayloadTiming_EffectAge_m2C2F7AAA24CBC43D87035EE3C25092CC928D5C0B",
+        "generatedMethodSHA256": "28611dae27e5b0623dbd06269b5c8441677860c022a7d85054033edc5f28dd72"
+      },
+      "VersionedLevel117_RefillPredecessor": {
+        "generatedSymbol": "VersionedLevel117_RefillPredecessor_mDF1BA79CC24BD2F0C93D0AC5AE1B04E8F6C25D08",
+        "generatedMethodSHA256": "64191b6e728f5139d80c1c00560dfc81b7bc09051ba6c05c5f82d9755b0174c4"
+      },
+      "VersionedLevel117_CompatibleRefill": {
+        "generatedSymbol": "VersionedLevel117_CompatibleRefill_m6A946689D1ADA9666E949057F47BB1A7F893A2B5",
+        "generatedMethodSHA256": "e85ae18a51ec9f577d20c4706fa7a05e3f12fbb2b50126d3791281a9f3bad0af"
+      },
+      "DariyaFeatheredPoseImage_OnPopulateMesh": {
+        "generatedSymbol": "DariyaFeatheredPoseImage_OnPopulateMesh_mA264652617E1F698693295C0FD6DE72C46F991E4",
+        "generatedMethodSHA256": "8ea60a6b0662b557cd0d701e05e9906c94ead532691e069a5f4580e8ff8f968d"
+      },
+      "VictoryCelebrationPlayer_Reflow": {
+        "generatedSymbol": "VictoryCelebrationPlayer_Reflow_m6218C5F351B55DE7C89A5F9DB7FA12FE89F3F32A",
+        "generatedMethodSHA256": "4d058234608d73e5441585593f2b236c655260cf0007fd612de80b90273ddb10"
+      },
+      "VictoryCelebrationPlayer_Sample": {
+        "generatedSymbol": "VictoryCelebrationPlayer_Sample_m1D55E4A2BE0029541DBE17861AC04885C35FE74F",
+        "generatedMethodSHA256": "60a72e7a76e3a5b9d258a245d348fd19d5bd8ec54012da0f87f08c495ae9a1d1"
+      },
+      "BoosterTimeline_RocketWake": {
+        "generatedSymbol": "BoosterTimeline_RocketWake_mC046A93E275722BF708B7006A7C32563F0FF7ACF",
+        "generatedMethodSHA256": "ab1377e7e5934ef9838f76a96c4d6f9eb77543b88a1d5b930cd1e5eca07cb64b"
+      },
+      "BoosterTimeline_Effects": {
+        "generatedSymbol": "BoosterTimeline_Effects_m4AC6D28B50EACD73FE95C9333AA8EBF5D9C2D05A",
+        "generatedMethodSHA256": "8cd0f807eeefc3ceb81fb4a690334a8acc86ec23fa4069b80c298f86898bcec5"
+      },
+      "BoosterTimeline_Axe": {
+        "generatedSymbol": "BoosterTimeline_Axe_mBF4F92822CE05B5F5634CF6B75F516DE8A738F51",
+        "generatedMethodSHA256": "94f8e3ec4a83e7e9c6033133e0ff61df6e389cbe045f60aea56379b4d59084ad"
+      },
+      "BoosterTimeline_Ram": {
+        "generatedSymbol": "BoosterTimeline_Ram_mA85C2A526E302241C639B329D844001D0A59B695",
+        "generatedMethodSHA256": "e1435cff3302ad5476d5d0d1eb259ac80470c28f328b4bab3125a5b55d31001a"
+      },
+      "BoardPlayback_Fall": {
+        "generatedSymbol": "BoardPlayback_Fall_m441A107E4EFB501A62598D23BDA5B9F8FD18F9B5",
+        "generatedMethodSHA256": "a660805784f106fe8770c13476e4b5d81eeb6964322272b1ec6416a5ceff2039"
+      }
+    }
+  }
+}

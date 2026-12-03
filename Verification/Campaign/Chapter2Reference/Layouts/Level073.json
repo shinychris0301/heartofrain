@@ -1,0 +1,86 @@
+{
+  "level": 73,
+  "columns": 9,
+  "rows": 10,
+  "gridTopDown": [
+    "EEEEEEEEE",
+    "EEEEEEEEE",
+    "EEEEEEEEE",
+    "EEEEEEEEE",
+    "EEEJEJEEE",
+    "##!J!J!##",
+    "EEEEEEEEE",
+    "EEEEEEEEE",
+    "EEEEEEEEE",
+    "EEEEEEEEE"
+  ],
+  "legend": {
+    "#": "outside board",
+    "E": "Gothic Egg",
+    "J": "jar",
+    "!": "authored starting power"
+  },
+  "moves": 18,
+  "goals": {
+    "eggs": 79,
+    "syrupBottles": 2,
+    "darkFloor": 86
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6d96a241-2976-4320-a410-6a340a36317e/Screens/20261119T012413_182008000_BS_L073_RetryWithRocket_after.png",
+      "sha256": "f445055b60a2f16c5976a59ec1bd08a9983ace036ca45fd2e3cf79908026a428"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_73_FIELD_NOTES.md",
+      "sha256": "6d96c78732e93e9c2933ed9dbacc572746a05415b56b1c9c56eb857ca1722ab5"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      213,
+      512
+    ],
+    "pitch": [
+      59.3,
+      59.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "syrupBottle",
+      "x": 3,
+      "row": 4,
+      "width": 1,
+      "height": 2
+    },
+    {
+      "type": "syrupBottle",
+      "x": 5,
+      "row": 4,
+      "width": 1,
+      "height": 2
+    }
+  ],
+  "uncertainties": [
+    "First-attempt notes report three channel Rockets with no selected starter, supporting authored channel powers. Second attempt also selected an owned Rocket."
+  ],
+  "authoredPowersTopDown": [
+    {
+      "x": 2,
+      "row": 5,
+      "type": "rocketHorizontal"
+    },
+    {
+      "x": 4,
+      "row": 5,
+      "type": "rocketHorizontal"
+    },
+    {
+      "x": 6,
+      "row": 5,
+      "type": "rocketHorizontal"
+    }
+  ]
+}

@@ -17,10 +17,10 @@ namespace HeartOfTheRain.Verification {
                     throw new InvalidOperationException("E: report path required");
                 var bank=AssetDatabase.LoadAssetAtPath<M46Assets>("Assets/HeartOfTheRain/M48/M48Chapter01Boards.asset");
                 var replay=Resources.Load<TextAsset>("HOTR_Playtests/Campaign_Replays");
-                if(!bank||bank.levels==null||bank.levels.Length!=50||!replay)
+                if(!bank||bank.levels?.Length!=HeartOfTheRain.App.Profile.CampaignProgression.MaxSupportedLevel||!replay)
                     throw new InvalidOperationException("Campaign bank or replay resource missing");
                 var levels=bank.levels.Select(text=>JsonUtility.FromJson<LevelData>(text.text)).ToArray();
-                report=CampaignValidation.Run(levels,JsonUtility.FromJson<CampaignReplaySet>(replay.text));
+                report=M48ReviewMenu.ValidateImportedCampaign(levels,M48ReviewMenu.VerificationReplays(replay,levels));
             }catch(Exception error){
                 report=new CampaignValidationReport();report.status="FAIL_CAMPAIGN_LOGIC";report.errors.Add(error.ToString());
             }finally{

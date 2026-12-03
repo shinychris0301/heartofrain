@@ -2,8 +2,26 @@ using System;using System.Linq;using System.Collections.Generic;using HeartOfThe
 namespace HeartOfTheRain.M47 {
  [Serializable] public class FeedbackCue {public string id,haptic;public float time,gain=1;}
  public static class FeedbackPlan {
-  public static List<FeedbackCue> Build(BoardStep s){
-   if(s.playbackTracks!=null){var combined=new List<FeedbackCue>();foreach(var track in s.playbackTracks)foreach(var cue in Build(track.step))combined.Add(new FeedbackCue{id=cue.id,haptic=cue.haptic,time=track.start+Math.Max(0,cue.time-track.leadIn),gain=cue.gain});foreach(var m in s.motion)foreach(float time in LocalCascadeContinuation.LandingContacts(m))if(!combined.Any(c=>c.id=="tile_land"&&Math.Abs(c.time-time)<.06f))combined.Add(new FeedbackCue{id="tile_land",time=time,gain=.5f});return combined.OrderBy(c=>c.time).ToList();}
+  public static List<FeedbackCue> Build(BoardStep s)=>Build(s,null);
+  static List<FeedbackCue> Build(BoardStep s,TurtlePayloadTiming timing){
+   if(s.playbackTracks!=null){
+    var combined=new List<FeedbackCue>();
+    foreach(var track in s.playbackTracks){
+     bool struck=track.turtleChain&&track.leadIn>0;
+     var launch=BoardPlayback.HeldPowerLaunch(track.Shown,track.holdAt,track.holdFor,track.simultaneousRelease);
+     foreach(var cue in Build(track.Shown,track.turtlePayload)){
+      if(struck&&cue.time<track.leadIn&&(cue.id=="bomb_charge"||cue.id=="orb_spin"))continue;
+      float time=track.holdFor>0?BoardPlayback.TrackTime(track,cue.time):track.start+Math.Max(0,cue.time-track.leadIn);
+      if(launch!=null&&(cue.id=="rocket_launch"||cue.id=="bomb_blast")&&Math.Abs(cue.time-launch.start)<.0001f)
+       time=track.start+BoardPlayback.ClockTime(cue.time,track.leadIn,0,0,track.windup);
+      combined.Add(new FeedbackCue{id=cue.id,haptic=cue.haptic,time=time,gain=cue.gain});
+     }
+    }
+    foreach(var m in s.motion)foreach(float time in LocalCascadeContinuation.LandingContacts(m))
+     if(!combined.Any(c=>c.id=="tile_land"&&Math.Abs(c.time-time)<.06f))
+      combined.Add(new FeedbackCue{id="tile_land",time=time,gain=.5f});
+    return combined.OrderBy(c=>c.time).ToList();
+   }
    var list=new List<FeedbackCue>();var keys=new HashSet<string>();
    void Add(string id,float t,float gain=1,string haptic=null){t=Math.Max(0,Math.Min(s.duration,t));var key=id+"/"+(int)(t/.045f);if(keys.Add(key))list.Add(new FeedbackCue{id=id,time=t,gain=gain,haptic=haptic});}
    if(s.kind=="swap")Add("tile_swap",0,.75f);
@@ -27,7 +45,12 @@ namespace HeartOfTheRain.M47 {
     else if(k==2||k==3){Add("combo_merge",Math.Max(0,t-.8f),.7f);Add("combo_blast",t,1,"combo");}
     if(k==16||k>=17&&k<=20)Add("golden_split",Math.Max(0,p.launchTime-.25f),.7f);
     var flights=new List<ReviewFlight>(p.flights??new ReviewFlight[0]);if(p.flight!=null&&!flights.Contains(p.flight))flights.Add(p.flight);
-    foreach(var f in flights){Add("seeker_launch",f.start,.5f);Add(f.payload==21?"bomb_blast":f.payload==4||f.payload==5?"rocket_launch":"seeker_hit",f.start+f.travel,.65f,"impact");}
+    foreach(var f in flights){
+     Add("seeker_launch",f.start,.5f);
+     float arrival=f.start+f.travel;
+     if(timing!=null)arrival=timing.ContactTime(f.targetX,f.targetY,arrival);
+     Add(f.payload==21?"bomb_blast":f.payload==4||f.payload==5?"rocket_launch":"seeker_hit",arrival,.65f,"impact");
+    }
     foreach(var b in p.blasts??new ReviewBlast[0])if(b.affectsCells)Add("bomb_blast",b.start,.45f);
    }
    foreach(var d in s.damage){string id=d.afterHP>0?"obstacle_crack":(d.family=="crate"||d.family=="cabinet")?"wood_break":(d.family=="moss"||d.family=="pod")?"foliage_clear":(d.family=="stone"||d.family=="crystal")?"stone_break":"metal_break";Add(id,d.time,.5f);}

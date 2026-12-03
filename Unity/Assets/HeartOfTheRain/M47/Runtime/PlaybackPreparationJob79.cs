@@ -65,8 +65,18 @@ namespace HeartOfTheRain.M47 {
         }
         public static LevelData CaptureGeometry(LevelData source){
             if(source==null)return null;
+            bool turtle=source.UsesTurtleRoll;
+            bool chapterThreeTurtle=turtle&&source.IsChapterThree;
             return new LevelData{columns=source.columns,rows=source.rows,globalLevel=source.globalLevel,
+                id=turtle?source.id:null,chapterTwoReferenceVersion=turtle||(source.globalLevel==56||source.globalLevel==65||source.globalLevel==69)&&source.chapterTwoReferenceVersion==1?source.chapterTwoReferenceVersion:0,turtleRollVersion=turtle?1:0,
+                // Chapter 3 derives its Turtle count from the authored obstacles.
+                // Keep the inputs to UsesTurtleRoll when the worker recaptures.
+                chapterThreeReferenceVersion=chapterThreeTurtle?source.chapterThreeReferenceVersion:0,
+                referenceKnightReserve=chapterThreeTurtle?source.referenceKnightReserve:0,
+                obstacles=chapterThreeTurtle?source.obstacles.Where(cell=>cell.family=="millcart")
+                    .Select(cell=>new ObstacleCell{x=cell.x,y=cell.y,family=cell.family,hp=cell.hp}).ToArray():null,
                 anchoredCrates=source.anchoredCrates,fallingEggs=source.fallingEggs,laserPowerBarriers=source.laserPowerBarriers,guardianRayDirection452=source.guardianRayDirection452,
+                spiritRefillVersion=turtle?source.spiritRefillVersion:0,
                 activeCells=source.activeCells==null?null:source.activeCells.Select(c=>c==null?null:new Cell(c.x,c.y)).ToArray()};
         }
         public static bool TryCreatePureSwapPrefix(IList<BoardStep> source,out BoardStep head){
@@ -77,7 +87,8 @@ namespace HeartOfTheRain.M47 {
                 ||step.collections==null||step.collections.Count!=0||step.motion==null||step.motion.Count!=2
                 ||step.motion[0]==null||step.motion[1]==null||step.motion[0].id==step.motion[1].id)return false;
             head=new BoardStep{kind=step.kind,label=step.label,duration=.12f,before=step.before,after=step.after,
-                powerPlan=step.powerPlan,booster=step.booster,removed=step.removed,damage=step.damage,
+                powerPlan=step.powerPlan,powerActivationId=step.powerActivationId,powerSourceSnapshot=step.powerSourceSnapshot,
+                turtlePowerTrigger=step.turtlePowerTrigger,turtlePowerContacts=step.turtlePowerContacts,booster=step.booster,removed=step.removed,damage=step.damage,
                 created=step.created,collections=step.collections,motion=step.motion};return true;
         }
         static bool SameHead(BoardStep a,BoardStep b)=>a!=null&&b!=null&&a.kind==b.kind&&a.label==b.label&&a.duration==b.duration

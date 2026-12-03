@@ -1,0 +1,1044 @@
+{
+  "level": 17,
+  "inputs": [
+    {
+      "kind": "ram",
+      "android": [
+        "input tap 461 1476",
+        "input tap 461 1476",
+        "input tap 450 590"
+      ],
+      "movesExpected": 30,
+      "movesRead": 30,
+      "colorsMatching": 36,
+      "colorsRead": 44,
+      "resends": 0,
+      "cells": [
+        4,
+        7,
+        0,
+        0
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        262,
+        778,
+        262,
+        684,
+        140
+      ],
+      "movesExpected": 29,
+      "movesRead": 29,
+      "colorsMatching": 41,
+      "colorsRead": 43,
+      "resends": 0,
+      "cells": [
+        2,
+        5,
+        2,
+        6
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        74,
+        684,
+        168,
+        684,
+        140
+      ],
+      "movesExpected": 28,
+      "movesRead": 28,
+      "colorsMatching": 36,
+      "colorsRead": 43,
+      "resends": 1,
+      "cells": [
+        0,
+        6,
+        1,
+        6
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        74,
+        778,
+        168,
+        778,
+        140
+      ],
+      "movesExpected": 27,
+      "movesRead": 27,
+      "colorsMatching": 38,
+      "colorsRead": 43,
+      "resends": 0,
+      "cells": [
+        0,
+        5,
+        1,
+        5
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        544,
+        590,
+        638,
+        590,
+        140
+      ],
+      "movesExpected": 26,
+      "movesRead": 26,
+      "colorsMatching": 35,
+      "colorsRead": 43,
+      "resends": 0,
+      "cells": [
+        5,
+        7,
+        6,
+        7
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        544,
+        590,
+        638,
+        590,
+        140
+      ],
+      "movesExpected": 25,
+      "movesRead": 25,
+      "colorsMatching": 40,
+      "colorsRead": 40,
+      "resends": 0,
+      "cells": [
+        5,
+        7,
+        6,
+        7
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        544,
+        590,
+        544,
+        496,
+        140
+      ],
+      "movesExpected": 24,
+      "movesRead": 24,
+      "colorsMatching": 33,
+      "colorsRead": 42,
+      "resends": 0,
+      "cells": [
+        5,
+        7,
+        5,
+        8
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        732,
+        778,
+        826,
+        778,
+        140
+      ],
+      "movesExpected": 23,
+      "movesRead": 23,
+      "colorsMatching": 36,
+      "colorsRead": 42,
+      "resends": 0,
+      "cells": [
+        7,
+        5,
+        8,
+        5
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        732,
+        778,
+        826,
+        778,
+        140
+      ],
+      "movesExpected": 22,
+      "movesRead": 22,
+      "colorsMatching": 37,
+      "colorsRead": 42,
+      "resends": 0,
+      "cells": [
+        7,
+        5,
+        8,
+        5
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        638,
+        590,
+        638,
+        496,
+        140
+      ],
+      "movesExpected": 21,
+      "movesRead": 21,
+      "colorsMatching": 39,
+      "colorsRead": 42,
+      "resends": 0,
+      "cells": [
+        6,
+        7,
+        6,
+        8
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        168,
+        496,
+        262,
+        496,
+        140
+      ],
+      "movesExpected": 20,
+      "movesRead": 20,
+      "colorsMatching": 39,
+      "colorsRead": 42,
+      "resends": 0,
+      "cells": [
+        1,
+        8,
+        2,
+        8
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        638,
+        684,
+        638,
+        590,
+        140
+      ],
+      "movesExpected": 19,
+      "movesRead": 19,
+      "colorsMatching": 41,
+      "colorsRead": 42,
+      "resends": 0,
+      "cells": [
+        6,
+        6,
+        6,
+        7
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        544,
+        590,
+        638,
+        590,
+        140
+      ],
+      "movesExpected": 18,
+      "movesRead": 18,
+      "colorsMatching": 40,
+      "colorsRead": 42,
+      "resends": 0,
+      "cells": [
+        5,
+        7,
+        6,
+        7
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        74,
+        496,
+        168,
+        496,
+        140
+      ],
+      "movesExpected": 17,
+      "movesRead": 17,
+      "colorsMatching": 37,
+      "colorsRead": 39,
+      "resends": 0,
+      "cells": [
+        0,
+        8,
+        1,
+        8
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        262,
+        496,
+        262,
+        402,
+        140
+      ],
+      "movesExpected": 16,
+      "movesRead": 16,
+      "colorsMatching": 39,
+      "colorsRead": 42,
+      "resends": 0,
+      "cells": [
+        2,
+        8,
+        2,
+        9
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        544,
+        496,
+        544,
+        402,
+        140
+      ],
+      "movesExpected": 15,
+      "movesRead": 15,
+      "colorsMatching": 35,
+      "colorsRead": 42,
+      "resends": 0,
+      "cells": [
+        5,
+        8,
+        5,
+        9
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        450,
+        496,
+        544,
+        496,
+        140
+      ],
+      "movesExpected": 14,
+      "movesRead": 14,
+      "colorsMatching": 40,
+      "colorsRead": 42,
+      "resends": 0,
+      "cells": [
+        4,
+        8,
+        5,
+        8
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        638,
+        590,
+        638,
+        496,
+        140
+      ],
+      "movesExpected": 13,
+      "movesRead": 13,
+      "colorsMatching": 37,
+      "colorsRead": 42,
+      "resends": 0,
+      "cells": [
+        6,
+        7,
+        6,
+        8
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        732,
+        872,
+        732,
+        778,
+        140
+      ],
+      "movesExpected": 12,
+      "movesRead": 12,
+      "colorsMatching": 37,
+      "colorsRead": 41,
+      "resends": 0,
+      "cells": [
+        7,
+        4,
+        7,
+        5
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        450,
+        496,
+        450,
+        402,
+        140
+      ],
+      "movesExpected": 11,
+      "movesRead": 11,
+      "colorsMatching": 40,
+      "colorsRead": 41,
+      "resends": 1,
+      "cells": [
+        4,
+        8,
+        4,
+        9
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        262,
+        496,
+        356,
+        496,
+        140
+      ],
+      "movesExpected": 10,
+      "movesRead": 10,
+      "colorsMatching": 38,
+      "colorsRead": 41,
+      "resends": 0,
+      "cells": [
+        2,
+        8,
+        3,
+        8
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        544,
+        590,
+        544,
+        496,
+        140
+      ],
+      "movesExpected": 9,
+      "movesRead": 9,
+      "colorsMatching": 37,
+      "colorsRead": 41,
+      "resends": 0,
+      "cells": [
+        5,
+        7,
+        5,
+        8
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        262,
+        496,
+        356,
+        496,
+        140
+      ],
+      "movesExpected": 8,
+      "movesRead": 8,
+      "colorsMatching": 39,
+      "colorsRead": 41,
+      "resends": 0,
+      "cells": [
+        2,
+        8,
+        3,
+        8
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        356,
+        496,
+        356,
+        402,
+        140
+      ],
+      "movesExpected": 7,
+      "movesRead": 7,
+      "colorsMatching": 35,
+      "colorsRead": 41,
+      "resends": 0,
+      "cells": [
+        3,
+        8,
+        3,
+        9
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        168,
+        684,
+        168,
+        590,
+        140
+      ],
+      "movesExpected": 6,
+      "movesRead": 6,
+      "colorsMatching": 35,
+      "colorsRead": 40,
+      "resends": 0,
+      "cells": [
+        1,
+        6,
+        1,
+        7
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        74,
+        778,
+        74,
+        684,
+        140
+      ],
+      "movesExpected": 5,
+      "movesRead": 5,
+      "colorsMatching": 35,
+      "colorsRead": 41,
+      "resends": 0,
+      "cells": [
+        0,
+        5,
+        0,
+        6
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        168,
+        590,
+        168,
+        496,
+        140
+      ],
+      "movesExpected": 4,
+      "movesRead": 4,
+      "colorsMatching": 38,
+      "colorsRead": 41,
+      "resends": 0,
+      "cells": [
+        1,
+        7,
+        1,
+        8
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        168,
+        496,
+        262,
+        496,
+        140
+      ],
+      "movesExpected": 3,
+      "movesRead": 3,
+      "colorsMatching": 39,
+      "colorsRead": 41,
+      "resends": 0,
+      "cells": [
+        1,
+        8,
+        2,
+        8
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        356,
+        590,
+        356,
+        496,
+        140
+      ],
+      "movesExpected": 2,
+      "movesRead": 2,
+      "colorsMatching": 39,
+      "colorsRead": 41,
+      "resends": 0,
+      "cells": [
+        3,
+        7,
+        3,
+        8
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        168,
+        590,
+        168,
+        496,
+        140
+      ],
+      "movesExpected": 1,
+      "movesRead": 1,
+      "colorsMatching": 38,
+      "colorsRead": 41,
+      "resends": 0,
+      "cells": [
+        1,
+        7,
+        1,
+        8
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        262,
+        496,
+        356,
+        496,
+        140
+      ],
+      "movesExpected": 0,
+      "movesRead": 0,
+      "colorsMatching": 37,
+      "colorsRead": 40,
+      "resends": 0,
+      "cells": [
+        2,
+        8,
+        3,
+        8
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 35
+        }
+      ]
+    }
+  ],
+  "interstitialSeen": true,
+  "returnedToExistingActivity": true,
+  "preview": "Images/L017-Preview.webp",
+  "before": {
+    "coins": 2050,
+    "stars": 16,
+    "lives": 4,
+    "completed": 16,
+    "currentLevel": 17,
+    "tools": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "starting": [
+      5,
+      5,
+      3,
+      2
+    ]
+  },
+  "seed": 529807882,
+  "definitionSHA256": "c5083656ad0605068f52f59b8c49b37f3bee39e3826c2c9810129ec8708dbc57",
+  "opening": "Images/L017-LossAttemptOpening.webp",
+  "movesAvailable": 30,
+  "terminalScreen": "Images/L017-OutOfMoves.webp",
+  "offer": "Images/L017-ContinueOffer.webp",
+  "confirm": "Images/L017-ConfirmLoss.webp",
+  "tryAgain": "Images/L017-TryAgain.webp",
+  "after": {
+    "coins": 2050,
+    "stars": 16,
+    "lives": 3,
+    "completed": 16,
+    "currentLevel": 17,
+    "tools": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "starting": [
+      5,
+      5,
+      3,
+      2
+    ]
+  },
+  "status": "Lost"
+}

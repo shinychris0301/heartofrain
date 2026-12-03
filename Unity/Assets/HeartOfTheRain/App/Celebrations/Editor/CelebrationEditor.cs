@@ -19,7 +19,7 @@ namespace HeartOfTheRain.App.Celebrations.Editor
         {
             var a=CelebrationAssets.Load();if(!a||!a.ui||!a.HasDariaRig)throw new Exception("Missing M67 UI, atlas or shader binding");
             if(a.dariaHead.width<450||a.dariaTorso.width<700)throw new Exception("Daria rig textures are below the authored resolution");
-            foreach(var c in a.chapters)if(!c.restoration||!c.hook||c.captions==null||c.captions.Length!=3)throw new Exception("Incomplete chapter celebration art");
+            foreach(var c in a.chapters)if(!c.restoration||!c.hook||c.captions==null||c.captions.Length!=3||c.speakers==null||c.speakers.Length!=3)throw new Exception("Incomplete chapter celebration");
             Debug.Log("M67 bindings verified. Review actual rendering and shader compilation in Play Mode.");
         }
         [MenuItem("Heart of the Rain/App/M67 R3/Log Last Victory Frame Timing")]

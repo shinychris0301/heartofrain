@@ -62,6 +62,26 @@ class GuardFixture(unittest.TestCase):
 
 
 class TargetGuards(GuardFixture):
+    def test_dedicated_adb_route_changes_only_the_explicit_server_selector(self):
+        with patch.multiple(M,ADB=Path("adb.exe"),SERIAL="127.0.0.1:6610",ADB_SERVER_PORT=5041):
+            self.assertEqual(M.adb_command("shell","cat","/proc/sys/kernel/random/boot_id"),
+                             ["adb.exe","-P","5041","-s","127.0.0.1:6610","shell","cat","/proc/sys/kernel/random/boot_id"])
+        with patch.multiple(M,ADB=Path("adb.exe"),SERIAL="127.0.0.1:6610",ADB_SERVER_PORT=None):
+            self.assertEqual(M.adb_command("get-state"),["adb.exe","-s","127.0.0.1:6610","get-state"])
+
+    def test_dedicated_state_path_never_adopts_the_default_route_receipt(self):
+        with patch.multiple(M,BLUESTACKS=self.target,OUT=self.root,ADB_SERVER_PORT=5041):
+            self.assertTrue(M.video_state_path().name.endswith("_adb5041.json"))
+        with patch.multiple(M,BLUESTACKS=self.target,OUT=self.root,ADB_SERVER_PORT=None):
+            self.assertTrue(M.video_state_path().name.endswith(BOOT+".json"))
+
+    def test_mismatched_recording_server_route_is_rejected(self):
+        state=dict(bluestacks_target=self.target.record(),session=SESSION,segments=[],pending=None)
+        with patch.multiple(M,BLUESTACKS=self.target,ADB_SERVER_PORT=5041):
+            with self.assertRaisesRegex(RuntimeError,"server route"):M.validate_bluestacks_state(state)
+            state["adb_server_port"]=5041
+            M.validate_bluestacks_state(state)
+
     def test_explicit_matching_epoch(self):
         self.target.verify(self.raw)
         self.assertEqual([call.args for call in self.raw.call_args_list],
@@ -285,9 +305,15 @@ class ObserverGuards(GuardFixture):
     def test_headroom_includes_swipe_wait_and_bounded_after_capture(self):
         tap = M.bluestacks_input_budget(("shell", "input", "tap", 1, 2), 2)
         swipe = M.bluestacks_input_budget(("shell", "input", "swipe", 1, 2, 3, 4, 3000), 2)
+        drag = M.bluestacks_input_budget(("shell", "input", "draganddrop", 1, 2, 3, 4, 3000), 2)
+        mouse = M.bluestacks_input_budget(("shell", "input", "mouse", "swipe", 1, 2, 3, 4, 3000), 2)
         longer_wait = M.bluestacks_input_budget(("shell", "input", "swipe", 1, 2, 3, 4, 3000), 60)
         self.assertEqual(tap, (3, 47))
         self.assertEqual(swipe, (6, 50))
+        self.assertEqual(drag, swipe)
+        self.assertEqual(mouse, swipe)
+        with self.assertRaisesRegex(RuntimeError, "gesture duration"):
+            M.bluestacks_input_budget(("shell", "input", "draganddrop", 1, 2, 3, 4, 3001), 2)
         self.assertEqual(longer_wait[1] - swipe[1], 58)
         self.assertGreaterEqual(swipe[1] - swipe[0] - 2, 33)
 

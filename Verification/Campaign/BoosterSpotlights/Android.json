@@ -1,0 +1,128 @@
+{
+  "versionCode": 364,
+  "sha256": "40b782541317542b664aa838972f51dab9d83a09e2273696ad769b0236acb0e6",
+  "device": "Android 14 emulator",
+  "levels": {
+    "17": [
+      {
+        "visit": "first",
+        "seed": 3725964924,
+        "wrongTiles": [
+          [
+            3,
+            6
+          ]
+        ],
+        "accepted": [
+          0,
+          7
+        ],
+        "moves": 30,
+        "owned": 0,
+        "lives": 5,
+        "medianBoardBrightnessAfterUse": 3.44
+      },
+      {
+        "visit": "retry",
+        "seed": 3886917115,
+        "wrongTiles": [
+          [
+            3,
+            6
+          ]
+        ],
+        "accepted": [
+          8,
+          7
+        ],
+        "moves": 30,
+        "owned": 0,
+        "lives": 4,
+        "medianBoardBrightnessAfterUse": 3.37
+      }
+    ],
+    "22": [
+      {
+        "visit": "first",
+        "seed": 3971145559,
+        "wrongTiles": [
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "accepted": [
+          4,
+          10
+        ],
+        "moves": 27,
+        "owned": 0,
+        "lives": 5,
+        "medianBoardBrightnessAfterUse": 3.47
+      },
+      {
+        "visit": "retry",
+        "seed": 1419738561,
+        "wrongTiles": [
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "accepted": [
+          4,
+          2
+        ],
+        "moves": 27,
+        "owned": 0,
+        "lives": 4,
+        "medianBoardBrightnessAfterUse": 3.47
+      }
+    ],
+    "29": [
+      {
+        "visit": "first",
+        "seed": 677408608,
+        "wrongTiles": [
+          [
+            1,
+            4
+          ]
+        ],
+        "accepted": "Shuffle",
+        "moves": 35,
+        "owned": 0,
+        "lives": 5,
+        "medianBoardBrightnessAfterUse": 3.17,
+        "changedGemColors": 18,
+        "readableGemColors": 31
+      },
+      {
+        "visit": "retry",
+        "seed": 2485443695,
+        "wrongTiles": [
+          [
+            1,
+            4
+          ]
+        ],
+        "accepted": "Shuffle",
+        "moves": 35,
+        "owned": 0,
+        "lives": 4,
+        "medianBoardBrightnessAfterUse": 3.17,
+        "changedGemColors": 19,
+        "readableGemColors": 31
+      }
+    ]
+  },
+  "status": "PASS"
+}

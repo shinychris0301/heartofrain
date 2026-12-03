@@ -1,0 +1,46 @@
+{
+    "unity": "2022.3.62f3",
+    "status": "PASS",
+    "acceptedStartingSelections": 0,
+    "blockedStartingSelections": 0,
+    "levels": [
+        {
+            "level": 13,
+            "livesAtOffer": 5,
+            "livesAfterLoss": 4,
+            "freeToolActions": 0,
+            "retryMoves": 38,
+            "firstGuide": "none",
+            "retryGuide": "none",
+            "firstCards": [
+                "emeraldSleeve"
+            ],
+            "retryCards": [],
+            "wrongInputBlocked": false,
+            "freeStockPreserved": false,
+            "newAttempt": true,
+            "fromHome": false,
+            "continuedSameAttempt": false,
+            "stockBeforeFree": -1
+        },
+        {
+            "level": 30,
+            "livesAtOffer": 5,
+            "livesAfterLoss": 4,
+            "freeToolActions": 0,
+            "retryMoves": 27,
+            "firstGuide": "Guardian Seal",
+            "retryGuide": "Guardian Seal",
+            "firstCards": [
+                "laser"
+            ],
+            "retryCards": [],
+            "wrongInputBlocked": false,
+            "freeStockPreserved": false,
+            "newAttempt": true,
+            "fromHome": false,
+            "continuedSameAttempt": false,
+            "stockBeforeFree": -1
+        }
+    ]
+}

@@ -1,0 +1,165 @@
+{
+  "level": 75,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "ccryrybrg",
+    "cccrygyrb",
+    "ccccryrby",
+    "cccccrybg",
+    "ccccc####",
+    "RRRRRRRRR",
+    "RRRRRRRRR",
+    "RRRRRRRQQ",
+    "RRRRRRRQQ",
+    "RRRRRQQJJ",
+    "RRRRRQQJJ"
+  ],
+  "legend": {
+    "#": "outside board",
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "c": "plain crate",
+    "J": "jar",
+    "R": "emerald/crystal pillar occupied cell",
+    "Q": "Camera occupied cell"
+  },
+  "moves": 23,
+  "goals": {
+    "crystals": 6,
+    "cameras": 2,
+    "syrupBottles": 2,
+    "crates": 19,
+    "darkFloor": 95
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_445786a4-23d8-4c58-895a-7355bcdcde02/Screens/20261119T023634_502429900_BS_L075_BigHeistOpening.png",
+      "sha256": "9a61caedbf95973f737a8294916888be96c8876f9d6e315cf375dd858a0d40c7"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_75_FIELD_NOTES.md",
+      "sha256": "a70e82fca229d630bd0de0ba4e32d35f052f131f34405dc31480ab84dafc8de1"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      213,
+      482
+    ],
+    "pitch": [
+      59.3,
+      59.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "crystalPillar",
+      "x": 0,
+      "row": 5,
+      "width": 9,
+      "height": 1,
+      "orientation": "horizontal",
+      "reverse": true,
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 0,
+      "row": 6,
+      "width": 9,
+      "height": 1,
+      "orientation": "horizontal",
+      "reverse": true,
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 0,
+      "row": 7,
+      "width": 7,
+      "height": 1,
+      "orientation": "horizontal",
+      "reverse": true,
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 0,
+      "row": 8,
+      "width": 7,
+      "height": 1,
+      "orientation": "horizontal",
+      "reverse": true,
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 0,
+      "row": 9,
+      "width": 5,
+      "height": 1,
+      "orientation": "horizontal",
+      "reverse": true,
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 0,
+      "row": 10,
+      "width": 5,
+      "height": 1,
+      "orientation": "horizontal",
+      "reverse": true,
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    },
+    {
+      "type": "camera",
+      "x": 7,
+      "row": 7,
+      "width": 2,
+      "height": 2,
+      "requiredPowerHits": 4
+    },
+    {
+      "type": "camera",
+      "x": 5,
+      "row": 9,
+      "width": 2,
+      "height": 2,
+      "requiredPowerHits": 4
+    },
+    {
+      "type": "syrupBottle",
+      "x": 7,
+      "row": 9,
+      "width": 1,
+      "height": 2
+    },
+    {
+      "type": "syrupBottle",
+      "x": 8,
+      "row": 9,
+      "width": 1,
+      "height": 2
+    }
+  ],
+  "uncertainties": [
+    "Camera capture target/rule and precise bottle contact behavior are not isolated."
+  ]
+}

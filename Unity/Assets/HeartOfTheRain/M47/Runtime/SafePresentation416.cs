@@ -7,13 +7,17 @@ using UnityEngine;
 namespace HeartOfTheRain.M47 {
     // Quotas are model state. This class only samples their actual contact times.
     public static class SafePresentation416 {
+        public static bool ReferenceVault(LevelData level)=>level!=null&&level.chapterTwoReferenceVersion==1&&
+            level.referenceVault!=null&&level.referenceVault.width==5&&(level.referenceVault.height==5||level.referenceVault.height==6)&&
+            level.obstacles.Any(piece=>piece.family=="referencevault");
         static bool FinaleDoors(LevelData level)=>level.FloorRevealedBySafe&&level.safeDoorVisual469==1&&
             level.obstacles.Count(o=>o.family=="safe")==1&&level.obstacles.Any(o=>o.family=="safe"&&o.safeWidth==4);
-        public static bool EnabledFor(LevelData l)=>l!=null&&(l.globalLevel==10&&l.obstacles.Any(o=>o.family=="safe"&&(o.safeWidth==0||o.safeWidth==5))||l.globalLevel==15&&l.safeLockVersion==1||l.globalLevel==20&&l.obstacles.Any(o=>o.family=="safe"&&o.safeWidth==9)||l.globalLevel==25&&l.safeLockVersion==2||FinaleDoors(l));
+        public static bool EnabledFor(LevelData l)=>l!=null&&(ReferenceVault(l)||l.globalLevel==10&&l.obstacles.Any(o=>o.family=="safe"&&(o.safeWidth==0||o.safeWidth==5))||l.globalLevel==15&&l.safeLockVersion==1||l.globalLevel==20&&l.obstacles.Any(o=>o.family=="safe"&&o.safeWidth==9)||l.globalLevel==25&&l.safeLockVersion==2||FinaleDoors(l));
         public static Vector2 CounterCell(Piece safe)=>new Vector2(safe.x+(safe.safeWidth==4?1.5f:safe.safeWidth==9?4:safe.safeWidth==7?3:2),safe.y+(safe.safeWidth==4?1.5f:safe.safeWidth==9?2.5f:2));
         public static Piece Visible(BoardSnapshot idle,BoardStep step,float age,bool finaleLock=false){
-            var source=(step==null?idle:step.before)?.pieces.FirstOrDefault(p=>p.family=="safe"&&p.IsAnchor);if(source==null)return null;var shown=source.Copy();
-            if(step!=null)foreach(var d in step.damage.Where(d=>d.family=="safe"&&d.id==shown.id&&d.time<=age+.00001f).OrderBy(d=>d.time)){
+            var source=(step==null?idle:step.before)?.pieces.FirstOrDefault(p=>(p.family=="safe"||p.family=="referencevault")&&p.IsAnchor);if(source==null)return null;var shown=source.Copy();
+            if(step!=null)foreach(var d in step.damage.Where(d=>d.family==shown.family&&d.id==shown.id&&d.time<=age+.00001f).OrderBy(d=>d.time)){
+                if(shown.family=="referencevault"){if(d.afterHP<=0)return null;shown.hp=d.afterHP;shown.color=d.afterColor;continue;}
                 if(d.afterHP>0)shown.hp=d.afterHP;
                 else if(finaleLock){
                     if(!BoardModel.TryNextFinaleSafeLock(shown.color,out int nextColor,out int nextQuota))return null;
@@ -39,7 +43,7 @@ namespace HeartOfTheRain.M47 {
         public float OpeningAge{get;private set;}=-1;
         public bool Visible=>root.activeSelf;
         public SafeVisual416(LevelData level,Transform parent){
-            if(!SafePresentation416.EnabledFor(level)||!parent)throw new ArgumentException("Reviewed color-lock safe required");columns=level.columns;rows=level.rows;var safe=level.obstacles.Single(o=>o.family=="safe");wide=safe.safeWidth>=7;full=safe.safeWidth==9;center=new Vector2(safe.x+(safe.safeWidth==4?1.5f:full?4:wide?3:2),safe.y+(safe.safeWidth==4?1.5f:full?2.5f:2));
+            if(!SafePresentation416.EnabledFor(level)||!parent)throw new ArgumentException("Reviewed color-lock safe required");columns=level.columns;rows=level.rows;bool reference=SafePresentation416.ReferenceVault(level);var safe=level.obstacles.Single(o=>o.family==(reference?"referencevault":"safe"));wide=!reference&&safe.safeWidth>=7;full=reference?level.referenceVault.height==6:safe.safeWidth==9;center=reference?new Vector2(safe.x+(level.referenceVault.width-1)*.5f,safe.y+(level.referenceVault.height-1)*.5f):new Vector2(safe.x+(safe.safeWidth==4?1.5f:full?4:wide?3:2),safe.y+(safe.safeWidth==4?1.5f:full?2.5f:2));
             finaleLock=level.FloorRevealedBySafe;
             var texture=Resources.Load<Texture2D>("HOTR_Safe416/Safe");if(!texture)throw new InvalidOperationException("Safe416 artwork missing");material=new Material(Shader.Find("Sprites/Default")){name="Level 10 color-lock safe",mainTexture=texture,hideFlags=HideFlags.HideAndDontSave};preview=Sprite.Create(texture,new Rect(0,0,texture.width,texture.height),new Vector2(.5f,.5f),texture.width,0,SpriteMeshType.FullRect);preview.name="Two-lock treasure safe";
             root=new GameObject("Color-lock safe 416");root.transform.SetParent(parent,false);root.transform.localPosition=new Vector3(center.x-(columns-1)*.5f,center.y-(rows-1)*.5f);
@@ -56,7 +60,7 @@ namespace HeartOfTheRain.M47 {
         float lastOpening=-1,lastAlpha=-1;
         void Draw(float opening,float alpha){if(Mathf.Approximately(lastOpening,opening)&&Mathf.Approximately(lastAlpha,alpha))return;lastOpening=opening;lastAlpha=alpha;float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(opening/.48f));Build(frame,new[]{new Rect(0,0,1,.12f),new Rect(0,.88f,1,.12f),new Rect(0,.12f,.12f,.76f),new Rect(.88f,.12f,.12f,.76f)},alpha,0,0);Build(left,new[]{new Rect(.12f,.12f,.38f,.76f)},alpha,t,-1);Build(right,new[]{new Rect(.5f,.12f,.38f,.76f)},alpha,t,1);}
         public void Sample(BoardSnapshot idle,BoardStep step,float age,float clock,IEnumerable<TimedStep> history){
-            float latest=float.NegativeInfinity;foreach(var h in history)foreach(var removed in h.step.removed)if(removed.cause=="safe_open"){float contact=h.start+Mathf.Max(0,removed.time-h.leadIn);if(clock>=contact&&contact>latest)latest=contact;}
+            float latest=float.NegativeInfinity;foreach(var h in history)foreach(var removed in h.step.removed)if(removed.cause=="safe_open"){float contact=h.start+BoardPlayback.ClockTime(removed.time,h.leadIn,h.holdAt,h.holdFor,h.windup);if(clock>=contact&&contact>latest)latest=contact;}
             OpeningAge=clock-latest;Opening=OpeningAge>=0&&OpeningAge<OpenSeconds;bool locked=SafePresentation416.Visible(idle,step,age,finaleLock)!=null;root.SetActive(locked||Opening);if(!root.activeSelf)return;Draw(Opening?OpeningAge:0,Opening?1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.44f,OpenSeconds,OpeningAge)):1);
         }
         static void Destroy(UnityEngine.Object value){if(!value)return;if(Application.isPlaying)UnityEngine.Object.Destroy(value);else UnityEngine.Object.DestroyImmediate(value);}

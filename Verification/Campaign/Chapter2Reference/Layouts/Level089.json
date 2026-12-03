@@ -1,0 +1,86 @@
+{
+  "level": 89,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "##FF#FF##",
+    "#FFFFFFF#",
+    "FFFFFFFFF",
+    "FFFFFFFFF",
+    "FFFF!FFFF",
+    "KFFFFFFFK",
+    "KKFFFFFKK",
+    "KKKFFFKKK",
+    "KKKKFKKKK",
+    "#KKK#KKK#",
+    "##KK#KK##"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile",
+    "!": "opening TNT visible in native entry; entitlement provenance not isolated"
+  },
+  "moves": 17,
+  "goals": {
+    "knights": 30,
+    "foliage": 53,
+    "soil": 30
+  },
+  "actors": [],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_c10aac06-1fbd-4a79-9bea-72f8afe1e831/Screens/20261121T015805_053849400_L089_OpeningSettled.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_89_FIELD_NOTES.md",
+      "sha256": "a28c664146527efd47c15f64b24ccd298d52bf2634f199e4120e42f3801b72c9"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      214.0,
+      480.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "The central opening TNT is directly visible and required to open the entirely blocked board; native level-versus-event entitlement provenance remains unisolated.",
+    "Topmost flower positions are partly behind the competition strip; mask edges remain visible."
+  ],
+  "floor": {
+    "type": "soil",
+    "where": "every Knight footprint, 30 cells"
+  },
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred",
+  "authoredPowersTopDown": [
+    {
+      "x": 4,
+      "row": 4,
+      "type": "bomb"
+    }
+  ]
+}

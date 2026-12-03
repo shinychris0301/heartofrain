@@ -1,0 +1,93 @@
+{
+    "utc": "2026-11-09T11:49:26.8190718Z",
+    "status": "PASS_NATIVE_GAMEPLAY_AUDIT_WITH_DIAGNOSTICS",
+    "allocationCounter": "UNAVAILABLE_POSITIVE_CONTROL_NOT_OBSERVED; no zero-allocation claim",
+    "campaign": "E:\\Projects\\Heart_of_the_Rain\\Unity\\Assets\\HeartOfTheRain\\M47\\Data\\Levels",
+    "scope": "Native Unity custom model/stress checks and sampled obstacle phase diagnostics. No physical-device, balance, durable-profile or service certification.",
+    "checks": 18157,
+    "naturalBoards": 150,
+    "naturalActions": 1194,
+    "pairCases": 700,
+    "toolCases": 200,
+    "failures": [],
+    "obstacleBoundaries": [
+        {
+            "family": "stone",
+            "status": "NO_BOUNDARY_DISCONTINUITY",
+            "matchBody": "absent",
+            "nextBody": "absent",
+            "hp": 1,
+            "pieceId": 81,
+            "shownAtMatchEnd": 0,
+            "actualAfterMatch": 0,
+            "matchSeconds": 0.6649999618530273,
+            "hitAt": 0.05000000074505806,
+            "sampledClipSeconds": 0.6149999499320984
+        },
+        {
+            "family": "stone",
+            "status": "NO_BOUNDARY_DISCONTINUITY",
+            "matchBody": "obstacle/stone/Stone_Hit_2",
+            "nextBody": "obstacle/stone/Stone_Hit_2",
+            "hp": 2,
+            "pieceId": 81,
+            "shownAtMatchEnd": 1,
+            "actualAfterMatch": 1,
+            "matchSeconds": 0.5628427267074585,
+            "hitAt": 0.05000000074505806,
+            "sampledClipSeconds": 0.5128427147865295
+        },
+        {
+            "family": "moss",
+            "status": "NO_BOUNDARY_DISCONTINUITY",
+            "matchBody": "absent",
+            "nextBody": "absent",
+            "hp": 1,
+            "pieceId": 81,
+            "shownAtMatchEnd": 0,
+            "actualAfterMatch": 0,
+            "matchSeconds": 0.6649999618530273,
+            "hitAt": 0.05000000074505806,
+            "sampledClipSeconds": 0.6149999499320984
+        },
+        {
+            "family": "moss",
+            "status": "NO_BOUNDARY_DISCONTINUITY",
+            "matchBody": "obstacle/moss/Overgrowth_Hit_2",
+            "nextBody": "obstacle/moss/Overgrowth_Hit_2",
+            "hp": 2,
+            "pieceId": 81,
+            "shownAtMatchEnd": 1,
+            "actualAfterMatch": 1,
+            "matchSeconds": 0.5628427267074585,
+            "hitAt": 0.05000000074505806,
+            "sampledClipSeconds": 0.5128427147865295
+        },
+        {
+            "family": "gate",
+            "status": "NO_BOUNDARY_DISCONTINUITY",
+            "matchBody": "absent",
+            "nextBody": "absent",
+            "hp": 1,
+            "pieceId": 81,
+            "shownAtMatchEnd": 0,
+            "actualAfterMatch": 0,
+            "matchSeconds": 0.6649999618530273,
+            "hitAt": 0.05000000074505806,
+            "sampledClipSeconds": 0.6149999499320984
+        },
+        {
+            "family": "gate",
+            "status": "NO_BOUNDARY_DISCONTINUITY",
+            "matchBody": "obstacle/gate/Sluice_Hit_2",
+            "nextBody": "obstacle/gate/Sluice_Hit_2",
+            "hp": 2,
+            "pieceId": 81,
+            "shownAtMatchEnd": 1,
+            "actualAfterMatch": 1,
+            "matchSeconds": 0.5628427267074585,
+            "hitAt": 0.05000000074505806,
+            "sampledClipSeconds": 0.5128427147865295
+        }
+    ]
+}

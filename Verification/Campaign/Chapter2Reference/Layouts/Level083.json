@@ -1,0 +1,119 @@
+{
+  "level": 83,
+  "columns": 8,
+  "rows": 10,
+  "gridTopDown": [
+    "KK?y?bKK",
+    "KKr?brKK",
+    "KK??bgKK",
+    "KKggyrKK",
+    "KKrrgrKK",
+    "KKBBBBKK",
+    "KKBBBBKK",
+    "KKBBBBKK",
+    "KKBBBBKK",
+    "KK####KK"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 17,
+  "goals": {
+    "knights": 40,
+    "lights": 16
+  },
+  "actors": [
+    {
+      "type": "LightCabinet",
+      "anchor": [
+        2,
+        5
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "lights": 4
+    },
+    {
+      "type": "LightCabinet",
+      "anchor": [
+        4,
+        5
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "lights": 4
+    },
+    {
+      "type": "LightCabinet",
+      "anchor": [
+        2,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "lights": 4
+    },
+    {
+      "type": "LightCabinet",
+      "anchor": [
+        4,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "lights": 4
+    }
+  ],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_41dceefc-8a0b-4ba0-a27b-9910689e385f/Screens/20261120T005638_226346300_BS_L083_Opening.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_83_FIELD_NOTES.md",
+      "sha256": "8d744eb2f3ad8f9aca7924ab14da63567ca90263fc8cca1d60114b713637dcee"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      243.7,
+      510.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [],
+  "floor": null,
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred"
+}

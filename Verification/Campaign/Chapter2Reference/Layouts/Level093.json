@@ -1,0 +1,258 @@
+{
+  "level": 93,
+  "columns": 8,
+  "rows": 10,
+  "gridTopDown": [
+    "b?y?rygb",
+    "gbygyy?g",
+    "bgbrr?ry",
+    "rgrryy?y",
+    "SSSSSSSS",
+    "SSSSSSSS",
+    "DDDDDDDD",
+    "DDDDDDDD",
+    "SSSSSSSS",
+    "SSSSSSSS"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 21,
+  "goals": {
+    "swords": 80,
+    "soil": 48
+  },
+  "actors": [
+    {
+      "type": "SwordRack",
+      "anchor": [
+        0,
+        4
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        2,
+        4
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        4,
+        4
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        6,
+        4
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        0,
+        8
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        2,
+        8
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        4,
+        8
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    },
+    {
+      "type": "SwordRack",
+      "anchor": [
+        6,
+        8
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "swords": 10,
+      "stage": "closed"
+    }
+  ],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_1f008e3b-6ecb-4b89-aadb-d643d9bf294e/Screens/20261121T035331_180567300_L093_PlayTimedRocket_after.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_91_93_FIELD_NOTES.md",
+      "sha256": "7a76517412193cb58381a449e96098743c5bab1bdf6fd3c6c5e2d654c831e0a7"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      243.7,
+      510.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "32 soil cells are concealed beneath the eight racks; 16 exposed cells occupy rows6–7.",
+    "Entry powers from Lucky/active timed effects replace ordinary tiles in top workspace."
+  ],
+  "floor": {
+    "type": "soil",
+    "rows": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111"
+    ]
+  },
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred",
+  "initiallyEmptyCellsTopDown": [
+    {
+      "x": 0,
+      "row": 6
+    },
+    {
+      "x": 1,
+      "row": 6
+    },
+    {
+      "x": 2,
+      "row": 6
+    },
+    {
+      "x": 3,
+      "row": 6
+    },
+    {
+      "x": 4,
+      "row": 6
+    },
+    {
+      "x": 5,
+      "row": 6
+    },
+    {
+      "x": 6,
+      "row": 6
+    },
+    {
+      "x": 7,
+      "row": 6
+    },
+    {
+      "x": 0,
+      "row": 7
+    },
+    {
+      "x": 1,
+      "row": 7
+    },
+    {
+      "x": 2,
+      "row": 7
+    },
+    {
+      "x": 3,
+      "row": 7
+    },
+    {
+      "x": 4,
+      "row": 7
+    },
+    {
+      "x": 5,
+      "row": 7
+    },
+    {
+      "x": 6,
+      "row": 7
+    },
+    {
+      "x": 7,
+      "row": 7
+    }
+  ]
+}

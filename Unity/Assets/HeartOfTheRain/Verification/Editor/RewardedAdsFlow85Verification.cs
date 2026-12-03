@@ -302,6 +302,8 @@ namespace HeartOfTheRain.Verification {
             Need(notShown.TimedOut(false,true,1f),"UnshownAdCannotLeaveShopBusyForever");
             var neverLostFocus=new LocalAdPresentationWait149();
             for(int i=0;i<240;i++)Need(!neverLostFocus.TimedOut(true,true,1f),"ShownAdWithoutFocusSignalMustWaitForSdkDismissal");
+            for(int i=0;i<59;i++)Need(!neverLostFocus.TimedOut(true,true,1f),"ShownAdWithoutFocusSignalWaitsBeyondLongestCarousel");
+            Need(neverLostFocus.TimedOut(true,true,1f),"ShownAdWithoutFocusSignalEventuallyReleasesAfterFiveMinutes");
         }
         static void StaleOwnerAndUnwind(){using(var f=new Fixture("stale")){
             var oldDriver=f.Watch();var old=f.providers[0];f.access=false;f.flow.Invalidate();old.Emit(RewardedSignal85.Shown);old.Emit(RewardedSignal85.CompletedInfoOnly);

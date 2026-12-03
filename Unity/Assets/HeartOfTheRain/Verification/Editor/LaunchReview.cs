@@ -48,7 +48,7 @@ namespace HeartOfTheRain.Verification
             Check(Application.CanStreamedLevelBeLoaded(LaunchPage.GameScenePath),"Target scene unavailable");
             Check(page.keyArt&&page.keyArt.width==941&&page.keyArt.height==1672,"Approved loading background is missing or its import resolution changed");
             Check(page.logoRussian&&page.logoRussian.width==1280&&page.logoRussian.height==640,"Golden Heart launch logo is not bound");
-            Check(PlayerSettings.productName=="Golden Heart: Legend of Murom","Visible app name changed");
+            Check(PlayerSettings.productName=="Золотое сердце: Легенда Мурома","Visible app name changed");
             Check(page.font!=null,"Launch font missing");
             var icon=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/HeartOfTheRain/App/Launch/Art/App_Icon_R1.png");
             var slots=PlayerSettings.GetPlatformIcons(NamedBuildTarget.Android,HeartOfTheRain.App.Launch.Editor.LaunchSetup.LegacyIconKind);Check(slots.Length>0&&slots.All(s=>s.GetTexture()==icon),"Android legacy icon slots differ");

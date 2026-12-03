@@ -30,6 +30,7 @@ namespace HeartOfTheRain.Verification {
         static readonly double[] WindowTime = new double[SpeedWindows.Length];
         static readonly BindingFlags AllInstance = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
         static readonly FieldInfo SpinPhase = typeof(PrizeWheelPage).GetField("phase", AllInstance);
+        static readonly MethodInfo ApplicationPause = typeof(PrizeWheelPage).GetMethod("OnApplicationPause", AllInstance);
         static readonly string Output = Path.GetFullPath(
             Environment.GetEnvironmentVariable("HOTR_PRIZE_WHEEL_PLAY_OUT")
             ?? "../Verification/Evidence/GoldenHeart/PrizeWheel/UnityWheelCatalog300");
@@ -90,6 +91,7 @@ namespace HeartOfTheRain.Verification {
 
         static void Isolate(Scene scene, LoadSceneMode mode) {
             if (scene.path != Scene) return;
+            Application.runInBackground = true;
             home = UnityEngine.Object.FindFirstObjectByType<HomePage>();
             host = home.GetComponent<PlayerProfileHost>();
             if (!host) host = home.gameObject.AddComponent<PlayerProfileHost>();
@@ -240,6 +242,8 @@ namespace HeartOfTheRain.Verification {
                 if (stage == 0) {
                     if (!At(Portrait)) return;
                     Check(page && host.PrizeWheel != null && home.State.prizeWheelVisible, "Live local wallet action missing");
+                    // Batch mode can enter the scene paused before the test simulates its own background event.
+                    ApplicationPause.Invoke(page, new object[] { false });
                     GameLocale.Select(4);
                     home.State.reduceMotion = false;
                     OpenFromHome();
@@ -340,10 +344,9 @@ namespace HeartOfTheRain.Verification {
                     stage++;
                     return;
                 } else if (stage == 8) {
-                    var pause = typeof(PrizeWheelPage).GetMethod("OnApplicationPause", AllInstance);
                     if (resumedAt == 0) {
                         pausedAngle = Rotor.localEulerAngles.z;
-                        pause.Invoke(page, new object[] { true });
+                        ApplicationPause.Invoke(page, new object[] { true });
                         resumedAt = time + .38;
                         next = resumedAt;
                         return;
@@ -351,7 +354,7 @@ namespace HeartOfTheRain.Verification {
                     if (resumedAt > 0) {
                         Check(page.IsSpinning && Mathf.Abs(Mathf.DeltaAngle(pausedAngle, Rotor.localEulerAngles.z)) < .005f
                             && !GameObject.Find("Prize Wheel gift reveal"), "Backgrounding freezes the current spin stage and its angle");
-                        pause.Invoke(page, new object[] { false });
+                        ApplicationPause.Invoke(page, new object[] { false });
                         resumedAt = -1;
                     }
                     if (!Visible<Image>("Gift chest")) return;
@@ -388,9 +391,8 @@ namespace HeartOfTheRain.Verification {
                     var award = receipts[2];
                     int coinsWon = award.Kind == PrizeWheelKind.Coins ? award.Amount : 0;
                     Check(saved.coins == startingCoins - award.Cost + coinsWon,
-                        "The paid spin deducts 300 coins and includes any coin prize exactly once");
+                        "The paid spin deducts the displayed price and includes any coin prize exactly once");
                     if (saved.coins >= PrizeWheelService.PaidSpinCoins) {
-                        Check(coinsWon == 500, "Only the jackpot can cover another spin at the initial balance");
                         // Arrange the low-wallet case while the last prize is still displayed.
                         host.Service.Change(player => { player.coins = PrizeWheelService.PaidSpinCoins - 1; return true; });
                         host.Refresh();

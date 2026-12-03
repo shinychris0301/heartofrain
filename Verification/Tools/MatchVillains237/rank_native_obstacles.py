@@ -5,7 +5,7 @@ from __future__ import annotations
 def prioritize(board, moves):
     rows, cols = len(board), len(board[0])
     targets = {(r, c) for r, row in enumerate(board) for c, value in enumerate(row)
-               if value in ("C", "A", "V")}
+               if value in ("C", "A", "V", "U")}
     for move in moves:
         action = move.get("action", "ordinary_swap")
         contacts = set()
@@ -16,6 +16,13 @@ def prioritize(board, moves):
             setup = move["heuristic_score"]-8*len(move.get("adjacent_crate_cells", []))
             score = setup+24*len(contacts)
             method = "cardinal_contacts_plus_existing_shape_setup"
+        elif action == "known_power_gem_swap" and move.get("power_types") == ["Orb"]:
+            color = move.get("from_gem_color")
+            color_cells = {(r,c) for r,row in enumerate(board) for c,value in enumerate(row) if value == color}
+            contacts = {(r+dr,c+dc) for r,c in color_cells for dr,dc in ((-1,0),(1,0),(0,-1),(0,1))
+                        if (r+dr,c+dc) in targets}
+            score = 24+min(20,len(color_cells))+24*len(contacts)
+            method = "selected_ordinary_color_adjacency_proxy"
         elif action == "known_power_tap":
             r, c = move["from_cell"]
             kind = move["power_types"][0]
@@ -37,6 +44,6 @@ def prioritize(board, moves):
         move["native_obstacle_priority"] = dict(
             score=score, method=method,
             potential_contacts=[dict(cell=[r, c], appearance=board[r][c]) for r, c in sorted(contacts)],
-            qualification="Appearance-only planning. V/C/A stay unswappable. No damage, HP, footprint, remote flight, cascade or removal prediction.")
+            qualification="Appearance-only planning. V/C/A/U stay unswappable; U patches are not actor counts. No damage, HP, footprint, remote flight, cascade or removal prediction.")
     return sorted(moves, key=lambda m: (-m["native_obstacle_priority"]["score"],
                                          -m["confidence"], m["from_cell"]))

@@ -1,0 +1,332 @@
+{
+  "build": {
+    "package": "com.hotr.rocket138qa",
+    "sha256": "0eaed989a37b27831c86e764b49c4711316661a43795c4bb07e15a90da291b56",
+    "bytes": 263306847,
+    "arm64": true,
+    "offline": true,
+    "build398CompilerSHA256": "d525388c2b7b7ea218d4336f5efeae97582c2d6363a7bda4de45f29ce86efde7",
+    "fixedCompilerSHA256": "0c64967690203edd5bcb27a8da289f29e477ab7c6de19db2dafcd76f73ca6aac",
+    "workerSHA256": "4bb771ae1a8bcc2e0625ec121f76d9757fe102b81abc52c479942d8e9755d075"
+  },
+  "device": "realme Note 60x (RMX3938)",
+  "android": "16",
+  "trialPairs": [
+    {
+      "branch": "27",
+      "comparison": {
+        "file": "Level138-Phone-27.mp4",
+        "sha256": "2f4ff44bea128a329f10a14e923274d67e2b538aaea82e237712392b57889c89",
+        "offsetsToAttack": [
+          11.175951094327813,
+          11.437817877018825
+        ]
+      },
+      "trials": [
+        {
+          "mode": "398",
+          "device": "realme RMX3938",
+          "renderer": "Vulkan",
+          "unity": "6000.3.27f1",
+          "gestureSetup": {
+            "kind": "swap",
+            "reason": "",
+            "x": 5,
+            "y": 5,
+            "toX": 6,
+            "toY": 5,
+            "booster": -1,
+            "accepted": true
+          },
+          "gestureAttack": {
+            "kind": "tap",
+            "reason": "",
+            "x": 3,
+            "y": 5,
+            "toX": -1,
+            "toY": -1,
+            "booster": -1,
+            "accepted": true
+          },
+          "opening": "e8197c91831d23f2",
+          "afterSetup": "d76cb2ad45cad1fb",
+          "settled": "975a3c024f415c51",
+          "playback": [
+            {
+              "id": 382,
+              "parent": 0,
+              "kind": 5,
+              "trackBegin": 0.05637,
+              "ignition": 0.37637,
+              "rawClockHold": 0.0,
+              "longestStationaryHead": 0,
+              "frame": 3715
+            },
+            {
+              "id": 210,
+              "parent": 382,
+              "kind": 21,
+              "trackBegin": 0.4478,
+              "ignition": 0.5478,
+              "rawClockHold": 0.0,
+              "longestStationaryHead": 0,
+              "frame": 3715
+            },
+            {
+              "id": 302,
+              "parent": 210,
+              "kind": 5,
+              "trackBegin": 0.5728,
+              "ignition": 0.8528,
+              "rawClockHold": 1.7340788841247559,
+              "longestStationaryHead": 1.7,
+              "frame": 3715
+            },
+            {
+              "id": 479,
+              "parent": 210,
+              "kind": 5,
+              "trackBegin": 0.5728,
+              "ignition": 0.8528,
+              "rawClockHold": 1.7340788841247559,
+              "longestStationaryHead": 1.7,
+              "frame": 3715
+            }
+          ],
+          "settledSeconds": 5.767038841993781,
+          "rawVideo": {
+            "clip": "398-27-Level138.mp4",
+            "sha256": "6cceeb9d5b75a74b862b9caf97c3acc088b2847ac283d7b718deacd5f23815d0",
+            "bytes": 30741970
+          }
+        },
+        {
+          "mode": "fixed",
+          "device": "realme RMX3938",
+          "renderer": "Vulkan",
+          "unity": "6000.3.27f1",
+          "gestureSetup": {
+            "kind": "swap",
+            "reason": "",
+            "x": 5,
+            "y": 5,
+            "toX": 6,
+            "toY": 5,
+            "booster": -1,
+            "accepted": true
+          },
+          "gestureAttack": {
+            "kind": "tap",
+            "reason": "",
+            "x": 3,
+            "y": 5,
+            "toX": -1,
+            "toY": -1,
+            "booster": -1,
+            "accepted": true
+          },
+          "opening": "e8197c91831d23f2",
+          "afterSetup": "d76cb2ad45cad1fb",
+          "settled": "975a3c024f415c51",
+          "playback": [
+            {
+              "id": 382,
+              "parent": 0,
+              "kind": 5,
+              "trackBegin": 0.04149,
+              "ignition": 0.36149,
+              "rawClockHold": 0.0,
+              "longestStationaryHead": 0,
+              "frame": 906
+            },
+            {
+              "id": 210,
+              "parent": 382,
+              "kind": 21,
+              "trackBegin": 0.43291,
+              "ignition": 0.53291,
+              "rawClockHold": 0.0,
+              "longestStationaryHead": 0,
+              "frame": 906
+            },
+            {
+              "id": 302,
+              "parent": 210,
+              "kind": 5,
+              "trackBegin": 0.55791,
+              "ignition": 0.83791,
+              "rawClockHold": 0.0,
+              "longestStationaryHead": 0,
+              "frame": 906
+            },
+            {
+              "id": 479,
+              "parent": 210,
+              "kind": 5,
+              "trackBegin": 0.55791,
+              "ignition": 0.83791,
+              "rawClockHold": 0.0,
+              "longestStationaryHead": 0,
+              "frame": 906
+            }
+          ],
+          "settledSeconds": 5.749402727000415,
+          "rawVideo": {
+            "clip": "fixed-27-Level138.mp4",
+            "sha256": "d4853b709f72142a40f8e5aa75991789b90f66ff93e2b1e706e4af818edcef58",
+            "bytes": 31385906
+          }
+        }
+      ]
+    },
+    {
+      "branch": "26",
+      "comparison": {
+        "file": "Level138-Phone-26.mp4",
+        "sha256": "70990b8da24c03bb51f84b95950e27fd0f04c02d6cd8c5c24d5432266261393e",
+        "offsetsToAttack": [
+          11.28838817232366,
+          11.443128235647842
+        ]
+      },
+      "trials": [
+        {
+          "mode": "398",
+          "device": "realme RMX3938",
+          "renderer": "Vulkan",
+          "unity": "6000.3.27f1",
+          "gestureSetup": {
+            "kind": "swap",
+            "reason": "",
+            "x": 5,
+            "y": 5,
+            "toX": 6,
+            "toY": 5,
+            "booster": -1,
+            "accepted": true
+          },
+          "gestureAttack": {
+            "kind": "tap",
+            "reason": "",
+            "x": 4,
+            "y": 3,
+            "toX": -1,
+            "toY": -1,
+            "booster": -1,
+            "accepted": true
+          },
+          "opening": "e8197c91831d23f2",
+          "afterSetup": "d76cb2ad45cad1fb",
+          "settled": "6ef865b9a9399f34",
+          "playback": [
+            {
+              "id": 302,
+              "parent": 0,
+              "kind": 5,
+              "trackBegin": 0.02434,
+              "ignition": 0.34434,
+              "rawClockHold": 0.0,
+              "longestStationaryHead": 0,
+              "frame": 870
+            },
+            {
+              "id": 479,
+              "parent": 302,
+              "kind": 5,
+              "trackBegin": 0.85149,
+              "ignition": 1.13149,
+              "rawClockHold": 0.0,
+              "longestStationaryHead": 0,
+              "frame": 870
+            },
+            {
+              "id": 382,
+              "parent": 479,
+              "kind": 5,
+              "trackBegin": 1.5672,
+              "ignition": 1.8472,
+              "rawClockHold": 0.0,
+              "longestStationaryHead": 0,
+              "frame": 870
+            }
+          ],
+          "settledSeconds": 3.737345765985083,
+          "rawVideo": {
+            "clip": "398-26-Level138.mp4",
+            "sha256": "e138ea00f36f10526e2e4ac039eea5f7b6ab6e3f96cfad5d144943cda5a8decb",
+            "bytes": 30427167
+          }
+        },
+        {
+          "mode": "fixed",
+          "device": "realme RMX3938",
+          "renderer": "Vulkan",
+          "unity": "6000.3.27f1",
+          "gestureSetup": {
+            "kind": "swap",
+            "reason": "",
+            "x": 5,
+            "y": 5,
+            "toX": 6,
+            "toY": 5,
+            "booster": -1,
+            "accepted": true
+          },
+          "gestureAttack": {
+            "kind": "tap",
+            "reason": "",
+            "x": 4,
+            "y": 3,
+            "toX": -1,
+            "toY": -1,
+            "booster": -1,
+            "accepted": true
+          },
+          "opening": "e8197c91831d23f2",
+          "afterSetup": "d76cb2ad45cad1fb",
+          "settled": "6ef865b9a9399f34",
+          "playback": [
+            {
+              "id": 302,
+              "parent": 0,
+              "kind": 5,
+              "trackBegin": 0.02012,
+              "ignition": 0.34012,
+              "rawClockHold": 0.0,
+              "longestStationaryHead": 0,
+              "frame": 884
+            },
+            {
+              "id": 479,
+              "parent": 302,
+              "kind": 5,
+              "trackBegin": 0.48297,
+              "ignition": 0.76297,
+              "rawClockHold": 0.0,
+              "longestStationaryHead": 0,
+              "frame": 884
+            },
+            {
+              "id": 382,
+              "parent": 479,
+              "kind": 5,
+              "trackBegin": 0.90583,
+              "ignition": 1.18583,
+              "rawClockHold": 0.0,
+              "longestStationaryHead": 0,
+              "frame": 884
+            }
+          ],
+          "settledSeconds": 3.719487382011721,
+          "rawVideo": {
+            "clip": "fixed-26-Level138.mp4",
+            "sha256": "9224a22af69247b3e52e7f559498633e76193885ac40f6eb5b8bde337875e5da",
+            "bytes": 30354405
+          }
+        }
+      ]
+    }
+  ],
+  "productionVersion": 398,
+  "originalSaveHashesMatch": true
+}

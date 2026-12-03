@@ -1,0 +1,52 @@
+{
+  "sha256": "222b05c40d78c4a9f6fc72b0ea7fab47aceed5a51b7cafa1a2bfdf6615160c25",
+  "chapter": 2,
+  "playerClearsOnEntry": 50,
+  "journeyCapture": "Journey-Chapter2.webp",
+  "readerArtwork": "Chapter02_GoldenHeart.png",
+  "readerCorrelation": 0.9958,
+  "archiveReturnMeanPixelDifference": 0.0,
+  "level51": {
+    "level": 51,
+    "inputs": [
+      {
+        "android": [
+          "swipe",
+          732,
+          543,
+          826,
+          543,
+          140
+        ],
+        "movesRead": 22,
+        "screenshot": "L051-AfterFirstSwipe.webp"
+      }
+    ],
+    "home": "L051-Home.webp",
+    "preview": "L051-Preview.webp",
+    "seed": 1881177214,
+    "definitionSHA256": "68154c5a5bf09548470ad807144b0f5ed75df02aec040fc5e448a3d533565826",
+    "before": {
+      "coins": 4750,
+      "stars": 50,
+      "lives": 5,
+      "completed": 50,
+      "currentLevel": 50,
+      "tools": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "starting": [
+        7,
+        7,
+        6,
+        5
+      ]
+    },
+    "opening": "L051-PlayableOpening.webp",
+    "openingMoves": 23,
+    "status": "First move accepted"
+  }
+}

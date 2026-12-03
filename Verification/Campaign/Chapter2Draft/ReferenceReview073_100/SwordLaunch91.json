@@ -1,0 +1,32 @@
+{
+    "status": "PASS_TEN_SLOTS_AND_GAMEPLAYSCREEN_SWORD_FLIGHT",
+    "texture": "Sword",
+    "step": "powerFall",
+    "definitionSHA256": "c5836a061f0997119d8fd966231e17841529e6db0bbe0df0649c87c18f1c9baa",
+    "imageSHA256": "1039af4a1b1768fc3778ffc514c436db18addefd9ab5bfd98059f65bf77ad7ed",
+    "openingFingerprint": "feef62c44fdcdd42",
+    "inputs": [
+        {
+            "kind": "swap",
+            "before": "feef62c44fdcdd42",
+            "after": "47d4870499e5ff97",
+            "ax": 4,
+            "ay": 0,
+            "bx": 5,
+            "by": 0
+        }
+    ],
+    "seed": 91257,
+    "action": 1,
+    "rackX": 5,
+    "rackY": 2,
+    "width": 720,
+    "height": 1600,
+    "launch": 0.3100000023841858,
+    "observedAge": 0.5289194583892822,
+    "arrival": 0.7899999618530273,
+    "offsetX": 1.1200000047683716,
+    "offsetY": 0.7800000309944153,
+    "screenX": 458.8533935546875,
+    "screenY": 1045.2252197265625
+}

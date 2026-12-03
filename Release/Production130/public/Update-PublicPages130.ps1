@@ -2,7 +2,11 @@
 # The named lease serializes this updater. Other administrators' edits are observed
 # by hash/DACL checks; those checks do not atomically exclude arbitrary foreign writes.
 [CmdletBinding()]
-param([Parameter(Mandatory=$true)][string]$SourceDirectory,[switch]$Check)
+param(
+    [Parameter(Mandatory=$true)][string]$SourceDirectory,
+    [ValidateSet('2026-10-31','2026-11-01','2026-11-21')][string]$ExpectedCurrentRevision='2026-10-31',
+    [switch]$Check
+)
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 
@@ -111,10 +115,15 @@ function Get-PagesPublic122([string]$Name) {
         } finally { $input122.Dispose();$body122.Dispose() }
     } finally { $response122.Close() }
 }
-function Invoke-PagesUpdate122([string]$Source,[string]$Root,[string]$Caddy,[bool]$CheckOnly) {
+function Invoke-PagesUpdate122([string]$Source,[string]$Root,[string]$Caddy,[bool]$CheckOnly,[string]$ExpectedRevision='2026-10-31') {
     $names122=@('privacy.html','support.html','terms.html')
-    # Only the exact published 31 October edition or this approved revision may be replaced.
+    # Replace only the pinned prior edition or files that already match the candidate.
     $old122=@{'privacy.html'='324cf228c8b129ef1c930033c295b09cd505b97b852f98bae6f0e13b800be247';'support.html'='7958442598840152ebc5f516aaa7843bac5f5ca6258d0d75e00ea619e8da0849';'terms.html'='46f86a5d0d48847ab9453c891518e48e5d01b36f2bedf8e2b63f8450f5f951a4'}
+    if($ExpectedRevision -eq '2026-11-01') {
+        $old122=@{'privacy.html'='03051102b571923b220c6ff7446f70393be7bd946cf6bb5aa374414258d9939a';'support.html'='7958442598840152ebc5f516aaa7843bac5f5ca6258d0d75e00ea619e8da0849';'terms.html'='3f1e41b5e2ecbbc34c0441bf0c1823b15056ffce9739688f207d01941bedbf70'}
+    } elseif($ExpectedRevision -eq '2026-11-21') {
+        $old122=@{'privacy.html'='879369513a456e7ca19cdbdd0825a017ecf8fdb773c93d95ba2a960ee27d2ff0';'support.html'='2650f116b8ce31ad5861ecdb1371636bf16375d0a2f33e7a9262eec4e27eb0b4';'terms.html'='610388f53088d8559e122cf2d49a73c10c10d5008cee0dff517c2a0cfdea8e57'}
+    }
     $result122=[ordered]@{status='blocked';ok=$false;checkOnly=$CheckOnly;changedPages=@();rolledBackPages=@();concurrentPagesPreserved=@();caddyUnchanged=$false;publicChecks=@();backendMutationRequested=$false;caddyReloaded=$false;concurrencyScope='named_mutex_for_this_updater; observed_hash_guards_for_other_writers'}
     $original122=@{};$next122=@{};$acl122=@{};$pending122=@{};$applied122=[Collections.Generic.List[string]]::new();$caddyHash122=$null;$lease122=$null
     try {
@@ -201,6 +210,6 @@ function Invoke-PagesUpdate122([string]$Source,[string]$Root,[string]$Caddy,[boo
     return [pscustomobject]$result122
 }
 
-$receipt122=Invoke-PagesUpdate122 $SourceDirectory 'C:\ProgramData\HeartOfTheRain\public-draft122' 'C:\ProgramData\HeartOfTheRain\services\Caddyfile' ([bool]$Check)
+$receipt122=Invoke-PagesUpdate122 $SourceDirectory 'C:\ProgramData\HeartOfTheRain\public-draft122' 'C:\ProgramData\HeartOfTheRain\services\Caddyfile' ([bool]$Check) $ExpectedCurrentRevision
 $receipt122|ConvertTo-Json -Depth 8 -Compress
 if (-not$receipt122.ok) { exit 1 }

@@ -1,0 +1,33 @@
+# Level 134 Knight bank
+
+## Reference footage review
+
+Coordinates below are zero-based, with rows counted from the top. The opening has eight visible helmets in each of columns 3, 4 and 5, plus four in column 6. The HUD starts at 60. A direct hit breaks the helmet into scattered pieces and counts one toward the goal. Surviving helmets fall within their column. Columns 3–5 feed new helmets from their top entrance until their supply runs out. In attempt 2, the first move matches three gems at row 5, columns 6–8, directly beside two helmets. The HUD stays at 60 and all 28 helmets remain. [Before the adjacent match](../../../../Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071256_140772700_L134_A2_FastV26_1_before.png) · [After the adjacent match](../../../../Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071310_439970300_L134_A2_FastV26_2_before.png)
+
+| Attempt and move | Video time | Helmet goal | Contact and refill evidence |
+|---|---|---|---|
+| 1, move 3 | 00:38.5–00:40.0 | 60 → 48 | The TNT destroys five helmets each in columns 4 and 5 and two in column 6. Columns 4 and 5 refill with helmets. The two gaps in column 6 fill with gems. |
+| 1, move 6 | 01:22.3–01:25.4 | 48 → 45 → 36 → 27 → 22 | The rocket and three grenades collect 9, 8 and 9 helmets from columns 3, 4 and 5 respectively. Their settled visible counts are 8, 6 and 4, with two helmets still visible in column 6. Columns 4 and 5 are depleted, leaving two unissued helmets in column 3. |
+| 2, move 10 | 01:08.0–01:10.0 | 54 → 45 → 36 → 29 | Each of the first two grenades collects three helmets per lane in columns 3–5. The third collects two each from columns 4 and 5 and three from column 6. The remaining column 6 helmet falls from row 6 to row 9. Columns 3–5 all return to eight visible helmets. |
+
+[Attempt 1 footage](../../../../Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Video/MV237_20261129T065201_643162800_0001.mp4) · [Attempt 2 footage](../../../../Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Video/MV237_20261129T071428_890627500_0001.mp4) · [Settled frame index](Reference.json)
+
+The contact counts and settled frames imply 11 reserve helmets each for columns 3 and 4, 10 for column 5 and zero for column 6. In attempt 2, the two rockets before move 10 each consume one reserve per lane in columns 3–5. After move 10, four reserves remain. The next horizontal rocket, on move 13, still refills columns 3 and 4, while a gem takes the top slot of column 5. The later frames assign the final two reserves to column 3. [Before move 13](../../../../Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071632_368019600_L134_A2_FastV26_13_before.png) · [After move 13](../../../../Evidence/MatchVillains237/ADBBlueStacks/Boot_e842e072-a755-49b1-b821-55336878a216/Screens/20261129T071642_133259700_L134_A2_FastV26_14_before.png)
+
+## Corrected gameplay
+
+Each direct hit removes the helmet and emits fragments cut from the game's painted helmet. The surviving pieces fall, and the dedicated entrances replenish each column until its supply is spent. The three supplies are saved independently. Older attempts retain their saved layout and their remaining total, which is distributed proportionally across the authored lanes on load. The native regression checks shattering, gravity, goal accounting and saved attempts. The authored seed cleared all four goals in 19 of 26 moves on the Unity GameplayScreen. [Opening](../../Openings/Level134.webp) · [Clear replay](../../Replays/Level134.json) · [Regression assertions](../../../../../Unity/Assets/HeartOfTheRain/Verification/Editor/ChapterThreeReview.cs)
+
+A Hammer hit at the bottom of the fourth helmet column moved the helmet above into the gap and reduced the goal from 60 to 59. That column used no reserve. The two captures show the fall and the settled board with all four objective icons. [Helmet falling](Level134-HelmetFall.webp) · [Settled board](Level134-AfterHelmetHit.webp)
+
+## Previous fixes and verification
+
+On the authored opening in build 377, swap the Heart at column 7, row 4 with the Sun immediately above it, then tap the TNT created in the Heart’s original cell. Coordinates start at the top left. Both inputs were legal. The board ended in `No legal moves` with 24 moves and all four goals still on the HUD. Fixed reserve Knights had occupied the three refill entrances above empty cells. Shuffling the few remaining ordinary tiles could not open those entrances. [Original inputs](Build377-Inputs.json) · [Stalled board](Build377-StalledBoard.json)
+
+The Match Villains opening has 28 visible Knights and a goal of 60. In the first recording, the goal changed from 60 to 48 while the number of occupied Knight cells changed from 28 to 26. Later it changed from 48 to 22 as the visible count fell from 26 to 20. The 44 inspected pre-move frames from two attempts all placed visible Knights inside the opening bank. [Recorded counts and original frame paths](Reference.json)
+
+Build 378 removes Knight births from ordinary refill. A direct hit collects one Knight. When a struck cell releases a reserve Knight, the cell stays occupied and the reserve falls by one. Otherwise the visible Knight disappears. The last occupied cell can deliver the remaining reserve. Each activation counts a cell once. The number still owed equals visible Knights plus the unissued reserve. The individual cell release order uses a seeded choice because the recordings show the result of each volley without revealing the original distribution. [Live obstacle rules](../../../../../Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterThreeObstacles.cs) · [Refill](../../../../../Unity/Assets/HeartOfTheRain/M46/Runtime/ReferenceEggReserve.cs)
+
+The original gestures reproduced the dead end in Unity. With the build 378 fix, the manual attempt accepted all 26 moves. A separate clear reached all four goals in 21 moves. [Personal attempt](../ManualResults.json) · [Build 378 clear](Build378VerifiedClear.json)
+
+On signed Android build 378, the same swap created TNT at column 7, row 4. Tapping it advanced the Knight counter from 60 to 52. The open upper-right lanes filled with ordinary pieces, and the board accepted the next tap with 23 moves left. The three captures show the actual move counters on attempt seed 3796864965. [After the swap](Android378-AfterMove1.webp) · [After the TNT](Android378-AfterMove2.webp) · [Next accepted tap](Android378-AfterMove3.webp) · [Screen readings](Android378-Regression.json) · [Full Android attempt](../Android/Stages/L134-player.json)

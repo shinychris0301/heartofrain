@@ -1,0 +1,39 @@
+param([string]$Serial='0O65604F32201CFE')
+$ErrorActionPreference='Stop'
+$root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
+$out=Join-Path $root 'Verification\Evidence\GoldenHeart\Review403\Phone'
+$adb='E:\AndroidDev\Sdk\platform-tools\adb.exe'
+$package='com.heartoftherain.review403'
+$remote='/sdcard/Android/data/'+$package+'/files'
+New-Item -ItemType Directory -Force -Path $out|Out-Null
+$sent=$false;$done=$false;$last=''
+foreach($attempt in 1..100){
+ $old=$ErrorActionPreference;$ErrorActionPreference='Continue'
+ $raw=(& $adb -s $Serial shell cat ($remote+'/Review403_Device.json') 2>$null) -join "`n"
+ $readExit=$LASTEXITCODE;$ErrorActionPreference=$old
+ if($readExit -ne 0){Start-Sleep -Seconds 2;continue}
+ $report=$raw|ConvertFrom-Json
+ [IO.File]::WriteAllText((Join-Path $out 'DeviceChecks.json'),$raw,[Text.UTF8Encoding]::new($false))
+ if($report.status -ne $last){Write-Output ($report.status+' actions='+$report.actions.Count+' errors='+$report.errors+' exceptions='+$report.exceptions);$last=$report.status}
+ if($report.status -eq 'WAITING_ANDROID_SWIPE' -and !$sent){
+  $focus=(& $adb -s $Serial shell dumpsys window|Select-String 'mCurrentFocus='|Select-Object -First 1).Line
+  if($focus -notmatch 'com\.heartoftherain\.review403/'){throw 'Phone left the dedicated test app; no touch sent'}
+  & $adb -s $Serial shell input swipe $report.firstFromX $report.firstFromY $report.firstToX $report.firstToY 350
+  if($LASTEXITCODE -ne 0){throw 'Android swipe transport failed'}
+  $sent=$true
+ }
+ if($report.status -like 'PASS_*' -or $report.status -like 'FAIL_*'){$done=$true;break}
+ Start-Sleep -Seconds 2
+}
+if(!$done){throw 'Bounded Level 1 device timeout; partial report retained'}
+foreach($name in $report.screenshots){
+ $old=$ErrorActionPreference;$ErrorActionPreference='Continue'
+ & $adb -s $Serial pull ($remote+'/'+$name) (Join-Path $out $name) 2>&1|Out-Null
+ $exit=$LASTEXITCODE;$ErrorActionPreference=$old
+ if($exit -ne 0){throw ('Missing screenshot '+$name)}
+}
+$processId=((& $adb -s $Serial shell pidof $package)-join '').Trim()
+if($processId -match '^\d+$'){& $adb -s $Serial logcat -d --pid=$processId -t 600|Set-Content -LiteralPath (Join-Path $out 'GameProcess.log') -Encoding UTF8}
+[pscustomobject]@{firstAction=$sent;method='Android input swipe';remainingActions='GameplayScreen private input methods, normal playback speed';level=1;otherLevelsStarted=0;mainPackageTouched=$false}|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $out 'ExecutionScope.json') -Encoding UTF8
+if($report.status -ne 'PASS_LEVEL1_DEVICE403'){throw ('Phone check failed: '+$report.error)}
+'PASS_LEVEL1_DEVICE403: '+$report.actions.Count+' actions, '+$report.frames+' sampled frames, no managed errors/exceptions'

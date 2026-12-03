@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   chapterBackground: {fileID: 21300000, guid: f7df6d697f5244d9b93353f59a1484d2, type: 3}
   chapterTwoBackground: {fileID: 21300000, guid: 9f44d1169fff47b89d6cc307f1dd7700, type: 3}
+  chapterThreeBackground: {fileID: 21300000, guid: 2019e78c97524b208a82040366e82d04, type: 3}
+  chapterFourBackground: {fileID: 21300000, guid: 7f0a6c91310444e5b3979b9a447d0edb, type: 3}
   regularFont: {fileID: 12800000, guid: 4e75215013ed57a0bda4bc72d1b42945, type: 3}
   boldFont: {fileID: 12800000, guid: c8788ad069a35eff90dc88314e5dcc9e, type: 3}
   fontRoles: {fileID: 11400000, guid: c982de0c40c3d9f49ae7b32ece11ad36, type: 2}
@@ -25,12 +27,6 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: a5e299aed9dd4525885db3cb9ea03bf2, type: 3}
   - id: Chapter01_VillageWell
     sprite: {fileID: 21300000, guid: 98115a2e1cf44b93a5bc9e0f8b827367, type: 3}
-  - id: Chapter01_VillageWell_Landscape
-    sprite: {fileID: 21300000, guid: 01db42f609df51d09077501532edd355, type: 3}
-  - id: Chapter01_VillageWell_Tablet
-    sprite: {fileID: 21300000, guid: 3ec0aa98bcda5fb08a2059f03230c8b4, type: 3}
-  - id: Chapter01_VillageWell_Ultrawide
-    sprite: {fileID: 21300000, guid: 2e6b0467f7ed552d8bf6ac8fee5861a2, type: 3}
   - id: Nav_Active
     sprite: {fileID: 21300000, guid: 16495843bf125f85aac454a0c88811d2, type: 3}
   - id: R3_Dock
@@ -49,6 +45,12 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 4eba5e5de57157b781b6cf6cf7083be4, type: 3}
   - id: R3_Teams
     sprite: {fileID: 21300000, guid: 84c5976880bb5482977e86c907964e34, type: 3}
+  - id: R3_Wellworks
+    sprite: {fileID: 21300000, guid: 0c6a35207feb595881440231e34ab3a6, type: 3}
+  - id: R3_Cup
+    sprite: {fileID: 21300000, guid: df6d26773da65cb0ac77943ccd7c3fc4, type: 3}
+  - id: R3_Gift
+    sprite: {fileID: 21300000, guid: ded28efa783351938330231d17c67e51, type: 3}
   - id: R4_Chapter
     sprite: {fileID: 21300000, guid: 15dd2363af2c576e81172ea9c91fdd7e, type: 3}
   - id: R4_Cup

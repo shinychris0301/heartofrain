@@ -49,6 +49,9 @@ namespace HeartOfTheRain.App.Launch
 
         void Awake()
         {
+#if !UNITY_EDITOR
+            HeartOfTheRain.App.Profile.DailyGiftLaunchPolicy.RecordFirstOpen();
+#endif
             Application.targetFrameRate=60;
             StartupMilestones99.Mark("launch_awake");
             DontDestroyOnLoad(gameObject);
@@ -92,6 +95,7 @@ namespace HeartOfTheRain.App.Launch
             // dismiss the shield during that frame or manufacture 100% readiness.
             float deadline=Time.realtimeSinceStartup+30;
             string readyRoute="route_unknown";
+            HomePage readyHome=null;
             while(true)
             {
                 var first=FindFirstObjectByType<FirstStartPage>();
@@ -99,7 +103,11 @@ namespace HeartOfTheRain.App.Launch
                 if(first&&first.Initialized)
                 {
                     var home=first.home;
-                    if(home&&(first.IsVisible||home.PresentationVisible)){readyRoute=first.IsVisible?"route_tutorial":"route_home";break;}
+                    if(home&&(first.IsVisible||home.PresentationVisible)){
+                        readyRoute=first.IsVisible?"route_tutorial":"route_home";
+                        if(!first.IsVisible)readyHome=home;
+                        break;
+                    }
                 }
                 if(Time.realtimeSinceStartup>deadline){Fail();yield break;}
                 yield return null;
@@ -118,6 +126,8 @@ namespace HeartOfTheRain.App.Launch
                 while(!offlineAcknowledged)yield return null;
                 if(events)events.SetSelectedGameObject(priorSelection&&priorSelection.activeInHierarchy?priorSelection:null);
             }
+            if(readyHome&&readyHome.TryGetComponent<HeartOfTheRain.App.Profile.DailyGiftPage>(out var dailyGift))
+                yield return dailyGift.PrepareStartupOffer();
             StartupMilestones99.Mark(readyRoute);
             finishing=true;ReleaseArtwork();Destroy(gameObject);
         }

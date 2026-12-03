@@ -64,6 +64,57 @@ class NativeAccountingTests(unittest.TestCase):
         self.journal.append_review(self.ledger, self.review)
         self.assertEqual(self.ledger["accepted_actions"][0]["after"]["moves"], 30)
 
+    def continue_review(self):
+        offer = self.boot / "Screens/offer.png"
+        offer.write_bytes(b"reviewed virtual coin continue offer fixture")
+        ref = self.journal.reference(offer)
+        self.journal.rows.append({"phase": "capture", "utc": "01.5", "file": "Screens/offer.png",
+                                  "sha256": ref["sha256"]})
+        self.ledger["opening"]["moves"] = 0
+        review = {**self.review, "before": {"moves": 0}, "after": {"moves": 5}, "move_debit": 0,
+                  "move_credit": 5, "credit_kind": "coin_continue", "cost_coins": 900,
+                  "move_credit_reason": "Reviewed +5 offer and actual counter credit.",
+                  "zero_move_reason": "Continue does not consume a board move.", "offer_evidence": ref}
+        return review
+
+    def test_reviewed_coin_continue_credits_moves_once(self):
+        review = self.continue_review()
+        item = self.journal.append_review(self.ledger, review)
+        self.assertEqual(item["move_credit"], 5)
+        self.assertEqual(item["after"]["moves"], 5)
+        with self.assertRaisesRegex(ValueError, "already exists"):
+            self.journal.append_review(self.ledger, review)
+
+    def test_invalid_continue_fields_do_not_mutate_ledger(self):
+        review = self.continue_review()
+        for changes in ({"credit_kind": "reward"}, {"cost_coins": True}, {"cost_coins": 0},
+                        {"move_credit_reason": " "}, {"move_credit": True}, {"move_credit": -5},
+                        {"move_debit": 1}, {"after": {"moves": 6}}, {"move_credit": 0}):
+            before = copy.deepcopy(self.ledger)
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.journal.append_review(self.ledger, {**review, **changes})
+            self.assertEqual(before, self.ledger)
+
+    def test_continue_requires_offer_bound_to_earlier_capture(self):
+        review = self.continue_review()
+        for changes in ({"offer_evidence": None}, {"offer_evidence": {"file": "missing.png", "sha256": "0" * 64}},
+                        {"offer_evidence": {**review["offer_evidence"], "sha256": "0" * 64}}):
+            with self.subTest(changes=changes), self.assertRaises((ValueError, OSError)):
+                self.journal.append_review(self.ledger, {**review, **changes})
+        self.journal.rows[-1]["utc"] = "03"
+        with self.assertRaisesRegex(ValueError, "before its input"):
+            self.journal.append_review(self.ledger, review)
+
+    def test_continue_cannot_credit_a_nonzero_board_or_reuse_old_offer(self):
+        review = self.continue_review()
+        self.ledger["opening"]["moves"] = 1
+        with self.assertRaisesRegex(ValueError, "coin continue"):
+            self.journal.append_review(self.ledger, {**review, "before": {"moves": 1}, "after": {"moves": 6}})
+        self.ledger["accepted_actions"] = [{"action_id": "previous", "after": {"moves": 0},
+                                            "after_receipt_utc": "01.8"}]
+        with self.assertRaisesRegex(ValueError, "predates"):
+            self.journal.append_review(self.ledger, review)
+
     def test_batch_review_can_omit_unknown_intermediate_goals_without_inventing_them(self):
         self.review["before"] = {"moves": 30}
         self.review["after"] = {"moves": 29}
@@ -100,6 +151,39 @@ class NativeAccountingTests(unittest.TestCase):
         self.assertEqual(item["status"], "recording")
         self.assertTrue(item["provisional"])
         self.assertNotIn("receipt_sha256", item)
+
+    def test_explicit_epoch_tags_bind_review_and_video_without_rewriting_source(self):
+        self.review["target_epoch"] = "original_boot"
+        self.assertEqual(self.journal.append_review(self.ledger, self.review)["target_epoch"], "original_boot")
+        canonical = self.boot / "VideoSessions/session1.json"
+        atomic_json(canonical, {"session": "session1", "status": "recording",
+                    "pending": {"file": "live.mp4"}, "native_ready": True, "segments": []})
+        raw = canonical.read_bytes()
+        item = self.journal.recordings(["session1"], target_epoch="original_boot")[0]
+        self.assertEqual(item["target_epoch"], "original_boot")
+        self.assertEqual(canonical.read_bytes(), raw)
+        with self.assertRaisesRegex(ValueError, "target epoch"):
+            self.journal.recordings(["session1"], target_epoch="")
+
+    def test_unresolved_error_is_snapshotted_with_pending_and_stays_provisional(self):
+        canonical = self.boot / "VideoSessions/session1.json"
+        atomic_json(canonical, {"session": "session1", "status": "error", "error": "bound host disappeared",
+                    "pending": {"file": "unrecovered.mp4"}, "native_ready": False, "ended_utc": "05", "segments": []})
+        item = self.journal.recordings(["session1"])[0]
+        self.assertTrue(item["provisional"])
+        self.assertFalse(item["recovery_complete"])
+        self.assertEqual(item["pending"]["file"], "unrecovered.mp4")
+        self.assertEqual((self.base / item["receipt_snapshot"]).read_bytes(), canonical.read_bytes())
+
+    def test_explicit_adb_route_is_carried_from_raw_action_and_source(self):
+        raw = next(row for row in self.journal.rows if row.get("phase") == "before")
+        raw["adb_server_port"] = 5047
+        self.review["adb_server_port"] = 5041
+        self.assertEqual(self.journal.append_review(self.ledger, self.review)["adb_server_port"], 5047)
+        canonical = self.boot / "VideoSessions/session1.json"
+        atomic_json(canonical, {"session": "session1", "status": "recording", "adb_server_port": 5047,
+                    "pending": {"file": "live.mp4"}, "native_ready": True, "segments": []})
+        self.assertEqual(self.journal.recordings(["session1"])[0]["adb_server_port"], 5047)
 
     def test_evidence_escape_and_hash_mismatch_are_rejected(self):
         with self.assertRaises(ValueError):

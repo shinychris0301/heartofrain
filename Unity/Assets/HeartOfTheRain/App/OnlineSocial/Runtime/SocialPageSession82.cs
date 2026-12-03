@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace HeartOfTheRain.App.OnlineSocial
 {
-    public enum SocialPane82 { Teams, TeamInfo, TeamChat, Friends, Requests, DirectChat, GlobalRanks, FriendsRanks, TeamRanks, Records, PlayerProfile, Relationship, Blocks,Region,RegionalRanks,GlobalTeamRanks,RegionalTeamRanks,TeamLives110,OwnedLives110,TeamTail110,TeamMail111,TeamMailDetail111,OwnedMail111,InviteFriends112,InviteReceived112,InviteDetail112,GlobalRanks115,RegionalRanks115,GlobalTeamRanks115,RegionalTeamRanks115,PlayerSearch115 }
+    public enum SocialPane82 { Teams, TeamInfo, TeamChat, Friends, Requests, DirectChat, GlobalRanks, FriendsRanks, TeamRanks, Records, PlayerProfile, Relationship, Blocks,Region,RegionalRanks,GlobalTeamRanks,RegionalTeamRanks,TeamLives110,OwnedLives110,TeamTail110,TeamMail111,TeamMailDetail111,OwnedMail111,InviteFriends112,InviteReceived112,InviteDetail112,GlobalRanks115,RegionalRanks115,GlobalTeamRanks115,RegionalTeamRanks115,PlayerSearch115,TeamSummary471,RemovedTeamMembers471,GlobalWeeklyTeamRanks,RegionalWeeklyTeamRanks }
     public enum SocialViewState82 { NotLoaded, Loading, Ready, Offline, Unavailable, Unauthenticated, Rejected, Cancelled, CommitUnknown }
 
     // Presentation state only. No demo data, wallet, profile grant, timers that
@@ -97,14 +97,21 @@ namespace HeartOfTheRain.App.OnlineSocial
         void State(SocialPane82 target, SocialViewState82 state, string error = null, string reason = null) { bool cached=views.ContainsKey(target);states[target] = new ViewStatus(state, error, cached, reason);if(!cached||(state!=SocialViewState82.Loading&&state!=SocialViewState82.Cancelled))presentationRevision++; }
         bool Begin(SocialPane82 target, bool write, out long token) {
             token = 0; if(!ActiveOwner() || Busy) return false;
-            inFlight = true; writing = write; if(!write)readStartedAt=clock(); activePane = target; token = ++request; State(target, SocialViewState82.Loading); Notify(); return !disposed && !ownerChanged && request == token && inFlight;
+            inFlight = true; writing = write; readStartedAt=clock(); activePane = target; token = ++request; State(target, SocialViewState82.Loading); Notify(); return !disposed && !ownerChanged && request == token && inFlight;
         }
         // UnityWebRequest's platform timeout can fail to resume a suspended
         // coroutine. A read has no durable mutation, so release its client
         // lease from the visible page after the transport deadline.
+        // A write can stall the same way after suspension and would keep the page
+        // busy until restart. It gets a longer deadline; cancelling the transport
+        // keeps its durable journal command, so it surfaces as commit-unknown and
+        // the existing pending-command recovery resolves it.
         public bool FailStalledRead(double seconds=20) {
-            if(!ActiveOwner()||!inFlight||writing||clock()-readStartedAt<seconds)return false;
-            request++;client.Cancel();inFlight=false;State(activePane,SocialViewState82.Offline,"SocialReadTimedOut");Notify();return true;
+            if(!ActiveOwner()||!inFlight||clock()-readStartedAt<(writing?Math.Max(seconds,45):seconds))return false;
+            request++;client.Cancel();inFlight=false;
+            if(writing){Failed(activePane,"SocialWriteTimedOut",true);writing=false;}
+            else State(activePane,SocialViewState82.Offline,"SocialReadTimedOut");
+            Notify();return true;
         }
         // A visible chat send takes priority over a replaceable GET. The
         // request token rejects its late callback; durable writes are never
@@ -133,7 +140,7 @@ namespace HeartOfTheRain.App.OnlineSocial
             if(error == "SocialHttp401" || error == "SocialHttp410") { views.Clear(); states.Clear(); messageViewportAtLatest = false; }
             else if(error == "SocialHttp403" || error == "SocialHttp404") {
                 views.Remove(target);
-                if(target == SocialPane82.TeamInfo || target == SocialPane82.TeamChat || target==SocialPane82.TeamMail111 || target==SocialPane82.TeamMailDetail111 || error=="SocialHttp403"&&(target==SocialPane82.TeamLives110 || target==SocialPane82.TeamTail110)) { views.Remove(SocialPane82.TeamInfo); views.Remove(SocialPane82.TeamChat);views.Remove(SocialPane82.TeamLives110);views.Remove(SocialPane82.TeamTail110);newTeamMessages110=false;ClearMail111();ClearInvites112(); }
+                if(target == SocialPane82.TeamInfo || target == SocialPane82.TeamChat || target==SocialPane82.TeamMail111 || target==SocialPane82.TeamMailDetail111 || error=="SocialHttp403"&&(target==SocialPane82.TeamLives110 || target==SocialPane82.TeamTail110 || target==SocialPane82.TeamSummary471)) { views.Remove(SocialPane82.TeamInfo);views.Remove(SocialPane82.TeamSummary471);states.Remove(SocialPane82.TeamSummary471);views.Remove(SocialPane82.RemovedTeamMembers471);states.Remove(SocialPane82.RemovedTeamMembers471); views.Remove(SocialPane82.TeamChat);views.Remove(SocialPane82.TeamLives110);views.Remove(SocialPane82.TeamTail110);newTeamMessages110=false;ClearMail111();ClearInvites112(); }
             }
             State(target, refusal != null ? SocialViewState82.Rejected : Failure(error, unknown, pending), error, refusal);
         }
@@ -175,19 +182,19 @@ namespace HeartOfTheRain.App.OnlineSocial
             if(pane == SocialPane82.TeamChat && teamId != null) RefreshTeamMessages();
             else if(pane == SocialPane82.DirectChat && directId != null) RefreshDirectMessages();
         }
-        public bool RefreshTeams(string after = "",string query="") => Read<SocialTeams82>(SocialPane82.Teams, done => client.GetTeams(after, PageSize,query, done), value => {
+        public bool RefreshTeams(string after = "",string query="") => Read<SocialTeams82>(SocialPane82.Teams, done => client.GetTeams(after, PageSize,query,string.IsNullOrWhiteSpace(query), done), value => {
             // JsonUtility snapshot cloning can turn an absent nullable string
             // into "". Wire validation remains strict; internal absence is null.
             string own=string.IsNullOrEmpty(value.myTeamId)?null:value.myTeamId;
-            if(teamId != own) { views.Remove(SocialPane82.TeamInfo); views.Remove(SocialPane82.TeamChat);views.Remove(SocialPane82.TeamLives110);views.Remove(SocialPane82.TeamTail110);states.Remove(SocialPane82.TeamTail110);newTeamMessages110=false;states.Remove(SocialPane82.TeamLives110);states.Remove(SocialPane82.TeamInfo); states.Remove(SocialPane82.TeamChat);ClearMail111();ClearInvites112(); }
+            if(teamId != own) { views.Remove(SocialPane82.TeamInfo);views.Remove(SocialPane82.TeamSummary471);states.Remove(SocialPane82.TeamSummary471);views.Remove(SocialPane82.RemovedTeamMembers471);states.Remove(SocialPane82.RemovedTeamMembers471); views.Remove(SocialPane82.TeamChat);views.Remove(SocialPane82.TeamLives110);views.Remove(SocialPane82.TeamTail110);states.Remove(SocialPane82.TeamTail110);newTeamMessages110=false;states.Remove(SocialPane82.TeamLives110);states.Remove(SocialPane82.TeamInfo); states.Remove(SocialPane82.TeamChat);ClearMail111();ClearInvites112(); }
             value.myTeamId=own;teamId=own;
         });
         public bool SelectTeam(string id) {
             if(!ActiveOwner() || Busy || !HeartOfTheRain.App.OnlineIdentity.IdentityProtocol82.Id(id)) return false;
-            if(teamId != id) { views.Remove(SocialPane82.TeamInfo); views.Remove(SocialPane82.TeamChat);views.Remove(SocialPane82.TeamLives110);views.Remove(SocialPane82.TeamTail110);states.Remove(SocialPane82.TeamTail110);newTeamMessages110=false;states.Remove(SocialPane82.TeamLives110);states.Remove(SocialPane82.TeamInfo); states.Remove(SocialPane82.TeamChat);ClearMail111();ClearInvites112(); }
+            if(teamId != id) { views.Remove(SocialPane82.TeamInfo);views.Remove(SocialPane82.TeamSummary471);states.Remove(SocialPane82.TeamSummary471);views.Remove(SocialPane82.RemovedTeamMembers471);states.Remove(SocialPane82.RemovedTeamMembers471); views.Remove(SocialPane82.TeamChat);views.Remove(SocialPane82.TeamLives110);views.Remove(SocialPane82.TeamTail110);states.Remove(SocialPane82.TeamTail110);newTeamMessages110=false;states.Remove(SocialPane82.TeamLives110);states.Remove(SocialPane82.TeamInfo); states.Remove(SocialPane82.TeamChat);ClearMail111();ClearInvites112(); }
             teamId = id; Show(SocialPane82.TeamInfo); return RefreshTeam();
         }
-        public bool RefreshTeam() => teamId != null && Read<SocialTeam82>(SocialPane82.TeamInfo, done => client.GetTeam(teamId, done));
+        public bool RefreshTeam() => teamId != null && Read<SocialTeam82>(SocialPane82.TeamInfo, done => client.GetTeam(teamId, done),AcceptCanonicalTeam471);
         public bool RefreshTeamMessages() => teamId != null && Messages(SocialPane82.TeamChat,"Team",teamId);
         public bool OpenDirect(string playerId) {
             if(!ActiveOwner()||Busy||!HeartOfTheRain.App.OnlineIdentity.IdentityProtocol82.Id(playerId))return false;
@@ -226,19 +233,19 @@ namespace HeartOfTheRain.App.OnlineSocial
         public bool RefreshRegion()=>Read<SocialRegion89>(SocialPane82.Region,done=>client.GetRegion(done));
         public bool SetRegion(string commandId,string code)=>Mutate(SocialPane82.Region,done=>client.UpdateRegion(commandId,code,done),value=>{
             views[SocialPane82.Region]=new SocialRegion89{playerId=value.playerId,regionCode=value.regionCode,regionSource=value.regionSource,locationVerified=value.locationVerified};
-            foreach(var key in new[]{SocialPane82.RegionalRanks,SocialPane82.GlobalTeamRanks,SocialPane82.RegionalTeamRanks}){views.Remove(key);states.Remove(key);}
+            foreach(var key in new[]{SocialPane82.RegionalRanks,SocialPane82.GlobalTeamRanks,SocialPane82.RegionalTeamRanks,SocialPane82.RegionalWeeklyTeamRanks}){views.Remove(key);states.Remove(key);}
         });
         public bool RefreshTeamRanks(string scope,int offset=0)=>Read<SocialTeamLeaderboard89>(scope=="regional"?SocialPane82.RegionalTeamRanks:SocialPane82.GlobalTeamRanks,done=>client.GetTeamLeaderboard(scope,offset,PageSize,done));
         public bool RefreshRanks(string scope,int offset=0) {
             SocialPane82 target=scope=="global"?SocialPane82.GlobalRanks:scope=="regional"?SocialPane82.RegionalRanks:scope=="friends"?SocialPane82.FriendsRanks:SocialPane82.TeamRanks;
             return Read<SocialLeaderboard82>(target,done=>client.GetLeaderboard(scope,offset,PageSize,done));
         }
-        void Invalidate(params SocialPane82[] targets) { foreach(var target in targets) { states.Remove(target); } }
-        void ClearRankings(){foreach(var target in new[]{SocialPane82.GlobalRanks,SocialPane82.RegionalRanks,SocialPane82.GlobalTeamRanks,SocialPane82.RegionalTeamRanks,SocialPane82.FriendsRanks,SocialPane82.TeamRanks,SocialPane82.GlobalRanks115,SocialPane82.RegionalRanks115,SocialPane82.GlobalTeamRanks115,SocialPane82.RegionalTeamRanks115}){views.Remove(target);states.Remove(target);}}
+        void Invalidate(params SocialPane82[] targets) { foreach(var target in targets) { states.Remove(target); } if(targets.Contains(SocialPane82.TeamInfo)){views.Remove(SocialPane82.TeamSummary471);states.Remove(SocialPane82.TeamSummary471);views.Remove(SocialPane82.RemovedTeamMembers471);states.Remove(SocialPane82.RemovedTeamMembers471);} }
+        void ClearRankings(){foreach(var target in new[]{SocialPane82.RemovedTeamMembers471,SocialPane82.TeamSummary471,SocialPane82.GlobalRanks,SocialPane82.RegionalRanks,SocialPane82.GlobalTeamRanks,SocialPane82.RegionalTeamRanks,SocialPane82.FriendsRanks,SocialPane82.TeamRanks,SocialPane82.GlobalRanks115,SocialPane82.RegionalRanks115,SocialPane82.GlobalTeamRanks115,SocialPane82.RegionalTeamRanks115,SocialPane82.GlobalWeeklyTeamRanks,SocialPane82.RegionalWeeklyTeamRanks}){views.Remove(target);states.Remove(target);}}
         public bool CreateTeam(string commandId, string name, string description) => Mutate(SocialPane82.Teams, done => client.CreateTeam(commandId, name, description, done), value => { teamId = value.teamId; Invalidate(SocialPane82.Teams, SocialPane82.TeamInfo, SocialPane82.TeamChat); });
         public bool CreateTeam(string commandId,string name,string description,string badgeId)=>Mutate(SocialPane82.Teams,done=>client.CreateTeam(commandId,name,description,badgeId,done),value=>{teamId=value.teamId;Invalidate(SocialPane82.Teams,SocialPane82.TeamInfo,SocialPane82.TeamChat);});
         public bool JoinTeam(string commandId, string id) => Mutate(SocialPane82.Teams, done => client.JoinTeam(commandId, id, done), value => { teamId = value.teamId; Invalidate(SocialPane82.Teams, SocialPane82.TeamInfo, SocialPane82.TeamChat); });
-        public bool LeaveTeam(string commandId) => teamId != null && Mutate(SocialPane82.TeamInfo, done => client.LeaveTeam(commandId, teamId, done), value => { teamId = null; views.Remove(SocialPane82.TeamInfo); views.Remove(SocialPane82.TeamChat);views.Remove(SocialPane82.TeamLives110);views.Remove(SocialPane82.TeamTail110);states.Remove(SocialPane82.TeamTail110);newTeamMessages110=false;ClearMail111();ClearInvites112();Invalidate(SocialPane82.Teams, SocialPane82.TeamInfo, SocialPane82.TeamChat,SocialPane82.TeamLives110); });
+        public bool LeaveTeam(string commandId) => teamId != null && Mutate(SocialPane82.TeamInfo, done => client.LeaveTeam(commandId, teamId, done), value => { teamId = null; views.Remove(SocialPane82.TeamInfo);views.Remove(SocialPane82.TeamSummary471);states.Remove(SocialPane82.TeamSummary471);views.Remove(SocialPane82.RemovedTeamMembers471);states.Remove(SocialPane82.RemovedTeamMembers471); views.Remove(SocialPane82.TeamChat);views.Remove(SocialPane82.TeamLives110);views.Remove(SocialPane82.TeamTail110);states.Remove(SocialPane82.TeamTail110);newTeamMessages110=false;ClearMail111();ClearInvites112();Invalidate(SocialPane82.Teams, SocialPane82.TeamInfo, SocialPane82.TeamChat,SocialPane82.TeamLives110); });
         public bool TransferLeadership(string commandId, string playerId) => teamId != null && Mutate(SocialPane82.TeamInfo, done => client.ManageMember("transfer", commandId, teamId, playerId, done), value => Invalidate(SocialPane82.TeamInfo));
         public bool SendTeamMessage(string commandId, string text) => teamId != null && Mutate(SocialPane82.TeamChat, done => client.SendMessage(commandId, "Team", teamId, text, done),value=>AcknowledgeMessage110());
         public bool SendDirectMessage(string commandId, string text) => directId != null && Mutate(SocialPane82.DirectChat, done => client.SendMessage(commandId, "Direct", directId, text, done));

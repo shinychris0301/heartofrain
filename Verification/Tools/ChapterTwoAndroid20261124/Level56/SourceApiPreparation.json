@@ -1,0 +1,38 @@
+{
+  "status": "PASS_LEVEL56_PREPARATION_SOURCE_API_AND_SCRIPT_PARSE_ONLY",
+  "scope": "Roslyn API compilation, Python AST, PowerShell source parsing and actual packet JSON/schema check only. No isolated clone, Unity Editor, Gradle, ADB or device execution. QualificationReady remains false.",
+  "compiler": "E:/HeartRainUnity6LTS95/6000.3.27f1/Editor/Data/DotNetSdkRoslyn/csc.dll",
+  "sources": [
+    {
+      "path": "Verification/Tools/ChapterTwoAndroid20261124/Level56/ChapterTwoAndroid56BirthRules.cs",
+      "sha256": "f718bcff0e6c7dfd0691a13a1a243d6e4d4acee9f61bc72fe84a8cad3b1275f3"
+    },
+    {
+      "path": "Verification/Tools/ChapterTwoAndroid20261124/Level56/ChapterTwoAndroid56Build.cs",
+      "sha256": "628dd7d198b31c9fff06a78640260ed9e474c0150183c9425addaf9bee78cd3a"
+    },
+    {
+      "path": "Verification/Tools/ChapterTwoAndroid20261124/Level56/ChapterTwoAndroid56MotionProbe.cs",
+      "sha256": "e9140119c65d829b0f5355c623702abe425d16b5b6435acd7cdb56b9a6d467f9"
+    },
+    {
+      "path": "Verification/Tools/ChapterTwoAndroid20261124/Level56/ChapterTwoAndroid56Preflight.cs",
+      "sha256": "e38634df2b2fb61bdec61678a3e706c50bafb7efe4b2e5079d710d852d9d738b"
+    },
+    {
+      "path": "Verification/Tools/ChapterTwoAndroid20261124/Level56/ChapterTwoAndroid56Probe.cs",
+      "sha256": "acd2f30761d298fe05e6961492c0df322832a4d6c129c726cff1b80ecbd15476"
+    },
+    {
+      "path": "Verification/Tools/ChapterTwoAndroid20261124/Level56/ChapterTwoAndroid56StageProbe.cs",
+      "sha256": "16ef020c90f11eb47814dc29158243690c1abe35c17548ed557a750dac354c41"
+    },
+    {
+      "path": "Verification/Tools/ChapterTwoAndroid20261124/Level56/ChapterTwoAndroid56WindowProbe.cs",
+      "sha256": "dc01109cb298df3eaa7299aa431cfbede32abe5b7e56efc4153fc4f5bc7fef28"
+    }
+  ],
+  "currentSourceManifestSHA256": "bbc2896aa80c4347479a7c8008294f7540231a453acd81e3125e150bef2e8760",
+  "peerReview": "Runtime read-only review found no remaining material seam after native-qualified near-entry range alignment; HUD array and queue-clear observation corrections are included.",
+  "executionGate": "Root explicit native/source/visual handoff received; currentBBC native/GPU/actualScreen passed; guarded56 export authorized."
+}

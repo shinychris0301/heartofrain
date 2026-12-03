@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willow Lantern Court</title>
+<style>
+  body { margin: 0; background: #f5f1e7; color: #243443; font: 16px/1.5 system-ui; }
+  main { max-width: 1000px; margin: auto; padding: 24px; }
+  .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  figure { margin: 0; padding: 12px; background: white; border-radius: 8px; }
+  figcaption { margin-bottom: 8px; font-weight: 600; }
+  img { display: block; max-width: 100%; max-height: 760px; margin: auto; }
+  a { color: #126481; }
+  @media (max-width: 700px) { .screens { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <h1>Willow Lantern Court</h1>
+  <p>Three cabinets fill a single bottom row. Eight Spirit Boxes form a centered block above the cabinets, with sixteen eggs grouped at the top. Each group mirrors across the center.</p>
+  <p>The board has 66 active cells and 23 moves. Collect twelve rainlights, twelve spirits and sixteen eggs.</p>
+  <p><a href="README.md">Design and test results</a> · <a href="../Comparison.html#level57">Chapter 2 gallery</a></p>
+  <div class="screens">
+    <figure>
+      <figcaption>Earlier stair draft</figcaption>
+      <img src="../Level057GroupedReview/Visual/GameplayScreen/Seed187631_Opening.png" alt="Original stair draft with one cabinet above the other two">
+    </figure>
+    <figure>
+      <figcaption>Balanced opening on the installed Android test app</figcaption>
+      <img src="../ReferenceParity/Android/Build057D/Device/FinalManualOpeningOs.png" alt="Symmetric opening with three cabinets side by side at the bottom">
+    </figure>
+  </div>
+  <p><a href="Visual/GameplayScreen/Seed213571_Opening.png">Native Unity opening</a> · <a href="Visual/GameplayScreen/Seed213571_AfterFirstAction.png">First move and opened left cabinet</a> · <a href="Visual/GameplayScreen/Seed213571_MovingEgg_37.png">Falling egg</a> · <a href="FinalReviewReceipt.json">Final verification</a></p>
+</main>
+</html>

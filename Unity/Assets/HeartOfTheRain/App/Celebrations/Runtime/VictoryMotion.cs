@@ -15,8 +15,19 @@ namespace HeartOfTheRain.App.Celebrations
     [Serializable] public struct VictoryParticle {public float x,y,width,height,angle,alpha;public int color;public bool star;}
     public static class VictoryMotion
     {
-        public const float Duration=3.5f,ReducedDuration=1.88f,SkipAfter=.65f;
+        const float AuthoredDuration=3.5f,SettleStart=2.2f,FadeStart=3.2f;
+        public const float Duration=4.5f,ReducedDuration=1.88f,SkipAfter=.65f;
         public const int ParticleCount=52;
+        public static float ClipTime(float elapsed)
+        {
+            const float extension=Duration-AuthoredDuration;
+            if(elapsed<=SettleStart)return elapsed;
+            if(elapsed>=FadeStart+extension)return elapsed-extension;
+
+            // Stretch the lit closing movement while keeping the wave and fade at their authored speed.
+            const float settleRate=(FadeStart-SettleStart)/(FadeStart+extension-SettleStart);
+            return SettleStart+(elapsed-SettleStart)*settleRate;
+        }
         public static float Clamp(float v){return Math.Max(0,Math.Min(1,v));}
         public static float Smooth(float v){v=Clamp(v);return v*v*(3-2*v);}
         public static VictoryPose Sample(float time,bool reduced)

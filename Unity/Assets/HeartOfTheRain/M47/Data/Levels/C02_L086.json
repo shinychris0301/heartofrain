@@ -1,0 +1,849 @@
+{
+  "id": "C02_L086",
+  "name": "Fountain Courts",
+  "globalLevel": 86,
+  "columns": 8,
+  "rows": 11,
+  "movesProposal": 22,
+  "difficulty": "standard",
+  "retryOpeningStyle": "fixed",
+  "tileSeed": 86257,
+  "retryOpeningSeeds": [
+    186276,
+    286290
+  ],
+  "tilePaletteVersion": 1,
+  "activeColors": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "chapterTwoReferenceVersion": 1,
+  "millCartSweepVersion": 0,
+  "activeCells": [
+    {
+      "x": 0,
+      "y": 0
+    },
+    {
+      "x": 1,
+      "y": 0
+    },
+    {
+      "x": 2,
+      "y": 0
+    },
+    {
+      "x": 3,
+      "y": 0
+    },
+    {
+      "x": 4,
+      "y": 0
+    },
+    {
+      "x": 5,
+      "y": 0
+    },
+    {
+      "x": 6,
+      "y": 0
+    },
+    {
+      "x": 7,
+      "y": 0
+    },
+    {
+      "x": 0,
+      "y": 1
+    },
+    {
+      "x": 1,
+      "y": 1
+    },
+    {
+      "x": 2,
+      "y": 1
+    },
+    {
+      "x": 3,
+      "y": 1
+    },
+    {
+      "x": 4,
+      "y": 1
+    },
+    {
+      "x": 5,
+      "y": 1
+    },
+    {
+      "x": 6,
+      "y": 1
+    },
+    {
+      "x": 7,
+      "y": 1
+    },
+    {
+      "x": 0,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 2,
+      "y": 2
+    },
+    {
+      "x": 3,
+      "y": 2
+    },
+    {
+      "x": 4,
+      "y": 2
+    },
+    {
+      "x": 5,
+      "y": 2
+    },
+    {
+      "x": 6,
+      "y": 2
+    },
+    {
+      "x": 7,
+      "y": 2
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 1,
+      "y": 3
+    },
+    {
+      "x": 2,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 4,
+      "y": 3
+    },
+    {
+      "x": 5,
+      "y": 3
+    },
+    {
+      "x": 6,
+      "y": 3
+    },
+    {
+      "x": 7,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 2,
+      "y": 4
+    },
+    {
+      "x": 3,
+      "y": 4
+    },
+    {
+      "x": 4,
+      "y": 4
+    },
+    {
+      "x": 5,
+      "y": 4
+    },
+    {
+      "x": 6,
+      "y": 4
+    },
+    {
+      "x": 7,
+      "y": 4
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 5
+    },
+    {
+      "x": 4,
+      "y": 5
+    },
+    {
+      "x": 5,
+      "y": 5
+    },
+    {
+      "x": 6,
+      "y": 5
+    },
+    {
+      "x": 7,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 6
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 3,
+      "y": 6
+    },
+    {
+      "x": 4,
+      "y": 6
+    },
+    {
+      "x": 5,
+      "y": 6
+    },
+    {
+      "x": 6,
+      "y": 6
+    },
+    {
+      "x": 7,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 7
+    },
+    {
+      "x": 1,
+      "y": 7
+    },
+    {
+      "x": 2,
+      "y": 7
+    },
+    {
+      "x": 3,
+      "y": 7
+    },
+    {
+      "x": 4,
+      "y": 7
+    },
+    {
+      "x": 5,
+      "y": 7
+    },
+    {
+      "x": 6,
+      "y": 7
+    },
+    {
+      "x": 7,
+      "y": 7
+    },
+    {
+      "x": 0,
+      "y": 8
+    },
+    {
+      "x": 1,
+      "y": 8
+    },
+    {
+      "x": 2,
+      "y": 8
+    },
+    {
+      "x": 3,
+      "y": 8
+    },
+    {
+      "x": 4,
+      "y": 8
+    },
+    {
+      "x": 5,
+      "y": 8
+    },
+    {
+      "x": 6,
+      "y": 8
+    },
+    {
+      "x": 7,
+      "y": 8
+    },
+    {
+      "x": 0,
+      "y": 9
+    },
+    {
+      "x": 1,
+      "y": 9
+    },
+    {
+      "x": 2,
+      "y": 9
+    },
+    {
+      "x": 3,
+      "y": 9
+    },
+    {
+      "x": 4,
+      "y": 9
+    },
+    {
+      "x": 5,
+      "y": 9
+    },
+    {
+      "x": 6,
+      "y": 9
+    },
+    {
+      "x": 7,
+      "y": 9
+    },
+    {
+      "x": 0,
+      "y": 10
+    },
+    {
+      "x": 1,
+      "y": 10
+    },
+    {
+      "x": 2,
+      "y": 10
+    },
+    {
+      "x": 3,
+      "y": 10
+    },
+    {
+      "x": 4,
+      "y": 10
+    },
+    {
+      "x": 5,
+      "y": 10
+    },
+    {
+      "x": 6,
+      "y": 10
+    },
+    {
+      "x": 7,
+      "y": 10
+    }
+  ],
+  "spawnPoints": [
+    {
+      "x": 0,
+      "y": 10
+    },
+    {
+      "x": 1,
+      "y": 10
+    },
+    {
+      "x": 2,
+      "y": 10
+    },
+    {
+      "x": 3,
+      "y": 10
+    },
+    {
+      "x": 4,
+      "y": 10
+    },
+    {
+      "x": 5,
+      "y": 10
+    },
+    {
+      "x": 6,
+      "y": 10
+    },
+    {
+      "x": 7,
+      "y": 10
+    }
+  ],
+  "deliveryExits": [],
+  "initialTiles": [
+    {
+      "x": 0,
+      "y": 6,
+      "color": 2
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "color": 2
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "color": 5
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "color": 2
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "color": 5
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "color": 5
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "color": 2
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "color": 2
+    }
+  ],
+  "initialPowerUps": [],
+  "anchoredCrates": true,
+  "fallingEggs": true,
+  "millCartCrateSweep": false,
+  "millCartEggSweep": false,
+  "obstacles": [
+    {
+      "x": 0,
+      "y": 0,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "family": "cabinet",
+      "hp": 5
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "family": "cabinet",
+      "hp": 5
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "family": "cabinet",
+      "hp": 5
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "family": "cabinet",
+      "hp": 5
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "family": "cabinet",
+      "hp": 5
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "family": "cabinet",
+      "hp": 5
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "family": "pumpkin",
+      "hp": 2
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 8,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 8,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 8,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 4,
+      "y": 8,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 8,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 8,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 9,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 9,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 9,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 9,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 4,
+      "y": 9,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 9,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 9,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 0,
+      "y": 10,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 1,
+      "y": 10,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 2,
+      "y": 10,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 3,
+      "y": 10,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 4,
+      "y": 10,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 5,
+      "y": 10,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 6,
+      "y": 10,
+      "family": "violet",
+      "hp": 1
+    },
+    {
+      "x": 7,
+      "y": 10,
+      "family": "violet",
+      "hp": 1
+    }
+  ],
+  "goals": [
+    {
+      "family": "pumpkin",
+      "count": 24
+    },
+    {
+      "family": "rainlight",
+      "count": 24
+    },
+    {
+      "family": "violet",
+      "count": 32
+    }
+  ],
+  "cabinetColorVersion": 1
+}

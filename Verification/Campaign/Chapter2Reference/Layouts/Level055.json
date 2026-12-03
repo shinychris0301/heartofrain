@@ -1,0 +1,95 @@
+{
+  "level": 55,
+  "columns": 9,
+  "rows": 10,
+  "gridTopDown": [
+    "EEEEEbbr?",
+    "EEEEEbyrr",
+    "EEEEEgrbg",
+    "EEEEEbbyy",
+    "VVVVVEEEE",
+    "VVVVVEEEE",
+    "VVVVVEEEE",
+    "VVVVVEEEE",
+    "VVVVVEEEE",
+    "VVVVVEEEE"
+  ],
+  "legend": {
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "?": "regular tile obscured or replaced by external starter/event power",
+    "E": "Gothic Egg",
+    "V": "safe or vault covered cell"
+  },
+  "moves": 21,
+  "goals": {
+    "coins": 18,
+    "crates": 10,
+    "eggs": 44,
+    "armadillos": 2
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_fb241dd1-ce44-47ee-beff-5c4b941d7e42/Screens/20261111T234857_482665700_BS_L055_Opening.png",
+      "sha256": "09b31f52fd530a6d6abcd2acf3d2c8649ccc6f0be14d69895b9ce4cc8eb0deca"
+    },
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_fb241dd1-ce44-47ee-beff-5c4b941d7e42/Screens/20261112T002046_081804600_BS_L055_A2_OrbRed_after.png",
+      "sha256": "622e0b03473b9c3e2d79f16d3eaab2e69bd11526b0eb72d5aeabfb97fcd61c6f"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_55_56_FIELD_NOTES.md",
+      "sha256": "ed03aa005afd1791e01f09092f5f4a625a599a068dc98c370dbc67913b898e6d"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      89,
+      461
+    ],
+    "pitch": [
+      90.3,
+      90.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "vault",
+      "x": 0,
+      "row": 4,
+      "width": 5,
+      "height": 6,
+      "stages": [
+        {
+          "color": "blue",
+          "count": 10
+        },
+        {
+          "color": "green",
+          "count": 15
+        },
+        {
+          "color": "red",
+          "count": 10
+        }
+      ],
+      "payloadTopDown": [
+        "oAoAo",
+        "oCoCo",
+        "oCoCo",
+        "oCoCo",
+        "oCoCo",
+        "oCoCo"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "The after-opening frame has already removed four of 18 coins. Payload column pattern reconstructs those four from the remaining alternating columns and exact 18+10+2 goals.",
+    "The timed Rocket starter at column8 row0 obscures the underlying regular color."
+  ],
+  "reinforcedCrateVisualBands": 2,
+  "crateDurabilityEvidence": "Visible riveted-band count; the opening alone does not establish the universal contact damage rule."
+}

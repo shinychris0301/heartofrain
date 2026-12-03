@@ -1,0 +1,17 @@
+{
+    "status": "FAIL_NO_MOVES_NATIVE_PLAY",
+    "utc": "2026-12-01T10:23:58.9137977Z",
+    "error": "System.Exception: Exception: Play On applies its pressed face tint immediately\nHeartOfTheRain.Verification.NoMovesReviewProbe.Check (System.Boolean value, System.String label) (at Assets/HeartOfTheRain/Verification/Editor/NoMovesPlayReview.cs:91)\nHeartOfTheRain.Verification.NoMovesReviewProbe+<ReviewContinuePress>d__44.MoveNext () (at Assets/HeartOfTheRain/Verification/Editor/NoMovesPlayReview.cs:394)\nUnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <37cc348edc804f4cb176b63962c716e7>:0)\n",
+    "scope": "Native Unity gameplay and Out of Moves UI with a transient profile and scripted rewarded-ad provider. No real ad request or device check.",
+    "checks": 21,
+    "layouts": 0,
+    "noticeFramesDuringCheckpoint": 0,
+    "exitFramesDuringCheckpoint": 0,
+    "frames": [
+        "Connected_Notice_EN.png",
+        "Connected_Offer_EN.png",
+        "Rewarded_Offer_RU.png",
+        "ContinuePress_Rest.png"
+    ],
+    "flow": []
+}

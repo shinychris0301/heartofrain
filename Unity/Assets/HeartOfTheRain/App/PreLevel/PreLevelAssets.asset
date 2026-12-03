@@ -18,6 +18,8 @@ MonoBehaviour:
   rewardCoins: 50
   rewardStars: 1
   retryLifeIcon: {fileID: 21300000, guid: ae5b452b0a6d5243858333fd6e28c726, type: 3}
+  startGameplaySound: {fileID: 8300000, guid: fa3f65af1e274dc3aa6cbfd08df6b677, type: 3}
+  boosterSelectSound: {fileID: 8300000, guid: bd5a5e8c067d4f39af0b4852ae9d30d5, type: 3}
   sprites:
   - id: coin_1
     sprite: {fileID: 21300000, guid: 06e18e3a281a4e7784ac2bd268902395, type: 3}

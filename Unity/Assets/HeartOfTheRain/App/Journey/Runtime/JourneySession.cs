@@ -1,4 +1,4 @@
-using System;using System.Linq;using System.Collections.Generic;
+using System;using System.Linq;
 namespace HeartOfTheRain.App.Journey
 {
  [Serializable] public sealed class JourneyChapter
@@ -26,11 +26,6 @@ namespace HeartOfTheRain.App.Journey
   public bool Next(){if(!Reading||State.beat!=0)return false;State.beat=1;return true;}
   public bool Previous(){if(!Reading||State.beat==0)return false;State.beat=0;return true;}
   public void Close(){State.readingChapter=0;State.beat=0;}
-  public JourneyChapter[] Cards()
-  {
-   var unlocked=Catalog.chapters.Where(c=>Unlocked(c.number)).OrderByDescending(c=>c.number);
-   var locked=Catalog.chapters.Where(c=>!Unlocked(c.number)).OrderBy(c=>c.number);
-   return unlocked.Concat(locked).ToArray();
-  }
+  public JourneyChapter[] Cards()=>Catalog.chapters.OrderBy(chapter=>chapter.number).ToArray();
  }
 }

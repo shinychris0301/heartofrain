@@ -176,6 +176,10 @@ namespace HeartOfTheRain.App.OnlineSocial
             bool request=action=="request-lives",help=action.StartsWith("help-life:",StringComparison.Ordinal),claim=action.StartsWith("claim-life:",StringComparison.Ordinal);
             if(action=="more-saved-lives") {if(session?.Busy!=false||session.PendingCommand!=null)return true;var data=session.Snapshot<SocialOwnedLives110>(SocialPane82.OwnedLives110);if(data?.hasMore==true){ownedAfter110=data.nextCursor;lifePollAt110=0;PumpChat110();}return true;}
             if(!request&&!help&&!claim)return false;
+            if(request&&DeviceProgress471){lifeError110=TeamsSocialText110.T("device_request_unavailable471");Reflow(ScrollPosition,true);return true;}
+            // Local gameplay has a separate wallet. A new server claim would
+            // consume the saved entitlement without crediting visible lives.
+            if(claim&&DeviceProgress471){lifeError110=TeamsSocialText110.T("device_claim_unavailable471");Reflow(ScrollPosition,true);return true;}
             if(modal.Length>0||session==null||session.Busy||refreshing||lifeRefreshing110||OfflineChat110||session.PendingCommand!=null||!EnsureAuthorizedSocial())return true;
             string id=request?"":action.Substring(help?10:11);SocialLifeRequest110 row=null;
             var data110=session.Snapshot<SocialLifeRequests110>(SocialPane82.TeamLives110);var owned=session.Snapshot<SocialOwnedLives110>(SocialPane82.OwnedLives110);

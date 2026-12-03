@@ -1,0 +1,78 @@
+{
+  "level": 59,
+  "columns": 9,
+  "rows": 10,
+  "gridTopDown": [
+    "FFFFFFFFA",
+    "gFFFFFFAF",
+    "grFFFFAFF",
+    "yrbFFAFFF",
+    "bbygFFFFF",
+    "rbrrGFFFF",
+    "brgGFGFFF",
+    "brGFFFGFF",
+    "yGFFFFFGF",
+    "GFFFFFFFG"
+  ],
+  "legend": {
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "A": "Armadillo",
+    "F": "flower/foliage cover",
+    "G": "Ghost Box housing"
+  },
+  "moves": 22,
+  "goals": {
+    "ghosts": 45,
+    "armadillos": 4,
+    "foliage": 57
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_f4e68404-5f3c-449c-a1e6-1b18bdce6e00/Screens/20261112T031154_728370300_BS_L059_BoardStart_after.png",
+      "sha256": "74a948bfabf3228c3eeb6097520c3d6ba100476aadeb74416126bb8a5edad6ee"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_58_60_FIELD_NOTES.md",
+      "sha256": "7dd71be790935cfd7cc3c46c0ad61e870e69e73d13fe4155760a3c02234ac235"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      89,
+      461
+    ],
+    "pitch": [
+      90.3,
+      90.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "armadillo",
+      "x": 8,
+      "row": 0
+    },
+    {
+      "type": "armadillo",
+      "x": 7,
+      "row": 1
+    },
+    {
+      "type": "armadillo",
+      "x": 6,
+      "row": 2
+    },
+    {
+      "type": "armadillo",
+      "x": 5,
+      "row": 3
+    }
+  ],
+  "uncertainties": [
+    "Foliage hides occupant colors and possibly additional Ghost Box housings. Nine uncovered Ghost Boxes are visible; total housing count and per-box release counts cannot be derived from45 spirit goals."
+  ]
+}

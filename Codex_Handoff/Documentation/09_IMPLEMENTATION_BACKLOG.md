@@ -54,7 +54,7 @@ Verification update, 19 October 2026: native compile, 530 Editor checks and the 
 | ENG-15 | P2 | Optional rewarded-ad experiment | Verified reward callback/claim, no-fill/offline path, frequency cap, holdout |
 | ENG-16 | P2 | Production friends/teams/rankings | Real authenticated data, report/block/moderation, server scoring and claims |
 | ENG-17 | P2 | Real events and remote config | Server schedule, claim idempotency, rollback, deterministic experiment assignment |
-| ENG-18 | P2 | Chapter2 production plan | 50 playable levels, localized beginning/ending, art/VFX and design approval |
+| ENG-18 | P2 | Levels 51–100 now use the recorded Match Villains masks, counts, obstacle placements and move budgets, with approved current gameplay assets reused. Local 100-board integration, 50 native opening/checkpoint/clear routes and 81 file-profile checks pass. [Current implementation and remaining limits](../../Verification/Campaign/Chapter2Reference/Review.md) | Finish Camera capture/cage rules and confirm Level 95 later lock quotas; human review, Android/store validation and hosted catalog/verifier extension remain open. Current Unity screenshots and asset audit are linked in the chapter review. |
 
 ## First Codex task
 Ask Codex to inspect the baseline, run the available native import/compile checks, and report exact blockers. Then implement ENG-02 with a narrowly scoped repository and tests before connecting commerce. Do not ask it to “finish all monetization” in one change. Each task should have a concrete acceptance check and a small reviewable diff.

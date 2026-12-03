@@ -1,0 +1,197 @@
+{
+  "level": 67,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "AAFFFFFAA",
+    "CCFFFFFCC",
+    "CCFFFFFCC",
+    "CCFFFFFCC",
+    "CCFFFFFCC",
+    "CCFFFFFCC",
+    "CCFFFFFCC",
+    "CCFFFFFCC",
+    "##rryrg##",
+    "##rgyyb##",
+    "##grbyy##"
+  ],
+  "legend": {
+    "#": "outside board",
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "C": "reinforced crate",
+    "A": "Armadillo",
+    "F": "flower/foliage cover"
+  },
+  "moves": 24,
+  "goals": {
+    "crates": 28,
+    "armadillos": 4,
+    "dirt": 28,
+    "foliage": 40
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_7ab0223b-451f-44f5-9552-aa4781c03531/Screens/20261118T052601_971495800_BS_L067_StartNoBoost_after.png",
+      "sha256": "278764bd5115dbff71ddd83041c3575bd0da6d04f863c04d0c14d4cdd5d0d65d"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_66_69_FIELD_NOTES.md",
+      "sha256": "1d90723b4b3a2fcaab49dafb20d183b5d0047feb24979881a1d175f359f91dcf"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      213,
+      482
+    ],
+    "pitch": [
+      59.3,
+      59.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "armadillo",
+      "x": 0,
+      "row": 0
+    },
+    {
+      "type": "armadillo",
+      "x": 1,
+      "row": 0
+    },
+    {
+      "type": "armadillo",
+      "x": 7,
+      "row": 0
+    },
+    {
+      "type": "armadillo",
+      "x": 8,
+      "row": 0
+    }
+  ],
+  "uncertainties": [
+    "Foliage hides its underlying regular colors."
+  ],
+  "dirtCellsTopDown": [
+    {
+      "x": 0,
+      "row": 1
+    },
+    {
+      "x": 0,
+      "row": 2
+    },
+    {
+      "x": 0,
+      "row": 3
+    },
+    {
+      "x": 0,
+      "row": 4
+    },
+    {
+      "x": 0,
+      "row": 5
+    },
+    {
+      "x": 0,
+      "row": 6
+    },
+    {
+      "x": 0,
+      "row": 7
+    },
+    {
+      "x": 1,
+      "row": 1
+    },
+    {
+      "x": 1,
+      "row": 2
+    },
+    {
+      "x": 1,
+      "row": 3
+    },
+    {
+      "x": 1,
+      "row": 4
+    },
+    {
+      "x": 1,
+      "row": 5
+    },
+    {
+      "x": 1,
+      "row": 6
+    },
+    {
+      "x": 1,
+      "row": 7
+    },
+    {
+      "x": 7,
+      "row": 1
+    },
+    {
+      "x": 7,
+      "row": 2
+    },
+    {
+      "x": 7,
+      "row": 3
+    },
+    {
+      "x": 7,
+      "row": 4
+    },
+    {
+      "x": 7,
+      "row": 5
+    },
+    {
+      "x": 7,
+      "row": 6
+    },
+    {
+      "x": 7,
+      "row": 7
+    },
+    {
+      "x": 8,
+      "row": 1
+    },
+    {
+      "x": 8,
+      "row": 2
+    },
+    {
+      "x": 8,
+      "row": 3
+    },
+    {
+      "x": 8,
+      "row": 4
+    },
+    {
+      "x": 8,
+      "row": 5
+    },
+    {
+      "x": 8,
+      "row": 6
+    },
+    {
+      "x": 8,
+      "row": 7
+    }
+  ],
+  "reinforcedCrateVisualBands": 2,
+  "crateDurabilityEvidence": "Visible riveted-band count; the opening alone does not establish the universal contact damage rule."
+}

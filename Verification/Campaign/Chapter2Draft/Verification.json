@@ -1,0 +1,4129 @@
+{
+    "status": "PASS_CHAPTER_TWO_DRAFT",
+    "error": "",
+    "scope": "Unity board-model replays and atlas bindings. No device play, rendered preview, or human difficulty estimate.",
+    "levels": [
+        {
+            "level": 51,
+            "columns": 9,
+            "rows": 9,
+            "activeCells": 73,
+            "moveBudget": 23,
+            "movesUsed": 12,
+            "movesRemaining": 11,
+            "legalOpeningSwaps": 1,
+            "obstacleRoots": 38,
+            "spritesChecked": 7,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 211,
+            "cartRolls": 1,
+            "cartDeliveries": 1,
+            "sealHits": 0,
+            "openingCartDistance": 5,
+            "openingCartCrates": 5,
+            "openingCartEggs": 0,
+            "difficulty": "tutorial",
+            "retryStyle": "fixed",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 37
+                },
+                {
+                    "family": "millcart",
+                    "count": 1
+                }
+            ],
+            "sampledClearMoves": [
+                15,
+                11,
+                6,
+                9,
+                7,
+                11
+            ],
+            "randomPolicyClearMoves": [
+                22,
+                13,
+                0
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 151042,
+                    "changedTilePositions": 0,
+                    "legalSwaps": 1,
+                    "movesUsed": 14,
+                    "topEntryRefills": 225,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 251056,
+                    "changedTilePositions": 0,
+                    "legalSwaps": 1,
+                    "movesUsed": 12,
+                    "topEntryRefills": 367,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 52,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 77,
+            "moveBudget": 34,
+            "movesUsed": 5,
+            "movesRemaining": 29,
+            "legalOpeningSwaps": 1,
+            "obstacleRoots": 41,
+            "spritesChecked": 6,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 9,
+            "eggsCleared": 39,
+            "topEntryRefills": 323,
+            "cartRolls": 2,
+            "cartDeliveries": 2,
+            "sealHits": 0,
+            "openingCartDistance": 6,
+            "openingCartCrates": 0,
+            "openingCartEggs": 6,
+            "difficulty": "tutorial",
+            "retryStyle": "fixed",
+            "objectives": [
+                {
+                    "family": "egg",
+                    "count": 39
+                },
+                {
+                    "family": "millcart",
+                    "count": 2
+                }
+            ],
+            "sampledClearMoves": [
+                13,
+                7,
+                8,
+                13,
+                14,
+                11
+            ],
+            "randomPolicyClearMoves": [
+                21,
+                15,
+                22
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 152036,
+                    "changedTilePositions": 0,
+                    "legalSwaps": 1,
+                    "movesUsed": 9,
+                    "topEntryRefills": 284,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 252050,
+                    "changedTilePositions": 0,
+                    "legalSwaps": 1,
+                    "movesUsed": 8,
+                    "topEntryRefills": 243,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 53,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 91,
+            "moveBudget": 26,
+            "movesUsed": 14,
+            "movesRemaining": 12,
+            "legalOpeningSwaps": 5,
+            "obstacleRoots": 23,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 28,
+            "eggFalls": 1,
+            "eggsCleared": 8,
+            "topEntryRefills": 642,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "tutorial",
+            "retryStyle": "fixed",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 14
+                },
+                {
+                    "family": "egg",
+                    "count": 8
+                },
+                {
+                    "family": "floor",
+                    "count": 28
+                },
+                {
+                    "family": "cistern",
+                    "count": 1
+                }
+            ],
+            "sampledClearMoves": [
+                8,
+                12,
+                5,
+                8,
+                22,
+                12
+            ],
+            "randomPolicyClearMoves": [
+                18,
+                20,
+                0
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 153046,
+                    "changedTilePositions": 0,
+                    "legalSwaps": 5,
+                    "movesUsed": 23,
+                    "topEntryRefills": 747,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 253060,
+                    "changedTilePositions": 0,
+                    "legalSwaps": 5,
+                    "movesUsed": 13,
+                    "topEntryRefills": 518,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 54,
+            "columns": 9,
+            "rows": 9,
+            "activeCells": 69,
+            "moveBudget": 20,
+            "movesUsed": 8,
+            "movesRemaining": 12,
+            "legalOpeningSwaps": 13,
+            "obstacleRoots": 13,
+            "spritesChecked": 12,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 120,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "standard",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 6
+                },
+                {
+                    "family": "violet",
+                    "count": 6
+                },
+                {
+                    "family": "rainlight",
+                    "count": 4
+                }
+            ],
+            "sampledClearMoves": [
+                8,
+                10,
+                7,
+                16,
+                4,
+                8
+            ],
+            "randomPolicyClearMoves": [
+                15,
+                10,
+                11
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 167257,
+                    "changedTilePositions": 11,
+                    "legalSwaps": 15,
+                    "movesUsed": 6,
+                    "topEntryRefills": 246,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 267271,
+                    "changedTilePositions": 13,
+                    "legalSwaps": 12,
+                    "movesUsed": 9,
+                    "topEntryRefills": 217,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 55,
+            "columns": 9,
+            "rows": 9,
+            "activeCells": 71,
+            "moveBudget": 19,
+            "movesUsed": 4,
+            "movesRemaining": 15,
+            "legalOpeningSwaps": 20,
+            "obstacleRoots": 14,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 20,
+            "eggFalls": 1,
+            "eggsCleared": 5,
+            "topEntryRefills": 137,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "standard",
+            "retryStyle": "shuffled",
+            "objectives": [
+                {
+                    "family": "egg",
+                    "count": 5
+                },
+                {
+                    "family": "violet",
+                    "count": 8
+                },
+                {
+                    "family": "floor",
+                    "count": 20
+                },
+                {
+                    "family": "cistern",
+                    "count": 1
+                }
+            ],
+            "sampledClearMoves": [
+                8,
+                14,
+                9,
+                7,
+                6,
+                5
+            ],
+            "randomPolicyClearMoves": [
+                16,
+                9,
+                6
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 167354,
+                    "changedTilePositions": 14,
+                    "legalSwaps": 10,
+                    "movesUsed": 4,
+                    "topEntryRefills": 132,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 267368,
+                    "changedTilePositions": 13,
+                    "legalSwaps": 14,
+                    "movesUsed": 13,
+                    "topEntryRefills": 435,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 56,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 77,
+            "moveBudget": 20,
+            "movesUsed": 4,
+            "movesRemaining": 16,
+            "legalOpeningSwaps": 13,
+            "obstacleRoots": 11,
+            "spritesChecked": 8,
+            "rainwaterCellsAdded": 18,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 212,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "standard",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 8
+                },
+                {
+                    "family": "violet",
+                    "count": 3
+                },
+                {
+                    "family": "floor",
+                    "count": 18
+                }
+            ],
+            "sampledClearMoves": [
+                6,
+                4,
+                3,
+                8,
+                15,
+                10
+            ],
+            "randomPolicyClearMoves": [
+                6,
+                15,
+                0
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 167451,
+                    "changedTilePositions": 17,
+                    "legalSwaps": 10,
+                    "movesUsed": 6,
+                    "topEntryRefills": 209,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 267465,
+                    "changedTilePositions": 16,
+                    "legalSwaps": 20,
+                    "movesUsed": 4,
+                    "topEntryRefills": 235,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 57,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 73,
+            "moveBudget": 22,
+            "movesUsed": 12,
+            "movesRemaining": 10,
+            "legalOpeningSwaps": 13,
+            "obstacleRoots": 16,
+            "spritesChecked": 12,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 0,
+            "eggsCleared": 6,
+            "topEntryRefills": 196,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "standard",
+            "retryStyle": "varied",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 8
+                },
+                {
+                    "family": "egg",
+                    "count": 6
+                },
+                {
+                    "family": "rainlight",
+                    "count": 8
+                }
+            ],
+            "sampledClearMoves": [
+                13,
+                11,
+                12,
+                13,
+                15,
+                12
+            ],
+            "randomPolicyClearMoves": [
+                0,
+                0,
+                22
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 167548,
+                    "changedTilePositions": 16,
+                    "legalSwaps": 12,
+                    "movesUsed": 9,
+                    "topEntryRefills": 221,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 267562,
+                    "changedTilePositions": 10,
+                    "legalSwaps": 8,
+                    "movesUsed": 10,
+                    "topEntryRefills": 215,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 58,
+            "columns": 9,
+            "rows": 9,
+            "activeCells": 64,
+            "moveBudget": 19,
+            "movesUsed": 5,
+            "movesRemaining": 14,
+            "legalOpeningSwaps": 11,
+            "obstacleRoots": 15,
+            "spritesChecked": 7,
+            "rainwaterCellsAdded": 18,
+            "eggFalls": 2,
+            "eggsCleared": 5,
+            "topEntryRefills": 180,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "shuffled",
+            "objectives": [
+                {
+                    "family": "egg",
+                    "count": 5
+                },
+                {
+                    "family": "violet",
+                    "count": 10
+                },
+                {
+                    "family": "floor",
+                    "count": 18
+                }
+            ],
+            "sampledClearMoves": [
+                8,
+                17,
+                9,
+                7,
+                6,
+                6
+            ],
+            "randomPolicyClearMoves": [
+                9,
+                0,
+                8
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 167645,
+                    "changedTilePositions": 13,
+                    "legalSwaps": 8,
+                    "movesUsed": 7,
+                    "topEntryRefills": 164,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 267659,
+                    "changedTilePositions": 14,
+                    "legalSwaps": 7,
+                    "movesUsed": 7,
+                    "topEntryRefills": 180,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 59,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 78,
+            "moveBudget": 20,
+            "movesUsed": 5,
+            "movesRemaining": 15,
+            "legalOpeningSwaps": 19,
+            "obstacleRoots": 13,
+            "spritesChecked": 8,
+            "rainwaterCellsAdded": 12,
+            "eggFalls": 4,
+            "eggsCleared": 8,
+            "topEntryRefills": 185,
+            "cartRolls": 1,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "tutorial",
+            "retryStyle": "fixed",
+            "objectives": [
+                {
+                    "family": "egg",
+                    "count": 8
+                },
+                {
+                    "family": "violet",
+                    "count": 4
+                },
+                {
+                    "family": "millcart",
+                    "count": 1
+                },
+                {
+                    "family": "floor",
+                    "count": 12
+                }
+            ],
+            "sampledClearMoves": [
+                5,
+                4,
+                4,
+                6,
+                7,
+                3
+            ],
+            "randomPolicyClearMoves": [
+                6,
+                7,
+                16
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 167742,
+                    "changedTilePositions": 0,
+                    "legalSwaps": 19,
+                    "movesUsed": 8,
+                    "topEntryRefills": 222,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 267756,
+                    "changedTilePositions": 0,
+                    "legalSwaps": 19,
+                    "movesUsed": 7,
+                    "topEntryRefills": 189,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 60,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 76,
+            "moveBudget": 21,
+            "movesUsed": 12,
+            "movesRemaining": 9,
+            "legalOpeningSwaps": 10,
+            "obstacleRoots": 19,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 18,
+            "eggFalls": 4,
+            "eggsCleared": 3,
+            "topEntryRefills": 279,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "standard",
+            "retryStyle": "varied",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 9
+                },
+                {
+                    "family": "egg",
+                    "count": 3
+                },
+                {
+                    "family": "violet",
+                    "count": 7
+                },
+                {
+                    "family": "floor",
+                    "count": 18
+                }
+            ],
+            "sampledClearMoves": [
+                13,
+                13,
+                6,
+                15,
+                7,
+                12
+            ],
+            "randomPolicyClearMoves": [
+                18,
+                0,
+                9
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 167839,
+                    "changedTilePositions": 14,
+                    "legalSwaps": 5,
+                    "movesUsed": 8,
+                    "topEntryRefills": 211,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 267853,
+                    "changedTilePositions": 17,
+                    "legalSwaps": 12,
+                    "movesUsed": 7,
+                    "topEntryRefills": 254,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 61,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 89,
+            "moveBudget": 18,
+            "movesUsed": 4,
+            "movesRemaining": 14,
+            "legalOpeningSwaps": 18,
+            "obstacleRoots": 24,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 0,
+            "eggsCleared": 6,
+            "topEntryRefills": 183,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "standard",
+            "retryStyle": "shuffled",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 7
+                },
+                {
+                    "family": "egg",
+                    "count": 6
+                },
+                {
+                    "family": "violet",
+                    "count": 11
+                }
+            ],
+            "sampledClearMoves": [
+                6,
+                5,
+                5,
+                8,
+                7,
+                4
+            ],
+            "randomPolicyClearMoves": [
+                0,
+                18,
+                12
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 167936,
+                    "changedTilePositions": 16,
+                    "legalSwaps": 13,
+                    "movesUsed": 8,
+                    "topEntryRefills": 187,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 267950,
+                    "changedTilePositions": 18,
+                    "legalSwaps": 16,
+                    "movesUsed": 8,
+                    "topEntryRefills": 170,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "swap",
+                "before": "9d00203539ba1d00",
+                "after": "b92efcc38a5da84c",
+                "ax": 2,
+                "ay": 0,
+                "bx": 3,
+                "by": 0
+            }
+        },
+        {
+            "level": 62,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 81,
+            "moveBudget": 20,
+            "movesUsed": 9,
+            "movesRemaining": 11,
+            "legalOpeningSwaps": 13,
+            "obstacleRoots": 21,
+            "spritesChecked": 10,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 0,
+            "eggsCleared": 9,
+            "topEntryRefills": 242,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "standard",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "egg",
+                    "count": 9
+                },
+                {
+                    "family": "violet",
+                    "count": 11
+                },
+                {
+                    "family": "rainlight",
+                    "count": 4
+                }
+            ],
+            "sampledClearMoves": [
+                9,
+                6,
+                6,
+                5,
+                8,
+                5
+            ],
+            "randomPolicyClearMoves": [
+                0,
+                13,
+                5
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 168033,
+                    "changedTilePositions": 13,
+                    "legalSwaps": 8,
+                    "movesUsed": 9,
+                    "topEntryRefills": 241,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 268047,
+                    "changedTilePositions": 13,
+                    "legalSwaps": 13,
+                    "movesUsed": 8,
+                    "topEntryRefills": 236,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "swap",
+                "before": "80b8aa208cbe6aeb",
+                "after": "c471a34834dfa753",
+                "ax": 1,
+                "ay": 0,
+                "bx": 1,
+                "by": 1
+            }
+        },
+        {
+            "level": 63,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 81,
+            "moveBudget": 21,
+            "movesUsed": 7,
+            "movesRemaining": 14,
+            "legalOpeningSwaps": 21,
+            "obstacleRoots": 14,
+            "spritesChecked": 8,
+            "rainwaterCellsAdded": 18,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 305,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "shuffled",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 3
+                },
+                {
+                    "family": "violet",
+                    "count": 11
+                },
+                {
+                    "family": "floor",
+                    "count": 18
+                }
+            ],
+            "sampledClearMoves": [
+                8,
+                5,
+                16,
+                11,
+                4,
+                14
+            ],
+            "randomPolicyClearMoves": [
+                12,
+                11,
+                18
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 168130,
+                    "changedTilePositions": 11,
+                    "legalSwaps": 20,
+                    "movesUsed": 3,
+                    "topEntryRefills": 176,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 268144,
+                    "changedTilePositions": 17,
+                    "legalSwaps": 13,
+                    "movesUsed": 6,
+                    "topEntryRefills": 211,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 64,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 79,
+            "moveBudget": 17,
+            "movesUsed": 6,
+            "movesRemaining": 11,
+            "legalOpeningSwaps": 10,
+            "obstacleRoots": 20,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 3,
+            "eggsCleared": 6,
+            "topEntryRefills": 173,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 9
+                },
+                {
+                    "family": "egg",
+                    "count": 6
+                },
+                {
+                    "family": "violet",
+                    "count": 5
+                }
+            ],
+            "sampledClearMoves": [
+                4,
+                4,
+                7,
+                6,
+                4,
+                5
+            ],
+            "randomPolicyClearMoves": [
+                11,
+                9,
+                10
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 168227,
+                    "changedTilePositions": 12,
+                    "legalSwaps": 10,
+                    "movesUsed": 9,
+                    "topEntryRefills": 258,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 268241,
+                    "changedTilePositions": 15,
+                    "legalSwaps": 9,
+                    "movesUsed": 17,
+                    "topEntryRefills": 128,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 65,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 79,
+            "moveBudget": 22,
+            "movesUsed": 10,
+            "movesRemaining": 12,
+            "legalOpeningSwaps": 10,
+            "obstacleRoots": 22,
+            "spritesChecked": 7,
+            "rainwaterCellsAdded": 69,
+            "eggFalls": 2,
+            "eggsCleared": 10,
+            "topEntryRefills": 249,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "expert",
+            "retryStyle": "shuffled",
+            "objectives": [
+                {
+                    "family": "egg",
+                    "count": 10
+                },
+                {
+                    "family": "violet",
+                    "count": 12
+                },
+                {
+                    "family": "floor",
+                    "count": 69
+                }
+            ],
+            "sampledClearMoves": [
+                5,
+                8,
+                15,
+                10,
+                12,
+                14
+            ],
+            "randomPolicyClearMoves": [
+                18,
+                0,
+                0
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 168324,
+                    "changedTilePositions": 16,
+                    "legalSwaps": 7,
+                    "movesUsed": 13,
+                    "topEntryRefills": 364,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 268338,
+                    "changedTilePositions": 11,
+                    "legalSwaps": 11,
+                    "movesUsed": 16,
+                    "topEntryRefills": 397,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 66,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 87,
+            "moveBudget": 17,
+            "movesUsed": 10,
+            "movesRemaining": 7,
+            "legalOpeningSwaps": 17,
+            "obstacleRoots": 24,
+            "spritesChecked": 8,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 183,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "standard",
+            "retryStyle": "shuffled",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 12
+                },
+                {
+                    "family": "violet",
+                    "count": 12
+                }
+            ],
+            "sampledClearMoves": [
+                8,
+                5,
+                9,
+                8,
+                6,
+                5
+            ],
+            "randomPolicyClearMoves": [
+                17,
+                0,
+                14
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 168421,
+                    "changedTilePositions": 18,
+                    "legalSwaps": 14,
+                    "movesUsed": 14,
+                    "topEntryRefills": 394,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 268435,
+                    "changedTilePositions": 16,
+                    "legalSwaps": 15,
+                    "movesUsed": 5,
+                    "topEntryRefills": 238,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 67,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 79,
+            "moveBudget": 25,
+            "movesUsed": 11,
+            "movesRemaining": 14,
+            "legalOpeningSwaps": 12,
+            "obstacleRoots": 22,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 17,
+            "eggFalls": 0,
+            "eggsCleared": 3,
+            "topEntryRefills": 259,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "shuffled",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 9
+                },
+                {
+                    "family": "egg",
+                    "count": 3
+                },
+                {
+                    "family": "violet",
+                    "count": 10
+                },
+                {
+                    "family": "floor",
+                    "count": 17
+                }
+            ],
+            "sampledClearMoves": [
+                10,
+                0,
+                5,
+                5,
+                6,
+                11
+            ],
+            "randomPolicyClearMoves": [
+                20,
+                17,
+                16
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 168518,
+                    "changedTilePositions": 14,
+                    "legalSwaps": 11,
+                    "movesUsed": 13,
+                    "topEntryRefills": 284,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 268532,
+                    "changedTilePositions": 16,
+                    "legalSwaps": 14,
+                    "movesUsed": 10,
+                    "topEntryRefills": 305,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 68,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 70,
+            "moveBudget": 19,
+            "movesUsed": 11,
+            "movesRemaining": 8,
+            "legalOpeningSwaps": 11,
+            "obstacleRoots": 14,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 21,
+            "eggFalls": 1,
+            "eggsCleared": 4,
+            "topEntryRefills": 311,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "standard",
+            "retryStyle": "varied",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 4
+                },
+                {
+                    "family": "violet",
+                    "count": 6
+                },
+                {
+                    "family": "egg",
+                    "count": 4
+                },
+                {
+                    "family": "floor",
+                    "count": 21
+                }
+            ],
+            "sampledClearMoves": [
+                8,
+                5,
+                5,
+                9,
+                9,
+                8
+            ],
+            "randomPolicyClearMoves": [
+                14,
+                0,
+                0
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 176808,
+                    "changedTilePositions": 13,
+                    "legalSwaps": 10,
+                    "movesUsed": 5,
+                    "topEntryRefills": 113,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 276822,
+                    "changedTilePositions": 12,
+                    "legalSwaps": 10,
+                    "movesUsed": 8,
+                    "topEntryRefills": 257,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 69,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 80,
+            "moveBudget": 20,
+            "movesUsed": 6,
+            "movesRemaining": 14,
+            "legalOpeningSwaps": 23,
+            "obstacleRoots": 9,
+            "spritesChecked": 8,
+            "rainwaterCellsAdded": 15,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 248,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "standard",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 7
+                },
+                {
+                    "family": "floor",
+                    "count": 15
+                },
+                {
+                    "family": "cistern",
+                    "count": 2
+                }
+            ],
+            "sampledClearMoves": [
+                9,
+                4,
+                11,
+                4,
+                5,
+                4
+            ],
+            "randomPolicyClearMoves": [
+                6,
+                10,
+                9
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 177937,
+                    "changedTilePositions": 16,
+                    "legalSwaps": 25,
+                    "movesUsed": 5,
+                    "topEntryRefills": 113,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 277951,
+                    "changedTilePositions": 17,
+                    "legalSwaps": 14,
+                    "movesUsed": 4,
+                    "topEntryRefills": 189,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 70,
+            "columns": 9,
+            "rows": 9,
+            "activeCells": 69,
+            "moveBudget": 20,
+            "movesUsed": 9,
+            "movesRemaining": 11,
+            "legalOpeningSwaps": 11,
+            "obstacleRoots": 15,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 3,
+            "eggsCleared": 5,
+            "topEntryRefills": 126,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "expert",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 3
+                },
+                {
+                    "family": "egg",
+                    "count": 5
+                },
+                {
+                    "family": "violet",
+                    "count": 7
+                }
+            ],
+            "sampledClearMoves": [
+                19,
+                8,
+                7,
+                13,
+                7,
+                10
+            ],
+            "randomPolicyClearMoves": [
+                13,
+                0,
+                8
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 179066,
+                    "changedTilePositions": 11,
+                    "legalSwaps": 11,
+                    "movesUsed": 12,
+                    "topEntryRefills": 157,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 279080,
+                    "changedTilePositions": 13,
+                    "legalSwaps": 12,
+                    "movesUsed": 8,
+                    "topEntryRefills": 253,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 71,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 83,
+            "moveBudget": 22,
+            "movesUsed": 8,
+            "movesRemaining": 14,
+            "legalOpeningSwaps": 26,
+            "obstacleRoots": 12,
+            "spritesChecked": 12,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 244,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "standard",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 6
+                },
+                {
+                    "family": "ghost",
+                    "count": 8
+                },
+                {
+                    "family": "rainlight",
+                    "count": 4
+                }
+            ],
+            "sampledClearMoves": [
+                11,
+                8,
+                7,
+                8,
+                6,
+                8
+            ],
+            "randomPolicyClearMoves": [
+                12,
+                15,
+                11
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 180195,
+                    "changedTilePositions": 20,
+                    "legalSwaps": 18,
+                    "movesUsed": 10,
+                    "topEntryRefills": 433,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 280209,
+                    "changedTilePositions": 18,
+                    "legalSwaps": 18,
+                    "movesUsed": 4,
+                    "topEntryRefills": 247,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 72,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 87,
+            "moveBudget": 23,
+            "movesUsed": 11,
+            "movesRemaining": 12,
+            "legalOpeningSwaps": 12,
+            "obstacleRoots": 13,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 27,
+            "eggFalls": 1,
+            "eggsCleared": 5,
+            "topEntryRefills": 383,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "shuffled",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 6
+                },
+                {
+                    "family": "egg",
+                    "count": 5
+                },
+                {
+                    "family": "floor",
+                    "count": 27
+                },
+                {
+                    "family": "violet",
+                    "count": 2
+                }
+            ],
+            "sampledClearMoves": [
+                15,
+                14,
+                13,
+                11,
+                7,
+                18
+            ],
+            "randomPolicyClearMoves": [
+                0,
+                7,
+                12
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 181324,
+                    "changedTilePositions": 19,
+                    "legalSwaps": 17,
+                    "movesUsed": 4,
+                    "topEntryRefills": 221,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 281338,
+                    "changedTilePositions": 20,
+                    "legalSwaps": 15,
+                    "movesUsed": 8,
+                    "topEntryRefills": 438,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 73,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 81,
+            "moveBudget": 18,
+            "movesUsed": 6,
+            "movesRemaining": 12,
+            "legalOpeningSwaps": 14,
+            "obstacleRoots": 25,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 4,
+            "eggsCleared": 11,
+            "topEntryRefills": 142,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "standard",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 6
+                },
+                {
+                    "family": "violet",
+                    "count": 8
+                },
+                {
+                    "family": "egg",
+                    "count": 11
+                }
+            ],
+            "sampledClearMoves": [
+                6,
+                7,
+                7,
+                12,
+                6,
+                6
+            ],
+            "randomPolicyClearMoves": [
+                7,
+                0,
+                11
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 182453,
+                    "changedTilePositions": 16,
+                    "legalSwaps": 10,
+                    "movesUsed": 6,
+                    "topEntryRefills": 111,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 282467,
+                    "changedTilePositions": 14,
+                    "legalSwaps": 7,
+                    "movesUsed": 10,
+                    "topEntryRefills": 254,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 74,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 83,
+            "moveBudget": 23,
+            "movesUsed": 10,
+            "movesRemaining": 13,
+            "legalOpeningSwaps": 21,
+            "obstacleRoots": 12,
+            "spritesChecked": 8,
+            "rainwaterCellsAdded": 18,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 268,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 6
+                },
+                {
+                    "family": "floor",
+                    "count": 18
+                },
+                {
+                    "family": "violet",
+                    "count": 6
+                }
+            ],
+            "sampledClearMoves": [
+                6,
+                11,
+                14,
+                6,
+                12,
+                4
+            ],
+            "randomPolicyClearMoves": [
+                0,
+                22,
+                14
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 183582,
+                    "changedTilePositions": 19,
+                    "legalSwaps": 20,
+                    "movesUsed": 10,
+                    "topEntryRefills": 192,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 283596,
+                    "changedTilePositions": 20,
+                    "legalSwaps": 23,
+                    "movesUsed": 11,
+                    "topEntryRefills": 408,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 75,
+            "columns": 9,
+            "rows": 9,
+            "activeCells": 71,
+            "moveBudget": 21,
+            "movesUsed": 14,
+            "movesRemaining": 7,
+            "legalOpeningSwaps": 15,
+            "obstacleRoots": 13,
+            "spritesChecked": 7,
+            "rainwaterCellsAdded": 23,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 370,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "varied",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 8
+                },
+                {
+                    "family": "ghost",
+                    "count": 8
+                },
+                {
+                    "family": "floor",
+                    "count": 23
+                }
+            ],
+            "sampledClearMoves": [
+                8,
+                10,
+                16,
+                9,
+                9,
+                16
+            ],
+            "randomPolicyClearMoves": [
+                0,
+                8,
+                0
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 184711,
+                    "changedTilePositions": 12,
+                    "legalSwaps": 12,
+                    "movesUsed": 8,
+                    "topEntryRefills": 229,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 284725,
+                    "changedTilePositions": 15,
+                    "legalSwaps": 5,
+                    "movesUsed": 12,
+                    "topEntryRefills": 111,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 76,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 74,
+            "moveBudget": 26,
+            "movesUsed": 14,
+            "movesRemaining": 12,
+            "legalOpeningSwaps": 19,
+            "obstacleRoots": 10,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 24,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 337,
+            "cartRolls": 3,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "shuffled",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 6
+                },
+                {
+                    "family": "floor",
+                    "count": 24
+                },
+                {
+                    "family": "violet",
+                    "count": 3
+                },
+                {
+                    "family": "millcart",
+                    "count": 1
+                }
+            ],
+            "sampledClearMoves": [
+                13,
+                19,
+                11,
+                14,
+                9,
+                22
+            ],
+            "randomPolicyClearMoves": [
+                0,
+                0,
+                21
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 185840,
+                    "changedTilePositions": 18,
+                    "legalSwaps": 11,
+                    "movesUsed": 18,
+                    "topEntryRefills": 402,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 285854,
+                    "changedTilePositions": 18,
+                    "legalSwaps": 21,
+                    "movesUsed": 9,
+                    "topEntryRefills": 354,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 77,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 83,
+            "moveBudget": 21,
+            "movesUsed": 3,
+            "movesRemaining": 18,
+            "legalOpeningSwaps": 17,
+            "obstacleRoots": 14,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 44,
+            "eggFalls": 0,
+            "eggsCleared": 5,
+            "topEntryRefills": 180,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 7
+                },
+                {
+                    "family": "egg",
+                    "count": 5
+                },
+                {
+                    "family": "floor",
+                    "count": 44
+                },
+                {
+                    "family": "cistern",
+                    "count": 2
+                }
+            ],
+            "sampledClearMoves": [
+                18,
+                14,
+                15,
+                6,
+                14,
+                8
+            ],
+            "randomPolicyClearMoves": [
+                14,
+                19,
+                8
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 186969,
+                    "changedTilePositions": 18,
+                    "legalSwaps": 11,
+                    "movesUsed": 4,
+                    "topEntryRefills": 231,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 286983,
+                    "changedTilePositions": 12,
+                    "legalSwaps": 16,
+                    "movesUsed": 7,
+                    "topEntryRefills": 256,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "swap",
+                "before": "a1a1914eaff7d950",
+                "after": "752d63256c5d153e",
+                "ax": 4,
+                "ay": 0,
+                "bx": 4,
+                "by": 1
+            }
+        },
+        {
+            "level": 78,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 76,
+            "moveBudget": 22,
+            "movesUsed": 6,
+            "movesRemaining": 16,
+            "legalOpeningSwaps": 24,
+            "obstacleRoots": 15,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 14,
+            "eggFalls": 0,
+            "eggsCleared": 4,
+            "topEntryRefills": 282,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "standard",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 3
+                },
+                {
+                    "family": "egg",
+                    "count": 4
+                },
+                {
+                    "family": "floor",
+                    "count": 14
+                },
+                {
+                    "family": "violet",
+                    "count": 8
+                }
+            ],
+            "sampledClearMoves": [
+                4,
+                5,
+                5,
+                6,
+                6,
+                8
+            ],
+            "randomPolicyClearMoves": [
+                15,
+                9,
+                22
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 188098,
+                    "changedTilePositions": 14,
+                    "legalSwaps": 19,
+                    "movesUsed": 6,
+                    "topEntryRefills": 263,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 288112,
+                    "changedTilePositions": 12,
+                    "legalSwaps": 20,
+                    "movesUsed": 6,
+                    "topEntryRefills": 139,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 79,
+            "columns": 9,
+            "rows": 9,
+            "activeCells": 73,
+            "moveBudget": 21,
+            "movesUsed": 12,
+            "movesRemaining": 9,
+            "legalOpeningSwaps": 12,
+            "obstacleRoots": 21,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 21,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 313,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "violet",
+                    "count": 8
+                },
+                {
+                    "family": "ghost",
+                    "count": 9
+                },
+                {
+                    "family": "crate",
+                    "count": 7
+                },
+                {
+                    "family": "floor",
+                    "count": 21
+                }
+            ],
+            "sampledClearMoves": [
+                14,
+                7,
+                12,
+                13,
+                15,
+                10
+            ],
+            "randomPolicyClearMoves": [
+                7,
+                16,
+                0
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 189227,
+                    "changedTilePositions": 12,
+                    "legalSwaps": 15,
+                    "movesUsed": 7,
+                    "topEntryRefills": 145,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 289241,
+                    "changedTilePositions": 12,
+                    "legalSwaps": 9,
+                    "movesUsed": 15,
+                    "topEntryRefills": 378,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 80,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 85,
+            "moveBudget": 19,
+            "movesUsed": 4,
+            "movesRemaining": 15,
+            "legalOpeningSwaps": 20,
+            "obstacleRoots": 16,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 27,
+            "eggFalls": 7,
+            "eggsCleared": 4,
+            "topEntryRefills": 191,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 6
+                },
+                {
+                    "family": "violet",
+                    "count": 6
+                },
+                {
+                    "family": "egg",
+                    "count": 4
+                },
+                {
+                    "family": "floor",
+                    "count": 27
+                }
+            ],
+            "sampledClearMoves": [
+                2,
+                3,
+                8,
+                4,
+                6,
+                2
+            ],
+            "randomPolicyClearMoves": [
+                14,
+                12,
+                9
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 190356,
+                    "changedTilePositions": 17,
+                    "legalSwaps": 13,
+                    "movesUsed": 7,
+                    "topEntryRefills": 219,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 290370,
+                    "changedTilePositions": 16,
+                    "legalSwaps": 17,
+                    "movesUsed": 4,
+                    "topEntryRefills": 310,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 81,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 76,
+            "moveBudget": 21,
+            "movesUsed": 7,
+            "movesRemaining": 14,
+            "legalOpeningSwaps": 17,
+            "obstacleRoots": 15,
+            "spritesChecked": 7,
+            "rainwaterCellsAdded": 15,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 158,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 1,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "tutorial",
+            "retryStyle": "fixed",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 14
+                },
+                {
+                    "family": "floor",
+                    "count": 15
+                },
+                {
+                    "family": "ironseal",
+                    "count": 1
+                }
+            ],
+            "sampledClearMoves": [
+                10,
+                6,
+                8,
+                17,
+                8,
+                11
+            ],
+            "randomPolicyClearMoves": [
+                17,
+                19,
+                14
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 191485,
+                    "changedTilePositions": 0,
+                    "legalSwaps": 17,
+                    "movesUsed": 10,
+                    "topEntryRefills": 163,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 291499,
+                    "changedTilePositions": 0,
+                    "legalSwaps": 17,
+                    "movesUsed": 9,
+                    "topEntryRefills": 217,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 82,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 88,
+            "moveBudget": 23,
+            "movesUsed": 15,
+            "movesRemaining": 8,
+            "legalOpeningSwaps": 12,
+            "obstacleRoots": 24,
+            "spritesChecked": 10,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 10,
+            "eggsCleared": 6,
+            "topEntryRefills": 270,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 2,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 7
+                },
+                {
+                    "family": "egg",
+                    "count": 6
+                },
+                {
+                    "family": "violet",
+                    "count": 9
+                },
+                {
+                    "family": "ironseal",
+                    "count": 2
+                }
+            ],
+            "sampledClearMoves": [
+                8,
+                16,
+                10,
+                14,
+                22,
+                10
+            ],
+            "randomPolicyClearMoves": [
+                20,
+                0,
+                0
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 192614,
+                    "changedTilePositions": 17,
+                    "legalSwaps": 9,
+                    "movesUsed": 14,
+                    "topEntryRefills": 291,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 292628,
+                    "changedTilePositions": 16,
+                    "legalSwaps": 15,
+                    "movesUsed": 7,
+                    "topEntryRefills": 288,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 83,
+            "columns": 9,
+            "rows": 9,
+            "activeCells": 67,
+            "moveBudget": 22,
+            "movesUsed": 13,
+            "movesRemaining": 9,
+            "legalOpeningSwaps": 20,
+            "obstacleRoots": 12,
+            "spritesChecked": 8,
+            "rainwaterCellsAdded": 14,
+            "eggFalls": 1,
+            "eggsCleared": 4,
+            "topEntryRefills": 218,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "expert",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "egg",
+                    "count": 4
+                },
+                {
+                    "family": "ghost",
+                    "count": 8
+                },
+                {
+                    "family": "floor",
+                    "count": 14
+                },
+                {
+                    "family": "cistern",
+                    "count": 2
+                }
+            ],
+            "sampledClearMoves": [
+                9,
+                5,
+                5,
+                7,
+                4,
+                7
+            ],
+            "randomPolicyClearMoves": [
+                17,
+                13,
+                10
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 193743,
+                    "changedTilePositions": 15,
+                    "legalSwaps": 20,
+                    "movesUsed": 6,
+                    "topEntryRefills": 171,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 293757,
+                    "changedTilePositions": 12,
+                    "legalSwaps": 16,
+                    "movesUsed": 6,
+                    "topEntryRefills": 140,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 84,
+            "columns": 9,
+            "rows": 9,
+            "activeCells": 72,
+            "moveBudget": 22,
+            "movesUsed": 14,
+            "movesRemaining": 8,
+            "legalOpeningSwaps": 10,
+            "obstacleRoots": 21,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 209,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 2,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "varied",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 9
+                },
+                {
+                    "family": "violet",
+                    "count": 11
+                },
+                {
+                    "family": "ironseal",
+                    "count": 1
+                }
+            ],
+            "sampledClearMoves": [
+                8,
+                12,
+                15,
+                7,
+                15,
+                13
+            ],
+            "randomPolicyClearMoves": [
+                19,
+                0,
+                19
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 184276,
+                    "changedTilePositions": 17,
+                    "legalSwaps": 3,
+                    "movesUsed": 10,
+                    "topEntryRefills": 244,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 284290,
+                    "changedTilePositions": 13,
+                    "legalSwaps": 6,
+                    "movesUsed": 12,
+                    "topEntryRefills": 193,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 85,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 80,
+            "moveBudget": 22,
+            "movesUsed": 9,
+            "movesRemaining": 13,
+            "legalOpeningSwaps": 7,
+            "obstacleRoots": 23,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 28,
+            "eggFalls": 1,
+            "eggsCleared": 8,
+            "topEntryRefills": 386,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "fixed",
+            "objectives": [
+                {
+                    "family": "violet",
+                    "count": 5
+                },
+                {
+                    "family": "crate",
+                    "count": 10
+                },
+                {
+                    "family": "egg",
+                    "count": 8
+                },
+                {
+                    "family": "floor",
+                    "count": 28
+                }
+            ],
+            "sampledClearMoves": [
+                12,
+                7,
+                8,
+                12,
+                4,
+                10
+            ],
+            "randomPolicyClearMoves": [
+                11,
+                19,
+                19
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 185276,
+                    "changedTilePositions": 0,
+                    "legalSwaps": 7,
+                    "movesUsed": 14,
+                    "topEntryRefills": 409,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 285290,
+                    "changedTilePositions": 0,
+                    "legalSwaps": 7,
+                    "movesUsed": 5,
+                    "topEntryRefills": 340,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 86,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 84,
+            "moveBudget": 23,
+            "movesUsed": 14,
+            "movesRemaining": 9,
+            "legalOpeningSwaps": 6,
+            "obstacleRoots": 19,
+            "spritesChecked": 13,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 269,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "standard",
+            "retryStyle": "recolored",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 8
+                },
+                {
+                    "family": "violet",
+                    "count": 9
+                },
+                {
+                    "family": "rainlight",
+                    "count": 8
+                }
+            ],
+            "sampledClearMoves": [
+                12,
+                7,
+                12,
+                9,
+                7,
+                10
+            ],
+            "randomPolicyClearMoves": [
+                10,
+                21,
+                19
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 186276,
+                    "changedTilePositions": 59,
+                    "legalSwaps": 6,
+                    "movesUsed": 12,
+                    "topEntryRefills": 178,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 286290,
+                    "changedTilePositions": 59,
+                    "legalSwaps": 6,
+                    "movesUsed": 11,
+                    "topEntryRefills": 223,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 87,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 89,
+            "moveBudget": 24,
+            "movesUsed": 8,
+            "movesRemaining": 16,
+            "legalOpeningSwaps": 15,
+            "obstacleRoots": 17,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 19,
+            "eggFalls": 3,
+            "eggsCleared": 7,
+            "topEntryRefills": 339,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "expert",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 2
+                },
+                {
+                    "family": "egg",
+                    "count": 7
+                },
+                {
+                    "family": "floor",
+                    "count": 19
+                },
+                {
+                    "family": "violet",
+                    "count": 8
+                }
+            ],
+            "sampledClearMoves": [
+                10,
+                12,
+                8,
+                8,
+                7,
+                18
+            ],
+            "randomPolicyClearMoves": [
+                0,
+                0,
+                0
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 187276,
+                    "changedTilePositions": 15,
+                    "legalSwaps": 12,
+                    "movesUsed": 14,
+                    "topEntryRefills": 433,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 287290,
+                    "changedTilePositions": 20,
+                    "legalSwaps": 12,
+                    "movesUsed": 14,
+                    "topEntryRefills": 531,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 88,
+            "columns": 9,
+            "rows": 9,
+            "activeCells": 78,
+            "moveBudget": 23,
+            "movesUsed": 13,
+            "movesRemaining": 10,
+            "legalOpeningSwaps": 9,
+            "obstacleRoots": 28,
+            "spritesChecked": 8,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 0,
+            "eggsCleared": 3,
+            "topEntryRefills": 304,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "varied",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 24
+                },
+                {
+                    "family": "egg",
+                    "count": 3
+                },
+                {
+                    "family": "millcart",
+                    "count": 1
+                }
+            ],
+            "sampledClearMoves": [
+                19,
+                18,
+                9,
+                10,
+                18,
+                8
+            ],
+            "randomPolicyClearMoves": [
+                19,
+                0,
+                18
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 188276,
+                    "changedTilePositions": 15,
+                    "legalSwaps": 6,
+                    "movesUsed": 8,
+                    "topEntryRefills": 348,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 288290,
+                    "changedTilePositions": 14,
+                    "legalSwaps": 7,
+                    "movesUsed": 10,
+                    "topEntryRefills": 296,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 89,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 76,
+            "moveBudget": 19,
+            "movesUsed": 14,
+            "movesRemaining": 5,
+            "legalOpeningSwaps": 17,
+            "obstacleRoots": 16,
+            "spritesChecked": 6,
+            "rainwaterCellsAdded": 25,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 381,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "violet",
+                    "count": 16
+                },
+                {
+                    "family": "floor",
+                    "count": 25
+                }
+            ],
+            "sampledClearMoves": [
+                8,
+                9,
+                6,
+                11,
+                17,
+                8
+            ],
+            "randomPolicyClearMoves": [
+                18,
+                6,
+                18
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 189276,
+                    "changedTilePositions": 12,
+                    "legalSwaps": 11,
+                    "movesUsed": 9,
+                    "topEntryRefills": 302,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 289290,
+                    "changedTilePositions": 17,
+                    "legalSwaps": 9,
+                    "movesUsed": 14,
+                    "topEntryRefills": 214,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 90,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 84,
+            "moveBudget": 22,
+            "movesUsed": 21,
+            "movesRemaining": 1,
+            "legalOpeningSwaps": 14,
+            "obstacleRoots": 26,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 3,
+            "eggsCleared": 6,
+            "topEntryRefills": 341,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "expert",
+            "retryStyle": "shuffled",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 14
+                },
+                {
+                    "family": "egg",
+                    "count": 6
+                },
+                {
+                    "family": "violet",
+                    "count": 6
+                }
+            ],
+            "sampledClearMoves": [
+                12,
+                14,
+                17,
+                14,
+                14,
+                10
+            ],
+            "randomPolicyClearMoves": [
+                0,
+                16,
+                16
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 190276,
+                    "changedTilePositions": 15,
+                    "legalSwaps": 7,
+                    "movesUsed": 16,
+                    "topEntryRefills": 345,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 290290,
+                    "changedTilePositions": 16,
+                    "legalSwaps": 12,
+                    "movesUsed": 13,
+                    "topEntryRefills": 337,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 91,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 81,
+            "moveBudget": 25,
+            "movesUsed": 8,
+            "movesRemaining": 17,
+            "legalOpeningSwaps": 24,
+            "obstacleRoots": 17,
+            "spritesChecked": 8,
+            "rainwaterCellsAdded": 24,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 201,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "tutorial",
+            "retryStyle": "fixed",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 14
+                },
+                {
+                    "family": "floor",
+                    "count": 24
+                },
+                {
+                    "family": "cistern",
+                    "count": 3
+                }
+            ],
+            "sampledClearMoves": [
+                9,
+                9,
+                12,
+                8,
+                6,
+                4
+            ],
+            "randomPolicyClearMoves": [
+                16,
+                0,
+                0
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 191276,
+                    "changedTilePositions": 0,
+                    "legalSwaps": 24,
+                    "movesUsed": 12,
+                    "topEntryRefills": 312,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 291290,
+                    "changedTilePositions": 0,
+                    "legalSwaps": 24,
+                    "movesUsed": 8,
+                    "topEntryRefills": 270,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 92,
+            "columns": 9,
+            "rows": 9,
+            "activeCells": 71,
+            "moveBudget": 25,
+            "movesUsed": 6,
+            "movesRemaining": 19,
+            "legalOpeningSwaps": 9,
+            "obstacleRoots": 17,
+            "spritesChecked": 11,
+            "rainwaterCellsAdded": 23,
+            "eggFalls": 3,
+            "eggsCleared": 8,
+            "topEntryRefills": 157,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "varied",
+            "objectives": [
+                {
+                    "family": "violet",
+                    "count": 7
+                },
+                {
+                    "family": "egg",
+                    "count": 8
+                },
+                {
+                    "family": "rainlight",
+                    "count": 8
+                },
+                {
+                    "family": "floor",
+                    "count": 23
+                }
+            ],
+            "sampledClearMoves": [
+                7,
+                7,
+                11,
+                13,
+                8,
+                7
+            ],
+            "randomPolicyClearMoves": [
+                25,
+                25,
+                0
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 192276,
+                    "changedTilePositions": 9,
+                    "legalSwaps": 6,
+                    "movesUsed": 9,
+                    "topEntryRefills": 277,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 292290,
+                    "changedTilePositions": 16,
+                    "legalSwaps": 8,
+                    "movesUsed": 19,
+                    "topEntryRefills": 362,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 93,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 90,
+            "moveBudget": 23,
+            "movesUsed": 12,
+            "movesRemaining": 11,
+            "legalOpeningSwaps": 10,
+            "obstacleRoots": 20,
+            "spritesChecked": 13,
+            "rainwaterCellsAdded": 33,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 444,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "varied",
+            "objectives": [
+                {
+                    "family": "violet",
+                    "count": 9
+                },
+                {
+                    "family": "crate",
+                    "count": 8
+                },
+                {
+                    "family": "rainlight",
+                    "count": 12
+                },
+                {
+                    "family": "floor",
+                    "count": 33
+                }
+            ],
+            "sampledClearMoves": [
+                15,
+                8,
+                10,
+                11,
+                10,
+                15
+            ],
+            "randomPolicyClearMoves": [
+                23,
+                0,
+                17
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 193276,
+                    "changedTilePositions": 14,
+                    "legalSwaps": 6,
+                    "movesUsed": 15,
+                    "topEntryRefills": 487,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 293290,
+                    "changedTilePositions": 13,
+                    "legalSwaps": 10,
+                    "movesUsed": 11,
+                    "topEntryRefills": 266,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 94,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 80,
+            "moveBudget": 24,
+            "movesUsed": 20,
+            "movesRemaining": 4,
+            "legalOpeningSwaps": 13,
+            "obstacleRoots": 19,
+            "spritesChecked": 7,
+            "rainwaterCellsAdded": 22,
+            "eggFalls": 1,
+            "eggsCleared": 8,
+            "topEntryRefills": 672,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "expert",
+            "retryStyle": "varied",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 11
+                },
+                {
+                    "family": "egg",
+                    "count": 8
+                },
+                {
+                    "family": "floor",
+                    "count": 22
+                }
+            ],
+            "sampledClearMoves": [
+                14,
+                11,
+                14,
+                4,
+                5,
+                9
+            ],
+            "randomPolicyClearMoves": [
+                24,
+                10,
+                16
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 194276,
+                    "changedTilePositions": 18,
+                    "legalSwaps": 7,
+                    "movesUsed": 12,
+                    "topEntryRefills": 506,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 294290,
+                    "changedTilePositions": 16,
+                    "legalSwaps": 9,
+                    "movesUsed": 13,
+                    "topEntryRefills": 693,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 95,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 90,
+            "moveBudget": 28,
+            "movesUsed": 12,
+            "movesRemaining": 16,
+            "legalOpeningSwaps": 10,
+            "obstacleRoots": 19,
+            "spritesChecked": 8,
+            "rainwaterCellsAdded": 27,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 360,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "expert",
+            "retryStyle": "varied",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 8
+                },
+                {
+                    "family": "floor",
+                    "count": 27
+                },
+                {
+                    "family": "violet",
+                    "count": 11
+                }
+            ],
+            "sampledClearMoves": [
+                10,
+                7,
+                17,
+                18,
+                12,
+                13
+            ],
+            "randomPolicyClearMoves": [
+                0,
+                0,
+                0
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 195276,
+                    "changedTilePositions": 18,
+                    "legalSwaps": 13,
+                    "movesUsed": 11,
+                    "topEntryRefills": 301,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 295290,
+                    "changedTilePositions": 18,
+                    "legalSwaps": 11,
+                    "movesUsed": 16,
+                    "topEntryRefills": 257,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 96,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 93,
+            "moveBudget": 26,
+            "movesUsed": 7,
+            "movesRemaining": 19,
+            "legalOpeningSwaps": 10,
+            "obstacleRoots": 30,
+            "spritesChecked": 9,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 7,
+            "eggsCleared": 8,
+            "topEntryRefills": 159,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 2,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 12
+                },
+                {
+                    "family": "egg",
+                    "count": 8
+                },
+                {
+                    "family": "ghost",
+                    "count": 13
+                },
+                {
+                    "family": "ironseal",
+                    "count": 1
+                }
+            ],
+            "sampledClearMoves": [
+                6,
+                12,
+                14,
+                7,
+                10,
+                9
+            ],
+            "randomPolicyClearMoves": [
+                17,
+                15,
+                20
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 196276,
+                    "changedTilePositions": 12,
+                    "legalSwaps": 9,
+                    "movesUsed": 7,
+                    "topEntryRefills": 285,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 296290,
+                    "changedTilePositions": 12,
+                    "legalSwaps": 10,
+                    "movesUsed": 10,
+                    "topEntryRefills": 376,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 97,
+            "columns": 9,
+            "rows": 10,
+            "activeCells": 80,
+            "moveBudget": 21,
+            "movesUsed": 12,
+            "movesRemaining": 9,
+            "legalOpeningSwaps": 9,
+            "obstacleRoots": 25,
+            "spritesChecked": 8,
+            "rainwaterCellsAdded": 23,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 471,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "expert",
+            "retryStyle": "varied",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 12
+                },
+                {
+                    "family": "violet",
+                    "count": 13
+                },
+                {
+                    "family": "floor",
+                    "count": 23
+                }
+            ],
+            "sampledClearMoves": [
+                18,
+                9,
+                17,
+                12,
+                13,
+                8
+            ],
+            "randomPolicyClearMoves": [
+                0,
+                11,
+                18
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 197276,
+                    "changedTilePositions": 16,
+                    "legalSwaps": 6,
+                    "movesUsed": 8,
+                    "topEntryRefills": 247,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 297290,
+                    "changedTilePositions": 16,
+                    "legalSwaps": 8,
+                    "movesUsed": 19,
+                    "topEntryRefills": 435,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 98,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 90,
+            "moveBudget": 23,
+            "movesUsed": 14,
+            "movesRemaining": 9,
+            "legalOpeningSwaps": 6,
+            "obstacleRoots": 29,
+            "spritesChecked": 11,
+            "rainwaterCellsAdded": 28,
+            "eggFalls": 5,
+            "eggsCleared": 16,
+            "topEntryRefills": 654,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "anchored",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 11
+                },
+                {
+                    "family": "egg",
+                    "count": 16
+                },
+                {
+                    "family": "rainlight",
+                    "count": 8
+                },
+                {
+                    "family": "floor",
+                    "count": 28
+                }
+            ],
+            "sampledClearMoves": [
+                12,
+                13,
+                13,
+                10,
+                15,
+                16
+            ],
+            "randomPolicyClearMoves": [
+                11,
+                0,
+                21
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 198276,
+                    "changedTilePositions": 14,
+                    "legalSwaps": 7,
+                    "movesUsed": 9,
+                    "topEntryRefills": 294,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 298290,
+                    "changedTilePositions": 14,
+                    "legalSwaps": 8,
+                    "movesUsed": 11,
+                    "topEntryRefills": 430,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 99,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 94,
+            "moveBudget": 25,
+            "movesUsed": 14,
+            "movesRemaining": 11,
+            "legalOpeningSwaps": 10,
+            "obstacleRoots": 24,
+            "spritesChecked": 14,
+            "rainwaterCellsAdded": 0,
+            "eggFalls": 0,
+            "eggsCleared": 4,
+            "topEntryRefills": 285,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "hard",
+            "retryStyle": "varied",
+            "objectives": [
+                {
+                    "family": "violet",
+                    "count": 6
+                },
+                {
+                    "family": "egg",
+                    "count": 4
+                },
+                {
+                    "family": "crate",
+                    "count": 11
+                },
+                {
+                    "family": "rainlight",
+                    "count": 12
+                }
+            ],
+            "sampledClearMoves": [
+                17,
+                6,
+                17,
+                3,
+                7,
+                9
+            ],
+            "randomPolicyClearMoves": [
+                0,
+                23,
+                0
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 199276,
+                    "changedTilePositions": 17,
+                    "legalSwaps": 4,
+                    "movesUsed": 12,
+                    "topEntryRefills": 363,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 299290,
+                    "changedTilePositions": 15,
+                    "legalSwaps": 9,
+                    "movesUsed": 10,
+                    "topEntryRefills": 292,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        },
+        {
+            "level": 100,
+            "columns": 9,
+            "rows": 11,
+            "activeCells": 90,
+            "moveBudget": 27,
+            "movesUsed": 13,
+            "movesRemaining": 14,
+            "legalOpeningSwaps": 9,
+            "obstacleRoots": 33,
+            "spritesChecked": 10,
+            "rainwaterCellsAdded": 26,
+            "eggFalls": 0,
+            "eggsCleared": 0,
+            "topEntryRefills": 527,
+            "cartRolls": 0,
+            "cartDeliveries": 0,
+            "sealHits": 0,
+            "openingCartDistance": 0,
+            "openingCartCrates": 0,
+            "openingCartEggs": 0,
+            "difficulty": "expert",
+            "retryStyle": "varied",
+            "objectives": [
+                {
+                    "family": "crate",
+                    "count": 16
+                },
+                {
+                    "family": "violet",
+                    "count": 15
+                },
+                {
+                    "family": "floor",
+                    "count": 26
+                },
+                {
+                    "family": "cistern",
+                    "count": 2
+                }
+            ],
+            "sampledClearMoves": [
+                15,
+                17,
+                15,
+                13,
+                14,
+                16
+            ],
+            "randomPolicyClearMoves": [
+                9,
+                27,
+                0
+            ],
+            "retryOpenings": [
+                {
+                    "seed": 200276,
+                    "changedTilePositions": 19,
+                    "legalSwaps": 6,
+                    "movesUsed": 7,
+                    "topEntryRefills": 307,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                },
+                {
+                    "seed": 300290,
+                    "changedTilePositions": 17,
+                    "legalSwaps": 7,
+                    "movesUsed": 19,
+                    "topEntryRefills": 539,
+                    "firstMatchCanReachGoalOrCreatePower": true,
+                    "finalStatus": "Won"
+                }
+            ],
+            "finalStatus": "Won",
+            "alternateEggFall": {
+                "kind": "",
+                "before": "",
+                "after": "",
+                "ax": 0,
+                "ay": 0,
+                "bx": 0,
+                "by": 0
+            }
+        }
+    ]
+}

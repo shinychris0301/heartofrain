@@ -114,11 +114,8 @@ namespace HeartOfTheRain.App.Advertising {
         IEnumerator WatchLocal(){
             localBusy=localLoading=true;localLoadCancel=localRewarded=false;localError=null;Publish();
             try{
-                var owner=localProfile.Service.Read();
-                localStatus=LocalRewardedPolicy143.Status(owner,DateTimeOffset.UtcNow);
-                if(!localStatus.available)yield break;
                 string claim=Guid.NewGuid().ToString("N");bool loaded=false,finished=false,shown=false,completed=false,closed=false;
-                var earned=localProfile.RewardedInbox?.PrepareCoins(owner.playerId,claim);
+                if(!TryPrepareLocal(claim,out var owner,out var earned))yield break;
                 localProvider=CreateProvider(new AdPrivacy85(true,false,true),earned==null?null:(Action)earned.Capture);
                 localProvider.Load((ok,why)=>{loaded=ok;localError=ok?null:why;finished=true;});
                 float deadline=Time.unscaledTime+50;
@@ -152,6 +149,18 @@ namespace HeartOfTheRain.App.Advertising {
                 if(!completed&&localError==null)localError="AdsNotCompleted";
             }finally{localProvider?.Dispose();localProvider=null;localLoading=localBusy=false;Publish();}
         }
+        // A save or inbox fault before the ad starts used to end the watch silently and return the card to
+        // Watch with no message. Report it like a failed reward save instead.
+        bool TryPrepareLocal(string claim,out PlayerProfile owner,out LocalRewardedInbox.EarnedReward earned){
+            owner=null;earned=null;
+            try{
+                owner=localProfile.Service.Read();
+                localStatus=LocalRewardedPolicy143.Status(owner,DateTimeOffset.UtcNow);
+                if(!localStatus.available)return false;
+                earned=localProfile.RewardedInbox?.PrepareCoins(owner.playerId,claim);
+                return true;
+            }catch(Exception){localError="AdsRewardSaveFailed";return false;}
+        }
         void OnDestroy(){if(session)session.IdentityChanged-=IdentityChanged;flow?.Dispose();localProvider?.Dispose();}
         // First-run direct-wallet migration may correctly remain unavailable until
         // the server wallet is known. Opening Shop must not turn that guard into
@@ -171,11 +180,15 @@ namespace HeartOfTheRain.App.Advertising {
     }
 
     public sealed class LocalAdPresentationWait149 {
-        bool leftGame;double focusedSeconds;
+        bool leftGame;double focusedSeconds,shownWithoutFocusLoss;
+        // Longer than any observed Yandex carousel (60–170 s) and the verified 240 s retention, so a
+        // real ad keeps its listener; an SDK that reports Shown but never takes focus and loses its
+        // dismissal no longer leaves the Shop or the continue offer busy forever.
+        public const double ShownWithoutFocusLossLimitSeconds=300;
         public bool TimedOut(bool shown,bool gameFocused,float elapsedSeconds){
             // A long frame on resume is not time spent looking at the game.
             if(!gameFocused||elapsedSeconds>1f){leftGame=true;focusedSeconds=0;return false;}
-            if(shown&&!leftGame)return false;
+            if(shown&&!leftGame){shownWithoutFocusLoss+=Math.Max(0,elapsedSeconds);return shownWithoutFocusLoss>=ShownWithoutFocusLossLimitSeconds;}
             focusedSeconds+=Math.Max(0,elapsedSeconds);
             return focusedSeconds>=(shown?5:8);
         }

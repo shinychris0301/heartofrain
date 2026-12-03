@@ -1,0 +1,196 @@
+{
+  "sha256": "0480e159d0d65ff3fbb6d48aec7f27adffbbb389d4b3f8768b3f6c42e6e20e17",
+  "versionCode": 365,
+  "levels": {
+    "12": {
+      "selected": {
+        "header": 0.239,
+        "garden": 0.239,
+        "settings": 0.239,
+        "Hammer": 1.008,
+        "Axe": 0.22,
+        "Ram": 0.239,
+        "Atlas": 0.239
+      },
+      "aiming": {
+        "header": 0.239,
+        "garden": 0.239,
+        "settings": 0.239,
+        "Hammer": 1.008,
+        "Axe": 0.239,
+        "Ram": 0.239,
+        "Atlas": 0.239
+      },
+      "medianTileRatioVs364": 1.0,
+      "wrongTap": [
+        3,
+        9
+      ],
+      "accepted": [
+        4,
+        9
+      ],
+      "moves": 30,
+      "owned": 3,
+      "ordinary": {
+        "selections": {
+          "Hammer": {
+            "regions": {
+              "header": 0.239,
+              "garden": 0.239,
+              "settings": 0.239,
+              "Hammer": 1.006,
+              "Axe": 0.239,
+              "Ram": 0.239,
+              "Atlas": 0.239
+            },
+            "playableTiles": 82,
+            "medianTileBrightness": 1.0,
+            "gardenGaps": 8,
+            "brightestGap": 0.24
+          },
+          "Axe": {
+            "regions": {
+              "header": 0.239,
+              "garden": 0.239,
+              "settings": 0.239,
+              "Hammer": 0.239,
+              "Axe": 1.039,
+              "Ram": 0.239,
+              "Atlas": 0.239
+            },
+            "playableTiles": 82,
+            "medianTileBrightness": 1.0,
+            "gardenGaps": 8,
+            "brightestGap": 0.24
+          },
+          "Ram": {
+            "regions": {
+              "header": 0.239,
+              "garden": 0.239,
+              "settings": 0.239,
+              "Hammer": 0.239,
+              "Axe": 0.239,
+              "Ram": 1.0,
+              "Atlas": 0.239
+            },
+            "playableTiles": 82,
+            "medianTileBrightness": 1.0,
+            "gardenGaps": 8,
+            "brightestGap": 0.24
+          }
+        },
+        "switchCancelResumePreservedInventory": true,
+        "moves": 30,
+        "before": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "after": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "toolReceipts": 4
+      }
+    },
+    "17": {
+      "selected": {
+        "header": 0.239,
+        "garden": 0.239,
+        "settings": 0.239,
+        "Hammer": 0.239,
+        "Axe": 0.239,
+        "Ram": 1.0,
+        "Atlas": 0.239
+      },
+      "aiming": {
+        "header": 0.239,
+        "garden": 0.239,
+        "settings": 0.239,
+        "Hammer": 0.239,
+        "Axe": 0.239,
+        "Ram": 1.0,
+        "Atlas": 0.239
+      },
+      "medianTileRatioVs364": 1.0,
+      "wrongTap": [
+        3,
+        6
+      ],
+      "accepted": [
+        0,
+        7
+      ],
+      "moves": 30,
+      "owned": 0
+    },
+    "22": {
+      "selected": {
+        "header": 0.239,
+        "garden": 0.239,
+        "settings": 0.239,
+        "Hammer": 0.239,
+        "Axe": 0.997,
+        "Ram": 0.239,
+        "Atlas": 0.239
+      },
+      "aiming": {
+        "header": 0.239,
+        "garden": 0.239,
+        "settings": 0.239,
+        "Hammer": 0.239,
+        "Axe": 0.997,
+        "Ram": 0.239,
+        "Atlas": 0.239
+      },
+      "medianTileRatioVs364": 1.0,
+      "wrongTap": [
+        4,
+        0
+      ],
+      "accepted": [
+        4,
+        10
+      ],
+      "moves": 27,
+      "owned": 0
+    },
+    "29": {
+      "selected": {
+        "header": 0.239,
+        "garden": 0.239,
+        "settings": 0.239,
+        "Hammer": 0.239,
+        "Axe": 0.239,
+        "Ram": 0.239,
+        "Atlas": 1.0
+      },
+      "aiming": {
+        "header": 0.239,
+        "garden": 0.239,
+        "settings": 0.239,
+        "Hammer": 0.239,
+        "Axe": 0.239,
+        "Ram": 0.239,
+        "Atlas": 1.0
+      },
+      "medianTileRatioVs364": 1.0,
+      "wrongTap": [
+        1,
+        4
+      ],
+      "accepted": "Shuffle",
+      "moves": 35,
+      "owned": 0,
+      "emptyStockOffer": {
+        "dismissed": true,
+        "headerBrightnessOnOffer": 0.531
+      }
+    }
+  },
+  "status": "PASS"
+}

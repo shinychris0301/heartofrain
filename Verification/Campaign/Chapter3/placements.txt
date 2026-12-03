@@ -1,0 +1,230 @@
+# Native board coordinates, top down. Each field is row:column, inclusive ranges.
+# For doors, cabinets, cameras, launchers, bottles and lasers the field denotes
+# the top left anchor. Bars state the position of their machinery and length.
+# Levels 111–118 additionally import the reviewed source obstacle layers.
+[101]
+coil 7:0,8 8:0-1,3-5,7-8
+[102]
+crate1 0-2:0-2,6-8 3-6:1-2,6-7 7-9:1-3,5-7
+coil 3-5:0,8 7-9:4
+[103]
+egg 0-3:4-8 4-8:0-3
+coil 5-7:5-7
+[104]
+cabinet 3:2,4 4:0,6 5:2,4
+ghostbox 6:1,6 7-8:1-6 9:2-5
+coil 6-7:0,7 9:0-1,6-7
+[105]
+pumpkin 0-5:0-2 6:0-1 7:0
+barR6 5:3
+barR7 6:2
+barR8 7:1
+camera 8:1,3,5
+coil 9:0,7 10:0-1,6-7
+[106]
+crate1 0-2:4-8
+crate4 4-8:0-2
+ironseal 3-6:3-8 7-8:3-6
+syrupbottle 7:7
+[107]
+swordrack 0:0 2:0,7 4:7 6:0,7 8:0
+violet1 0-3:2-6
+egg 6-9:2-6
+[108]
+millcart 0-2:8
+pumpkin 0-2:0-2 3-6:0-8
+cabinet 7:1,3,5,7 9:0,2,4,6
+soil cabinet
+[109]
+rocketH 0:2
+barL3 1-3:0
+barR3 1-3:6
+barB7 0:3-5
+ironseal 4-6:0-2,6-8
+coil 8,10:0-8 9:0,2,4,6,8
+[110]
+coil 0-1,8-9:5
+ghostbox 2-7:5
+laser 2,4:4
+egg 0-9:6-8 6-8:0-4
+[111]
+[112]
+[113]
+[114]
+[115]
+vault 6:0 5x5 water12,heart20,leaf12 bottle
+[116]
+[117]
+soil swordrack
+[118]
+paint coil
+[119]
+cabinet 0,2:0,7
+violet1 0-3:2-6
+crate3 6:1,7 7-10:0-1,7-8
+[120]
+barL9 3:0
+barR9 4:0
+camera 6:0,7
+soil 5-7:0-8
+empty 5-7:0-8
+vault 8:0 9x3 leaf9,water12,heart10 coils
+[121]
+crate4 0:0-2,6-8 1-2:0-8 3:3-5
+launcher 8:0,6 9:3
+[122]
+pumpkin 0-5:0-2 6-8:0-8
+launcher 2,4:7
+soil pumpkin
+[123]
+swordrack 3:2,4,6 5:1,3,5 7:0,2,4,6 9:1,3,5,7
+launcher 3:0 5:7
+[124]
+barR4 0-3:3
+barB4 4:0-3
+launcher 0,2:7 8:0,2
+coil 5,9:5-8 6,8:5,8
+[125]
+laser 2,5:0
+egg 2-3:1-8 4-5:1-6 6-7:1-4 8:1-2
+swordrack 4,6:7 8:3,5
+launcher 6:5 8:7
+bottleH 9:1
+[126]
+ironseal 0-6:3-5 7-8:2-6
+millcart 1:0,8
+cabinet 7:0,7 9:0,2,5,7
+soil cabinet
+[127]
+ghostbox 0-1:0-1,7-8
+violet2 0-1:2-6 2-5:3-5 6:2-6 7:3-5
+swordrack 2,4:1 6:0
+cabinet 2,4:6 6:7
+soil violet,cabinet,swordrack
+[128]
+barT6 0:6
+barT5 1:7
+barT4 2:8
+barB4 5:0
+barB5 5:1
+barB6 5:2
+armored all
+egg 0:4-5 1:3-5 2:2-5 3:1-5 4:0-5 5:3-5 6:3-8 7:3-7 8:3-6 9:3-5 10:3-4
+paint 6:8 7:7 8:6 9:5 10:4
+[129]
+coil 0:0-7 1-9:0
+egg 2:2-3 3:2-4 4:2-5 5:2-6
+swordrack 6:2,4,6
+launcher 8:2,4,6
+[130]
+violet2 0-10:0-1
+violet1 0-4:4-7
+launcher 3,5:2
+camera 7:2 9:2,4,6
+soil 0-10:0-1 7-10:2-3 9-10:4-7 3-6:2-3
+[131]
+pumpkin 0-5:4-5 6-7:0-7 8-9:4-7
+swordrack 2,4:6 8:0,2
+coil 2-5:8 10:0-3
+[132]
+barB4 3:2-5
+launcher 4:0,6
+cabinet 7:1,3,5 9:0,2,4,6
+coil 7-8:0,7
+[133]
+millcart 0:4
+crate3 1:4 2:4-5 3:4-6 4:4-7 5:4-8 6:4-7 7:4-6 8:4-5 9:4
+egg 0-1:5-8 2:6-8 3:7-8 4:8 4-5:0-3 6:1-3 7:2-3 8:3
+ghostbox 6:0,8 7:0-1,7-8 8:0-2,6-8 9:0-3,5-8
+[134]
+coil 4-9:0
+swordrack 4,6,8:1
+launcher 6,8:7
+ironseal 2-5:3-5 6-9:3-6
+[135]
+barL5 3-6:0
+barR5 7-10:4
+armored 7-10:4
+vault 3:5 4x4 heart8,sun12,leaf12 coins
+vault 7:0 4x4 sun12,heart12,water12 coins
+soil 7-10:4-8
+[136]
+violet2 0-1:0-6 2:0-1,7-8 3-7:7-8 8-9:5-8
+ironseal 3:2 4:2-3 5:2-4 6:2-5 7:3-6
+launcher 3:0
+cabinet 5:0 7:1 8:3
+paint 7:0 8:0 9:0-2
+[137]
+coil 1,10:0-1 2-3,5-6,8-9:0
+ghostbox 1,10:2-3 2-9:3 1-10:8
+crate3 2-9:1-2
+swordrack 6,8:4,6
+[138]
+millcart 3:4
+pumpkin 1:0-1,7-8 2:0-2,6-8 3:1-3,5-7 4:2-6 5-7:4
+launcher 5:0
+cabinet 5:2,5,7 7:2,5 9:0,2,5,7
+[139]
+barL5 0,3:0
+barL3 1,2:2
+barB5 4:5,8
+barB3 4:6,7
+launcher 1:0 7:6
+ghostbox 4-8:0-4
+syrupbottle 9:0,1
+[140]
+laser 1:0
+crate3 3-5:0-8 6-7:3-5
+launcher 6:1,6
+camera 8:0,2,5,7
+coil 8-10:4 10:0-1,7-8
+[141]
+sculpture 4-6:3-5 7-9:0-8
+[142]
+egg 0-10:0-2
+sculpture 2-8:6-7
+[143]
+sculpture 5-7:3-5 8-10:0-2,6-8
+ironseal 5-7:0-2,6-8 8-10:3-5
+soil ironseal
+[144]
+cabinet 1,3:5 5:1,3,5
+launcher 5:7
+sculpture 7-8:1-7 9-10:3-5
+paint 9-10:1-2,6-7
+[145]
+locker 5-9:2-6
+shining 6:6 8:6
+rocketV 3:2 4:6
+[146]
+millcart 0:2,6
+crate1 1-3:2-6 4:2-5 5:2-4 6:2-3 7:2
+barB3 8:2
+barB4 7:3
+barB5 6:4
+barB6 5:5
+barB7 4:6
+armored all
+syrupbottle 9:0,8
+[147]
+swordrack 0,2:1,3
+violet2 0-5:5-8
+violet1 6-10:2-4
+coil 4:1-4
+launcher 7,9:0
+[148]
+crate1 0:1-5 1-4:0-5
+launcher 5:0
+pumpkin 7-9:0-8 10:1-7
+soil pumpkin
+[149]
+ghostbox 0:1-2,6-7 1-7:2,6 8:2-3,5-6 9:3,5
+sculpture 1-3,5-7:1,7
+coil 1-3,5-7:0,8
+launcher 9:1,6
+[150]
+crate1 0-4:5-7 5-7:2-6
+laser 2:8
+sculpture 5-7:0-1,7-8 8-9:3-5
+locker 8,10:0-2,6-8 9:0,2,6,8
+paint 9:1,7

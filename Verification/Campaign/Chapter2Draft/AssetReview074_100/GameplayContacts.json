@@ -1,0 +1,128 @@
+{
+    "unity": "2022.3.62f3",
+    "utc": "2026-11-26T14:50:14.3573621Z",
+    "modelAssemblySHA256": "bcbf1b5e5905450ff7eccbbf5b231c321beeeb707052080b29df707fe1881958",
+    "status": "PASS",
+    "error": "",
+    "checks": 3402,
+    "cameraAndBottleChecks": 62,
+    "turtleChecks": 84,
+    "exposedSoilCells": 32,
+    "knightsChecked": 287,
+    "racksChecked": 48,
+    "swordFlights": 480,
+    "safePhases": 3,
+    "safeCoins": 25,
+    "knightLevels": [
+        81,
+        82,
+        83,
+        84,
+        85,
+        89,
+        90,
+        96,
+        98
+    ],
+    "rackLevels": [
+        91,
+        92,
+        93,
+        94,
+        95,
+        99,
+        100
+    ],
+    "level98Retry": {
+        "oldSeed": 198276,
+        "playingStates": 3,
+        "acceptedInputs": 6,
+        "movesRemaining": 20,
+        "currentSeed": 198278,
+        "currentMoves": 20,
+        "previousDefinitionSHA256": "8e7bd981bcb51ce5286f8eb48bb3a49d8af4852a4d0af629be40d535e312fee7",
+        "acceptedGestures": [
+            {
+                "kind": "swap",
+                "before": "142b51b8e7358a38",
+                "after": "0ec05d2848b4f237",
+                "ax": 2,
+                "ay": 9,
+                "bx": 2,
+                "by": 10
+            },
+            {
+                "kind": "swap",
+                "before": "142b51b8e7358a38",
+                "after": "0ec05d2848b4f237",
+                "ax": 2,
+                "ay": 10,
+                "bx": 2,
+                "by": 9
+            },
+            {
+                "kind": "swap",
+                "before": "0ec05d2848b4f237",
+                "after": "ac0063254dffab15",
+                "ax": 2,
+                "ay": 10,
+                "bx": 3,
+                "by": 10
+            },
+            {
+                "kind": "swap",
+                "before": "0ec05d2848b4f237",
+                "after": "ac0063254dffab15",
+                "ax": 3,
+                "ay": 10,
+                "bx": 2,
+                "by": 10
+            },
+            {
+                "kind": "swap",
+                "before": "ac0063254dffab15",
+                "after": "e7dd9d613334174a",
+                "ax": 0,
+                "ay": 8,
+                "bx": 0,
+                "by": 9
+            },
+            {
+                "kind": "swap",
+                "before": "ac0063254dffab15",
+                "after": "e7dd9d613334174a",
+                "ax": 0,
+                "ay": 9,
+                "bx": 0,
+                "by": 8
+            }
+        ],
+        "fourthInput": {
+            "kind": "swap",
+            "before": "e7dd9d613334174a",
+            "after": "7848ea8b141f2e0b",
+            "ax": 1,
+            "ay": 8,
+            "bx": 1,
+            "by": 9
+        },
+        "remainingGoals": [
+            {
+                "family": "crate",
+                "count": 15
+            },
+            {
+                "family": "egg",
+                "count": 90
+            },
+            {
+                "family": "ironseal",
+                "count": 12
+            },
+            {
+                "family": "millcart",
+                "count": 1
+            }
+        ]
+    }
+}

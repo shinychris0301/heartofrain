@@ -23,7 +23,7 @@ namespace HeartOfTheRain.Verification {
         static string Output=>Path.GetFullPath(System.Environment.GetEnvironmentVariable("HOTR_REVIEW93_OUT")??"../Verification/Evidence/DailyGiftR1");
         [Serializable] class Report {public string utc,status,error,scope="Native Unity Editor Play Mode UGUI captures, isolated in-memory profile and development authority. Visual day/network fixtures are labelled; no Android, physical input, remote-service or performance certification.";public int checks,layouts;public List<string> frames=new List<string>();}
         sealed class SettingsStore:ISettingsStore {public int Read(string k,int f)=>f;public void Write(string k,int v){}public void Flush(){}}
-        static Report report;static double began,next;static int index,phase,originalLocale,first,previous;static long day=100;static bool rulesReady;
+        static Report report;static double began,next,coinDeadline;static int index,phase,originalLocale,first,previous;static long day=100;static bool rulesReady;
         static HomePage home;static DailyGiftPage page;static PlayerProfileHost host;static DevelopmentGiftAuthority authority;
         static readonly Vector2Int[] Sizes={new Vector2Int(393,852),new Vector2Int(320,568),new Vector2Int(430,932),new Vector2Int(768,1024),new Vector2Int(844,390),new Vector2Int(320,480)};
         static EditorWindow View()=>EditorWindow.GetWindow(typeof(Editor).Assembly.GetType("UnityEditor.GameView"));
@@ -53,6 +53,11 @@ namespace HeartOfTheRain.Verification {
         static void Check(bool ok,string message){report.checks++;if(!ok)throw new Exception(message);}
         static T Field<T>(object o,string key)=>(T)o.GetType().GetField(key,Private).GetValue(o);
         static Dictionary<string,RectTransform> Nodes=>Field<Dictionary<string,RectTransform>>(page,"nodes");
+        static RectTransform Visible(string name)=>Field<Canvas>(page,"canvas").GetComponentsInChildren<RectTransform>()
+            .FirstOrDefault(node=>node.name==name&&node.gameObject.activeInHierarchy);
+        static Text CoinAmount=>Visible("Claim coin reward")?.GetComponent<Text>();
+        static bool CoinEffectVisible(string name){var node=Visible(name);var graphic=node?node.GetComponent<Graphic>():null;return graphic&&graphic.color.a>.01f;}
+        static bool CoinsInFlight()=>Enumerable.Range(1,7).Any(i=>CoinEffectVisible("Reward transfer coin "+i));
         static void Render(DailyGiftView v){typeof(DailyGiftPage).GetField("view",Private).SetValue(page,v);typeof(DailyGiftPage).GetMethod("Render",Private).Invoke(page,null);}
         static DailyGiftView Fixture(int step=0,bool claimed=false)=>new DailyGiftView{schedule=host.Schedule,development=true,claims=step+(claimed?1:0),offer=new GiftOffer{step=step,claimed=claimed,grant=host.Schedule.days[step].Copy()}};
         static void Capture(string file){Directory.CreateDirectory(Output);typeof(HomeLevelButtonReview).GetMethod("Capture",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{home,Path.Combine(Output,file)});report.frames.Add(file);}
@@ -66,8 +71,12 @@ namespace HeartOfTheRain.Verification {
                 page.Show();
                 Check(!Nodes.ContainsKey("preview")&&Nodes["claim"].GetComponent<Button>().interactable,"Direct local gifts show a claimable reward without preview copy");
             }finally{economy.SetValue(host,previousMode);}
-            var before=host.Service.Read();page.Show();page.Request("claim");page.Request("claim");var after=host.Service.Read();Check(after.coins==before.coins+50&&after.giftClaims==1,"Double claim credits exactly 50 coins once");Check(Nodes["claim"].GetComponent<Button>().interactable&&Nodes["claim-label"].GetComponent<Text>().text==DailyGiftDesignText.T("done"),"Confirmed gift offers Done");Check(!Nodes["hero"].Find("Collection effects"),"Reduced motion has no transient effects");Nodes["claim"].GetComponent<Button>().onClick.Invoke();Check(!page.IsVisible,"Done returns to Home");
-            day++;authority.Offline=true;page.Show();Check(!Nodes["claim"].GetComponent<Button>().interactable,"Unavailable offer cannot claim");page.Request("claim");Check(host.Service.Read().giftClaims==1&&host.Service.Read().pendingGift==null,"Failed confirmation cannot advance or grant");authority.Offline=false;page.Request("claim");Check(host.Service.Read().giftClaims==2&&host.Service.Read().starting[0]==before.starting[0]+1,"Retry grants actual next reward");
+            var before=host.Service.Read();page.Show();page.Request("claim");var amount=CoinAmount;page.Request("claim");var after=host.Service.Read();
+            Check(after.coins==before.coins+50&&after.giftClaims==1,"Double claim credits exactly 50 coins once");
+            Check(amount&&amount==CoinAmount&&amount.text=="+50"&&!CoinsInFlight()&&!CoinEffectVisible("Reward hero coin"),"Reduced motion keeps one static +50 across the duplicate claim");
+            Check(Visible("Reward wallet balance")?.GetComponent<Text>().text==HomeLayoutEngine.CompactNumber(after.coins),"Reduced motion shows the saved wallet total immediately");
+            Check(Nodes["claim"].GetComponent<Button>().interactable&&Nodes["claim-label"].GetComponent<Text>().text==DailyGiftDesignText.T("done"),"Confirmed gift offers Done");Check(!Nodes["hero"].Find("Collection effects"),"Reduced motion has no transient effects");Nodes["claim"].GetComponent<Button>().onClick.Invoke();Check(!page.IsVisible&&!CoinAmount,"Done returns to Home and clears the claim receipt");
+            day++;authority.Offline=true;page.Show();Check(!Nodes["claim"].GetComponent<Button>().interactable,"Unavailable offer cannot claim");page.Request("claim");Check(host.Service.Read().giftClaims==1&&host.Service.Read().pendingGift==null&&!CoinAmount,"Failed confirmation cannot grant a reward or show coin feedback");authority.Offline=false;page.Request("claim");Check(host.Service.Read().giftClaims==2&&host.Service.Read().starting[0]==before.starting[0]+1&&!CoinAmount,"Retry grants the Rocket-only reward without coin feedback");
             page.Hide();for(int i=2;i<7;i++){day++;page.Show();page.Request("claim");page.Hide();}
             after=host.Service.Read();Check(after.giftClaims==7&&after.coins==before.coins+375&&after.starting[2]==before.starting[2]+1,"Seven-day sequence includes both Day 7 rewards");
             day++;page.Show();Check(Nodes["hero-day"].GetComponent<Text>().text==DailyGiftDesignText.Day(1),"Existing cycle restarts only on next authoritative day");page.Hide();
@@ -90,7 +99,7 @@ namespace HeartOfTheRain.Verification {
         static void Tick(){try{
             if(EditorApplication.timeSinceStartup-began>240)throw new TimeoutException("Daily Gift native review timeout");if(!string.IsNullOrEmpty(report.error))throw new Exception(report.error);
             if(!EditorApplication.isPlaying||EditorApplication.isCompiling||EditorApplication.isUpdating||EditorApplication.timeSinceStartup<next)return;
-            if(!home){home=UnityEngine.Object.FindFirstObjectByType<HomePage>();if(!home||!home.GetComponent<PlayerProfileHost>()||!home.GetComponent<PlayerProfileHost>().Ready){home=null;return;}var firstPage=home.GetComponent<FirstStartPage>();if(!firstPage.Initialized){home=null;return;}if(firstPage.IsVisible){firstPage.Request("skip");firstPage.Request("skip");}host=home.GetComponent<PlayerProfileHost>();page=home.GetComponent<DailyGiftPage>();home.State.reduceMotion=true;page.Show();return;}
+            if(!home){home=UnityEngine.Object.FindFirstObjectByType<HomePage>();if(!home||!home.GetComponent<PlayerProfileHost>()||!home.GetComponent<PlayerProfileHost>().Ready){home=null;return;}var firstPage=home.GetComponent<FirstStartPage>();if(!firstPage.Initialized){home=null;return;}if(firstPage.IsVisible){firstPage.Request("skip");firstPage.Request("skip");}host=home.GetComponent<PlayerProfileHost>();page=home.GetComponent<DailyGiftPage>();typeof(HomePage).GetMethod("OnApplicationPause",Private).Invoke(home,new object[]{false});typeof(HomePage).GetMethod("OnApplicationFocus",Private).Invoke(home,new object[]{true});home.State.reduceMotion=true;page.Show();return;}
             if(!rulesReady){if(!page.IsVisible)return;Rules();rulesReady=true;Size(0);return;}
             if(index<30){int dim=index/5,lang=index%5;if(Screen.width!=Sizes[dim].x||Screen.height!=Sizes[dim].y)return;GameLocale.Select(lang);
                 if(phase==0){page.Show();Render(Fixture(lang==1?3:lang==2||lang==4?6:0,lang==3));phase=1;next=EditorApplication.timeSinceStartup+.2;return;}
@@ -102,9 +111,49 @@ namespace HeartOfTheRain.Verification {
             if(index==30){page.Show();var v=Fixture();v.loading=true;v.claiming=true;Render(v);index++;next=EditorApplication.timeSinceStartup+.2;return;}
             if(index==31){Check(!Nodes["claim"].GetComponent<Button>().interactable,"Loading primary disables immediately");Check(Nodes["claim"].GetComponent<Image>().color.a<.001f,"Disabled claim keeps its hit area invisible");Capture("Loading_Fixture.png");var v=Fixture();v.networkError=true;Render(v);index++;next=EditorApplication.timeSinceStartup+.2;return;}
             if(index==32){Check(Nodes["claim"].GetComponent<Button>().interactable,"Network error allows explicit retry");Capture("Retry_Fixture.png");Render(new DailyGiftView{schedule=host.Schedule,error=true});index++;next=EditorApplication.timeSinceStartup+.2;return;}
-            if(index==33){Check(!((RawImage)typeof(DailyGiftPage).GetField("backdrop",Private).GetValue(page)).gameObject.activeSelf,"Save-error dialog keeps the scene behind it visible (no chapter backdrop)");Capture("Save_Error_Fixture.png");page.Hide();home.State.reduceMotion=false;page.Show();page.Request("claim");Check(host.Service.Read().giftClaims==8,"Actual reward committed before collection animation");index++;next=EditorApplication.timeSinceStartup+.18;return;}
-            if(index==34){Check(Nodes["hero"].Find("Collection effects").GetComponentsInChildren<Image>().Length==14,"Confirmed success uses fourteen bounded glints");Capture("Collection_Confirmed_Day1.png");page.Hide();Check(!Nodes["hero"].Find("Collection effects")||!Nodes["hero"].Find("Collection effects").gameObject.activeSelf,"Dismissal clears effects synchronously");page.Show();index++;next=EditorApplication.timeSinceStartup+1;return;}
-            Check(!Nodes["hero"].Find("Collection effects"),"Reopened page has no stale effects");Capture("Reopened.png");page.Hide();Finish(0);
+            if(index==33){
+                Check(!Field<RawImage>(page,"backdrop").gameObject.activeSelf,"Save-error dialog keeps the scene behind it visible");
+                Capture("Save_Error_Fixture.png");
+                page.Hide();home.State.reduceMotion=false;page.Show();
+                var before=host.Service.Read();
+                page.Request("claim");
+                var saved=host.Service.Read();
+                Check(saved.giftClaims==8&&saved.coins==before.coins+50,"Actual reward committed before collection animation");
+                index++;next=EditorApplication.timeSinceStartup+.18;coinDeadline=next+5;return;
+            }
+            if(index==34){
+                Check(Nodes["hero"].Find("Collection effects").GetComponentsInChildren<Image>().Length==14,"Confirmed success uses fourteen bounded glints");
+                var layer=Visible("Claim coin reward reveal");
+                Check(layer&&CoinAmount&&CoinAmount.text=="+50"&&CoinEffectVisible("Reward hero coin")&&Visible("Reward coin wallet"),
+                    "Confirmed coins use the illuminated reward and a visible wallet");
+                Check(layer.GetComponentsInChildren<Graphic>(true).All(graphic=>!graphic.raycastTarget),"Coin feedback does not intercept taps");
+                Capture("Collection_Confirmed_Day1.png");index++;return;
+            }
+            if(index==35){
+                if(!CoinsInFlight()){
+                    if(EditorApplication.timeSinceStartup>coinDeadline)throw new TimeoutException("Daily Gift coin flight was not sampled");
+                    return;
+                }
+                Capture("Collection_Day1_Coin_Transfer.png");
+                var amount=CoinAmount;
+                var before=host.Service.Read();
+                page.Request("claim");
+                var after=host.Service.Read();
+                Check(after.coins==before.coins&&after.giftClaims==before.giftClaims&&amount==CoinAmount&&CoinsInFlight(),
+                    "Duplicate claim during flight preserves the wallet and does not restart the coin animation");
+                index++;return;
+            }
+            if(index==36){
+                if(!CoinEffectVisible("Wallet arrival glow")){
+                    if(EditorApplication.timeSinceStartup>coinDeadline)throw new TimeoutException("Daily Gift wallet impact was not sampled");
+                    return;
+                }
+                Capture("Collection_Day1_Wallet_Arrival.png");page.Hide();
+                var glints=Nodes["hero"].Find("Collection effects");
+                Check((!glints||!glints.gameObject.activeSelf)&&!CoinAmount&&!CoinsInFlight(),"Dismissal clears collection and coin effects synchronously");
+                page.Show();index++;next=EditorApplication.timeSinceStartup+1;return;
+            }
+            Check(!Nodes["hero"].Find("Collection effects")&&!CoinAmount,"Reopened page has no stale reward effects");Capture("Reopened.png");page.Hide();Finish(0);
         }catch(Exception e){report.error=e.ToString();try{if(home&&page&&page.IsVisible)Capture("Failure.png");}catch(Exception){}Finish(1);}}
         static void Finish(int code){report.status=code==0?"PASS_NATIVE_DAILY_GIFT_R1":"FAIL_NATIVE_DAILY_GIFT_R1";Directory.CreateDirectory(Output);File.WriteAllText(Path.Combine(Output,"Native_Review.json"),JsonUtility.ToJson(report,true));EditorApplication.update-=Tick;Application.logMessageReceived-=Log;SceneManager.sceneLoaded-=Isolate;GameLocale.Select(originalLocale);SessionState.EraseBool(Key);View().GetType().GetProperty("selectedSizeIndex",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance).SetValue(View(),previous);var group=Group();for(int i=Sizes.Length-1;i>=0;i--)group.GetType().GetMethod("RemoveCustomSize").Invoke(group,new object[]{first+i});EditorApplication.Exit(code);}
     }

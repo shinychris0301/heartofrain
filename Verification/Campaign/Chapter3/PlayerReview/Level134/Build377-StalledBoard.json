@@ -1,0 +1,29 @@
+{
+    "status": "No legal moves",
+    "name": "Rain Garden 134",
+    "level": 134,
+    "turn": 2,
+    "moves": 24,
+    "columns": 9,
+    "rows": 10,
+    "goals": [
+        "sword=30",
+        "ironseal=51",
+        "launcher=2",
+        "volt=45"
+    ],
+    "cells": [
+        "# # # # # # Knight1 Knight1 Knight1",
+        "# # # # # # . . .",
+        "# # # Knight1 L Knight1 . W .",
+        "# # # Knight1 S H . Knight1 .",
+        "Coil3 Rack11 Rack11 Knight1 Knight1 Knight1 . Knight1 .",
+        "Coil3 Rack11 Rack11 Knight1 L Knight1 H W .",
+        "Coil3 Rack11 Rack11 Knight1 Knight1 Knight1 Knight1 launcher4 launcher4",
+        "Coil3 Rack11 Rack11 Knight1 Knight1 Knight1 Knight1 launcher4 launcher4",
+        "Coil3 Rack11 Rack11 Knight1 Knight1 Knight1 Knight1 launcher4 launcher4",
+        "Coil3 Rack11 Rack11 Knight1 Knight1 Knight1 Knight1 launcher4 launcher4"
+    ],
+    "options": [],
+    "gestures": []
+}

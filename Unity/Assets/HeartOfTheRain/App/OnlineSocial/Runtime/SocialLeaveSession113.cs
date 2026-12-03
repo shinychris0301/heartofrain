@@ -22,7 +22,7 @@ namespace HeartOfTheRain.App.OnlineSocial {
    // A differing, already-confirmed membership version may belong to a newer
    // incarnation. Do not erase that newer team; otherwise clear only old scope.
    if(team!=null&&!string.IsNullOrEmpty(team.membershipVersion)&&!string.IsNullOrEmpty(previousVersion)&&team.membershipVersion!=previousVersion)return;
-   foreach(var pane113 in new[]{SocialPane82.TeamInfo,SocialPane82.TeamChat,SocialPane82.TeamLives110,SocialPane82.TeamTail110,SocialPane82.TeamMail111,SocialPane82.TeamMailDetail111,SocialPane82.InviteFriends112}){views.Remove(pane113);states.Remove(pane113);}
+   foreach(var pane113 in new[]{SocialPane82.TeamInfo,SocialPane82.TeamSummary471,SocialPane82.RemovedTeamMembers471,SocialPane82.TeamChat,SocialPane82.TeamLives110,SocialPane82.TeamTail110,SocialPane82.TeamMail111,SocialPane82.TeamMailDetail111,SocialPane82.InviteFriends112}){views.Remove(pane113);states.Remove(pane113);}
    newTeamMessages110=false;messageViewportAtLatest=false;
   }
   public bool LeaveTeam113(string command,string expectedTeam,string version){

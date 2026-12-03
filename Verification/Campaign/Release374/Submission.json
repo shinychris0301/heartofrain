@@ -1,0 +1,139 @@
+{
+  "checkedUTC": "2026-11-27T19:04:19+00:00",
+  "disposition": "Prepared locally for the existing RuStore listing",
+  "publicListing": {
+    "url": "https://www.rustore.ru/catalog/app/com.heartoftherain.game",
+    "http": 200,
+    "publicTitle": "Golden Heart в каталоге RuStore",
+    "displayedVersion": "0.9.171"
+  },
+  "previousSignedAPK": {
+    "package": "com.heartoftherain.game",
+    "version": "0.9.171",
+    "code": 360,
+    "certificateSHA256": "7257537a5b329cc5b018d93299d748404432c1b49f1b2388444ab843a4ba170d",
+    "minSDK": 26,
+    "targetSDK": 36,
+    "nativeABIs": [
+      "arm64-v8a"
+    ],
+    "debuggable": false,
+    "sha256": "368eb9d51e51757d1dbc0baf32b5681c43ea1a0eb5ce90e965e509eca2bc27d9"
+  },
+  "candidate": {
+    "package": "com.heartoftherain.game",
+    "version": "0.9.185",
+    "code": 374,
+    "certificateSHA256": "7257537a5b329cc5b018d93299d748404432c1b49f1b2388444ab843a4ba170d",
+    "minSDK": 26,
+    "targetSDK": 36,
+    "nativeABIs": [
+      "arm64-v8a"
+    ],
+    "debuggable": false,
+    "apkSignatureV2": true,
+    "nativeLibrariesAligned16KB": true,
+    "samePermissionsAsPrevious": true,
+    "verifiedSourceInputs": 1868
+  },
+  "packagedCampaign": {
+    "levels": 100,
+    "resources": 453,
+    "bindings": 41
+  },
+  "directUpgrade": "Verification/Campaign/Release374/DirectUpgrade/Result.json",
+  "upgradedPlayerJourneyAndLevel51": "Verification/Campaign/Release374/DirectUpgrade/JourneyAndPlay.json",
+  "fullCampaignPlaythroughBuild": 372,
+  "fullCampaignPlaythrough": "Verification/Campaign/Release372/Levels.md",
+  "publisherPages": {
+    "https://api.novamind-it.ru/privacy": {
+      "status": 200,
+      "sha256": "4ba6108128fcd7b72c13f7f875352e0976cf4f1d199599c63ef91f3d405a3ef8"
+    },
+    "https://api.novamind-it.ru/support": {
+      "status": 200,
+      "sha256": "f4ea4d1ef1dc4c971a4fdd6a555ebadabda786f4eaa422a728af3d54520d794a"
+    },
+    "https://api.novamind-it.ru/terms": {
+      "status": 200,
+      "sha256": "e0565a081e246c27fee2981523de86f3a3bd39e284e6bdf4a0c9f99eff76a4fb"
+    }
+  },
+  "materials": {
+    "folder": "Release/RuStore/Upload/0.9.185-374",
+    "apk": {
+      "file": "GoldenHeart_0.9.185_374.apk",
+      "bytes": 268248118,
+      "sha256": "222b05c40d78c4a9f6fc72b0ea7fab47aceed5a51b7cafa1a2bfdf6615160c25"
+    },
+    "releaseNotes": {
+      "file": "WhatsNew.ru.txt",
+      "bytes": 1172,
+      "sha256": "58387aeb423209af24687123f2837ade81ee38262ba5a2c1efad882ffa8b36a4",
+      "language": "ru",
+      "characters": 651
+    },
+    "phoneScreenshots": [
+      {
+        "file": "PhoneScreenshots/01_Turtle.jpg",
+        "bytes": 824702,
+        "sha256": "37239b43de674d648889c680599f04e946c539eb1ce67d15c2ba80fac4afec45",
+        "width": 900,
+        "height": 1600,
+        "format": "JPEG",
+        "captureBuild": 372,
+        "sourceFrame": "Verification/Campaign/Release372/Images/L051-Opening.webp",
+        "sourceListingImage": "Release/RuStore/Art/Campaign100_372/01_Turtle.jpg"
+      },
+      {
+        "file": "PhoneScreenshots/02_Knight.jpg",
+        "bytes": 802140,
+        "sha256": "b4649f21ec49166a5dedbeaa7966e4777613c095abc75992c5bcc4b497565384",
+        "width": 900,
+        "height": 1600,
+        "format": "JPEG",
+        "captureBuild": 372,
+        "sourceFrame": "Verification/Campaign/Release372/Images/L081-Opening.webp",
+        "sourceListingImage": "Release/RuStore/Art/Campaign100_372/02_Knight.jpg"
+      },
+      {
+        "file": "PhoneScreenshots/03_SwordRack.jpg",
+        "bytes": 718366,
+        "sha256": "a8240f0518cf6eb177945172ceb8b2c2235c249bb5025e210ba48519a8f67c7d",
+        "width": 900,
+        "height": 1600,
+        "format": "JPEG",
+        "captureBuild": 372,
+        "sourceFrame": "Verification/Campaign/Release372/Images/L091-Opening.webp",
+        "sourceListingImage": "Release/RuStore/Art/Campaign100_372/03_SwordRack.jpg"
+      },
+      {
+        "file": "PhoneScreenshots/04_RamTutorial.jpg",
+        "bytes": 549909,
+        "sha256": "3615fd904cce250b60798bcc5079d230e8488956594acc9f38b6f4bea7fba57e",
+        "width": 900,
+        "height": 1600,
+        "format": "JPEG",
+        "captureBuild": 372,
+        "sourceFrame": "Verification/Campaign/Release372/Boosters/L017-Aim.webp",
+        "sourceListingImage": "Release/RuStore/Art/Campaign100_372/04_RamTutorial.jpg"
+      },
+      {
+        "file": "PhoneScreenshots/05_Journey.jpg",
+        "bytes": 803906,
+        "sha256": "35b91dc8e2571a759c81c000ac7995bb688e54f826a48fca63acf0add5972206",
+        "width": 900,
+        "height": 1600,
+        "format": "JPEG",
+        "captureBuild": 374,
+        "sourceFrame": "Verification/Campaign/Release374/DirectUpgrade/Journey-Chapter2.webp",
+        "sourceSHA256": "38a3c54265780d4ca7519008d947c0d30614dc0d69df314ae36edec30afc2647",
+        "conversion": "Full captured frame encoded to JPEG",
+        "psnrDB": 41.79
+      }
+    ]
+  },
+  "updateInstructions": "https://www.rustore.ru/help/developers/publishing-and-verifying-apps/app-publication/new-version-app",
+  "screenshotRequirements": "https://www.rustore.ru/help/developers/publishing-and-verifying-apps/requirement-apps",
+  "submittedByThisPreparation": false
+}

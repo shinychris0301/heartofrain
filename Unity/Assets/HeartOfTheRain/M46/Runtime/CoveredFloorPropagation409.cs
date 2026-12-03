@@ -80,6 +80,18 @@ namespace HeartOfTheRain.M46 {
         float FloorTime409(int key){float time;return !CoveredFloor.Contains(key)?float.PositiveInfinity:floorTimes409.TryGetValue(key,out time)?time:float.NegativeInfinity;}
         void RegisterFloorWave409(BoardStep step,List<Contact> contacts,Piece origin,Piece partner){
             floorWaves409.Add(new FloorWave409(step,contacts,Level.columns,Level.rows,Active,Key(origin.x,origin.y),partner==null?-1:Key(partner.x,partner.y),floorCarriers.Contains(origin.id)||partner!=null&&floorCarriers.Contains(partner.id),Level.floorTransportVersion>=2));
+            EvaluateFloorWaves409();
+        }
+        void SeedBottleFloor409(IEnumerable<int> footprint,BoardStep step,float time){
+            float at=step.triggerTime+time;
+            foreach(int key in footprint){
+                if(FloorTime409(key)<=at+.00001f)continue;
+                if(CoveredFloor.Add(key))GoalDelta("floor",-1);
+                floorTimes409[key]=at;
+                step.floorChanges.Add(new FloorCover{x=key%Level.columns,y=key/Level.columns,time=time});
+            }
+        }
+        void EvaluateFloorWaves409(){
             // A chained activation may lay coverage before an earlier-planned
             // projectile reaches that point. Revisit plans until their earliest
             // coverage times stabilize; future paint cannot seed an earlier hit.
@@ -90,6 +102,8 @@ namespace HeartOfTheRain.M46 {
         }
         void FinishFloorWaves409(){
             if(floorWaves409.Count==0)return;
+            // A final bottle can seed the last planned power in a chain.
+            if(TimedSyrupFloor)EvaluateFloorWaves409();
             var cells=new HashSet<int>((floorWaves409[0].Step.before.coveredFloorCells??Array.Empty<Cell>()).Select(c=>Key(c.x,c.y)));
             // Version3 keeps only the earliest visible event for a cell when a
             // later-planned chain retimes coverage from an earlier wave. Model

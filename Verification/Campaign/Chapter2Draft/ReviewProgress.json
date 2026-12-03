@@ -1,0 +1,19 @@
+{
+  "workflow": "The owner approved levels 73 through 100 together after the campaign review.",
+  "lastApprovedLevel": 100,
+  "currentReviewLevel": null,
+  "status": "OWNER_APPROVED_THROUGH_LEVEL_100",
+  "approvalReceivedForCurrentLevel": true,
+  "mayAdvanceToNextLevel": false,
+  "testsPassed": true,
+  "updatedUtc": "2026-11-27T16:56:19+00:00",
+  "scope": "All levels in the two-chapter campaign are approved. The public application is already released. Build 373 is its local update candidate.",
+  "previousLevelApproval": "Verification/Campaign/Chapter2Draft/Level072DeviceReview/Approval/OwnerApproval.json",
+  "ownerApproval": "Verification/Campaign/Chapter2Draft/Approvals/Levels073-100.json",
+  "ownerApprovalSHA256": "7633211079b0b77b41c355b58dfec965a52dfac9164038497c9816dbcf54dc7e",
+  "approvedBuild": "0.9.184",
+  "approvedVersionCode": 373,
+  "approvedApk": "Release/RuStore/Builds/GoldenHeart_0.9.184_373.apk",
+  "approvedApkSHA256": "a51e28b6f148e1dce82ae6606d97099db9afa030e4f34187af908e280312747b",
+  "captureManifest": "Verification/Campaign/Chapter2Draft/ReferenceReview073_100/CaptureManifest.json"
+}

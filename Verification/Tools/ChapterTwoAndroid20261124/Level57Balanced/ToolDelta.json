@@ -1,0 +1,57 @@
+{
+  "status": "PASS_BALANCED_LEVEL57_TOOLS_MATERIALIZED",
+  "build": "Build057D",
+  "versionCode": 21,
+  "revision": "level57-balanced-v1",
+  "priorToolDeltaSHA256": "607e4c61c8825856a4ccc4c1c82400567edb5a33761ce33eb355f8e538caeb59",
+  "files": [
+    {
+      "previous": "BuildLevel57.ps1",
+      "previousSHA256": "b0d3f3e01b96b2678630cdac7ba0a7bc9b34df9e3f1d60e2222abd92e230b968",
+      "path": "BuildLevel57.ps1",
+      "sha256": "54a8f2f57d5dd33d02eb227cb05b5bb8311c66b48258df1fb378a84a4c62cb9a"
+    },
+    {
+      "previous": "Package-Level57GeneratedGradle.ps1",
+      "previousSHA256": "1f0fbbf1ae7ee953fee709f54f5d5349f09a5c3c367dc6d811702278233c5ef6",
+      "path": "Package-Level57GeneratedGradle.ps1",
+      "sha256": "be20e45c3fd21f148d45354e111a21a3262c96ebc4a8af8470120334da63dc1b"
+    },
+    {
+      "previous": "Verify-Level57Apk.ps1",
+      "previousSHA256": "f32e33fb56867e4e962ff520e37d945db089df8314a2578a2e330b10e3ca984d",
+      "path": "Verify-Level57Apk.ps1",
+      "sha256": "112213f2ca76c7741882313d535bd3a26f0f006a7629125128c9eaaf7d50c1a7"
+    },
+    {
+      "previous": "ChapterTwoAndroid57CBuild.cs",
+      "previousSHA256": "ca50182067f54a95d7afdb99d13ea8964d16897d6454d8ce283647ce41a22245",
+      "path": "ChapterTwoAndroid57DBuild.cs",
+      "sha256": "a473495c01b7c6e83aebbb6c97a9f7bce7196241760b29264fd7edcb7ef8e79f"
+    },
+    {
+      "previous": "ChapterTwoAndroid57CProbe.cs",
+      "previousSHA256": "8b018d44187710b52e8fdd95d84df15c3f2f70f2a696dd4f22612445ce76bfd9",
+      "path": "ChapterTwoAndroid57DProbe.cs",
+      "sha256": "a04d347c541f2e4fad190778ce19b0746fe078c9bdda214db24e3ae8495f05a7"
+    },
+    {
+      "previous": "BuildLevel57Support.py",
+      "previousSHA256": "633d922c4e829b657758ee626dd48f539f3b7801c28bb03bbce693e602404170",
+      "path": "BuildLevel57Support.py",
+      "sha256": "33da7144932ef84d371fed3f286a3563b298ce725627d95666bcc3ccdde18c9b"
+    },
+    {
+      "previous": "Freeze-Level57GeneratedProject.py",
+      "previousSHA256": "f5190e95a81ab0dbaf4c8519e6cd10ae9d5ada848ea04c3643683b97830bd7c1",
+      "path": "Freeze-Level57GeneratedProject.py",
+      "sha256": "f5190e95a81ab0dbaf4c8519e6cd10ae9d5ada848ea04c3643683b97830bd7c1"
+    },
+    {
+      "previous": "Invoke-Level57Qa.py",
+      "previousSHA256": "6f71e4f9894e9aa472195c04e2130f4c6f64432e483c06f84641730544ac1fd1",
+      "path": "Invoke-Level57Qa.py",
+      "sha256": "363c8a4a0cc58739c3821c78a5d96ab939012a85cb91d1cd02987795e8d6dadd"
+    }
+  ]
+}

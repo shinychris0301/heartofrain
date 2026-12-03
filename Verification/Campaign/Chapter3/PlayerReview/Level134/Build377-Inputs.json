@@ -1,0 +1,38 @@
+{
+    "inputs": [
+        {
+            "request": "4ae62868cefc464eae0b389f628fef6a",
+            "reason": "",
+            "result": "Playing",
+            "index": 33,
+            "turn": 1,
+            "input": {
+                "level": 134,
+                "turn": 0,
+                "x": 7,
+                "y": 4,
+                "x2": 7,
+                "y2": 3,
+                "reason": "7,4:H>7,3:S[Knight1] 8+Kni@74"
+            },
+            "accepted": true
+        },
+        {
+            "request": "c769c11a2afd47d48987e6d60a9815c2",
+            "reason": "",
+            "result": "No legal moves",
+            "index": 33,
+            "turn": 2,
+            "input": {
+                "level": 134,
+                "turn": 1,
+                "x": 7,
+                "y": 4,
+                "x2": 7,
+                "y2": 4,
+                "reason": "7,4:Bomb[Knight1] B+Kni@74"
+            },
+            "accepted": true
+        }
+    ]
+}

@@ -1,0 +1,61 @@
+{
+  "model": "realme Note 60x (RMX3938)",
+  "android": "16",
+  "upgradedFrom": 374,
+  "installedCode": 375,
+  "installedSHA256": "87d984e081bc823c64529ceb3c626ce23b30091475f768c8677eead24a3198c2",
+  "completed": 100,
+  "preservedAttempts": 148,
+  "preservedCoinsStarsAndEightBoosterCounts": true,
+  "preservedPurchaseHistory": true,
+  "chapterReceipts": [
+    {
+      "key": "chapter-completion/1",
+      "paid": {
+        "coins": 1000,
+        "stars": 0,
+        "starting": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "tools": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "seen": true,
+      "confirmed": false
+    },
+    {
+      "key": "chapter-completion/2",
+      "paid": {
+        "coins": 1000,
+        "stars": 0,
+        "starting": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "tools": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "seen": true,
+      "confirmed": false
+    }
+  ],
+  "visibleWithoutInputSeconds": 11.9,
+  "disabledStartTapKeptReward": true,
+  "reopenedAfterColdStart": true,
+  "playerConfirmationPending": true,
+  "rewardScreenshot": "Phone375-Chapter2Reward.webp",
+  "coldRestartScreenshot": "Phone375-AfterRestart.webp"
+}

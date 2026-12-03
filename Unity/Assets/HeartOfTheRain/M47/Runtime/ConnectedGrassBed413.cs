@@ -32,20 +32,22 @@ namespace HeartOfTheRain.M47 {
         bool disposed,meshBuilt;
         public int VisibleCells=>cells.Count;
         public int FlowerCells447 {get;private set;}
+        public Texture2D FlowerTexture447=>flowerMaterial447?flowerMaterial447.mainTexture as Texture2D:null;
         public Mesh Mesh=>mesh;
         public Sprite Icon=>icon;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         public int VerificationMeshUploads {get;private set;}
 #endif
         public static bool EnabledFor(LevelData level)=>level!=null&&(
+            level.chapterTwoReferenceVersion==1&&level.UsesReferenceCampaign&&level.obstacles.Any(piece=>piece.family=="violet")||
             level.FloorRevealedByEmerald||level.globalLevel==43&&level.eggBedTransportVersion455==1||
             level.globalLevel==37&&level.emeraldVisualVersion449==1||level.globalLevel>=7&&level.globalLevel<=9||
             level.globalLevel==14&&level.emeraldSleeveLayers==2||level.globalLevel==18||
-            level.globalLevel==35&&level.guardianSealVersion442==1||level.globalLevel==27&&level.ghostReleaseLimitPerTurn==-1||
+            StartsWithFlowers(level)||level.globalLevel==27&&level.ghostReleaseLimitPerTurn==-1||
             level.globalLevel==20||(level.globalLevel==23||level.globalLevel==25)&&level.cabinetColorVersion==1);
-        static bool StartsWithFlowers(LevelData level)=>level.globalLevel==35&&level.guardianSealVersion442==1;
+        public static bool StartsWithFlowers(LevelData level)=>level.flowerGrassBeds||level.globalLevel==35&&level.guardianSealVersion442==1;
         internal static Sprite CreateGoalIcon(LevelData level){
-            bool flowers=StartsWithFlowers(level);
+            bool flowers=StartsWithFlowers(level)&&!level.obstacles.Any(piece=>piece.family=="violet"&&piece.hp==1);
             var texture=Resources.Load<Texture2D>(flowers?"HOTR_Flowers447/Flowers":"HOTR_Grass413/Icon");
             if(!texture)throw new InvalidOperationException("Grass-bed objective icon missing");
             var rect=flowers?new Rect(texture.width*.25f,texture.height*.25f,texture.width*.5f,texture.height*.5f):
@@ -63,7 +65,11 @@ namespace HeartOfTheRain.M47 {
             if(!texture||!shader)throw new InvalidOperationException("Grass-bed artwork/shader missing");
             material=new Material(shader){name="Connected grass-green bed",hideFlags=HideFlags.HideAndDontSave};material.mainTexture=texture;
             icon=CreateGoalIcon(level);
-            if(flowerStages447){flowerMaterial447=new Material(shader){name="Joined violet flowers above grass",hideFlags=HideFlags.HideAndDontSave};flowerMaterial447.mainTexture=icon.texture;}
+            if(flowerStages447){
+                var flowers=Resources.Load<Texture2D>("HOTR_Flowers447/Flowers");
+                if(!flowers)throw new InvalidOperationException("Flower-bed artwork missing");
+                flowerMaterial447=new Material(shader){name="Joined violet flowers above grass",hideFlags=HideFlags.HideAndDontSave};flowerMaterial447.mainTexture=flowers;
+            }
             mesh=new Mesh{name="Joined grass-bed cells",hideFlags=HideFlags.HideAndDontSave};mesh.MarkDynamic();
             node=new GameObject("Connected grass bed 413");node.transform.SetParent(parent,false);node.AddComponent<MeshFilter>().sharedMesh=mesh;
             var renderer=node.AddComponent<MeshRenderer>();renderer.sharedMaterials=flowerStages447?new[]{material,flowerMaterial447}:new[]{material};renderer.sortingOrder=10;renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;renderer.receiveShadows=false;

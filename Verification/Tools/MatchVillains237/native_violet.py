@@ -103,7 +103,12 @@ NEGATIVE_SAMPLES = ORDINARY_NEGATIVES + POWER_NEGATIVES + NATIVE_POWER_NEGATIVES
 # Intentionally empty. Add only manually reviewed retained native Violet
 # samples; construction must verify hashes, native geometry and strict matches.
 # They validate cross-scale recognition; they do not enter the template bank.
-NATIVE_VALIDATION_SAMPLES: tuple[Sample, ...] = ()
+NATIVE_VALIDATION_SAMPLES: tuple[Sample, ...] = tuple(
+    Sample(NATIVE + "20261109T104608_801675000_BS_L007_VioletIntro_Dismiss_after.png",
+           "b081ff1c48600a914f81ecd83a91bdc3d0db0b8950a3ec5981c53373be823114",
+           (90 + 90*c, 460 + 90*r), 90, "VioletAppearance")
+    for r, c in ((0, 0), (0, 8), (3, 4), (6, 0), (6, 4), (6, 8))
+)
 
 
 class KnownViolets:
@@ -218,7 +223,9 @@ def smoke_test():
                 heldout_negative_cells=len(heldout_negative), bank_negative_cells=len(bank_negative),
                 power_negative_types=sorted({v.label[6:] for v in NEGATIVE_SAMPLES if v.label.startswith("Power:")}),
                 false_positive_cells=0, positive=positive, heldout_negative=heldout_negative, bank_negative=bank_negative,
-                qualifications=["GPG positives span levels7–9; native positive validation remains required before enable.",
+                qualifications=[("Pinned native cross-scale positives pass; future-frame freshness/accuracy is not established."
+                                 if bank.native_validated else
+                                 "GPG positives span levels7–9; native positive validation remains required before enable."),
                                 "All six known power types, all ten GPG variants and nine retained native power appearances are negatives.",
                                 "No fallback; distance<=.075, negative margin>=.025 and median value>=.24.",
                                 "Queries include calibration templates; counts do not establish population accuracy or pixel freshness."])

@@ -1,0 +1,139 @@
+{
+  "level": 138,
+  "device": "realme Note 60x (RMX3938), Android 16, ARM64",
+  "renderer": "Vulkan",
+  "unityAndroid": "6000.3.27f1",
+  "qaBuild": {
+    "package": "com.hotr.turtle138qa",
+    "sha256": "8ddec41cf1c384abc7acbdcef631c591c89722c3b299b9b75d44442df24d875e",
+    "bytes": 263573754,
+    "arm64": true,
+    "offline": true,
+    "build397WorkerSHA256": "8ff252c981684c4c9bf9f5d45efedbacac8fbefd65c9a024c28ec8fed27ba549",
+    "fixedWorkerSHA256": "4bb771ae1a8bcc2e0625ec121f76d9757fe102b81abc52c479942d8e9755d075",
+    "originalSha256": "716a66be42ce674e51f83340b61aed02ac6d6934b233e59207f33dc3705a0b90",
+    "apk": "GoldenHeart-Turtle138-Visible.apk",
+    "qaLaunchCurtainDisabled": true
+  },
+  "sourceFixture": "Copied board checkpoint from the affected handset, prepared by two ordinary swaps",
+  "fixtureSha256": "b77f32036cd693607d30c3d6aa65c2e0c5678e24395effc9da55523765f71f8b",
+  "fixtureBefore": "f7a10d977c4b9738",
+  "fixtureAfter": "efb77f8c316f92c4",
+  "timingOrigin": "Time relative to the in-app swap-accept callback. Scheduled events combine the captured phase start with the authored track clock.",
+  "trials": [
+    {
+      "mode": "397",
+      "rawPhoneCapture": {
+        "gesturePixels": [
+          360,
+          700,
+          360,
+          625
+        ],
+        "videoSHA256": "d3f6bd975e3ac881c532fcd1b3f8c88de322ff27b8ae11c7bfaa3e774f150adb",
+        "videoBytes": 22836854,
+        "device": "realme RMX3938",
+        "mode": "397"
+      },
+      "rollingPhaseFrame": 663,
+      "turtleContactSeconds": 1.0698,
+      "turtleUnrollSeconds": 1.1898,
+      "turtleRollCompleteSeconds": 1.3698,
+      "directHitToLiftSeconds": 1.2007,
+      "activationEvents": [
+        {
+          "itemId": 133,
+          "clip": "GS_Lift",
+          "phaseFrame": 728,
+          "scheduledSeconds": 2.2705,
+          "triggerSourceId": 16
+        },
+        {
+          "itemId": 145,
+          "clip": "Flash",
+          "phaseFrame": 988,
+          "scheduledSeconds": 7.716,
+          "triggerSourceId": 133
+        },
+        {
+          "itemId": 229,
+          "clip": "GS_Lift",
+          "phaseFrame": 988,
+          "scheduledSeconds": 7.8827,
+          "triggerSourceId": 145
+        },
+        {
+          "itemId": 217,
+          "clip": "RS_Lift",
+          "phaseFrame": 988,
+          "scheduledSeconds": 7.8827,
+          "triggerSourceId": 145
+        }
+      ],
+      "settledSeconds": 11.3403
+    },
+    {
+      "mode": "fixed",
+      "rawPhoneCapture": {
+        "gesturePixels": [
+          360,
+          700,
+          360,
+          625
+        ],
+        "videoSHA256": "32e00f398b62966378d42ce3102694967e0f16194c83d0e0e5a6c7c5347529c9",
+        "videoBytes": 18358759,
+        "device": "realme RMX3938",
+        "mode": "fixed"
+      },
+      "rollingPhaseFrame": 231,
+      "turtleContactSeconds": 1.0807,
+      "turtleUnrollSeconds": 1.2007,
+      "turtleRollCompleteSeconds": 1.3807,
+      "directHitToLiftSeconds": 0.0333,
+      "activationEvents": [
+        {
+          "itemId": 133,
+          "clip": "GS_Lift",
+          "phaseFrame": 231,
+          "scheduledSeconds": 1.114,
+          "triggerSourceId": 16
+        },
+        {
+          "itemId": 145,
+          "clip": "Flash",
+          "phaseFrame": 231,
+          "scheduledSeconds": 1.1723,
+          "triggerSourceId": 133
+        },
+        {
+          "itemId": 229,
+          "clip": "GS_Lift",
+          "phaseFrame": 231,
+          "scheduledSeconds": 1.2557,
+          "triggerSourceId": 145
+        },
+        {
+          "itemId": 217,
+          "clip": "RS_Lift",
+          "phaseFrame": 231,
+          "scheduledSeconds": 1.2557,
+          "triggerSourceId": 145
+        }
+      ],
+      "settledSeconds": 4.7313
+    }
+  ],
+  "comparisonVideo": {
+    "file": "Level138-Phone-Comparison.mp4",
+    "sha256": "f207b42379cee651c7d993353d3d62e65bc1ce31921a8869d55f8ed43efe173e",
+    "sync": "Swipes aligned on first visible movement of the two swapped tiles"
+  },
+  "installedGameAfterTest": {
+    "versionName": "0.9.208",
+    "versionCode": 397,
+    "nextLevel": 138,
+    "completed": 137,
+    "profileFilesUnchangedDuringQa": true
+  }
+}

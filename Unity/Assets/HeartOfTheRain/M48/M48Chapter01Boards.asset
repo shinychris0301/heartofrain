@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55f6ef24de725272b36bc62481da1581, type: 3}
   m_Name: M48Chapter01Boards
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   levels:
   - {fileID: 4900000, guid: c3cdf627b7675175860bc045a8283ad5, type: 3}
   - {fileID: 4900000, guid: 9dd5d38441b551578370cde167831f0e, type: 3}
@@ -63,559 +63,721 @@ MonoBehaviour:
   - {fileID: 4900000, guid: 92960f756a025523988703fd9108cfe8, type: 3}
   - {fileID: 4900000, guid: 41ece60f02c158cf92020f3fa155d7c5, type: 3}
   - {fileID: 4900000, guid: 0f97e25abb4f5227ad0056bcfad06a5f, type: 3}
+  - {fileID: 4900000, guid: 85312f003522b23468c2f700db72d88e, type: 3}
+  - {fileID: 4900000, guid: 6c4d4582f498ac64a90dedb267c4dd6f, type: 3}
+  - {fileID: 4900000, guid: 4dd512b6366c134498fda1cfb8d9cce0, type: 3}
+  - {fileID: 4900000, guid: 956db126861de5d4486260f9ab27687a, type: 3}
+  - {fileID: 4900000, guid: b9931476e9bb7624eb9dccd818e96c93, type: 3}
+  - {fileID: 4900000, guid: 188e5a46bf879fa418b4c1c181124ac1, type: 3}
+  - {fileID: 4900000, guid: 976be1bc5be38da4989950848ad88c33, type: 3}
+  - {fileID: 4900000, guid: 89f7434d6bff15f42845db1929a9830a, type: 3}
+  - {fileID: 4900000, guid: 0ecb79fde140c93449f8c4dcf850b15e, type: 3}
+  - {fileID: 4900000, guid: 5d2cae0fbd42bbe45807c35c0ac46a7c, type: 3}
+  - {fileID: 4900000, guid: 444c99c085c4e5743a42aa5575871671, type: 3}
+  - {fileID: 4900000, guid: 930f50e841f0d1646931154be2245999, type: 3}
+  - {fileID: 4900000, guid: e9da0b6fab800dc4bba256f4556d59f3, type: 3}
+  - {fileID: 4900000, guid: 04dcaa662d052c746a2674fe8642f119, type: 3}
+  - {fileID: 4900000, guid: 4a3a623c652787f4f9370f05928ce320, type: 3}
+  - {fileID: 4900000, guid: 9ececa23233ac2e4b837000a6c66ac0a, type: 3}
+  - {fileID: 4900000, guid: fc481b21ea8f20b4db5f30f58da86241, type: 3}
+  - {fileID: 4900000, guid: 91577cbc7894314429e25392c32332e8, type: 3}
+  - {fileID: 4900000, guid: 1279d4a8d45767e479c8a26a0ede544a, type: 3}
+  - {fileID: 4900000, guid: 412de1ad3cc53b648b7b410cba13ccfb, type: 3}
+  - {fileID: 4900000, guid: a82e5aac26ef3fb49a058f786077a605, type: 3}
+  - {fileID: 4900000, guid: 64e7d456a09cb7e4db905d20efe99231, type: 3}
+  - {fileID: 4900000, guid: f93a5cdd4fa82e84fb0289077332bb8e, type: 3}
+  - {fileID: 4900000, guid: 8f869b03acdd87c4d8b6ffaccef9a881, type: 3}
+  - {fileID: 4900000, guid: ddce2b249d93cfa45ad593fa3a33e6af, type: 3}
+  - {fileID: 4900000, guid: 95f047f9cfe14414ab223113bc5bd6ab, type: 3}
+  - {fileID: 4900000, guid: bd0eaf73ee45908468c0f4b3f68edd59, type: 3}
+  - {fileID: 4900000, guid: 3599e4b63afc8044d9cd8bb6b86d9eb4, type: 3}
+  - {fileID: 4900000, guid: 80265277b1a322f4996c13409d793c96, type: 3}
+  - {fileID: 4900000, guid: 32a825a6c2235f044a710064f95b58d9, type: 3}
+  - {fileID: 4900000, guid: a8f68f8c914845d4d8643fbdbedd44c5, type: 3}
+  - {fileID: 4900000, guid: 1de9c3515d7e65c40b94f571ed2e41f1, type: 3}
+  - {fileID: 4900000, guid: 8c37fbe71c511cd44a53dc69e7e78c51, type: 3}
+  - {fileID: 4900000, guid: 5d5aa23b5c9b72b4eaad17d2c2712056, type: 3}
+  - {fileID: 4900000, guid: 5e13bab6cb186c04db6ce35a52746f4a, type: 3}
+  - {fileID: 4900000, guid: e45257c7f80bc044699728f1abcd9b9d, type: 3}
+  - {fileID: 4900000, guid: 6a412943e6ad3874086a092fbb1113e2, type: 3}
+  - {fileID: 4900000, guid: a4df9464399a5d742ba08df77f2464b1, type: 3}
+  - {fileID: 4900000, guid: 9ca7b9f3daac0eb44a961abae390275b, type: 3}
+  - {fileID: 4900000, guid: bd40b43bc3c90f54ea7088f608802653, type: 3}
+  - {fileID: 4900000, guid: 4cec60aa5f5be1c4badc9fba39a56437, type: 3}
+  - {fileID: 4900000, guid: 88998534a8857964eae46db9906e3537, type: 3}
+  - {fileID: 4900000, guid: 1c9a23b6a0538d149b84d4683b4f24b9, type: 3}
+  - {fileID: 4900000, guid: 465610dccf3905d47ad60ad36f40a9ec, type: 3}
+  - {fileID: 4900000, guid: 2eaced0b15b276a49be0eceec81b9b7e, type: 3}
+  - {fileID: 4900000, guid: 068c3945c4265d24bba9ad8d0e355af0, type: 3}
+  - {fileID: 4900000, guid: 696b858136801e9458d1a70521fda5de, type: 3}
+  - {fileID: 4900000, guid: 7b9a14cb696af554581636ade04a4622, type: 3}
+  - {fileID: 4900000, guid: 402c8d8f31cedae40b1023fd1fae599d, type: 3}
+  - {fileID: 4900000, guid: 2aed977904d2a7c4687056376f3e6cc9, type: 3}
+  - {fileID: 4900000, guid: a664a8c1141656ecb86b7dd18212da59, type: 3}
+  - {fileID: 4900000, guid: 37cea943cc9b5a15805f5a042ff22687, type: 3}
+  - {fileID: 4900000, guid: c6cdbdd8477255d5a7646a4f4262b06c, type: 3}
+  - {fileID: 4900000, guid: a763306a4e63567b9841d07e24e6d59f, type: 3}
+  - {fileID: 4900000, guid: 35b595e15255574bab0a54989df1b487, type: 3}
+  - {fileID: 4900000, guid: f9bcd447b38955a897d21e6f366f8b07, type: 3}
+  - {fileID: 4900000, guid: 5861c9cf15b65fa38872f4ed6608173d, type: 3}
+  - {fileID: 4900000, guid: 33490a64474e5edfaaed5c3ac9546838, type: 3}
+  - {fileID: 4900000, guid: 687343289c57523d88a7e153e945ef97, type: 3}
+  - {fileID: 4900000, guid: c20161620b785d82a9bf9a5830b422ab, type: 3}
+  - {fileID: 4900000, guid: d5a4aed3382d5545aecd1bc8aa885738, type: 3}
+  - {fileID: 4900000, guid: 33fb3be5b75453fc84456f7e4931e44c, type: 3}
+  - {fileID: 4900000, guid: 5615a9f8c78558428afa667e8098543e, type: 3}
+  - {fileID: 4900000, guid: 9da6fcdb35ee55dd8efb1da841d73a63, type: 3}
+  - {fileID: 4900000, guid: 459f61f80da65164878ef13e2eb6ae73, type: 3}
+  - {fileID: 4900000, guid: d6d436538c115aa2b01451d2acd1ec00, type: 3}
+  - {fileID: 4900000, guid: 71ec22ae19d85eb3995fc359d08888cc, type: 3}
+  - {fileID: 4900000, guid: 654cf948c9325c54913dedb81ce48afd, type: 3}
+  - {fileID: 4900000, guid: 46c54cc3718157158072662e15a649f7, type: 3}
+  - {fileID: 4900000, guid: 60913b3dcfd7517594cc5b2d250a19e4, type: 3}
+  - {fileID: 4900000, guid: 064a5244665a5f7f91db4e9ec4257d2a, type: 3}
+  - {fileID: 4900000, guid: 96f0ce1986445b638617ce1e5be49352, type: 3}
+  - {fileID: 4900000, guid: 803978dd59f350bba6fb132ab9ec7d77, type: 3}
+  - {fileID: 4900000, guid: f49e353542455a8aaa1c600df9ee51bf, type: 3}
+  - {fileID: 4900000, guid: 4e437288fcdc59a192fe2dfbdd37a42c, type: 3}
+  - {fileID: 4900000, guid: 80a205bf30455a3da814bfb352a9c3b5, type: 3}
+  - {fileID: 4900000, guid: bd9d99c11173525a9e394ea30480a25c, type: 3}
+  - {fileID: 4900000, guid: 70869e4f66255a568d467ac3ed4cd92b, type: 3}
+  - {fileID: 4900000, guid: c414b64e54fa57a9ae833b6d8a5f6798, type: 3}
+  - {fileID: 4900000, guid: 4a19716ad6e45505b1ec212932418d00, type: 3}
+  - {fileID: 4900000, guid: 79b46c59ffac5b6c883083975f2eec1d, type: 3}
+  - {fileID: 4900000, guid: aa582c208b575489a6a0cf72f7ae3efc, type: 3}
+  - {fileID: 4900000, guid: a13f27eb620e5617b90828226aa101b9, type: 3}
+  - {fileID: 4900000, guid: 2b0fb657f0405a9c92ded6af775222e9, type: 3}
+  - {fileID: 4900000, guid: fc1c36175c6e53b0aff41f12c898a543, type: 3}
+  - {fileID: 4900000, guid: e5681a8242645c5eac7bbf27bb96696c, type: 3}
+  - {fileID: 4900000, guid: c63038788cc15b83a4e6cc34d40e82b3, type: 3}
+  - {fileID: 4900000, guid: 3393c08c95cd5858a2ccd3632b7f5c75, type: 3}
+  - {fileID: 4900000, guid: f769f8c2b8415a998595062e693d27cb, type: 3}
+  - {fileID: 4900000, guid: 28e14f5a77995961a6a43104403f57db, type: 3}
+  - {fileID: 4900000, guid: f49da709fb5c515181b6e86ba2efab90, type: 3}
+  - {fileID: 4900000, guid: 115db5653c7250e7b9e9bceb480abffc, type: 3}
+  - {fileID: 4900000, guid: 3b77a2309d5c56d5bfb18c56827fdbba, type: 3}
+  - {fileID: 4900000, guid: 1238e513aef25fe7a60d51c1bfffd5d3, type: 3}
+  - {fileID: 4900000, guid: 1052e0777c3853ac93a3f438be5e11d7, type: 3}
+  - {fileID: 4900000, guid: 634ce101fcac56fba9d3ad8c7b93a5a5, type: 3}
+  - {fileID: 4900000, guid: 1da7843b0a365b4c950cc94e75cf4249, type: 3}
+  - {fileID: 4900000, guid: 999c166549cd5f3bba3132c827d43206, type: 3}
+  - {fileID: 4900000, guid: 2aa1ecc4014e52e087620e18df282eac, type: 3}
+  - {fileID: 4900000, guid: 9cfe8c75e3245a7cb0f9f4ac91f2113b, type: 3}
   surfaces:
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   masks:
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   exitMarker: {fileID: 2800000, guid: 4f5372137fc55d3c9d8243c463c7ffb9, type: 3}
   bodies:
   - key: ghostbox_1
     texture: {fileID: 0}
-    canvasCells: 1.5
     resource: HOTR_Obstacles401/SpiritChest_Closed
+    canvasCells: 1.5
     pivotX: 0.5
     pivotY: 0.43
   - key: ghostbox_open
     texture: {fileID: 0}
-    canvasCells: 1.5
     resource: HOTR_Obstacles401/SpiritChest_Open
+    canvasCells: 1.5
     pivotX: 0.5
     pivotY: 0.43
   - key: safeLocked
     texture: {fileID: 0}
-    canvasCells: 5
     resource: HOTR_Level10/Safe
+    canvasCells: 5
     pivotX: 0.5
     pivotY: 0.5
   - key: vaultWideLocked
     texture: {fileID: 0}
-    canvasCells: 7
     resource: HOTR_Level15/Vault_7x5
+    canvasCells: 7
     pivotX: 0.5
     pivotY: 0.5
   - key: coin_1
     texture: {fileID: 0}
-    canvasCells: 1
     resource: HOTR_Level10/Coin
+    canvasCells: 1
     pivotX: 0.5
     pivotY: 0.5
   - key: crate_1
     texture: {fileID: 0}
-    canvasCells: 1.16
     resource: HOTR_Obstacles325/Crate_HP1
+    canvasCells: 1.16
     pivotX: 0.5
     pivotY: 0.5
   - key: egg_1
     texture: {fileID: 0}
-    canvasCells: 1.12
     resource: HOTR_Level41/Egg_Intact
+    canvasCells: 1.12
     pivotX: 0.5
     pivotY: 0.5
   - key: eggShell401_1
     texture: {fileID: 0}
-    canvasCells: 0.62
     resource: HOTR_Obstacles401/EggShell_01
+    canvasCells: 0.62
     pivotX: 0.5
     pivotY: 0.5
   - key: eggShell401_2
     texture: {fileID: 0}
-    canvasCells: 0.62
     resource: HOTR_Obstacles401/EggShell_02
+    canvasCells: 0.62
     pivotX: 0.5
     pivotY: 0.5
   - key: eggShell401_3
     texture: {fileID: 0}
-    canvasCells: 0.62
     resource: HOTR_Obstacles401/EggShell_03
+    canvasCells: 0.62
     pivotX: 0.5
     pivotY: 0.5
   - key: eggShell401_4
     texture: {fileID: 0}
-    canvasCells: 0.62
     resource: HOTR_Obstacles401/EggShell_04
+    canvasCells: 0.62
     pivotX: 0.5
     pivotY: 0.5
   - key: eggShell401_5
     texture: {fileID: 0}
-    canvasCells: 0.62
     resource: HOTR_Obstacles401/EggShell_05
+    canvasCells: 0.62
     pivotX: 0.5
     pivotY: 0.5
   - key: eggShell401_6
     texture: {fileID: 0}
-    canvasCells: 0.62
     resource: HOTR_Obstacles401/EggShell_06
+    canvasCells: 0.62
     pivotX: 0.5
     pivotY: 0.5
   - key: eggCracked
     texture: {fileID: 0}
-    canvasCells: 1.12
     resource: HOTR_Level41/Egg_Cracked
+    canvasCells: 1.12
     pivotX: 0.5
     pivotY: 0.5
   - key: crate_2
     texture: {fileID: 0}
-    canvasCells: 1.16
     resource: HOTR_Obstacles325/Crate_HP2
+    canvasCells: 1.16
     pivotX: 0.5
     pivotY: 0.5
   - key: crate_3
     texture: {fileID: 0}
-    canvasCells: 1.16
     resource: HOTR_Obstacles325/Crate_HP3
+    canvasCells: 1.16
     pivotX: 0.5
     pivotY: 0.5
   - key: crateBurst325
     texture: {fileID: 0}
-    canvasCells: 1.56
     resource: HOTR_Obstacles325/Crate_Burst
+    canvasCells: 1.56
     pivotX: 0.5
     pivotY: 0.5
   - key: ghostBoxBurst325
     texture: {fileID: 0}
-    canvasCells: 1.56
     resource: HOTR_Obstacles325/GhostBox_Burst
+    canvasCells: 1.56
     pivotX: 0.5
     pivotY: 0.5
   - key: ghostSpirit325
     texture: {fileID: 0}
-    canvasCells: 1
     resource: HOTR_Obstacles325/GhostSpirit
+    canvasCells: 1
     pivotX: 0.5
     pivotY: 0.5
   - key: emeraldShatter324
     texture: {fileID: 0}
-    canvasCells: 1.45
     resource: HOTR_Obstacles324/Emerald_Shatter
+    canvasCells: 1.45
     pivotX: 0.5
     pivotY: 0.5
   - key: amethystShatter324
     texture: {fileID: 0}
-    canvasCells: 1.45
     resource: HOTR_Obstacles324/Amethyst_Shatter
+    canvasCells: 1.45
     pivotX: 0.5
     pivotY: 0.5
   - key: violetPetals324
     texture: {fileID: 0}
-    canvasCells: 1.28
     resource: HOTR_Obstacles324/Violet_Petals
+    canvasCells: 1.28
     pivotX: 0.5
     pivotY: 0.5
   - key: moss_1
     texture: {fileID: 0}
-    canvasCells: 1.1321
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Moss_HP1
+    canvasCells: 1.1321
     pivotX: 0.499
     pivotY: 0.508
   - key: moss_2
     texture: {fileID: 0}
-    canvasCells: 1.1278
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Moss_HP2
+    canvasCells: 1.1278
     pivotX: 0.554
     pivotY: 0.507
   - key: violet_1
     texture: {fileID: 0}
-    canvasCells: 1
     resource: HOTR_GameplayR2/Obstacles/Obstacle_VioletBell_R1
+    canvasCells: 1
     pivotX: 0.5
     pivotY: 0.5
   - key: stone_1
     texture: {fileID: 0}
-    canvasCells: 1.2748
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Stone_HP1
+    canvasCells: 1.2748
     pivotX: 0.481
     pivotY: 0.489
   - key: stone_2
     texture: {fileID: 0}
-    canvasCells: 1.2931
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Stone_HP2
+    canvasCells: 1.2931
     pivotX: 0.498
     pivotY: 0.484
   - key: stone_3
     texture: {fileID: 0}
-    canvasCells: 1.2968
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Stone_HP3
+    canvasCells: 1.2968
     pivotX: 0.518
     pivotY: 0.486
   - key: pail_Full
     texture: {fileID: 0}
-    canvasCells: 1.1465
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Pail_Full
+    canvasCells: 1.1465
     pivotX: 0.507
     pivotY: 0.483
   - key: pail_Empty
     texture: {fileID: 0}
-    canvasCells: 1.0702
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Pail_Empty
+    canvasCells: 1.0702
     pivotX: 0.479
-    pivotY: 0.510
+    pivotY: 0.51
   - key: case_1
     texture: {fileID: 0}
-    canvasCells: 1.0689
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Case_HP1
-    pivotX: 0.500
+    canvasCells: 1.0689
+    pivotX: 0.5
     pivotY: 0.609
   - key: case_2
     texture: {fileID: 0}
-    canvasCells: 1.0626
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Case_HP2
+    canvasCells: 1.0626
     pivotX: 0.522
     pivotY: 0.608
   - key: gate_1
     texture: {fileID: 0}
-    canvasCells: 1.2802
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Gate_HP1
+    canvasCells: 1.2802
     pivotX: 0.496
     pivotY: 0.521
   - key: gate_2
     texture: {fileID: 0}
-    canvasCells: 1.2658
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Gate_HP2
+    canvasCells: 1.2658
     pivotX: 0.539
     pivotY: 0.522
   - key: tile1
     texture: {fileID: 0}
-    canvasCells: 1.3250
     resource: HOTR_GameplayR2/Tiles/Tile_Leaf
+    canvasCells: 1.325
     pivotX: 0.495
     pivotY: 0.495
   - key: tile2
     texture: {fileID: 0}
-    canvasCells: 1.2730
     resource: HOTR_GameplayR2/Tiles/Tile_Heart
+    canvasCells: 1.273
     pivotX: 0.519
     pivotY: 0.479
   - key: tile4
     texture: {fileID: 0}
-    canvasCells: 1.2900
     resource: HOTR_GameplayR2/Tiles/Tile_Sun
+    canvasCells: 1.29
     pivotX: 0.499
     pivotY: 0.497
   - key: tile5
     texture: {fileID: 0}
-    canvasCells: 1.2630
     resource: HOTR_GameplayR2/Tiles/Tile_WaterDrop
+    canvasCells: 1.263
     pivotX: 0.522
     pivotY: 0.494
   - key: boosterHammer
     texture: {fileID: 0}
-    canvasCells: 1.0
     resource: HOTR_GameplayR2/Boosters/Booster_MasonsHammer
+    canvasCells: 1
+    pivotX: 0
+    pivotY: 0
   - key: boosterAxe
     texture: {fileID: 0}
-    canvasCells: 1.0
     resource: HOTR_GameplayR2/Boosters/Booster_WoodcuttersAxe
+    canvasCells: 1
+    pivotX: 0
+    pivotY: 0
   - key: boosterRam
     texture: {fileID: 0}
-    canvasCells: 1.0
     resource: HOTR_GameplayR2/Boosters/Booster_ChannelRam
+    canvasCells: 1
+    pivotX: 0
+    pivotY: 0
   - key: boosterAtlas
     texture: {fileID: 0}
-    canvasCells: 1.0
     resource: HOTR_GameplayR2/Boosters/Booster_DariasAtlas
+    canvasCells: 1
+    pivotX: 0
+    pivotY: 0
   - key: pod_1
     texture: {fileID: 0}
-    canvasCells: 1.2329
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Pod_HP1_ReleasePose
+    canvasCells: 1.2329
     pivotX: 0.443
     pivotY: 0.527
   - key: pod_2
     texture: {fileID: 0}
-    canvasCells: 1.1905
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Pod_HP2
-    pivotX: 0.490
+    canvasCells: 1.1905
+    pivotX: 0.49
     pivotY: 0.542
   - key: pod_3
     texture: {fileID: 0}
-    canvasCells: 1.1905
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Pod_HP3
+    canvasCells: 1.1905
     pivotX: 0.535
     pivotY: 0.542
   - key: cabinet_1
     texture: {fileID: 0}
-    canvasCells: 2.25
     resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open1
+    canvasCells: 2.25
+    pivotX: 0
+    pivotY: 0
   - key: cabinet_2
     texture: {fileID: 0}
-    canvasCells: 2.25
     resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open2
+    canvasCells: 2.25
+    pivotX: 0
+    pivotY: 0
   - key: cabinet_3
     texture: {fileID: 0}
-    canvasCells: 2.25
     resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open3
+    canvasCells: 2.25
+    pivotX: 0
+    pivotY: 0
   - key: cabinet_4
     texture: {fileID: 0}
-    canvasCells: 2.25
     resource: HOTR_AnimationR1/ObstacleStates/Obstacle_Cabinet_Open4
+    canvasCells: 2.25
+    pivotX: 0
+    pivotY: 0
   - key: cabinet_5
     texture: {fileID: 0}
-    canvasCells: 2.25
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Cabinet_Closed
+    canvasCells: 2.25
+    pivotX: 0
+    pivotY: 0
   - key: laser_1
     texture: {fileID: 0}
-    canvasCells: 1
     resource: HOTR_Laser342/Laser_HP1
+    canvasCells: 1
+    pivotX: 0
+    pivotY: 0
   - key: laser_2
     texture: {fileID: 0}
-    canvasCells: 1
     resource: HOTR_Laser342/Laser_HP2
+    canvasCells: 1
+    pivotX: 0
+    pivotY: 0
   - key: laser_3
     texture: {fileID: 0}
-    canvasCells: 1
     resource: HOTR_Laser342/Laser_HP3
+    canvasCells: 1
+    pivotX: 0
+    pivotY: 0
   - key: soil_cell
     texture: {fileID: 0}
-    canvasCells: 1
     resource: HOTR_Soil343/Soil_Cell
+    canvasCells: 1
+    pivotX: 0
+    pivotY: 0
   - key: crystalIcon
     texture: {fileID: 0}
-    canvasCells: 1.2
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Crystal_Top
+    canvasCells: 1.2
+    pivotX: 0
+    pivotY: 0
   - key: emeraldIcon
     texture: {fileID: 0}
-    canvasCells: 1.08
     resource: HOTR_Level11/EmeraldTop
+    canvasCells: 1.08
+    pivotX: 0
+    pivotY: 0
   - key: emeraldMiddle
     texture: {fileID: 0}
-    canvasCells: 1.08
     resource: HOTR_Level11/EmeraldShaft
+    canvasCells: 1.08
+    pivotX: 0
+    pivotY: 0
   - key: emeraldTop
     texture: {fileID: 0}
-    canvasCells: 1.08
     resource: HOTR_Level11/EmeraldColumnCap
+    canvasCells: 1.08
+    pivotX: 0
+    pivotY: 0
   - key: emeraldSocket
     texture: {fileID: 0}
-    canvasCells: 1.02
     resource: HOTR_Level12/EmeraldBarSocket
+    canvasCells: 1.02
+    pivotX: 0
+    pivotY: 0
   - key: amethystMiddle
     texture: {fileID: 0}
-    canvasCells: 1.08
     resource: HOTR_Level13/AmethystShaft
+    canvasCells: 1.08
+    pivotX: 0
+    pivotY: 0
   - key: amethystTop
     texture: {fileID: 0}
-    canvasCells: 1.08
     resource: HOTR_Level13/AmethystTip
+    canvasCells: 1.08
+    pivotX: 0
+    pivotY: 0
   - key: steelMiddle354
     texture: {fileID: 0}
-    canvasCells: 1.08
     resource: HOTR_Level39/SteelShaft
+    canvasCells: 1.08
+    pivotX: 0
+    pivotY: 0
   - key: steelTop354
     texture: {fileID: 0}
-    canvasCells: 1.08
     resource: HOTR_Level39/SteelCap
+    canvasCells: 1.08
+    pivotX: 0
+    pivotY: 0
   - key: crystalBase
     texture: {fileID: 0}
-    canvasCells: 1.2
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Crystal_Base
+    canvasCells: 1.2
+    pivotX: 0
+    pivotY: 0
   - key: crystalMiddle
     texture: {fileID: 0}
-    canvasCells: 1.2
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Crystal_Body
+    canvasCells: 1.2
+    pivotX: 0
+    pivotY: 0
   - key: crystalTop
     texture: {fileID: 0}
-    canvasCells: 1.2
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Crystal_Top
+    canvasCells: 1.2
+    pivotX: 0
+    pivotY: 0
   - key: crystalBaseDamaged
     texture: {fileID: 0}
-    canvasCells: 1.2
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Crystal_Base_Damaged
+    canvasCells: 1.2
+    pivotX: 0
+    pivotY: 0
   - key: crystalMiddleDamaged
     texture: {fileID: 0}
-    canvasCells: 1.2
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Crystal_Body_Damaged
+    canvasCells: 1.2
+    pivotX: 0
+    pivotY: 0
   - key: crystalTopDamaged
     texture: {fileID: 0}
-    canvasCells: 1.2
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Crystal_Top_Damaged
+    canvasCells: 1.2
+    pivotX: 0
+    pivotY: 0
   - key: waterSpirit
     texture: {fileID: 0}
-    canvasCells: 0.614
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child
+    canvasCells: 0.614
+    pivotX: 0
+    pivotY: 0
   - key: rainlight
     texture: {fileID: 0}
-    canvasCells: 0.614
     resource: HOTR_GameplayR2/Obstacles/Obstacle_Rainlight_Child
+    canvasCells: 0.614
+    pivotX: 0
+    pivotY: 0
   - key: collectionGlint
     texture: {fileID: 0}
-    canvasCells: 1
     resource: HOTR_AnimationR1/Effects/TileStar
+    canvasCells: 1
+    pivotX: 0
+    pivotY: 0
   - key: powerIdle4
     texture: {fileID: 0}
-    canvasCells: 1.1372
     resource: HOTR_GameplayR2/PowerUps/Power_Rocket_H
+    canvasCells: 1.1372
     pivotX: 0.516
     pivotY: 0.483
   - key: powerIdle5
     texture: {fileID: 0}
-    canvasCells: 1.0685
     resource: HOTR_GameplayR2/PowerUps/Power_Rocket_V
+    canvasCells: 1.0685
     pivotX: 0.493
     pivotY: 0.499
   - key: powerIdle7
     texture: {fileID: 0}
-    canvasCells: 1.3609
     resource: HOTR_GameplayR2/PowerUps/Power_RainbowOrb
+    canvasCells: 1.3609
     pivotX: 0.496
     pivotY: 0.504
   - key: powerIdle11
     texture: {fileID: 0}
-    canvasCells: 1.0048
     resource: HOTR_GameplayR2/PowerUps/Power_RainSeeker
+    canvasCells: 1.0048
     pivotX: 0.495
     pivotY: 0.487
   - key: powerIdle16
     texture: {fileID: 0}
-    canvasCells: 1.0033
     resource: HOTR_GameplayR2/PowerUps/Power_GoldenSeeker
+    canvasCells: 1.0033
     pivotX: 0.505
     pivotY: 0.487
   - key: powerIdle21
     texture: {fileID: 0}
-    canvasCells: 1.0587
     resource: HOTR_GameplayR2/PowerUps/Power_Bomb
+    canvasCells: 1.0587
     pivotX: 0.521
     pivotY: 0.511
   powerAtlases:
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
-  - fileID: 0
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   powerManifests:
   - {fileID: 4900000, guid: 69296fc11c2856d2b3a41d8263998dd8, type: 3}
   - {fileID: 4900000, guid: dae404952e41508b8a243fddf8f68f88, type: 3}
@@ -659,894 +821,49 @@ MonoBehaviour:
   - {fileID: 4900000, guid: b33a14a26f41522b88f5dfc5cb5b2718, type: 3}
   - {fileID: 4900000, guid: 33932ce6c3c75af2a7e2fbae8d4ac6f7, type: 3}
   - {fileID: 4900000, guid: f59aae5d11785ae1b672fae0f96992ae, type: 3}
-  obstacleClips:
-  - key: crate/Wood_Tumble_0
-    metadata: {fileID: 4900000, guid: ecd6d4f9722a59a3b4ba1572241c3ca3, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/4087c6e222505c2aacf432560f0ee17b
-  - key: crate/Wood_Tumble_1
-    metadata: {fileID: 4900000, guid: d28f73756c315821838479d6d9db9b6d, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/e9dbfa7e681b5e2dbf975d2ba63b0936
-  - key: crate/Wood_Tumble_2
-    metadata: {fileID: 4900000, guid: fb45dfe0045b50b2bbdfc0697fbcf70b, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/35556b39753b5052a67e1dbab880074a
-  - key: crate/Wood_Tumble_3
-    metadata: {fileID: 4900000, guid: df658fca33b0510099c37cc038ede820, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/b99e4efcc0e656d8b8a132281a80f946
-  - key: crate/Wood_Tumble_4
-    metadata: {fileID: 4900000, guid: 4b1650a486e85044a2d9f74ea38c9024, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/7a034e3c54ad536da045d908fbb36fe6
-  - key: crate/Wood_Tumble_5
-    metadata: {fileID: 4900000, guid: ce8596429f1355b987881e0f5242cb04, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/2ab3077d16eb5f4497fbcd44e767ec1b
-  - key: crate/Wood_Tumble_6
-    metadata: {fileID: 4900000, guid: 12bb15722b435c91b5ac3b5aed55189c, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/65d7d5b41abd5c59abd785e50abbf2cf
-  - key: crate/Wood_Tumble_7
-    metadata: {fileID: 4900000, guid: 4e2c776da20f5857aac9d2cd3777a602, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/2294735bcd1a59e7a78bcf9f5903fc96
-  - key: crate/Star_Accent
-    metadata: {fileID: 4900000, guid: 1d25d6850611547bb98de6ad913732b9, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/ce21e6782008565d880aca407c90abf7
-    - M48Textures/5e4dc94b94a15df88d1e028b1aa04fd8
-  - key: gate/Sluice_Tumble_00
-    metadata: {fileID: 4900000, guid: 00f440bd0c665fd7ba3262685734c669, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/74e20a1226785961811e54fd57b56b16
-  - key: gate/Sluice_Tumble_01
-    metadata: {fileID: 4900000, guid: 230e272b33b95c39b5d3fcfa37bb2883, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/e7954f9bd73d5626a14e3bf12ccdef7a
-  - key: gate/Sluice_Tumble_02
-    metadata: {fileID: 4900000, guid: feb1e27a8b645eef9142e4e26f03c34a, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/1370f90f38b65554b2094d8d3e1a3cd5
-  - key: gate/Sluice_Tumble_03
-    metadata: {fileID: 4900000, guid: e6a2bf8af45a5ea1abb234f411a71734, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/1c60d1c3fa315142819e999ffc02f246
-  - key: gate/Sluice_Tumble_04
-    metadata: {fileID: 4900000, guid: f591fffb9103507bbb5f39375df827fd, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/417e5eba464357b1acabb38fb71390a8
-  - key: gate/Sluice_Tumble_05
-    metadata: {fileID: 4900000, guid: 6cb467e0e8275834829ab155d24c1cb7, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/5f4ca8af66d9571d93487a3510d0eac2
-  - key: gate/Sluice_Tumble_06
-    metadata: {fileID: 4900000, guid: 10240ad628ca54a79a20971eac0549a9, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/e4f6bb1a36aa5abc96f88bcd075a909a
-  - key: gate/Sluice_Tumble_07
-    metadata: {fileID: 4900000, guid: a439f2eeadcb544d80cfb54cd93465e6, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/cd5fecb1ec4e53049827a8db681fbe40
-  - key: gate/Sluice_Tumble_08
-    metadata: {fileID: 4900000, guid: 180905285d9e5086992d65a1cfbd0358, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/8d801fc0930e51eea8487ef4ce55333f
-  - key: gate/Sluice_Tumble_09
-    metadata: {fileID: 4900000, guid: 7270c8e100815e5d97fe67602468f43f, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/e7c57c4574e95dadb2960d70ad38c806
-  - key: gate/Sluice_Tumble_10
-    metadata: {fileID: 4900000, guid: d3020cbe623a5a4fb374d5cac41fd4f2, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/2a4fb29a24435740926e92e91c174ba5
-  - key: gate/Sluice_Tumble_11
-    metadata: {fileID: 4900000, guid: f3291735a14d54c2abb5fde91d9b4728, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/3357fe5f71165000a3704822a206a60a
-  - key: gate/Sluice_Hit_1
-    metadata: {fileID: 4900000, guid: 19b66515983352d2af9a1725b030e176, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/c422e659059f5cb6919a1477b06a3b82
-    - M48Textures/38f5e967783057ac919299b059cdb96b
-  - key: gate/Sluice_Hit_2
-    metadata: {fileID: 4900000, guid: 48b867929a1c5685bc1ac7d2b2e0dbde, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/2d0e81a5817d5ab6abbdcac9923245f5
-    - M48Textures/0c50cf6ce2a55bf7af2bba95c928e562
-  - key: gate/Sluice_Reject_1
-    metadata: {fileID: 4900000, guid: 255d59d8646f5d5bb6b98f7940d507af, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/3cb1aaae70b753e1976cdf4c0497453a
-  - key: gate/Sluice_Reject_2
-    metadata: {fileID: 4900000, guid: 52ab2e2b799f593dbde9826abfc0b171, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/f0167c5b4f1357d9bb70edf8fcc48ec3
-  - key: gate/Sluice_Hit_Accent
-    metadata: {fileID: 4900000, guid: 15a1e27b1952540f85beb035b15b043c, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/e1f93abfbc8a5d95a736ac6b744ba9b6
-    - M48Textures/45606b5c5fbf5c9384b0c8b72e6756e7
-  - key: gate/Sluice_Water_Release
-    metadata: {fileID: 4900000, guid: 2d6df2d79255552194d534b0d312484b, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/0a2187843c335ce2bf09c6242460842d
-    - M48Textures/fffa6e2911d6586d9730a6e89cd052d8
-  - key: pail/Pail_Idle
-    metadata: {fileID: 4900000, guid: 61af3498c2415482abd2b8f6b4e8dd65, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/12c4f1f6333d5a8c897141def5163a87
-    - M48Textures/63634055b7b657c19458d93c191c24ed
-    - M48Textures/bb5138daf823565f87379b6136264dfd
-  - key: pail/Pail_Fall
-    metadata: {fileID: 4900000, guid: 417be820676b5dcc9c0a412543392736, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/fa7e6610f84c5604adc519680395b63a
-    - M48Textures/0a95e674c68f5b5f981cd24cbbba1d98
-  - key: pail/Pail_Land
-    metadata: {fileID: 4900000, guid: a867bf045430591493bb3ddcde1b2b8d, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/e2f4d1bee21d5842ac38c356076d8a4c
-    - M48Textures/20e17fee03d2515b9bcac914632f33e1
-  - key: pail/Pail_Impact
-    metadata: {fileID: 4900000, guid: d694f9357c745cf7ac61692b00ff90e0, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/513d4fdf2e5a5d2495bbc25cc44eb2bf
-  - key: pail/Pail_Collect
-    metadata: {fileID: 4900000, guid: 2e5c872cc7695dabb8a5a65a9cbfbdc4, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/8a0717c5aade588181446f0282ae757a
-    - M48Textures/54e1b0e66844561c94c08988928aaa0c
-  - key: pail/Pail_Landing_Splash
-    metadata: {fileID: 4900000, guid: d27b22be7efa59119b2a9d74c54aafc5, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/dfd56e797dc252afa98bc2ffddf39227
-    - M48Textures/2fa7638544d15297a11f10a58c3d1740
-  - key: pail/Pail_Collection_FX
-    metadata: {fileID: 4900000, guid: c70d40c5bb49524e81f32b531e32cd6d, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/61e947e9f031599f916a572c4f685e6b
-    - M48Textures/5a87ed9fa2d65c7985c6505a19b16cae
-  - key: moss/Overgrowth_Tumble_00
-    metadata: {fileID: 4900000, guid: ec00b6365d0b51dd84d8d667504f3e3b, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/5db8a378932d5100a6296fabaad18126
-  - key: moss/Overgrowth_Tumble_01
-    metadata: {fileID: 4900000, guid: 976df594c8535da29a4c04eff013adfe, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/61df5c4084de5823bf7c48205c746c54
-  - key: moss/Overgrowth_Tumble_02
-    metadata: {fileID: 4900000, guid: a005b97473855ea1959a4c62c09e225c, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/1623beeb50225694ab48a63052b36810
-  - key: moss/Overgrowth_Tumble_03
-    metadata: {fileID: 4900000, guid: 81598cb9c97c5662b241de1ee209eb88, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/634925b858815bd8aef5c4b9505f3923
-  - key: moss/Overgrowth_Tumble_04
-    metadata: {fileID: 4900000, guid: 15aa698c85f25cfc94721745eedc48d1, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/19ddc86d21e15da1afb0bd20e5d52bd4
-  - key: moss/Overgrowth_Tumble_05
-    metadata: {fileID: 4900000, guid: 7df317d80e0252e4ba4449cea4f51e8c, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/ca72133726bd5d0a876de2cd698d236f
-  - key: moss/Overgrowth_Tumble_06
-    metadata: {fileID: 4900000, guid: b8423e6480d55f9c9ca0c95280d2d399, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/1f31fe0e24b651a48330bc143167e6f8
-  - key: moss/Overgrowth_Tumble_07
-    metadata: {fileID: 4900000, guid: 996d40d71e45533f818f248d551e0962, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/6402aee08e9d51d2805374f7d8113b45
-  - key: moss/Overgrowth_Tumble_08
-    metadata: {fileID: 4900000, guid: 6d212fcbefae51f8b7d3fec21ed3ea3e, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/0bd9d0ad50585472b3dce6aad71870e4
-  - key: moss/Overgrowth_Tumble_09
-    metadata: {fileID: 4900000, guid: e3ead14d981e556db27b2896031ed9d2, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/613fb8aa27645485bf00bc2a42afd641
-  - key: moss/Overgrowth_Tumble_10
-    metadata: {fileID: 4900000, guid: 120e44548e995d2ebea929be1f5d217f, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/f7d236ad4c515951ad365b10c0636cf6
-  - key: moss/Overgrowth_Hit_1
-    metadata: {fileID: 4900000, guid: e2a69a88f32c5b8abdcae685a9340d18, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/cac11a9ea6e4566ea6c9fa9e9873669f
-    - M48Textures/e72af3d816cf59a6abec32d62e7fe8fc
-  - key: moss/Overgrowth_Hit_2
-    metadata: {fileID: 4900000, guid: 8467a164059d5dd2bdf4377f4a661dc0, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/259e9c9d2f8856b6baeb923ef2cc9a2c
-    - M48Textures/19117ac8df1350ce97edbef2e5f7e2d2
-  - key: moss/Overgrowth_Hit_Accent
-    metadata: {fileID: 4900000, guid: 0b177bc1322553689d57927cb8aeb460, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/9ff21a85ee1752c7820ba0e5755f2d58
-    - M48Textures/2a8ba7226afc5a4dbe0c437da9cb47ed
-  - key: moss/Overgrowth_Clear_Accent
-    metadata: {fileID: 4900000, guid: 617a5ea1a9375bd5a88abef83aebd35c, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/b309f98024595ee6a2216e1cfb472657
-    - M48Textures/1c8950525bfd5822a80eed8c629dc557
-  - key: moss/Overgrowth_Grow
-    metadata: {fileID: 4900000, guid: 509e473e84d25a0694a665299002ea72, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/dbc344eaff275e6fab70d372a1535513
-    - M48Textures/b7bcc8b2848c5d46b38b71eaeeb7a762
-  - key: stone/Stone_Tumble_00
-    metadata: {fileID: 4900000, guid: c3b263266d0959d4b6d7747e6e49c8bc, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/4cbb492fbf765957a8aea313d6d0947f
-  - key: stone/Stone_Tumble_01
-    metadata: {fileID: 4900000, guid: d99e2fe4aa7f53a680353692336c895e, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/dc1fbbf93ab35f0cbb55898605e82609
-  - key: stone/Stone_Tumble_02
-    metadata: {fileID: 4900000, guid: 5689fbac0c2454b1a0cc0a8aefa07947, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/0917d9e9510d5f70aa17ac231a5122a7
-  - key: stone/Stone_Tumble_03
-    metadata: {fileID: 4900000, guid: 99d909ad99ab5287b98f66b72b8a82f1, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/c7e553ee4f4352089cf3d8f948b60852
-  - key: stone/Stone_Tumble_04
-    metadata: {fileID: 4900000, guid: d511dd839162539f9e7f149e92131d43, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/3d85b04d8725589cafd582914c7b4f9e
-  - key: stone/Stone_Tumble_05
-    metadata: {fileID: 4900000, guid: aadf5fb317665a97982a70fbd69b1cee, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/a14721bf215d5f55839005847aed22b3
-  - key: stone/Stone_Tumble_06
-    metadata: {fileID: 4900000, guid: d47006680afb5f1c9b3ff988485ceee4, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/170b0b23b4ba5f8a9714d94036fb7af6
-  - key: stone/Stone_Tumble_07
-    metadata: {fileID: 4900000, guid: 91844cc1f22d5122b0910375568244e9, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/d1216673d9025382bd0ed53808ff086b
-  - key: stone/Stone_Tumble_08
-    metadata: {fileID: 4900000, guid: 9c75ce73eff1517a8d2a6ce687bf56e0, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/e2f3836e524b596399b04713cf3098a4
-  - key: stone/Stone_Tumble_09
-    metadata: {fileID: 4900000, guid: 3e6aed79655855fcb8bcd4145b820ff3, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/f0ec6f4e6a985450bba8ff6b93be433a
-  - key: stone/Stone_Tumble_10
-    metadata: {fileID: 4900000, guid: 6914931e8da65e6188653f011b79316d, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/6e8b1e42e9f658f7ab60b56d36d43cd6
-  - key: stone/Stone_Tumble_11
-    metadata: {fileID: 4900000, guid: 84978ecf11915b418332ab4b6887bee5, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/3b2255a908985ee7ad58057a0a17c124
-  - key: stone/Stone_Tumble_12
-    metadata: {fileID: 4900000, guid: 080ec939ab4a5bf6bf94396f09d37db0, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/451742e57a9358719e4c49a351407c11
-  - key: stone/Stone_Tumble_13
-    metadata: {fileID: 4900000, guid: 23cb4969eca85c0e963e112595ed114d, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/a4b30c0140cf5f33ab1ffb3c8a224833
-  - key: stone/Stone_Tumble_14
-    metadata: {fileID: 4900000, guid: f766167a1a0858c2a4a41a186b8acb1f, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/9b3dfd12941c5220a1075eeefb56964d
-  - key: stone/Stone_Hit_1
-    metadata: {fileID: 4900000, guid: 1125d87280b354bb93d5bb46d788a196, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/9d403c10b3545bf5b13728e5a2724852
-    - M48Textures/66125963f1d9555ca5986637a8685817
-  - key: stone/Stone_Hit_2
-    metadata: {fileID: 4900000, guid: d3c1ea63706d59c198f2f54cb1a18910, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/1ccfb3e5d9eb597fac30ac6c61113665
-    - M48Textures/5a7feb1128ae52dd815d64f83fd7666e
-  - key: stone/Stone_Hit_3
-    metadata: {fileID: 4900000, guid: e0f867c6499057ef8336abf693aca09c, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/fa7274b6ac895d2faaf4b22bb076995e
-    - M48Textures/2d5265bd720f5eac869f01e630bd5a62
-  - key: stone/Stone_Hit_Accent
-    metadata: {fileID: 4900000, guid: 8e5233fd199a53a39acfa50377c2e19c, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/796274be62135e628b030d7059974d8e
-    - M48Textures/87eda1fc26b7561e88f46808409b72a1
-  - key: stone/Stone_Clear_Accent
-    metadata: {fileID: 4900000, guid: c03b4e354b7c50dc8508f9a8b0f2c81d, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/41c67aca4a8050d8bafb305ec455565c
-    - M48Textures/8e8b7d714de05d0ab43dd2b0a2f15d8d
-  - key: case/Case_Tumble_00
-    metadata: {fileID: 4900000, guid: ae1ee2a0dfb9576285799a87770c8a1f, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/67c770a30f295c9dabb35ccaa5b50638
-  - key: case/Case_Tumble_01
-    metadata: {fileID: 4900000, guid: 9efcf1e7275656f4aeabd117506278b9, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/cb61e864ece552d6bd4669c550c5b3d1
-  - key: case/Case_Tumble_02
-    metadata: {fileID: 4900000, guid: 10d9a8acea045a65954fe9e45820da34, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/a3ee6031bb885b88abbbdfb12da2bcbc
-  - key: case/Case_Tumble_03
-    metadata: {fileID: 4900000, guid: fcead573c4b8572c8d2c5858f9c2b1a3, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/ca256b46ef495758921d2015cde165ef
-  - key: case/Case_Tumble_04
-    metadata: {fileID: 4900000, guid: 3e422db87562571c84cc569e8acb6887, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/ad9d2994a9d65e62b1fd2709c92773af
-  - key: case/Case_Tumble_05
-    metadata: {fileID: 4900000, guid: 6385fe5892cc57e8a0c6a56eb1d13b1e, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/5e827fe943ec5c80a4b8f007b74b0d19
-  - key: case/Case_Tumble_06
-    metadata: {fileID: 4900000, guid: 2fdce8a458e95ad0b746f940b6e37b73, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/266d651f127b52cbbe18d1c591151c12
-  - key: case/Case_Tumble_07
-    metadata: {fileID: 4900000, guid: f3d7a4639a285403aab8e57e1931b20e, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/fe45e0623d025421bf143c28f69c51ef
-  - key: case/Case_Tumble_08
-    metadata: {fileID: 4900000, guid: 54e6e6ffdbd95fa59d36d5d1127ff9f2, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/2e352875194f5f2db90931dc91051203
-  - key: case/Case_Tumble_09
-    metadata: {fileID: 4900000, guid: a2808f4816695e9181736a491c60086a, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/e6afec1e276c593a8ecc9747b1b34952
-  - key: case/Case_Tumble_10
-    metadata: {fileID: 4900000, guid: f6bdeab12a47502286d4b3657f4b33fb, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/64ef126ca401534ba504bde16e34cffc
-  - key: case/Case_Tumble_11
-    metadata: {fileID: 4900000, guid: 956bca1ee298598e94e58ae5b365b2f9, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/1811970404465420a2f503013d7c3ff4
-  - key: case/Case_Hit_1
-    metadata: {fileID: 4900000, guid: 52b8b25f69ba5ea7a273218448d384da, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/75397323d08250aaab21ac9011159919
-    - M48Textures/1ef642512a885d8fb3c022bf81a8a040
-  - key: case/Case_Hit_2
-    metadata: {fileID: 4900000, guid: 81a4382a6968507194af9acca2958eb4, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/314077da8d6e5ac89b707ede07197b40
-    - M48Textures/4a6a7da4e1c65ded9526a9731b45c267
-  - key: case/Case_Hit_Accent
-    metadata: {fileID: 4900000, guid: 7c2739ac33fe5d588059574be66a6296, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/468050b419cf51eaa8c962bd6afe6218
-    - M48Textures/cfd9c92236ce5c9199581023a0ddd170
-  - key: case/Case_Clear_Accent
-    metadata: {fileID: 4900000, guid: 3779d62841ed5e7c8700c23dac6de0a5, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/f076d18bc86d5652b2580d3bb62e93a4
-    - M48Textures/90fde35dc35c506d984b83272782084c
-  - key: crystal/Crystal_Final_Burst
-    metadata: {fileID: 4900000, guid: c4d28c57a6cf57909b2028d5a3b5ad5d, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/1d67eabf83e950edafa98af82c704002
-    - M48Textures/d5c651899aa959beb1acd98eebf301c6
-  - key: crystal/Crystal_Impact_Burst
-    metadata: {fileID: 4900000, guid: 70c5b517b0ca547089247a3f4a5adee0, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/64c37d9162c251159046dc4c55c8d67a
-    - M48Textures/2e111f330c0752a680fb0b168f2a1cf7
-  - key: crystal/Crystal_Pulse_Base
-    metadata: {fileID: 4900000, guid: e79088e7981557f5b55b7986b06577d8, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/125c8723f9df5a599e8a0b7663a093a2
-    - M48Textures/4eac179679ba524fb2f5fdcd5be79e18
-  - key: crystal/Crystal_Pulse_Middle
-    metadata: {fileID: 4900000, guid: e67f11a1ab1f5512b371a28f7a5e5b9e, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/c52ea836d1ab5939a194ed134419d110
-    - M48Textures/803669dd94415bc6a92b419947ee0e04
-  - key: crystal/Crystal_Pulse_Top
-    metadata: {fileID: 4900000, guid: 42489f1e7a9a5e69885cfcef3a0bcd8c, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/c4b2add810385111bd750761c1045ce2
-    - M48Textures/dac7e65f850250529b35f1d29628d38e
-  - key: crystal/Crystal_Tumble_Base_0
-    metadata: {fileID: 4900000, guid: 5b50836807785873bc9e88a61356a15c, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/d164d364e23a592aa2932b5ff2080f39
-  - key: crystal/Crystal_Tumble_Base_1
-    metadata: {fileID: 4900000, guid: 6ab2a3a88696540bbd46ed5557a10d72, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/af1cdf2b3d8e5bc4bca81492e8235a7a
-  - key: crystal/Crystal_Tumble_Base_2
-    metadata: {fileID: 4900000, guid: d7dc1033a8d25242a229cb94cb9d80f4, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/1243e308fcab55d4a426ae668436e315
-  - key: crystal/Crystal_Tumble_Base_3
-    metadata: {fileID: 4900000, guid: b6fb27a4f7a5576db00cd86c14b0790f, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/b51eb19b26225bb691e077119a907e31
-  - key: crystal/Crystal_Tumble_Base_4
-    metadata: {fileID: 4900000, guid: eb0b9e887a455d708db21d83b3546b1f, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/c7f52e5e25f9541cadab1ebb012ddaba
-  - key: crystal/Crystal_Tumble_Base_5
-    metadata: {fileID: 4900000, guid: 360b859575b253fcace8eeddd9e867df, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/4de4eb2ab3415c16bf66bfd0ef89861b
-  - key: crystal/Crystal_Tumble_Base_6
-    metadata: {fileID: 4900000, guid: 2703717300a451edbebaabda4ce5607c, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/a2a09bf7fcce5d529dbb264caa226942
-  - key: crystal/Crystal_Tumble_Base_7
-    metadata: {fileID: 4900000, guid: e4a420b1dad75c8796aa3df7112667a3, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/3a8f2065d4f959b289680e5b06754c20
-  - key: crystal/Crystal_Tumble_Middle_0
-    metadata: {fileID: 4900000, guid: f3232b4598c659ac971fa9a695b969f5, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/c43af70d1acf5bb9800d958059a7cc86
-  - key: crystal/Crystal_Tumble_Middle_1
-    metadata: {fileID: 4900000, guid: 57d6325d6755533abf4d2273c7133238, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/b84bf64991565cacbda0ed5d773551f3
-  - key: crystal/Crystal_Tumble_Middle_2
-    metadata: {fileID: 4900000, guid: 7cd556ac0bc957679136b6ee3417cdc9, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/a178697a0ef85eb8a16ad3931d0a0a8a
-  - key: crystal/Crystal_Tumble_Middle_3
-    metadata: {fileID: 4900000, guid: 7000771fc6d957f192d937fdd17a1592, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/756a9e6cb9f151929ddb3447217f6356
-  - key: crystal/Crystal_Tumble_Middle_4
-    metadata: {fileID: 4900000, guid: 09c1fc6dcb6a5fc0a288cf4fe36287cc, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/bbeff7ed0f835df7a88f75cfd2b81ef3
-  - key: crystal/Crystal_Tumble_Middle_5
-    metadata: {fileID: 4900000, guid: 352eb2b9ee0c5d61aaac78e921e63df7, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/6adfbd0ce36c5539968035041cc1d624
-  - key: crystal/Crystal_Tumble_Middle_6
-    metadata: {fileID: 4900000, guid: 7f9c7a53ab3a590f9e7aae9d0eeae7f1, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/2418807b267550a6b4b646da61b8049d
-  - key: crystal/Crystal_Tumble_Middle_7
-    metadata: {fileID: 4900000, guid: e090ffced71851fd8ce6d42bc2d13b8b, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/3d4eb9b910ea53328a2ead422c215c46
-  - key: crystal/Crystal_Tumble_Top_0
-    metadata: {fileID: 4900000, guid: dd2926c27f20590e8fc780b84e0c0f0c, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/7ce89a7d6021514595240417cbbb1087
-  - key: crystal/Crystal_Tumble_Top_1
-    metadata: {fileID: 4900000, guid: 4516b0ce707e52b09aa88dbe291ecf20, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/43aa657a2a7e59349a89dc6a54fd7ab2
-  - key: crystal/Crystal_Tumble_Top_2
-    metadata: {fileID: 4900000, guid: 55d83629fc9d5eb481dba99916c6116b, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/a88032ed5a76549c944ef7ab11b4eb5f
-  - key: crystal/Crystal_Tumble_Top_3
-    metadata: {fileID: 4900000, guid: 0f6c24e094935057aecaa2381600b364, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/f46f48bc5b6f5603858255062df7f21e
-  - key: crystal/Crystal_Tumble_Top_4
-    metadata: {fileID: 4900000, guid: 9c915450207559bdb808ffb1ef87f3f5, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/4f5b3f0e6a1a5fedabde3be1175bb691
-  - key: crystal/Crystal_Tumble_Top_5
-    metadata: {fileID: 4900000, guid: 86a3363a245351fa9805ed636da39c8b, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/aac4273dc4be525caf324ad055025607
-  - key: crystal/Crystal_Tumble_Top_6
-    metadata: {fileID: 4900000, guid: 5524f0cc519f5004adb7e52d70c9629d, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/3a6cfd14ec5a5b76b9a97388ffc527c5
-  - key: crystal/Crystal_Tumble_Top_7
-    metadata: {fileID: 4900000, guid: a96fbe5f968a5827b739659680283a04, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/18b63196dfac561daa69dbee848752dd
-  - key: pod/Pod_Hit_1
-    metadata: {fileID: 4900000, guid: 25e6d65af4715b4fb6b0dc2951d2503c, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/d55df856a2fb511eb80967b5e9662553
-    - M48Textures/7e03675cc71b5e1d8eaf2667688476fc
-  - key: pod/Pod_Hit_2
-    metadata: {fileID: 4900000, guid: b9141ce6b74255f3ba688a923b19b2f3, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/5f20b887503e5c27ad4dbc504b6f31d0
-    - M48Textures/dae688f9e6a653ecb18bab4ad3d6ac51
-  - key: pod/Pod_Hit_3
-    metadata: {fileID: 4900000, guid: b2f3af51ba895fd3bbfdc56aab8e8ffa, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/634c79e9a0be56b988a0fc2534603b7b
-    - M48Textures/b44e56fd0d2e56488e74036e645a898b
-  - key: pod/Pod_Hit_Accent
-    metadata: {fileID: 4900000, guid: 0dc42ad1801855acac45ee06de27f88e, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/ffe4606fdad85ba2a84cdd53dc5944fc
-    - M48Textures/8bc3b466b88d5368815d272f0db0bf79
-  - key: pod/Pod_Release_Burst
-    metadata: {fileID: 4900000, guid: 901a61c4eb39513191cc81d4e1586980, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/0061bc856fff511181a3ed92a2f6259a
-    - M48Textures/71150c1ccf3d55de982efdba1529cf2f
-  - key: pod/Pod_Tumble_0
-    metadata: {fileID: 4900000, guid: 03d52b8731f25b2482311a286945db80, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/caf3c2505c2c5e00a3685f07c14d5db0
-  - key: pod/Pod_Tumble_1
-    metadata: {fileID: 4900000, guid: 4151bcbfaa51574aa6e6de9c1db948f1, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/fba8169e68cf50a8840731f2c16c6336
-  - key: pod/Pod_Tumble_2
-    metadata: {fileID: 4900000, guid: ddc4fa05e856586f80dc28ecca1aa9ba, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/c55194d0f69b5d0b81a79c984e2fc7a4
-  - key: pod/Pod_Tumble_3
-    metadata: {fileID: 4900000, guid: f80013b5582c57b1861a65db7a7ab954, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/64daa0b8bd645e0e82e4eacb029df452
-  - key: pod/Pod_Tumble_4
-    metadata: {fileID: 4900000, guid: 73f14c38b9845e06a1fec6e006967e2c, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/d7b6e6ab41145371b07bb04d53bb821d
-  - key: pod/Pod_Tumble_5
-    metadata: {fileID: 4900000, guid: 84c7e8e6a02f544983c8cc10d42095d7, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/a086a9ffffc95ccb907593408ba5da25
-  - key: pod/Pod_Tumble_6
-    metadata: {fileID: 4900000, guid: a23e6ee8e2415abf9b47adbe4aa2cf75, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/926ed32b96e153e7b54c761355a0fa56
-  - key: pod/Pod_Tumble_7
-    metadata: {fileID: 4900000, guid: a10ac034e6ff5da7aef9f3a028fc504a, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/d909a5179e665a598d33d8a3bd4206ac
-  - key: pod/Spirit_Idle
-    metadata: {fileID: 4900000, guid: 619235821e3d5d6c9c84bd933980dce9, type: 3}
-    pages:
-    - fileID: 0
-    pageResources:
-    - M48Textures/b5c59328faf851fd884526a943e80bf3
-  - key: cabinet/Cabinet_Clear
-    metadata: {fileID: 4900000, guid: c9587533c0545f178fb4487f26c10842, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/eb2bf1ca519b5fe4bd285cc8b579509b
-    - M48Textures/5dfdacf42d115728b3ddc06ce633821e
-  - key: cabinet/Cabinet_Open
-    metadata: {fileID: 4900000, guid: d0e4beee2f3e5736a9c589badde2b07e, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/5c853908947754588e561d8d6cb38ced
-    - M48Textures/afab7376a3745c7694f6dc1ea6e2d962
-  - key: cabinet/Star_Accent
-    metadata: {fileID: 4900000, guid: 7fe73bf5d6ed54b4acaa8dfdd370db4d, type: 3}
-    pages:
-    - fileID: 0
-    - fileID: 0
-    pageResources:
-    - M48Textures/cf5072f1e7f15b518974e797fe3a6ec6
-    - M48Textures/977f8248ce5652739db8d760b6b24e45
-  debrisProfiles:
-  - family: crate
-    metadata: {fileID: 4900000, guid: 8395781eaeac599fb09c020dd6d3ce96, type: 3}
-  - family: moss
-    metadata: {fileID: 4900000, guid: 35306fe9b17d5493bb7c99af14d835ee, type: 3}
-  - family: stone
-    metadata: {fileID: 4900000, guid: f6349d6a2283524bb9e4f6466fa2d4d7, type: 3}
-  - family: case
-    metadata: {fileID: 4900000, guid: 58fe8fb8e5bb5bffb937c4fdaa97a846, type: 3}
-  - family: gate
-    metadata: {fileID: 4900000, guid: ae0247c06ad058339bf5422ccd066da5, type: 3}
-  - family: crystal
-    metadata: {fileID: 4900000, guid: b0491582184b5521be07d85f1dbf843c, type: 3}
-  - family: pod
-    metadata: {fileID: 4900000, guid: eff3fc7f88a55ca4b03267b979508be7, type: 3}
-  effectsMaterial: {fileID: 2100000, guid: aef43b58c56b5a6d9c93eb85b9a32aa5, type: 2}
-  tileGlowMaterial: {fileID: 2100000, guid: 72231ff8ac895bc09a6a5889f1126a75, type: 2}
+  powerResources:
+  - M48Textures/5ae03df1c1c85ac0be387251ff6e989e
+  - M48Textures/b25cc182b1555b46979522c2f2665181
+  - M48Textures/f4ce374da888522e9288484b5dae5dba
+  - M48Textures/f44c77824d335b809727a40c1f959328
+  - M48Textures/3480806884cb56aa933ca17ce9b45445
+  - M48Textures/8e359695c95c5823b95f5574b20ba250
+  - M48Textures/d12ae954dcc25f4c8479f650080d7efe
+  - M48Textures/1c0f450d1d465f67b22504788783743a
+  - M48Textures/3d7de34c98b758748c38e9dbce266d90
+  - M48Textures/9089da0404f4518e8e5821eb7bdbc776
+  - M48Textures/52f8e7ab97045ba2aeb0f90bf4f7d0d3
+  - M48Textures/01bd18731e7b500c814b5c72aa7d0f6d
+  - M48Textures/627e039f46e15ab4a39563822cde7127
+  - M48Textures/4e23c1f127e25f0bad120fbad6387fef
+  - M48Textures/18db47fa86ec58518eae84ecdc89decf
+  - M48Textures/0f4a2ed47a875d67b0b0fdce8d0f10a1
+  - M48Textures/3317dec880d65d3a9a7b84b866544ae5
+  - M48Textures/3b69c0d418885110af0b9683d87ff741
+  - M48Textures/6252e2937dc95c46abb9ffb5e057fb59
+  - M48Textures/5eef2a176c035fd0baeca7a5401859b7
+  - M48Textures/359fa3274af35f08bbb1acd9ad14e7ac
+  - M48Textures/86f2f8091557552daa87214a7a281616
+  - M48Textures/649cd21905cf5872999238c3cdce6679
+  - M48Textures/0c0b11e52a145a4faf37426834e3dd29
+  - M48Textures/6a505991e79b5b9b913a803841da65ed
+  - M48Textures/73f3cbb38c615922ad39dd7ffe952178
+  - M48Textures/5b0fdb43a56f5ef7ad7d0429147349b1
+  - M48Textures/6ad5688fa5ef5ee9aa9c4d0d941875d5
+  - M48Textures/fd609f3080c0539db8f5bdc2a7289fa7
+  - M48Textures/12e0128d50b15437ae6eafe7c82414c1
+  - M48Textures/4c4853d0c27e548ba431f60bfb2c40bf
+  - M48Textures/acaa1eb4ce455cc886a6b8592849e788
+  - M48Textures/6a2162fb7f3c50289eab7a04af98dff5
+  - M48Textures/853d0903869c5d2daca552f7f30ebaa6
+  - M48Textures/56adffd341dd545f98c6b0399728644a
+  - M48Textures/ec6080ea77325a61ab9f3bc6c03d97de
+  - M48Textures/68c4a3f15fe25fdbaf68f1e99ef243cb
+  - M48Textures/398a005d7bbe5d7890ab69e5c9607264
+  - M48Textures/d90b5b304d5f59ed8ef356d2f6dd083f
+  - M48Textures/fe7305e570865089a07fbb8295297bdd
+  - M48Textures/3dac8f35a8b5585a92c98bee1b615c69
+  - M48Textures/5799aadedba25831a0ef7cdb226989be
   surfaceResources:
   - M48Textures/2acfa2621a5c587ab1372d9065e07d39
   - M48Textures/4b6c8fd0624b57258241aac1b9a726fc
@@ -1649,46 +966,891 @@ MonoBehaviour:
   - M48Textures/Live293_C01_L048_AlphaMask
   - M48Textures/Live293_C01_L049_AlphaMask
   - M48Textures/Live293_C01_L050_AlphaMask
-  powerResources:
-  - M48Textures/5ae03df1c1c85ac0be387251ff6e989e
-  - M48Textures/b25cc182b1555b46979522c2f2665181
-  - M48Textures/f4ce374da888522e9288484b5dae5dba
-  - M48Textures/f44c77824d335b809727a40c1f959328
-  - M48Textures/3480806884cb56aa933ca17ce9b45445
-  - M48Textures/8e359695c95c5823b95f5574b20ba250
-  - M48Textures/d12ae954dcc25f4c8479f650080d7efe
-  - M48Textures/1c0f450d1d465f67b22504788783743a
-  - M48Textures/3d7de34c98b758748c38e9dbce266d90
-  - M48Textures/9089da0404f4518e8e5821eb7bdbc776
-  - M48Textures/52f8e7ab97045ba2aeb0f90bf4f7d0d3
-  - M48Textures/01bd18731e7b500c814b5c72aa7d0f6d
-  - M48Textures/627e039f46e15ab4a39563822cde7127
-  - M48Textures/4e23c1f127e25f0bad120fbad6387fef
-  - M48Textures/18db47fa86ec58518eae84ecdc89decf
-  - M48Textures/0f4a2ed47a875d67b0b0fdce8d0f10a1
-  - M48Textures/3317dec880d65d3a9a7b84b866544ae5
-  - M48Textures/3b69c0d418885110af0b9683d87ff741
-  - M48Textures/6252e2937dc95c46abb9ffb5e057fb59
-  - M48Textures/5eef2a176c035fd0baeca7a5401859b7
-  - M48Textures/359fa3274af35f08bbb1acd9ad14e7ac
-  - M48Textures/86f2f8091557552daa87214a7a281616
-  - M48Textures/649cd21905cf5872999238c3cdce6679
-  - M48Textures/0c0b11e52a145a4faf37426834e3dd29
-  - M48Textures/6a505991e79b5b9b913a803841da65ed
-  - M48Textures/73f3cbb38c615922ad39dd7ffe952178
-  - M48Textures/5b0fdb43a56f5ef7ad7d0429147349b1
-  - M48Textures/6ad5688fa5ef5ee9aa9c4d0d941875d5
-  - M48Textures/fd609f3080c0539db8f5bdc2a7289fa7
-  - M48Textures/12e0128d50b15437ae6eafe7c82414c1
-  - M48Textures/4c4853d0c27e548ba431f60bfb2c40bf
-  - M48Textures/acaa1eb4ce455cc886a6b8592849e788
-  - M48Textures/6a2162fb7f3c50289eab7a04af98dff5
-  - M48Textures/853d0903869c5d2daca552f7f30ebaa6
-  - M48Textures/56adffd341dd545f98c6b0399728644a
-  - M48Textures/ec6080ea77325a61ab9f3bc6c03d97de
-  - M48Textures/68c4a3f15fe25fdbaf68f1e99ef243cb
-  - M48Textures/398a005d7bbe5d7890ab69e5c9607264
-  - M48Textures/d90b5b304d5f59ed8ef356d2f6dd083f
-  - M48Textures/fe7305e570865089a07fbb8295297bdd
-  - M48Textures/3dac8f35a8b5585a92c98bee1b615c69
-  - M48Textures/5799aadedba25831a0ef7cdb226989be
+  obstacleClips:
+  - key: crate/Wood_Tumble_0
+    metadata: {fileID: 4900000, guid: ecd6d4f9722a59a3b4ba1572241c3ca3, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/4087c6e222505c2aacf432560f0ee17b
+  - key: crate/Wood_Tumble_1
+    metadata: {fileID: 4900000, guid: d28f73756c315821838479d6d9db9b6d, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/e9dbfa7e681b5e2dbf975d2ba63b0936
+  - key: crate/Wood_Tumble_2
+    metadata: {fileID: 4900000, guid: fb45dfe0045b50b2bbdfc0697fbcf70b, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/35556b39753b5052a67e1dbab880074a
+  - key: crate/Wood_Tumble_3
+    metadata: {fileID: 4900000, guid: df658fca33b0510099c37cc038ede820, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/b99e4efcc0e656d8b8a132281a80f946
+  - key: crate/Wood_Tumble_4
+    metadata: {fileID: 4900000, guid: 4b1650a486e85044a2d9f74ea38c9024, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/7a034e3c54ad536da045d908fbb36fe6
+  - key: crate/Wood_Tumble_5
+    metadata: {fileID: 4900000, guid: ce8596429f1355b987881e0f5242cb04, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/2ab3077d16eb5f4497fbcd44e767ec1b
+  - key: crate/Wood_Tumble_6
+    metadata: {fileID: 4900000, guid: 12bb15722b435c91b5ac3b5aed55189c, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/65d7d5b41abd5c59abd785e50abbf2cf
+  - key: crate/Wood_Tumble_7
+    metadata: {fileID: 4900000, guid: 4e2c776da20f5857aac9d2cd3777a602, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/2294735bcd1a59e7a78bcf9f5903fc96
+  - key: crate/Star_Accent
+    metadata: {fileID: 4900000, guid: 1d25d6850611547bb98de6ad913732b9, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/ce21e6782008565d880aca407c90abf7
+    - M48Textures/5e4dc94b94a15df88d1e028b1aa04fd8
+  - key: gate/Sluice_Tumble_00
+    metadata: {fileID: 4900000, guid: 00f440bd0c665fd7ba3262685734c669, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/74e20a1226785961811e54fd57b56b16
+  - key: gate/Sluice_Tumble_01
+    metadata: {fileID: 4900000, guid: 230e272b33b95c39b5d3fcfa37bb2883, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/e7954f9bd73d5626a14e3bf12ccdef7a
+  - key: gate/Sluice_Tumble_02
+    metadata: {fileID: 4900000, guid: feb1e27a8b645eef9142e4e26f03c34a, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/1370f90f38b65554b2094d8d3e1a3cd5
+  - key: gate/Sluice_Tumble_03
+    metadata: {fileID: 4900000, guid: e6a2bf8af45a5ea1abb234f411a71734, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/1c60d1c3fa315142819e999ffc02f246
+  - key: gate/Sluice_Tumble_04
+    metadata: {fileID: 4900000, guid: f591fffb9103507bbb5f39375df827fd, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/417e5eba464357b1acabb38fb71390a8
+  - key: gate/Sluice_Tumble_05
+    metadata: {fileID: 4900000, guid: 6cb467e0e8275834829ab155d24c1cb7, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/5f4ca8af66d9571d93487a3510d0eac2
+  - key: gate/Sluice_Tumble_06
+    metadata: {fileID: 4900000, guid: 10240ad628ca54a79a20971eac0549a9, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/e4f6bb1a36aa5abc96f88bcd075a909a
+  - key: gate/Sluice_Tumble_07
+    metadata: {fileID: 4900000, guid: a439f2eeadcb544d80cfb54cd93465e6, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/cd5fecb1ec4e53049827a8db681fbe40
+  - key: gate/Sluice_Tumble_08
+    metadata: {fileID: 4900000, guid: 180905285d9e5086992d65a1cfbd0358, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/8d801fc0930e51eea8487ef4ce55333f
+  - key: gate/Sluice_Tumble_09
+    metadata: {fileID: 4900000, guid: 7270c8e100815e5d97fe67602468f43f, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/e7c57c4574e95dadb2960d70ad38c806
+  - key: gate/Sluice_Tumble_10
+    metadata: {fileID: 4900000, guid: d3020cbe623a5a4fb374d5cac41fd4f2, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/2a4fb29a24435740926e92e91c174ba5
+  - key: gate/Sluice_Tumble_11
+    metadata: {fileID: 4900000, guid: f3291735a14d54c2abb5fde91d9b4728, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/3357fe5f71165000a3704822a206a60a
+  - key: gate/Sluice_Hit_1
+    metadata: {fileID: 4900000, guid: 19b66515983352d2af9a1725b030e176, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/c422e659059f5cb6919a1477b06a3b82
+    - M48Textures/38f5e967783057ac919299b059cdb96b
+  - key: gate/Sluice_Hit_2
+    metadata: {fileID: 4900000, guid: 48b867929a1c5685bc1ac7d2b2e0dbde, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/2d0e81a5817d5ab6abbdcac9923245f5
+    - M48Textures/0c50cf6ce2a55bf7af2bba95c928e562
+  - key: gate/Sluice_Reject_1
+    metadata: {fileID: 4900000, guid: 255d59d8646f5d5bb6b98f7940d507af, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/3cb1aaae70b753e1976cdf4c0497453a
+  - key: gate/Sluice_Reject_2
+    metadata: {fileID: 4900000, guid: 52ab2e2b799f593dbde9826abfc0b171, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/f0167c5b4f1357d9bb70edf8fcc48ec3
+  - key: gate/Sluice_Hit_Accent
+    metadata: {fileID: 4900000, guid: 15a1e27b1952540f85beb035b15b043c, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/e1f93abfbc8a5d95a736ac6b744ba9b6
+    - M48Textures/45606b5c5fbf5c9384b0c8b72e6756e7
+  - key: gate/Sluice_Water_Release
+    metadata: {fileID: 4900000, guid: 2d6df2d79255552194d534b0d312484b, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/0a2187843c335ce2bf09c6242460842d
+    - M48Textures/fffa6e2911d6586d9730a6e89cd052d8
+  - key: pail/Pail_Idle
+    metadata: {fileID: 4900000, guid: 61af3498c2415482abd2b8f6b4e8dd65, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/12c4f1f6333d5a8c897141def5163a87
+    - M48Textures/63634055b7b657c19458d93c191c24ed
+    - M48Textures/bb5138daf823565f87379b6136264dfd
+  - key: pail/Pail_Fall
+    metadata: {fileID: 4900000, guid: 417be820676b5dcc9c0a412543392736, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/fa7e6610f84c5604adc519680395b63a
+    - M48Textures/0a95e674c68f5b5f981cd24cbbba1d98
+  - key: pail/Pail_Land
+    metadata: {fileID: 4900000, guid: a867bf045430591493bb3ddcde1b2b8d, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/e2f4d1bee21d5842ac38c356076d8a4c
+    - M48Textures/20e17fee03d2515b9bcac914632f33e1
+  - key: pail/Pail_Impact
+    metadata: {fileID: 4900000, guid: d694f9357c745cf7ac61692b00ff90e0, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/513d4fdf2e5a5d2495bbc25cc44eb2bf
+  - key: pail/Pail_Collect
+    metadata: {fileID: 4900000, guid: 2e5c872cc7695dabb8a5a65a9cbfbdc4, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/8a0717c5aade588181446f0282ae757a
+    - M48Textures/54e1b0e66844561c94c08988928aaa0c
+  - key: pail/Pail_Landing_Splash
+    metadata: {fileID: 4900000, guid: d27b22be7efa59119b2a9d74c54aafc5, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/dfd56e797dc252afa98bc2ffddf39227
+    - M48Textures/2fa7638544d15297a11f10a58c3d1740
+  - key: pail/Pail_Collection_FX
+    metadata: {fileID: 4900000, guid: c70d40c5bb49524e81f32b531e32cd6d, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/61e947e9f031599f916a572c4f685e6b
+    - M48Textures/5a87ed9fa2d65c7985c6505a19b16cae
+  - key: moss/Overgrowth_Tumble_00
+    metadata: {fileID: 4900000, guid: ec00b6365d0b51dd84d8d667504f3e3b, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/5db8a378932d5100a6296fabaad18126
+  - key: moss/Overgrowth_Tumble_01
+    metadata: {fileID: 4900000, guid: 976df594c8535da29a4c04eff013adfe, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/61df5c4084de5823bf7c48205c746c54
+  - key: moss/Overgrowth_Tumble_02
+    metadata: {fileID: 4900000, guid: a005b97473855ea1959a4c62c09e225c, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/1623beeb50225694ab48a63052b36810
+  - key: moss/Overgrowth_Tumble_03
+    metadata: {fileID: 4900000, guid: 81598cb9c97c5662b241de1ee209eb88, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/634925b858815bd8aef5c4b9505f3923
+  - key: moss/Overgrowth_Tumble_04
+    metadata: {fileID: 4900000, guid: 15aa698c85f25cfc94721745eedc48d1, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/19ddc86d21e15da1afb0bd20e5d52bd4
+  - key: moss/Overgrowth_Tumble_05
+    metadata: {fileID: 4900000, guid: 7df317d80e0252e4ba4449cea4f51e8c, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/ca72133726bd5d0a876de2cd698d236f
+  - key: moss/Overgrowth_Tumble_06
+    metadata: {fileID: 4900000, guid: b8423e6480d55f9c9ca0c95280d2d399, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/1f31fe0e24b651a48330bc143167e6f8
+  - key: moss/Overgrowth_Tumble_07
+    metadata: {fileID: 4900000, guid: 996d40d71e45533f818f248d551e0962, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/6402aee08e9d51d2805374f7d8113b45
+  - key: moss/Overgrowth_Tumble_08
+    metadata: {fileID: 4900000, guid: 6d212fcbefae51f8b7d3fec21ed3ea3e, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/0bd9d0ad50585472b3dce6aad71870e4
+  - key: moss/Overgrowth_Tumble_09
+    metadata: {fileID: 4900000, guid: e3ead14d981e556db27b2896031ed9d2, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/613fb8aa27645485bf00bc2a42afd641
+  - key: moss/Overgrowth_Tumble_10
+    metadata: {fileID: 4900000, guid: 120e44548e995d2ebea929be1f5d217f, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/f7d236ad4c515951ad365b10c0636cf6
+  - key: moss/Overgrowth_Hit_1
+    metadata: {fileID: 4900000, guid: e2a69a88f32c5b8abdcae685a9340d18, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/cac11a9ea6e4566ea6c9fa9e9873669f
+    - M48Textures/e72af3d816cf59a6abec32d62e7fe8fc
+  - key: moss/Overgrowth_Hit_2
+    metadata: {fileID: 4900000, guid: 8467a164059d5dd2bdf4377f4a661dc0, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/259e9c9d2f8856b6baeb923ef2cc9a2c
+    - M48Textures/19117ac8df1350ce97edbef2e5f7e2d2
+  - key: moss/Overgrowth_Hit_Accent
+    metadata: {fileID: 4900000, guid: 0b177bc1322553689d57927cb8aeb460, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/9ff21a85ee1752c7820ba0e5755f2d58
+    - M48Textures/2a8ba7226afc5a4dbe0c437da9cb47ed
+  - key: moss/Overgrowth_Clear_Accent
+    metadata: {fileID: 4900000, guid: 617a5ea1a9375bd5a88abef83aebd35c, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/b309f98024595ee6a2216e1cfb472657
+    - M48Textures/1c8950525bfd5822a80eed8c629dc557
+  - key: moss/Overgrowth_Grow
+    metadata: {fileID: 4900000, guid: 509e473e84d25a0694a665299002ea72, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/dbc344eaff275e6fab70d372a1535513
+    - M48Textures/b7bcc8b2848c5d46b38b71eaeeb7a762
+  - key: stone/Stone_Tumble_00
+    metadata: {fileID: 4900000, guid: c3b263266d0959d4b6d7747e6e49c8bc, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/4cbb492fbf765957a8aea313d6d0947f
+  - key: stone/Stone_Tumble_01
+    metadata: {fileID: 4900000, guid: d99e2fe4aa7f53a680353692336c895e, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/dc1fbbf93ab35f0cbb55898605e82609
+  - key: stone/Stone_Tumble_02
+    metadata: {fileID: 4900000, guid: 5689fbac0c2454b1a0cc0a8aefa07947, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/0917d9e9510d5f70aa17ac231a5122a7
+  - key: stone/Stone_Tumble_03
+    metadata: {fileID: 4900000, guid: 99d909ad99ab5287b98f66b72b8a82f1, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/c7e553ee4f4352089cf3d8f948b60852
+  - key: stone/Stone_Tumble_04
+    metadata: {fileID: 4900000, guid: d511dd839162539f9e7f149e92131d43, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/3d85b04d8725589cafd582914c7b4f9e
+  - key: stone/Stone_Tumble_05
+    metadata: {fileID: 4900000, guid: aadf5fb317665a97982a70fbd69b1cee, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/a14721bf215d5f55839005847aed22b3
+  - key: stone/Stone_Tumble_06
+    metadata: {fileID: 4900000, guid: d47006680afb5f1c9b3ff988485ceee4, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/170b0b23b4ba5f8a9714d94036fb7af6
+  - key: stone/Stone_Tumble_07
+    metadata: {fileID: 4900000, guid: 91844cc1f22d5122b0910375568244e9, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/d1216673d9025382bd0ed53808ff086b
+  - key: stone/Stone_Tumble_08
+    metadata: {fileID: 4900000, guid: 9c75ce73eff1517a8d2a6ce687bf56e0, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/e2f3836e524b596399b04713cf3098a4
+  - key: stone/Stone_Tumble_09
+    metadata: {fileID: 4900000, guid: 3e6aed79655855fcb8bcd4145b820ff3, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/f0ec6f4e6a985450bba8ff6b93be433a
+  - key: stone/Stone_Tumble_10
+    metadata: {fileID: 4900000, guid: 6914931e8da65e6188653f011b79316d, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/6e8b1e42e9f658f7ab60b56d36d43cd6
+  - key: stone/Stone_Tumble_11
+    metadata: {fileID: 4900000, guid: 84978ecf11915b418332ab4b6887bee5, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/3b2255a908985ee7ad58057a0a17c124
+  - key: stone/Stone_Tumble_12
+    metadata: {fileID: 4900000, guid: 080ec939ab4a5bf6bf94396f09d37db0, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/451742e57a9358719e4c49a351407c11
+  - key: stone/Stone_Tumble_13
+    metadata: {fileID: 4900000, guid: 23cb4969eca85c0e963e112595ed114d, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/a4b30c0140cf5f33ab1ffb3c8a224833
+  - key: stone/Stone_Tumble_14
+    metadata: {fileID: 4900000, guid: f766167a1a0858c2a4a41a186b8acb1f, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/9b3dfd12941c5220a1075eeefb56964d
+  - key: stone/Stone_Hit_1
+    metadata: {fileID: 4900000, guid: 1125d87280b354bb93d5bb46d788a196, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/9d403c10b3545bf5b13728e5a2724852
+    - M48Textures/66125963f1d9555ca5986637a8685817
+  - key: stone/Stone_Hit_2
+    metadata: {fileID: 4900000, guid: d3c1ea63706d59c198f2f54cb1a18910, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/1ccfb3e5d9eb597fac30ac6c61113665
+    - M48Textures/5a7feb1128ae52dd815d64f83fd7666e
+  - key: stone/Stone_Hit_3
+    metadata: {fileID: 4900000, guid: e0f867c6499057ef8336abf693aca09c, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/fa7274b6ac895d2faaf4b22bb076995e
+    - M48Textures/2d5265bd720f5eac869f01e630bd5a62
+  - key: stone/Stone_Hit_Accent
+    metadata: {fileID: 4900000, guid: 8e5233fd199a53a39acfa50377c2e19c, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/796274be62135e628b030d7059974d8e
+    - M48Textures/87eda1fc26b7561e88f46808409b72a1
+  - key: stone/Stone_Clear_Accent
+    metadata: {fileID: 4900000, guid: c03b4e354b7c50dc8508f9a8b0f2c81d, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/41c67aca4a8050d8bafb305ec455565c
+    - M48Textures/8e8b7d714de05d0ab43dd2b0a2f15d8d
+  - key: case/Case_Tumble_00
+    metadata: {fileID: 4900000, guid: ae1ee2a0dfb9576285799a87770c8a1f, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/67c770a30f295c9dabb35ccaa5b50638
+  - key: case/Case_Tumble_01
+    metadata: {fileID: 4900000, guid: 9efcf1e7275656f4aeabd117506278b9, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/cb61e864ece552d6bd4669c550c5b3d1
+  - key: case/Case_Tumble_02
+    metadata: {fileID: 4900000, guid: 10d9a8acea045a65954fe9e45820da34, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/a3ee6031bb885b88abbbdfb12da2bcbc
+  - key: case/Case_Tumble_03
+    metadata: {fileID: 4900000, guid: fcead573c4b8572c8d2c5858f9c2b1a3, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/ca256b46ef495758921d2015cde165ef
+  - key: case/Case_Tumble_04
+    metadata: {fileID: 4900000, guid: 3e422db87562571c84cc569e8acb6887, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/ad9d2994a9d65e62b1fd2709c92773af
+  - key: case/Case_Tumble_05
+    metadata: {fileID: 4900000, guid: 6385fe5892cc57e8a0c6a56eb1d13b1e, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/5e827fe943ec5c80a4b8f007b74b0d19
+  - key: case/Case_Tumble_06
+    metadata: {fileID: 4900000, guid: 2fdce8a458e95ad0b746f940b6e37b73, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/266d651f127b52cbbe18d1c591151c12
+  - key: case/Case_Tumble_07
+    metadata: {fileID: 4900000, guid: f3d7a4639a285403aab8e57e1931b20e, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/fe45e0623d025421bf143c28f69c51ef
+  - key: case/Case_Tumble_08
+    metadata: {fileID: 4900000, guid: 54e6e6ffdbd95fa59d36d5d1127ff9f2, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/2e352875194f5f2db90931dc91051203
+  - key: case/Case_Tumble_09
+    metadata: {fileID: 4900000, guid: a2808f4816695e9181736a491c60086a, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/e6afec1e276c593a8ecc9747b1b34952
+  - key: case/Case_Tumble_10
+    metadata: {fileID: 4900000, guid: f6bdeab12a47502286d4b3657f4b33fb, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/64ef126ca401534ba504bde16e34cffc
+  - key: case/Case_Tumble_11
+    metadata: {fileID: 4900000, guid: 956bca1ee298598e94e58ae5b365b2f9, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/1811970404465420a2f503013d7c3ff4
+  - key: case/Case_Hit_1
+    metadata: {fileID: 4900000, guid: 52b8b25f69ba5ea7a273218448d384da, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/75397323d08250aaab21ac9011159919
+    - M48Textures/1ef642512a885d8fb3c022bf81a8a040
+  - key: case/Case_Hit_2
+    metadata: {fileID: 4900000, guid: 81a4382a6968507194af9acca2958eb4, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/314077da8d6e5ac89b707ede07197b40
+    - M48Textures/4a6a7da4e1c65ded9526a9731b45c267
+  - key: case/Case_Hit_Accent
+    metadata: {fileID: 4900000, guid: 7c2739ac33fe5d588059574be66a6296, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/468050b419cf51eaa8c962bd6afe6218
+    - M48Textures/cfd9c92236ce5c9199581023a0ddd170
+  - key: case/Case_Clear_Accent
+    metadata: {fileID: 4900000, guid: 3779d62841ed5e7c8700c23dac6de0a5, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/f076d18bc86d5652b2580d3bb62e93a4
+    - M48Textures/90fde35dc35c506d984b83272782084c
+  - key: crystal/Crystal_Final_Burst
+    metadata: {fileID: 4900000, guid: c4d28c57a6cf57909b2028d5a3b5ad5d, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/1d67eabf83e950edafa98af82c704002
+    - M48Textures/d5c651899aa959beb1acd98eebf301c6
+  - key: crystal/Crystal_Impact_Burst
+    metadata: {fileID: 4900000, guid: 70c5b517b0ca547089247a3f4a5adee0, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/64c37d9162c251159046dc4c55c8d67a
+    - M48Textures/2e111f330c0752a680fb0b168f2a1cf7
+  - key: crystal/Crystal_Pulse_Base
+    metadata: {fileID: 4900000, guid: e79088e7981557f5b55b7986b06577d8, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/125c8723f9df5a599e8a0b7663a093a2
+    - M48Textures/4eac179679ba524fb2f5fdcd5be79e18
+  - key: crystal/Crystal_Pulse_Middle
+    metadata: {fileID: 4900000, guid: e67f11a1ab1f5512b371a28f7a5e5b9e, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/c52ea836d1ab5939a194ed134419d110
+    - M48Textures/803669dd94415bc6a92b419947ee0e04
+  - key: crystal/Crystal_Pulse_Top
+    metadata: {fileID: 4900000, guid: 42489f1e7a9a5e69885cfcef3a0bcd8c, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/c4b2add810385111bd750761c1045ce2
+    - M48Textures/dac7e65f850250529b35f1d29628d38e
+  - key: crystal/Crystal_Tumble_Base_0
+    metadata: {fileID: 4900000, guid: 5b50836807785873bc9e88a61356a15c, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/d164d364e23a592aa2932b5ff2080f39
+  - key: crystal/Crystal_Tumble_Base_1
+    metadata: {fileID: 4900000, guid: 6ab2a3a88696540bbd46ed5557a10d72, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/af1cdf2b3d8e5bc4bca81492e8235a7a
+  - key: crystal/Crystal_Tumble_Base_2
+    metadata: {fileID: 4900000, guid: d7dc1033a8d25242a229cb94cb9d80f4, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/1243e308fcab55d4a426ae668436e315
+  - key: crystal/Crystal_Tumble_Base_3
+    metadata: {fileID: 4900000, guid: b6fb27a4f7a5576db00cd86c14b0790f, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/b51eb19b26225bb691e077119a907e31
+  - key: crystal/Crystal_Tumble_Base_4
+    metadata: {fileID: 4900000, guid: eb0b9e887a455d708db21d83b3546b1f, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/c7f52e5e25f9541cadab1ebb012ddaba
+  - key: crystal/Crystal_Tumble_Base_5
+    metadata: {fileID: 4900000, guid: 360b859575b253fcace8eeddd9e867df, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/4de4eb2ab3415c16bf66bfd0ef89861b
+  - key: crystal/Crystal_Tumble_Base_6
+    metadata: {fileID: 4900000, guid: 2703717300a451edbebaabda4ce5607c, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/a2a09bf7fcce5d529dbb264caa226942
+  - key: crystal/Crystal_Tumble_Base_7
+    metadata: {fileID: 4900000, guid: e4a420b1dad75c8796aa3df7112667a3, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/3a8f2065d4f959b289680e5b06754c20
+  - key: crystal/Crystal_Tumble_Middle_0
+    metadata: {fileID: 4900000, guid: f3232b4598c659ac971fa9a695b969f5, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/c43af70d1acf5bb9800d958059a7cc86
+  - key: crystal/Crystal_Tumble_Middle_1
+    metadata: {fileID: 4900000, guid: 57d6325d6755533abf4d2273c7133238, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/b84bf64991565cacbda0ed5d773551f3
+  - key: crystal/Crystal_Tumble_Middle_2
+    metadata: {fileID: 4900000, guid: 7cd556ac0bc957679136b6ee3417cdc9, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/a178697a0ef85eb8a16ad3931d0a0a8a
+  - key: crystal/Crystal_Tumble_Middle_3
+    metadata: {fileID: 4900000, guid: 7000771fc6d957f192d937fdd17a1592, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/756a9e6cb9f151929ddb3447217f6356
+  - key: crystal/Crystal_Tumble_Middle_4
+    metadata: {fileID: 4900000, guid: 09c1fc6dcb6a5fc0a288cf4fe36287cc, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/bbeff7ed0f835df7a88f75cfd2b81ef3
+  - key: crystal/Crystal_Tumble_Middle_5
+    metadata: {fileID: 4900000, guid: 352eb2b9ee0c5d61aaac78e921e63df7, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/6adfbd0ce36c5539968035041cc1d624
+  - key: crystal/Crystal_Tumble_Middle_6
+    metadata: {fileID: 4900000, guid: 7f9c7a53ab3a590f9e7aae9d0eeae7f1, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/2418807b267550a6b4b646da61b8049d
+  - key: crystal/Crystal_Tumble_Middle_7
+    metadata: {fileID: 4900000, guid: e090ffced71851fd8ce6d42bc2d13b8b, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/3d4eb9b910ea53328a2ead422c215c46
+  - key: crystal/Crystal_Tumble_Top_0
+    metadata: {fileID: 4900000, guid: dd2926c27f20590e8fc780b84e0c0f0c, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/7ce89a7d6021514595240417cbbb1087
+  - key: crystal/Crystal_Tumble_Top_1
+    metadata: {fileID: 4900000, guid: 4516b0ce707e52b09aa88dbe291ecf20, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/43aa657a2a7e59349a89dc6a54fd7ab2
+  - key: crystal/Crystal_Tumble_Top_2
+    metadata: {fileID: 4900000, guid: 55d83629fc9d5eb481dba99916c6116b, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/a88032ed5a76549c944ef7ab11b4eb5f
+  - key: crystal/Crystal_Tumble_Top_3
+    metadata: {fileID: 4900000, guid: 0f6c24e094935057aecaa2381600b364, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/f46f48bc5b6f5603858255062df7f21e
+  - key: crystal/Crystal_Tumble_Top_4
+    metadata: {fileID: 4900000, guid: 9c915450207559bdb808ffb1ef87f3f5, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/4f5b3f0e6a1a5fedabde3be1175bb691
+  - key: crystal/Crystal_Tumble_Top_5
+    metadata: {fileID: 4900000, guid: 86a3363a245351fa9805ed636da39c8b, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/aac4273dc4be525caf324ad055025607
+  - key: crystal/Crystal_Tumble_Top_6
+    metadata: {fileID: 4900000, guid: 5524f0cc519f5004adb7e52d70c9629d, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/3a6cfd14ec5a5b76b9a97388ffc527c5
+  - key: crystal/Crystal_Tumble_Top_7
+    metadata: {fileID: 4900000, guid: a96fbe5f968a5827b739659680283a04, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/18b63196dfac561daa69dbee848752dd
+  - key: pod/Pod_Hit_1
+    metadata: {fileID: 4900000, guid: 25e6d65af4715b4fb6b0dc2951d2503c, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/d55df856a2fb511eb80967b5e9662553
+    - M48Textures/7e03675cc71b5e1d8eaf2667688476fc
+  - key: pod/Pod_Hit_2
+    metadata: {fileID: 4900000, guid: b9141ce6b74255f3ba688a923b19b2f3, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/5f20b887503e5c27ad4dbc504b6f31d0
+    - M48Textures/dae688f9e6a653ecb18bab4ad3d6ac51
+  - key: pod/Pod_Hit_3
+    metadata: {fileID: 4900000, guid: b2f3af51ba895fd3bbfdc56aab8e8ffa, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/634c79e9a0be56b988a0fc2534603b7b
+    - M48Textures/b44e56fd0d2e56488e74036e645a898b
+  - key: pod/Pod_Hit_Accent
+    metadata: {fileID: 4900000, guid: 0dc42ad1801855acac45ee06de27f88e, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/ffe4606fdad85ba2a84cdd53dc5944fc
+    - M48Textures/8bc3b466b88d5368815d272f0db0bf79
+  - key: pod/Pod_Release_Burst
+    metadata: {fileID: 4900000, guid: 901a61c4eb39513191cc81d4e1586980, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/0061bc856fff511181a3ed92a2f6259a
+    - M48Textures/71150c1ccf3d55de982efdba1529cf2f
+  - key: pod/Pod_Tumble_0
+    metadata: {fileID: 4900000, guid: 03d52b8731f25b2482311a286945db80, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/caf3c2505c2c5e00a3685f07c14d5db0
+  - key: pod/Pod_Tumble_1
+    metadata: {fileID: 4900000, guid: 4151bcbfaa51574aa6e6de9c1db948f1, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/fba8169e68cf50a8840731f2c16c6336
+  - key: pod/Pod_Tumble_2
+    metadata: {fileID: 4900000, guid: ddc4fa05e856586f80dc28ecca1aa9ba, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/c55194d0f69b5d0b81a79c984e2fc7a4
+  - key: pod/Pod_Tumble_3
+    metadata: {fileID: 4900000, guid: f80013b5582c57b1861a65db7a7ab954, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/64daa0b8bd645e0e82e4eacb029df452
+  - key: pod/Pod_Tumble_4
+    metadata: {fileID: 4900000, guid: 73f14c38b9845e06a1fec6e006967e2c, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/d7b6e6ab41145371b07bb04d53bb821d
+  - key: pod/Pod_Tumble_5
+    metadata: {fileID: 4900000, guid: 84c7e8e6a02f544983c8cc10d42095d7, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/a086a9ffffc95ccb907593408ba5da25
+  - key: pod/Pod_Tumble_6
+    metadata: {fileID: 4900000, guid: a23e6ee8e2415abf9b47adbe4aa2cf75, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/926ed32b96e153e7b54c761355a0fa56
+  - key: pod/Pod_Tumble_7
+    metadata: {fileID: 4900000, guid: a10ac034e6ff5da7aef9f3a028fc504a, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/d909a5179e665a598d33d8a3bd4206ac
+  - key: pod/Spirit_Idle
+    metadata: {fileID: 4900000, guid: 619235821e3d5d6c9c84bd933980dce9, type: 3}
+    pages:
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/b5c59328faf851fd884526a943e80bf3
+  - key: cabinet/Cabinet_Clear
+    metadata: {fileID: 4900000, guid: c9587533c0545f178fb4487f26c10842, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/eb2bf1ca519b5fe4bd285cc8b579509b
+    - M48Textures/5dfdacf42d115728b3ddc06ce633821e
+  - key: cabinet/Cabinet_Open
+    metadata: {fileID: 4900000, guid: d0e4beee2f3e5736a9c589badde2b07e, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/5c853908947754588e561d8d6cb38ced
+    - M48Textures/afab7376a3745c7694f6dc1ea6e2d962
+  - key: cabinet/Star_Accent
+    metadata: {fileID: 4900000, guid: 7fe73bf5d6ed54b4acaa8dfdd370db4d, type: 3}
+    pages:
+    - {fileID: 0}
+    - {fileID: 0}
+    pageResources:
+    - M48Textures/cf5072f1e7f15b518974e797fe3a6ec6
+    - M48Textures/977f8248ce5652739db8d760b6b24e45
+  debrisProfiles:
+  - family: crate
+    metadata: {fileID: 4900000, guid: 8395781eaeac599fb09c020dd6d3ce96, type: 3}
+  - family: moss
+    metadata: {fileID: 4900000, guid: 35306fe9b17d5493bb7c99af14d835ee, type: 3}
+  - family: stone
+    metadata: {fileID: 4900000, guid: f6349d6a2283524bb9e4f6466fa2d4d7, type: 3}
+  - family: case
+    metadata: {fileID: 4900000, guid: 58fe8fb8e5bb5bffb937c4fdaa97a846, type: 3}
+  - family: gate
+    metadata: {fileID: 4900000, guid: ae0247c06ad058339bf5422ccd066da5, type: 3}
+  - family: crystal
+    metadata: {fileID: 4900000, guid: b0491582184b5521be07d85f1dbf843c, type: 3}
+  - family: pod
+    metadata: {fileID: 4900000, guid: eff3fc7f88a55ca4b03267b979508be7, type: 3}
+  effectsMaterial: {fileID: 2100000, guid: aef43b58c56b5a6d9c93eb85b9a32aa5, type: 2}
+  tileGlowMaterial: {fileID: 2100000, guid: 72231ff8ac895bc09a6a5889f1126a75, type: 2}

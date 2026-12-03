@@ -1,0 +1,36 @@
+{
+  "seed": 3796864965,
+  "version": 378,
+  "frames": {
+    "1": {
+      "file": "Android378-AfterMove1.webp",
+      "expected": 25,
+      "read": 25,
+      "matchingColors": 17,
+      "sampled": 17,
+      "kind": "swap",
+      "x": 6,
+      "y": 6
+    },
+    "2": {
+      "file": "Android378-AfterMove2.webp",
+      "expected": 24,
+      "read": 24,
+      "matchingColors": 19,
+      "sampled": 19,
+      "kind": "tap",
+      "x": 6,
+      "y": 6
+    },
+    "3": {
+      "file": "Android378-AfterMove3.webp",
+      "expected": 23,
+      "read": 23,
+      "matchingColors": 16,
+      "sampled": 19,
+      "kind": "tap",
+      "x": 7,
+      "y": 4
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Levels 1-16 tutorial verification
 
+26 November 2026 follow-up. The four guided moves and the Hammer onboarding identified below are now implemented and tested on first entry and retry. [Current playtest and screenshots](../../Verification/Campaign/PlayerReview001_100/Tutorials.md)
+
 17 November 2026. **Audit complete; tutorial implementation has confirmed gaps.** This review does not approve the earlier tutorials as equivalent to Level 17. No production runtime, level definition, artwork, gameplay mechanic or player profile was changed by this audit.
 
 ## Findings

@@ -1,0 +1,166 @@
+{
+  "status": "PASS",
+  "versionCode": 401,
+  "apkSHA256": "7cfdf50c76312ca08f1651eb420e9405c2ff67b9656b9c224ef06c6fd5fa2dbb",
+  "certificateSHA256": "7257537a5b329cc5b018d93299d748404432c1b49f1b2388444ab843a4ba170d",
+  "build400SignerMatches": true,
+  "zipAlignment16KB": true,
+  "package": "com.heartoftherain.game",
+  "version": "0.9.212",
+  "staging": {
+    "run": "Build-b6y994rz",
+    "baseline": "Build-apbsnp66",
+    "inputCount": 1983,
+    "manifestSHA256": "438695b076277d0ddb2f416e6ba15704c3c35aa7757234ad82e8c689a36489af",
+    "updated": [
+      {
+        "file": "HeartOfTheRain/App/NoMovesDesign/NoMovesController.cs",
+        "build400": "a5a6dfdd4c9bafc7347b57487717afe0514e99bbec1056fe28b40f000c0955b6",
+        "build401": "203bc47263ff7f09e5c8bc6db732679e78a21c45740270a854f46737155c8c93"
+      },
+      {
+        "file": "HeartOfTheRain/App/PreLevel/Runtime/ContinueLevelFlow.cs",
+        "build400": "66da71b4abb659c192bcf619df2523d090b5eea5c8a466e2458f98d3a8eaa590",
+        "build401": "2a6bd8dbf883a9b2f4254c41ea970069aa101babf4ed10f85f3378a413b728f3"
+      },
+      {
+        "file": "HeartOfTheRain/App/Profile/Runtime/VersionedLevel117.cs",
+        "build400": "91c71595d4e55e62e6a7ba686d162947929ae13457552939defaabdffb543748",
+        "build401": "d771f1522b9c8f4004518c5780f5f26aaffb38162bacf9a5849855be8ecf16db"
+      },
+      {
+        "file": "HeartOfTheRain/M46/Runtime/BoardPlayback.cs",
+        "build400": "a48c2d218d84621c0a89b2ece8e0a6425549e7b8ca264f4011c0044208a473ac",
+        "build401": "75be775714911f4d5ae8038110b3fe92e3083d00f513f709d849b6711e195f39"
+      },
+      {
+        "file": "HeartOfTheRain/M46/Runtime/BoardPresentation.cs",
+        "build400": "693dc80a2499316cf39608be9b21630e88a404669b81325b7484716a1039a10b",
+        "build401": "016e4ed1076f220222d71971a7da9d3b46f2e6fb307417590c9cd42ddbe0a605"
+      },
+      {
+        "file": "HeartOfTheRain/M47/Data/Levels/C03_L138.json",
+        "build400": "af80ab9ca5946d00468d7ce59ace732e6cc47a840ec7ab077083e4df21ed6655",
+        "build401": "a9a75708354e0399b2d3d230c317df35489100599594e32bab7a3deeb92df721"
+      },
+      {
+        "file": "HeartOfTheRain/M47/Runtime/GameplayScreen.cs",
+        "build400": "578135822757f7dba7b9ea4579e7cf486d1534048214814f8b0a340a0b763fba",
+        "build401": "d34a5b4d6e9fdf82cf389a3e0975cad77eda7d958e855589b6f385f1fa9fc0f6"
+      },
+      {
+        "file": "HeartOfTheRain/Resources/HOTR_LegacyLevels400/C03_L138.json",
+        "build400": null,
+        "build401": "af80ab9ca5946d00468d7ce59ace732e6cc47a840ec7ab077083e4df21ed6655"
+      }
+    ]
+  },
+  "liveLevelBindings": 150,
+  "payloadChanges": [
+    138
+  ],
+  "unchangedLevelPayloadCount": 149,
+  "level138": {
+    "liveGUID": "3393c08c95cd5858a2ccd3632b7f5c75",
+    "liveSHA256": "a9a75708354e0399b2d3d230c317df35489100599594e32bab7a3deeb92df721",
+    "predecessorGUID": "7b2989ca32c74173a2ef25042b92d64f",
+    "predecessorSHA256": "af80ab9ca5946d00468d7ce59ace732e6cc47a840ec7ab077083e4df21ed6655",
+    "predecessorMatchesBuild400": true,
+    "predecessorInLiveCatalog": false,
+    "otherwiseIdenticalToBuild400": true,
+    "entrances": [
+      {
+        "x": 1,
+        "y": 10
+      },
+      {
+        "x": 2,
+        "y": 10
+      },
+      {
+        "x": 3,
+        "y": 10
+      },
+      {
+        "x": 4,
+        "y": 10
+      },
+      {
+        "x": 5,
+        "y": 10
+      },
+      {
+        "x": 6,
+        "y": 10
+      },
+      {
+        "x": 7,
+        "y": 10
+      },
+      {
+        "x": 0,
+        "y": 9
+      },
+      {
+        "x": 8,
+        "y": 9
+      }
+    ],
+    "removedEntrances": [
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 0,
+        "y": 5
+      },
+      {
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 5
+      },
+      {
+        "x": 7,
+        "y": 1
+      },
+      {
+        "x": 7,
+        "y": 5
+      },
+      {
+        "x": 8,
+        "y": 1
+      },
+      {
+        "x": 8,
+        "y": 5
+      }
+    ]
+  },
+  "matchingTexturePayloadCount": 466,
+  "matchingAudioBindingCount": 41,
+  "arm64Only": true,
+  "il2cppSHA256": "1b58627b1e06cc8efdc5aa6e344bb7bb564ee244430be748ff3de7d1909f3f81",
+  "development": false,
+  "qaMarkersAbsent": true,
+  "native": {
+    "configureGapTransitMethod": "BoardPresentation_ConfigureGapTransit_m14B0C2F40C062A21175C7185C5254B590ADA6FBD",
+    "configureGapTransitMethodSHA256": "6fbb51dc757a57798dd73bffb423fb15aad8a5ed2ba323b76870765946d84d68",
+    "renderGapTransitMethod": "GameplayScreen_Render_m88B3BDE4EBC5A7F03A8B5FE29584ED87F720AC5E",
+    "renderGapTransitMethodSHA256": "0fb8ced5db2e5faa67a29d49bf51a058e3bc2c4e39c818f01a47b18bb127abc8",
+    "spawnEntranceMethod": "BoardPlayback_Fall_m441A107E4EFB501A62598D23BDA5B9F8FD18F9B5",
+    "spawnEntranceMethodSHA256": "3be417e946bbd0af8a6c9bef4b3b53284ca6a2a5deb8e489e6f605136363bd3a",
+    "predecessorMethod": "VersionedLevel117_RefillPredecessor138_m0A13ABE83BFDFDC5F5AA99A02B227A16C3730ACC",
+    "predecessorMethodSHA256": "77e81b2481600cbedc1180b6ae52b5cb4e8b9e0c4a4c730c9480a38cc8a91064",
+    "compatibilityMethod": "VersionedLevel117_CompatibleRefill138_mD6A6027CCCAA8A5085F2E75E08930710046919AA",
+    "compatibilityMethodSHA256": "4a21f4dbed863e26e7c7740e1424c8ac391f7644ceaf355e671ec039e2059eaa",
+    "rocketFlightPassMethod": "TurtlePayloadTiming_EffectAge_m2C2F7AAA24CBC43D87035EE3C25092CC928D5C0B",
+    "rocketFlightPassMethodSHA256": "28611dae27e5b0623dbd06269b5c8441677860c022a7d85054033edc5f28dd72",
+    "rocketFlightPassMatchesBuild400": true,
+    "packagedLibraryMatchesCompiledLibrary": true
+  }
+}

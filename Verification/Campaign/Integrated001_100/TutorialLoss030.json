@@ -1,0 +1,1014 @@
+{
+  "level": 30,
+  "inputs": [
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        262,
+        778,
+        356,
+        778,
+        140
+      ],
+      "movesExpected": 29,
+      "movesRead": 29,
+      "colorsMatching": 57,
+      "colorsRead": 61,
+      "resends": 0,
+      "cells": [
+        2,
+        5,
+        3,
+        5
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        356,
+        1248,
+        450,
+        1248,
+        140
+      ],
+      "movesExpected": 28,
+      "movesRead": 28,
+      "colorsMatching": 52,
+      "colorsRead": 64,
+      "resends": 0,
+      "cells": [
+        3,
+        0,
+        4,
+        0
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        74,
+        1248,
+        168,
+        1248,
+        140
+      ],
+      "movesExpected": 27,
+      "movesRead": 27,
+      "colorsMatching": 60,
+      "colorsRead": 64,
+      "resends": 0,
+      "cells": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        262,
+        1248,
+        356,
+        1248,
+        140
+      ],
+      "movesExpected": 26,
+      "movesRead": 26,
+      "colorsMatching": 54,
+      "colorsRead": 65,
+      "resends": 0,
+      "cells": [
+        2,
+        0,
+        3,
+        0
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        356,
+        1248,
+        450,
+        1248,
+        140
+      ],
+      "movesExpected": 25,
+      "movesRead": 25,
+      "colorsMatching": 60,
+      "colorsRead": 62,
+      "resends": 0,
+      "cells": [
+        3,
+        0,
+        4,
+        0
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        356,
+        1248,
+        450,
+        1248,
+        140
+      ],
+      "movesExpected": 24,
+      "movesRead": 24,
+      "colorsMatching": 53,
+      "colorsRead": 62,
+      "resends": 0,
+      "cells": [
+        3,
+        0,
+        4,
+        0
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        262,
+        1248,
+        262,
+        1154,
+        140
+      ],
+      "movesExpected": 23,
+      "movesRead": 23,
+      "colorsMatching": 61,
+      "colorsRead": 61,
+      "resends": 1,
+      "cells": [
+        2,
+        0,
+        2,
+        1
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        74,
+        1154,
+        168,
+        1154,
+        140
+      ],
+      "movesExpected": 22,
+      "movesRead": 22,
+      "colorsMatching": 50,
+      "colorsRead": 60,
+      "resends": 0,
+      "cells": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        168,
+        1248,
+        168,
+        1154,
+        140
+      ],
+      "movesExpected": 21,
+      "movesRead": 21,
+      "colorsMatching": 55,
+      "colorsRead": 61,
+      "resends": 0,
+      "cells": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        544,
+        1248,
+        544,
+        1154,
+        140
+      ],
+      "movesExpected": 20,
+      "movesRead": 20,
+      "colorsMatching": 60,
+      "colorsRead": 63,
+      "resends": 0,
+      "cells": [
+        5,
+        0,
+        5,
+        1
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        74,
+        1060,
+        168,
+        1060,
+        140
+      ],
+      "movesExpected": 19,
+      "movesRead": 19,
+      "colorsMatching": 50,
+      "colorsRead": 60,
+      "resends": 0,
+      "cells": [
+        0,
+        2,
+        1,
+        2
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        168,
+        1248,
+        262,
+        1248,
+        140
+      ],
+      "movesExpected": 18,
+      "movesRead": 18,
+      "colorsMatching": 62,
+      "colorsRead": 62,
+      "resends": 0,
+      "cells": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        356,
+        1248,
+        356,
+        1154,
+        140
+      ],
+      "movesExpected": 17,
+      "movesRead": 17,
+      "colorsMatching": 60,
+      "colorsRead": 61,
+      "resends": 0,
+      "cells": [
+        3,
+        0,
+        3,
+        1
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        262,
+        1060,
+        262,
+        966,
+        140
+      ],
+      "movesExpected": 16,
+      "movesRead": 16,
+      "colorsMatching": 58,
+      "colorsRead": 61,
+      "resends": 0,
+      "cells": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        262,
+        1154,
+        356,
+        1154,
+        140
+      ],
+      "movesExpected": 15,
+      "movesRead": 15,
+      "colorsMatching": 54,
+      "colorsRead": 60,
+      "resends": 0,
+      "cells": [
+        2,
+        1,
+        3,
+        1
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        168,
+        1154,
+        168,
+        1060,
+        140
+      ],
+      "movesExpected": 14,
+      "movesRead": 14,
+      "colorsMatching": 56,
+      "colorsRead": 61,
+      "resends": 0,
+      "cells": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        168,
+        1154,
+        262,
+        1154,
+        140
+      ],
+      "movesExpected": 13,
+      "movesRead": 13,
+      "colorsMatching": 61,
+      "colorsRead": 61,
+      "resends": 0,
+      "cells": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        262,
+        1154,
+        356,
+        1154,
+        140
+      ],
+      "movesExpected": 12,
+      "movesRead": 12,
+      "colorsMatching": 45,
+      "colorsRead": 58,
+      "resends": 0,
+      "cells": [
+        2,
+        1,
+        3,
+        1
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        356,
+        1060,
+        356,
+        966,
+        140
+      ],
+      "movesExpected": 11,
+      "movesRead": 11,
+      "colorsMatching": 52,
+      "colorsRead": 58,
+      "resends": 0,
+      "cells": [
+        3,
+        2,
+        3,
+        3
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        262,
+        966,
+        262,
+        872,
+        140
+      ],
+      "movesExpected": 10,
+      "movesRead": 10,
+      "colorsMatching": 49,
+      "colorsRead": 59,
+      "resends": 1,
+      "cells": [
+        2,
+        3,
+        2,
+        4
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        544,
+        1060,
+        544,
+        966,
+        140
+      ],
+      "movesExpected": 9,
+      "movesRead": 9,
+      "colorsMatching": 44,
+      "colorsRead": 57,
+      "resends": 1,
+      "cells": [
+        5,
+        2,
+        5,
+        3
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        356,
+        1060,
+        450,
+        1060,
+        140
+      ],
+      "movesExpected": 8,
+      "movesRead": 8,
+      "colorsMatching": 48,
+      "colorsRead": 56,
+      "resends": 1,
+      "cells": [
+        3,
+        2,
+        4,
+        2
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        356,
+        1248,
+        450,
+        1248,
+        140
+      ],
+      "movesExpected": 7,
+      "movesRead": 7,
+      "colorsMatching": 46,
+      "colorsRead": 56,
+      "resends": 1,
+      "cells": [
+        3,
+        0,
+        4,
+        0
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        356,
+        1248,
+        356,
+        1154,
+        140
+      ],
+      "movesExpected": 6,
+      "movesRead": 6,
+      "colorsMatching": 57,
+      "colorsRead": 57,
+      "resends": 1,
+      "cells": [
+        3,
+        0,
+        3,
+        1
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        356,
+        778,
+        450,
+        778,
+        140
+      ],
+      "movesExpected": 5,
+      "movesRead": 5,
+      "colorsMatching": 52,
+      "colorsRead": 56,
+      "resends": 0,
+      "cells": [
+        3,
+        5,
+        4,
+        5
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        450,
+        872,
+        544,
+        872,
+        140
+      ],
+      "movesExpected": 4,
+      "movesRead": 4,
+      "colorsMatching": 50,
+      "colorsRead": 56,
+      "resends": 0,
+      "cells": [
+        4,
+        4,
+        5,
+        4
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        450,
+        1060,
+        544,
+        1060,
+        140
+      ],
+      "movesExpected": 3,
+      "movesRead": 3,
+      "colorsMatching": 51,
+      "colorsRead": 56,
+      "resends": 0,
+      "cells": [
+        4,
+        2,
+        5,
+        2
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        450,
+        1060,
+        544,
+        1060,
+        140
+      ],
+      "movesExpected": 2,
+      "movesRead": 2,
+      "colorsMatching": 49,
+      "colorsRead": 57,
+      "resends": 0,
+      "cells": [
+        4,
+        2,
+        5,
+        2
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        544,
+        1060,
+        544,
+        966,
+        140
+      ],
+      "movesExpected": 1,
+      "movesRead": 1,
+      "colorsMatching": 52,
+      "colorsRead": 57,
+      "resends": 0,
+      "cells": [
+        5,
+        2,
+        5,
+        3
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "kind": "swap",
+      "android": [
+        "swipe",
+        356,
+        966,
+        450,
+        966,
+        140
+      ],
+      "movesExpected": 0,
+      "movesRead": 0,
+      "colorsMatching": 53,
+      "colorsRead": 56,
+      "resends": 0,
+      "cells": [
+        3,
+        3,
+        4,
+        3
+      ],
+      "remainingGoals": [
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        }
+      ]
+    }
+  ],
+  "preview": "Images/L030-Preview.webp",
+  "before": {
+    "coins": 2700,
+    "stars": 29,
+    "lives": 5,
+    "completed": 29,
+    "currentLevel": 30,
+    "tools": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "starting": [
+      5,
+      5,
+      3,
+      2
+    ]
+  },
+  "seed": 2968120160,
+  "definitionSHA256": "a64489b62841004242819fcf755ccd0ee1d4c40d3066dd1bc448ab3b9ff170b5",
+  "informationCard": "Images/L030-InformationCard.webp",
+  "opening": "Images/L030-LossAttemptOpening.webp",
+  "movesAvailable": 30,
+  "terminalScreen": "Images/L030-OutOfMoves.webp",
+  "offer": "Images/L030-ContinueOffer.webp",
+  "confirm": "Images/L030-ConfirmLoss.webp",
+  "tryAgain": "Images/L030-TryAgain.webp",
+  "after": {
+    "coins": 2700,
+    "stars": 29,
+    "lives": 4,
+    "completed": 29,
+    "currentLevel": 30,
+    "tools": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "starting": [
+      5,
+      5,
+      3,
+      2
+    ]
+  },
+  "status": "Lost"
+}

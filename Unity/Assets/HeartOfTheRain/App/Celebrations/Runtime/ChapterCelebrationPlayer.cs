@@ -31,7 +31,7 @@ namespace HeartOfTheRain.App.Celebrations
         public static bool IsPlaying(HomePage home)
         {var p=home?home.GetComponent<ChapterCelebrationPlayer>():null;return p&&p.IsVisible;}
         public static bool Available(int chapter)
-        {var a=CelebrationAssets.Load();var c=a?a.Chapter(chapter):null;return c!=null&&c.restoration&&c.hook&&a.ui;}
+        {var a=CelebrationAssets.Load();var c=a?a.Chapter(chapter):null;return c!=null&&c.restoration&&c.hook&&a.ui&&c.speakers?.Length==3&&c.captions?.Length==3;}
         public static bool TryPlay(HomePage home,int chapter,Action after)
         {
             if(!home||!Available(chapter)||IsPlaying(home))return false;
@@ -53,13 +53,18 @@ namespace HeartOfTheRain.App.Celebrations
             root.gameObject.AddComponent<GraphicRaycaster>();
             var matte=Rect("Input shield",root);matte.anchorMin=Vector2.zero;matte.anchorMax=Vector2.one;matte.offsetMin=matte.offsetMax=Vector2.zero;
             var block=matte.gameObject.AddComponent<Image>();block.color=new Color(.035f,.075f,.12f);block.raycastTarget=true;
-            safe=Rect("Safe area",root);safe.gameObject.AddComponent<RectMask2D>();stage=Rect("Story stage",safe);stage.gameObject.AddComponent<RectMask2D>();
+            stage=Rect("Story stage",root);stage.gameObject.AddComponent<RectMask2D>();
             well=Raw("Restored well",stage);hook=Raw("Golden Heart courtyard",stage);
+            Stretch(well.rectTransform);Stretch(hook.rectTransform);
+            safe=Rect("Safe area",root);safe.gameObject.AddComponent<RectMask2D>();
             var dr=Rect("Animated Daria",safe);daria=dr.gameObject.AddComponent<DariaCelebrationView>();daria.Configure(assets);
             stars=new RectTransform[12];starImages=new Image[12];
             for(int i=0;i<stars.Length;i++){var s=Sprite("Celebration mote "+i,safe,assets.ui.Find("RewardStar_R2"),false);stars[i]=s.rectTransform;starImages[i]=s;}
             var plaque=Sprite("Chapter plaque",safe,assets.ui.Find("R4_Chapter"),false);plaque.name="Chapter plaque";
             title=Label("Chapter title",safe,24,Color.white);chapterName=Label("Chapter name",safe,16,new Color(1,.94f,.80f));range=Label("Chapter range",safe,12,new Color(1,.88f,.64f));
+            // This centered, single-line heading has its own plaque row. At fractional
+            // Android canvas scales TextGenerator can discard an otherwise fitted line.
+            title.verticalOverflow=VerticalWrapMode.Overflow;
             caption=Rect("Story caption",safe);var panel=Sprite("Caption well",caption,assets.ui.Find("LC_RewardWell"),true);Stretch(panel.rectTransform);
             speaker=Label("Speaker",caption,14,new Color(.53f,.38f,.16f));
             copy=Label("Story text",caption,17,new Color(.09f,.20f,.30f));copy.horizontalOverflow=HorizontalWrapMode.Wrap;
@@ -73,19 +78,30 @@ namespace HeartOfTheRain.App.Celebrations
             float scale=Mathf.Min(home.CurrentUIScale,Mathf.Max(.25f,sr.width/320),Mathf.Max(.25f,sr.height/320));
             scaler.scaleFactor=canvas.scaleFactor=scale;
             geometry=CelebrationGeometry.Build(sr.width/scale,sr.height/scale);var g=geometry;
-            Place(safe,sr.x/scale,(Screen.height-sr.yMax)/scale,g.width,g.height);
-            Place(stage,g.stageX,g.stageY,g.stageW,g.stageH);Place(well.rectTransform,0,0,g.stageW,g.stageH);Place(hook.rectTransform,0,0,g.stageW,g.stageH);
+            float safeX=sr.x/scale,safeY=(Screen.height-sr.yMax)/scale;
+            Place(safe,safeX,safeY,g.width,g.height);
+            if(g.landscape)
+                Place(stage,safeX+g.stageX,safeY+g.stageY,g.stageW,g.stageH);
+            else
+                Place(stage,0,0,Screen.width/scale,Screen.height/scale);
             well.texture=chapter.restoration.texture;hook.texture=chapter.hook.texture;
             Place((RectTransform)daria.transform,g.dariaX,g.dariaY,g.dariaSize,g.dariaSize);
             float plaqueW=g.landscape?g.captionW:Math.Min(360,g.width-28),plaqueX=g.landscape?g.captionX:(g.width-plaqueW)/2;
-            Place((RectTransform)safe.Find("Chapter plaque"),plaqueX,12,plaqueW,96);
+            float plaqueTop=CelebrationGeometry.PlaqueTop;
+            float plaqueHeight=g.landscape?96:CelebrationGeometry.PortraitPlaqueHeight;
+            float plaqueScale=plaqueHeight/96;
+            Place((RectTransform)safe.Find("Chapter plaque"),plaqueX,plaqueTop,plaqueW,plaqueHeight);
             // The raised gold crest overlaps the plaque's upper text inset. Keep
             // the three lines visually centered within the usable blue area.
-            Place(title.rectTransform,plaqueX+18,30,plaqueW-36,30);Place(chapterName.rectTransform,plaqueX+18,55,plaqueW-36,24);Place(range.rectTransform,plaqueX+18,80,plaqueW-36,20);
+            Place(title.rectTransform,plaqueX+18,plaqueTop+18*plaqueScale,plaqueW-36,30*plaqueScale);
+            Place(chapterName.rectTransform,plaqueX+18,plaqueTop+43*plaqueScale,plaqueW-36,24*plaqueScale);
+            Place(range.rectTransform,plaqueX+18,plaqueTop+68*plaqueScale,plaqueW-36,20*plaqueScale);
             Place(caption,g.captionX,g.captionY,g.captionW,g.captionH);
-            Place(speaker.rectTransform,16,12,g.captionW-32,22);
-            Place(copy.rectTransform,18,38,g.captionW-36,g.captionH-111);
-            Place(close.GetComponent<RectTransform>(),g.buttonX,g.buttonY,g.buttonW,56);
+            Place(speaker.rectTransform,16,g.landscape?12:8,g.captionW-32,g.landscape?22:18);
+            float storyTop=g.landscape?38:29;
+            float storyHeight=g.buttonY-g.captionY-storyTop-(g.landscape?7:2);
+            Place(copy.rectTransform,18,storyTop,g.captionW-36,storyHeight);
+            Place(close.GetComponent<RectTransform>(),g.buttonX,g.buttonY,g.buttonW,g.buttonH);
             chapterName.text=StoryLocale.Title(chapter.chapter,chapter.title);AssignFont(chapterName,chapterName.text);Fit(chapterName);
             title.text=CelebrationText.Format("Chapter {0} complete",chapter.chapter);AssignFont(title,title.text);Fit(title);
             range.text=CelebrationText.Format("Levels {0}–{1}",CelebrationMotion.FirstLevel(chapter.chapter),CelebrationMotion.LastLevel(chapter.chapter));AssignFont(range,range.text);
@@ -112,11 +128,14 @@ namespace HeartOfTheRain.App.Celebrations
         {
             bool reduced=home.State.reduceMotion;var g=geometry;var pose=CelebrationMotion.Finale(elapsed,reduced);int beat=pose.beat;
             float mix=pose.mix;
-            well.color=Color.white;hook.color=new Color(1,1,1,mix);
-            float zoom=pose.wellZoom;
-            well.uvRect=Cover(well.texture,g.stageW,g.stageH,zoom);hook.uvRect=Cover(hook.texture,g.stageW,g.stageH,pose.hookZoom);
+            // Separate the live portrait from the figures in the illustration.
+            well.color=g.landscape?Color.white:Color.Lerp(Color.white,new Color(.47f,.55f,.59f),pose.dariaAlpha);
+            hook.color=new Color(1,1,1,mix);
+            var stageSize=stage.rect.size;
+            well.uvRect=Cover(well.texture,stageSize.x,stageSize.y,pose.wellZoom);
+            hook.uvRect=Cover(hook.texture,stageSize.x,stageSize.y,pose.hookZoom);
             daria.Sample(Mathf.Max(0,elapsed-2.4f),0,reduced,pose.dariaAlpha);
-            SetText(speaker,CelebrationText.T(beat==0?"Village restored":beat==1?"Daria":"The Golden Heart"));
+            SetText(speaker,CelebrationText.T(chapter.speakers[beat]));
             string story=CelebrationText.T(chapter.captions[Mathf.Min(beat,chapter.captions.Length-1)]);
             if(refit||copy.text!=story){copy.text=story;AssignFont(copy,story);copy.fontSize=17;while(copy.fontSize>12&&copy.preferredHeight>copy.rectTransform.rect.height)copy.fontSize--;}
             SetText(buttonText,CelebrationText.T(elapsed>=CelebrationMotion.FinaleDuration?"Continue":"Skip"));refit=false;

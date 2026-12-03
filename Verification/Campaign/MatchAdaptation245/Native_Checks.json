@@ -1,0 +1,3239 @@
+{
+    "status": "PASS_NATIVE_EDITOR_CHECKS",
+    "utc": "2026-11-09T11:49:02.7159010Z",
+    "unity": "2022.3.62f3",
+    "scope": "Native Unity Editor imports and model checks; no device, touch, visual approval, performance or durable-save certification.",
+    "passed": 535,
+    "failed": 0,
+    "checks": [
+        {
+            "name": "Pinned editor",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Native effects and glow shaders draw visible pixels",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Portrait lessons retain result and no-cost note in all five locales",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Home layouts resolve every sprite including shared navigation",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pre-level lookup reaches all nine gameplay goal sprites",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 1 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 2 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 3 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 4 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 5 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 6 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 7 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 8 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 9 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 10 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 11 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 12 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 13 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 14 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 15 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 16 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 17 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 18 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 19 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 20 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 21 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 22 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 23 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 24 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 25 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 26 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 27 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 28 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 29 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 30 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 31 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 32 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 33 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 34 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 35 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 36 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 37 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 38 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 39 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 40 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 41 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 42 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 43 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 44 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 45 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 46 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 47 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 48 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 49 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Level 50 imported definition",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Moss honors interval and lifetime growth limit",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pre-level refill price, timer, compact labels and all five locales",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Obstacle cards require1.5fully-visible foreground seconds with pause/resume anchors",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Shipping build settings enable only Launch and First Start",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Failed reshuffle ends the turn as No legal moves",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Reservation rules carry their own reasons and a loss keeps the current level",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Native font height fitting and contained artwork centering",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Five recorded campaign clears and 50 openings",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L001 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L001 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L001 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L001 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L001 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L001 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L001 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L001 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L002 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L002 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L002 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L002 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L002 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L002 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L002 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L002 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L003 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L003 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L003 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L003 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L003 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L003 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L003 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L003 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L004 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L004 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L004 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L004 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L004 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L004 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L004 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L004 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L005 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L005 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L005 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L005 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L005 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L005 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L005 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L005 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L006 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L006 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L006 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L006 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L006 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L006 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L006 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L006 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L007 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L007 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L007 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L007 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L007 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L007 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L007 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L007 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L008 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L008 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L008 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L008 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L008 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L008 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L008 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L008 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L009 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L009 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L009 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L009 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L009 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L009 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L009 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L009 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L010 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L010 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L010 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L010 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L010 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L010 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L010 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L010 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L011 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L011 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L011 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L011 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L011 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L011 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L011 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L011 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L012 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L012 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L012 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L012 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L012 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L012 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L012 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L012 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L013 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L013 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L013 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L013 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L013 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L013 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L013 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L013 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L014 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L014 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L014 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L014 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L014 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L014 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L014 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L014 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L015 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L015 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L015 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L015 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L015 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L015 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L015 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L015 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L016 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L016 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L016 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L016 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L016 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L016 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L016 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L016 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L017 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L017 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L017 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L017 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L017 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L017 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L017 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L017 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L018 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L018 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L018 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L018 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L018 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L018 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L018 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L018 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L019 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L019 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L019 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L019 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L019 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L019 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L019 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L019 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L020 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L020 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L020 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L020 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L020 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L020 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L020 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L020 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L021 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L021 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L021 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L021 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L021 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L021 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L021 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L021 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L022 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L022 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L022 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L022 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L022 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L022 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L022 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L022 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L023 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L023 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L023 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L023 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L023 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L023 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L023 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L023 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L024 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L024 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L024 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L024 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L024 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L024 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L024 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L024 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L025 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L025 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L025 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L025 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L025 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L025 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L025 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L025 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L026 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L026 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L026 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L026 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L026 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L026 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L026 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L026 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L027 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L027 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L027 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L027 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L027 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L027 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L027 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L027 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L028 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L028 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L028 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L028 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L028 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L028 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L028 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L028 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L029 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L029 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L029 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L029 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L029 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L029 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L029 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L029 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L030 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L030 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L030 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L030 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L030 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L030 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L030 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L030 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L031 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L031 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L031 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L031 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L031 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L031 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L031 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L031 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L032 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L032 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L032 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L032 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L032 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L032 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L032 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L032 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L033 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L033 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L033 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L033 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L033 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L033 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L033 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L033 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L034 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L034 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L034 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L034 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L034 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L034 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L034 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L034 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L035 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L035 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L035 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L035 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L035 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L035 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L035 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L035 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L036 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L036 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L036 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L036 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L036 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L036 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L036 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L036 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L037 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L037 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L037 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L037 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L037 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L037 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L037 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L037 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L038 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L038 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L038 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L038 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L038 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L038 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L038 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L038 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L039 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L039 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L039 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L039 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L039 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L039 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L039 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L039 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L040 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L040 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L040 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L040 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L040 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L040 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L040 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L040 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L041 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L041 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L041 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L041 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L041 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L041 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L041 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L041 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L042 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L042 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L042 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L042 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L042 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L042 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L042 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L042 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L043 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L043 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L043 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L043 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L043 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L043 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L043 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L043 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L044 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L044 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L044 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L044 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L044 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L044 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L044 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L044 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L045 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L045 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L045 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L045 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L045 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L045 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L045 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L045 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L046 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L046 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L046 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L046 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L046 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L046 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L046 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L046 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L047 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L047 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L047 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L047 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L047 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L047 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L047 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L047 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L048 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L048 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L048 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L048 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L048 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L048 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L048 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L048 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L049 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L049 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L049 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L049 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L049 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L049 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L049 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L049 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L050 rejected actions preserve state and tools",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L050 same seed and action reproduce state",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L050 standalone power 4",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L050 standalone power 5",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L050 standalone power 7",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L050 standalone power 11",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L050 standalone power 16",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "C01_L050 standalone power 21",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Golden + Golden remains undefined",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 4+4 vertical=False reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 4+4 vertical=False reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 5+5 vertical=True reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 5+5 vertical=True reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 4+21 vertical=False reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 4+21 vertical=False reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 5+21 vertical=True reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 5+21 vertical=True reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 21+21 vertical=False reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 21+21 vertical=False reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 21+21 vertical=True reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 21+21 vertical=True reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+4 vertical=False reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+4 vertical=False reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+5 vertical=True reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+5 vertical=True reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+21 vertical=False reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+21 vertical=False reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+21 vertical=True reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+21 vertical=True reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+7 vertical=False reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+7 vertical=False reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+7 vertical=True reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+7 vertical=True reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 11+4 vertical=False reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 11+4 vertical=False reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 11+5 vertical=True reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 11+5 vertical=True reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 11+21 vertical=False reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 11+21 vertical=False reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 11+21 vertical=True reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 11+21 vertical=True reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 11+11 vertical=False reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 11+11 vertical=False reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 11+11 vertical=True reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 11+11 vertical=True reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+11 vertical=False reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+11 vertical=False reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+11 vertical=True reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+11 vertical=True reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 16+4 vertical=False reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 16+4 vertical=False reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 16+5 vertical=True reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 16+5 vertical=True reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 16+21 vertical=False reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 16+21 vertical=False reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 16+21 vertical=True reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 16+21 vertical=True reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 16+11 vertical=False reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 16+11 vertical=False reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 16+11 vertical=True reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 16+11 vertical=True reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+16 vertical=False reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+16 vertical=False reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+16 vertical=True reverse=False",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Pair 7+16 vertical=True reverse=True",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Starting inventory reservation rollback and duplicate commit",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "First-clear receipt rejects duplicate and replay grants in one session",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "HeartOfTheRain.M48.M48ReviewMenu.Validate",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "HeartOfTheRain.App.Celebrations.Editor.CelebrationEditor.Validate",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "HeartOfTheRain.App.FirstStart.Editor.FirstStartReview.Validate",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "HeartOfTheRain.App.AppSettings.Editor.AppSettingsReview.Validate",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "HeartOfTheRain.App.EndLevel.Editor.EndLevelReview.Validate",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "HeartOfTheRain.App.Journey.Editor.JourneyReview.Validate",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "HeartOfTheRain.App.Leaderboard.Editor.LeaderboardReview.Validate",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "HeartOfTheRain.App.LevelComplete.Editor.LevelCompleteEditor.Validate",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "HeartOfTheRain.App.PreLevel.Editor.PreLevelReview.Validate",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "HeartOfTheRain.App.Retry.Editor.RetryReview.Validate",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "HeartOfTheRain.App.Settings.Editor.GameplaySettingsMenu.Validate",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "HeartOfTheRain.App.Shop.Editor.ShopReview.Validate",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "HeartOfTheRain.App.Teams.Editor.TeamsReview.Validate",
+            "status": "PASS",
+            "error": ""
+        }
+    ],
+    "campaign": {
+        "status": "PASS_CAMPAIGN_LOGIC",
+        "scope": "Level definitions and replay logic only; no rendered playback or human difficulty approval.",
+        "errors": [],
+        "levels": [
+            {
+                "level": 1,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 81,
+                "targetTypes": 1,
+                "legalSwaps": 25,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 2,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 77,
+                "targetTypes": 1,
+                "legalSwaps": 19,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 3,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 69,
+                "targetTypes": 1,
+                "legalSwaps": 17,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 4,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 73,
+                "targetTypes": 1,
+                "legalSwaps": 20,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 5,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 65,
+                "targetTypes": 1,
+                "legalSwaps": 16,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 6,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 75,
+                "targetTypes": 2,
+                "legalSwaps": 17,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 7,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 69,
+                "targetTypes": 1,
+                "legalSwaps": 24,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 8,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 75,
+                "targetTypes": 2,
+                "legalSwaps": 16,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 9,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 65,
+                "targetTypes": 2,
+                "legalSwaps": 11,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 10,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 71,
+                "targetTypes": 2,
+                "legalSwaps": 12,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 11,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 99,
+                "targetTypes": 2,
+                "legalSwaps": 26,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 12,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 91,
+                "targetTypes": 2,
+                "legalSwaps": 16,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 13,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 87,
+                "targetTypes": 3,
+                "legalSwaps": 6,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 14,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 87,
+                "targetTypes": 2,
+                "legalSwaps": 19,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 15,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 75,
+                "targetTypes": 4,
+                "legalSwaps": 15,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 16,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 89,
+                "targetTypes": 3,
+                "legalSwaps": 8,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 17,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 95,
+                "targetTypes": 4,
+                "legalSwaps": 9,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 18,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 79,
+                "targetTypes": 2,
+                "legalSwaps": 20,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 19,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 77,
+                "targetTypes": 3,
+                "legalSwaps": 12,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 20,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 90,
+                "targetTypes": 4,
+                "legalSwaps": 12,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 21,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 81,
+                "targetTypes": 2,
+                "legalSwaps": 12,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 22,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 71,
+                "targetTypes": 3,
+                "legalSwaps": 4,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 23,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 73,
+                "targetTypes": 3,
+                "legalSwaps": 8,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 24,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 69,
+                "targetTypes": 3,
+                "legalSwaps": 7,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 25,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 75,
+                "targetTypes": 4,
+                "legalSwaps": 3,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 26,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 73,
+                "targetTypes": 2,
+                "legalSwaps": 7,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 27,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 65,
+                "targetTypes": 3,
+                "legalSwaps": 6,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 28,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 61,
+                "targetTypes": 2,
+                "legalSwaps": 7,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 29,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 73,
+                "targetTypes": 4,
+                "legalSwaps": 13,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 30,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 72,
+                "targetTypes": 4,
+                "legalSwaps": 3,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 31,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 77,
+                "targetTypes": 3,
+                "legalSwaps": 7,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 32,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 77,
+                "targetTypes": 3,
+                "legalSwaps": 8,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 33,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 83,
+                "targetTypes": 3,
+                "legalSwaps": 8,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 34,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 83,
+                "targetTypes": 3,
+                "legalSwaps": 9,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 35,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 92,
+                "targetTypes": 4,
+                "legalSwaps": 12,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 36,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 93,
+                "targetTypes": 2,
+                "legalSwaps": 13,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 37,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 85,
+                "targetTypes": 3,
+                "legalSwaps": 12,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 38,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 85,
+                "targetTypes": 3,
+                "legalSwaps": 11,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 39,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 85,
+                "targetTypes": 4,
+                "legalSwaps": 8,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 40,
+                "columns": 9,
+                "rows": 11,
+                "activeCells": 89,
+                "targetTypes": 4,
+                "legalSwaps": 8,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 41,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 61,
+                "targetTypes": 3,
+                "legalSwaps": 4,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 42,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 73,
+                "targetTypes": 3,
+                "legalSwaps": 2,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 43,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 75,
+                "targetTypes": 4,
+                "legalSwaps": 9,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 44,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 71,
+                "targetTypes": 3,
+                "legalSwaps": 10,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 45,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 69,
+                "targetTypes": 4,
+                "legalSwaps": 8,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 46,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 67,
+                "targetTypes": 2,
+                "legalSwaps": 7,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 47,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 69,
+                "targetTypes": 3,
+                "legalSwaps": 1,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 48,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 65,
+                "targetTypes": 3,
+                "legalSwaps": 4,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 49,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 77,
+                "targetTypes": 4,
+                "legalSwaps": 5,
+                "status": "PASS",
+                "error": ""
+            },
+            {
+                "level": 50,
+                "columns": 9,
+                "rows": 9,
+                "activeCells": 74,
+                "targetTypes": 4,
+                "legalSwaps": 4,
+                "status": "PASS",
+                "error": ""
+            }
+        ],
+        "replays": [
+            {
+                "level": 21,
+                "seed": 518919,
+                "actions": 11,
+                "verifiedActions": 11,
+                "status": "PASS",
+                "error": "",
+                "finalStatus": "Won"
+            },
+            {
+                "level": 28,
+                "seed": 541757,
+                "actions": 16,
+                "verifiedActions": 16,
+                "status": "PASS",
+                "error": "",
+                "finalStatus": "Won"
+            },
+            {
+                "level": 36,
+                "seed": 549760,
+                "actions": 9,
+                "verifiedActions": 9,
+                "status": "PASS",
+                "error": "",
+                "finalStatus": "Won"
+            },
+            {
+                "level": 49,
+                "seed": 578655,
+                "actions": 36,
+                "verifiedActions": 36,
+                "status": "PASS",
+                "error": "",
+                "finalStatus": "Won"
+            },
+            {
+                "level": 50,
+                "seed": 492922,
+                "actions": 37,
+                "verifiedActions": 37,
+                "status": "PASS",
+                "error": "",
+                "finalStatus": "Won"
+            }
+        ]
+    }
+}

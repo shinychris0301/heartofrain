@@ -1,0 +1,194 @@
+{
+  "level": 80,
+  "columns": 8,
+  "rows": 11,
+  "gridTopDown": [
+    "EE?y??EE",
+    "EEyrgrEE",
+    "EE??r?EE",
+    "EEEEEEEE",
+    "EEEEEEEE",
+    "BBEEEEBB",
+    "BBEEEEBB",
+    "BBBBBBBB",
+    "BBBBBBBB",
+    "JJJJJJRR",
+    "JJJJJJ##"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 23,
+  "goals": {
+    "cameras": 3,
+    "lights": 24,
+    "eggs": 36,
+    "purpleFloor": 86,
+    "syrupBottles": 1
+  },
+  "actors": [
+    {
+      "type": "LightCabinet",
+      "anchor": [
+        0,
+        5
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "lights": 4
+    },
+    {
+      "type": "LightCabinet",
+      "anchor": [
+        6,
+        5
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "lights": 4
+    },
+    {
+      "type": "LightCabinet",
+      "anchor": [
+        0,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "lights": 4
+    },
+    {
+      "type": "LightCabinet",
+      "anchor": [
+        2,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "lights": 4
+    },
+    {
+      "type": "LightCabinet",
+      "anchor": [
+        4,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "lights": 4
+    },
+    {
+      "type": "LightCabinet",
+      "anchor": [
+        6,
+        7
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "lights": 4
+    },
+    {
+      "type": "Camera",
+      "anchor": [
+        0,
+        9
+      ],
+      "footprint": [
+        2,
+        2
+      ]
+    },
+    {
+      "type": "Camera",
+      "anchor": [
+        2,
+        9
+      ],
+      "footprint": [
+        2,
+        2
+      ]
+    },
+    {
+      "type": "Camera",
+      "anchor": [
+        4,
+        9
+      ],
+      "footprint": [
+        2,
+        2
+      ]
+    },
+    {
+      "type": "SyrupBottle",
+      "anchor": [
+        6,
+        9
+      ],
+      "footprint": [
+        2,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_2428fde6-0af1-4f2f-90c6-88af67626845/Screens/20261119T064533_146498800_BS_L080_Opening.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_80_FIELD_NOTES.md",
+      "sha256": "0fc0ddf9883e0e2dc73a9442e85f0a787db4af8adfdb4fd8d3c950b5d28e6243"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      243.7,
+      480.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "Three center openings contain event powers and a selected Orb starter.",
+    "Purple device hit thresholds are not established by this opening."
+  ],
+  "floor": null,
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred"
+}

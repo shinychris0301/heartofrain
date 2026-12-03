@@ -1,0 +1,103 @@
+{
+  "level": 57,
+  "columns": 9,
+  "rows": 10,
+  "gridTopDown": [
+    "byyrGEEEE",
+    "rrgyGEEEE",
+    "rbryGEEEE",
+    "y?rrGEEEE",
+    "ryyrGEEEE",
+    "GGGGGGGGG",
+    "BBBB#BBBB",
+    "BBBB#BBBB",
+    "##BB#BB##",
+    "##BB#BB##"
+  ],
+  "legend": {
+    "#": "outside board",
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "?": "regular tile obscured or replaced by external starter/event power",
+    "E": "Gothic Egg",
+    "G": "Ghost Box housing",
+    "B": "colored-bulb cabinet cell"
+  },
+  "moves": 19,
+  "goals": {
+    "bulbs": 24,
+    "ghosts": 22,
+    "eggs": 20
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_fb241dd1-ce44-47ee-beff-5c4b941d7e42/Screens/20261112T012336_651332200_BS_L057_Play_after.png",
+      "sha256": "6de9c9da985cf15eda5c695fe5e106748ba92199568e6a88a3e3e5d78ddbad60"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_57_FIELD_NOTES.md",
+      "sha256": "5d4c050ad42353a8ac2fc430436cfe698a755c7f413efae5c1729800b02a0ea9"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      89,
+      461
+    ],
+    "pitch": [
+      90.3,
+      90.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "bulbCabinet",
+      "x": 0,
+      "row": 6,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 2,
+      "row": 6,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 5,
+      "row": 6,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 7,
+      "row": 6,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 2,
+      "row": 8,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 5,
+      "row": 8,
+      "width": 2,
+      "height": 2
+    }
+  ],
+  "uncertainties": [
+    "Fourteen visible Ghost Box housings contain22 ghost goals; per-box release/HP is not established.",
+    "Timed Rocket starter hides underlying regular color at column1 row3."
+  ]
+}

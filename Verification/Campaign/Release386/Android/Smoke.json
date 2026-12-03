@@ -1,0 +1,49 @@
+{
+    "surface":  "LDPlayer index 15, ReleaseFeatures371, Android 14",
+    "version":  "0.9.197",
+    "versionCode":  386,
+    "apkSHA256":  "30553aff3b901c79b15933bbd8a3bfdbc761651bbe412a6d2f19ca3f748d9cdd",
+    "upgrade":  "Install.json",
+    "startedGameLevel":  false,
+    "home":  {
+                 "chapter":  3,
+                 "nextLevelDisplayed":  101,
+                 "opened":  true,
+                 "afterPreview":  "Images/HomeAfterLevelPreview.webp"
+             },
+    "returningChapterReward":  {
+                                   "chapter":  2,
+                                   "previouslyPaid":  true,
+                                   "acknowledged":  true,
+                                   "additionalGrant":  false,
+                                   "capture":  "Images/ColdLaunch.webp"
+                               },
+    "dailyGift":  {
+                      "automaticallyOpened":  true,
+                      "offerCoins":  50,
+                      "day":  1,
+                      "dismissedWithClose":  true,
+                      "claimCount":  0,
+                      "pending":  false,
+                      "capture":  "Images/AfterChapterAcknowledgement.webp"
+                  },
+    "preLevel":  {
+                     "level":  101,
+                     "goal":  "volt",
+                     "count":  48,
+                     "icon":  "Pink Volt, uncropped",
+                     "numberPosition":  "Bottom right",
+                     "closedToHome":  true,
+                     "capture":  "Images/Level101PreLevel.webp"
+                 },
+    "savedProgressAndBalancesUnchanged":  true,
+    "attemptCount":  100,
+    "activeAttempts":  0,
+    "pendingCheckouts":  0,
+    "processErrors":  {
+                          "pid":  3156,
+                          "androidRuntimeErrors":  0,
+                          "unityErrors":  0
+                      },
+    "scope":  "Existing test save with 100 completed levels. Only the current pre-level objective was observed. On-board assets and gameplay-only controls were not exercised."
+}

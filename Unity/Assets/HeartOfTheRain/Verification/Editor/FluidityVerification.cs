@@ -25,6 +25,11 @@ namespace HeartOfTheRain.Verification
             var a=AssetDatabase.LoadAssetAtPath<M68CelebrationAssets>(Resource);if(!a){a=ScriptableObject.CreateInstance<M68CelebrationAssets>();AssetDatabase.CreateAsset(a,Resource);}
             T Load<T>(string path) where T:UnityEngine.Object {var result=AssetDatabase.LoadAssetAtPath<T>(Root+path);if(!result)throw new Exception("Missing M68 asset "+path);return result;}
             a.master=Load<Texture2D>("Art/Dariya_Master.png");a.blink=Load<Texture2D>("Mesh/Dariya_Blink_Texture.png");a.reduced=Load<Texture2D>("Art/Dariya_Reduced_Motion.png");a.halo=Load<Texture2D>("Art/Celebration_Halo.png");a.star=Load<Texture2D>("Art/Celebration_Star.png");
+            a.crystal=Load<Texture2D>("Resources/M68Dariya/Gemstone.png");
+            a.crystalContact=Load<Texture2D>("Resources/M68Dariya/GemstoneContact.png");
+            a.crystalGlint=Load<Texture2D>("Resources/M68Dariya/GemstoneGlint.png");
+            a.crystalGlow=Load<Texture2D>("Resources/M68Dariya/GemstoneGlow.png");
+            a.crystalGrip=Load<Shader>("Resources/M68Dariya/GemstoneGrip.shader");
             a.clipJson=Load<TextAsset>("Mesh/Dariya_Mesh_Clip.json");a.effectsJson=Load<TextAsset>("Data/Effects_Timeline.json");a.designJson=Load<TextAsset>("Data/Effects_Design.json");a.positions=Load<TextAsset>("Mesh/Dariya_Positions.f32.bytes");a.uv=Load<TextAsset>("Mesh/Dariya_UV.f32.bytes");a.indices=Load<TextAsset>("Mesh/Dariya_Indices.i32.bytes");a.sound=Load<AudioClip>("Audio/Celebration_Win.wav");a.blendShader=Shader.Find("HeartOfTheRain/M68MeshBlend");
             EditorUtility.SetDirty(a);AssetDatabase.SaveAssets();a.Prepare();
         }

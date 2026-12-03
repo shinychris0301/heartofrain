@@ -13,7 +13,7 @@ using EnhancedTouchSupport = UnityEngine.InputSystem.EnhancedTouch.EnhancedTouch
 namespace HeartOfTheRain.M47 {
     [DisallowMultipleComponent]
     public sealed partial class GameplayScreen:MonoBehaviour {
-        public GameplayUIAssets uiAssets;[Range(1,50)]public int initialLevel=1;public bool showLevelIntro=true;public bool boardRecoil=true;public float playbackSpeed=1;
+        public GameplayUIAssets uiAssets;[Min(1)]public int initialLevel=1;public bool showLevelIntro=true;public bool boardRecoil=true;public float playbackSpeed=1;
         public Sprite PlayerAvatar {get;set;}
         // Refill seed for the first load; 0 keeps the authored tileSeed (review
         // scenes, fixtures). The connected flow passes the attempt's seed.
@@ -141,17 +141,29 @@ namespace HeartOfTheRain.M47 {
         bool hintsEnabled=true,startingCreationPending;
         readonly HeartOfTheRain.App.Settings.IdleHintGate hintGate=new HeartOfTheRain.App.Settings.IdleHintGate();
         readonly SpriteRenderer[] hintSprites=new SpriteRenderer[2];Cell[] hintCells;
+        bool cameraLesson,cameraHintChecked;
+        Cell[] cameraHint;
+        public void BeginCameraLesson(){cameraLesson=true;ResetHint();}
         public bool HintsEnabled {get{return hintsEnabled;}set{hintsEnabled=value;ResetHint();}}
-        void ResetHint(){hintGate.Reset();hintCells=null;foreach(var sr in hintSprites)if(sr)sr.enabled=false;}
+        void ResetHint(){hintGate.Reset();hintCells=null;cameraHintChecked=false;cameraHint=null;foreach(var sr in hintSprites)if(sr)sr.enabled=false;}
         void UpdateHint()
         {
-            bool eligible=hintsEnabled&&!board.LaserOpeningPending442&&!board.OpeningAtlasPending&&!board.OpeningHammerPending&&!board.GuidedOpeningRamPending&&!board.GuidedOpeningAxePending&&CanAct&&selected==null&&pressed==null&&boosterSelection<0;
+            bool cartLesson=board.MillCartOpeningPending;
+            bool eligible=(hintsEnabled||cartLesson||cameraLesson)&&!EarlyMatchActive&&!board.LaserOpeningPending442&&!board.OpeningAtlasPending&&!board.OpeningHammerPending&&!board.GuidedOpeningRamPending&&!board.GuidedOpeningAxePending&&CanAct&&(cartLesson||selected==null)&&pressed==null&&boosterSelection<0;
             if(!eligible){ResetHint();return;}
-            if(hintGate.Tick(Time.unscaledDeltaTime,true))
+            if(cameraLesson&&!cameraHintChecked)
+            {
+                cameraHint=board.CameraLessonHint();
+                cameraHintChecked=true;
+                if(cameraHint==null)cameraLesson=false;
+            }
+            if(cartLesson)hintCells=board.Level.millCartOpeningSwap;
+            else if(cameraHint!=null)hintCells=cameraHint;
+            else if(hintsEnabled&&hintGate.Tick(Time.unscaledDeltaTime,true))
             {
                 var swaps=board.LegalSwaps();
                 if(swaps.Count>0)hintCells=swaps[0];
-                else {var p=board.Pieces.Values.FirstOrDefault(v=>v.family=="power");if(p!=null)hintCells=new[]{new Cell(p.x,p.y)};}
+                else {var p=board.Pieces.Values.FirstOrDefault(v=>v.family=="power"&&v.Swappable);if(p!=null)hintCells=new[]{new Cell(p.x,p.y)};}
             }
             if(hintCells==null)return;
             for(int i=0;i<hintCells.Length;i++)
@@ -201,14 +213,14 @@ namespace HeartOfTheRain.M47 {
 #endif
             gestureGate.Interrupt();
         }
-        void OnDisable(){UnsubscribeStartupCamera79();pendingGesture.Clear();CancelPointer();
+        void OnDisable(){UnsubscribeStartupCamera79();pendingGesture.Clear();CancelPointer();if(hud)hud.SetBoosterFocus(-1,null,default);
 #if ENABLE_INPUT_SYSTEM
             EnhancedTouchSupport.Disable();
 #endif
         }
         void CancelPointer(){ResetHint();pressed=null;selected=null;boosterSelection=-1;gestureGate.Interrupt();}
         void OnApplicationFocus(bool focused){if(!focused){pendingGesture.Clear();CancelPointer();if(Ready&&!ReviewInputBlocked){if(!hud.IsBlocking)hud.ShowPause();else SetPause(true);}}}
-        void Start(){Application.targetFrameRate=60;QualitySettings.vSyncCount=0;Screen.orientation=ScreenOrientation.Portrait;assets=uiAssets==null?null:uiAssets.boards;if(assets==null){Debug.LogError("Assign the supplied M46Assets.asset.");enabled=false;return;}bank=new M46AtlasBank(assets);RetainHudTextures();var cameraObject=new GameObject("M46 Review Camera");cameraObject.transform.SetParent(transform,false);view=cameraObject.AddComponent<Camera>();view.orthographic=true;view.clearFlags=CameraClearFlags.SolidColor;view.backgroundColor=new Color(.055f,.09f,.14f);view.transform.localPosition=new Vector3(0,0,-10);bodyMaterial=new Material(uiAssets.bodyShader!=null?uiAssets.bodyShader:Shader.Find("Sprites/Default"));feedback=gameObject.AddComponent<GameplayFeedback>();feedback.assets=uiAssets;hud=gameObject.AddComponent<GameplayHUD>();hud.assets=uiAssets;hud.feedback=feedback;hud.PlayerAvatar=PlayerAvatar;hud.BoosterPressed=SelectBooster;hud.PauseChanged=SetPause;hud.RetryPressed=()=>Load(levelIndex,0,"retry");hud.ContinuePressed=()=>Load(Mathf.Min(49,levelIndex+1),0,"continue");hud.Build();
+        void Start(){Application.targetFrameRate=60;QualitySettings.vSyncCount=0;Screen.orientation=ScreenOrientation.Portrait;assets=uiAssets==null?null:uiAssets.boards;if(assets==null){Debug.LogError("Assign the supplied M46Assets.asset.");enabled=false;return;}bank=new M46AtlasBank(assets);RetainHudTextures();var cameraObject=new GameObject("M46 Review Camera");cameraObject.transform.SetParent(transform,false);view=cameraObject.AddComponent<Camera>();view.orthographic=true;view.clearFlags=CameraClearFlags.SolidColor;view.backgroundColor=new Color(.055f,.09f,.14f);view.transform.localPosition=new Vector3(0,0,-10);bodyMaterial=new Material(uiAssets.bodyShader!=null?uiAssets.bodyShader:Shader.Find("Sprites/Default"));feedback=gameObject.AddComponent<GameplayFeedback>();feedback.assets=uiAssets;hud=gameObject.AddComponent<GameplayHUD>();hud.assets=uiAssets;hud.feedback=feedback;hud.PlayerAvatar=PlayerAvatar;hud.BoosterPressed=SelectBooster;hud.PauseChanged=SetPause;hud.RetryPressed=()=>Load(levelIndex,0,"retry");hud.ContinuePressed=()=>Load(Mathf.Min(assets.levels.Length-1,levelIndex+1),0,"continue");hud.Build();
             brightBoardMaterial=uiAssets.boardSurfaceShader!=null?new Material(uiAssets.boardSurfaceShader):bodyMaterial;
             backdropMaterial=uiAssets.backdropShader!=null?new Material(uiAssets.backdropShader):bodyMaterial;
             var bg=new GameObject("Courtyard background");bg.transform.SetParent(transform,false);backdrop=bg.AddComponent<SpriteRenderer>();backdrop.sprite=uiAssets.Get("Gameplay_Backdrop");backdrop.sortingOrder=-100;backdrop.sharedMaterial=backdropMaterial;
@@ -224,7 +236,7 @@ namespace HeartOfTheRain.M47 {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             startupQueue79=Array.Empty<BoardStep>();startupResources79=null;
 #endif
-            pendingGesture.Clear();ResetHint();gestureGate.Interrupt();touchFrame=false;
+            pendingGesture.Clear();cameraLesson=false;lessonFrom=lessonTo=null;hammerStage=0;ResetHint();gestureGate.Interrupt();touchFrame=false;
             StopAllCoroutines();powerPreparationOwner=null;powerPreparationGeometry=null;queuePresentationPrefetches=0;preparing=false;if(root!=null)root.gameObject.SetActive(false);if(board!=null){bank.Dispose();bank=new M46AtlasBank(assets);RetainHudTextures();}
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             bank.VerificationSkipCachedLookup=VerificationSkipFastCache;
@@ -240,7 +252,47 @@ namespace HeartOfTheRain.M47 {
             if(soil443!=null){soil443.Dispose();soil443=null;}soilCleared443.Clear();if(connectedFloor!=null){connectedFloor.Dispose();connectedFloor=null;}if(floorVisual!=null){floorVisual.Dispose();floorVisual=null;}if(activeBoardVisual!=null){activeBoardVisual.Dispose();activeBoardVisual=null;}floorCells.Clear();floorShownKeys.Clear();floorNextKeys.Clear();floorRevealAt.Clear();floorRevealDone.Clear();shownFloor=null;hud.CoveredFloorGoalIcon=null;hud.VioletGoalIcon=null;hud.SafeDesign416=false;hud.EmeraldGoalIcon=null;hud.GuardianSealGoalIcon442=null;if(emeraldVisual!=null){emeraldVisual.Dispose();emeraldVisual=null;}if(safeVisual!=null){safeVisual.Dispose();safeVisual=null;}if(grassBed!=null){grassBed.Dispose();grassBed=null;}
             if(root!=null){root.gameObject.SetActive(false);Destroy(root.gameObject);}root=new GameObject("Live board").transform;root.SetParent(transform,false);
             foreach(var sr in pool)sr.transform.SetParent(root,false);
-            var paletteDefinition402=LevelDataForLoad();board=pendingCheckpoint==null?new BoardModel(RegularTiles402.Upgrade(paletteDefinition402),replaySeed):BoardModel.FromGameplayCheckpoint402(paletteDefinition402,pendingCheckpoint);pendingCheckpoint=null;StartingPowerError=null;HasStartedWithPowers=false;if(pendingStartingPowers!=null){string grantError;HasStartedWithPowers=board.TryPlaceStartingPowers(pendingStartingPowers,out grantError);if(!HasStartedWithPowers)StartingPowerError=grantError;pendingStartingPowers=null;}CurrentSeed=replaySeed==0?(uint)Math.Max(1,board.Level.tileSeed):replaySeed;idle=board.Snapshot();presentation=new BoardPresentation{columns=board.Level.columns,rows=board.Level.rows,SoilClear443=board.Level.soilClearVersion443==1,EggScatter453=(board.Level.globalLevel==41||board.Level.globalLevel==42||board.Level.globalLevel==43||board.Level.globalLevel==44||board.Level.globalLevel==45||board.Level.globalLevel==49||board.Level.globalLevel==50)&&board.Level.fallingEggs,EggBedTransport455=board.Level.eggBedTransportVersion455==1,EmeraldBank451=board.Level.emeraldBankVersion451==1,laserPowerBarriers=board.Level.laserPowerBarriers,GuardianSeal442=board.Level.guardianSealVersion442==1,GuardianRight452=board.Level.guardianRayDirection452==1,EmeraldPayload422=EmeraldColumnVisual417.EnabledPayload422(board.Level),EmeraldVertical421=EmeraldColumnVisual417.EnabledVertical421(board.Level),EmeraldSingleSleeve=board.Level.FloorRevealedByEmerald,EmeraldSlate428=EmeraldColumnVisual417.EnabledSlate428(board.Level),EmeraldMixed419=EmeraldColumnVisual417.EnabledMixed419(board.Level),EmeraldBars418=EmeraldColumnVisual417.EnabledHorizontal418(board.Level),EmeraldReverse440=board.Level.globalLevel==28&&board.Level.floorTransportVersion==2,EmeraldSoilBars444=EmeraldColumnVisual417.EnabledSoilBars444(board.Level),EmeraldColumns417=EmeraldColumnVisual417.EnabledFor(board.Level),CabinetColors431=board.Level.cabinetColorVersion==1,VaultTwenty430=board.Level.globalLevel==20&&SafePresentation416.EnabledFor(board.Level),GrassViolets413=ConnectedGrassBed413.EnabledFor(board.Level),FlowerGrass447=board.Level.globalLevel==35&&board.Level.guardianSealVersion442==1,SpiritRefill439=board.Level.spiritRefillVersion==1||board.Level.FloorRevealedByEmerald};if(board.Goals.ContainsKey("floor")||board.Level.obstacles.Any(o=>o.family=="safe")){floorVisual=new CoveredFloorVisual255(board.Level,includeBoardGraphics:false);if(board.Goals.ContainsKey("floor"))hud.CoveredFloorGoalIcon=floorVisual.Tile;}startingCreationPending=HasStartedWithPowers&&idle.pieces.Any(p=>p.family=="power");foreach(var p in assets.debrisProfiles){var profile=JsonUtility.FromJson<DebrisProfile>(p.metadata.text);foreach(var piece in profile.pieces){if(piece.scaleMultiplier<=0)piece.scaleMultiplier=1;if(piece.spinMultiplier<=0)piece.spinMultiplier=1;}presentation.profiles.Add(p.family,profile);}
+            var paletteDefinition402=LevelDataForLoad();board=pendingCheckpoint==null?new BoardModel(RegularTiles402.Upgrade(paletteDefinition402),replaySeed):BoardModel.FromGameplayCheckpoint402(paletteDefinition402,pendingCheckpoint);pendingCheckpoint=null;StartingPowerError=null;HasStartedWithPowers=false;if(pendingStartingPowers!=null){string grantError;HasStartedWithPowers=board.TryPlaceStartingPowers(pendingStartingPowers,out grantError);if(!HasStartedWithPowers)StartingPowerError=grantError;pendingStartingPowers=null;}CurrentSeed=replaySeed==0?(uint)Math.Max(1,board.Level.tileSeed):replaySeed;idle=board.Snapshot();presentation=new BoardPresentation{columns=board.Level.columns,rows=board.Level.rows,SoilClear443=board.Level.soilClearVersion443==1,EggScatter453=(board.Level.globalLevel==41||board.Level.globalLevel==42||board.Level.globalLevel==43||board.Level.globalLevel==44||board.Level.globalLevel==45||board.Level.globalLevel==49||board.Level.globalLevel==50||board.Level.UsesReferenceCampaign)&&board.Level.fallingEggs,EggBedTransport455=board.Level.eggBedTransportVersion455==1,EmeraldBank451=board.Level.emeraldBankVersion451==1,laserPowerBarriers=board.Level.laserPowerBarriers,GuardianSeal442=board.Level.guardianSealVersion442==1,GuardianRight452=board.Level.guardianRayDirection452==1,EmeraldPayload422=EmeraldColumnVisual417.EnabledPayload422(board.Level),EmeraldVertical421=EmeraldColumnVisual417.EnabledVertical421(board.Level),EmeraldSingleSleeve=board.Level.FloorRevealedByEmerald,EmeraldSlate428=EmeraldColumnVisual417.EnabledSlate428(board.Level),EmeraldMixed419=EmeraldColumnVisual417.EnabledMixed419(board.Level),EmeraldBars418=EmeraldColumnVisual417.EnabledHorizontal418(board.Level),EmeraldReverse440=board.Level.globalLevel==28&&board.Level.floorTransportVersion==2,EmeraldSoilBars444=EmeraldColumnVisual417.EnabledSoilBars444(board.Level),EmeraldColumns417=EmeraldColumnVisual417.EnabledFor(board.Level),CabinetColors431=board.Level.cabinetColorVersion==1,VaultTwenty430=board.Level.globalLevel==20&&SafePresentation416.EnabledFor(board.Level),GrassViolets413=ConnectedGrassBed413.EnabledFor(board.Level),FlowerGrass447=ConnectedGrassBed413.StartsWithFlowers(board.Level),SpiritRefill439=board.Level.spiritRefillVersion==1||board.Level.FloorRevealedByEmerald};if(board.Goals.ContainsKey("floor")||board.Level.obstacles.Any(o=>o.family=="safe")){floorVisual=new CoveredFloorVisual255(board.Level,includeBoardGraphics:false);if(board.Goals.ContainsKey("floor"))hud.CoveredFloorGoalIcon=floorVisual.Tile;}startingCreationPending=HasStartedWithPowers&&idle.pieces.Any(p=>p.family=="power");foreach(var p in assets.debrisProfiles){var profile=JsonUtility.FromJson<DebrisProfile>(p.metadata.text);foreach(var piece in profile.pieces){if(piece.scaleMultiplier<=0)piece.scaleMultiplier=1;if(piece.spinMultiplier<=0)piece.spinMultiplier=1;}presentation.profiles.Add(p.family,profile);}
+            bank.ConfigureChapterTwoReference(board.Level.chapterTwoReferenceVersion==1);
+            presentation.TurtleRoll51=board.Level.turtleRollVersion==1;
+            presentation.RetireShellClearedObstacles = board.Level.globalLevel >= 73 && board.Level.UsesTurtleRoll;
+            presentation.TurtleRemovalFamilyAtContact = board.Level.globalLevel switch
+            {
+                60 => "egg",
+                64 => "pumpkin",
+                67 => "crate",
+                _ => null
+            };
+            bank.ConfigureTurtle51(presentation.TurtleRoll51);
+            presentation.ReferenceChapterTwo=board.Level.chapterTwoReferenceVersion==1;
+            presentation.ConfigureGapTransit(board.Level);
+            presentation.FallingKnightBank=board.Level.referenceKnightReserve>0;
+            presentation.CameraBindingPresentationEnabled=board.Level.cameraBindingVersion==1;
+            int globalLevel = board.Level.globalLevel;
+            presentation.SyrupBottleDischargeEffects = presentation.ReferenceChapterTwo && board.Level.UsesTimedSyrupDischarge;
+            presentation.SyrupBottleDamageEffects = presentation.SyrupBottleDischargeEffects && globalLevel >= 72;
+            presentation.ConcealedPumpkinReveal69 = presentation.ReferenceChapterTwo && board.Level.globalLevel == 69;
+            presentation.ReferenceEmeraldVisual417=EmeraldColumnVisual417.EnabledReference(board.Level);
+            if(presentation.ReferenceChapterTwo&&board.Level.obstacles.Any(obstacle=>obstacle.family=="violet"))presentation.EggBedTransport455=true;
+            if(board.Level.referenceVault!=null&&board.Level.referenceVault.width>0){presentation.ReferenceVaultWidth=board.Level.referenceVault.width;presentation.ReferenceVaultHeight=board.Level.referenceVault.height;}
+            hud.ReferenceObstacleIcons=board.Level.chapterTwoReferenceVersion==1;
+            hud.TurtleIcons51=presentation.TurtleRoll51;
+            hud.MillCartGoalIcon=presentation.TurtleRoll51?M46AtlasBank.ChapterTwoGoalSprite("turtle_1"):board.Level.chapterTwoReferenceVersion==1?M46AtlasBank.ChapterTwoGoalSprite("armadillo_1"):null;
+            if(hud.MillCartGoalIcon)bank.RetainExternalTexture(hud.MillCartGoalIcon.texture);
+            if (board.Goals.ContainsKey("pumpkin")) {
+                // The HUD can reuse this icon after a retry resets the board texture cache.
+                var pumpkinIcon = uiAssets.Get(GameplayHUD.GoalSprite("pumpkin"));
+                if (pumpkinIcon) bank.RetainExternalTexture(pumpkinIcon.texture);
+            }
+            if (board.Goals.ContainsKey("camera")) {
+                // The HUD keeps the intact icon through all four board damage stages.
+                var cameraIcon = uiAssets.Get(GameplayHUD.GoalSprite("camera"));
+                if (cameraIcon) bank.RetainExternalTexture(cameraIcon.texture);
+            }
+            if (board.Goals.ContainsKey("syrupbottle")) {
+                var bottleIcon = uiAssets.Get(GameplayHUD.GoalSprite("syrupbottle"));
+                if (bottleIcon) bank.RetainExternalTexture(bottleIcon.texture);
+            }
             if(board.Level.obstacles.Any(o=>o.family=="laser")){
                 var laserDebris=Resources.Load<TextAsset>("HOTR_Laser342/Laser_Debris");
                 if(laserDebris==null)throw new InvalidOperationException("Laser debris profile is missing");
@@ -277,6 +329,10 @@ namespace HeartOfTheRain.M47 {
             if(EmeraldColumnVisual417.EnabledMixed419(board.Level)){emeraldVisual=new EmeraldColumnVisual417(board.Level,root,false,true);hud.EmeraldGoalIcon=emeraldVisual.Icon;}if(EmeraldColumnVisual417.EnabledHorizontal418(board.Level)){emeraldVisual=new EmeraldColumnVisual417(board.Level,root,true);hud.EmeraldGoalIcon=emeraldVisual.Icon;}if(EmeraldColumnVisual417.EnabledFor(board.Level)){emeraldVisual=new EmeraldColumnVisual417(board.Level,root);hud.EmeraldGoalIcon=emeraldVisual.Icon;}if(SafePresentation416.EnabledFor(board.Level)){safeVisual=new SafeVisual416(board.Level,root);hud.SafeDesign416=true;}if(ConnectedGrassBed413.EnabledFor(board.Level)){grassBed=new ConnectedGrassBed413(board.Level,root);hud.VioletGoalIcon=grassBed.Icon;}if(ConnectedFloorSurface407.EnabledFor(board.Level))connectedFloor=new ConnectedFloorSurface407(board.Level,root);
             else if(ConnectedSoil443.EnabledFor(board.Level))soil443=new ConnectedSoil443(board.Level,root);
             else if(board.Goals.ContainsKey("floor"))foreach(int key in board.Active.OrderBy(k=>k)){int x=key%board.Level.columns,y=key/board.Level.columns;var cell=Make("Floor "+x+"/"+y,2);cell.sprite=floorVisual.Tile;cell.sharedMaterial=bodyMaterial;cell.transform.localPosition=Position(x,y);cell.enabled=false;floorCells.Add(key,cell);}
+            // These reference meshes share resource textures with the sprite cache,
+            // but their direct material draws never touch the cache's LRU clock.
+            if(SafePresentation416.ReferenceVault(board.Level))bank.RetainExternalTexture(safeVisual.Preview.texture);
+            if(board.Level.chapterTwoReferenceVersion==1&&grassBed!=null)bank.RetainExternalTexture(grassBed.FlowerTexture447);
             foreach(var exit in board.Level.deliveryExits??new Cell[0]){var sr=Make("Jar exit",4);sr.sprite=bank.Whole("exit",assets.exitMarker,.78f,true);sr.transform.localPosition=Position(exit.x,exit.y-.39f);}
             selection=Make("Selected cell",14);selectionSprite=uiAssets.Get("Focus_Cell");selection.sprite=selectionSprite;selection.color=Color.white;selection.transform.localScale=Vector3.one*(.94f/selectionSprite.bounds.size.x);selection.enabled=false;
             CreateSafeCounter();
@@ -290,7 +346,7 @@ namespace HeartOfTheRain.M47 {
         IEnumerator PrepareLevel(){
             yield return bank.Prewarm(bank.CommonResources(idle,board.Level.activeColors));
             if(board.Level.guardianSealVersion442==1)yield return bank.Prewarm(new[]{"HOTR_Guardian442/Guardian_HP1","HOTR_Guardian442/Guardian_HP2","HOTR_Guardian442/Guardian_HP3","HOTR_Guardian442/Guardian_Fragment","HOTR_Guardian442/Guardian_AbsorbBurst_R2"});
-            if(board.Level.globalLevel==35&&board.Level.guardianSealVersion442==1)yield return bank.Prewarm(new[]{"HOTR_Flowers447/Petal"});
+            if(ConnectedGrassBed413.StartsWithFlowers(board.Level))yield return bank.Prewarm(new[]{"HOTR_Flowers447/Petal"});
             if(bank.LoadError==null&&startingCreationPending){var visual=new BoardStep{before=idle,after=idle};visual.created.AddRange(idle.pieces.Where(p=>p.family=="power"));yield return bank.Prewarm(bank.RequiredResources(new[]{visual}));}
             if(bank.LoadError!=null){StartingPowerError=bank.LoadError;uiHint="Unable to load effects. Restart this level.";InitializationComplete=true;hud.ShowPause();yield break;}
             if(PresentationWarmupEnabled){yield return bank.WarmCommonFrames();if(CratePreparationEnabled)yield return bank.WarmObstacleFrames(idle,ObstacleWarmBatch);yield return WarmRenderers();
@@ -380,7 +436,10 @@ namespace HeartOfTheRain.M47 {
             }
         }
         void Next(){var completed=current;if(current!=null)idle=current.after;if(queueIndex>=queue.Count){if(HoldStartupTail79())return;current=null;idle=board.Snapshot();queue.Clear();queueIndex=0;ClearCommandResources();if(completed==null||completed.kind!="reject")TurnSettled?.Invoke(board.Status);message=board.Status=="Playing"?"Ready Â· "+board.Moves+" moves remaining":board.Status;return;}if(!bank.Ready(CurrentPhaseResources())){current=null;if(!preparing)StartCoroutine(PrepareQueue());return;}current=queue[queueIndex++];inputStableAt=BoardPlayback.InputStableAt(current);inputTail=true;for(int i=queueIndex;i<queue.Count;i++)if(queue[i].kind!="settled"){inputTail=false;break;}started=clock;presentation.Add(current,started);message=current.label;feedback.Begin(current);feedback.Sample(0);StepStarted?.Invoke(current);}
-        void Accept(TurnResult result){var owner=board;if(!result.accepted){uiHint=result.reason;feedback.Play("ui_invalid",.65f);return;}ModelTurnAccepted?.Invoke(result);if(owner!=board)return;uiHint="";Enqueue(result.steps);}
+        void Accept(TurnResult result){var owner=board;if(!result.accepted){uiHint=result.reason;feedback.Play("ui_invalid",.65f);return;}ModelTurnAccepted?.Invoke(result);if(owner!=board)return;uiHint="";
+            // The model has already moved. A playback build fault must resync the screen and release
+            // input through the presentation-fault path instead of escaping Update with stale steps queued.
+            try{Enqueue(result.steps);}catch(Exception error) when(owner==board){FailTurnPresentation(error,owner);}}
         void AcceptPlayer(TurnResult result,string kind,int x,int y,int toX=-1,int toY=-1,int booster=-1){
             var owner=board;PlayerActionCompleted?.Invoke(new PlayerActionRecord{kind=kind,x=x,y=y,toX=toX,toY=toY,booster=booster,accepted=result.accepted,reason=result.reason});
             if(owner==board)Accept(result);
@@ -400,8 +459,10 @@ namespace HeartOfTheRain.M47 {
             uiHint="";selected=pressed=null;boosterSelection=-1;pendingGesture.Clear();feedback.Play("ui_invalid",.65f);
         }
         void PlayerSwap(int x,int y,int targetX,int targetY){
+            if(EarlyMatchActive && (Busy || !LessonSwipe(x,y,targetX,targetY)))return;
             if(Busy){if(CanBuffer&&pendingGesture.Capture(board,x,y,targetX,targetY)){selected=pressed=null;gestureGate.Interrupt();feedback.Play("ui_select",.45f);}return;}
             var commandOwner=board;TurnResult result;try{result=Command(()=>board.Swap(x,y,targetX,targetY));}catch(Exception e){Fault(e,"swap");return;}
+            if(result.accepted&&EarlyMatchActive)AdvanceMatchLesson(result);
             AcceptPlayer(result,"swap",x,y,targetX,targetY);
             if(commandOwner!=board)return;
             if(!result.accepted&&result.reason=="No match"){
@@ -409,17 +470,22 @@ namespace HeartOfTheRain.M47 {
                 reject.motion.Add(new HeartOfTheRain.M46.Motion{id=a.id,fromX=x,fromY=y,toX=targetX,toY=targetY});reject.motion.Add(new HeartOfTheRain.M46.Motion{id=b.id,fromX=targetX,fromY=targetY,toX=x,toY=y});Enqueue(new[]{reject});
             }
         }
-        void PlayerTap(int x,int y){if(Busy){if(CanBuffer&&pendingGesture.Capture(board,x,y)){selected=pressed=null;gestureGate.Interrupt();feedback.Play("ui_select",.45f);}return;}
-            TurnResult result;try{result=Command(()=>board.Tap(x,y));}catch(Exception e){Fault(e,"tap");return;}AcceptPlayer(result,"tap",x,y);}
+        void PlayerTap(int x,int y){
+            if(EarlyMatchActive && (Busy || lessonTo!=null || lessonFrom.x!=x || lessonFrom.y!=y))return;
+            if(board.OpeningHammerPending && hammerStage!=2)return;
+            if(Busy){if(CanBuffer&&pendingGesture.Capture(board,x,y)){selected=pressed=null;gestureGate.Interrupt();feedback.Play("ui_select",.45f);}return;}
+            TurnResult result;try{result=Command(()=>board.Tap(x,y));}catch(Exception e){Fault(e,"tap");return;}
+            if(result.accepted&&EarlyMatchActive)lessonFrom=lessonTo=null;
+            AcceptPlayer(result,"tap",x,y);}
         void ConsumeBufferedGesture(){
             if(!pendingGesture.HasPending)return;if(pause||ReviewInputBlocked||hud.IsBlocking||board.Status!="Playing"){pendingGesture.Clear();return;}
             Cell from,to;if(CanAct&&pendingGesture.Take(board,out from,out to)){gestureGate.Interrupt();if(to==null)PlayerTap(from.x,from.y);else PlayerSwap(from.x,from.y,to.x,to.y);}
         }
-        public void SelectBooster(int kind){if(board!=null&&board.LaserOpeningPending442)return;if(board!=null&&board.OpeningAtlasPending){if(kind==3&&CanAct){hud.ExplainOpeningAtlas441();feedback.Play("ui_select",.65f);}return;}if(board!=null&&board.GuidedOpeningAxePending){if(kind==1&&CanAct){if(!hud.OpeningAxeExplanationSeen432)hud.ExplainOpeningAxe432();else boosterSelection=1;feedback.Play("ui_select",.65f);}return;}if(board!=null&&board.GuidedOpeningRamPending){if(kind==2&&CanAct){if(!hud.OpeningRamExplanationSeen425)hud.ExplainOpeningRam425();else boosterSelection=2;feedback.Play("ui_select",.65f);}return;}if(board!=null&&board.OpeningHammerPending){if(kind==0&&CanAct)feedback.Play("ui_select",.65f);return;}if(!CanAct||kind<0||kind>3)return;
+        public void SelectBooster(int kind){if(EarlyMatchActive||board!=null&&(board.LaserOpeningPending442||board.LockerLessonRocket()!=null||board.MillCartOpeningPending))return;if(board!=null&&board.OpeningAtlasPending){if(kind==3&&CanAct){hud.ExplainOpeningAtlas441();feedback.Play("ui_select",.65f);}return;}if(board!=null&&board.GuidedOpeningAxePending){if(kind==1&&CanAct){if(!hud.OpeningAxeExplanationSeen432)hud.ExplainOpeningAxe432();else boosterSelection=1;feedback.Play("ui_select",.65f);}return;}if(board!=null&&board.GuidedOpeningRamPending){if(kind==2&&CanAct){if(!hud.OpeningRamExplanationSeen425)hud.ExplainOpeningRam425();else boosterSelection=2;feedback.Play("ui_select",.65f);}return;}if(board!=null&&board.OpeningHammerPending){if(kind==0&&CanAct){hammerStage=Math.Min(2,hammerStage+1);feedback.Play("ui_select",.65f);}return;}if(!CanAct||kind<0||kind>3)return;
             if(inventory.Count((BoosterKind)kind)<=0){ToolPurchaseRequested?.Invoke((BoosterKind)kind);return;}
             feedback.Play("ui_select",.65f,"select");if(kind==3){boosterSelection=-1;UseBooster(BoosterKind.Atlas,0,0);return;}
             boosterSelection=boosterSelection==kind?-1:kind;selected=null;uiHint=boosterSelection<0?"":new[]{"Hammer: choose a tile","Axe: choose a column","Ram: choose a row"}[kind];}
-        public void UseBooster(BoosterKind kind,int x,int y){if(!CanAct)return;
+        public void UseBooster(BoosterKind kind,int x,int y){if(!CanAct||EarlyMatchActive)return;
             TurnResult result;try{result=Command(()=>board.UseBooster(kind,x,y,inventory,CommitToolSpend==null?(Func<bool>)null:()=>CommitToolSpend(kind,x,y)));}catch(Exception e){Fault(e,"booster");return;}
             if(ToolSpendDeferred){ToolSpendDeferred=false;if(!result.accepted)return;}
             AcceptPlayer(result,"booster",x,y,booster:(int)kind);}
@@ -437,12 +503,14 @@ namespace HeartOfTheRain.M47 {
             TurnResult result;try{result=Command(()=>board.UseFreeOpeningAxe());}catch(Exception e){Fault(e,"opening_axe");return;}
             Accept(result);
         }
-        public void SetPause(bool value){pause=value;if(value){if(hud!=null)hud.SetLaserOpening442(false,0,Vector2.zero,Vector2.zero,0,false);pendingGesture.Clear();CancelPointer();}else pressed=null;if(feedback!=null)feedback.Pause(value);}
+        public void SetPause(bool value){pause=value;if(value){if(hud!=null){hud.SetLaserOpening442(false,0,Vector2.zero,Vector2.zero,0,false);hud.SetBoosterFocus(-1,null,default);}pendingGesture.Clear();CancelPointer();}else pressed=null;if(feedback!=null)feedback.Pause(value);}
         public void ResumeReview(){if(hud!=null)hud.Close(true);}
         // Same guard as focus loss: while the flow still blocks input (launch
         // window, settlement, celebration) no dialog may open.
         void OnApplicationPause(bool suspended){if(suspended&&Ready&&!ReviewInputBlocked){pressed=null;if(!hud.IsBlocking)hud.ShowPause();else SetPause(true);}}
-        void UpdateHUD(){var visible=presentation.DisplayGoalsLive(current,idle,clock-started,clock);int shownMoves=current!=null?current.after.moves:idle.moves;hud.UpdateState(board.Level.globalLevel,shownMoves,visible,inventory,boosterSelection,Busy,uiHint);
+        void UpdateHUD(){var visible=presentation.DisplayGoalsLive(current,idle,clock-started,clock);int shownMoves=current!=null?current.after.moves:idle.moves;
+            int focus=FocusedBooster();hud.UpdateState(board.Level.globalLevel,shownMoves,visible,inventory,focus,Busy,uiHint);
+            hud.SetBoosterFocus(focus,board,focus>=0?TutorialBoardScreenBounds():default);
             if(shownMoves==5&&previousMoves>5)feedback.Play("moves_low",.7f);previousMoves=shownMoves;
             if(!Busy&&!resultShown&&!DeferTerminalPresentation&&board.Status!="Playing"&&!presentation.GoalFlightsPending(clock)){resultShown=true;hud.ShowResult(board.Status=="Won",board.Level.globalLevel,board.Status);}}
         // Commands can spend a whole frame solving/preparing before Render
@@ -459,8 +527,39 @@ namespace HeartOfTheRain.M47 {
             advance=PlaybackOnsetAdvance(advance,Time.realtimeSinceStartupAsDouble,Time.timeScale*playbackSpeed);
             // Pose protection may shorten a stalled frame, but effects share this
             // clock: repay that time gradually so debris never runs slow afterwards.
-            float repaid=Mathf.Min(playbackDebt,advance*.5f);playbackDebt-=repaid;advance+=repaid;
-            while(current!=null&&advance>0){if(presentation.GuardianSeal442){advance=guardianImpact442.Filter(current,clock-started,advance);if(advance<=0)break;}float allowed=BoardPlayback.VisibleAdvance(current,advance,clock-started);playbackDebt=Mathf.Min(MaxPlaybackDebt,playbackDebt+advance-allowed);advance=allowed;float remaining=current.duration-(clock-started);if(advance<remaining){clock+=advance;feedback.Sample(clock-started);advance=0;}else{clock+=remaining;feedback.Sample(current.duration);advance-=remaining;Next();}}
+            float repaid=Mathf.Min(playbackDebt,advance*.5f);
+            // Catch-up on a normal frame must not trigger the late-frame guard again.
+            if(presentation.TurtleRoll51&&advance<=BoardPlayback.LateFrameThreshold)
+                repaid=Mathf.Min(repaid,BoardPlayback.LateFrameThreshold-advance);
+            playbackDebt-=repaid;
+            advance+=repaid;
+            while(current!=null&&advance>0){
+                if(presentation.GuardianSeal442){
+                    advance=guardianImpact442.Filter(current,clock-started,advance);
+                    if(advance<=0)break;
+                }
+                float age=clock-started;
+                float allowed=BoardPlayback.VisibleAdvance(current,advance,age);
+                if(allowed>0&&clock+allowed==clock){
+                    // A very narrow pose window can be shorter than a clock tick
+                    // late in a session. Draw the next representable sample once.
+                    float nextClock=BitConverter.Int32BitsToSingle(BitConverter.SingleToInt32Bits(clock)+1);
+                    allowed=Mathf.Min(advance,nextClock-clock);
+                }
+                playbackDebt=Mathf.Min(MaxPlaybackDebt,playbackDebt+advance-allowed);
+                advance=allowed;
+                float remaining=current.duration-age;
+                if(advance<remaining){
+                    clock+=advance;
+                    feedback.Sample(clock-started);
+                    advance=0;
+                }else{
+                    clock+=remaining;
+                    feedback.Sample(current.duration);
+                    advance-=remaining;
+                    Next();
+                }
+            }
             // A tail still preparing on its worker holds the board pose only. Next
             // anchors that tail to this clock, so flying debris can keep moving.
             if(current==null)clock+=advance;
@@ -542,7 +641,7 @@ namespace HeartOfTheRain.M47 {
             if(MeasureFrameCosts)outerBeginMilliseconds=CloseOuterSpan(ref outerCursor);
 #endif
             foreach(var d in draws){
-                if(emeraldVisual!=null&&d.bank=="body"&&EmeraldColumnVisual417.MeshKey(d.key))continue;if(safeVisual!=null&&d.bank=="body"&&(d.key=="safeLocked"||d.key=="vaultWideLocked")&&d.order==10)continue;if(grassBed!=null&&d.bank=="body"&&(d.key=="violet_1"||d.key=="flowerBed447")&&d.order==10)continue;if(startingCreationPending&&d.bank=="power"&&d.order==10)continue;
+                if(emeraldVisual!=null&&d.bank=="body"&&EmeraldColumnVisual417.MeshKey(d.key))continue;if(safeVisual!=null&&d.bank=="body"&&(d.key=="safeLocked"||d.key=="vaultWideLocked"||d.key=="referenceVault416")&&d.order==10)continue;if(grassBed!=null&&d.bank=="body"&&(d.key=="violet_1"||d.key=="flowerBed447")&&d.order==10)continue;if(startingCreationPending&&d.bank=="power"&&d.order==10)continue;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
                 long lookupStamp=detailedDrawCosts?Stamp():0;
 #endif
@@ -557,7 +656,10 @@ namespace HeartOfTheRain.M47 {
                 if(d.uiOverlay){var point=view.WorldToScreenPoint(root.TransformPoint(Position(d.x,d.y)));float pixels=view.pixelHeight/(2*view.orthographicSize);hud.DrawCollection(sprite,new Vector2(point.x,point.y),new Vector2(sprite.bounds.size.x*d.sx*pixels,sprite.bounds.size.y*d.sy*pixels),d.angle,new Color(d.red,d.green,d.blue,d.alpha),board.Level.cabinetColorVersion==1&&d.key=="cabinetLight431"?cabinetLightMaterial431:null);overlays++;continue;}
                 // Masked bodies keep their SpriteRenderer (sprite mask interaction) and glowing
                 // tiles keep theirs (per-renderer property block); every other effect is batched.
-                if(batchEffects&&!d.masked&&d.glow<=0){
+                // Chapter material cutouts have polygonal silhouettes. The
+                // quad batcher would draw the entire rectangular texture crop.
+                bool materialCut=d.bank=="chapterCut";
+                if(batchEffects&&!d.masked&&d.glow<=0&&!materialCut){
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
                     long batchStamp=detailedDrawCosts?Stamp():0;
 #endif
@@ -575,9 +677,9 @@ namespace HeartOfTheRain.M47 {
                 if(!previous.enabled){sr.enabled=true;previous.enabled=true;}
                 bool spriteChanged=previous.sprite!=sprite;if(spriteChanged){sr.sprite=sprite;previous.sprite=sprite;}
                 if(previous.order!=d.order){sr.sortingOrder=d.order;previous.order=d.order;}
-                var material=board.Level.cabinetColorVersion==1&&d.bank=="body"&&d.key=="cabinetLight431"?cabinetLightMaterial431:emeraldVisual!=null&&d.bank=="body"&&d.key=="emeraldSleeveChip419"&&emeraldVisual.SlateChipMaterial428!=null?emeraldVisual.SlateChipMaterial428:d.glow>0?assets.tileGlowMaterial:d.masked?bodyMaterial:assets.effectsMaterial;
+                var material=board.Level.cabinetColorVersion==1&&d.bank=="body"&&d.key=="cabinetLight431"?cabinetLightMaterial431:emeraldVisual!=null&&d.bank=="body"&&d.key=="emeraldSleeveChip419"&&emeraldVisual.SlateChipMaterial428!=null?emeraldVisual.SlateChipMaterial428:d.glow>0?assets.tileGlowMaterial:d.masked||materialCut?bodyMaterial:assets.effectsMaterial;
                 if(previous.material!=material){sr.sharedMaterial=material;previous.material=material;}
-                var mask=d.masked?SpriteMaskInteraction.VisibleInsideMask:SpriteMaskInteraction.None;
+                var mask=d.masked&&!d.gapTransit?SpriteMaskInteraction.VisibleInsideMask:SpriteMaskInteraction.None;
                 if(previous.mask!=mask){sr.maskInteraction=mask;previous.mask=mask;}
                 var position=Position(d.x,d.y);bool moved=previous.position!=position;
                 var rotation=previous.rotation;bool turned=false;
@@ -709,7 +811,7 @@ namespace HeartOfTheRain.M47 {
                 endedAlso=began&&ended;contacts=began||ended||held?1:0;phase=began?GesturePhase.Began:ended?GesturePhase.Ended:held?GesturePhase.Held:GesturePhase.None;
             }
 #endif
-            if(board.LaserOpeningPending442&&phase!=GesturePhase.None&&!hud.AllowsLaserOpeningPoint442(position)){CancelPointer();return;}
+            if((board.LaserOpeningPending442||board.LockerLessonRocket()!=null||EarlyMatchActive)&&phase!=GesturePhase.None&&!hud.AllowsLaserOpeningPoint442(position)){CancelPointer();return;}
             if(board.GuidedOpeningRamPending&&phase!=GesturePhase.None&&!hud.AllowsOpeningRamTarget425(position)){
                 // A footer click is also present in the raw touch stream. Drain
                 // its gesture without undoing the Ram just armed by that click.
@@ -741,7 +843,7 @@ namespace HeartOfTheRain.M47 {
                 if(inject>=0){if(ManualPlaytestProtected){inject=-1;return;}if(board.InjectReviewPower(to.x,to.y,inject)){idle=board.Snapshot();message="Review placement: "+ReviewScenario.Name(inject);inject=-1;}else message="Place a review power-up on an ordinary gem.";return;}
                 if(Math.Abs(from.x-to.x)+Math.Abs(from.y-to.y)==1){PlayerSwap(from.x,from.y,to.x,to.y);return;}
                 if(selected!=null&&Math.Abs(selected.x-to.x)+Math.Abs(selected.y-to.y)==1){PlayerSwap(selected.x,selected.y,to.x,to.y);selected=null;return;}
-                if(from.x==to.x&&from.y==to.y&&board.At(to.x,to.y)?.family=="power"){PlayerTap(to.x,to.y);return;}var piece=board.At(to.x,to.y);selected=piece!=null&&piece.Swappable?to:null;
+                if(from.x==to.x&&from.y==to.y&&board.At(to.x,to.y)?.family=="power"){PlayerTap(to.x,to.y);return;}var piece=board.At(to.x,to.y);selected=board.SwapEndpoint(piece)?to:null;
             }
         }
         public bool ReviewObstacleHit(string family){

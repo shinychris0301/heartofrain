@@ -1,0 +1,19 @@
+{
+  "signedBuild": 374,
+  "previousBuild": 373,
+  "verifiedSourceFiles": 1868,
+  "changedSources": [
+    "HeartOfTheRain/App/Journey/Runtime/JourneyPage.cs",
+    "HeartOfTheRain/App/Journey/Runtime/JourneySession.cs",
+    "HeartOfTheRain/Verification/Editor/JourneyGalleryVerification.cs"
+  ],
+  "packagedGameplay": {
+    "levels": 100,
+    "resources": 453,
+    "bindings": 41
+  },
+  "verifiedJourneyChapters": 100,
+  "apkSHA256": "222b05c40d78c4a9f6fc72b0ea7fab47aceed5a51b7cafa1a2bfdf6615160c25",
+  "package": "com.heartoftherain.game",
+  "signingCertificateSHA256": "7257537a5b329cc5b018d93299d748404432c1b49f1b2388444ab843a4ba170d"
+}

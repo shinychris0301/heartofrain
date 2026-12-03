@@ -1,0 +1,109 @@
+{
+  "level": 68,
+  "columns": 9,
+  "rows": 10,
+  "gridTopDown": [
+    "BBEEEEE##",
+    "BBEEEEE##",
+    "BBEEEEE##",
+    "BBEEEEE##",
+    "..EEEEE?r",
+    "..EEEEE??",
+    "##EEEEE?r",
+    "##EEEEEr?",
+    "##EEEEEbr",
+    "##EEEEErb"
+  ],
+  "legend": {
+    "#": "outside board",
+    ".": "regular tile; color not transcribed",
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "?": "regular tile obscured or replaced by external starter/event power",
+    "E": "Gothic Egg",
+    "B": "colored-bulb cabinet cell"
+  },
+  "moves": 19,
+  "goals": {
+    "eggs": 50,
+    "bulbs": 8,
+    "darkFloor": 70
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_7ab0223b-451f-44f5-9552-aa4781c03531/Screens/20261118T061208_137161100_BS_L068_StartNoBoost_after.png",
+      "sha256": "53a1938ea073d208ca116058abdbc0dcfbedc4b1aec5bc29d4f147c4fb549e2a"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_66_69_FIELD_NOTES.md",
+      "sha256": "1d90723b4b3a2fcaab49dafb20d183b5d0047feb24979881a1d175f359f91dcf"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      213,
+      512
+    ],
+    "pitch": [
+      59.3,
+      59.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "bulbCabinet",
+      "x": 0,
+      "row": 0,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 0,
+      "row": 2,
+      "width": 2,
+      "height": 2
+    }
+  ],
+  "uncertainties": [
+    "External event Winged/Orb animation partly obscures the12-cell right regular lane. Unknown colors marked?.",
+    "The four initial purple source cells are empty, represented by . only as active cells."
+  ],
+  "initialClearedFloorTopDown": [
+    {
+      "x": 0,
+      "row": 4
+    },
+    {
+      "x": 0,
+      "row": 5
+    },
+    {
+      "x": 1,
+      "row": 4
+    },
+    {
+      "x": 1,
+      "row": 5
+    }
+  ],
+  "initiallyEmptyCellsTopDown": [
+    {
+      "x": 0,
+      "row": 4
+    },
+    {
+      "x": 0,
+      "row": 5
+    },
+    {
+      "x": 1,
+      "row": 4
+    },
+    {
+      "x": 1,
+      "row": 5
+    }
+  ]
+}

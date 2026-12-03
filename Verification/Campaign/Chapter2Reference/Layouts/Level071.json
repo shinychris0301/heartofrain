@@ -1,0 +1,84 @@
+{
+  "level": 71,
+  "columns": 9,
+  "rows": 10,
+  "gridTopDown": [
+    "CryycybbC",
+    "CyrycgrbC",
+    "CyyrcgyrC",
+    "CbbycybbC",
+    "JyrrJygyJ",
+    "JbbyJbybJ",
+    "CbggcygbC",
+    "CgygcybyC",
+    "CybbcbbgC",
+    "CbbrcggbC"
+  ],
+  "legend": {
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "c": "plain crate",
+    "C": "reinforced crate",
+    "J": "jar"
+  },
+  "moves": 20,
+  "goals": {
+    "crates": 24,
+    "syrupBottles": 3,
+    "darkFloor": 90
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_5a25fb37-d8f9-407d-8ec0-7e2e544f3a00/Screens/20261118T110452_480253300_BS_L071_TutorialDismissed.png",
+      "sha256": "31ef8c4e9ebd0d6c56011c156542acf3a9f823849b752d5591558438743c4e9d"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_71_FIELD_NOTES.md",
+      "sha256": "46597b9ce78a5525cedd982b29b80f49887bdfd40bf8c6f6a988b0188420d305"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      213,
+      512
+    ],
+    "pitch": [
+      59.3,
+      59.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "syrupBottle",
+      "x": 0,
+      "row": 4,
+      "width": 1,
+      "height": 2,
+      "requiredAdjacentMatches": 3
+    },
+    {
+      "type": "syrupBottle",
+      "x": 4,
+      "row": 4,
+      "width": 1,
+      "height": 2,
+      "requiredAdjacentMatches": 3
+    },
+    {
+      "type": "syrupBottle",
+      "x": 8,
+      "row": 4,
+      "width": 1,
+      "height": 2,
+      "requiredAdjacentMatches": 3
+    }
+  ],
+  "uncertainties": [
+    "The tutorial states3adjacentmatches then spreading. Exact power/contact counting and spread timing require isolated tests."
+  ],
+  "reinforcedCrateVisualBands": 1,
+  "crateDurabilityEvidence": "Visible riveted-band count; the opening alone does not establish the universal contact damage rule."
+}

@@ -40,6 +40,8 @@ namespace HeartOfTheRain.App.Home
         private Sprite backgroundOverride;
         private Sprite profileAvatar, profileFrame, profileMask;
         private HomeHeaderSprites headerSprites;
+        private readonly HomeEventMotion eventMotion = new HomeEventMotion();
+        private HeartOfTheRain.App.Launch.LaunchPage launchPage;
         public HomeLivesFeedback LifeFeedback {get;private set;}
         private RectTransform selectedAvatar;
         private string returnFocus = "events";
@@ -48,6 +50,7 @@ namespace HeartOfTheRain.App.Home
         public string LastRequestedAction { get { return lastRequestedAction; } }
         public HomeState State { get { return state; } }
         public float CurrentUIScale { get { return Scale(); } }
+        public RectTransform ChapterProgressBar => nodes.TryGetValue("progress",out var bar) ? bar : null;
         Coroutine rewardReveal;
         RectTransform receiptVisual;
         bool committedReveal;
@@ -101,9 +104,9 @@ namespace HeartOfTheRain.App.Home
             if(receiptVisual){receiptVisual.gameObject.SetActive(false);Destroy(receiptVisual.gameObject);}receiptVisual=null;
             foreach(string id in new[]{"coin-count","progress-count","progress-fill"})if(nodes.TryGetValue(id,out var node)&&node){node.localScale=Vector3.one;var element=frame?.elements.Find(e=>e.id==id);if(element!=null){var label=node.GetComponent<Text>();if(label){label.text=id=="coin-count"?HomeLayoutEngine.CompactNumber(state.coins):state.completedLevelsInChapter+" / "+state.levelsPerChapter;label.color=Parse(element.color);}else if(id=="progress-fill")node.sizeDelta=new Vector2(element.width,node.sizeDelta.y);}}
         }
-        void OnApplicationPause(bool paused){rewardPaused=paused;if(paused){NavigationDiagnostics124.Shared.Save();if(committedReveal)CancelRewardReveal();}}
+        void OnApplicationPause(bool paused){rewardPaused=paused;if(paused){eventMotion.Suspend();NavigationDiagnostics124.Shared.Save();if(committedReveal)CancelRewardReveal();}}
         void OnApplicationQuit(){NavigationDiagnostics124.Shared.Save();}
-        void OnApplicationFocus(bool focused){rewardFocused=focused;if(!focused&&committedReveal)CancelRewardReveal();}
+        void OnApplicationFocus(bool focused){rewardFocused=focused;if(!focused){eventMotion.Suspend();if(committedReveal)CancelRewardReveal();}}
         System.Collections.IEnumerator RevealReward(int coins,int completedBefore)
         {
             float elapsed=0,duration=state.reduceMotion?.35f:1.05f;
@@ -119,7 +122,7 @@ namespace HeartOfTheRain.App.Home
         }
         bool reflowPending;
         public void SetPresentation(bool visible,bool interactable)
-        {if(!canvas)Build();if(!canvas)return;if(!visible||!interactable){if(LifeFeedback)LifeFeedback.Cancel();if(committedReveal)CancelRewardReveal();}canvas.gameObject.SetActive(visible);if(visible&&reflowPending){reflowPending=false;Reflow();}fade.blocksRaycasts=interactable;fade.interactable=interactable;}
+        {if(!canvas)Build();if(!canvas)return;if(!visible||!interactable){eventMotion.Suspend();if(LifeFeedback)LifeFeedback.Cancel();if(committedReveal)CancelRewardReveal();}canvas.gameObject.SetActive(visible);if(visible&&reflowPending){reflowPending=false;Reflow();}fade.blocksRaycasts=interactable;fade.interactable=interactable;}
         // Live text for a status badge (event timers): patches the label in
         // place so Home is not rebuilt under a tap or a scroll every minute.
         public bool UpdateLabel(string id,string text)
@@ -132,9 +135,9 @@ namespace HeartOfTheRain.App.Home
         public bool PresentationVisible=>canvas&&canvas.gameObject.activeInHierarchy;
         public bool PresentationInteractable=>PresentationVisible&&fade&&fade.interactable;
 
-        private void Start() { Build();NavigationDiagnostics124.Shared.Read(); }
+        private void Start() { launchPage=FindFirstObjectByType<HeartOfTheRain.App.Launch.LaunchPage>();Build();NavigationDiagnostics124.Shared.Read(); }
         private void OnEnable() { rewardFocused=Application.isFocused;rewardPaused=false;openedAt=Time.unscaledTime; if(canvas)canvas.gameObject.SetActive(true); }
-        private void OnDisable() { UnityEngine.Rendering.OnDemandRendering.renderFrameInterval=1;CancelRewardReveal();if(canvas)canvas.gameObject.SetActive(false); }
+        private void OnDisable() { eventMotion.Suspend();UnityEngine.Rendering.OnDemandRendering.renderFrameInterval=1;CancelRewardReveal();if(canvas)canvas.gameObject.SetActive(false); }
         public void Build()
         {
             if(canvas) return;
@@ -168,6 +171,7 @@ namespace HeartOfTheRain.App.Home
             Reflow();
         }
         public Sprite PlayerAvatar=>profileAvatar;
+        internal Sprite PlayerAvatarMask=>profileMask;
         public void SetProfileAvatar(Sprite portrait,Sprite frameSprite,Sprite maskSprite)
         {
             if(profileAvatar==portrait&&profileFrame==frameSprite&&profileMask==maskSprite)return;
@@ -182,6 +186,7 @@ namespace HeartOfTheRain.App.Home
         {
             if(next==null)throw new ArgumentNullException("next");
             var profile=GetComponent<HeartOfTheRain.App.Profile.PlayerProfileHost>();if(profile)profile.ImportTransientView(next);
+            next.chapterChestPending=profile&&profile.PendingChapterChest>0;
             CancelRewardReveal();
             // A hidden Home rebuilds once when shown, not during gameplay or other pages.
             next.rewardedVisible=state.rewardedVisible;next.rewardedEligible=state.rewardedEligible;next.rewardedStatus=state.rewardedStatus;
@@ -194,12 +199,17 @@ namespace HeartOfTheRain.App.Home
             state.rewardedVisible=visible;state.rewardedEligible=eligible;state.rewardedStatus=status;
             if(canvas){if(canvas.gameObject.activeInHierarchy)Reflow();else reflowPending=true;}
         }
-        // Chapter 2's representative scene becomes the Home artwork after the
-        // durable Chapter 1 completion is applied to HomeState.
-        Sprite CurrentChapterBackground =>
-            assets.chapterTwoBackground &&
-            (state.chapterNumber > 1 || state.completedLevelsInChapter >= state.levelsPerChapter)
-                ? assets.chapterTwoBackground : assets.chapterBackground;
+        Sprite CurrentChapterBackground
+        {
+            get {
+                // A completed chapter can also be projected as 50/50 before the next chapter's 0/50.
+                int chapter=state.chapterNumber+(state.completedLevelsInChapter>=state.levelsPerChapter?1:0);
+                if(chapter>=4&&assets.chapterFourBackground)return assets.chapterFourBackground;
+                if(chapter>=3&&assets.chapterThreeBackground)return assets.chapterThreeBackground;
+                if(chapter>=2&&assets.chapterTwoBackground)return assets.chapterTwoBackground;
+                return assets.chapterBackground;
+            }
+        }
         public Sprite ProfileBackground => backgroundOverride ? backgroundOverride : CurrentChapterBackground;
         public void SetChapterBackground(Sprite sprite)
         { backgroundOverride=sprite; if(canvas)Reflow(); }
@@ -216,6 +226,8 @@ namespace HeartOfTheRain.App.Home
             if(action=="events") { returnFocus="events";ShowEvents(true);return; }
             if(action=="close-events") { ShowEvents(false);return; }
             if(action.StartsWith("drawer-",StringComparison.Ordinal)) action=action.Substring(7);
+            if(action=="wellworks")return;
+            if(action=="prelevel"&&state.chapterChestPending)return;
             lastRequestedAction=action=="prelevel"?"prelevel:"+state.currentLevel:action;
             if(action=="home") { if(drawer)ShowEvents(false);return; }
             if(action=="prelevel")preLevelRequested.Invoke(state.currentLevel);
@@ -246,25 +258,30 @@ namespace HeartOfTheRain.App.Home
             float scale=Scale();
             if(localeRevision!=GameLocale.Revision||previousSize.x!=Screen.width||previousSize.y!=Screen.height||previousSafe!=Screen.safeArea||Mathf.Abs(previousScale-scale)>.01f)Reflow();
             fade.alpha=state.reduceMotion?1:Mathf.Clamp01((Time.unscaledTime-openedAt)/.22f);
-            bool settled=wasInteractable;wasInteractable=PresentationInteractable;
+            // The campaign frontier notice is an overlay that leaves Home interactable underneath.
+            // Its own Back press closes it; that press must not also send the app to the launcher.
+            if(!frontierNotice)frontierNotice=GetComponent<HeartOfTheRain.App.PreLevel.CampaignFrontierNotice>();
+            bool settled=wasInteractable;wasInteractable=PresentationInteractable&&!(frontierNotice&&frontierNotice.IsVisible);
             if(drawer){if(CancelPressed())ShowEvents(false);}
             // Back leaves the game for the launcher, once Home has been on top since last frame:
             // a page closing on this same key press must not also close the app.
             else if(settled&&wasInteractable&&CancelPressed())MoveToBackground();
-            SaveIdlePower();
+            UpdateIdlePresentation();
         }
-        bool wasInteractable;float lastTouch;
+        bool wasInteractable;float lastTouch;HeartOfTheRain.App.PreLevel.CampaignFrontierNotice frontierNotice;
         const float IdleRenderDelay=3;const int IdleRenderInterval=3;
-        // Home is still art between taps. Drawing every third frame saves power; Update keeps
-        // running at full rate, and the first touch or page change restores full rendering.
-        void SaveIdlePower(){
+        // Render every third frame between taps and brief event accents to save power.
+        void UpdateIdlePresentation(){
 #if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
             bool touched=UnityEngine.InputSystem.Pointer.current!=null&&UnityEngine.InputSystem.Pointer.current.press.isPressed;
 #else
             bool touched=Input.touchCount>0||Input.GetMouseButton(0);
 #endif
             if(touched||!wasInteractable||RewardRevealPlaying||drawer)lastTouch=Time.unscaledTime;
-            int interval=Time.unscaledTime-lastTouch>=IdleRenderDelay?IdleRenderInterval:1;
+            bool canAccent=wasInteractable&&RewardPresentationForeground&&!RewardRevealPlaying&&
+                (!LifeFeedback||!LifeFeedback.Playing)&&(!launchPage||!launchPage.isActiveAndEnabled);
+            bool accentPlaying=eventMotion.Tick(Time.unscaledTimeAsDouble,state,canAccent,touched);
+            int interval=!accentPlaying&&Time.unscaledTime-lastTouch>=IdleRenderDelay?IdleRenderInterval:1;
             if(UnityEngine.Rendering.OnDemandRendering.renderFrameInterval!=interval)UnityEngine.Rendering.OnDemandRendering.renderFrameInterval=interval;
         }
         static void MoveToBackground(){
@@ -383,13 +400,13 @@ namespace HeartOfTheRain.App.Home
             HeartOfTheRain.Branding.Fonts.OutlinedUiText.ApplyActionLabels(nodes);
             RenderHomeAvatar();
             if(LifeFeedback)LifeFeedback.Bind(nodes["header"],nodes["life-count"].GetComponent<Text>(),nodes["life-refill-status"].GetComponent<Text>());
+            eventMotion.Bind(nodes);
             // Shared button feedback transforms only child visuals, leaving anchors and touch bounds fixed.
             foreach(var button in actions.Values)button.GetComponent<HomeButtonFeedback>().CaptureVisuals();
             MainNavigationFeedback.Bind(nodes,state.reduceMotion);
-            // The next chapter's scene appears after Chapter 1 is complete.
             // Home's Chapter 1 variant extends the shared painting vertically
             // so portrait phones show both sides of the original composition.
-            Sprite art=backgroundOverride?backgroundOverride:CurrentChapterBackground;
+            Sprite art=ProfileBackground;
             if(art)
             {
                 background.texture=art.texture;
@@ -398,7 +415,7 @@ namespace HeartOfTheRain.App.Home
                 float cover=Mathf.Max(bw/art.rect.width,bh/art.rect.height);
                 float artW=art.rect.width*cover,artH=art.rect.height*cover;
                 Rect tr=art.textureRect;
-                // Keep the well and characters central in both chapter scenes.
+                // Center the current chapter artwork on the display.
                 float verticalAnchor=.5f;
                 background.uvRect=new Rect((tr.x+(1-bw/artW)*tr.width/2)/art.texture.width,
                     (tr.y+(1-bh/artH)*tr.height*verticalAnchor)/art.texture.height,

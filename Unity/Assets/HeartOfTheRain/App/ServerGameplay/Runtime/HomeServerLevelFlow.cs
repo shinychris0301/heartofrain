@@ -96,7 +96,10 @@ namespace HeartOfTheRain.App.PreLevel {
             if(!Server)return;
             source.PlayerActionCompleted+=action=>{
                 if(!source||source!=gameplay||!action.accepted)return;
-                if(!Server.RecordAction(action,source.Model.Checkpoint())){
+                // The resolution guard can end a move with the resolver still active. That board cannot be
+                // checkpointed; its terminal status reaches TrySettleFailure, which takes the fault exit.
+                BoardCheckpoint checkpoint;try{checkpoint=source.Model.Checkpoint();}catch(Exception){return;}
+                if(!Server.RecordAction(action,checkpoint)){
                     source.ReviewInputBlocked=true;
                     profile.ShowSaveError(()=>Server.Reconcile((ok,why)=>{if(ok&&source&&source==gameplay)source.ReviewInputBlocked=false;}));
                 }
@@ -147,7 +150,11 @@ namespace HeartOfTheRain.App.PreLevel {
         void VerifyServerBoard(GameplayScreen source,Action ready=null){
             if(source&&source==gameplay&&serverVerifying&&ready!=null){serverVerifyWaiters+=ready;return;}
             if(!source||source!=gameplay||serverVerifying)return;
-            serverVerifying=true;source.ReviewInputBlocked=true;var checkpoint=source.Model.Checkpoint();
+            serverVerifying=true;source.ReviewInputBlocked=true;BoardCheckpoint checkpoint;
+            // A faulted board (engine fault or resolution limit) can stop with its resolver still active and
+            // cannot be checkpointed. Throwing here left input blocked with no dialog; take the fault exit instead.
+            try{checkpoint=source.Model.Checkpoint();}
+            catch(Exception){serverVerifying=false;serverVerifyWaiters=null;int number=source.CurrentLevel;profile.ShowSaveError(()=>SettleLoss(source,number));return;}
             Action retry=null;retry=()=>{
                 Action<bool,string> completed=(ok,why)=>{
                     if(!source||source!=gameplay){serverVerifying=false;return;}
@@ -176,7 +183,9 @@ namespace HeartOfTheRain.App.PreLevel {
         }
         void FinishServerFault(GameplayScreen source){
             if(!source||source!=gameplay)return;int number=source.CurrentLevel;profile.Refresh();
-            source.gameObject.SetActive(false);Destroy(source.gameObject);gameplay=null;modal.Hide();OpenPreview(number,true);
+            // Present an interactive Home first. A busy server queues the preview, which opens only over an
+            // interactive Home; a hidden Home left the player with no board, no Home and no dialog.
+            source.gameObject.SetActive(false);Destroy(source.gameObject);gameplay=null;modal.Hide();home.SetPresentation(true,true);OpenPreview(number,true);
         }
         public void AcceptVerifiedServerFault(GameplayScreen source){if(Server&&Server.LastOperation?.displayReceipt?.outcome=="Fault")FinishServerFault(source);}
         void ServerConfirmExit(GameplayScreen source,EndLevelDecision decision){
@@ -193,7 +202,7 @@ namespace HeartOfTheRain.App.PreLevel {
                     var controller=source.GetComponent<GameplaySettingsController>();if(controller)controller.CancelExit();
                     source.SetPause(false);TryShowCompletion(source,true,decision.Level);return;
                 }
-                gameplay.gameObject.SetActive(false);Destroy(gameplay.gameObject);gameplay=null;modal.Hide();OpenPreview(decision.Level,true);
+                gameplay.gameObject.SetActive(false);Destroy(gameplay.gameObject);gameplay=null;modal.Hide();home.SetPresentation(true,true);OpenPreview(decision.Level,true);
             });
         }
         bool ServerBeforeCommand(GameplayScreen source){

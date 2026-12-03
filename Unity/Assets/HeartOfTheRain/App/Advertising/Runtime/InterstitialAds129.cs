@@ -63,7 +63,14 @@ namespace HeartOfTheRain.App.Advertising {
         static int Read(string key,int fallback)=>PlayerPrefs.GetInt(key,fallback);
         // Persist as soon as the SDK reports a show: an ad's landing page can get the game killed.
         static void Write(string key,int value){PlayerPrefs.SetInt(key,value);PlayerPrefs.Save();}
-        static bool NetworkReachable()=>Application.internetReachability!=NetworkReachability.NotReachable;
+        // Pump runs every frame while an ad is loaded, which is most of gameplay. Reachability is a
+        // call into Android, so the default check is sampled at most once per second.
+        static float reachabilitySampledAt=float.NegativeInfinity;static bool reachable=true;
+        static bool NetworkReachable(){
+            float now=Time.unscaledTime;
+            if(now-reachabilitySampledAt>=1f||now<reachabilitySampledAt){reachabilitySampledAt=now;reachable=Application.internetReachability!=NetworkReachability.NotReachable;}
+            return reachable;
+        }
         public void Configure(InterstitialPolicy129 value,Func<Action<Action>,IInterstitialProvider129> make,Func<bool> isOnline=null){
             policy=value;factory=()=>make(Post);online=isOnline??NetworkReachable;
         }

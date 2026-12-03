@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "apkSHA256": "08f90d93ce36045b11ea9ef126f0a75324d31692928274cc3f2f30255ee373f8",
+  "levelCount": 150,
+  "staging": {
+    "buildRun": "Build-x36bt8_c",
+    "stagedManifestSHA256": "434b71e88887d6d04f027b333911486493181b6b3918f0c815aadff6d6646117",
+    "sourceSHA256": {
+      "HeartOfTheRain/M46/Runtime/TurtlePowerPlayback51.cs": "bdc9903e5005ec320c36889cbdaaca99b0e91309838076132390b4c0d60d6744",
+      "HeartOfTheRain/M46/Runtime/BoardPresentation.cs": "3605ccc79465be93828b4a68d2d30d5997752a75b42e36c79b228ec1aeb0117f",
+      "HeartOfTheRain/M47/Runtime/FeedbackPlanPure.cs": "72634223f3a406a7db9e0eacb41afaeb1cc23ce5e8995489b3ff7950462174f9",
+      "HeartOfTheRain/M46/Runtime/BoardModel.cs": "7233cdcab3eaceac0dae085914be11f0192dcc6c792538b1d4170687c7fd47fd",
+      "HeartOfTheRain/M46/Runtime/BoardContinuation.cs": "e5956fe8a525af2a0979f8d86d657c8a023893d8f32925a0a18e696bf32dc8cd",
+      "HeartOfTheRain/M46/Runtime/ReferenceEggReserve.cs": "cba61669898be9623fbff384ca70025e16054157bb415b012d64e73c37a7be3d",
+      "HeartOfTheRain/M48/Runtime/ChapterThreeObstacles.cs": "ebd120f73ed848023b06039b0ea02f78ef6d03066d9a324f7878caeac26b052b",
+      "HeartOfTheRain/M47/Data/Levels/C03_L134.json": "a41a3a646caa279957f48cb2fe883d3ae067d424702c7a38fc73001e9a3f75fc"
+    }
+  },
+  "changedLevelsSinceBuild394": [
+    134
+  ],
+  "level134": {
+    "assetGUID": "2b0fb657f0405a9c92ded6af775222e9",
+    "definitionSHA256": "a41a3a646caa279957f48cb2fe883d3ae067d424702c7a38fc73001e9a3f75fc",
+    "openingHelmets": 28,
+    "goal": 60,
+    "reserve": 32,
+    "zeroBasedColumnQuotas": [
+      0,
+      0,
+      0,
+      11,
+      11,
+      10,
+      0,
+      0,
+      0
+    ]
+  },
+  "compiledSymbolsPresent": [
+    "referenceKnightReserveByColumn",
+    "InitializeKnightReserve",
+    "RestoreKnightReserve",
+    "HeldTurtleStrikeLaunch",
+    "TurtleStrikeLaunchEffect"
+  ],
+  "retiredCompiledSymbolsAbsent": [
+    "HitReservedKnight"
+  ]
+}

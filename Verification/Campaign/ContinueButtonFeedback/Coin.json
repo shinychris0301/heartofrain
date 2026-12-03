@@ -1,0 +1,29 @@
+{
+    "status": "PASS_NO_MOVES_NATIVE_PLAY",
+    "utc": "2026-12-01T10:24:13.1622968Z",
+    "error": "",
+    "scope": "Native Unity Play Mode on the live Out of Moves, Shop, Retry and gameplay screens. An isolated memory profile verifies repeated coin continuations, restoration and loss settlement.",
+    "checks": 49,
+    "layouts": 0,
+    "noticeFramesDuringCheckpoint": 0,
+    "exitFramesDuringCheckpoint": 0,
+    "frames": [
+        "Connected_Notice_EN.png",
+        "Connected_Offer_EN.png",
+        "Connected_Shop_Insufficient.png",
+        "Connected_Restored_Shop.png",
+        "Connected_Resumed.png",
+        "Connected_Second_Offer.png",
+        "Connected_Purchase_2.png",
+        "Connected_Purchase_3.png",
+        "Connected_End_Confirmation.png",
+        "Connected_Try_Again.png"
+    ],
+    "flow": [
+        "Unpaid Shop reconstruction / same checkpoint / no life loss",
+        "Single Continue panel / offer / settings gate / insufficient direct Shop / preview store / Back / confirmed exit cancel / atomic continue",
+        "Live board reconstruction / pending paid checkpoint reconciliation",
+        "Three purchases in one attempt / all five granted moves consumed between offers / no life debit / stale receipt rejected",
+        "Voluntary confirmed loss after repeated purchases / existing Try Again"
+    ]
+}

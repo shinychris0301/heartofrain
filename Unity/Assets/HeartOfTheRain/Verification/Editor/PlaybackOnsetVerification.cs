@@ -63,7 +63,11 @@ namespace HeartOfTheRain.Verification {
         static void Pose(BoardStep step,string name){
             var view=Field<BoardPresentation>("presentation");var draws=view.SampleLive(step,Field<BoardSnapshot>("idle"),Field<float>("clock"),Field<float>("started"));
             var motion=step.motion.FirstOrDefault();if(motion==null)return;
-            var body=draws.FirstOrDefault(d=>d.pieceId==motion.id);Check(body!=null,name+": moving body was sampled");
+            var body=draws.FirstOrDefault(d=>d.pieceId==motion.id);
+            if(motion.clipSpawn&&Age<motion.delay){
+                Check(body==null,name+": a scheduled portal spawn stays hidden until its fall begins");return;
+            }
+            Check(body!=null,name+": moving body was sampled");
             if(Age==0)Check(Math.Abs(body.x-motion.fromX)<.00001f&&Math.Abs(body.y-motion.fromY)<.00001f,name+": first moving body stays at its source cell");
             var bank=Field<M46AtlasBank>("bank");var sprite=bank.Get(body);var point=(Vector3)Invoke("Position",body.x,body.y);var pool=Field<List<SpriteRenderer>>("pool");
             Check(pool.Any(sr=>sr.enabled&&sr.sprite==sprite&&(sr.transform.localPosition-point).sqrMagnitude<.000001f),name+": actual SpriteRenderer matches the sampled moving body");

@@ -9,6 +9,8 @@ namespace HeartOfTheRain.App.Home
     {
         public Sprite chapterBackground;
         public Sprite chapterTwoBackground;
+        public Sprite chapterThreeBackground;
+        public Sprite chapterFourBackground;
         public Font regularFont;
         public Font boldFont;
         public HeartOfTheRain.Branding.Fonts.OptionFFontRoles fontRoles;

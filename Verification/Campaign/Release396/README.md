@@ -1,0 +1,5 @@
+# Golden Heart 0.9.207 (396)
+
+Power-ups struck by the same hit now launch together, including mixed chains and Turtle boards. Unity rendered five mixed power-ups releasing in the same frame and checked chain ordering across the full campaign. The signed package contains the updated playback code and all 150 level definitions. Package checks confirmed the established release signer, ARM64 and 16 KB alignment. [Gameplay verification](../ConcurrentPowerReleases/README.md) · [Signed APK](../../../Release/RuStore/Builds/GoldenHeart_0.9.207_396.apk) · [Build receipt](Build.json) · [Package audit](PackagedGameplayFixes.json)
+
+The realme Note 60x on Android 16 upgraded in place from build 395. Both save files were byte-identical immediately after installation. The app opened with 133 clears and Level 134 ready. The launch check confirmed the saved wallet, boosters and gift state. [Before installation](Physical/Before.json) · [Installed package and saves](Physical/Installed.json) · [Launch check](Physical/Launched.json) · [Phone screenshot](Physical/Launch.png)

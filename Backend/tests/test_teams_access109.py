@@ -16,7 +16,7 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from hotr_backend.api import create_app
-from hotr_backend.messaging import team_query
+from hotr_backend.messaging import STAGING_QA_TEAM_ID, team_query
 from hotr_backend.operations import _expected, _validate, backup_database, restore_database
 from hotr_backend.service import ServiceError
 from hotr_backend.storage import Database, SCHEMA_VERSION, canonical
@@ -188,6 +188,43 @@ class TeamsAccess109Tests(unittest.TestCase):
         self.assertEqual([r['teamId'] for r in second['teams']], [ids[4]])
         self.assertFalse(second['hasMore'])
         self.assertEqual(self.get(params={'query': 'RAIN', 'after': ids[4]})['teams'], [])
+
+    def test_staging_qa_team_is_excluded_before_directory_pagination(self):
+        original_name = 'QAStaging1030'
+        hidden = self.create(name=original_name, team_id=STAGING_QA_TEAM_ID)['teamId']
+        lookalike = self.create(1, name=original_name, team_id='8' * 32)['teamId']
+        following = self.create(2, name='Valley Lanterns', team_id='9' * 32)['teamId']
+        self.request('POST', '/v1/teams/' + hidden + '/join', 3, json={'commandId': ident()})
+        before = self.finance()
+
+        first = self.get(index=3, params={'limit': 1})
+        self.assertEqual([row['teamId'] for row in first['teams']], [lookalike])
+        self.assertEqual((first['myTeamId'], first['nextCursor'], first['hasMore']), (hidden, lookalike, True))
+        second = self.get(index=3, params={'limit': 1, 'after': first['nextCursor']})
+        self.assertEqual([row['teamId'] for row in second['teams']], [following])
+        self.assertFalse(second['hasMore'])
+        matching = self.get(index=3, params={'query': original_name.lower(), 'limit': 1})
+        self.assertEqual([row['teamId'] for row in matching['teams']], [lookalike])
+        self.assertFalse(matching['hasMore'])
+
+        renamed = 'Renamed Valley'
+        with self.authority.database.transaction() as db:
+            db.execute('UPDATE social_teams SET name=? WHERE id=?', (renamed, hidden))
+        public_code = self.get('/v1/teams/' + hidden + '/invitations')['publicTeamCode']
+        for query in (renamed, hidden, '#' + public_code):
+            matching = self.get(index=3, params={'query': query})
+            self.assertEqual(matching['teams'], [])
+            self.assertEqual(matching['myTeamId'], hidden)
+        public = self.get('/v1/teams/' + hidden, 2)
+        self.assertEqual(public['name'], renamed)
+        self.assertFalse(public['isMember'])
+        member = self.get('/v1/teams/' + hidden, 3)
+        self.assertEqual((member['isMember'], member['memberCount']), (True, 2))
+
+        chat = '/v1/messages/Team/' + hidden
+        sent = self.request('POST', chat, 3, json={'commandId': ident(), 'text': 'Member chat remains available'})
+        self.assertEqual([row['messageId'] for row in self.get(chat)['messages']], [sent['messageId']])
+        self.assertEqual(self.finance(), before)
 
     def test_09_unicode_nfc_and_casefold_search_use_the_same_literal_normalization(self):
         a = self.create(0, name='Stra\u00dfe Rain', badge='book')['teamId']

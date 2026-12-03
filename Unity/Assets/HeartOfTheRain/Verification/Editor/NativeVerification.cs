@@ -362,7 +362,8 @@ namespace HeartOfTheRain.Verification
             {
                 var replay = Resources.Load<TextAsset>("HOTR_Playtests/Campaign_Replays");
                 Require(replay != null, "Missing replay resource.");
-                report.campaign = CampaignValidation.Run(levels.ToArray(), JsonUtility.FromJson<CampaignReplaySet>(replay.text));
+                var definitions = levels.ToArray();
+                report.campaign = CampaignValidation.Run(definitions, M48ReviewMenu.VerificationReplays(replay, definitions));
                 Require(report.campaign.errors.Count == 0, string.Join("; ", report.campaign.errors));
             });
             foreach (var level in levels)

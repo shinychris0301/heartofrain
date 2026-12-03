@@ -26,6 +26,12 @@ namespace HeartOfTheRain.App.Leaderboard
   }
   bool UseOnline(){if(ReviewFixture)return false;if(!online)online=GetComponent<HeartOfTheRain.App.OnlineSocial.OnlinePlayersPage82>();if(!online)online=gameObject.AddComponent<HeartOfTheRain.App.OnlineSocial.OnlinePlayersPage82>();var profile=home?home.GetComponent<HeartOfTheRain.App.Profile.PlayerProfileHost>():null;online.Configure(home,assets,profile?profile.ServerSession:null);return true;}
   public void ShowServerPlayer(string playerId,bool direct=false){if(UseOnline()){if(canvas)canvas.gameObject.SetActive(false);online.ShowPlayer(playerId,direct);}}
+  public void ShowWeeklyTeamRanks()
+  {
+   if(!UseOnline())return;
+   if(canvas)canvas.gameObject.SetActive(false);
+   online.ShowWeeklyTeamRanks();
+  }
   string ScrollKey=>session.Tab+":"+session.Local+":"+session.Finding+":"+session.Query;
   void Start()
   {

@@ -1,0 +1,13 @@
+Level 54's retained-source audit passes 12 geometry and data checks. The 8-by-10 board has 76 active cells; column 7 is absent at runtime rows 2 through 5. Eight 2-by-2 cabinets cover 32 cells and contain 32 bulbs. Four animals start at (7,6), (7,7), (7,8) and (7,9). The budget is 18 moves, with 40 ordinary tiles and no opening powers. All 40 source-center HSV classifications and current authored colors match. No opening color is obscured or unknown.
+
+The [clean source opening](../../../Evidence/MatchVillains237/ADBBlueStacks/Boot_a12b496f-bfb0-49eb-b936-afa9b3948a0a/Screens/20261111T220207_387455000_BS_L054_Opening.png) shows the complete formation. The suggested swap from (3,3) to (2,3) makes a red vertical at column 3, rows 2 through 4, and opens cabinet (2,0) without collecting a bulb. Its slots contain green/blue above red/yellow.
+
+The decisive later clip shows two grey shells rolling left on rows 7 and 6. They strike two right-side cells of the same already-open cabinet (0,6), retiring its green and blue bulbs. The goal changes from 27 to 25; red and yellow survive. The triggering match is yellow at the far right, and a generated TNT appears later without activating during these contacts. This supports one available bulb per distinct Turtle contact, followed by a stop at the surviving cabinet. The footage establishes the removed set, but cannot isolate which color went first. Another shell later stops at column 3 beside an animal already at column 2 in the same row, with no pushing or goal loss.
+
+- [All 40 opening colors and measured hues](OpeningColorEvidence.json)
+- [Exact cabinet-contact chronology and six full frames](CabinetShellContactEvidence.json)
+- [Complete audit, acceptance checks and source hashes](ReferenceAudit.json)
+
+The retained Orb plus Rocket chain leaves four bulbs and two animals with five moves. Huge TNT later clears the final animals with two moves left. Full frames show bottom exits followed by both checked goals. These overlapping hits and cascades do not establish the private blast footprint, payload/refill order or a fixed wait. The separate earlier TNT sample does not isolate a body hit and cannot override the owner's approved direct-hit rule.
+
+Reuse the approved Turtle poses and current Chapter 1 colored-cabinet resources. The historical Level 54 Unity image still uses the old animal and reversed goal order, so a fresh actual GameplayScreen opening is required. Native, Android, OS/palette and owner review remain separate stages. This audit made no production, artwork, data or converter changes and launched no Editor or ADB process. Level 55 remains on hold.

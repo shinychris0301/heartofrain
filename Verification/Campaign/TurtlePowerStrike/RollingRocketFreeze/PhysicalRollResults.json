@@ -1,0 +1,893 @@
+{
+  "device": "realme Note 60x (RMX3938)",
+  "android": "16",
+  "comparison": {
+    "name": "Level138-Rockets-During-Turtle-Roll.mp4",
+    "sha256": "e674cc1c8b2e0e2ca211a07bd381ed6a0d11969c4b7f825f78ad4d6921bcaf99"
+  },
+  "playbackArms": [
+    "archived build 398",
+    "independent Rocket head timing"
+  ],
+  "fixture": {
+    "sha256": "5e630809cb5089d225052929f6ba35545053b20a116464d1e18db829dabe33b6",
+    "opening": "7bae060354a8e62c",
+    "actions": [
+      {
+        "kind": "swap",
+        "before": "7bae060354a8e62c",
+        "after": "0eff6944d8bb9d7b",
+        "ax": 3,
+        "ay": 8,
+        "bx": 3,
+        "by": 9
+      },
+      {
+        "kind": "swap",
+        "before": "0eff6944d8bb9d7b",
+        "after": "93088a70de83f044",
+        "ax": 5,
+        "ay": 7,
+        "bx": 6,
+        "by": 7
+      }
+    ]
+  },
+  "rollSamples": [
+    {
+      "mode": "398",
+      "renderer": "Vulkan",
+      "unity": "6000.3.27f1",
+      "input": [
+        {
+          "kind": "swap",
+          "reason": "",
+          "x": 3,
+          "y": 8,
+          "toX": 3,
+          "toY": 9,
+          "booster": -1,
+          "accepted": true
+        },
+        {
+          "kind": "swap",
+          "reason": "",
+          "x": 5,
+          "y": 7,
+          "toX": 6,
+          "toY": 7,
+          "booster": -1,
+          "accepted": true
+        }
+      ],
+      "before": "0eff6944d8bb9d7b",
+      "settled": "93088a70de83f044",
+      "rockets": [
+        731,
+        755,
+        637,
+        701
+      ],
+      "rolls": [
+        {
+          "start": 0.23000000789761543,
+          "end": 0.9499999769032001,
+          "fromX": 7,
+          "toX": 1,
+          "samples": [
+            {
+              "source": 731,
+              "direction": 1,
+              "vertical": false,
+              "count": 4,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 0.38333338499069214,
+                  "distanceCells": 0.0,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.4333333969116211,
+                  "distanceCells": 0.6999993324279785,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.48333337903022766,
+                  "distanceCells": 1.4000003337860107,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.533333420753479,
+                  "distanceCells": 2.100001335144043,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "source": 731,
+              "direction": -1,
+              "vertical": false,
+              "count": 10,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 0.38333338499069214,
+                  "distanceCells": 0.0,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.4333333969116211,
+                  "distanceCells": 0.6999993324279785,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.48333337903022766,
+                  "distanceCells": 1.4000003337860107,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.533333420753479,
+                  "distanceCells": 2.100001335144043,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.5833333730697632,
+                  "distanceCells": 2.8000006675720215,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.6333333849906921,
+                  "distanceCells": 3.5,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.6833333969116211,
+                  "distanceCells": 4.1999993324279785,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.7333333492279053,
+                  "distanceCells": 4.899998664855957,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.783333420753479,
+                  "distanceCells": 5.600001335144043,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.8333333730697632,
+                  "distanceCells": 6.3000006675720215,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "source": 755,
+              "direction": 1,
+              "vertical": true,
+              "count": 2,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 0.8633333444595337,
+                  "distanceCells": 0.0,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.9133333563804626,
+                  "distanceCells": 0.4999997615814209,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "source": 755,
+              "direction": -1,
+              "vertical": true,
+              "count": 2,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 0.8633333444595337,
+                  "distanceCells": 0.0,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.9133333563804626,
+                  "distanceCells": 0.6999993324279785,
+                  "visible": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": 1.3099998831748962,
+          "end": 2.029999852180481,
+          "fromX": 1,
+          "toX": 7,
+          "samples": [
+            {
+              "source": 755,
+              "direction": 1,
+              "vertical": true,
+              "count": 12,
+              "longestStationary": 0.35,
+              "distance": [
+                {
+                  "seconds": 1.3133333921432495,
+                  "distanceCells": 0.4999997615814209,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.3633333444595337,
+                  "distanceCells": 0.4999997615814209,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.4133334159851074,
+                  "distanceCells": 0.4999997615814209,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.4633333683013916,
+                  "distanceCells": 0.4999997615814209,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.5133333206176758,
+                  "distanceCells": 0.4999997615814209,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.56333327293396,
+                  "distanceCells": 0.4999997615814209,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.6133333444595337,
+                  "distanceCells": 0.4999997615814209,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.6633334159851074,
+                  "distanceCells": 0.4999997615814209,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.7133333683013916,
+                  "distanceCells": 0.8167693614959717,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.7633333206176758,
+                  "distanceCells": 1.5167686939239502,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.81333327293396,
+                  "distanceCells": 2.2167680263519287,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.8633333444595337,
+                  "distanceCells": 2.916769027709961,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "source": 755,
+              "direction": -1,
+              "vertical": true,
+              "count": 2,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 1.3133333921432495,
+                  "distanceCells": 6.3000006675720215,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.3633333444595337,
+                  "distanceCells": 7.0,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "source": 637,
+              "direction": 1,
+              "vertical": false,
+              "count": 14,
+              "longestStationary": 0.25,
+              "distance": [
+                {
+                  "seconds": 1.3323811292648315,
+                  "distanceCells": 0.4999997615814209,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.3823812007904053,
+                  "distanceCells": 0.4999997615814209,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.4323811531066895,
+                  "distanceCells": 0.4999997615814209,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.4823811054229736,
+                  "distanceCells": 0.4999997615814209,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.5323811769485474,
+                  "distanceCells": 0.4999997615814209,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.5823811292648315,
+                  "distanceCells": 0.4999997615814209,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.6323812007904053,
+                  "distanceCells": 0.9366703033447266,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.6823811531066895,
+                  "distanceCells": 1.636669635772705,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.7323811054229736,
+                  "distanceCells": 2.3366689682006836,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.7823811769485474,
+                  "distanceCells": 3.0366716384887695,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.832381248474121,
+                  "distanceCells": 3.736670970916748,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.8823812007904053,
+                  "distanceCells": 4.436670303344727,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.9323811531066895,
+                  "distanceCells": 5.136669635772705,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.9823811054229736,
+                  "distanceCells": 5.836668968200684,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "source": 637,
+              "direction": -1,
+              "vertical": false,
+              "count": 1,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 1.3323811292648315,
+                  "distanceCells": 2.100001335144043,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "source": 701,
+              "direction": 1,
+              "vertical": false,
+              "count": 4,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 1.8499999046325684,
+                  "distanceCells": 0.6999993324279785,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.899999976158142,
+                  "distanceCells": 1.399998664855957,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.9499999284744263,
+                  "distanceCells": 2.0999979972839355,
+                  "visible": true
+                },
+                {
+                  "seconds": 2.0,
+                  "distanceCells": 2.8000006675720215,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "source": 701,
+              "direction": -1,
+              "vertical": false,
+              "count": 4,
+              "longestStationary": 0.05,
+              "distance": [
+                {
+                  "seconds": 1.8499999046325684,
+                  "distanceCells": 0.6999993324279785,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.899999976158142,
+                  "distanceCells": 1.399998664855957,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.9499999284744263,
+                  "distanceCells": 1.5000009536743164,
+                  "visible": true
+                },
+                {
+                  "seconds": 2.0,
+                  "distanceCells": 1.5000009536743164,
+                  "visible": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "attackSecondsInVideo": 2.165768473651667,
+      "file": {
+        "clip": "398-996-Level138.mp4",
+        "sha256": "acc396619f1f22dbc70c66800b3f011c5b8b635cee525d879eeb930718a552c7",
+        "bytes": 25226897
+      },
+      "chainWallSeconds": 5.589676188013982
+    },
+    {
+      "mode": "fixed",
+      "renderer": "Vulkan",
+      "unity": "6000.3.27f1",
+      "input": [
+        {
+          "kind": "swap",
+          "reason": "",
+          "x": 3,
+          "y": 8,
+          "toX": 3,
+          "toY": 9,
+          "booster": -1,
+          "accepted": true
+        },
+        {
+          "kind": "swap",
+          "reason": "",
+          "x": 5,
+          "y": 7,
+          "toX": 6,
+          "toY": 7,
+          "booster": -1,
+          "accepted": true
+        }
+      ],
+      "before": "0eff6944d8bb9d7b",
+      "settled": "93088a70de83f044",
+      "rockets": [
+        731,
+        755,
+        637,
+        701
+      ],
+      "rolls": [
+        {
+          "start": 0.23000000789761543,
+          "end": 0.9499999769032001,
+          "fromX": 7,
+          "toX": 1,
+          "samples": [
+            {
+              "source": 731,
+              "direction": 1,
+              "vertical": false,
+              "count": 4,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 0.38333338499069214,
+                  "distanceCells": 0.0,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.4333333969116211,
+                  "distanceCells": 0.6999993324279785,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.48333337903022766,
+                  "distanceCells": 1.4000003337860107,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.533333420753479,
+                  "distanceCells": 2.100001335144043,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "source": 731,
+              "direction": -1,
+              "vertical": false,
+              "count": 10,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 0.38333338499069214,
+                  "distanceCells": 0.0,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.4333333969116211,
+                  "distanceCells": 0.6999993324279785,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.48333337903022766,
+                  "distanceCells": 1.4000003337860107,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.533333420753479,
+                  "distanceCells": 2.100001335144043,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.5833333730697632,
+                  "distanceCells": 2.8000006675720215,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.6333333849906921,
+                  "distanceCells": 3.5,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.6833333969116211,
+                  "distanceCells": 4.1999993324279785,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.7333333492279053,
+                  "distanceCells": 4.899998664855957,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.783333420753479,
+                  "distanceCells": 5.600001335144043,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.8333333730697632,
+                  "distanceCells": 6.3000006675720215,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "source": 755,
+              "direction": 1,
+              "vertical": true,
+              "count": 2,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 0.8633333444595337,
+                  "distanceCells": 0.0,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.9133333563804626,
+                  "distanceCells": 0.5086331367492676,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "source": 755,
+              "direction": -1,
+              "vertical": true,
+              "count": 2,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 0.8633333444595337,
+                  "distanceCells": 0.0,
+                  "visible": true
+                },
+                {
+                  "seconds": 0.9133333563804626,
+                  "distanceCells": 0.6999993324279785,
+                  "visible": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": 1.3099998831748962,
+          "end": 2.029999852180481,
+          "fromX": 1,
+          "toX": 7,
+          "samples": [
+            {
+              "source": 755,
+              "direction": 1,
+              "vertical": true,
+              "count": 12,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 1.3133333921432495,
+                  "distanceCells": 0.7503609657287598,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.3633333444595337,
+                  "distanceCells": 0.7805769443511963,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.4133334159851074,
+                  "distanceCells": 0.8107945919036865,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.4633333683013916,
+                  "distanceCells": 0.841010570526123,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.5133333206176758,
+                  "distanceCells": 0.8712265491485596,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.56333327293396,
+                  "distanceCells": 0.9014425277709961,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.6133333444595337,
+                  "distanceCells": 0.9316585063934326,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.6633334159851074,
+                  "distanceCells": 0.9618744850158691,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.7133333683013916,
+                  "distanceCells": 0.9920904636383057,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.7633333206176758,
+                  "distanceCells": 1.5167686939239502,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.81333327293396,
+                  "distanceCells": 2.2167680263519287,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.8633333444595337,
+                  "distanceCells": 2.916769027709961,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "source": 755,
+              "direction": -1,
+              "vertical": true,
+              "count": 2,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 1.3133333921432495,
+                  "distanceCells": 6.3000006675720215,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.3633333444595337,
+                  "distanceCells": 7.0,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "source": 637,
+              "direction": 1,
+              "vertical": false,
+              "count": 14,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 1.3323811292648315,
+                  "distanceCells": 0.6364414691925049,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.3823812007904053,
+                  "distanceCells": 0.696134090423584,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.4323811531066895,
+                  "distanceCells": 0.7558267116546631,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.4823811054229736,
+                  "distanceCells": 0.8155193328857422,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.5323811769485474,
+                  "distanceCells": 0.875213623046875,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.5823811292648315,
+                  "distanceCells": 0.9349062442779541,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.6323812007904053,
+                  "distanceCells": 0.9945988655090332,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.6823811531066895,
+                  "distanceCells": 1.636669635772705,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.7323811054229736,
+                  "distanceCells": 2.3366689682006836,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.7823811769485474,
+                  "distanceCells": 3.0366716384887695,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.832381248474121,
+                  "distanceCells": 3.736670970916748,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.8823812007904053,
+                  "distanceCells": 4.436670303344727,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.9323811531066895,
+                  "distanceCells": 5.136669635772705,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.9823811054229736,
+                  "distanceCells": 5.836668968200684,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "source": 637,
+              "direction": -1,
+              "vertical": false,
+              "count": 1,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 1.3323811292648315,
+                  "distanceCells": 2.100001335144043,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "source": 701,
+              "direction": 1,
+              "vertical": false,
+              "count": 4,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 1.8499999046325684,
+                  "distanceCells": 0.6999993324279785,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.899999976158142,
+                  "distanceCells": 1.399998664855957,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.9499999284744263,
+                  "distanceCells": 2.0999979972839355,
+                  "visible": true
+                },
+                {
+                  "seconds": 2.0,
+                  "distanceCells": 2.8000006675720215,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "source": 701,
+              "direction": -1,
+              "vertical": false,
+              "count": 4,
+              "longestStationary": 0,
+              "distance": [
+                {
+                  "seconds": 1.8499999046325684,
+                  "distanceCells": 0.6999993324279785,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.899999976158142,
+                  "distanceCells": 1.399998664855957,
+                  "visible": true
+                },
+                {
+                  "seconds": 1.9499999284744263,
+                  "distanceCells": 1.5546467304229736,
+                  "visible": true
+                },
+                {
+                  "seconds": 2.0,
+                  "distanceCells": 1.6183998584747314,
+                  "visible": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "attackSecondsInVideo": 2.426102626671005,
+      "file": {
+        "clip": "fixed-996-Level138.mp4",
+        "sha256": "a1f73a18b687baea512999e4e9f6be02c5fffa5e2d81e7b1438bd462e6cd8c8f",
+        "bytes": 26257511
+      },
+      "chainWallSeconds": 5.5867807650065515
+    }
+  ],
+  "maximumStationaryHeadSeconds": [
+    0.35,
+    0
+  ],
+  "production398SavesPreserved": true
+}

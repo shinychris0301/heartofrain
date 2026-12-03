@@ -11,7 +11,8 @@ namespace HeartOfTheRain.App.Home
         public int chapterNumber = 1, completedLevelsInChapter = 0, levelsPerChapter = 50;
         public string chapterTitle = "Two Voices by the Well";
         [NonSerialized] public string lifeRefillStatus="\u2026";[NonSerialized] public bool lifeRefillClock=true, walletUnavailable;
-        public bool dailyVisible = true, cupVisible = true, wellworksVisible = true, teamVisible = true, reduceMotion;
+        public bool dailyVisible, cupVisible = true, wellworksVisible, teamVisible = true, reduceMotion;
+        [NonSerialized] public bool chapterChestPending;
         public string dailyStatus = "", cupStatus = "", wellworksStatus = "", teamStatus = "";
         [NonSerialized] public bool rewardedVisible, rewardedEligible;
         [NonSerialized] public string rewardedStatus = "";
@@ -59,30 +60,38 @@ namespace HeartOfTheRain.App.Home
         {var e=Add(f,id,parent,"text",x,y,w,h);e.text=GameLocale.Element(id,text);e.fontSize=size;e.color=color;e.shadow=shadow;}
         static void Color(HomeFrame f,string id,string parent,float x,float y,float w,float h,string color)
         {var e=Add(f,id,parent,"color",x,y,w,h);e.color=color;}
-        static void Event(HomeFrame f,string id,string asset,string name,string status,float x,float y,float w,float h,string icon=null,bool dimIcon=false,string action=null,string medallion=null)
+        static void Event(HomeFrame f,string id,string icon,string name,string status,float x,float y,float w,float h,
+            bool dimIcon=false,string action=null)
         {
             Group(f,id,x,y,w,h,action??id,GameLocale.T(name)+", "+GameLocale.T(status));
             float ah=Math.Min(h,w*1.13f),aw=ah/1.13f,ox=(w-aw)/2;
-            if(icon==null)Sprite(f,id+"-art",id,asset,ox,0,aw,ah);
+            float plate=aw*.76f;
+            Sprite(f,id+"-art",id,"PrizeWheelMedallion",ox+(aw-plate)/2,ah*.125f,plate,plate,false,true);
+            Sprite(f,id+"-status-art",id,"R3_Header",ox+aw*.115f,ah*.792f,aw*.77f,ah*.199f);
+            Sprite(f,id+"-front",id,"R3_Ribbon",ox-aw*.012f,ah*.619f,aw*1.024f,ah*.246f);
+            float iconWidth=aw*.86f,iconHeight=ah*.602f,iconY=ah*.021f;
+            if(action=="prize-wheel")
+            {
+                float diameter=aw*.76f;
+                Add(f,id+"-icon",id,"group",ox+(aw-diameter)/2,-ah*.037f,diameter,diameter);
+                Sprite(f,id+"-dial",id+"-icon",icon,0,0,diameter,diameter,false,true);
+            }
             else
             {
-                if(medallion!=null)Sprite(f,id+"-medallion",id,medallion,ox,0,aw,aw,false,true);
-                float size=medallion==null?aw:aw*.78f;
-                var image=Sprite(f,id+"-icon",id,icon,ox+(aw-size)/2,medallion==null?0:ah*.065f,size,size,false,true);
+                var image=Sprite(f,id+"-icon",id,icon,ox+(aw-iconWidth)/2,iconY,iconWidth,iconHeight,false,true);
                 if(dimIcon)image.color="#FFFFFFA6";
-                Sprite(f,id+"-front",id,asset,ox,0,aw,ah).bottomFill=.39f;
             }
             Text(f,id+"-title",id,name,ox+aw*.04f,ah*.635f,aw*.92f,ah*.145f,(int)Math.Round(aw*.145f),"#09182A",false);
-            Text(f,id+"-status",id,status,ox+aw*.12f,ah*.81f,aw*.76f,ah*.135f,(int)Math.Round(aw*.155f));
+            Text(f,id+"-status",id,status,ox+aw*.14f,ah*.82f,aw*.72f,ah*.145f,(int)Math.Round(aw*.149f),
+                status=="Ready"?"#D7FFD1":"#FFFFFF");
         }
         static void RewardedEvent(HomeFrame f,string id,HomeState state,float x,float y,float w,float h)
         {
-            Event(f,id,state.rewardedEligible?"R4_Daily":"R4_Team","Video",state.rewardedStatus??"",x,y,w,h,"Rewarded_Video_Icon",!state.rewardedEligible,"video");
+            Event(f,id,"Rewarded_Video_Icon","Video",state.rewardedStatus??"",x,y,w,h,!state.rewardedEligible,"video");
         }
         static void WheelEvent(HomeFrame f,string id,HomeState state,float x,float y,float w,float h)
         {
-            Event(f,id,state.prizeWheelStatus=="Ready"?"R4_Daily":"R4_Team","Wheel",state.prizeWheelStatus??"",
-                x,y,w,h,"PrizeWheelHomeIllustration",false,"prize-wheel","PrizeWheelMedallion");
+            Event(f,id,"PrizeWheelHomeIllustration","Wheel",state.prizeWheelStatus??"",x,y,w,h,action:"prize-wheel");
         }
         static void Header(HomeFrame f,HomeState state,float x,float y,float w)
         {
@@ -109,8 +118,9 @@ namespace HeartOfTheRain.App.Home
         {
             float sh=startW*437/1420, pw=startW*521/489,ph=pw*310/1644;
             string levelLabel=s.walletUnavailable?GameLocale.Format("Level {0}","\u2014"):GameLocale.Format("Level {0}",s.currentLevel);
-            Group(f,"start",x,startY,startW,Math.Max(44,sh),"prelevel",levelLabel);
-            Sprite(f,"start-art","start","R4_Start",0,0,startW,sh);
+            Group(f,"start",x,startY,startW,Math.Max(44,sh),s.chapterChestPending?"disabled":"prelevel",levelLabel);
+            var startArt=Sprite(f,"start-art","start","R4_Start",0,0,startW,sh);
+            if(s.chapterChestPending)startArt.color="#77838D";
             Text(f,"start-label","start",levelLabel,startW*.06f,sh*.08f,startW*.88f,sh*.84f,(int)Math.Round(startW*.153f));
             Group(f,"progress",x+(startW-pw)/2,startY-ph-startW*.05f,pw,ph);
             Sprite(f,"progress-art","progress","R4_Progress",0,0,pw,ph);
@@ -123,7 +133,8 @@ namespace HeartOfTheRain.App.Home
         {
             state.Normalize();width=Math.Max(MinimumWidth,width);height=Math.Max(width>=480&&width/Math.Max(1,height)>=1.18f?320:MinimumHeight,height);
             var f=new HomeFrame {width=width,height=height,landscape=width/height>=1.18f,drawer=drawer};
-            float w=width,h=height,ey,ey2,ew,left,right,progressY;
+            int rows=EventRows(state);
+            float w=width,h=height,ey,pitch,ew,left,right,progressY;
             if(!f.landscape)
             {
                 bool tablet=w/h>=.68f&&w>=480;
@@ -135,9 +146,9 @@ namespace HeartOfTheRain.App.Home
                 float sw=(tablet?394:489)*s,sy=dy-26*s-sw*437/1420;
                 Controls(f,state,(w-sw)/2,sy,sw);
                 progressY=sy-sw*521/489*310/1644-sw*.05f;
-                ew=(tablet?145:190)*s;ey=(tablet?320:337)*s;ey2=(tablet?510:587)*s;
+                ew=(tablet?145:190)*s;ey=(tablet?320:337)*s;pitch=(tablet?190:250)*s;
                 left=tablet?60*s:20*s;right=w-left-ew;
-                f.compact=ey2+ew*1.13f+12>progressY||(state.rewardedVisible||state.prizeWheelVisible)&&ey2+(ey2-ey)+ew*1.13f+12>progressY;
+                f.compact=rows>0&&ey+pitch*(rows-1)+ew*1.13f+12>progressY;
                 if(f.compact)
                 {
                     float dy2=Math.Min(progressY-56,hy+hw*360/2121+16);
@@ -153,38 +164,38 @@ namespace HeartOfTheRain.App.Home
                 float hw=Math.Min(w-32,Math.Max(300,h*.85f));Header(f,state,(w-hw)/2,8,hw);
                 float by=12+hw*360/2121,sw=Math.Min(w*.28f,Math.Max(180,h*.40f)),sx=w-sw-16;
                 float sy=dy-12-sw*437/1420;Controls(f,state,sx,sy,sw);progressY=sy-sw*521/489*310/1644-sw*.05f;
-                ew=Math.Min((sw-12)/2,(progressY-by-20)/2.4f);ey=by+6;ey2=ey+ew*1.18f;left=sx;right=sx+sw-ew;
-                f.compact=ew<64||(state.rewardedVisible||state.prizeWheelVisible)&&ey2+(ey2-ey)+ew*1.13f+12>progressY;
+                ew=Math.Min((sw-12)/2,(progressY-by-20)/2.4f);ey=by+6;pitch=ew*1.18f;left=sx;right=sx+sw-ew;
+                f.compact=rows>0&&(ew<64||ey+pitch*(rows-1)+ew*1.13f+12>progressY);
                 if(f.compact)
                 {
                     Group(f,"events",sx,by+4,sw,44,"events","Open events");Sprite(f,"events-art","events","R3_Header",0,0,sw,44,true);Text(f,"events-label","events","Events",4,8,sw-8,28,14);
                 }
             }
-            if(!f.compact)
-            {
-                if(state.dailyVisible)Event(f,"daily","R4_Daily","Daily Gift",state.dailyStatus,left,ey,ew,ew*1.13f);
-                if(state.cupVisible)Event(f,"cup","R4_Cup","Rain Cup",state.cupStatus,right,ey,ew,ew*1.13f);
-                if(state.wellworksVisible)Event(f,"wellworks","R4_Wellworks","Wellworks",state.wellworksStatus,left,ey2,ew,ew*1.13f);
-                if(state.teamVisible)Event(f,"team","R4_Team","Team Quest",state.teamStatus,right,ey2,ew,ew*1.13f);
-                if(state.prizeWheelVisible)WheelEvent(f,"prize-wheel",state,left,ey2+(ey2-ey),ew,ew*1.13f);
-                if(state.rewardedVisible)RewardedEvent(f,"video",state,right,ey2+(ey2-ey),ew,ew*1.13f);
-            }
+            if(!f.compact)Events(f,state,"",left,right,ey,pitch,ew,ew*1.13f);
             if(drawer)Drawer(f,state);return f;
+        }
+        static int EventRows(HomeState s)=>Math.Max(
+            (s.dailyVisible?1:0)+(s.prizeWheelVisible?1:0),
+            (s.cupVisible?1:0)+(s.teamVisible?1:0)+(s.rewardedVisible?1:0));
+
+        static void Events(HomeFrame f,HomeState s,string prefix,float left,float right,float y,float pitch,float w,float h)
+        {
+            float leftY=y,rightY=y;
+            if(s.dailyVisible){Event(f,prefix+"daily","R3_Gift","Daily Gift",s.dailyStatus,left,leftY,w,h);leftY+=pitch;}
+            if(s.prizeWheelVisible)WheelEvent(f,prefix+"prize-wheel",s,left,leftY,w,h);
+            if(s.cupVisible){Event(f,prefix+"cup","R3_Cup","Rain Cup",s.cupStatus,right,rightY,w,h);rightY+=pitch;}
+            if(s.teamVisible){Event(f,prefix+"team","R3_Teams","Team Quest",s.teamStatus,right,rightY,w,h);rightY+=pitch;}
+            if(s.rewardedVisible)RewardedEvent(f,prefix+"video",s,right,rightY,w,h);
         }
         static void Drawer(HomeFrame f,HomeState s)
         {
             Group(f,"drawer-scrim",0,0,f.width,f.height,"close-events","Close events");Color(f,"drawer-shade","drawer-scrim",0,0,f.width,f.height,"#061527F5");
-            int rows=s.rewardedVisible||s.prizeWheelVisible?3:2;
+            int rows=Math.Max(1,EventRows(s));
             float w=Math.Min(350,f.width-24),h=Math.Min(rows==3?450:386,f.height-24),x=(f.width-w)/2,y=(f.height-h)/2;
             Group(f,"drawer-panel",x,y,w,h);Text(f,"drawer-title","drawer-panel","Events",16,8,w-80,32,24);
             Group(f,"drawer-close",x+w-52,y,44,44,"close-events","Close events");Text(f,"drawer-close-label","drawer-close","×",0,0,44,44,29);
             float eh=(h-64)/rows,ew=Math.Min((w-40)/2,eh/1.13f);
-            if(s.dailyVisible)Event(f,"drawer-daily","R4_Daily","Daily Gift",s.dailyStatus,x+12,y+54,ew,eh);
-            if(s.cupVisible)Event(f,"drawer-cup","R4_Cup","Rain Cup",s.cupStatus,x+w-ew-12,y+54,ew,eh);
-            if(s.wellworksVisible)Event(f,"drawer-wellworks","R4_Wellworks","Wellworks",s.wellworksStatus,x+12,y+54+eh,ew,eh);
-            if(s.teamVisible)Event(f,"drawer-team","R4_Team","Team Quest",s.teamStatus,x+w-ew-12,y+54+eh,ew,eh);
-            if(s.prizeWheelVisible)WheelEvent(f,"drawer-prize-wheel",s,x+12,y+54+eh*2,ew,eh);
-            if(s.rewardedVisible)RewardedEvent(f,"drawer-video",s,x+w-ew-12,y+54+eh*2,ew,eh);
+            Events(f,s,"drawer-",x+12,x+w-ew-12,y+54,eh,ew,eh);
         }
         public static string CompactNumber(int n)
         {

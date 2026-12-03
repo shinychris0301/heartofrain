@@ -19,7 +19,9 @@ namespace HeartOfTheRain.App.OnlineSocial
         bool owns=true,closed,refreshing,needsRefresh,writing,direct,reporting,browsingOlder;int layoutFrame;int tab,offset,generation,refreshToken,locale=-1;Vector2Int size;Rect safe;float scale;
         string peerId,peerName="",code="",draft="",modal="",modalName="",discardId,reportId,reportKind,notice="",writeNotice="",submittedDirect="";OnlineTeamsFrame82 frame;ulong renderedFrame;long observedRevision=-2;float observedPosition=-1;int observedLayout=-1;
         bool authorizing;double authorizationRetryAt;long authorizationRequest;string socialOwner;LeaderboardMotion115 motion115,tabMotion115;
-        bool regional,teamRanking;int countryPage;string countryDraft="",countryQuery="",countryError="";
+        bool regional,teamRanking,weeklyTeamRanks;int countryPage;string countryDraft="",countryQuery="",countryError="";
+        long weeklyPageStart,requestedWeekEnd;
+        bool requestedWeekRegional;
         SocialProfile82 ownProfile;string friendsAfter="",requestsAfter="",blocksAfter="";bool searchOpen115,friendsRank115,searchWriting115,friendSecondary118,privacyMenuOpen118;int friendsRankOffset115;string searchQuery115="",searchCursor115="",searchError115="";
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         Vector2Int reviewSize;
@@ -83,6 +85,16 @@ namespace HeartOfTheRain.App.OnlineSocial
         void Build(){if(surface!=null)return;surface=new OnlineSocialSurface82(transform,FindArt115,assets.journey.home.regularFont,assets.journey.home.boldFont,Request,id=>id=="online-player-code-input"?code:id=="country-code-input"?countryDraft:draft,(id,value)=>{if(id=="online-player-code-input")code=value;else if(id=="country-code-input")countryDraft=value;else draft=value;},assets.journey.home.fontRoles);}
         public void Show(){if(closed||!assets)return;if(home){var flow=home.GetComponent<HomeLevelFlow>();var pre=home.GetComponent<PreLevelModal>();if((flow&&flow.Playing)||(pre&&pre.IsVisible))return;var journey=home.GetComponent<JourneyPage>();if(journey)journey.Hide(false);var teams=home.GetComponent<TeamsPage>();if(teams)teams.Hide(false);}
             Build();surface.canvas.gameObject.SetActive(true);if(home)home.SetPresentation(false,false);TrySession();needsRefresh=session!=null;Render(false);AnimatePage115();Pump();}
+        public void ShowWeeklyTeamRanks(){
+            if(closed||!assets)return;
+            generation++;
+            refreshing=false;session?.Hide();
+            tab=offset=0;
+            teamRanking=weeklyTeamRanks=true;
+            direct=searchOpen115=friendSecondary118=privacyMenuOpen118=false;
+            modal="";notice=writeNotice="";weeklyPageStart=requestedWeekEnd=0;
+            Show();
+        }
         public void ShowPlayer(string id,bool openDirect=false){if(!HeartOfTheRain.App.OnlineIdentity.IdentityProtocol82.Id(id))return;Show();if(!IsVisible)return;generation++;refreshing=false;session?.Hide();if(session==null&&gateway&&gateway.Ready)socialOwner=gateway.PlayerId;peerId=id;peerName="";direct=openDirect;browsingOlder=false;modal=openDirect?"":"profile";needsRefresh=true;Render(false);Pump();}
         public void Hide(bool showHome=true){if(!IsVisible)return;generation++;refreshing=needsRefresh=false;modal="";draft=code=writeNotice=submittedDirect="";searchOpen115=friendSecondary118=privacyMenuOpen118=false;session?.Hide();surface.canvas.gameObject.SetActive(false);if(showHome&&home)home.SetPresentation(true,true);}
         void Update(){if(!IsVisible)return;Pump();if(size!=ScreenSize()||safe!=Screen.safeArea||locale!=GameLocale.Revision)Render(true);
@@ -92,8 +104,31 @@ namespace HeartOfTheRain.App.OnlineSocial
             bool back=Input.GetKeyDown(KeyCode.Escape);
 #endif
             if(back){if(modal.Length>0)Request("cancel");else if(direct)Request("back");else if(searchOpen115)Request("search-back115");else if(friendSecondary118||tab==2||tab==3)Request("friends-secondary-back118");else if(privacyMenuOpen118)Request("privacy-close118");else Hide();}}
-        void Pump(){if(closed||!IsVisible)return;TrySession();session?.FailStalledRead();if(!EnsureAuthorizedSocial()||session==null)return;if(needsRefresh&&!refreshing&&!session.Busy){needsRefresh=false;Dispatch(Refresh(++generation));}if(!refreshing&&modal.Length==0)session.Tick();}
-        SocialPane82 Pane=>direct?SocialPane82.DirectChat:modal=="profile"?SocialPane82.PlayerProfile:tab==0?(teamRanking?(regional?SocialPane82.RegionalTeamRanks115:SocialPane82.GlobalTeamRanks115):(regional?SocialPane82.RegionalRanks115:SocialPane82.GlobalRanks115)):tab==1?(searchOpen115?SocialPane82.PlayerSearch115:friendsRank115?SocialPane82.FriendsRanks:SocialPane82.Friends):tab==2?SocialPane82.Requests:SocialPane82.Blocks;
+        void Pump(){if(closed||!IsVisible)return;TrySession();session?.FailStalledRead();
+            if(session!=null&&!needsRefresh&&!refreshing&&!session.Busy&&modal.Length==0)RefreshExpiredWeek();
+            if(!EnsureAuthorizedSocial()||session==null)return;
+            if(needsRefresh&&!refreshing&&!session.Busy){needsRefresh=false;Dispatch(Refresh(++generation));}if(!refreshing&&modal.Length==0)session.Tick();}
+        bool WeeklyRanksSelected=>tab==0&&teamRanking&&weeklyTeamRanks&&!direct;
+        string RankScope=>regional?"regional":"global";
+        SocialPane82 TeamRankPane=>weeklyTeamRanks?(regional?SocialPane82.RegionalWeeklyTeamRanks:SocialPane82.GlobalWeeklyTeamRanks)
+            :(regional?SocialPane82.RegionalTeamRanks115:SocialPane82.GlobalTeamRanks115);
+        SocialPane82 Pane=>direct?SocialPane82.DirectChat:modal=="profile"?SocialPane82.PlayerProfile:tab==0?(teamRanking?TeamRankPane:(regional?SocialPane82.RegionalRanks115:SocialPane82.GlobalRanks115)):tab==1?(searchOpen115?SocialPane82.PlayerSearch115:friendsRank115?SocialPane82.FriendsRanks:SocialPane82.Friends):tab==2?SocialPane82.Requests:SocialPane82.Blocks;
+        void RefreshExpiredWeek(){
+            if(!WeeklyRanksSelected||session.WeeklyTeamRanksRemainingSeconds(RankScope)!=0)return;
+            var week=session.PresentationSnapshot<SocialWeeklyTeamRanks>(TeamRankPane);
+            if(week==null||week.weekEndsAt==requestedWeekEnd&&regional==requestedWeekRegional)return;
+            requestedWeekEnd=week.weekEndsAt;requestedWeekRegional=regional;
+            offset=0;needsRefresh=true;Render(true);
+        }
+        bool RefreshStandings(SocialPageSession82 current,string scope){
+            if(!teamRanking)return current.RefreshRanks115(scope,offset);
+            return weeklyTeamRanks?current.RefreshWeeklyTeamRanks(scope,offset):current.RefreshTeamRanks115(scope,offset);
+        }
+        SocialTeamRanksRefresh115 TeamRankPresentation(){
+            if(!weeklyTeamRanks)return session?.PresentationSnapshot<SocialTeamRanksRefresh115>(TeamRankPane);
+            if(session==null||session.WeeklyTeamRanksRemainingSeconds(RankScope)<=0)return null;
+            return session.PresentationSnapshot<SocialWeeklyTeamRanks>(TeamRankPane);
+        }
         IEnumerator Refresh(int token){if(closed||token!=generation||!IsVisible)yield break;var current=session;refreshToken=token;refreshing=true;notice="";Render(true);try{
             if(current==null)yield break;current.Show(Pane);
             if(direct||modal=="profile"){
@@ -107,14 +142,23 @@ namespace HeartOfTheRain.App.OnlineSocial
                 if(direct&&current.OpenDirect(peerId))while(current.Busy)yield return null;
             }else if(tab==0){
                 // Global standings need nothing from the region read, so show them first.
-                if(!regional&&(teamRanking?current.RefreshTeamRanks115("global",offset):current.RefreshRanks115("global",offset)))while(current.Busy)yield return null;
+                if(!regional&&RefreshStandings(current,"global"))while(current.Busy)yield return null;
                 if(token!=generation||session!=current||!IsVisible)yield break;
                 if(current.RefreshRegion())while(current.Busy)yield return null;
                 if(token!=generation||session!=current||!IsVisible)yield break;
                 if(current.RefreshProfile(current.PlayerId))while(current.Busy)yield return null;
                 if(token!=generation||session!=current||!IsVisible)yield break;ownProfile=current.Snapshot<SocialProfile82>(SocialPane82.PlayerProfile);
-                if(regional&&string.IsNullOrEmpty(current.Snapshot<SocialRegion89>(SocialPane82.Region)?.regionCode)){if(current.Status(SocialPane82.Region).state==SocialViewState82.Ready)regional=false;else yield break;}
-                if(regional&&(teamRanking?current.RefreshTeamRanks115("regional",offset):current.RefreshRanks115("regional",offset)))while(current.Busy)yield return null;
+                if(regional&&string.IsNullOrEmpty(current.Snapshot<SocialRegion89>(SocialPane82.Region)?.regionCode)){
+                    if(current.Status(SocialPane82.Region).state!=SocialViewState82.Ready)yield break;
+                    regional=false;offset=0;
+                    if(RefreshStandings(current,"global"))while(current.Busy)yield return null;
+                }
+                else if(regional&&RefreshStandings(current,"regional"))while(current.Busy)yield return null;
+                if(token!=generation||session!=current||!IsVisible)yield break;
+                if(WeeklyRanksSelected&&TeamRankPresentation() is SocialWeeklyTeamRanks week){
+                    if(regional&&week.regionCode!=current.Snapshot<SocialRegion89>(SocialPane82.Region)?.regionCode){notice=OnlinePlayersText82.T("Unavailable");yield break;}
+                    if(offset>0&&week.weekStartsAt!=weeklyPageStart){offset=0;needsRefresh=true;}
+                }
             }
             else if(tab==1){if(searchOpen115?current.SearchPlayers115(searchQuery115,searchCursor115):friendsRank115?current.RefreshRanks("friends",friendsRankOffset115):current.RefreshFriends(friendsAfter))while(current.Busy)yield return null;}
             else if(tab==2){if(current.RefreshRequests(requestsAfter))while(current.Busy)yield return null;}
@@ -130,9 +174,14 @@ namespace HeartOfTheRain.App.OnlineSocial
         void Write(Func<bool> operation){if(session==null||refreshing||session.Busy)return;if(session.PendingCommand!=null){notice=OnlinePlayersText82.T("Pending");Render(true);return;}writing=true;writeNotice="";if(!operation())writing=false;}
         public void Request(string action){if(!IsVisible||string.IsNullOrEmpty(action)||action=="disabled")return;writeNotice="";if(modal.Length>0&&!new[]{"cancel","send","confirm","add","open-direct","remove","block","report-profile","cancel-country","save-country"}.Contains(action)&&!CountryRegion89.DialogAction(action)&&!action.StartsWith("accept:",StringComparison.Ordinal)&&!action.StartsWith("cancel-request:",StringComparison.Ordinal))return;
             if(action=="home"){Hide();return;}if(action=="journey"||action=="teams"||action=="shop"){Hide(false);if(home)home.NavigationRequested.Invoke(action);return;}if(action=="leaderboard")return;
+            if((action=="rank-weekly-helps"||action=="rank-lifetime-teams")&&tab==0&&teamRanking&&!direct){
+                if(session!=null&&!YieldReads())return;
+                weeklyTeamRanks=action=="rank-weekly-helps";offset=0;requestedWeekEnd=0;
+                needsRefresh=session!=null;Render(false);Pump();return;
+            }
             // Page-only navigation remains available in honest offline views.
             // These routes never issue friend mutations or synthesize roster data.
-            if(action=="privacy-open118"&&tab==0){privacyMenuOpen118=true;Render(false);return;}
+            if(action=="privacy-open118"&&tab==0&&(!LocalScores()||ownProfile?.leaderboardOptIn==true)){privacyMenuOpen118=true;Render(false);return;}
             if(action=="privacy-close118"){privacyMenuOpen118=false;Render(false);return;}
             if(action=="friends-secondary118"&&tab==1){friendSecondary118=true;searchOpen115=false;Render(false);return;}
             if(action=="friends-secondary-back118"){
@@ -152,7 +201,7 @@ namespace HeartOfTheRain.App.OnlineSocial
                 tab=action=="primary-friends115"?1:0;teamRanking=action=="primary-teams115";
                 direct=false;offset=0;needsRefresh=false;Render(false);AnimateTab115(action);return;
             }
-            if(action=="cancel"){bool profile=modal=="profile";modal="";if(session!=null)session.Show(Pane);if(profile)needsRefresh=true;Render(true);Pump();return;}if(action=="retry")authorizationRetryAt=0;if(!EnsureAuthorizedSocial())return;if(session==null){if(action=="retry"){TrySession();needsRefresh=session!=null;Pump();}return;}
+            if(action=="cancel"){bool profile=modal=="profile";modal="";if(session!=null)session.Show(Pane);if(profile)needsRefresh=true;Render(true);Pump();return;}if(action=="retry"){authorizationRetryAt=0;if(gateway&&!gateway.Ready&&!gateway.AccountBlocked){gateway.RetryInitialize();return;}}if(!EnsureAuthorizedSocial())return;if(session==null){if(action=="retry"){TrySession();needsRefresh=session!=null;Pump();}return;}
             if(action=="retry"){friendsAfter=requestsAfter=blocksAfter="";searchCursor115=searchError115="";offset=0;needsRefresh=true;Pump();return;}if(action=="check"){writing=true;if(!session.ReconcilePending())writing=false;return;}if(action=="resume"){writing=true;if(!session.ResumePending())writing=false;return;}
             if(action=="primary-friends115"||action=="primary-players115"||action=="primary-teams115"){if(!YieldReads())return;searchOpen115=friendSecondary118=privacyMenuOpen118=false;tab=action=="primary-friends115"?1:0;teamRanking=action=="primary-teams115";direct=false;offset=0;friendsAfter=requestsAfter=blocksAfter="";needsRefresh=true;Render(false);AnimateTab115(action);Pump();return;}
             if(action=="ranks-first115"){if(session.Busy||refreshing)return;offset=0;needsRefresh=true;Render(false);Pump();return;}
@@ -160,11 +209,21 @@ namespace HeartOfTheRain.App.OnlineSocial
                 if(!YieldReads())return;if(action=="scope-regional"&&string.IsNullOrEmpty(session.Snapshot<SocialRegion89>(SocialPane82.Region)?.regionCode))return;if(action=="scope-global"||action=="scope-regional")regional=action=="scope-regional";else teamRanking=action=="rank-teams";
                 offset=0;needsRefresh=true;Render(false);Pump();return;
             }
-            if(action=="consent"){if(ownProfile!=null)Write(()=>session.SetLeaderboardConsent(Command(),!ownProfile.leaderboardOptIn));return;}
+            if(action=="consent"){if(ownProfile!=null&&(!LocalScores()||ownProfile.leaderboardOptIn))Write(()=>session.SetLeaderboardConsent(Command(),!ownProfile.leaderboardOptIn));return;}
             if(action=="forget"){var pending=session.PendingCommand;if(pending==null)return;discardId=pending.commandId;modal="forget";}
             else if(action=="confirm"&&modal=="forget"){if(session.AcknowledgeAndDiscardPending(discardId,true)){modal="";needsRefresh=true;}Render(true);return;}
             else if(action.StartsWith("tab:",StringComparison.Ordinal)){int next;if(!int.TryParse(action.Substring(4),out next)||next<0||next>3)return;tab=next;searchOpen115=friendSecondary118=privacyMenuOpen118=false;direct=false;browsingOlder=false;offset=0;friendsAfter=requestsAfter=blocksAfter="";modal="";needsRefresh=true;Render(false);Pump();return;}
-            else if(action=="more-ranks"){var ranks=session.Snapshot<SocialRankRefresh115>(regional?SocialPane82.RegionalRanks115:SocialPane82.GlobalRanks115);var teams=session.Snapshot<SocialTeamRanksRefresh115>(regional?SocialPane82.RegionalTeamRanks115:SocialPane82.GlobalTeamRanks115);if(teamRanking?teams?.hasMore==true:ranks?.hasMore==true){offset=teamRanking?teams.nextOffset:ranks.nextOffset;needsRefresh=true;Pump();}return;}
+            else if(action=="more-ranks"){
+                if(session.Busy||refreshing)return;
+                var ranks=session.Snapshot<SocialRankRefresh115>(regional?SocialPane82.RegionalRanks115:SocialPane82.GlobalRanks115);
+                var teams=teamRanking?TeamRankPresentation():null;
+                if(teamRanking?teams?.hasMore==true:ranks?.hasMore==true){
+                    offset=teamRanking?teams.nextOffset:ranks.nextOffset;
+                    if(teams is SocialWeeklyTeamRanks week)weeklyPageStart=week.weekStartsAt;
+                    needsRefresh=true;Pump();
+                }
+                return;
+            }
             else if(action=="more-friends"||action=="more-requests"||action=="more-blocks"){
                 if(action=="more-friends"){var page=session.Snapshot<SocialFriends82>(SocialPane82.Friends);if(page?.hasMore!=true)return;friendsAfter=page.nextCursor;}
                 else if(action=="more-requests"){var page=session.Snapshot<SocialRequests82>(SocialPane82.Requests);if(page?.hasMore!=true)return;requestsAfter=page.nextCursor;}
@@ -205,7 +264,8 @@ namespace HeartOfTheRain.App.OnlineSocial
             else if(action=="confirm"&&modal=="report"){modal="";reporting=true;Write(()=>reportKind=="Message"?session.ReportMessage(Command(),reportId,"Other"):session.ReportPublicText(Command(),reportKind,reportId,"Other"));return;}
             else return;Render(true);
         }
-        OnlinePlayersView82 View(){var presentation=session==null?default(SocialPageSession82.PresentationReadLease):session.BeginPresentationRead();try{var relationship=session?.PresentationSnapshot<SocialRelationship82>(SocialPane82.Relationship);if(relationship?.playerId!=peerId)relationship=null;var friends=session?.PresentationSnapshot<SocialFriends82>(SocialPane82.Friends);var profile=session?.PresentationSnapshot<SocialProfile82>(SocialPane82.PlayerProfile);if(profile?.playerId!=peerId)profile=null;return new OnlinePlayersView82{selfId=session?.PlayerId,connected=session!=null&&session.PlayerId!=null,busy=authorizing||refreshing||needsRefresh||(session!=null&&session.Busy),writing=writing,pending=session?.PendingCommand!=null&&!session.Busy&&!refreshing,tab=tab,offset=offset,regional=regional,teamRanking=teamRanking,regionCode=session?.PresentationSnapshot<SocialRegion89>(SocialPane82.Region)?.regionCode??"",countryLoaded=session?.PresentationSnapshot<SocialRegion89>(SocialPane82.Region)!=null,countryError=countryError,countryQuery=countryQuery,countryPage=countryPage,direct=direct,peerId=peerId,peerName=peerName,modal=modal,modalName=modalName,profile=profile,ownProfileLoaded=ownProfile!=null,ownOptIn=ownProfile?.leaderboardOptIn==true,relationship=relationship,isFriend=relationship?.state=="Friends",blocks=session?.PresentationSnapshot<SocialBlocks82>(SocialPane82.Blocks),friends=friends,ranks=session?.PresentationSnapshot<SocialLeaderboard82>(regional?SocialPane82.RegionalRanks:SocialPane82.GlobalRanks),teamRanks=session?.PresentationSnapshot<SocialTeamLeaderboard89>(regional?SocialPane82.RegionalTeamRanks:SocialPane82.GlobalTeamRanks),requests=session?.PresentationSnapshot<SocialRequests82>(SocialPane82.Requests),chat=session?.PresentationSnapshot<SocialMessages82>(SocialPane82.DirectChat),ranks115=session?.PresentationSnapshot<SocialRankRefresh115>(regional?SocialPane82.RegionalRanks115:SocialPane82.GlobalRanks115),teamRanks115=session?.PresentationSnapshot<SocialTeamRanksRefresh115>(regional?SocialPane82.RegionalTeamRanks115:SocialPane82.GlobalTeamRanks115),selfAvatarAvailable115=HasSelfAvatar115(),searchOpen115=searchOpen115,friendSecondary118=friendSecondary118,privacyMenuOpen118=privacyMenuOpen118,friendPending115=session?.PendingCommand?.operation=="friend.send"||session?.PendingCommand?.operation=="friend.respond",searchReady115=session?.Status(SocialPane82.PlayerSearch115).state==SocialViewState82.Ready,friendsRank115=friendsRank115,friendsRankOffset115=friendsRankOffset115,friendsRanks115=session?.PresentationSnapshot<SocialLeaderboard82>(SocialPane82.FriendsRanks),searchQuery115=searchQuery115,searchCursor115=searchCursor115,searchResults115=session?.PresentationSnapshot<SocialPlayerSearch115>(SocialPane82.PlayerSearch115),rowsReady136=!writing&&session!=null&&!authorizing&&session.PendingCommand==null&&(tab==0&&!direct&&modal.Length==0)&&session.Status(Pane).hasCachedView,status=notice.Length>0?notice:writeNotice.Length>0?writeNotice:searchOpen115&&searchError115.Length>0?searchError115:authorizing||refreshing?"":session==null?OnlinePlayersText82.T("Unavailable"):OnlinePlayersText82.Status(tab==0&&!direct&&modal!="profile"?(regional?session.RankingStatus(Pane):session.Status(Pane)):session.Status(Pane))};}finally{presentation.Dispose();}}
+        bool LocalScores(){var profile=home?home.GetComponent<HeartOfTheRain.App.Profile.PlayerProfileHost>():null;return profile&&profile.LocalEconomyMode;}
+        OnlinePlayersView82 View(){var presentation=session==null?default(SocialPageSession82.PresentationReadLease):session.BeginPresentationRead();try{var relationship=session?.PresentationSnapshot<SocialRelationship82>(SocialPane82.Relationship);if(relationship?.playerId!=peerId)relationship=null;var friends=session?.PresentationSnapshot<SocialFriends82>(SocialPane82.Friends);var profile=session?.PresentationSnapshot<SocialProfile82>(SocialPane82.PlayerProfile);if(profile?.playerId!=peerId)profile=null;return new OnlinePlayersView82{localProgress=LocalScores(),selfId=session?.PlayerId,connected=session!=null&&session.PlayerId!=null,busy=authorizing||refreshing||needsRefresh||(session!=null&&session.Busy),writing=writing,pending=session?.PendingCommand!=null&&!session.Busy&&!refreshing,tab=tab,offset=offset,regional=regional,teamRanking=teamRanking,regionCode=session?.PresentationSnapshot<SocialRegion89>(SocialPane82.Region)?.regionCode??"",countryLoaded=session?.PresentationSnapshot<SocialRegion89>(SocialPane82.Region)!=null,countryError=countryError,countryQuery=countryQuery,countryPage=countryPage,direct=direct,peerId=peerId,peerName=peerName,modal=modal,modalName=modalName,profile=profile,ownProfileLoaded=ownProfile!=null,ownOptIn=ownProfile?.leaderboardOptIn==true,relationship=relationship,isFriend=relationship?.state=="Friends",blocks=session?.PresentationSnapshot<SocialBlocks82>(SocialPane82.Blocks),friends=friends,ranks=session?.PresentationSnapshot<SocialLeaderboard82>(regional?SocialPane82.RegionalRanks:SocialPane82.GlobalRanks),teamRanks=session?.PresentationSnapshot<SocialTeamLeaderboard89>(regional?SocialPane82.RegionalTeamRanks:SocialPane82.GlobalTeamRanks),requests=session?.PresentationSnapshot<SocialRequests82>(SocialPane82.Requests),chat=session?.PresentationSnapshot<SocialMessages82>(SocialPane82.DirectChat),ranks115=session?.PresentationSnapshot<SocialRankRefresh115>(regional?SocialPane82.RegionalRanks115:SocialPane82.GlobalRanks115),weeklyTeamRanks=WeeklyRanksSelected,teamRanks115=TeamRankPresentation(),selfAvatarAvailable115=HasSelfAvatar115(),searchOpen115=searchOpen115,friendSecondary118=friendSecondary118,privacyMenuOpen118=privacyMenuOpen118,friendPending115=session?.PendingCommand?.operation=="friend.send"||session?.PendingCommand?.operation=="friend.respond",searchReady115=session?.Status(SocialPane82.PlayerSearch115).state==SocialViewState82.Ready,friendsRank115=friendsRank115,friendsRankOffset115=friendsRankOffset115,friendsRanks115=session?.PresentationSnapshot<SocialLeaderboard82>(SocialPane82.FriendsRanks),searchQuery115=searchQuery115,searchCursor115=searchCursor115,searchResults115=session?.PresentationSnapshot<SocialPlayerSearch115>(SocialPane82.PlayerSearch115),rowsReady136=!writing&&session!=null&&!authorizing&&session.PendingCommand==null&&(tab==0&&!direct&&modal.Length==0)&&session.Status(Pane).hasCachedView,status=notice.Length>0?notice:writeNotice.Length>0?writeNotice:searchOpen115&&searchError115.Length>0?searchError115:authorizing||refreshing?"":session==null?OnlinePlayersText82.T("Unavailable"):OnlinePlayersText82.Status(tab==0&&!direct&&modal!="profile"?(regional?session.RankingStatus(Pane):session.Status(Pane)):session.Status(Pane))};}finally{presentation.Dispose();}}
         Vector2Int ScreenSize(){
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if(reviewSize.x>0)return reviewSize;

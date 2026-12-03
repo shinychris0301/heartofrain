@@ -1,0 +1,145 @@
+{
+  "status": "FILE_ONLY_POSTFIX_SCHEMA_READY_ACTUAL_SCREEN_PENDING",
+  "allowedLevel": 56,
+  "heldLevel": 57,
+  "buildLabel": "Build056A",
+  "versionCode": 13,
+  "revision": "level56-emerald-flower-floor-v1",
+  "package": "com.hotr.chaptertwo20261123",
+  "canonicalEngine": "2022.3.62f3",
+  "diagnosticProjectionEngine": "6000.3.27f1",
+  "editorLaunchAuthorized": false,
+  "adbAuthorized": false,
+  "buildAuthorized": false,
+  "previousApproved": "Level55 Build055C/code12",
+  "definitionSHA256AtInspection": "7ebf59be456ed020527672daf522bdb6c72b0713bb2e5f986d32c14ca49d56a2",
+  "definitionFinal": false,
+  "opening": {
+    "columns": 9,
+    "rows": 11,
+    "activeCells": 80,
+    "moves": 26,
+    "regular": 10,
+    "emeraldRoots": 8,
+    "emeraldMemberCells": 44,
+    "emeraldHeights": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "coverHP": 2,
+    "violetHP2": 26,
+    "floorRemaining": 74,
+    "coveredFloor": 6,
+    "turtles": 0,
+    "safes": 0,
+    "initialPowers": 0
+  },
+  "knownColors": 10,
+  "seeds": [
+    67432,
+    167451,
+    267465
+  ],
+  "nativeDirectory": "Verification/Campaign/Chapter2Reference/Level56Review/Native",
+  "protocol": {
+    "file": "Level56Command.json",
+    "commands": [
+      "run56",
+      "restart56",
+      "status56",
+      "capture56"
+    ],
+    "report": "ChapterTwoAndroid.json",
+    "goalFields": [
+      "emeralds",
+      "violets",
+      "floor"
+    ],
+    "geometry": "Measured full2D basis and all80 active cell centers; no inherited55 coordinates"
+  },
+  "plan": [
+    "Three current natural clears/checkpoint-RNG/real first OS action, retry and Continue stay56.",
+    "Only a compact native-declared mechanics set: casing/core stages and shared-owner dedupe; flower-to-grass/removal; causal floor pickup/spread/earliest-event uniqueness; local dated motion/top-entry births through irregular mask.",
+    "Actual emerald slot ID/material/mesh geometry, flower/grass two-submesh cells, connected blue floor geometry/material/coverage/reveal proof. No Turtle/Safe/item-traversal or goal-positive assumptions from55.",
+    "Native model/backgroundworker/GPU/actualGameplayScreen source freeze precedes any isolated Unity6/ADB/build authorization.",
+    "Prefer1536MiB/one-worker offline Gradle packaging after Editor exit, with exact generated input hashes and separate build/player claims."
+  ],
+  "sourceNotes": [
+    "Obstacle color3 is an approved purple casing variant, independent of reserved regular tile3.",
+    "Reference initial covered cells are purple; approved HOTR floor is blue Rainwater407. Preserve current art/palette/GUIDs.",
+    "No explicit56 all-emerald-zero floor gate exists; delayed change in one source attempt is not a universal rule.",
+    "Raw power step powerActivationId is not populated without Turtle opt-in; use exact raw step/origin/plan/event provenance rather than invent IDs."
+  ],
+  "rootOwned": [
+    "Audit-Level56OsInput.ps1",
+    "Audit-Level56Opening.py",
+    "Approval/global source/gate documentation"
+  ],
+  "sourceAuditFiles": [
+    {
+      "path": "Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayScreen.cs",
+      "sha256": "dff9ec90c3a024b8fd80f85cf7ab9aeba26646201d9609c396411b2b1403fa3e"
+    },
+    {
+      "path": "Unity/Assets/HeartOfTheRain/M47/Runtime/EmeraldColumnVisual417.cs",
+      "sha256": "271b629aea371e41e6d7e49dffb891dfd1953f101c39b8a2f4cb525a19ecff6e"
+    },
+    {
+      "path": "Unity/Assets/HeartOfTheRain/M47/Runtime/ConnectedGrassBed413.cs",
+      "sha256": "97f432a7aa0c1e4f3bb8190b55bf3b54fa63c3d85f7f75d64b9799ef80e1e411"
+    },
+    {
+      "path": "Unity/Assets/HeartOfTheRain/M47/Runtime/ConnectedFloorSurface407.cs",
+      "sha256": "32bf2b80b64c9fb08285356288c2e6537c4a6c845cec86c72d4cc676e27e1837"
+    },
+    {
+      "path": "Unity/Assets/HeartOfTheRain/M48/Runtime/AdvancedObstacleRulesPure.cs",
+      "sha256": "80010f3381ebb0fe5adcc706e66f0f29056a4f443fefb95443388d3548d5c19f"
+    },
+    {
+      "path": "Unity/Assets/HeartOfTheRain/M46/Runtime/CoveredFloorPropagation409.cs",
+      "sha256": "09926451e3aa7d278233781770c9180c8caa28be56acbe46c7ac845f3a2792ed"
+    },
+    {
+      "path": "Unity/Assets/HeartOfTheRain/M46/Runtime/BoardModel.cs",
+      "sha256": "f413b32e5e702bf99d9259cc457639247378898d8272bfdce48c6052257de434"
+    }
+  ],
+  "definitionSHA256Current": "e9b506fe5e24bb7ca5ca6f92848a3801a6fa882ee4d12a98f2a488a9b024a474",
+  "sourceManifestSHA256": "bbc2896aa80c4347479a7c8008294f7540231a453acd81e3125e150bef2e8760",
+  "recoveredColor": {
+    "x": 0,
+    "y": 8,
+    "previousPlaceholder": 5,
+    "currentColor": 2,
+    "sourceStatus": "direct original clean pre-Orb frame PTS15.733167; one-cell Root correction after untouched native baseline752 PASS"
+  },
+  "nativeCurrentObservedPackets": {
+    "sourceManifestSHA256": "bbc2896aa80c4347479a7c8008294f7540231a453acd81e3125e150bef2e8760",
+    "uniqueCases": 10,
+    "naturalActions": 70,
+    "componentActions": 7,
+    "stageSources": 190,
+    "damageFacts": 393,
+    "floorFacts": 228,
+    "aggregateWindows": 356,
+    "selectedExistingGems": 10,
+    "selectedExistingPowers": 3,
+    "selectedTopBirths": 10,
+    "scope": "Peer-qualified native packet counts and local typed-file/schema observations; not Android/preflight/camera acceptance. Subject to any actual-graphics repair/new source epoch.",
+    "stageSHA256": "b8cc1859c82de0844ce46cca63acbb0654514d8b8e9e741a82d7eb8d4e65d35e",
+    "windowsSHA256": "292e745fb5a69787ce4162ea84dc100fa37c3138879ecd84d8263ba02f0038ee",
+    "motionSHA256": "2c6e72f6ef8505c19d6c3336ebb650d87da268d82a21f8306e287dbbba099bcf"
+  },
+  "playerCohort": "Each natural once as main run plus each component once; no repeated70-action natural coverage.",
+  "knownCallerExceptions": [
+    "Exact unchanged Violet beds permit top-fed transit at draworder9 below joined bed10; all other held bodies remain blockers.",
+    "Only true raw top births use actual column source; bounded born-body upper-entry SpriteRenderer proof remains mandatory; no54 lower-window fallback."
+  ]
+}

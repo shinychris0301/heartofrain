@@ -22,7 +22,7 @@ namespace HeartOfTheRain.App.Celebrations
             board.SetPause(true);home.SetPresentation(false,false);
             System.Action finish=()=>{if(board){board.gameObject.SetActive(false);Destroy(board.gameObject);board=null;}home.SetPresentation(true,true);};
             board.GetComponent<GameplayHUD>().ExternalResultVisible=()=>ChapterCelebrationPlayer.IsPlaying(home)||VictoryCelebrationPlayer.IsPlaying(home);
-            if(initialLevel==50&&ChapterCelebrationPlayer.TryPlay(home,1,finish))yield break;
+            if(CelebrationMotion.ShouldPlayFinale(initialLevel,true,initialLevel)&&ChapterCelebrationPlayer.TryPlay(home,initialLevel/50,finish))yield break;
             if(!VictoryCelebrationPlayer.TryPlay(home,initialLevel,finish)){finish();yield break;}
             var feedback=board.GetComponent<GameplayFeedback>();
             feedback.SetSoundEnabled(PlayerPrefs.GetInt("HeartOfTheRain.Settings.v1.sound",1)!=0);feedback.Play("level_win",1,"success");

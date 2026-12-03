@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "apkSHA256": "5837244a05e97a96b3cd5ad8e4a2410c4b760b4a85ae46597caf8cfb489574c6",
+  "levelCount": 150,
+  "allLevelPayloadsAndGUIDsMatchBuild395": true,
+  "changedLevelsSinceBuild395": [],
+  "staging": {
+    "buildRun": "Build-qsjhatg1",
+    "stagedManifestSHA256": "a1e9a162f5af81f2f4d64bb34fb61809a7873752c8bbe25f147de9deab372a4b",
+    "sourceSHA256": {
+      "HeartOfTheRain/M46/Runtime/BoardPlayback.cs": "0736a25d3269bde5cd9f9152a2b54b29d959acc93075befff1a043fd7bd7133c",
+      "HeartOfTheRain/M46/Runtime/TurtlePowerPlayback51.cs": "ece7daaa83384e49b71a26aa4885de0ea06e629866157ceb51b188bbd20301a9",
+      "HeartOfTheRain/M46/Runtime/BoardPresentation.cs": "b0ed0a4e9c5603c7b1a3c07a32bdf2bd5e3623f31825cc2da65eff1274bbae5b",
+      "HeartOfTheRain/M47/Runtime/FeedbackPlanPure.cs": "51256f9d093cafc56b5495468a6da8a806c92e2cc43ff611513481ec861ac6b7",
+      "HeartOfTheRain/M46/Runtime/BoardModel.cs": "7233cdcab3eaceac0dae085914be11f0192dcc6c792538b1d4170687c7fd47fd",
+      "HeartOfTheRain/M46/Runtime/BoardContinuation.cs": "e5956fe8a525af2a0979f8d86d657c8a023893d8f32925a0a18e696bf32dc8cd",
+      "HeartOfTheRain/M46/Runtime/ReferenceEggReserve.cs": "cba61669898be9623fbff384ca70025e16054157bb415b012d64e73c37a7be3d",
+      "HeartOfTheRain/M48/Runtime/ChapterThreeObstacles.cs": "ebd120f73ed848023b06039b0ea02f78ef6d03066d9a324f7878caeac26b052b",
+      "HeartOfTheRain/M47/Data/Levels/C03_L134.json": "a41a3a646caa279957f48cb2fe883d3ae067d424702c7a38fc73001e9a3f75fc"
+    },
+    "unchangedModelInputs": [
+      "HeartOfTheRain/M46/Runtime/BoardModel.cs",
+      "HeartOfTheRain/M46/Runtime/BoardContinuation.cs",
+      "HeartOfTheRain/M46/Runtime/ReferenceEggReserve.cs",
+      "HeartOfTheRain/M48/Runtime/ChapterThreeObstacles.cs",
+      "HeartOfTheRain/M47/Data/Levels/C03_L134.json"
+    ]
+  },
+  "newCompiledSymbols": [
+    "SimultaneousPowerReleases",
+    "PowerLaunchEffect",
+    "HeldPowerLaunch",
+    "simultaneousRelease"
+  ],
+  "retainedLevel134CompiledSymbols": [
+    "referenceKnightReserveByColumn",
+    "InitializeKnightReserve",
+    "RestoreKnightReserve"
+  ],
+  "retiredCompiledSymbolsAbsent": [
+    "HeldTurtleStrikeLaunch",
+    "TurtleStrikeLaunchEffect",
+    "HitReservedKnight"
+  ]
+}

@@ -6,12 +6,41 @@ namespace HeartOfTheRain.M46 {
     // Pure sampling layer: Unity and the offline review consume these same poses.
     [Serializable] public class DebrisPiece {public string name;public int beforeHP;public float centerX,centerY,spinMultiplier=1,scaleMultiplier=1,angleDegrees,launchDelay;}
     [Serializable] public class DebrisProfile {public DebrisPiece[] pieces;public float gravity,drag,pieceScale,canvasCells,launchSpeed,launchSpeedVariation,lift,finalSpeedMultiplier=1;[NonSerialized]internal string renderFamily,hitAccentKey,clearAccentKey;[NonSerialized]internal string[] pieceKeys;[NonSerialized]internal float[] crateAngles,crateSines,crateCosines,debrisSines,debrisCosines;}
-    [Serializable] public class DrawSprite {public string bank,key;public int atlas,order,pieceId;internal int sequence;public float age,visualDuration,x,y,sx=1,sy=1,angle,alpha=1,glow;public bool masked,uiOverlay;public float red=1,green=1,blue=1;public DrawSprite Copy()=>(DrawSprite)MemberwiseClone();}
-    public class TimedStep {public BoardStep step,group;public float start,expires,leadIn;}
+    [Serializable] public class DrawSprite {public string bank,key;public int atlas,order,pieceId;internal int sequence;public float age,visualDuration,x,y,sx=1,sy=1,angle,alpha=1,glow;public bool masked,uiOverlay,gapTransit;public float red=1,green=1,blue=1;public DrawSprite Copy()=>(DrawSprite)MemberwiseClone();}
+    public class TimedStep {
+        public BoardStep step,group;public float start,expires,leadIn,holdAt,holdFor,windup;
+        internal ReviewFx heldPowerLaunch;
+        internal TurtlePayloadTiming turtlePayload;
+        public float LocalAge(float time)=>BoardPlayback.ClockAge(time-start,leadIn,holdAt,holdFor,windup);
+        // Unheld history retains its already elapsed timestamps. The compiler's
+        // clamped event clock applies to the new held source tracks only.
+        public float EventTime(float rawTime)=>start+(holdFor>0||windup>0?BoardPlayback.ClockTime(rawTime,leadIn,holdAt,holdFor,windup):rawTime-leadIn);
+    }
     public sealed partial class BoardPresentation {
         public readonly Dictionary<string,DebrisProfile> profiles=new Dictionary<string,DebrisProfile>();
         public readonly List<TimedStep> history=new List<TimedStep>();
         public int columns,rows;public float bottom=-5,left=-1,right=11;public bool laserPowerBarriers;public bool GuardianRight452,EggScatter453,EggBedTransport455;public bool GrassViolets413,VaultTwenty430,CabinetColors431,SpiritRefill439,GuardianSeal442,SoilClear443,FlowerGrass447;
+        Cell[] transitGaps;
+
+        public void ConfigureGapTransit(LevelData level)
+        {
+            if(!level.UsesTopFedGapPresentation){transitGaps=null;return;}
+            // Only holes between two playable parts of the same column can
+            // reveal a falling body. The top and outer edges still clip it.
+            transitGaps=(from column in level.activeCells.GroupBy(cell=>cell.x)
+                let occupied=column.Select(cell=>cell.y).ToHashSet()
+                let bottom=occupied.Min()
+                from y in Enumerable.Range(bottom+1,Math.Max(0,occupied.Max()-bottom-1))
+                where !occupied.Contains(y)
+                select new Cell(column.Key,y)).ToArray();
+        }
+
+        bool InTransitGap(float x,float y)
+        {
+            foreach(var cell in transitGaps)
+                if(Mathf.Abs(x-cell.x)<.001f&&Mathf.Abs(y-cell.y)<1f)return true;
+            return false;
+        }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         public bool VerificationUseLegacyDensityWork,MeasureSamplingCosts;
         // Same-APK control of checkpoint77 sampling work only; independent
@@ -63,7 +92,7 @@ namespace HeartOfTheRain.M46 {
         internal static float TileDebrisDrop(float age)=>1.65f*age*age;
         internal static float FragmentDownwardDrift(float age)=>.9f*Mathf.Max(0,age-.18f);
         static readonly Dictionary<string,string[]> BodyKeys=new Dictionary<string,string[]>();
-        public static string BodyKey(Piece p){if(p.family=="crystal")return "crystalIcon";if(p.family=="emerald")return "emeraldIcon";if(p.family=="safe")return p.safeWidth>=7?"vaultWideLocked":"safeLocked";if(p.family=="gem")return TileKeys[p.color];if(p.family=="pail")return "pail_Full";if(p.family=="violet"&&p.hp>1)return "violet_1";return BodyHPKey(p.family,p.hp);}
+        public static string BodyKey(Piece p){if(p.family=="volt"||p.family=="locker"||p.family=="coil"||p.family=="launcher")return p.family;if(p.family=="referencevault")return "referenceVault416";if(p.family=="swordrack")return p.hp>=11?"swordrack_closed":"swordrack_open";if(p.family=="crystal")return "crystalIcon";if(p.family=="emerald")return "emeraldIcon";if(p.family=="safe")return p.safeWidth>=7?"vaultWideLocked":"safeLocked";if(p.family=="gem")return TileKeys[p.color];if(p.family=="pail")return "pail_Full";if(p.family=="violet"&&p.hp>1)return "violet_1";return BodyHPKey(p.family,p.hp);}
         static string BodyHPKey(string family,int hp){string[] keys;if(!BodyKeys.TryGetValue(family,out keys)){keys=new string[16];for(int i=0;i<keys.Length;i++)keys[i]=family+"_"+i;BodyKeys[family]=keys;}return hp>=0&&hp<keys.Length?keys[hp]:family+"_"+hp;}
         static readonly Dictionary<string,string[]> HitKeys=new Dictionary<string,string[]>();
         static string HitKey(string family,int hp){string[] keys;if(!HitKeys.TryGetValue(family,out keys)){keys=new string[16];string prefix=family+"/"+(family=="pod"?"Pod":Prefix(family))+"_Hit_";for(int i=0;i<keys.Length;i++)keys[i]=prefix+i;HitKeys[family]=keys;}return hp>=0&&hp<keys.Length?keys[hp]:family+"/"+Prefix(family)+"_Hit_"+hp;}
@@ -95,15 +124,27 @@ namespace HeartOfTheRain.M46 {
             cachedStep=null;cachedSnapshot=null;
         }
         public void Add(BoardStep step,float start,float leadIn=0)=>AddTrack(step,start,leadIn,step);
-        void AddTrack(BoardStep step,float start,float leadIn,BoardStep group){
-            foreach(var piece in step.created)RegisterPowerCreation(piece,start);
+        void AddTrack(BoardStep step,float start,float leadIn,BoardStep group,float holdAt=0,float holdFor=0,float windup=0,
+            bool simultaneousRelease=false,TurtlePayloadTiming turtlePayload=null){
+            foreach(var piece in step.created)
+            {
+                float born=start;
+                if(piece.family=="power" && step.emissions!=null)
+                    foreach(var flight in step.emissions)
+                        if(flight.payload==ChapterPayload.Seeker && flight.targetId==piece.id)
+                            born=start+BoardPlayback.ClockTime(flight.arrival,leadIn,holdAt,holdFor,windup);
+                RegisterPowerCreation(piece,born);
+            }
             if(step.kind=="gravity"||step.kind=="powerFall")foreach(var m in step.motion)if(m.landing>0){
                 float contact=start+m.delay+m.seconds;Landing prior;
                 if(landings.TryGetValue(m.id,out prior)&&contact>prior.start+.00001f&&prior.start+prior.motion.landing>start&&m.delay>0&&prior.start+prior.motion.landing<=start+m.delay+.00001f&&prior.motion.toX==m.fromX&&prior.motion.toY==m.fromY)priorLandings[m.id]=prior;
                 landings[m.id]=new Landing{motion=m,start=contact};
             }
-            if(step.playbackTracks!=null){foreach(var track in step.playbackTracks)AddTrack(track.step,start+track.start,track.leadIn,group);return;}
-            history.Add(new TimedStep{step=step,group=group,start=start,leadIn=leadIn,expires=start+Mathf.Max(0,HistoryLifetime(step)-leadIn)});
+            if(step.playbackTracks!=null){foreach(var track in step.playbackTracks)AddTrack(track.Shown,start+track.start,track.leadIn,group,track.holdAt,track.holdFor,track.windup,track.simultaneousRelease,track.turtlePayload);return;}
+            history.Add(new TimedStep{step=step,group=group,start=start,leadIn=leadIn,holdAt=holdAt,holdFor=holdFor,windup=windup,
+                heldPowerLaunch=BoardPlayback.HeldPowerLaunch(step,holdAt,holdFor,simultaneousRelease),
+                turtlePayload=turtlePayload,
+                expires=start+BoardPlayback.ClockTime(HistoryLifetime(step),leadIn,holdAt,holdFor,windup)});
         }
         public void PruneHistory(float time){
             for(int i=history.Count-1;i>=0;i--)if(time>history[i].expires)history.RemoveAt(i);
@@ -115,9 +156,11 @@ namespace HeartOfTheRain.M46 {
         public float HistoryLifetime(BoardStep s){
             float end=Mathf.Max(1.1f,s.duration+.3f);if(GuardianSeal442)foreach(var hit in s.laserInterceptions)end=Mathf.Max(end,hit.time+.72f);
             foreach(var c in s.collections)end=Mathf.Max(end,c.arrival+.3f);
+            if(s.emissions!=null)foreach(var flight in s.emissions)end=Mathf.Max(end,flight.arrival+.55f);
+            foreach(var d in s.damage)if(d.family=="sculpture" || d.family=="launcher")end=Mathf.Max(end,d.time+.93f);
             foreach(var r in s.removed)if(r.cause=="ghost_release")end=Mathf.Max(end,r.time+GhostBoxBurstDuration+.08f);
             foreach(var r in s.removed)if(r.cause=="safe_open")end=Mathf.Max(end,r.time+SafeUnlockDuration);
-            foreach(var d in s.damage)if((EmeraldColumns417||EmeraldBars418||EmeraldMixed419||EmeraldVertical421||EmeraldPayload422||EmeraldSlate428)&&d.family=="emerald")end=Mathf.Max(end,d.time+EmeraldChipSeconds417+.08f);foreach(var d in s.damage)if(GrassViolets413&&d.family=="violet")end=Mathf.Max(end,d.time+.90f);foreach(var d in s.damage)if(d.family=="egg"&&d.afterHP==0)end=Mathf.Max(end,d.time+(EggScatter453?1.08f:EggShellDuration)+.08f);
+            foreach(var d in s.damage)if((ReferenceEmeraldVisual417||EmeraldColumns417||EmeraldBars418||EmeraldMixed419||EmeraldVertical421||EmeraldPayload422||EmeraldSlate428)&&d.family=="emerald")end=Mathf.Max(end,d.time+EmeraldChipSeconds417+.08f);foreach(var d in s.damage)if(GrassViolets413&&d.family=="violet")end=Mathf.Max(end,d.time+.90f);foreach(var d in s.damage)if(d.family=="egg"&&d.afterHP==0)end=Mathf.Max(end,d.time+(EggScatter453?1.08f:EggShellDuration)+.08f);
             if(s.powerPlan!=null){foreach(var f in s.powerPlan.effects??new ReviewFx[0])end=Mathf.Max(end,f.start+f.duration+1);foreach(var b in s.powerPlan.beams??new ReviewBeam[0])end=Mathf.Max(end,b.end+1);foreach(var p in s.powerPlan.powers??new ReviewPower[0])end=Mathf.Max(end,p.end+1);}
             foreach(var d in s.damage){DebrisProfile pr;if(!profiles.TryGetValue(d.family,out pr))continue;
                 // A profile without gravity never falls off the board: keep its step
@@ -156,9 +199,16 @@ namespace HeartOfTheRain.M46 {
             for(int i=0;i<list.Count;i++)list[i]=sortScratch[i];
         }
         readonly List<Piece> bodyCache=new List<Piece>();readonly HashSet<int> bodyIds=new HashSet<int>();
+        readonly HashSet<int> contactRemovedBodies = new HashSet<int>();
+        readonly Dictionary<int, (Piece pumpkin, float time)> concealedPumpkinStarts69 = new Dictionary<int, (Piece, float)>();
+        public bool ConcealedPumpkinReveal69;
+        internal string TurtleRemovalFamilyAtContact;
+        internal bool RetireShellClearedObstacles;
+        public bool FallingKnightBank;
         BoardStep cachedStep;BoardSnapshot cachedSnapshot;
         readonly Piece scratch=new Piece();
         readonly Dictionary<int,Removed> removals=new Dictionary<int,Removed>();readonly Dictionary<int,Motion> motions=new Dictionary<int,Motion>();readonly Dictionary<int,Piece> creations=new Dictionary<int,Piece>();
+        readonly Dictionary<int,ChapterEmission> issuedBodies=new Dictionary<int,ChapterEmission>();
         readonly Dictionary<int,Piece> shuffledGems=new Dictionary<int,Piece>(128);
         // Current authored boards have at most 121 cells. Reserve before input
         // so the first dense hit cannot grow this per-frame lookup.
@@ -172,8 +222,8 @@ namespace HeartOfTheRain.M46 {
         readonly Dictionary<int,BasicHit> recentBasicHits=new Dictionary<int,BasicHit>();
         void CacheBasicHits(float time){
             recentBasicHits.Clear();
-            foreach(var entry in history){if(time<entry.start)continue;float local=time-entry.start+entry.leadIn;
-                foreach(var damage in entry.step.damage){if(damage.family!="stone"&&damage.family!="moss"&&damage.family!="case"&&damage.family!="gate")continue;float age=local-damage.time;if(age<0||age>=.8f)continue;float at=entry.start+damage.time-entry.leadIn;BasicHit old;if(!recentBasicHits.TryGetValue(damage.id,out old)||at>=old.at)recentBasicHits[damage.id]=new BasicHit{damage=damage,at=at,age=age};}
+            foreach(var entry in history){if(time<entry.start)continue;float local=entry.LocalAge(time);
+                foreach(var damage in entry.step.damage){if(damage.family!="stone"&&damage.family!="moss"&&damage.family!="case"&&damage.family!="gate")continue;float age=local-damage.time;if(age<0||age>=.8f)continue;float at=entry.EventTime(damage.time);BasicHit old;if(!recentBasicHits.TryGetValue(damage.id,out old)||at>=old.at)recentBasicHits[damage.id]=new BasicHit{damage=damage,at=at,age=age};}
             }
         }
         Damage BodyDamage(BoardStep active,int id,float activeAge,float time,out float hitAge){
@@ -183,15 +233,65 @@ namespace HeartOfTheRain.M46 {
             if(recentBasicHits.TryGetValue(id,out recent)&&(hit==null||recent.at>time-activeAge+hit.time+.00001f)){hit=recent.damage;hitAge=recent.age;}
             return hit;
         }
+        void CacheShellClearedBodies(BoardStep step)
+        {
+            if (step.turtleRoll != null && step.turtleRoll.actorId > 0)
+                foreach (var removal in step.removed)
+                    if (removal.cause == "obstacle" &&
+                        (RetireShellClearedObstacles || (GrassViolets413 && removal.piece.family == "violet") ||
+                         (TurtleRemovalFamilyAtContact != null && removal.piece.family == TurtleRemovalFamilyAtContact)))
+                        contactRemovedBodies.Add(removal.piece.id);
+            if (step.playbackTracks != null)
+                foreach (var track in step.playbackTracks)
+                    CacheShellClearedBodies(track.step);
+        }
+
+        void CacheConcealedPumpkinStarts69(BoardStep source)
+        {
+            foreach (var pumpkin in source.created)
+            {
+                if (pumpkin.family != "pumpkin" || concealedPumpkinStarts69.ContainsKey(pumpkin.id)) continue;
+                var cover = source.removed.Find(removal => removal.cause == "obstacle" && removal.piece.family == "violet" &&
+                    removal.piece.x == pumpkin.x && removal.piece.y == pumpkin.y);
+                if (cover == null || !removals.TryGetValue(cover.piece.id, out var contact)) continue;
+
+                concealedPumpkinStarts69.Add(pumpkin.id, (pumpkin, contact.time));
+                contactRemovedBodies.Add(cover.piece.id);
+                // A chained power can retire a Pumpkin before the phase's end snapshot.
+                if (bodyIds.Add(pumpkin.id)) bodyCache.Add(pumpkin);
+            }
+            if (source.playbackTracks != null)
+                foreach (var track in source.playbackTracks)
+                    CacheConcealedPumpkinStarts69(track.step);
+        }
+
         void CacheBodies(BoardStep step,BoardSnapshot snapshot){
             if(step==cachedStep&&snapshot==cachedSnapshot)return;cachedStep=step;cachedSnapshot=snapshot;bodyCache.Clear();bodyIds.Clear();removals.Clear();motions.Clear();creations.Clear();shuffledGems.Clear();
+            contactRemovedBodies.Clear();
+            issuedBodies.Clear();
+            concealedPumpkinStarts69.Clear();
             foreach(var p in snapshot.pieces){bodyCache.Add(p);bodyIds.Add(p.id);}
             if(step!=null){
             foreach(var p in step.after.pieces)if(bodyIds.Add(p.id))bodyCache.Add(p);
             if(step.kind=="shuffle")foreach(var p in step.after.pieces)if(p.family=="gem")shuffledGems[p.id]=p;
             foreach(var r in step.removed)removals[r.piece.id]=r;
+            if (TurtleRoll51 && (RetireShellClearedObstacles || GrassViolets413 || TurtleRemovalFamilyAtContact != null)) CacheShellClearedBodies(step);
+            if (ConcealedPumpkinReveal69) CacheConcealedPumpkinStarts69(step);
             foreach(var m in step.motion)motions[m.id]=m;
             foreach(var p in step.created)creations[p.id]=p;
+            if(step.emissions!=null)foreach(var flight in step.emissions)
+            {
+                if(flight.payload==ChapterPayload.Pod)continue;
+                issuedBodies[flight.targetId]=flight;
+                if(creations.TryGetValue(flight.targetId,out var birth) && bodyIds.Add(birth.id))bodyCache.Add(birth);
+            }
+            // A local refill can be consumed by a later power in this same
+            // scoped timeline. Its ID is in neither endpoint snapshot, but its
+            // dated spawn/fall route still owns a visible body before that hit.
+            if(TurtleRoll51&&TurtleRenderClock51.Applies(step))
+                foreach(var removed in step.removed)
+                    if(motions.ContainsKey(removed.piece.id)&&bodyIds.Add(removed.piece.id))
+                        bodyCache.Add(removed.piece);
             }
             // Only rebuild this set on snapshot/step changes; keep sampling pooled.
             expiredBirths.Clear();foreach(var pair in powerBirths)if(!bodyIds.Contains(pair.Key))expiredBirths.Add(pair.Key);
@@ -200,7 +300,7 @@ namespace HeartOfTheRain.M46 {
         static DrawSprite Draw(List<DrawSprite> list,string bank,string key,float age,float x,float y,int order=10,float scale=1,int atlas=0){
             var buffer=list as DrawBuffer;DrawSprite d;
             if(buffer!=null){while(buffer.pool.Count<=list.Count)buffer.pool.Add(new DrawSprite());d=buffer.pool[list.Count];}else d=new DrawSprite();
-            d.bank=bank;d.key=key;d.age=age;d.visualDuration=0;d.x=x;d.y=y;d.order=order;d.sx=d.sy=scale;d.atlas=atlas;d.angle=d.glow=0;d.alpha=d.red=d.green=d.blue=1;d.masked=d.uiOverlay=false;d.pieceId=0;d.sequence=list.Count;list.Add(d);return d;
+            d.bank=bank;d.key=key;d.age=age;d.visualDuration=0;d.x=x;d.y=y;d.order=order;d.sx=d.sy=scale;d.atlas=atlas;d.angle=d.glow=0;d.alpha=d.red=d.green=d.blue=1;d.masked=d.uiOverlay=d.gapTransit=false;d.pieceId=0;d.sequence=list.Count;list.Add(d);return d;
         }
         internal static Damage LastDamage(BoardStep step,int id,float age){Damage hit=null;if(step!=null)foreach(var d in step.damage)if(d.id==id&&d.time<=age&&(hit==null||d.time>=hit.time))hit=d;return hit;}
         static float Ease(float t){return Mathf.SmoothStep(0,1,Mathf.Clamp01(t));}
@@ -241,10 +341,31 @@ namespace HeartOfTheRain.M46 {
 #endif
             var list=drawBuffer;list.Clear();float age=time-stepStart;var snapshot=active==null?idle:active.before;CacheBodies(active,snapshot);CacheBasicHits(time);CacheActiveDamage(active,age);
             if(active!=null)foreach(var made in active.created)if(made.family=="power"&&!powerBirths.ContainsKey(made.id))RegisterPowerCreation(made,stepStart);
-            foreach(var original in bodyCache){var p=scratch;p.x=original.x;p.y=original.y;p.id=original.id;p.color=original.color;p.hp=original.hp;p.coverHP=original.coverHP;p.power=original.power;p.ownerId=original.ownerId;p.safeCoinCount=original.safeCoinCount;p.safeWidth=original.safeWidth;p.safeRevealEmeralds=original.safeRevealEmeralds;p.family=original.family;p.horizontal=original.horizontal;p.reverse=original.reverse;if(!p.IsAnchor)continue;if(AdvancedBody(list,p,active,age,time))continue;float scale=1,x=p.x,y=p.y,glow=0,landing=0,stretch=0,opacity=1;bool visible=true;string bank="body",key=BodyKey(p);int atlas=0;float sampleAge=time;
+            foreach(var cached in bodyCache){
+                var original = cached;
+                issuedBodies.TryGetValue(cached.id,out var issued);
+                bool awaitingBirth = issued != null && age < issued.arrival;
+                if(awaitingBirth && cached.family!="gem")continue;
+                float revealAt = -1f;
+                if (ConcealedPumpkinReveal69 && concealedPumpkinStarts69.TryGetValue(cached.id, out var reveal))
+                {
+                    if (age < reveal.time) continue;
+                    original = reveal.pumpkin;
+                    revealAt = reveal.time;
+                }
+                var p=scratch;p.x=original.x;p.y=original.y;p.id=original.id;p.color=original.color;p.hp=original.hp;p.coverHP=original.coverHP;p.power=original.power;p.ownerId=original.ownerId;p.safeCoinCount=original.safeCoinCount;p.safeWidth=original.safeWidth;p.safeRevealEmeralds=original.safeRevealEmeralds;p.family=original.family;p.horizontal=original.horizontal;p.reverse=original.reverse;if(!p.IsAnchor)continue;if(AdvancedBody(list,p,active,age,time))continue;float scale=1,x=p.x,y=p.y,glow=0,landing=0,stretch=0,opacity=1;bool visible=true;string bank="body",key=BodyKey(p);int atlas=0;float sampleAge=time;
+                bool gapTransit=false;
                 if(active!=null){
                     Removed removed;removals.TryGetValue(p.id,out removed);
-                    if(removed!=null){float end=removed.time+(GuardianSeal442&&removed.cause=="laser_intercept"?0:BoardPlayback.RemovalBodyHold(removed));if(age>=end)visible=false;}
+                    if (removed != null)
+                    {
+                        // A replacement can occupy the cleared cell at contact.
+                        // Its outgoing body's particles remain independent.
+                        bool instantBodyRemoval = contactRemovedBodies.Contains(p.id) || (GuardianSeal442 && removed.cause == "laser_intercept") ||
+                            (FallingKnightBank && p.family == "ironseal" && removed.cause == "obstacle");
+                        float end = removed.time + (instantBodyRemoval ? 0 : BoardPlayback.RemovalBodyHold(removed));
+                        if (age >= end) visible = false;
+                    }
                 }
                 float da;var damage=BodyDamage(active,p.id,age,time,out da);
                     if(damage!=null){if(p.family=="ghostbox"){
@@ -256,6 +377,7 @@ namespace HeartOfTheRain.M46 {
                             scale=1+.035f*Mathf.Sin(Mathf.Clamp01(da/.18f)*Mathf.PI);
                         }else if(p.family=="crate"||p.family=="violet"||p.family=="coin"){if(da>=.1f){p.hp=Math.Max(1,damage.afterHP);key=BodyKey(p);}scale=1+.05f*Mathf.Sin(Mathf.Clamp01(da/.18f)*Mathf.PI);}
                         else if(p.family=="egg"){if(da>=.045f)key="eggCracked";scale=1+.08f*Mathf.Sin(Mathf.Clamp01(da/.22f)*Mathf.PI);}
+                        else if(p.family=="ironseal"||p.family=="millcart"){p.hp=Math.Max(1,damage.afterHP);key=BodyKey(p);scale=1+.07f*Mathf.Sin(Mathf.Clamp01(da/.18f)*Mathf.PI);}
                         else if(da<.8f&&visible){bank="obstacle";key=HitKey(p.family,damage.beforeHP);sampleAge=da;}
                         else {p.hp=Math.Max(1,damage.afterHP);key=BodyKey(p);}}
                 if(active!=null){
@@ -267,19 +389,30 @@ namespace HeartOfTheRain.M46 {
                         // would be immediately overwritten, including multileg falls.
                         if(!falling||!OptimizeSampling){float e=active.kind=="reject"?Mathf.Sin(u*Mathf.PI):falling?TileFall.Progress(TileFall.Distance(pose),u):Ease(u);x=pose.fromX+(pose.toX-pose.fromX)*e;y=pose.fromY+(pose.toY-pose.fromY)*e;}
                         if(falling)TileFall.Position(motion,age,out x,out y);
-                        if(falling&&TileFall.Moving(motion,age)&&(p.family=="gem"||p.family=="power"))stretch=.05f*Mathf.Sin(u*Mathf.PI);
+                        bool inMotion=falling&&TileFall.Moving(motion,age);
+                        if(inMotion&&(p.family=="gem"||p.family=="power"))stretch=.05f*Mathf.Sin(u*Mathf.PI);
+                        gapTransit=transitGaps!=null&&inMotion&&
+                            (p.family=="gem"||p.family=="power"||p.family=="millcart")&&InTransitGap(x,y);
                         if(falling&&pose.landing>0){float v=(motionAge-pose.delay-seconds)/pose.landing;if(v>0&&v<1)landing=Mathf.Sin(v*Mathf.PI)*Mathf.Exp(-2*v);y-=.075f*landing;}
                         if(pose.clipSpawn&&(motionAge<pose.delay||y>pose.spawnTop+1))visible=false;
+                        if(visible && falling && pose.spawned && p.family=="volt" && TileFall.Moving(motion,age)){
+                            var spark=Draw(list,"body","collectionGlint",sampleAge,x,y+.29f,11,.37f);
+                            spark.masked=true;ColorEffect(spark,rose,.77f);
+                        }
                         if(p.family=="pail"&&falling){bank="obstacle";key="pail/Pail_Fall";sampleAge=Mathf.Max(0,motionAge-pose.delay);}}
                     if(active.kind=="deliver"&&p.family=="pail"&&removed!=null){bank="obstacle";key="pail/Pail_Collect";sampleAge=age;}
-                    Piece made;creations.TryGetValue(p.id,out made);
-                    if(made!=null){if(active.kind=="grow"){bank="obstacle";key="moss/Overgrowth_Grow";sampleAge=age;}else{p=made;if(p.family!="power")scale=.65f+.35f*Ease(age/.22f)+.12f*Mathf.Sin(Mathf.Clamp01(age/.28f)*Mathf.PI);}}
+                    if (revealAt >= 0)
+                    {
+                        float sinceContact = age - revealAt;
+                        scale *= .65f + .35f * Ease(sinceContact / .22f) + .12f * Mathf.Sin(Mathf.Clamp01(sinceContact / .28f) * Mathf.PI);
+                    }
+                    else if(!awaitingBirth && creations.TryGetValue(p.id,out var made)){if(active.kind=="grow"){bank="obstacle";key="moss/Overgrowth_Grow";sampleAge=age;}else{p=made;if(issued!=null && p.family=="volt"){key="volt";scale=1+.16f*Mathf.Sin(Mathf.Clamp01((age-issued.arrival)/.20f)*Mathf.PI);}else if(p.family!="power")scale=.65f+.35f*Ease(age/.22f)+.12f*Mathf.Sin(Mathf.Clamp01(age/.28f)*Mathf.PI);}}
                     if(active.kind=="shuffle"&&p.family=="gem"){
                         ShufflePose(age,active.duration,columns,rows,ref x,ref y,ref scale,out opacity);
                         if(age>=active.duration*.5f){Piece shuffled;if(!shuffledGems.TryGetValue(p.id,out shuffled))throw new InvalidOperationException("Gem missing from shuffle snapshot");p=shuffled;key=BodyKey(p);}
                     }
                     if(active.powerPlan!=null&&p.family=="gem"){var tile=active.powerPlan.TileAt(p.x,p.y);if(tile!=null)glow=active.powerPlan.TargetGlow(tile,age);}
-                    if(active.playbackTracks!=null&&p.family=="gem"&&motion==null)foreach(var track in active.playbackTracks){if(age<track.start||track.step.powerPlan==null)continue;float a=age-track.start+track.leadIn;var tile=track.step.powerPlan.TileAt(p.x,p.y);if(tile!=null)glow=Mathf.Max(glow,track.step.powerPlan.TargetGlow(tile,a));}
+                    if(active.playbackTracks!=null&&p.family=="gem"&&motion==null)foreach(var track in active.playbackTracks){if(age<track.start||track.step.powerPlan==null)continue;float a=BoardPlayback.TrackAge(track,age);if(track.turtlePayload!=null)a=track.turtlePayload.TargetAge(p.x,p.y,a);var tile=track.step.powerPlan.TileAt(p.x,p.y);if(tile!=null)glow=Mathf.Max(glow,track.step.powerPlan.TargetGlow(tile,a));}
                 }
                 // A completed fall no longer blocks the next match. Retain
                 // its short landing pose on bodies still at that cell.
@@ -294,9 +427,14 @@ namespace HeartOfTheRain.M46 {
                         float bornAge=time-birth.start;GeneratedBodyPhase(atlas,bornAge,CreationDuration(atlas),out key,out sampleAge);
                         if(bornAge<10f/30f)Draw(list,"originalPower","StarCreate",bornAge,x,y,35,1,12).masked=true;
                     }
+                    DrawCameraBindingMarker(list,p,damage,time,x,y);
                 }
-                int bodyOrder=(SpiritRefill439&&p.Swappable||EggBedTransport455&&(p.Swappable||p.family=="egg"))&&active!=null&&(active.kind=="gravity"||active.kind=="powerFall")&&motions.ContainsKey(p.id)?9:10;
-                var body=Draw(list,bank,key,sampleAge,x,y,bodyOrder,scale,atlas);body.pieceId=p.id;body.sx*=1-.5f*stretch+.10f*landing;body.sy*=1+stretch-.14f*landing;body.masked=true;body.glow=glow;body.alpha=opacity;
+                int bodyOrder=(SpiritRefill439&&p.Swappable||EggBedTransport455&&(p.Swappable||p.family=="egg"||ReferenceChapterTwo&&p.family=="pumpkin"))&&active!=null&&(active.kind=="gravity"||active.kind=="powerFall")&&motions.ContainsKey(p.id)?9:10;
+                var body=Draw(list,bank,key,sampleAge,x,y,bodyOrder,scale,atlas);body.pieceId=p.id;body.sx*=1-.5f*stretch+.10f*landing;body.sy*=1+stretch-.14f*landing;body.masked=true;body.gapTransit=gapTransit;body.glow=glow;body.alpha=opacity;
+                if (p.family == "ironseal" && p.hp > 1) { body.red = .76f; body.green = .84f; }
+                if (TurtleRoll51 && p.family == "millcart") TurtlePose51(body,p,active,age);
+                else if (p.family == "millcart" && active?.kind == "cartTravel")
+                    body.angle = 4 * Mathf.Sin(Mathf.Clamp01(age / active.duration) * 2 * Mathf.PI);
                 if(FlowerGrass447&&p.family=="violet"&&p.hp>1)body.key="flowerBed447";
                 if(p.family=="violet"&&p.hp>1&&!FlowerGrass447){
                     // Dense two-hit beds retain the existing blossom art. The
@@ -312,10 +450,12 @@ namespace HeartOfTheRain.M46 {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             long effectStamp=MeasureSamplingCosts?System.Diagnostics.Stopwatch.GetTimestamp():0;
 #endif
-            foreach(var entry in history){if(time<entry.start)continue;float t=time-entry.start+entry.leadIn;var s=entry.step;
-                if(s.powerPlan!=null)PowerEffects(list,s.powerPlan,t,s);
+            foreach(var entry in history){if(time<entry.start)continue;float t=entry.LocalAge(time);var s=entry.step;
+                if(s.powerPlan!=null)PowerEffects(list,entry,t,time);
                 if(s.booster!=null)BoosterTimeline.Effects(list,s,t);
-                foreach(var r in s.removed){float a=t-r.time;if(r.piece.family=="gem"&&(r.cause=="match"||r.cause=="power")&&a>=0&&a<TileDebrisDuration){var broken=Draw(list,"animation",TileBreakR1[r.piece.color],a,r.piece.x,r.piece.y-TileDebrisDrop(a),40);broken.visualDuration=TileDebrisDuration;broken.alpha=1-Ease((a-TileDebrisDuration+.22f)/.22f);broken.masked=true;}
+                foreach(var r in s.removed){float a=t-r.time;if(r.piece.family=="gem"&&(r.cause=="match"||r.cause=="power"||r.cause=="cart")&&a>=0&&a<TileDebrisDuration){var broken=Draw(list,"animation",TileBreakR1[r.piece.color],a,r.piece.x,r.piece.y-TileDebrisDrop(a),40);broken.visualDuration=TileDebrisDuration;broken.alpha=1-Ease((a-TileDebrisDuration+.22f)/.22f);broken.masked=true;}
+                    if(r.piece.family=="volt" && a>=0 && a<.52f)
+                        Scatter(list,new Vector2(r.piece.x,r.piece.y),a,r.piece.id,voltChips,5,.94f,.24f,.52f);
                     if(r.cause=="ghost_release"){
                         float releaseAge=a-.026f*((r.piece.x+3*r.piece.y)%4);
                         if(releaseAge>=0&&releaseAge<GhostBoxBurstDuration){
@@ -328,7 +468,7 @@ namespace HeartOfTheRain.M46 {
                         }
                     }
                     if(r.cause=="safe_open"&&a>=0&&a<SafeUnlockDuration){
-                        float centerX=r.piece.x+(r.piece.safeWidth==4?1.5f:r.piece.safeWidth==9?4:r.piece.safeWidth==7?3:2),centerY=r.piece.y+(r.piece.safeWidth==4?1.5f:r.piece.safeWidth==9?2.5f:2);
+                        float centerX=r.piece.x+(r.piece.family=="referencevault"?(ReferenceVaultWidth-1)*.5f:r.piece.safeWidth==4?1.5f:r.piece.safeWidth==9?4:r.piece.safeWidth==7?3:2),centerY=r.piece.y+(r.piece.family=="referencevault"?(ReferenceVaultHeight-1)*.5f:r.piece.safeWidth==4?1.5f:r.piece.safeWidth==9?2.5f:2);
                         var unlock=Draw(list,"body","collectionGlint",a,centerX,centerY,42,1.35f+1.3f*Ease(a/.25f));
                          unlock.masked=true;
                         unlock.alpha=1-Ease((a-.25f)/.31f);
@@ -345,6 +485,7 @@ namespace HeartOfTheRain.M46 {
                     }
                 }
                 foreach(var d in s.damage)ObstacleEffects(list,d,t-d.time,s,eggs>=8,violets>=8,crates>=5);
+                ChapterFlights(list,s,t);
                 CollectionEffects(list,s,t);if(SoilClear443)SoilCrumbs443(list,s,t);
                 foreach(var hit in s.laserInterceptions){float a=t-hit.time;if(GuardianSeal442){GuardianInterception442(list,hit,a,entry.group);continue;}if(a<0||a>=.18f)continue;var flash=Draw(list,"body","collectionGlint",a,hit.x,hit.y,44,.38f+.55f*Ease(a/.18f));flash.masked=true;flash.red=1;flash.green=GuardianSeal442?.82f:.3f;flash.blue=GuardianSeal442?.38f:.2f;flash.alpha=1-Ease(a/.18f);}
             }
@@ -357,40 +498,128 @@ namespace HeartOfTheRain.M46 {
 #endif
             return list;
         }
-        void PowerEffects(List<DrawSprite> list,ReviewPlan plan,float t,BoardStep step){
-            foreach(var e in plan.effects??Array.Empty<ReviewFx>()){float age=t-e.start;if(age<0||age>=e.duration)continue;var pose=plan.EffectTransform(e,age);
-                var d=Draw(list,"originalPower",e.clip,age,pose.x,pose.y,e.order,pose.z,e.atlas);d.visualDuration=e.duration;d.angle=plan.EffectAngle(e,age);float opacity=e.ramp>0?Ease(age/e.ramp):1;
-                // A Seeker can arc above the top row. Keep its visible body and
-                // trail inside the authored cells while leaving target/contact
-                // timing and damage untouched. Tile fragments use the same mask.
-                bool seekerBody=e.clip=="RS_Flight"||e.clip=="GS_Flight";
-                bool seekerEffect=!string.IsNullOrEmpty(e.clip)&&
-                    (e.clip.StartsWith("RS_",StringComparison.Ordinal)||e.clip.StartsWith("GS_",StringComparison.Ordinal));
-                if(e.flightMotion>0||seekerEffect){
-                    if(e.flightMotion>0||seekerBody){d.x=Mathf.Clamp(d.x,0,columns-1);d.y=Mathf.Clamp(d.y,0,rows-1);}
-                    d.masked=true;
-                }
-                if(e.clip=="OR_Target")opacity*=1-Ease((age-e.duration+.08f)/.08f);
-                if(e.clip=="OR_Orbit"||e.clip=="OR_SpinStars"||e.clip=="DO_SpinLight"||e.clip=="DO_SpinStars")opacity*=1-Ease((age-e.duration+.075f)/.075f);
-                if(e.fadeIn>0)opacity*=Ease(age/e.fadeIn);if(e.fadeOut>0)opacity*=1-Ease((age-e.duration+e.fadeOut)/e.fadeOut);d.alpha=opacity;
-            }
-            foreach(var b in plan.beams??Array.Empty<ReviewBeam>()){float a=t-b.start;if(a<0||t>=b.end)continue;float progress=Mathf.Clamp01(a/b.travel);var start=ReviewPlan.BeamPoint(b,0);var end=ReviewPlan.BeamPoint(b,progress);float length=Vector2.Distance(start,end);float angle=Mathf.Atan2(end.y-start.y,end.x-start.x)*Mathf.Rad2Deg;
-                if(length>.001f){var d=Draw(list,"originalPower","OR_Link",a,(start.x+end.x)*.5f,(start.y+end.y)*.5f,16,1,20);d.sx=length;d.angle=angle;d.alpha=(1-Ease((a-b.travel-.025f)/.16f))*(1-Ease((t-b.end+.04f)/.04f));}
-                if(a<b.travel){var d=Draw(list,"originalPower","OR_Packet",a,end.x,end.y,18,1,20);d.angle=angle;}}
-            int sourceCount=0;foreach(var source in step.removed)if(source.cause=="source")sourceCount++;
-            foreach(var p in plan.powers??Array.Empty<ReviewPower>()){if(t<p.begin||t>=p.end)continue;float charge=p.charge>0?Mathf.Clamp01((t-p.end+p.charge)/p.charge):0;float appear=p.begin>0?Ease((t-p.begin)/.12f):1;float x=p.x,y=p.y;
-                // Approved merge sheets are authored horizontally. A vertical partner
-                // moves into that visual pose; its real cell remains reserved by logic.
-                if(p.begin==0&&p.y!=plan.originY&&sourceCount==2&&p.x==plan.originX){float u=Ease((t-.15f)/.3f);float side=plan.originX+1<columns?1:-1;x+=(plan.originX+side-x)*u;y+=(plan.originY-y)*u;}
-                string bodyKey=charge>0?"Charge":Idle(p.atlas);float bodyAge=charge>0?charge*.4f:t-p.begin;
-                float window=p.end-Mathf.Max(0,p.charge)-p.begin;bool forming=p.begin>0&&charge<=0&&window>0;
-                if(forming)GeneratedBodyPhase(p.atlas,t-p.begin,window,out bodyKey,out bodyAge);
-                float reveal=forming?1:appear;
-                var d=Draw(list,"originalPower",bodyKey,bodyAge,x,y,20,PowerDisplayScale(p.atlas)*(1+.13f*charge)*(.15f+.85f*reveal),p.atlas);d.alpha=reveal;
-                if(p.atlas==29||p.atlas==40)d.masked=true;
+        static bool AirbornePowerEffect(ReviewFx effect){
+            if(effect.flightMotion>0)return effect.flightMotion!=3; // The ground shadow follows the board mask.
+            switch(effect.clip){
+                case "RS_Lift":case "GS_Lift":case "GS_Duplicate":case "GS_TwinFlash":
+                case "RS_Flight":case "GS_Flight":case "RS_Trail":return true;
+                default:return false;
             }
         }
-        void ObstacleEffects(List<DrawSprite> list,Damage d,float t,BoardStep step,bool denseEggs,bool denseViolets,bool denseCrates){if(t<0)return;if(GuardianSeal442&&d.family=="laser"){GuardianDebris442(list,d,t);return;}
+        void PowerEffects(List<DrawSprite> list,TimedStep entry,float t,float time){
+            var step=entry.step;
+            var plan=step.powerPlan;
+            var launch=entry.heldPowerLaunch;
+            // The source can launch on time while its outgoing payload waits
+            // for clearance from an earlier roll or fall.
+            float sourceAge=launch==null?t:BoardPlayback.ClockAge(time-entry.start,entry.leadIn,0,0,entry.windup);
+            foreach(var e in plan.effects??Array.Empty<ReviewFx>()){
+                float passOpacity=1;
+                float effectTime=entry.turtlePayload==null?t:entry.turtlePayload.EffectAge(e,t,out passOpacity);
+                if(passOpacity<=0)continue;
+                if(launch!=null&&e.x==launch.x&&e.y==launch.y){
+                    bool sourcePose=e==launch||e.start<launch.start&&e.atlas==launch.atlas;
+                    bool blastBurst=launch.clip=="Flash"&&(e.clip=="Rays"||e.clip=="StarBurst");
+                    if(sourcePose||blastBurst)effectTime=sourceAge;
+                    if(e==launch&&(e.clip=="OR_Channel"||e.clip=="RS_Lift"||e.clip=="GS_Lift")){
+                        // Keep the source visible until its next authored pose
+                        // can take over on the payload clock.
+                        float handoff=e.start+e.duration;
+                        effectTime=t<handoff?Math.Min(sourceAge,handoff-.0005f):t;
+                    }
+                    if(launch.clip=="Ignition"&&(e.clip=="Flight"||e.clip=="Jet")){
+                        // The Rocket leaves its source immediately. While the
+                        // lane waits, keep its heads inside the source cell.
+                        float exit=launch.start+.45f/(Math.Abs(e.vx)+Math.Abs(e.vy));
+                        effectTime=Math.Max(t,Math.Min(sourceAge,exit));
+                    }
+                }
+                float age=effectTime-e.start;if(age<0||age>=e.duration)continue;var pose=plan.EffectTransform(e,age);
+                var d=Draw(list,"originalPower",e.clip,age,pose.x,pose.y,e.order,pose.z,e.atlas);d.visualDuration=e.duration;d.angle=plan.EffectAngle(e,age);float opacity=e.ramp>0?Ease(age/e.ramp):1;
+                // Flight bodies, payloads and their trails stay above the background
+                // when their authored arc crosses an edge or an inactive cell.
+                bool seekerEffect=!string.IsNullOrEmpty(e.clip)&&
+                    (e.clip.StartsWith("RS_",StringComparison.Ordinal)||e.clip.StartsWith("GS_",StringComparison.Ordinal));
+                d.masked=(e.flightMotion>0||seekerEffect)&&!AirbornePowerEffect(e);
+                if(e.clip=="OR_Target")opacity*=1-Ease((age-e.duration+.08f)/.08f);
+                if(e.clip=="OR_Orbit"||e.clip=="OR_SpinStars"||e.clip=="DO_SpinLight"||e.clip=="DO_SpinStars")opacity*=1-Ease((age-e.duration+.075f)/.075f);
+                if(e.fadeIn>0)opacity*=Ease(age/e.fadeIn);if(e.fadeOut>0)opacity*=1-Ease((age-e.duration+e.fadeOut)/e.fadeOut);d.alpha=opacity*passOpacity;
+            }
+            foreach(var b in plan.beams??Array.Empty<ReviewBeam>()){float beamTime=entry.turtlePayload?.BeamAge(b,t)??t;float a=beamTime-b.start;if(a<0||beamTime>=b.end)continue;float progress=Mathf.Clamp01(a/b.travel);var start=ReviewPlan.BeamPoint(b,0);var end=ReviewPlan.BeamPoint(b,progress);float length=Vector2.Distance(start,end);float angle=Mathf.Atan2(end.y-start.y,end.x-start.x)*Mathf.Rad2Deg;
+                if(length>.001f){var d=Draw(list,"originalPower","OR_Link",a,(start.x+end.x)*.5f,(start.y+end.y)*.5f,16,1,20);d.sx=length;d.angle=angle;d.alpha=(1-Ease((a-b.travel-.025f)/.16f))*(1-Ease((beamTime-b.end+.04f)/.04f));}
+                if(a<b.travel){var d=Draw(list,"originalPower","OR_Packet",a,end.x,end.y,18,1,20);d.angle=angle;}}
+            int sourceCount=0;foreach(var source in step.removed)if(source.cause=="source")sourceCount++;
+            foreach(var p in plan.powers??Array.Empty<ReviewPower>()){
+                float powerAge=launch!=null&&p.begin==0&&p.x==plan.originX&&p.y==plan.originY?sourceAge:t;
+                if(powerAge<p.begin||powerAge>=p.end)continue;float charge=p.charge>0?Mathf.Clamp01((powerAge-p.end+p.charge)/p.charge):0;float appear=p.begin>0?Ease((powerAge-p.begin)/.12f):1;float x=p.x,y=p.y;
+                // Approved merge sheets are authored horizontally. A vertical partner
+                // moves into that visual pose; its real cell remains reserved by logic.
+                bool slidesIntoCombo=p.begin==0&&p.y!=plan.originY&&sourceCount==2&&p.x==plan.originX;
+                if(slidesIntoCombo){float u=Ease((powerAge-.15f)/.3f);float side=plan.originX+1<columns?1:-1;x+=(plan.originX+side-x)*u;y+=(plan.originY-y)*u;}
+                string bodyKey=charge>0?"Charge":Idle(p.atlas);float bodyAge=charge>0?charge*.4f:powerAge-p.begin;
+                float window=p.end-Mathf.Max(0,p.charge)-p.begin;bool forming=p.begin>0&&charge<=0&&window>0;
+                if(forming)GeneratedBodyPhase(p.atlas,powerAge-p.begin,window,out bodyKey,out bodyAge);
+                float reveal=forming?1:appear;
+                var d=Draw(list,"originalPower",bodyKey,bodyAge,x,y,20,PowerDisplayScale(p.atlas)*(1+.13f*charge)*(.15f+.85f*reveal),p.atlas);d.alpha=reveal;
+                if(p.atlas==29||p.atlas==40)d.masked=!slidesIntoCombo;
+            }
+        }
+        void ObstacleEffects(List<DrawSprite> list,Damage d,float t,BoardStep step,bool denseEggs,bool denseViolets,bool denseCrates)
+        {
+            if (d.family == CameraBinding) { CameraBindingEffect(list, d, t, step); return; }
+            if(t<0)return;if(GuardianSeal442&&d.family=="laser"){GuardianDebris442(list,d,t);return;}
+            if(d.family=="coil" || d.family=="locker" || d.family=="sculpture" || d.family=="launcher" ||
+                (FallingKnightBank && d.family=="ironseal" && d.afterHP==0))
+            {
+                ChapterImpact(list,d,t);
+                return;
+            }
+            if (d.family == "camera" && CameraBindingPresentationEnabled)
+            {
+                CameraImpact(list, d, t);
+                return;
+            }
+            if (d.family == "syrupbottle" && SyrupBottleDischargeEffects)
+            {
+                SyrupBottleImpact(list, d, t, step);
+                return;
+            }
+            if (d.family == "ironseal" || d.family == "millcart" || d.family == "pumpkin" || d.family == "swordrack" || d.family == "camera" || d.family == "syrupbottle" || d.family == "referencevault")
+            {
+                if (t < .38f)
+                {
+                    var spark = Draw(list, "body", "collectionGlint", t, d.x, d.y + .10f * t, 42, .72f + t);
+                    spark.red = 1;
+                    spark.green = .78f;
+                    spark.blue = .43f;
+                    spark.alpha = 1 - Ease(t / .38f);
+                    spark.masked = true;
+                }
+                return;
+            }
+            if (d.family == "cistern")
+            {
+                if (t < .28f)
+                {
+                    var glint = Draw(list, "body", "collectionGlint", t, d.x, d.y, 42, .52f + t);
+                    glint.red = .45f;
+                    glint.green = .89f;
+                    glint.alpha = .92f * (1 - Ease(t / .28f));
+                    glint.masked = true;
+                }
+                if (d.afterHP == 0 && t < .48f)
+                    for (int i = 0; i < 6; i++)
+                    {
+                        float side = i < 3 ? -1 : 1;
+                        float speed = 1.6f + (i % 3) * .52f;
+                        var bead = Draw(list, "body", TileKeys[5], t, d.x + side * speed * t,
+                            d.y + (.8f + (i % 3) * .45f) * t - 4 * t * t, 43, .20f - (i % 3) * .03f);
+                        bead.angle = -side * 34;
+                        bead.alpha = 1 - Ease((t - .16f) / .32f);
+                        bead.masked = true;
+                    }
+                return;
+            }
             if(d.family=="egg"){
                 if(t<ObstacleClearAccentDuration){var glint=Draw(list,"body","collectionGlint",t,d.x,d.y,42,.48f+.28f*Ease(t/.16f));
                     glint.alpha=.65f*(1-Ease(t/ObstacleClearAccentDuration));glint.masked=true;}
@@ -440,7 +669,7 @@ namespace HeartOfTheRain.M46 {
             }
             if(d.family=="cabinet"){if(t<ObstacleClearAccentDuration){var star=Draw(list,"obstacle","cabinet/Star_Accent",t,d.x+.5f,d.y+.5f,32,.7f);star.alpha=1-Ease((t-ObstacleClearAccentDuration+.12f)/.12f);star.masked=true;}return;}
             if(d.family=="emerald"){
-                if(EmeraldColumns417||EmeraldBars418||EmeraldMixed419||EmeraldVertical421||EmeraldPayload422||EmeraldSlate428){EmeraldChips417(list,d,t);return;}
+                if(ReferenceEmeraldVisual417||EmeraldColumns417||EmeraldBars418||EmeraldMixed419||EmeraldVertical421||EmeraldPayload422||EmeraldSlate428){EmeraldChips417(list,d,t);return;}
                 if(t<EmeraldShatterDuration){
                     var emerald=step.before==null||step.before.pieces==null?null:step.before.pieces.FirstOrDefault(p=>p.id==d.id);
                     bool horizontal=emerald!=null&&emerald.horizontal;
@@ -511,17 +740,18 @@ namespace HeartOfTheRain.M46 {
             }
         }
         Goal[] displayedGoals;readonly HashSet<long> displayedFloor409=new HashSet<long>();
-        public bool GoalFlightsPending(float time){foreach(var e in history)foreach(var c in e.step.collections)if(time<e.start+c.arrival-e.leadIn)return true;return false;}
+        public bool GoalFlightsPending(float time){foreach(var e in history)foreach(var c in e.step.collections)if(time<e.EventTime(c.arrival))return true;return false;}
         public Goal[] DisplayGoals(BoardStep step,BoardSnapshot idle,float age)=>step==null?idle.goals:DisplayGoalsLive(step,idle,age).Select(g=>new Goal{family=g.family,count=g.count}).ToArray();
         public Goal[] DisplayGoalsLive(BoardStep step,BoardSnapshot idle,float age,float time=float.NaN){
             var source=step==null?idle.goals:step.before.goals;if(displayedGoals==null||displayedGoals.Length!=source.Length){displayedGoals=new Goal[source.Length];for(int i=0;i<source.Length;i++)displayedGoals[i]=new Goal();}var goals=displayedGoals;for(int i=0;i<goals.Length;i++){goals[i].family=source[i].family;goals[i].count=source[i].count;}
             // Later snapshots already contain earlier model deltas. Hold only
             // their unfinished flights in the displayed counter, once, until
             // arrival; the model and durable reward settlement are untouched.
-            if(!float.IsNaN(time))foreach(var entry in history)if(!ReferenceEquals(entry.group,step))foreach(var c in entry.step.collections)if(time<entry.start+c.arrival-entry.leadIn)foreach(var g in goals)if(g.family==c.family){g.count+=c.amount;break;}
+            if(!float.IsNaN(time))foreach(var entry in history)if(!ReferenceEquals(entry.group,step))foreach(var c in entry.step.collections)if(time<entry.EventTime(c.arrival))foreach(var g in goals)if(g.family==c.family){g.count+=c.amount;break;}
             if((EmeraldBars418||EmeraldMixed419||EmeraldVertical421||EmeraldPayload422||EmeraldSlate428)&&goals.Length==2&&goals[0].family!="emerald"){var swap=goals[0];goals[0]=goals[1];goals[1]=swap;}
             if(SoilClear443&&rows==10&&goals.Length==2&&goals.Any(g=>g.family=="ghost")&&goals[0].family!="ghost"){var swap=goals[0];goals[0]=goals[1];goals[1]=swap;}
             if(EggScatter453&&goals.Length==2&&goals[0].family=="crate"&&goals[1].family=="egg"){var first=goals[0];goals[0]=goals[1];goals[1]=first;}
+            if(TurtleRoll51&&ReferenceChapterTwo&&rows==11&&goals.Length==3&&goals[0].family=="crate"&&goals[1].family=="egg"&&goals[2].family=="millcart"){var first=goals[0];goals[0]=goals[1];goals[1]=first;}
             if(EggScatter453&&goals.Length==3&&goals[0].family=="crate"&&goals[1].family=="egg"&&goals[2].family=="floor"){
                 var egg=goals[1];goals[1]=goals[2];goals[2]=egg;
             }
@@ -534,6 +764,7 @@ namespace HeartOfTheRain.M46 {
             if(EmeraldPayload422&&goals.Length==4){int Rank(string family)=>family=="emerald"?0:family=="coin"?1:family=="crate"?2:3;for(int i=1;i<goals.Length;i++){var g=goals[i];int j=i-1;while(j>=0&&Rank(goals[j].family)>Rank(g.family)){goals[j+1]=goals[j];j--;}goals[j+1]=g;}}
             if(VaultTwenty430&&goals.Length==4){int Rank(string family)=>family=="ghost"?0:family=="coin"?1:family=="violet"?2:3;for(int i=1;i<goals.Length;i++){var g=goals[i];int j=i-1;while(j>=0&&Rank(goals[j].family)>Rank(g.family)){goals[j+1]=goals[j];j--;}goals[j+1]=g;}}
             if(CabinetColors431&&goals.Length==2&&(goals[0].family=="crate"||goals[0].family=="egg")&&goals[1].family=="rainlight"){var first=goals[0];goals[0]=goals[1];goals[1]=first;}
+            if(CabinetColors431&&TurtleRoll51&&ReferenceChapterTwo&&columns==8&&rows==10&&goals.Length==2&&goals[0].family=="millcart"&&goals[1].family=="rainlight"){var first=goals[0];goals[0]=goals[1];goals[1]=first;}
             if(CabinetColors431&&goals.Length==3){int Rank(string family)=>family=="rainlight"?0:family=="violet"?1:2;for(int i=1;i<goals.Length;i++){var g=goals[i];int j=i-1;while(j>=0&&Rank(goals[j].family)>Rank(g.family)){goals[j+1]=goals[j];j--;}goals[j+1]=g;}}
             if(CabinetColors431&&rows==11&&goals.Length==3&&goals.Any(g=>g.family=="crate")&&goals.Any(g=>g.family=="floor")){int Rank(string family)=>family=="crate"?0:family=="rainlight"?1:2;for(int i=1;i<goals.Length;i++){var g=goals[i];int j=i-1;while(j>=0&&Rank(goals[j].family)>Rank(g.family)){goals[j+1]=goals[j];j--;}goals[j+1]=g;}}
             if(CabinetColors431&&rows==11&&goals.Length==3&&goals.Any(g=>g.family=="ghost")){int Rank(string family)=>family=="ghost"?0:family=="rainlight"?1:2;for(int i=1;i<goals.Length;i++){var g=goals[i];int j=i-1;while(j>=0&&Rank(goals[j].family)>Rank(g.family)){goals[j+1]=goals[j];j--;}goals[j+1]=g;}}
@@ -544,7 +775,14 @@ namespace HeartOfTheRain.M46 {
                 int added=0;foreach(var c in step.floorChanges)if(c.time<=age+.00001f&&displayedFloor409.Add(((long)c.x<<32)|(uint)c.y))added++;
                 foreach(var g in goals)if(g.family=="floor"){g.count-=added;break;}
             }
-            foreach(var r in step.removed)if((r.cause=="obstacle"||r.cause=="delivery")&&r.piece.family!="pod"&&r.piece.family!="cabinet"){float when=r.time+(r.cause=="obstacle"?.24f:0);if(age>=when)foreach(var g in goals)if(g.family==r.piece.family){g.count--;break;}}
+            foreach(var r in step.removed){
+                string family=r.piece.family;
+                if((r.cause!="obstacle"&&r.cause!="delivery")||family=="pod"||family=="cabinet")continue;
+                // Chapter Two source obstacles credit the goal when their flight arrives.
+                if(ReferenceChapterTwo&&(family=="camera"||family=="syrupbottle")&&step.collections.Any(c=>c.family==family&&c.x==r.piece.x&&c.y==r.piece.y))continue;
+                float when=r.time+(r.cause=="obstacle"?.24f:0);
+                if(age>=when)foreach(var g in goals)if(g.family==family){g.count--;break;}
+            }
             foreach(var c in step.collections)if(age>=c.arrival)foreach(var g in goals)if(g.family==c.family){g.count-=c.amount;break;}
             if(step.kind=="grow"&&age>=.3f)foreach(var g in goals)if(g.family=="moss"){g.count++;break;}return goals;
         }

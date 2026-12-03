@@ -1,0 +1,280 @@
+{
+  "level": 60,
+  "columns": 9,
+  "rows": 10,
+  "gridTopDown": [
+    "#Ayrgbryy",
+    "#Agrrbrbb",
+    "DEEEEEEEE",
+    "DEEEEEEEE",
+    "DEEEEEEEE",
+    "DEEEEEEEE",
+    "RRRRRRRRR",
+    "RRRRRRRRR",
+    "RRRRRRRRR",
+    "RRRRRRRRR"
+  ],
+  "legend": {
+    "#": "outside board",
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "E": "Gothic Egg",
+    "A": "Armadillo",
+    "R": "emerald/crystal pillar occupied cell",
+    "D": "two-cell side device/Guardian Seal"
+  },
+  "moves": 23,
+  "goals": {
+    "crystals": 4,
+    "sideDevices": 2,
+    "eggs": 32,
+    "armadillos": 2,
+    "dirt": 36
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_f4e68404-5f3c-449c-a1e6-1b18bdce6e00/Screens/20261112T071418_687208300_BS_L060_BoardStart_after.png",
+      "sha256": "d9aa47b21b0b1966238e8250eb10a65f08d21c94c9ee9b59f46cfb22b7117227"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_58_60_FIELD_NOTES.md",
+      "sha256": "7dd71be790935cfd7cc3c46c0ad61e870e69e73d13fe4155760a3c02234ac235"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      89,
+      461
+    ],
+    "pitch": [
+      90.3,
+      90.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "armadillo",
+      "x": 1,
+      "row": 0
+    },
+    {
+      "type": "armadillo",
+      "x": 1,
+      "row": 1
+    },
+    {
+      "type": "sideDevice",
+      "x": 0,
+      "row": 2,
+      "width": 1,
+      "height": 2,
+      "direction": "right"
+    },
+    {
+      "type": "sideDevice",
+      "x": 0,
+      "row": 4,
+      "width": 1,
+      "height": 2,
+      "direction": "right"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 0,
+      "row": 6,
+      "width": 9,
+      "height": 1,
+      "orientation": "horizontal",
+      "reverse": true,
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 0,
+      "row": 7,
+      "width": 9,
+      "height": 1,
+      "orientation": "horizontal",
+      "reverse": false,
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 0,
+      "row": 8,
+      "width": 9,
+      "height": 1,
+      "orientation": "horizontal",
+      "reverse": true,
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 0,
+      "row": 9,
+      "width": 9,
+      "height": 1,
+      "orientation": "horizontal",
+      "reverse": false,
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    }
+  ],
+  "uncertainties": [],
+  "dirtCellsTopDown": [
+    {
+      "x": 0,
+      "row": 6
+    },
+    {
+      "x": 0,
+      "row": 7
+    },
+    {
+      "x": 0,
+      "row": 8
+    },
+    {
+      "x": 0,
+      "row": 9
+    },
+    {
+      "x": 1,
+      "row": 6
+    },
+    {
+      "x": 1,
+      "row": 7
+    },
+    {
+      "x": 1,
+      "row": 8
+    },
+    {
+      "x": 1,
+      "row": 9
+    },
+    {
+      "x": 2,
+      "row": 6
+    },
+    {
+      "x": 2,
+      "row": 7
+    },
+    {
+      "x": 2,
+      "row": 8
+    },
+    {
+      "x": 2,
+      "row": 9
+    },
+    {
+      "x": 3,
+      "row": 6
+    },
+    {
+      "x": 3,
+      "row": 7
+    },
+    {
+      "x": 3,
+      "row": 8
+    },
+    {
+      "x": 3,
+      "row": 9
+    },
+    {
+      "x": 4,
+      "row": 6
+    },
+    {
+      "x": 4,
+      "row": 7
+    },
+    {
+      "x": 4,
+      "row": 8
+    },
+    {
+      "x": 4,
+      "row": 9
+    },
+    {
+      "x": 5,
+      "row": 6
+    },
+    {
+      "x": 5,
+      "row": 7
+    },
+    {
+      "x": 5,
+      "row": 8
+    },
+    {
+      "x": 5,
+      "row": 9
+    },
+    {
+      "x": 6,
+      "row": 6
+    },
+    {
+      "x": 6,
+      "row": 7
+    },
+    {
+      "x": 6,
+      "row": 8
+    },
+    {
+      "x": 6,
+      "row": 9
+    },
+    {
+      "x": 7,
+      "row": 6
+    },
+    {
+      "x": 7,
+      "row": 7
+    },
+    {
+      "x": 7,
+      "row": 8
+    },
+    {
+      "x": 7,
+      "row": 9
+    },
+    {
+      "x": 8,
+      "row": 6
+    },
+    {
+      "x": 8,
+      "row": 7
+    },
+    {
+      "x": 8,
+      "row": 8
+    },
+    {
+      "x": 8,
+      "row": 9
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "level": 66,
+  "columns": 9,
+  "rows": 10,
+  "gridTopDown": [
+    "###RRR###",
+    "ygyRRRrby",
+    "gryRRRyrg",
+    "bggRRRgyr",
+    "ygyRRRbgg",
+    "GGGRRRGGG",
+    "BBGRRRGBB",
+    "BBGRRRGBB",
+    "BBGRRRGBB",
+    "BBGGGGGBB"
+  ],
+  "legend": {
+    "#": "outside board",
+    "b": "blue regular tile",
+    "r": "red regular tile",
+    "g": "green regular tile",
+    "y": "yellow regular tile",
+    "G": "Ghost Box housing",
+    "B": "colored-bulb cabinet cell",
+    "R": "emerald/crystal pillar occupied cell"
+  },
+  "moves": 20,
+  "goals": {
+    "bulbs": 16,
+    "ghosts": 35,
+    "crystals": 3
+  },
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_7ab0223b-451f-44f5-9552-aa4781c03531/Screens/20261118T045739_982532300_BS_L066_OpeningSettled.png",
+      "sha256": "81370ccedf92be2fa116008805be0adc2ece6f389d86e51604f660679ab4ce8d"
+    },
+    {
+      "path": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVELS_66_69_FIELD_NOTES.md",
+      "sha256": "1d90723b4b3a2fcaab49dafb20d183b5d0047feb24979881a1d175f359f91dcf"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      213,
+      512
+    ],
+    "pitch": [
+      59.3,
+      59.3
+    ],
+    "coordinates": "pixels in source PNG; rows downward"
+  },
+  "actors": [
+    {
+      "type": "crystalPillar",
+      "x": 3,
+      "row": 0,
+      "width": 1,
+      "height": 9,
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 4,
+      "row": 0,
+      "width": 1,
+      "height": 9,
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    },
+    {
+      "type": "crystalPillar",
+      "x": 5,
+      "row": 0,
+      "width": 1,
+      "height": 9,
+      "color": 1,
+      "casingLayers": 0,
+      "approvedVariant": "Chapter1GreenCore417"
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 0,
+      "row": 6,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 7,
+      "row": 6,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 0,
+      "row": 8,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "type": "bulbCabinet",
+      "x": 7,
+      "row": 8,
+      "width": 2,
+      "height": 2
+    }
+  ],
+  "uncertainties": [
+    "Seventeen visible Ghost Box housings contain35 spirit goals. Per-box release counts are not established."
+  ]
+}

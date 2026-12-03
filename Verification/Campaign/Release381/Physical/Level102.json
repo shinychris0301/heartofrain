@@ -1,0 +1,101 @@
+{
+  "level": 102,
+  "completed": true,
+  "startingBoostersConsumed": false,
+  "toolsConsumed": false,
+  "awardCoins": 50,
+  "awardStars": 1,
+  "actions": [
+    {
+      "action": "swap",
+      "cells": [
+        4,
+        3,
+        5,
+        3
+      ],
+      "expectedMoves": 22,
+      "visualAgreement": [
+        33,
+        33
+      ],
+      "secondsFromPlayStart": 0.64
+    },
+    {
+      "action": "swap",
+      "cells": [
+        3,
+        7,
+        4,
+        7
+      ],
+      "expectedMoves": 21,
+      "visualAgreement": [
+        45,
+        45
+      ],
+      "secondsFromPlayStart": 6.937
+    },
+    {
+      "action": "swap",
+      "cells": [
+        2,
+        3,
+        2,
+        4
+      ],
+      "expectedMoves": 20,
+      "visualAgreement": [
+        48,
+        48
+      ],
+      "secondsFromPlayStart": 13.265
+    },
+    {
+      "action": "swap",
+      "cells": [
+        4,
+        5,
+        5,
+        5
+      ],
+      "expectedMoves": 19,
+      "visualAgreement": [
+        60,
+        64
+      ],
+      "secondsFromPlayStart": 20.968
+    },
+    {
+      "action": "swap",
+      "cells": [
+        0,
+        7,
+        1,
+        7
+      ],
+      "expectedMoves": 18,
+      "visualAgreement": [
+        58,
+        58
+      ],
+      "secondsFromPlayStart": 29.172
+    },
+    {
+      "action": "swap",
+      "cells": [
+        2,
+        6,
+        2,
+        5
+      ],
+      "expectedMoves": 17,
+      "visualAgreement": [
+        27,
+        71
+      ],
+      "secondsFromPlayStart": 35.531
+    }
+  ],
+  "steps": 6
+}

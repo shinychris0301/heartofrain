@@ -1,0 +1,135 @@
+{
+  "level": 79,
+  "columns": 9,
+  "rows": 11,
+  "gridTopDown": [
+    "####P####",
+    "#C#PPP#C#",
+    "CCPPPPPCC",
+    "CCPggbPCC",
+    "CCPybgPCC",
+    "CCPybyPCC",
+    "CCPbygPCC",
+    "CCPggyPCC",
+    "C#PPPPP#C",
+    "R##PPP##C",
+    "R###P###C"
+  ],
+  "legend": {
+    "#": "outside playable mask",
+    ".": "ordinary tile; visible color separately recorded where established",
+    "?": "ordinary position occupied by a power/event body in this entry",
+    "C": "crate; exact visual stage specified by actor metadata when established",
+    "P": "pumpkin (staged obstacle)",
+    "E": "egg",
+    "F": "purple foliage cover; underlying content concealed",
+    "K": "Knight, requires power contact",
+    "A": "Armadillo",
+    "G": "Ghost housing; individual reservoir unknown",
+    "B": "colored-light cabinet footprint",
+    "S": "Sword Rack footprint",
+    "R": "retracting gem bar footprint",
+    "L": "Guardian lock footprint",
+    "J": "Camera2?2 footprint",
+    "V": "safe/chamber footprint",
+    "D": "bare soil cell, ordinary content concealed/absent at opening",
+    "W": "initial purple coverage source, no ordinary tile visible",
+    "b": "blue regular tile",
+    "g": "green regular tile",
+    "r": "red regular tile",
+    "y": "yellow regular tile"
+  },
+  "moves": 32,
+  "goals": {
+    "pumpkins": 28,
+    "crates": 30,
+    "purpleFloor": 75,
+    "syrupBottles": 1
+  },
+  "actors": [
+    {
+      "type": "SyrupBottle",
+      "anchor": [
+        0,
+        9
+      ],
+      "footprint": [
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_0203ba59-4688-4f5b-a8e4-a217ec6d55bf/Screens/20261119T053837_201754700_BS_L079_Initial.png",
+      "note": "Codex_Handoff/Documentation/237_MATCH_VILLAINS_LEVEL_79_FIELD_NOTES.md",
+      "sha256": "8890846144b36b5c3f0a3c2db10550147edf2319e19578e636b7ee982764b818"
+    },
+    {
+      "path": "Verification/Campaign/Chapter2Reference/OpeningColorEvidence/L79_PreEvent_10.05.png",
+      "sha256": "7dd8905fad6e43aca2ea92215f967f7900c7b7db5e42e412c7fb1782569acf68",
+      "role": "all15 clean original ordinary colors before event insertion",
+      "requestedVideoOffsetSeconds": 10.05
+    },
+    {
+      "path": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_0203ba59-4688-4f5b-a8e4-a217ec6d55bf/Video/MV237_20261119T053719_499893900_0001.mp4",
+      "sha256": "303fb03a4852960b0974c17cc3c2367dbbf520abee97e3eba6bd1b00807332fe",
+      "role": "original native entry video for the derived10.05-second frame"
+    }
+  ],
+  "geometry": {
+    "firstCellCenter": [
+      214.0,
+      480.0
+    ],
+    "pitch": [
+      59.4,
+      59.4
+    ],
+    "units": "reference screenshot pixels",
+    "tolerancePixels": 3
+  },
+  "coordinateSystem": "zero-based columns left-to-right, rows top-to-bottom",
+  "uncertainties": [
+    "The lower-left green source has a 1×2 visual footprint; exact durability is not established.",
+    "Five Winged event replacements are excluded; all15 original ordinary colors are directly visible in the pre-event video frame at10.05 seconds."
+  ],
+  "floor": null,
+  "status": "VISIBLE_OPENING_TRANSCRIBED; hidden rules not inferred",
+  "ordinaryColorEvidence": {
+    "firstColumn": 3,
+    "firstRow": 3,
+    "gridTopDown": [
+      "ggb",
+      "ybg",
+      "yby",
+      "byg",
+      "ggy"
+    ],
+    "eventReplacementsExcluded": [
+      {
+        "x": 3,
+        "row": 3
+      },
+      {
+        "x": 5,
+        "row": 3
+      },
+      {
+        "x": 3,
+        "row": 4
+      },
+      {
+        "x": 3,
+        "row": 5
+      },
+      {
+        "x": 5,
+        "row": 5
+      }
+    ],
+    "initialPowerGrant": false
+  },
+  "reinforcedCrateVisualBands": 3,
+  "crateDurabilityEvidence": "Directly transcribed band/rivet stage; one contact per stage remains the runtime contact rule."
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willow Lantern Court</title>
+<style>
+  body { margin: 0; background: #f5f1e7; color: #243443; font: 16px/1.5 system-ui; }
+  main { max-width: 1000px; margin: auto; padding: 24px; }
+  .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  figure { margin: 0; padding: 12px; background: white; border-radius: 8px; }
+  figcaption { margin-bottom: 8px; font-weight: 600; }
+  img { display: block; max-width: 100%; max-height: 760px; margin: auto; }
+  a { color: #126481; }
+  @media (max-width: 700px) { .screens { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <h1>Willow Lantern Court</h1>
+  <p>Level 57 uses three connected obstacle zones in order from top to bottom. Seventeen eggs occupy the upper zone, eight Spirit Boxes occupy the middle, and three colored cabinets form the lower stairs.</p>
+  <p>Collect twelve rainlights, twelve spirits and seventeen eggs in 23 moves. A four-Leaf match in the right lane reaches the upper groups.</p>
+  <p><a href="README.md">Design and test results</a> · <a href="../Comparison.html#level57">Chapter 2 gallery</a></p>
+  <div class="screens">
+    <figure>
+      <figcaption>Previous opening</figcaption>
+      <img src="../ReferenceParity/Android/Build057A/Device/FinalManualOpeningOs.png" alt="Previously installed level 57 with mixed obstacles">
+    </figure>
+    <figure>
+      <figcaption>Grouped opening in the Unity GameplayScreen</figcaption>
+      <img src="Visual/GameplayScreen/Seed187631_Opening.png" alt="Revised board with eggs above Spirit Boxes and cabinets below">
+    </figure>
+  </div>
+</main>
+</html>

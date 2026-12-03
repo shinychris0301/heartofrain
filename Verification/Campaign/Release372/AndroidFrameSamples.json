@@ -1,0 +1,45 @@
+{
+  "apkSHA256": "a13ad18eed3b5d850a38f2fe10a11150c14afc8490e8a3cec12f418508ac4c3c",
+  "device": "emulator-5586",
+  "samples": [
+    {
+      "level": 55,
+      "seed": 3391043930,
+      "pid": "9598",
+      "surface": "SurfaceView[com.heartoftherain.game/com.unity3d.player.UnityPlayerActivity](BLAST)#355",
+      "refreshMs": 16.667,
+      "presentationIntervals": 122,
+      "medianMs": 16.67,
+      "p95Ms": 33.33,
+      "maxMs": 66.67,
+      "totalPssKiB": 303962,
+      "totalRssKiB": 406516
+    },
+    {
+      "level": 75,
+      "seed": 1726187308,
+      "pid": "9598",
+      "surface": "SurfaceView[com.heartoftherain.game/com.unity3d.player.UnityPlayerActivity](BLAST)#355",
+      "refreshMs": 16.667,
+      "presentationIntervals": 116,
+      "medianMs": 16.67,
+      "p95Ms": 33.33,
+      "maxMs": 83.33,
+      "totalPssKiB": 312057,
+      "totalRssKiB": 418420
+    },
+    {
+      "level": 99,
+      "seed": 4160340303,
+      "pid": "9598",
+      "surface": "SurfaceView[com.heartoftherain.game/com.unity3d.player.UnityPlayerActivity](BLAST)#355",
+      "refreshMs": 16.667,
+      "presentationIntervals": 121,
+      "medianMs": 16.67,
+      "p95Ms": 33.33,
+      "maxMs": 66.67,
+      "totalPssKiB": 307076,
+      "totalRssKiB": 420560
+    }
+  ]
+}

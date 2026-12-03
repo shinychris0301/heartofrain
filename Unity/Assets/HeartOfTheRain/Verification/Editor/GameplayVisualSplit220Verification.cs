@@ -14,7 +14,7 @@ using UnityEngine;
 namespace HeartOfTheRain.Verification {
     // Proves the user's split: updated Hammer/Axe/Ram/Atlas, original board powers.
     public static class GameplayVisualSplit220Verification {
-        [Serializable] sealed class Report {public string status="FAIL",error;public int checks,powerClips,boosterEffects,powerKinds,distinctPowerEffects;}
+        [Serializable] sealed class Report {public string status="FAIL",error;public int checks,powerClips,boosterEffects,powerKinds,distinctPowerEffects,boosterSamples;}
         public static void Run(){
             var report=new Report();M46AtlasBank bank=null;
             string output=Path.GetFullPath(Environment.GetEnvironmentVariable("HOTR_VISUAL220_OUTPUT")??"../Verification/Evidence/GameplayVisual220");
@@ -47,6 +47,7 @@ namespace HeartOfTheRain.Verification {
                 var toolNames=new[]{"Booster_MasonsHammer","Booster_WoodcuttersAxe","Booster_ChannelRam","Booster_DariasAtlas"};
                 for(int i=0;i<toolNames.Length;i++){
                     var kind=(BoosterKind)i;string key="booster"+kind,path="HOTR_GameplayR2/Boosters/"+toolNames[i];
+                    bool sweep=kind==BoosterKind.Axe||kind==BoosterKind.Ram;
                     Check(assets.bodies.Single(b=>b.key==key).resource==path,"Updated tool body: "+kind);
                     Check(Resources.Load<Texture2D>(path)!=null,"Updated tool texture: "+kind);
                     var hud=ui.sprites.Single(s=>s.id==key).sprite;
@@ -67,7 +68,67 @@ namespace HeartOfTheRain.Verification {
                     var playback=bank.RequiredResources(new[]{step});
                     Check(command.SetEquals(playback),"Tool command/playback resources: "+kind);
                     Check(command.Contains(path),"Updated tool body prefetched: "+kind);
-                    Check(!command.Any(p=>p.StartsWith("M48Textures/",StringComparison.Ordinal)),"Tool loads no original power atlas: "+kind);
+                    var rocketPages=sweep?new[]{assets.powerResources[1],assets.powerResources[12]}:Array.Empty<string>();
+                    Check(new HashSet<string>(rocketPages).SetEquals(command.Where(p=>p.StartsWith("M48Textures/",StringComparison.Ordinal))),
+                        "Only the lane tools preload the Rocket wake and spark pages: "+kind);
+
+                    var level=JsonUtility.FromJson<LevelData>(assets.levels[1].text);
+                    var board=new BoardModel(level);
+                    var cell=board.Pieces.Values.Where(p=>p.family=="gem")
+                        .OrderBy(p=>Math.Abs(p.x-level.columns/2)+Math.Abs(p.y-level.rows/2)).First();
+                    var stock=new BoosterInventory();
+                    var turn=board.UseBooster(kind,cell.x,cell.y,stock);
+                    Check(turn.accepted&&stock.Count(kind)==2,"Live booster applies once: "+kind+" / "+turn.reason);
+                    var applied=turn.steps.Single(s=>s.booster!=null);
+                    var view=new BoardPresentation{columns=level.columns,rows=level.rows};
+                    view.Add(applied,0);
+                    if(sweep)foreach(var contact in applied.booster.contacts){
+                        var before=new List<DrawSprite>();
+                        var impact=new List<DrawSprite>();
+                        var sparks=new List<DrawSprite>();
+                        BoosterTimeline.Effects(before,applied,contact.time-.001f);
+                        BoosterTimeline.Effects(impact,applied,contact.time+.001f);
+                        BoosterTimeline.Effects(sparks,applied,contact.time+.075f);
+                        bool HitStar(DrawSprite d)=>d.key=="StarHit1"&&d.x==contact.x&&d.y==contact.y&&d.alpha>0;
+                        bool RocketSpark(DrawSprite d)=>d.bank=="originalPower"&&d.key=="StarTrail"&&d.x==contact.x&&d.y==contact.y;
+                        Check(!before.Any(HitStar),"Sweep glint waits for its own tile contact: "+kind);
+                        var glint=impact.SingleOrDefault(HitStar);
+                        Check(glint!=null&&bank.Get(glint)?.texture.name=="TileStar","Sweep contact uses the shared tile star: "+kind);
+                        var spark=sparks.SingleOrDefault(RocketSpark);
+                        Check(!before.Any(RocketSpark)&&!impact.Any(RocketSpark)&&spark!=null&&
+                            bank.Get(spark)?.texture==Resources.Load<Texture2D>(assets.powerResources[12]),
+                            "Sweep releases the original Rocket sparks after each contact: "+kind);
+                    }
+                    bool drawsTool=false,drawsImpact=false,drawsTrail=false;
+                    string trail=kind==BoosterKind.Atlas?"OR_Orbit":kind==BoosterKind.Hammer?"Contact":"Jet";
+                    for(int frame=0;frame<=Mathf.CeilToInt((applied.duration+.5f)*60);frame++){
+                        float time=frame/60f;
+                        var draws=view.SampleLive(applied,applied.before,time,0);
+                        Check(!draws.Any(d=>d.bank=="power"&&(d.key=="OR_Target"||d.key=="OR_Packet")),"No golden marker on booster tiles: "+kind);
+                        if(sweep){
+                            Check(!draws.Any(d=>d.bank=="power"&&(d.key=="Flash"||d.key=="Contact"||d.key=="Jet"||d.key=="OR_Link")),
+                                "Lane tools draw neither R1 plumes nor curved beams: "+kind);
+                            var wake=draws.SingleOrDefault(d=>d.bank=="originalPower"&&d.key=="Jet"&&d.alpha>0);
+                            if(wake!=null){
+                                float distance=(time-.64f)/.065f;
+                                bool follows=kind==BoosterKind.Axe?wake.angle==270&&wake.x==cell.x&&wake.y>level.rows-1-distance:
+                                    wake.angle==0&&wake.y==cell.y&&wake.x<distance;
+                                Check(time>.64f&&follows&&bank.Get(wake)?.texture==Resources.Load<Texture2D>(assets.powerResources[1]),
+                                    "Original Rocket wake stays behind the tool along its own lane: "+kind);
+                            }
+                        }
+                        drawsTool|=draws.Any(d=>d.bank=="body"&&d.key==key&&d.alpha>.1f);
+                        drawsImpact|=draws.Any(d=>d.key=="Shockwave"&&d.alpha>.1f);
+                        drawsTrail|=draws.Any(d=>d.key==trail&&d.alpha>.1f);
+                        report.boosterSamples++;
+                    }
+                    Check(drawsTool&&drawsImpact&&drawsTrail,"Tool body and visible effects survive: "+kind);
+                    var flash=bank.Get(new DrawSprite{bank="power",atlas=5,key="Shockwave",age=.16f});
+                    Check(flash!=null&&flash.texture.name=="ObstacleFlash"&&command.Contains("HOTR_AnimationR1/Effects/ObstacleFlash"),"Booster impact uses the radial flash: "+kind);
+                    if(kind==BoosterKind.Hammer&&SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null){
+                        CaptureBooster(ui,bank,level,view.Sample(applied,applied.before,.29f,0),Path.Combine(output,"HammerWindup.png"));
+                        CaptureBooster(ui,bank,level,view.Sample(applied,applied.before,applied.booster.contacts[0].time+.065f,0),Path.Combine(output,"HammerImpact.png"));
+                    }
                 }
                 var ids=new[]{4,5,7,11,16,21};
                 foreach(int kind in ids){
@@ -107,7 +168,7 @@ namespace HeartOfTheRain.Verification {
                         .Concat((phase.powerPlan.powers??Array.Empty<ReviewPower>()).Select(p=>p.begin+.01f))
                         .Concat((phase.powerPlan.beams??Array.Empty<ReviewBeam>()).Select(b=>b.start+.01f))){
                         var draws=new List<DrawSprite>();
-                        method.Invoke(view,new object[]{draws,phase.powerPlan,age,phase});
+                        method.Invoke(view,new object[]{draws,new TimedStep{step=phase},age,age});
                         foreach(var draw in draws){
                             Check(draw.bank=="originalPower","Activation uses original bank: "+kind+"/"+draw.key);
                             Check(prepared.Contains(assets.powerResources[draw.atlas]),"Activation page prefetched: "+kind+"/"+draw.key);
@@ -174,6 +235,54 @@ namespace HeartOfTheRain.Verification {
                 report.status="PASS";
             }catch(Exception ex){report.error=ex.ToString();Debug.LogException(ex);}
             finally{bank?.Dispose();File.WriteAllText(Path.Combine(output,"UnityCheck.json"),JsonUtility.ToJson(report,true));EditorApplication.Exit(report.status=="PASS"?0:1);}
+        }
+
+        static void CaptureBooster(GameplayUIAssets ui,M46AtlasBank bank,LevelData level,List<DrawSprite> draws,string path){
+            var root=new GameObject("Booster effect camera");
+            var target=new RenderTexture(640,640,24);
+            var pixels=new Texture2D(640,640,TextureFormat.RGBA32,false);
+            var previous=RenderTexture.active;
+            try{
+                var camera=root.AddComponent<Camera>();
+                var center=new Vector3((level.columns-1)*.5f,(level.rows-1)*.5f,0);
+                camera.transform.position=center+Vector3.back*10;
+                camera.orthographic=true;
+                camera.orthographicSize=Mathf.Max(level.columns,level.rows)*.56f;
+                camera.clearFlags=CameraClearFlags.SolidColor;
+                camera.backgroundColor=new Color(.035f,.05f,.07f);
+                camera.targetTexture=target;
+                var surface=new GameObject("Level 2 surface").AddComponent<SpriteRenderer>();
+                surface.transform.SetParent(root.transform,true);
+                surface.transform.position=center;
+                surface.sprite=bank.BoardSurface(1);
+                var mask=new GameObject("Level 2 mask").AddComponent<SpriteMask>();
+                mask.transform.SetParent(surface.transform,false);
+                mask.sprite=bank.BoardMask(1);
+                mask.isCustomRangeActive=true;
+                mask.backSortingOrder=5;
+                mask.frontSortingOrder=60;
+                foreach(var draw in draws){
+                    var sprite=bank.Get(draw);
+                    if(!sprite||draw.alpha<=0)continue;
+                    var renderer=new GameObject(draw.key).AddComponent<SpriteRenderer>();
+                    renderer.transform.SetParent(root.transform,true);
+                    renderer.transform.SetPositionAndRotation(new Vector3(draw.x,draw.y,0),Quaternion.Euler(0,0,draw.angle));
+                    renderer.transform.localScale=new Vector3(draw.sx,draw.sy,1);
+                    renderer.sprite=sprite;
+                    renderer.sortingOrder=draw.order;
+                    renderer.color=new Color(draw.red,draw.green,draw.blue,draw.alpha);
+                    if(draw.masked)renderer.maskInteraction=SpriteMaskInteraction.VisibleInsideMask;
+                    else renderer.sharedMaterial=ui.boards.effectsMaterial;
+                }
+                camera.Render();RenderTexture.active=target;
+                pixels.ReadPixels(new Rect(0,0,640,640),0,0);pixels.Apply();
+                File.WriteAllBytes(path,pixels.EncodeToPNG());
+            }finally{
+                RenderTexture.active=previous;
+                UnityEngine.Object.DestroyImmediate(root);
+                UnityEngine.Object.DestroyImmediate(pixels);
+                UnityEngine.Object.DestroyImmediate(target);
+            }
         }
     }
 }
