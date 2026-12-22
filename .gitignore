@@ -647,3 +647,23 @@ __pycache__/
 /Verification/Evidence/Review117/Native/**/*.png
 # Owner design packages kept out of git (moved from .verification-cache on 12 Nov 2026)
 /ArtSource/DesignPackages/
+
+# Local .NET intermediates and binaries from the verification tools
+/Verification/Tools/**/[Oo]bj/
+/Verification/Tools/**/[Bb]in/
+
+# Generated test logs, recordings and temporary files
+/Verification/Campaign/**/*.log
+/Verification/Campaign/Release*/**/*.mp4
+/Verification/Campaign/LDPlayerTest*/**/*.mp4
+/Verification/Campaign/**/*.tmp
+/Verification/Evidence/**/*.log
+/Verification/Evidence/**/*.mp4
+/Verification/Evidence/**/*.tmp
+
+# Android packages and assembled store upload archives
+/Release/RuStore/Builds/*.aab
+/Release/RuStore/Upload/**/*.apk
+/Release/RuStore/Upload/**/*.aab
+/Release/RuStore/Upload/*.zip
+/Release/RuStore/Upload/*.zip.sha256
