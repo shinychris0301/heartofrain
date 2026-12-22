@@ -209,7 +209,9 @@ class ObserverGuards(GuardFixture):
 
     def test_screenshot_discarded_when_epoch_changes_during_capture(self):
         def capture_adb(*args, **kwargs):
-            if args == ("exec-out", "screencap", "-p"):
+            if args[:3] == ("shell", "screencap", "-p"):
+                return b""
+            if args[:2] == ("exec-out", "cat"):
                 self.actual_boot = "e08679de-62aa-4cc6-9ffa-9b5ee9c32368"
                 return b"\x89PNG\r\n\x1a\nstubIEND\x00\x00"
             return self.adb(*args, **kwargs)
@@ -217,6 +219,79 @@ class ObserverGuards(GuardFixture):
         with self.assertRaisesRegex(RuntimeError, "boot changed"):
             M.capture("must_discard")
         self.assertEqual(list(self.out.rglob("*.png")), [])
+
+    def test_direct_capture_uses_guest_png_without_a_staged_file(self):
+        pixels = b"\x89PNG\r\n\x1a\nexampleIEND"
+        def direct(*args, **kwargs):
+            if args == ("exec-out","screencap","-p"):
+                return pixels
+            return self.adb(*args, **kwargs)
+        self.raw_mock.side_effect = direct
+        self.assertEqual(Path(M.capture("direct", direct_transfer=True)).read_bytes(), pixels)
+        self.assertFalse(any(call.args[:2] == ("shell","screencap") for call in self.raw_mock.call_args_list))
+
+    def test_direct_capture_rechecks_focus_before_retrying_failed_transfer(self):
+        def failed(*args, **kwargs):
+            if args == ("exec-out","screencap","-p"):
+                self.focus = "mCurrentFocus=Window{u0 com.android.vending/.AuthActivity}"
+                raise RuntimeError("screenshot transfer timed out")
+            return self.adb(*args, **kwargs)
+        self.raw_mock.side_effect = failed
+        with self.assertRaises(RuntimeError):
+            M.capture("no_retry", direct_transfer=True)
+        self.assertFalse(any(call.args[:2] == ("shell","screencap") for call in self.raw_mock.call_args_list))
+        self.assertEqual(list(self.out.rglob("*.png")), [])
+
+    def test_incomplete_direct_capture_retries_the_read_and_preserves_input_history(self):
+        pixels = b"\x89PNG\r\n\x1a\nexampleIEND"
+        def partial(*args, **kwargs):
+            if args == ("exec-out","screencap","-p"):
+                return b"partial"
+            if args[:2] == ("shell","screencap"):
+                return b""
+            if args[:2] == ("exec-out","cat"):
+                return pixels
+            return self.adb(*args, **kwargs)
+        self.raw_mock.side_effect = partial
+        self.assertEqual(Path(M.capture("retry", direct_transfer=True)).read_bytes(), pixels)
+        self.assertEqual(sum(call.args[:2] == ("shell","screencap") for call in self.raw_mock.call_args_list), 1)
+        self.assertFalse(any(call.args[:2] == ("shell","input") for call in self.raw_mock.call_args_list))
+
+    def test_native_rgba_roundtrips_to_the_exact_android_buffer(self):
+        from PIL import Image
+        from native_rgba_capture import EXPECTED, HEADER
+        header = HEADER.pack(*EXPECTED)
+        android = header + bytes((37, 62, 178, 255)) * (900 * 1600)
+        def direct(*args, **kwargs):
+            return android if args == ("exec-out", "screencap") else self.adb(*args, **kwargs)
+        self.raw_mock.side_effect = direct
+        with patch.object(M, "ADB_SERVER_PORT", 5047), patch.dict(M.os.environ, MV237_NATIVE_RGBA="1"):
+            path = Path(M.capture("raw", direct_transfer=True))
+        with Image.open(path) as picture:
+            self.assertEqual(header + picture.convert("RGBA").tobytes(), android)
+        capture = json.loads((self.out / "Actions.jsonl").read_text().splitlines()[-1])
+        self.assertEqual(capture["capture_method"], "exec_out_screencap_rgba")
+        self.assertEqual(capture["native_sha256"], M.hashlib.sha256(android).hexdigest())
+
+    def test_unsupported_native_format_is_rejected_and_rechecks_focus(self):
+        from native_rgba_capture import EXPECTED, HEADER, encode
+        header = HEADER.pack(*EXPECTED)
+        opaque = bytes((83, 91, 14, 255)) * (900 * 1600)
+        for invalid in (header + opaque[:-4], HEADER.pack(900, 1600, 5, 1) + opaque,
+                        HEADER.pack(900, 1600, 1, 0) + opaque, header + opaque[:-1] + bytes([0])):
+            with self.assertRaises(ValueError):
+                encode(invalid)
+        def failed(*args, **kwargs):
+            if args == ("exec-out", "screencap"):
+                self.focus = "mCurrentFocus=Window{u0 com.android.vending/.AuthActivity}"
+                return b"partial"
+            return self.adb(*args, **kwargs)
+        self.raw_mock.side_effect = failed
+        with patch.object(M, "ADB_SERVER_PORT", 5047), patch.dict(M.os.environ, MV237_NATIVE_RGBA="1"):
+            with self.assertRaises(RuntimeError):
+                M.capture("lost_focus", direct_transfer=True)
+        self.assertEqual(list(self.out.rglob("*.png")), [])
+        self.assertFalse(any(call.args[:2] == ("shell", "screencap") for call in self.raw_mock.call_args_list))
 
     def test_cleanup_command_allowlist_rejects_pull_or_arbitrary_shell(self):
         for command in (("pull", "/sdcard/a", "a"), ("shell", "input", "tap", 1, 2),
@@ -308,8 +383,8 @@ class ObserverGuards(GuardFixture):
         drag = M.bluestacks_input_budget(("shell", "input", "draganddrop", 1, 2, 3, 4, 3000), 2)
         mouse = M.bluestacks_input_budget(("shell", "input", "mouse", "swipe", 1, 2, 3, 4, 3000), 2)
         longer_wait = M.bluestacks_input_budget(("shell", "input", "swipe", 1, 2, 3, 4, 3000), 60)
-        self.assertEqual(tap, (3, 47))
-        self.assertEqual(swipe, (6, 50))
+        self.assertEqual(tap, (3, 52))
+        self.assertEqual(swipe, (6, 55))
         self.assertEqual(drag, swipe)
         self.assertEqual(mouse, swipe)
         with self.assertRaisesRegex(RuntimeError, "gesture duration"):

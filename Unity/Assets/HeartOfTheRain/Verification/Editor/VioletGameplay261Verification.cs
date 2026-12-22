@@ -51,7 +51,7 @@ namespace HeartOfTheRain.Verification {
             if(done||!EditorApplication.isPlaying||EditorApplication.isCompiling||EditorApplication.isUpdating)return;
             if(!launched){
                 launched=true;report=new Report();output=Environment.GetEnvironmentVariable("HOTR_VIOLET261_OUT");
-                Check(!string.IsNullOrEmpty(output),"Explicit E: output required");Directory.CreateDirectory(output);
+                Check(!string.IsNullOrEmpty(output),"Explicit F: output required");Directory.CreateDirectory(output);
                 deadline=EditorApplication.timeSinceStartup+30;
                 var ui=AssetDatabase.LoadAssetAtPath<GameplayUIAssets>("Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset");
                 Check(ui!=null,"M48 gameplay UI missing");

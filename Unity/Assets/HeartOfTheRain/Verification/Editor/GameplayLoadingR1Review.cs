@@ -3,6 +3,7 @@ using System;using System.IO;using System.Linq;using System.Reflection;using Sys
 using UnityEditor;using UnityEditor.SceneManagement;using UnityEngine;using UnityEngine.UI;
 using HeartOfTheRain.App.Home;using HeartOfTheRain.App.PreLevel;using HeartOfTheRain.App.Profile;
 using HeartOfTheRain.App.FirstStart;using HeartOfTheRain.App.GameplayLoading;using HeartOfTheRain.App.Localization;using HeartOfTheRain.App.UIClarity;
+using HeartOfTheRain.App.Shop;
 using HeartOfTheRain.M47;
 namespace HeartOfTheRain.Verification {
 [InitializeOnLoad] public static class GameplayLoadingR1Review {
@@ -24,24 +25,67 @@ namespace HeartOfTheRain.Verification {
  static GameplayLoadingR1Review(){if(SessionState.GetBool(Key,false)){report=new Report{utc=DateTime.UtcNow.ToString("o")};began=EditorApplication.timeSinceStartup;locale=GameLocale.Current;first=SessionState.GetInt(Key+".first",0);previous=SessionState.GetInt(Key+".previous",0);EditorApplication.update+=Tick;Application.logMessageReceived+=Log;}}
  public static void Prepare(){AssetDatabase.Refresh();Directory.CreateDirectory(Output);
   string path="Assets/HeartOfTheRain/Resources/HOTR_GameplayLoading/Design.asset";Directory.CreateDirectory(Path.GetDirectoryName(path));AssetDatabase.Refresh();var a=AssetDatabase.LoadAssetAtPath<GameplayLoadingAssets>(path);if(!a){a=ScriptableObject.CreateInstance<GameplayLoadingAssets>();AssetDatabase.CreateAsset(a,path);}
-  a.sprites=AssetDatabase.FindAssets("t:Sprite",new[]{"Assets/HeartOfTheRain/App/GameplayLoadingDesign/Art"}).Select(g=>AssetDatabase.LoadAssetAtPath<Sprite>(AssetDatabase.GUIDToAssetPath(g))).ToArray();if(a.sprites.Length!=14||a.sprites.Any(s=>!s))throw new Exception("Expected14 supplied sprites");EditorUtility.SetDirty(a);AssetDatabase.SaveAssets();
+  a.sprites=AssetDatabase.FindAssets("t:Sprite",new[]{"Assets/HeartOfTheRain/App/GameplayLoadingDesign/Art"}).Select(g=>AssetDatabase.LoadAssetAtPath<Sprite>(AssetDatabase.GUIDToAssetPath(g))).Where(s=>s&&(s.name.StartsWith("LT_")||s.name.StartsWith("GL_"))).ToArray();
+  a.rainSeeker=Resources.Load<Sprite>("HOTR_GameplayR2/PowerUps/Power_RainSeeker");
+  if(a.sprites.Length!=8||!a.rainSeeker)throw new Exception("Expected eight loading decorations and the gameplay Rain Seeker");EditorUtility.SetDirty(a);AssetDatabase.SaveAssets();
   var errors=UIClarityGuard.Validate(out var log);File.WriteAllText(Path.Combine(Output,"Import_Audit.txt"),log.ToString());if(errors.Count>0)throw new Exception(log.ToString());
-  File.WriteAllText(Path.Combine(Output,"Import.json"),"{\"status\":\"PASS_NATIVE_GAMEPLAY_LOADING_BINDINGS\",\"sprites\":14,\"registered\":48}");
+  File.WriteAllText(Path.Combine(Output,"Import.json"),"{\"status\":\"PASS_NATIVE_GAMEPLAY_LOADING_BINDINGS\",\"decorations\":8,\"sharedRainSeeker\":true}");
  }
- public static void Run(){SessionState.SetBool(Key,true);EditorSceneManager.OpenScene("Assets/HeartOfTheRain/App/FirstStart/Scenes/M65_First_Start.unity");UnityEngine.Object.FindFirstObjectByType<FirstStartPage>().reviewAlways=true;var group=Group();first=(int)group.GetType().GetMethod("GetTotalCount").Invoke(group,null);previous=(int)View().GetType().GetProperty("selectedSizeIndex",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance).GetValue(View());SessionState.SetInt(Key+".first",first);SessionState.SetInt(Key+".previous",previous);var a=typeof(Editor).Assembly;foreach(var s in Sizes){var v=Activator.CreateInstance(a.GetType("UnityEditor.GameViewSize"),BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,new object[]{Enum.Parse(a.GetType("UnityEditor.GameViewSizeType"),"FixedResolution"),s.x,s.y,"HOTR Gameplay Loading R2"},null);group.GetType().GetMethod("AddCustomSize").Invoke(group,new[]{v});}EditorApplication.isPlaying=true;}
+ public static void Run(){Directory.CreateDirectory(Output);HeartOfTheRain.App.PreLevel.Editor.PreLevelReview.ValidateArt();HeartOfTheRain.App.Shop.Editor.ShopReview.Validate();SessionState.SetBool(Key,true);EditorSceneManager.OpenScene("Assets/HeartOfTheRain/App/FirstStart/Scenes/M65_First_Start.unity");UnityEngine.Object.FindFirstObjectByType<FirstStartPage>().reviewAlways=true;var group=Group();first=(int)group.GetType().GetMethod("GetTotalCount").Invoke(group,null);previous=(int)View().GetType().GetProperty("selectedSizeIndex",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance).GetValue(View());SessionState.SetInt(Key+".first",first);SessionState.SetInt(Key+".previous",previous);var a=typeof(Editor).Assembly;foreach(var s in Sizes){var v=Activator.CreateInstance(a.GetType("UnityEditor.GameViewSize"),BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,new object[]{Enum.Parse(a.GetType("UnityEditor.GameViewSizeType"),"FixedResolution"),s.x,s.y,"HOTR Gameplay Loading"},null);group.GetType().GetMethod("AddCustomSize").Invoke(group,new[]{v});}EditorApplication.isPlaying=true;}
  static T Field<T>(object o,string n)=>(T)o.GetType().GetField(n,Private).GetValue(o);
  static void Invoke(string n,params object[] args)=>typeof(HomeLevelFlow).GetMethod(n,Private).Invoke(flow,args);
  static void Check(bool ok,string reason){report.checks++;if(!ok)throw new Exception(reason);}
  static void Log(string m,string s,LogType t){if(t==LogType.Error||t==LogType.Exception||t==LogType.Assert)report.error=m+"\n"+s;}
  static void Size(int n){home.SetUIScale(n==4?3:0);View().GetType().GetProperty("selectedSizeIndex",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance).SetValue(View(),first+n);View().Repaint();next=EditorApplication.timeSinceStartup+.3;}
+ static readonly string[] StartingKeys={"Rocket","Bomb","RainbowOrb","GoldenSeeker"};
+ static readonly string[] BoardToolKeys={"boosterHammer","boosterAxe","boosterRam","boosterAtlas"};
+ static void RewardImage(Dictionary<string,RectTransform> nodes,string id,Sprite sprite){
+  var image=nodes.TryGetValue(id,out var node)?node.GetComponent<Image>():null;
+  Check(sprite&&image&&image.isActiveAndEnabled&&image.sprite==sprite&&image.preserveAspect&&!image.raycastTarget,
+      "Live reward image uses the gameplay artwork: "+id);
+ }
+ static void PreLevelArtwork(){
+  var nodes=Field<Dictionary<string,RectTransform>>(modal,"nodes");
+  for(int i=0;i<StartingKeys.Length;i++)
+   RewardImage(nodes,"booster-"+i+"-icon",modal.assets.Find(StartingKeys[i]));
+ }
+ static void ShopArtwork(ShopPage shop,string bundle){
+  var nodes=Field<Dictionary<string,RectTransform>>(shop,"nodes");
+  for(int i=0;i<StartingKeys.Length;i++){
+   RewardImage(nodes,bundle+"-power-"+i+"-icon",modal.assets.Find(StartingKeys[i]));
+   RewardImage(nodes,bundle+"-tool-"+i,modal.assets.gameplay.Get(BoardToolKeys[i]));
+  }
+ }
  static void LayoutChecks(int state){Canvas.ForceUpdateCanvases();var canvas=Field<Canvas>(page,"canvas");Check(canvas.sortingOrder>240&&canvas.GetComponent<CanvasGroup>().alpha==1,"Opaque overlay above prelevel");
   foreach(var t in canvas.GetComponentsInChildren<Text>().Where(t=>t.gameObject.activeInHierarchy)){
    Check(t.font&&t.text.All(c=>char.IsWhiteSpace(c)||t.font.HasCharacter(c)),"Native font coverage: "+t.text);Check(t.cachedTextGenerator.characterCountVisible>=t.text.Count(c=>!char.IsWhiteSpace(c)),"Native text drawn: "+t.text);
    var v=new Vector3[4];t.rectTransform.GetWorldCorners(v);Check(v.All(p=>p.x>=-.5f&&p.y>=-.5f&&p.x<=Screen.width+.5f&&p.y<=Screen.height+.5f),"Text inside viewport: "+t.name);Check(!t.raycastTarget,"Text does not block input");
   }
-  var diagram=Field<RectTransform>(page,"diagram");if(diagram.gameObject.activeSelf){var v=new Vector3[4];diagram.GetWorldCorners(v);Check(v.All(p=>p.x>=0&&p.y>=0&&p.x<=Screen.width+.5f&&p.y<=Screen.height+.5f),"Diagram fits safe viewport");foreach(var image in diagram.GetComponentsInChildren<Image>()){
-   Check(image.sprite&&image.color==Color.white&&!image.raycastTarget,"Separate untinted source art");var v2=new Vector3[4];image.rectTransform.GetWorldCorners(v2);Check(Vector3.Distance(v2[0],v2[3])<=image.sprite.rect.width+1&&Vector3.Distance(v2[0],v2[1])<=image.sprite.rect.height+1,"Native pixel budget: "+image.name);
-  }}
+  var diagram=Field<RectTransform>(page,"diagram");
+  if(diagram.gameObject.activeSelf){
+   var v=new Vector3[4];diagram.GetWorldCorners(v);Check(v.All(p=>p.x>=0&&p.y>=0&&p.x<=Screen.width+.5f&&p.y<=Screen.height+.5f),"Diagram fits safe viewport");
+   bool orb=page.Tip=="orb";
+   var expected=orb?modal.assets.Find("RainbowOrb"):page.art.rainSeeker;
+   var power=diagram.Find("Gameplay power-up").GetComponent<Image>();
+   Check(expected&&power.sprite==expected&&power.type==Image.Type.Simple&&power.preserveAspect&&
+       power.rectTransform.rect.size==new Vector2(146,146)&&power.rectTransform.anchoredPosition==new Vector2(8,-52),
+       "Loading uses the gameplay power-up in the established aspect-fit slot");
+   foreach(var image in diagram.GetComponentsInChildren<Image>()){
+    Check(image.sprite&&image.color==Color.white&&!image.raycastTarget,"Separate untinted source art");
+    var corners=new Vector3[4];image.rectTransform.GetWorldCorners(corners);
+    float width=Vector3.Distance(corners[0],corners[3]),height=Vector3.Distance(corners[0],corners[1]);
+    if(orb&&image==power){
+     float fitScale=Mathf.Min(width/image.sprite.rect.width,height/image.sprite.rect.height);
+     Check(fitScale<=2,"Shared Orb fits at up to twice its authored size");
+    }else Check(width<=image.sprite.rect.width+1&&height<=image.sprite.rect.height+1,"Native pixel budget: "+image.name);
+   }
+   foreach(var tile in diagram.GetComponentsInChildren<Image>().Where(i=>i.name.StartsWith("Tile ")))
+    Check(AssetDatabase.GetAssetPath(tile.sprite).Contains("/HOTR_GameplayR2/Tiles/"),"Current gameplay tile is rendered");
+   if(page.Tip=="orb"){
+    Check(diagram.Find("Color links").GetSiblingIndex()<diagram.Find("Tile 0").GetSiblingIndex(),"Orb paths leave the tiles readable");
+    foreach(var i in new[]{0,4,8})Check(diagram.Find("Tile "+i).GetComponent<Image>().sprite.name=="Tile_Leaf","Orb highlights the displayed color");
+   }
+  }
   var pattern=Field<Image>(page,"pattern");Check(pattern.type==Image.Type.Tiled&&pattern.pixelsPerUnitMultiplier==1,"Raindrops tile instead of stretching");Check(pattern.sprite.pixelsPerUnit==400,"96 logical-unit repeat at reference PPU100");
   Check(!canvas.GetComponentsInChildren<Text>().Any(t=>t.text.Contains("%")||t.text.StartsWith("Level ")),"No fake progress or level label in R2");
   foreach(var b in canvas.GetComponentsInChildren<Button>())Check(b.GetComponent<RectTransform>().rect.height>=48,"Recovery touch target48");report.layouts++;
@@ -56,6 +100,22 @@ namespace HeartOfTheRain.Verification {
   if(Screen.width!=393||Screen.height!=852)return;GameLocale.Select(0);
   if(index==150){
    Check(GameplayLoadingPage.SelectTip(false,true,true,"")==""&&GameplayLoadingPage.SelectTip(true,false,false,"")=="","Hints-off and no eligible item hide tips");Check(GameplayLoadingPage.SelectTip(true,true,true,"rain")=="orb"&&GameplayLoadingPage.SelectTip(true,true,true,"orb")=="rain","Avoid repeating where eligible");
+   flow.Open(7);Check(modal.IsVisible,"Connected pre-level opens");PreLevelArtwork();Capture("PreLevel_CurrentArtwork.png");modal.Requested("close");
+   Invoke("OpenPreview",(int?)7,true,null);Check(flow.RetryVisible,"Connected Try Again opens");PreLevelArtwork();Capture("Retry_CurrentArtwork.png");modal.Requested("close");
+   var shop=UnityEngine.Object.FindFirstObjectByType<ShopPage>();Check(shop,"Connected Shop exists");shop.Show();Check(shop.IsVisible,"Connected Shop opens");
+   var session=shop.ReviewSession;
+   int slides=session.Specials.Length>1?session.Specials.Length+3:session.Specials.Length;
+   for(int slot=0;slot<slides;slot++){
+    int item=(slot-1+session.Specials.Length)%session.Specials.Length;
+    ShopArtwork(shop,"slide-"+slot+"-offer-"+session.Specials[item].id);
+   }
+   foreach(var offer in session.Mega)ShopArtwork(shop,"offer-"+offer.id);
+   Capture("Shop_CurrentArtwork.png");
+   string special=session.CurrentSpecial.id;shop.Request("offer:"+special);
+   Check(session.OpenOfferId==special,"Connected special offer details open");ShopArtwork(shop,"detail-rewards");Capture("ShopOffer_CurrentArtwork.png");shop.Request("close");
+   string mega=session.Mega[0].id;shop.Request("offer:"+mega);
+   Check(session.OpenOfferId==mega,"Connected Mega offer details open");ShopArtwork(shop,"detail-rewards");Capture("ShopMegaOffer_CurrentArtwork.png");shop.Hide();
+   report.flow.Add("Gameplay idle source art on pre-level, Try Again, Shop carousel, Mega cards and offer previews with gameplay tools");
    page.Hide();var fallbackObject=new GameObject("Missing loading art fixture");var fallback=fallbackObject.AddComponent<GameplayLoadingPage>();fallback.home=home;fallback.font=page.font;fallback.Begin(true,true,true);Check(!Field<RectTransform>(fallback,"diagram").gameObject.activeSelf&&fallback.IsVisible,"Native text fallback without decorative art");var bg=Field<Canvas>(fallback,"canvas").transform.Find("Sapphire background").GetComponent<Image>();Check(!bg.sprite&&bg.color.a==1&&bg.raycastTarget,"Missing-art fallback is opaque and input-blocking");Capture("Fallback_No_Art.png");fallback.Hide();UnityEngine.Object.Destroy(fallbackObject);
    home.State.reduceMotion=false;Time.timeScale=0;page.Begin(true,true,false);index++;next=EditorApplication.timeSinceStartup+.24;return;
   }

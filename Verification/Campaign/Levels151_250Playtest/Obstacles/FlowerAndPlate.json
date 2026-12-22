@@ -1,0 +1,411 @@
+{
+  "playbackSpeed": 0.25,
+  "displayFramesPerSecond": 30,
+  "nativeTimes": "Unity presentation phase seconds",
+  "sourceTimes": "Match Villains recording PTS in seconds",
+  "display": "Panels start at their first observation and hold between samples.",
+  "videoSHA256": "91a0d4ad3f0ee99a5254d24cdba14528a4c07348b83109904971c4f2c4a90ed5",
+  "comparison": [
+    {
+      "action": "Capture",
+      "requested": [
+        62.67,
+        63.17
+      ],
+      "videoFrames": 104,
+      "referenceFrameCount": 15,
+      "refPTS": [
+        62.671989,
+        62.707567,
+        62.755789,
+        62.790322,
+        62.822956,
+        62.856778,
+        62.890222,
+        62.938822,
+        62.955689,
+        62.989367,
+        63.0232,
+        63.056167,
+        63.072,
+        63.106167,
+        63.139267
+      ],
+      "unityPhase": [
+        0.0,
+        0.04545454680919647,
+        0.09090909361839294,
+        0.13636364042758942,
+        0.1818181872367859,
+        0.22727273404598236,
+        0.27272728085517883,
+        0.3181818127632141,
+        0.3636363744735718,
+        0.40909090638160706,
+        0.4545454680919647,
+        0.49900001287460327
+      ],
+      "cropReference": [
+        345,
+        730,
+        320,
+        208
+      ],
+      "cropUnity": [
+        272,
+        740,
+        240,
+        156
+      ],
+      "referenceFilm": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6e2235de-1805-4599-9542-83c0f5c7f9f4/Video/MV237_20261203T013906_906140700_0001.mp4",
+      "referenceSHA256": "5b3d7bdcf7bb3efa966e31ea45f4c1dc905127eb1ae1e772af6cd2f2ba2db8cc",
+      "nativeFrames": [
+        {
+          "file": "Capture-00.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.0,
+          "sha256": "be8cb8d0558fa1ea40557ce31b5daddfc807034aa3788dd3404541407aca91aa"
+        },
+        {
+          "file": "Capture-01.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.04545454680919647,
+          "sha256": "2ac3d708356fb003fb336bb79c0b2ea2eea28dd3dd8b92957eb83f5a0c894adc"
+        },
+        {
+          "file": "Capture-02.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.09090909361839294,
+          "sha256": "a7d06d154ac98534bb069bf7c767b82cd7579396623701ef7e9d40e90c56ca80"
+        },
+        {
+          "file": "Capture-03.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.13636364042758942,
+          "sha256": "3ac5a9e04cc0170c2fe46b1186ece28c3e047193ed1b89c8af7f092155e279dc"
+        },
+        {
+          "file": "Capture-04.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.1818181872367859,
+          "sha256": "62119993b515d1dd36e160c39e463cfc2571a8262f2d40f849f4970fdb311030"
+        },
+        {
+          "file": "Capture-05.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.22727273404598236,
+          "sha256": "7ef5353334a1b96a5bc80e03563010f5c8bd53a35cc2468f8fa5beab7e0ec592"
+        },
+        {
+          "file": "Capture-06.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.27272728085517883,
+          "sha256": "1c737f5970c8e94b9aaa49d7c11f814544cae4ea6990843c279464f811c3b08c"
+        },
+        {
+          "file": "Capture-07.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.3181818127632141,
+          "sha256": "bdf8fe2e1718f05cacd3075a3510c7221b52dc9dc298e3182a20c50fe3200eb1"
+        },
+        {
+          "file": "Capture-08.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.3636363744735718,
+          "sha256": "a4ed6cea912b01677aede5865f5593dd386155b11b408e0c8064d3a752df710e"
+        },
+        {
+          "file": "Capture-09.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.40909090638160706,
+          "sha256": "fa972ad7e6fddb92195b93b0ba5dacb244e0b68d5a40991cbfb99d998a40c000"
+        },
+        {
+          "file": "Capture-10.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.4545454680919647,
+          "sha256": "48f6c975d47821c690199337d91054b4bdd8def87b98069e863ccadc50eaf96d"
+        },
+        {
+          "file": "Capture-11.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.49900001287460327,
+          "sha256": "aed0b5dd623d822a0c0db20b0f35c9f7f22714841c9df9da34775c085e24f461"
+        }
+      ]
+    },
+    {
+      "action": "Release",
+      "requested": [
+        4.46,
+        5.06
+      ],
+      "videoFrames": 116,
+      "referenceFrameCount": 15,
+      "refPTS": [
+        4.475322,
+        4.541911,
+        4.575311,
+        4.624667,
+        4.659267,
+        4.691822,
+        4.725544,
+        4.758644,
+        4.792089,
+        4.824956,
+        4.8581,
+        4.891244,
+        4.925056,
+        4.974633,
+        5.024211
+      ],
+      "unityPhase": [
+        0.020000001415610313,
+        0.06090909242630005,
+        0.10181818157434464,
+        0.14272727072238922,
+        0.1836363673210144,
+        0.2245454490184784,
+        0.26545456051826477,
+        0.30636364221572876,
+        0.34727275371551514,
+        0.38818180561065674,
+        0.4290909171104431,
+        0.4699999988079071
+      ],
+      "cropReference": [
+        217,
+        612,
+        668,
+        434
+      ],
+      "cropUnity": [
+        175,
+        635,
+        535,
+        348
+      ],
+      "referenceFilm": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6e2235de-1805-4599-9542-83c0f5c7f9f4/Video/MV237_20261203T014055_748286800_0001.mp4",
+      "referenceSHA256": "f3b91fa43a235080010a4e7558682b0c2ccb22109f73995a1580ae258ad055f6",
+      "nativeFrames": [
+        {
+          "file": "Release-00.png",
+          "phase": "powerFall",
+          "phaseTime": 0.020000001415610313,
+          "sha256": "52634951f145c733b31260237cb0056086f16043f82474996151f341483b965c"
+        },
+        {
+          "file": "Release-01.png",
+          "phase": "powerFall",
+          "phaseTime": 0.06090909242630005,
+          "sha256": "9c1ab3334a0049608b58cbdb2b947336bf9af7c9866737152c0f2e370b6b8dfb"
+        },
+        {
+          "file": "Release-02.png",
+          "phase": "powerFall",
+          "phaseTime": 0.10181818157434464,
+          "sha256": "4ebbca7200ccd2499ebf7612adb5e534acb6221795d01362d194bfb899d2d232"
+        },
+        {
+          "file": "Release-03.png",
+          "phase": "powerFall",
+          "phaseTime": 0.14272727072238922,
+          "sha256": "356c30b08e054b273fc0cec52ad3a9ec2c9dd75d99f1de0fcab5e8e0360bc89c"
+        },
+        {
+          "file": "Release-04.png",
+          "phase": "powerFall",
+          "phaseTime": 0.1836363673210144,
+          "sha256": "e68f579cd6db77ce887dc921e5a202b822347b2ebf967648d4a81a19f8b399a4"
+        },
+        {
+          "file": "Release-05.png",
+          "phase": "powerFall",
+          "phaseTime": 0.2245454490184784,
+          "sha256": "d1c550e66725f401a3f483cdf61dc6471280fec948fc498efc016f124ec15388"
+        },
+        {
+          "file": "Release-06.png",
+          "phase": "powerFall",
+          "phaseTime": 0.26545456051826477,
+          "sha256": "4e29526ef182376e1d0d22dbacd5837cd7dd402af78a435550759251ef59c622"
+        },
+        {
+          "file": "Release-07.png",
+          "phase": "powerFall",
+          "phaseTime": 0.30636364221572876,
+          "sha256": "bbb3c0660e3519c1a4bae2060bda5d3e9eb1231fe0af95b11c42d61fa56b724f"
+        },
+        {
+          "file": "Release-08.png",
+          "phase": "powerFall",
+          "phaseTime": 0.34727275371551514,
+          "sha256": "65c454d023a56aa19a87c633d2a49338afddfb8ccc0746cbcd0b8d60c7f94fc9"
+        },
+        {
+          "file": "Release-09.png",
+          "phase": "powerFall",
+          "phaseTime": 0.38818180561065674,
+          "sha256": "bdb8f11bff2c1506a0ba12f20640c3b0e613370f092a8db1cabaf11346fffc22"
+        },
+        {
+          "file": "Release-10.png",
+          "phase": "powerFall",
+          "phaseTime": 0.4290909171104431,
+          "sha256": "7cd2b5359f1c03246e63a3cde3dba4ee21a3898b7b044cd6c78773f345ddf7b8"
+        },
+        {
+          "file": "Release-11.png",
+          "phase": "powerFall",
+          "phaseTime": 0.4699999988079071,
+          "sha256": "5b9e02e79afe11a2cb37d946400ef7bf5ea188fc020cca99ac3a2c18719b3961"
+        }
+      ]
+    },
+    {
+      "action": "Rise",
+      "requested": [
+        4.32,
+        5.56
+      ],
+      "videoFrames": 193,
+      "referenceFrameCount": 32,
+      "refPTS": [
+        4.3406,
+        4.391233,
+        4.440844,
+        4.4744,
+        4.524211,
+        4.574022,
+        4.607678,
+        4.657022,
+        4.7069,
+        4.740289,
+        4.773678,
+        4.807067,
+        4.840678,
+        4.873322,
+        4.906889,
+        4.940667,
+        4.973756,
+        5.006844,
+        5.040789,
+        5.073844,
+        5.1069,
+        5.157067,
+        5.190078,
+        5.224422,
+        5.274267,
+        5.3083,
+        5.340656,
+        5.390267,
+        5.424811,
+        5.457833,
+        5.491267,
+        5.541156
+      ],
+      "unityPhase": [
+        0.0,
+        0.0,
+        0.0427272766828537,
+        0.08909091353416443,
+        0.13545455038547516,
+        0.1818181872367859,
+        0.22818182408809662,
+        0.27454546093940735,
+        0.3209091126918793,
+        0.3672727346420288,
+        0.41363638639450073,
+        0.46000000834465027
+      ],
+      "cropReference": [
+        56,
+        754,
+        320,
+        208
+      ],
+      "cropUnity": [
+        42,
+        739,
+        240,
+        156
+      ],
+      "referenceFilm": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_be4bf141-b031-46b5-8654-09be729b2577/Video/MV237_20261203T023035_693964200_0001.mp4",
+      "referenceSHA256": "48304efceab1a46a053f4db4f521c0b049650c35ea1784c372c968acc539cc3e",
+      "nativeFrames": [
+        {
+          "file": "Rise-00.png",
+          "phase": "powerFall",
+          "phaseTime": 0.0,
+          "sha256": "d55a80e8ae0cceafe01118a9497c6de18e64c154cdeb1b1109d3c55d04333469"
+        },
+        {
+          "file": "Rise-01.png",
+          "phase": "powerFall",
+          "phaseTime": 0.0,
+          "sha256": "d55a80e8ae0cceafe01118a9497c6de18e64c154cdeb1b1109d3c55d04333469"
+        },
+        {
+          "file": "Rise-02.png",
+          "phase": "powerFall",
+          "phaseTime": 0.0427272766828537,
+          "sha256": "e3b9bb0c580c71ae0e75e10462590305919859ae9d116f0bb9ce02efadab06b8"
+        },
+        {
+          "file": "Rise-03.png",
+          "phase": "powerFall",
+          "phaseTime": 0.08909091353416443,
+          "sha256": "c15e722f2490e84161f62274bb3d2729e9979bdefc25e1493f6b0c55439da35d"
+        },
+        {
+          "file": "Rise-04.png",
+          "phase": "powerFall",
+          "phaseTime": 0.13545455038547516,
+          "sha256": "56b426e8532937196b0e63a6a6222ced215a7ee1b2f715b1e32a850158b4be9d"
+        },
+        {
+          "file": "Rise-05.png",
+          "phase": "powerFall",
+          "phaseTime": 0.1818181872367859,
+          "sha256": "b7912a0aed956aaa8f46c6b23c6e697a77d0f4de2b71fcfd51c11f786c6f5e23"
+        },
+        {
+          "file": "Rise-06.png",
+          "phase": "powerFall",
+          "phaseTime": 0.22818182408809662,
+          "sha256": "856c58084abb2459b84fc9396b9521322530c4a91b330084277bb2ac6daa32ad"
+        },
+        {
+          "file": "Rise-07.png",
+          "phase": "powerFall",
+          "phaseTime": 0.27454546093940735,
+          "sha256": "bfeebb3d693822b331d4588f2896e0cca6c2564d017bef09e6c2d13ee5965d5a"
+        },
+        {
+          "file": "Rise-08.png",
+          "phase": "powerFall",
+          "phaseTime": 0.3209091126918793,
+          "sha256": "2d21a466b7bed111a329ed5b2f6d08249fd837aebe839b8ae6c680a3851afbf8"
+        },
+        {
+          "file": "Rise-09.png",
+          "phase": "powerFall",
+          "phaseTime": 0.3672727346420288,
+          "sha256": "ebce76da575a2feabded62fbd6b6771edeacbce090c512c9a026422b7a6a272a"
+        },
+        {
+          "file": "Rise-10.png",
+          "phase": "powerFall",
+          "phaseTime": 0.41363638639450073,
+          "sha256": "7e30b69f9bbb05f5074ebaff259d1bda2d900eff8efaa602f4919aab51283e9e"
+        },
+        {
+          "file": "Rise-11.png",
+          "phase": "powerFall",
+          "phaseTime": 0.46000000834465027,
+          "sha256": "227879ad790f2f783e2ef39ca4bb8dfa766a652864f8452252063690ef8b5ba8"
+        }
+      ]
+    }
+  ]
+}

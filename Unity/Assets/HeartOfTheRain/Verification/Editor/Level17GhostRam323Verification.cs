@@ -39,7 +39,7 @@ namespace HeartOfTheRain.Verification {
         public static void Run(){
             var report=new Report();var output=Environment.GetEnvironmentVariable("HOTR_REVIEW323_OUTPUT");
             try{
-                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: report required");
+                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: report required");
                 var text=AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HeartOfTheRain/Verification/Candidates/Level17_GhostRam323.json");
                 Need(text!=null,"Level 17 candidate missing");
                 var active=AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HeartOfTheRain/M47/Data/Levels/C01_L017.json");

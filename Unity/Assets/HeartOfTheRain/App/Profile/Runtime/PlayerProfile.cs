@@ -46,6 +46,7 @@ namespace HeartOfTheRain.App.Profile {
     [Serializable] public sealed class PlayerProfile {
         public int schemaVersion=1;public long revision;public string playerId;
         public int coins=1250,stars,lives=5,maxLives=5,completed,currentLevel=1;
+        public int pendingChapterOpening;
         public int[] starting={5,5,3,2},tools={3,3,3,3};
         public List<AttemptRecord> attempts=new List<AttemptRecord>();
         public List<RewardReceipt> rewards=new List<RewardReceipt>();
@@ -77,6 +78,7 @@ namespace HeartOfTheRain.App.Profile {
             if(prizeWheelSpins==null)prizeWheelSpins=new List<PrizeWheelReceipt>();
             Guid id;if(schemaVersion!=1||!Guid.TryParseExact(playerId,"N",out id)||revision<0)throw new InvalidOperationException("Unsupported or invalid profile");
             if(coins<0||stars<0||maxLives<1||lives<0||lives>maxLives||completed<0||completed>CampaignProgression.MaxSupportedLevel||currentLevel<1||currentLevel>CampaignProgression.NextPlayable(completed))throw new InvalidOperationException("Invalid profile progression or balances");
+            if(pendingChapterOpening<0||pendingChapterOpening==1||pendingChapterOpening>CampaignProgression.HomeChapter(completed))throw new InvalidOperationException("Invalid pending chapter opening");
             new RewardGrant{starting=starting,tools=tools}.Validate();
             if(attempts==null||rewards==null||attempts.Count>100000||rewards.Count>100000||giftClaims<0||lastGiftDay< -1)throw new InvalidOperationException("Invalid profile journal");
             var ids=new HashSet<string>();int active=0;
@@ -179,11 +181,27 @@ namespace HeartOfTheRain.App.Profile {
         // already used stay spent. "Released" keeps the debit, tool and refund
         // receipts distinct from an attempt cancelled before it started.
         public bool ReleaseFault(string id)=>Change(p=>{var a=Find(p,id);if(a.state=="Released")return false;if(a.state!="Started")throw new InvalidOperationException("Only a started attempt can be released");for(int i=0;i<4;i++)p.starting[i]=checked(p.starting[i]+a.selected[i]);a.livesAfter=p.lives;a.state="Released";return true;});
-        public AttemptRecord Win(string id,long? rainCupTime=null){long? eventTime=null;bool eventTimeCaptured=false;return Change(p=>{
+        public AttemptRecord Win(string id,long? rainCupTime=null)=>SettleWin(id,rainCupTime,null);
+        public AttemptRecord WinFromBoard(string id,HeartOfTheRain.M46.BoardModel board,long? rainCupTime=null){
+            if(board==null||board.Status!="Won")throw new InvalidOperationException("A won board is required");
+            return SettleWin(id,rainCupTime,board);
+        }
+        AttemptRecord SettleWin(string id,long? rainCupTime,HeartOfTheRain.M46.BoardModel board){
+            long? eventTime=null;bool eventTimeCaptured=false;return Change(p=>{
             var a=Find(p,id);if(a.state=="Won")return a;if(a.state!="Started"||a.level>p.completed+1)throw new InvalidOperationException("Cannot settle this attempt as won");
             if(a.level==p.completed+1&&CampaignEventModel.HasOpenRun(p)&&!eventTimeCaptured){eventTime=TryCampaignEventTime();eventTimeCaptured=true;}
             a.completedBefore=p.completed;a.firstClear=a.level==p.completed+1;
-            if(a.firstClear){p.coins=checked(p.coins+a.coins);p.stars=checked(p.stars+a.stars);p.completed++;p.currentLevel=CampaignProgression.NextPlayable(p.completed);a.awardedCoins=a.coins;a.awardedStars=a.stars;}
+            if(board!=null&&a.level!=board.Level.globalLevel)throw new InvalidOperationException("Attempt level and won board differ");
+            if(a.firstClear){
+                // Keep the reservation unchanged for retries. Commit the variable award
+                // together with progression and the existing idempotent win receipt.
+                a.awardedCoins=checked(a.coins+(board?.CollectedRewardCoins??0));
+                a.awardedStars=a.stars;
+                p.coins=checked(p.coins+a.awardedCoins);p.stars=checked(p.stars+a.awardedStars);
+                p.completed++;p.currentLevel=CampaignProgression.NextPlayable(p.completed);
+            }
+            if(a.firstClear&&p.completed%CampaignProgression.LevelsPerChapter==0)
+                p.pendingChapterOpening=CampaignProgression.HomeChapter(p.completed);
             a.completedAfter=p.completed;a.livesAfter=p.lives;a.state="Won";
             if(eventTimeCaptured)CampaignEventModel.RecordWin(p,a,eventTime);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD || HOTR_DIRECT_PAY132

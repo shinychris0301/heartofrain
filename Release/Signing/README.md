@@ -62,7 +62,7 @@ also checks that the backup matches the published release identity.
    by itself establish that the independently saved password is recoverable.
 
    ```powershell
-   .\Backend\.venv\Scripts\python.exe -B Release\Signing\manage_release_signing.py verify-backup --root "$env:LOCALAPPDATA\HeartOfTheRain\ReleaseSigning\RuStore" --backup "X:\your-backup-folder" --jdk "E:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK"
+   .\Backend\.venv\Scripts\python.exe -B Release\Signing\manage_release_signing.py verify-backup --root "$env:LOCALAPPDATA\HeartOfTheRain\ReleaseSigning\RuStore" --backup "X:\your-backup-folder" --jdk "F:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK"
    ```
 
 Only the two local copies have been verified here. Off-device encrypted copies

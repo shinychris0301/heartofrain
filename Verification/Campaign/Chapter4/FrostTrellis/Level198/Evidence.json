@@ -1,0 +1,55 @@
+{
+  "unity": "2022.3.62f3",
+  "level": 198,
+  "renderer": "GameplayScreen",
+  "originalCaptureSHA256": "eba7bc7c3474f98aa78541ef6b5d05e4363924d183eafd81323f001c7310ad45",
+  "effectLogSHA256": "cbd144f68ae0bba86266ec75ff2d9752a27ab413d3bf24427bdfc2f7b7340545",
+  "routeLogSHA256": "eee8278f73addfa6db10afd000d9d621eadd9a5f41756648295da3481b2b6e5c",
+  "routeMoves": 12,
+  "moveBudget": 24,
+  "openingPanes": 12,
+  "openingConcaveCorners": 8,
+  "survivingPanes": 6,
+  "survivingConcaveCorners": 4,
+  "filledCornerControlLevel": 169,
+  "comparison": {
+    "file": "BeforeAfter.webp",
+    "sha256": "cf046163bc557ad4eff061e3806c2687d6ef6d07e7d6b476d91a57c13d752a8f"
+  },
+  "captures": [
+    {
+      "file": "Trellis-StepJoins.webp",
+      "phase": "idle",
+      "level": 198,
+      "fragments": 0,
+      "visibleDraws": 113,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "2e6925d2827f00f2f50fc0faea43b190548d5ddc9d365a7decde9b22c6ac858d",
+      "sha256": "2c983092930ac1110700845aed4882ca3ce6c0caf030436e9839f1583c1c7148"
+    },
+    {
+      "file": "Trellis-StepShatter.webp",
+      "phase": "powerFall",
+      "level": 198,
+      "fragments": 3,
+      "visibleDraws": 123,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.8080000281333923,
+      "originalSHA256": "606e92d699ad377920748550d35876f8647bc541003c9ec595dc1c87ee496c2b",
+      "sha256": "e4d6ae851e146d75fc59fcb6d6cd5917a4c8cf16156db7c39b11e68e9a770c77"
+    },
+    {
+      "file": "Trellis-StepSurvivor.webp",
+      "phase": "idle",
+      "level": 198,
+      "fragments": 0,
+      "visibleDraws": 114,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "b83d93f7b4f403ec6192aff15d7b1adc7e0e9ecfc5828e695bf57de5bf37ae25",
+      "sha256": "0ea615f3fd7fd28b77f5c32c0bddc26b98223b4adedd22d6409355713d50086e"
+    }
+  ],
+  "androidVerification": "Android.json"
+}

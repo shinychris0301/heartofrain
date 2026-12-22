@@ -1,0 +1,5290 @@
+{
+  "method": "Managed .NET 10 host using the compiled Unity M46 board and existing CampaignPlayerReview400.ChooseVisibleGesture. All three authored seeds per level. Each tie-break stream is seeded with its board seed. First legal input through terminal settlement; no lookahead, rollback, tools, or purchased starting powers. These are synthetic policy outcomes, not human or device trials.",
+  "modelSha256": "993178560be54ea41d9c98bf1d9b570d68e8960b1c4cdba67a108bec04354a87",
+  "actions": "s = swap from x y to x y; t = tap x y. Board coordinates use a lower-left origin.",
+  "wins": 13,
+  "losses": 137,
+  "acceptedMoves": 3202,
+  "levelsWithWin": 9,
+  "levels": [
+    {
+      "level": 301,
+      "definitionSha256": "2aac63d1d1b7a98841194a06c2cf14dbe9ff0fe415e4b34cbcb686995bf30485",
+      "attempts": [
+        {
+          "seed": 301037,
+          "outcome": "Won",
+          "moves": 24,
+          "remaining": {},
+          "actions": [
+            "s 6 5 6 6",
+            "s 6 5 6 6",
+            "s 6 6 7 6",
+            "s 7 5 7 6",
+            "s 1 2 1 3",
+            "s 6 3 6 4",
+            "s 2 5 2 6",
+            "s 1 5 1 6",
+            "s 1 1 2 1",
+            "s 0 4 0 5",
+            "s 1 6 1 7",
+            "t 0 4",
+            "s 0 3 1 3",
+            "s 5 7 5 8",
+            "t 5 6",
+            "s 2 6 3 6",
+            "s 7 3 7 4",
+            "s 3 8 4 8",
+            "t 5 6",
+            "s 7 5 8 5",
+            "s 5 7 6 7",
+            "s 6 7 7 7",
+            "s 6 3 6 4",
+            "s 7 3 8 3"
+          ]
+        },
+        {
+          "seed": 301109,
+          "outcome": "Won",
+          "moves": 25,
+          "remaining": {},
+          "actions": [
+            "s 6 5 6 6",
+            "s 2 5 2 6",
+            "s 1 3 2 3",
+            "s 6 3 7 3",
+            "s 6 1 6 2",
+            "s 7 6 7 7",
+            "s 6 6 6 7",
+            "s 5 7 6 7",
+            "s 5 7 5 8",
+            "s 6 5 6 6",
+            "s 5 2 6 2",
+            "s 6 1 6 2",
+            "s 5 6 6 6",
+            "t 5 5",
+            "s 5 3 6 3",
+            "s 5 1 6 1",
+            "t 4 6",
+            "s 2 5 2 6",
+            "t 3 4",
+            "s 5 5 6 5",
+            "s 5 2 5 3",
+            "t 5 4",
+            "s 3 2 4 2",
+            "s 3 4 4 4",
+            "s 4 2 5 2"
+          ]
+        },
+        {
+          "seed": 301173,
+          "outcome": "Out of moves",
+          "moves": 30,
+          "remaining": {
+            "crownlion": 3
+          },
+          "actions": [
+            "s 6 5 6 6",
+            "s 2 5 2 6",
+            "s 1 3 2 3",
+            "s 6 3 7 3",
+            "s 6 1 6 2",
+            "s 6 4 7 4",
+            "s 6 6 7 6",
+            "s 5 5 6 5",
+            "s 6 2 6 3",
+            "s 5 8 6 8",
+            "s 2 6 2 7",
+            "t 5 6",
+            "s 5 6 6 6",
+            "t 5 4",
+            "s 4 7 5 7",
+            "t 5 6",
+            "s 6 5 6 6",
+            "s 2 8 3 8",
+            "t 3 7",
+            "s 7 1 7 2",
+            "s 0 6 1 6",
+            "t 2 4",
+            "s 0 3 1 3",
+            "s 1 5 1 6",
+            "s 8 1 8 2",
+            "s 7 1 7 2",
+            "s 5 7 6 7",
+            "s 2 6 3 6",
+            "s 0 8 1 8",
+            "s 7 1 8 1"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 302,
+      "definitionSha256": "e642a90aff9940b08fe5e81795d7c35530feda09b1347ee73abb0e757f53ace9",
+      "attempts": [
+        {
+          "seed": 302037,
+          "outcome": "Out of moves",
+          "moves": 16,
+          "remaining": {
+            "crate": 4,
+            "crownlion": 19
+          },
+          "actions": [
+            "s 1 8 2 8",
+            "t 1 6",
+            "s 1 5 1 6",
+            "s 1 7 1 8",
+            "s 0 7 1 7",
+            "s 1 5 2 5",
+            "s 1 5 1 6",
+            "t 0 9",
+            "t 3 7",
+            "t 1 4",
+            "s 3 6 3 7",
+            "t 2 6",
+            "s 2 3 3 3",
+            "t 2 7",
+            "s 1 4 1 5",
+            "s 3 4 3 5"
+          ]
+        },
+        {
+          "seed": 302109,
+          "outcome": "Out of moves",
+          "moves": 16,
+          "remaining": {
+            "crate": 6,
+            "crownlion": 36
+          },
+          "actions": [
+            "s 1 8 2 8",
+            "s 1 4 2 4",
+            "t 2 3",
+            "s 1 2 1 3",
+            "s 2 6 3 6",
+            "t 0 6",
+            "s 3 8 3 9",
+            "s 1 3 1 4",
+            "s 1 7 1 8",
+            "s 1 8 2 8",
+            "s 2 7 2 8",
+            "t 2 6",
+            "s 2 5 3 5",
+            "s 1 7 2 7",
+            "s 3 8 3 9",
+            "s 3 8 3 9"
+          ]
+        },
+        {
+          "seed": 302173,
+          "outcome": "Out of moves",
+          "moves": 16,
+          "remaining": {
+            "crate": 4,
+            "crownlion": 34
+          },
+          "actions": [
+            "s 1 8 2 8",
+            "s 1 4 2 4",
+            "t 2 3",
+            "t 1 5",
+            "t 1 4",
+            "s 3 4 3 5",
+            "s 2 3 3 3",
+            "s 2 5 2 6",
+            "s 3 8 3 9",
+            "s 2 1 3 1",
+            "t 2 6",
+            "t 1 7",
+            "s 2 6 3 6",
+            "t 3 5",
+            "s 3 6 3 7",
+            "t 2 6"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 303,
+      "definitionSha256": "eb384f23a6a1068a9adea8849c38bf23b3f8fa2794f11447bedeaf5c59425865",
+      "attempts": [
+        {
+          "seed": 303037,
+          "outcome": "Out of moves",
+          "moves": 19,
+          "remaining": {
+            "crownlion": 26,
+            "emerald": 2
+          },
+          "actions": [
+            "s 6 4 7 4",
+            "t 7 3",
+            "s 5 5 5 6",
+            "t 5 3",
+            "t 5 3",
+            "t 5 4",
+            "s 2 6 2 7",
+            "s 2 8 2 9",
+            "s 6 2 7 2",
+            "s 7 4 7 5",
+            "s 6 4 7 4",
+            "t 7 3",
+            "s 4 6 5 6",
+            "s 4 5 4 6",
+            "s 4 7 4 8",
+            "s 3 8 4 8",
+            "s 3 7 4 7",
+            "t 1 9",
+            "t 2 8"
+          ]
+        },
+        {
+          "seed": 303109,
+          "outcome": "Out of moves",
+          "moves": 19,
+          "remaining": {
+            "crownlion": 28,
+            "emerald": 2
+          },
+          "actions": [
+            "s 5 5 6 5",
+            "s 6 4 7 4",
+            "t 7 3",
+            "s 7 3 7 4",
+            "t 7 3",
+            "t 7 6",
+            "s 5 5 6 5",
+            "s 5 5 6 5",
+            "t 7 3",
+            "t 5 3",
+            "t 4 2",
+            "s 3 7 4 7",
+            "s 5 7 6 7",
+            "t 7 5",
+            "s 6 4 6 5",
+            "s 5 3 5 4",
+            "t 6 2",
+            "s 5 2 5 3",
+            "t 5 2"
+          ]
+        },
+        {
+          "seed": 303173,
+          "outcome": "Out of moves",
+          "moves": 19,
+          "remaining": {
+            "crownlion": 19,
+            "emerald": 1
+          },
+          "actions": [
+            "s 5 5 6 5",
+            "s 6 4 7 4",
+            "t 7 3",
+            "s 7 3 7 4",
+            "t 7 3",
+            "t 7 5",
+            "s 6 4 7 4",
+            "s 6 4 7 4",
+            "s 6 3 6 4",
+            "s 4 4 5 4",
+            "t 4 2",
+            "s 6 4 7 4",
+            "t 7 2",
+            "s 1 7 2 7",
+            "t 2 5",
+            "s 5 1 6 1",
+            "s 3 5 3 6",
+            "s 3 7 3 8",
+            "s 7 4 8 4"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 304,
+      "definitionSha256": "ce9307bf61f90faed537aa4559d38a86cbf099d656ee8cc1cfbfc681a63a683c",
+      "attempts": [
+        {
+          "seed": 304037,
+          "outcome": "Out of moves",
+          "moves": 18,
+          "remaining": {
+            "ghost": 21,
+            "syrupbottle": 3,
+            "crownlion": 17,
+            "floor": 88
+          },
+          "actions": [
+            "s 3 2 4 2",
+            "s 4 9 5 9",
+            "t 4 9",
+            "s 3 7 3 8",
+            "s 3 6 3 7",
+            "s 5 7 5 8",
+            "s 5 5 5 6",
+            "s 3 6 4 6",
+            "t 3 5",
+            "s 3 4 4 4",
+            "s 2 7 2 8",
+            "s 5 4 6 4",
+            "s 2 6 2 7",
+            "s 7 8 7 9",
+            "t 6 4",
+            "s 4 3 4 4",
+            "t 3 2",
+            "t 4 2"
+          ]
+        },
+        {
+          "seed": 304109,
+          "outcome": "Out of moves",
+          "moves": 18,
+          "remaining": {
+            "ghost": 18,
+            "syrupbottle": 4,
+            "frosttrellis": 18,
+            "crownlion": 27,
+            "floor": 90
+          },
+          "actions": [
+            "s 3 2 4 2",
+            "t 3 8",
+            "s 4 8 5 8",
+            "t 4 7",
+            "s 3 5 3 6",
+            "s 3 7 4 7",
+            "s 4 4 5 4",
+            "s 3 7 4 7",
+            "t 3 5",
+            "s 3 10 4 10",
+            "s 4 8 4 9",
+            "t 5 8",
+            "s 5 4 5 5",
+            "s 3 3 4 3",
+            "t 4 3",
+            "t 3 5",
+            "s 4 5 5 5",
+            "s 4 7 5 7"
+          ]
+        },
+        {
+          "seed": 304173,
+          "outcome": "Out of moves",
+          "moves": 18,
+          "remaining": {
+            "ghost": 21,
+            "syrupbottle": 4,
+            "frosttrellis": 18,
+            "crownlion": 28,
+            "floor": 90
+          },
+          "actions": [
+            "s 3 2 4 2",
+            "s 4 8 5 8",
+            "s 4 7 5 7",
+            "t 4 7",
+            "s 4 8 5 8",
+            "s 3 8 3 9",
+            "s 4 10 5 10",
+            "s 5 6 5 7",
+            "s 5 8 5 9",
+            "t 5 9",
+            "s 5 7 6 7",
+            "t 6 6",
+            "s 6 9 6 10",
+            "t 4 8",
+            "s 5 4 5 5",
+            "s 3 7 3 8",
+            "s 3 7 4 7",
+            "s 5 7 5 8"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 305,
+      "definitionSha256": "9e7d1d7ef567171e3cd78a260f2600ee8d89e26693608005063c7ea0f13644db",
+      "attempts": [
+        {
+          "seed": 305037,
+          "outcome": "Won",
+          "moves": 9,
+          "remaining": {},
+          "actions": [
+            "s 2 8 2 9",
+            "s 2 8 3 8",
+            "s 2 6 3 6",
+            "s 4 7 4 8",
+            "s 2 0 2 1",
+            "s 2 1 3 1",
+            "s 1 1 2 1",
+            "s 6 4 7 4",
+            "s 7 3 7 4"
+          ]
+        },
+        {
+          "seed": 305109,
+          "outcome": "Won",
+          "moves": 7,
+          "remaining": {},
+          "actions": [
+            "s 2 8 2 9",
+            "s 2 8 3 8",
+            "s 3 6 3 7",
+            "s 5 5 5 6",
+            "t 2 2",
+            "s 0 3 1 3",
+            "s 2 1 3 1"
+          ]
+        },
+        {
+          "seed": 305173,
+          "outcome": "Won",
+          "moves": 11,
+          "remaining": {},
+          "actions": [
+            "s 6 3 7 3",
+            "s 6 5 7 5",
+            "s 8 1 8 2",
+            "s 7 0 8 0",
+            "s 1 5 2 5",
+            "s 0 5 1 5",
+            "s 5 7 6 7",
+            "s 5 7 6 7",
+            "s 5 6 6 6",
+            "s 6 6 7 6",
+            "s 3 6 4 6"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 306,
+      "definitionSha256": "43cf12d1a7b91efe348a97af20e6b1b393eb48dfb4261a41fbecbdf4b8ad50b0",
+      "attempts": [
+        {
+          "seed": 306037,
+          "outcome": "Out of moves",
+          "moves": 17,
+          "remaining": {
+            "petal": 23,
+            "sword": 17
+          },
+          "actions": [
+            "s 3 7 4 7",
+            "s 3 6 3 7",
+            "s 6 6 6 7",
+            "t 5 8",
+            "t 3 6",
+            "s 3 7 4 7",
+            "s 3 6 3 7",
+            "s 5 5 6 5",
+            "s 2 6 2 7",
+            "t 1 4",
+            "s 1 6 1 7",
+            "s 5 7 5 8",
+            "s 6 6 7 6",
+            "t 6 6",
+            "s 0 3 0 4",
+            "t 2 2",
+            "s 7 7 7 8"
+          ]
+        },
+        {
+          "seed": 306109,
+          "outcome": "Out of moves",
+          "moves": 17,
+          "remaining": {
+            "petal": 32,
+            "sword": 33,
+            "bloom": 1
+          },
+          "actions": [
+            "s 4 6 4 7",
+            "s 3 7 4 7",
+            "s 6 6 6 7",
+            "s 5 7 5 8",
+            "s 3 7 4 7",
+            "s 5 6 5 7",
+            "s 4 6 4 7",
+            "s 4 6 4 7",
+            "s 4 6 5 6",
+            "t 2 9",
+            "s 5 7 5 8",
+            "s 4 10 5 10",
+            "t 5 9",
+            "s 4 6 4 7",
+            "s 2 5 3 5",
+            "s 3 6 4 6",
+            "t 3 5"
+          ]
+        },
+        {
+          "seed": 306173,
+          "outcome": "Out of moves",
+          "moves": 17,
+          "remaining": {
+            "petal": 11,
+            "sword": 18
+          },
+          "actions": [
+            "s 4 6 4 7",
+            "s 3 7 4 7",
+            "s 6 6 6 7",
+            "s 6 7 7 7",
+            "s 4 7 4 8",
+            "s 4 5 4 6",
+            "t 7 7",
+            "s 5 7 5 8",
+            "s 3 7 4 7",
+            "s 4 4 5 4",
+            "s 3 4 4 4",
+            "s 4 9 4 10",
+            "s 4 8 4 9",
+            "s 1 4 2 4",
+            "t 4 7",
+            "s 5 6 6 6",
+            "s 3 6 3 7"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 307,
+      "definitionSha256": "93bf20b14a2b35f966c9c0940c8d10f25feaee6d8422b45db0b2d08e1dfa4f14",
+      "attempts": [
+        {
+          "seed": 307037,
+          "outcome": "Out of moves",
+          "moves": 16,
+          "remaining": {
+            "sculpture": 12,
+            "launcher": 1,
+            "egg": 23,
+            "riverfish": 4
+          },
+          "actions": [
+            "s 2 8 2 9",
+            "s 0 8 1 8",
+            "t 1 8",
+            "s 1 6 2 6",
+            "t 2 5",
+            "t 0 7",
+            "s 2 7 3 7",
+            "t 3 4",
+            "s 2 5 2 6",
+            "s 2 5 2 6",
+            "s 2 3 2 4",
+            "s 1 6 1 7",
+            "t 2 8",
+            "s 0 9 0 10",
+            "t 1 9",
+            "s 3 8 4 8"
+          ]
+        },
+        {
+          "seed": 307109,
+          "outcome": "Out of moves",
+          "moves": 16,
+          "remaining": {
+            "sculpture": 13,
+            "launcher": 1,
+            "egg": 6,
+            "riverfish": 4
+          },
+          "actions": [
+            "s 1 9 2 9",
+            "s 1 9 2 9",
+            "t 2 6",
+            "t 2 8",
+            "s 6 7 6 8",
+            "t 6 6",
+            "t 2 8",
+            "s 5 7 6 7",
+            "t 5 4",
+            "s 5 6 6 6",
+            "s 0 8 1 8",
+            "s 2 6 3 6",
+            "t 2 5",
+            "s 1 5 2 5",
+            "t 1 6",
+            "t 2 3"
+          ]
+        },
+        {
+          "seed": 307173,
+          "outcome": "Out of moves",
+          "moves": 16,
+          "remaining": {
+            "sculpture": 12,
+            "launcher": 1,
+            "egg": 7,
+            "riverfish": 3
+          },
+          "actions": [
+            "s 2 8 2 9",
+            "t 1 9",
+            "s 1 9 2 9",
+            "s 2 6 3 6",
+            "s 1 6 2 6",
+            "t 2 6",
+            "t 1 5",
+            "t 1 4",
+            "s 3 7 4 7",
+            "s 4 7 5 7",
+            "t 3 7",
+            "s 2 6 3 6",
+            "t 5 5",
+            "t 4 8",
+            "s 1 8 2 8",
+            "t 1 7"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 308,
+      "definitionSha256": "7dafec9794306077952420f62fd5d86fd6b3fb63517185b597704d1f7b76c85a",
+      "attempts": [
+        {
+          "seed": 308037,
+          "outcome": "Out of moves",
+          "moves": 18,
+          "remaining": {
+            "pumpkin": 21,
+            "mummy": 4,
+            "millcart": 1,
+            "volt": 9
+          },
+          "actions": [
+            "s 3 6 3 7",
+            "s 6 8 7 8",
+            "s 6 6 7 6",
+            "s 4 6 4 7",
+            "s 3 7 3 8",
+            "s 3 6 3 7",
+            "s 3 6 3 7",
+            "t 1 7",
+            "t 3 6",
+            "t 1 7",
+            "s 3 4 3 5",
+            "t 3 5",
+            "t 4 7",
+            "s 4 5 4 6",
+            "t 0 8",
+            "s 2 5 2 6",
+            "s 5 8 6 8",
+            "s 5 5 5 6"
+          ]
+        },
+        {
+          "seed": 308109,
+          "outcome": "Out of moves",
+          "moves": 18,
+          "remaining": {
+            "pumpkin": 21,
+            "mummy": 13,
+            "millcart": 1,
+            "volt": 9
+          },
+          "actions": [
+            "s 3 6 3 7",
+            "s 6 8 6 9",
+            "t 6 6",
+            "s 5 9 6 9",
+            "s 5 10 6 10",
+            "t 6 9",
+            "s 5 8 5 9",
+            "t 5 8",
+            "s 2 6 2 7",
+            "s 3 7 3 8",
+            "t 3 6",
+            "t 4 7",
+            "t 2 9",
+            "s 3 8 3 9",
+            "t 2 6",
+            "s 2 6 3 6",
+            "t 2 4",
+            "s 2 4 3 4"
+          ]
+        },
+        {
+          "seed": 308173,
+          "outcome": "Out of moves",
+          "moves": 18,
+          "remaining": {
+            "pumpkin": 14,
+            "mummy": 9,
+            "millcart": 1,
+            "volt": 9
+          },
+          "actions": [
+            "s 3 6 3 7",
+            "s 6 8 7 8",
+            "s 6 6 7 6",
+            "s 6 9 6 10",
+            "s 7 6 7 7",
+            "s 6 5 6 6",
+            "s 5 6 6 6",
+            "t 4 8",
+            "s 3 7 4 7",
+            "s 5 8 6 8",
+            "s 5 6 5 7",
+            "t 3 5",
+            "t 5 6",
+            "s 4 5 4 6",
+            "s 4 4 5 4",
+            "t 5 3",
+            "t 5 3",
+            "s 3 6 4 6"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 309,
+      "definitionSha256": "e30ad7679cfa90ebac478ad6179036af284aa01f901893ae18fc246e65b141ca",
+      "attempts": [
+        {
+          "seed": 309037,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "crownlion": 33,
+            "pumpkin": 19
+          },
+          "actions": [
+            "s 4 2 5 2",
+            "t 4 0",
+            "s 3 2 4 2",
+            "s 3 2 3 3",
+            "s 5 0 5 1",
+            "s 5 3 5 4",
+            "s 4 3 5 3",
+            "s 3 3 4 3",
+            "t 4 1",
+            "t 4 2",
+            "s 3 5 3 6",
+            "s 5 4 5 5",
+            "s 3 5 4 5",
+            "t 2 7",
+            "s 4 7 5 7",
+            "s 2 5 3 5",
+            "s 3 6 4 6",
+            "s 2 6 3 6",
+            "s 2 5 3 5",
+            "s 5 3 5 4",
+            "s 5 6 5 7"
+          ]
+        },
+        {
+          "seed": 309109,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "crownlion": 25,
+            "pumpkin": 14
+          },
+          "actions": [
+            "s 4 2 5 2",
+            "t 4 0",
+            "s 4 3 5 3",
+            "s 3 3 3 4",
+            "t 4 0",
+            "s 4 4 5 4",
+            "s 4 3 5 3",
+            "s 5 4 5 5",
+            "s 5 5 6 5",
+            "s 5 4 5 5",
+            "s 4 4 4 5",
+            "s 4 6 4 7",
+            "s 2 6 2 7",
+            "t 2 5",
+            "s 5 7 6 7",
+            "s 2 4 2 5",
+            "s 5 6 6 6",
+            "t 4 5",
+            "t 2 7",
+            "s 2 5 2 6",
+            "t 6 4"
+          ]
+        },
+        {
+          "seed": 309173,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "crownlion": 25,
+            "pumpkin": 6
+          },
+          "actions": [
+            "s 4 2 5 2",
+            "t 4 0",
+            "s 4 4 5 4",
+            "t 3 0",
+            "s 5 5 5 6",
+            "t 5 5",
+            "s 4 5 4 6",
+            "s 4 5 4 6",
+            "s 4 4 4 5",
+            "s 4 0 4 1",
+            "s 4 5 4 6",
+            "s 5 5 6 5",
+            "s 4 5 5 5",
+            "s 4 0 4 1",
+            "s 5 4 5 5",
+            "s 2 5 3 5",
+            "s 3 2 4 2",
+            "t 4 1",
+            "s 6 6 7 6",
+            "t 2 4",
+            "s 7 5 7 6"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 310,
+      "definitionSha256": "d41fc9d7fddfffda6b22427b3b642eb57764990999064e7829e83a9a6c041602",
+      "attempts": [
+        {
+          "seed": 310037,
+          "outcome": "Out of moves",
+          "moves": 25,
+          "remaining": {
+            "spiketrap": 11
+          },
+          "actions": [
+            "s 4 8 4 9",
+            "s 4 8 4 9",
+            "t 3 8",
+            "t 3 6",
+            "s 3 4 3 5",
+            "t 3 3",
+            "t 3 8",
+            "t 4 5",
+            "s 3 5 3 6",
+            "s 1 8 2 8",
+            "s 1 7 1 8",
+            "t 3 5",
+            "s 4 6 4 7",
+            "s 3 5 3 6",
+            "t 5 4",
+            "s 5 2 6 2",
+            "s 6 9 6 10",
+            "t 7 8",
+            "t 5 0",
+            "s 5 2 5 3",
+            "s 4 6 4 7",
+            "t 4 3",
+            "t 0 10",
+            "s 2 5 2 6",
+            "s 4 9 5 9"
+          ]
+        },
+        {
+          "seed": 310109,
+          "outcome": "Out of moves",
+          "moves": 25,
+          "remaining": {
+            "crownlion": 9,
+            "diamondcase": 1,
+            "spiketrap": 31,
+            "floor": 1
+          },
+          "actions": [
+            "s 4 9 4 10",
+            "t 4 9",
+            "s 4 8 4 9",
+            "s 4 8 5 8",
+            "s 3 8 4 8",
+            "s 5 8 5 9",
+            "s 5 7 5 8",
+            "t 5 4",
+            "s 5 4 5 5",
+            "s 3 7 3 8",
+            "s 4 6 5 6",
+            "s 5 3 5 4",
+            "t 5 2",
+            "s 4 9 4 10",
+            "t 3 5",
+            "t 3 4",
+            "s 2 1 3 1",
+            "t 3 3",
+            "t 3 4",
+            "s 3 8 4 8",
+            "s 6 9 6 10",
+            "s 4 5 5 5",
+            "s 4 3 5 3",
+            "s 2 3 2 4",
+            "t 3 3"
+          ]
+        },
+        {
+          "seed": 310173,
+          "outcome": "Out of moves",
+          "moves": 25,
+          "remaining": {
+            "crownlion": 5,
+            "diamondcase": 2,
+            "spiketrap": 21,
+            "floor": 2
+          },
+          "actions": [
+            "s 4 8 4 9",
+            "t 3 8",
+            "s 3 9 4 9",
+            "t 3 6",
+            "t 4 7",
+            "s 3 8 4 8",
+            "s 3 7 4 7",
+            "s 2 7 3 7",
+            "t 5 6",
+            "s 2 8 3 8",
+            "s 3 7 3 8",
+            "t 3 7",
+            "s 1 7 1 8",
+            "s 3 7 4 7",
+            "s 5 4 5 5",
+            "t 1 7",
+            "s 6 9 6 10",
+            "t 6 10",
+            "t 0 9",
+            "s 5 2 5 3",
+            "s 5 5 5 6",
+            "s 4 6 4 7",
+            "s 2 6 3 6",
+            "s 6 7 6 8",
+            "s 1 8 1 9"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 311,
+      "definitionSha256": "1813442242a75d63502c61fe034c36a6f99b572e7ea9b0ee337dbcf8b9c05ee7",
+      "attempts": [
+        {
+          "seed": 311037,
+          "outcome": "Out of moves",
+          "moves": 23,
+          "remaining": {
+            "mummy": 14,
+            "frosttrellis": 6,
+            "floor": 78
+          },
+          "actions": [
+            "s 0 8 1 8",
+            "t 0 6",
+            "s 1 5 1 6",
+            "t 1 4",
+            "t 1 7",
+            "s 0 2 0 3",
+            "s 1 7 2 7",
+            "s 2 8 3 8",
+            "t 1 6",
+            "t 2 5",
+            "t 1 5",
+            "s 0 4 0 5",
+            "s 3 8 3 9",
+            "t 0 5",
+            "s 2 7 3 7",
+            "s 1 5 1 6",
+            "t 1 1",
+            "s 0 2 1 2",
+            "s 0 2 1 2",
+            "s 1 3 1 4",
+            "s 3 3 4 3",
+            "t 3 6",
+            "s 2 5 3 5"
+          ]
+        },
+        {
+          "seed": 311109,
+          "outcome": "Out of moves",
+          "moves": 23,
+          "remaining": {
+            "mummy": 22,
+            "frosttrellis": 6,
+            "syrupbottle": 2,
+            "floor": 82
+          },
+          "actions": [
+            "s 0 8 1 8",
+            "t 0 6",
+            "s 1 5 1 6",
+            "t 1 4",
+            "t 0 6",
+            "s 0 9 0 10",
+            "t 0 8",
+            "s 1 7 2 7",
+            "t 2 6",
+            "s 1 3 1 4",
+            "s 1 4 2 4",
+            "t 0 7",
+            "s 1 4 2 4",
+            "t 2 4",
+            "s 2 2 2 3",
+            "t 3 2",
+            "s 2 3 3 3",
+            "t 1 2",
+            "s 2 2 2 3",
+            "s 2 1 3 1",
+            "t 4 7",
+            "s 1 3 2 3",
+            "t 2 3"
+          ]
+        },
+        {
+          "seed": 311173,
+          "outcome": "Out of moves",
+          "moves": 23,
+          "remaining": {
+            "mummy": 35,
+            "frosttrellis": 9,
+            "syrupbottle": 2,
+            "floor": 82
+          },
+          "actions": [
+            "s 0 8 1 8",
+            "t 0 6",
+            "s 1 5 1 6",
+            "t 0 8",
+            "t 1 4",
+            "s 1 5 1 6",
+            "s 2 7 2 8",
+            "s 0 6 1 6",
+            "s 1 7 1 8",
+            "s 2 9 2 10",
+            "s 2 7 2 8",
+            "t 2 8",
+            "s 2 7 2 8",
+            "s 2 9 2 10",
+            "t 2 8",
+            "t 0 10",
+            "s 0 8 1 8",
+            "s 1 7 1 8",
+            "s 3 9 3 10",
+            "t 3 10",
+            "s 2 6 2 7",
+            "s 2 9 3 9",
+            "s 2 7 2 8"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 312,
+      "definitionSha256": "81d670503922ef0fab0e9708a7ba09b78ebce6112a5e411d571a8345da17b6f7",
+      "attempts": [
+        {
+          "seed": 312037,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "bloom": 1,
+            "crownlion": 3,
+            "volt": 29
+          },
+          "actions": [
+            "s 7 7 8 7",
+            "s 6 6 7 6",
+            "s 6 2 6 3",
+            "s 7 7 7 8",
+            "s 6 6 6 7",
+            "s 7 8 7 9",
+            "s 6 6 6 7",
+            "t 6 6",
+            "t 5 7",
+            "s 7 1 8 1",
+            "s 2 6 3 6",
+            "s 4 7 5 7",
+            "t 7 0",
+            "s 7 3 7 4",
+            "s 7 3 8 3",
+            "s 4 6 5 6",
+            "t 4 5",
+            "s 1 6 2 6",
+            "t 2 4",
+            "t 0 7",
+            "s 7 4 7 5"
+          ]
+        },
+        {
+          "seed": 312109,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "volt": 9
+          },
+          "actions": [
+            "s 7 7 8 7",
+            "s 6 6 7 6",
+            "s 6 2 6 3",
+            "s 6 2 6 3",
+            "s 8 0 8 1",
+            "t 5 6",
+            "s 6 2 6 3",
+            "s 5 2 5 3",
+            "s 5 5 5 6",
+            "s 2 3 3 3",
+            "t 2 2",
+            "s 2 3 3 3",
+            "t 3 2",
+            "s 8 5 8 6",
+            "s 1 2 2 2",
+            "s 5 6 5 7",
+            "s 2 4 2 5",
+            "t 2 3",
+            "t 6 5",
+            "s 2 6 2 7",
+            "t 3 8"
+          ]
+        },
+        {
+          "seed": 312173,
+          "outcome": "Won",
+          "moves": 20,
+          "remaining": {},
+          "actions": [
+            "s 7 7 8 7",
+            "s 6 6 7 6",
+            "s 6 2 6 3",
+            "s 6 2 6 3",
+            "s 6 6 7 6",
+            "s 6 1 6 2",
+            "s 6 0 6 1",
+            "s 6 3 7 3",
+            "s 6 1 6 2",
+            "s 5 7 5 8",
+            "s 4 6 4 7",
+            "s 4 3 5 3",
+            "t 2 3",
+            "t 6 4",
+            "s 2 4 3 4",
+            "s 6 2 6 3",
+            "s 4 4 5 4",
+            "t 6 0",
+            "s 1 3 1 4",
+            "s 5 3 6 3"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 313,
+      "definitionSha256": "074d0b36cf91388bc543bfadc4a4e78c05d0b95cca07763e5cefcfd2b013a460",
+      "attempts": [
+        {
+          "seed": 313037,
+          "outcome": "Out of moves",
+          "moves": 17,
+          "remaining": {
+            "sculpture": 12,
+            "ironseal": 1,
+            "millcart": 2
+          },
+          "actions": [
+            "s 6 7 7 7",
+            "t 7 6",
+            "s 5 8 5 9",
+            "t 2 6",
+            "t 4 6",
+            "s 1 9 2 9",
+            "t 6 7",
+            "s 4 7 4 8",
+            "t 6 5",
+            "s 8 4 8 5",
+            "t 8 2",
+            "t 5 6",
+            "s 3 7 3 8",
+            "s 2 3 3 3",
+            "s 7 3 8 3",
+            "t 3 5",
+            "s 2 3 2 4"
+          ]
+        },
+        {
+          "seed": 313109,
+          "outcome": "Out of moves",
+          "moves": 17,
+          "remaining": {
+            "sculpture": 15,
+            "ironseal": 7,
+            "millcart": 4
+          },
+          "actions": [
+            "s 6 7 7 7",
+            "s 7 6 7 7",
+            "t 1 9",
+            "t 5 8",
+            "t 6 7",
+            "s 5 8 6 8",
+            "s 5 5 5 6",
+            "t 5 5",
+            "t 2 4",
+            "s 2 4 3 4",
+            "s 7 7 8 7",
+            "t 8 5",
+            "s 3 4 4 4",
+            "t 4 3",
+            "s 2 2 2 3",
+            "t 0 3",
+            "s 5 6 6 6"
+          ]
+        },
+        {
+          "seed": 313173,
+          "outcome": "Out of moves",
+          "moves": 17,
+          "remaining": {
+            "sculpture": 22,
+            "ironseal": 13,
+            "crate": 3,
+            "millcart": 4
+          },
+          "actions": [
+            "s 6 7 7 7",
+            "s 7 6 7 7",
+            "s 6 7 7 7",
+            "t 6 5",
+            "s 5 5 5 6",
+            "t 3 6",
+            "s 2 7 3 7",
+            "t 2 6",
+            "s 3 8 4 8",
+            "s 4 8 5 8",
+            "t 6 5",
+            "s 2 7 2 8",
+            "s 4 5 5 5",
+            "t 5 5",
+            "s 2 7 3 7",
+            "t 1 8",
+            "s 4 6 5 6"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 314,
+      "definitionSha256": "ed51f4a1f9ca01a0b924ac7dcdf5ebdfd3b8fee6a78ceb0bb0ba374afccc1995",
+      "attempts": [
+        {
+          "seed": 314037,
+          "outcome": "Out of moves",
+          "moves": 25,
+          "remaining": {
+            "petal": 3,
+            "volt": 5
+          },
+          "actions": [
+            "s 7 4 8 4",
+            "s 4 8 4 9",
+            "t 7 4",
+            "s 5 6 5 7",
+            "t 5 3",
+            "s 4 8 5 8",
+            "t 5 6",
+            "t 5 4",
+            "s 5 6 6 6",
+            "s 4 7 4 8",
+            "s 4 5 5 5",
+            "t 7 8",
+            "s 7 8 7 9",
+            "s 7 7 7 8",
+            "s 6 7 7 7",
+            "s 6 3 6 4",
+            "s 6 3 6 4",
+            "s 8 6 8 7",
+            "s 8 5 8 6",
+            "s 6 5 7 5",
+            "s 7 6 8 6",
+            "s 7 6 8 6",
+            "s 5 10 6 10",
+            "s 5 6 6 6",
+            "s 6 10 7 10"
+          ]
+        },
+        {
+          "seed": 314109,
+          "outcome": "Out of moves",
+          "moves": 25,
+          "remaining": {
+            "petal": 6
+          },
+          "actions": [
+            "s 7 4 8 4",
+            "s 7 4 7 5",
+            "s 4 7 4 8",
+            "t 4 8",
+            "s 5 8 6 8",
+            "s 5 8 6 8",
+            "t 5 6",
+            "s 4 4 5 4",
+            "s 3 6 4 6",
+            "t 3 9",
+            "s 6 5 6 6",
+            "s 5 3 6 3",
+            "s 4 0 4 1",
+            "s 4 6 5 6",
+            "s 4 4 4 5",
+            "s 5 7 5 8",
+            "t 3 5",
+            "s 6 4 6 5",
+            "t 4 9",
+            "s 7 4 8 4",
+            "s 3 4 4 4",
+            "s 8 6 8 7",
+            "s 7 6 8 6",
+            "s 1 5 1 6",
+            "s 5 7 5 8"
+          ]
+        },
+        {
+          "seed": 314173,
+          "outcome": "Out of moves",
+          "moves": 25,
+          "remaining": {
+            "petal": 9,
+            "volt": 8
+          },
+          "actions": [
+            "s 7 4 8 4",
+            "s 7 5 8 5",
+            "s 6 4 7 4",
+            "t 6 3",
+            "t 7 4",
+            "s 4 8 4 9",
+            "s 3 6 4 6",
+            "s 4 6 5 6",
+            "t 3 7",
+            "s 5 5 6 5",
+            "s 5 7 5 8",
+            "t 3 6",
+            "s 4 9 5 9",
+            "s 6 8 6 9",
+            "t 6 5",
+            "s 3 5 3 6",
+            "s 3 0 3 1",
+            "s 5 8 6 8",
+            "t 7 5",
+            "s 6 6 7 6",
+            "t 3 6",
+            "s 6 7 6 8",
+            "s 3 4 4 4",
+            "t 5 6",
+            "s 8 5 8 6"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 315,
+      "definitionSha256": "52b6fa7bf22dcb8fba0ac4f97ced1b1373970d5e30c88f25267fdc2379b77599",
+      "attempts": [
+        {
+          "seed": 315037,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "crownlion": 6,
+            "laser": 1,
+            "floor": 2,
+            "spiketrap": 9
+          },
+          "actions": [
+            "s 2 5 2 6",
+            "s 1 4 1 5",
+            "s 1 4 2 4",
+            "s 3 7 3 8",
+            "s 1 2 1 3",
+            "t 1 3",
+            "t 3 1",
+            "s 1 6 2 6",
+            "s 6 2 6 3",
+            "s 5 3 6 3",
+            "s 5 4 6 4",
+            "s 5 6 5 7",
+            "t 5 6",
+            "s 6 4 6 5",
+            "s 7 7 7 8",
+            "s 3 3 4 3",
+            "s 7 7 7 8",
+            "t 7 7",
+            "s 6 7 7 7",
+            "s 5 6 6 6",
+            "t 7 6",
+            "s 5 5 6 5",
+            "s 5 6 6 6",
+            "s 5 4 5 5"
+          ]
+        },
+        {
+          "seed": 315109,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "crownlion": 15,
+            "laser": 2,
+            "floor": 1,
+            "spiketrap": 27
+          },
+          "actions": [
+            "s 2 5 2 6",
+            "s 3 5 3 6",
+            "t 0 4",
+            "t 2 3",
+            "s 1 9 2 9",
+            "s 3 1 3 2",
+            "s 1 8 2 8",
+            "s 1 10 2 10",
+            "s 2 9 3 9",
+            "s 2 1 3 1",
+            "s 3 2 3 3",
+            "t 3 3",
+            "s 3 3 3 4",
+            "s 3 3 3 4",
+            "s 5 8 6 8",
+            "s 1 8 2 8",
+            "s 2 8 2 9",
+            "t 3 1",
+            "s 6 8 7 8",
+            "s 2 9 3 9",
+            "s 2 7 3 7",
+            "t 2 6",
+            "s 7 7 7 8",
+            "t 7 8"
+          ]
+        },
+        {
+          "seed": 315173,
+          "outcome": "Won",
+          "moves": 22,
+          "remaining": {},
+          "actions": [
+            "s 2 5 2 6",
+            "s 3 7 3 8",
+            "s 1 4 1 5",
+            "s 1 4 2 4",
+            "s 0 6 1 6",
+            "s 3 5 3 6",
+            "s 6 1 6 2",
+            "s 6 7 6 8",
+            "s 5 5 6 5",
+            "t 5 5",
+            "s 4 3 4 4",
+            "s 5 3 5 4",
+            "s 4 4 4 5",
+            "s 4 5 4 6",
+            "s 4 3 4 4",
+            "s 3 3 4 3",
+            "s 6 3 7 3",
+            "t 7 3",
+            "t 5 3",
+            "s 1 5 1 6",
+            "s 4 6 5 6",
+            "s 5 5 5 6"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 316,
+      "definitionSha256": "c16410b10624e4567cb2c650f444e3830eda976cd2e52546929c2ac75b96ac2a",
+      "attempts": [
+        {
+          "seed": 316037,
+          "outcome": "Out of moves",
+          "moves": 16,
+          "remaining": {
+            "crownlion": 18,
+            "riverfish": 4
+          },
+          "actions": [
+            "s 5 7 6 7",
+            "s 1 7 2 7",
+            "s 0 8 1 8",
+            "t 1 6",
+            "s 2 6 3 6",
+            "t 3 8",
+            "s 3 6 4 6",
+            "s 5 6 5 7",
+            "s 5 6 5 7",
+            "s 2 7 3 7",
+            "t 3 4",
+            "t 3 5",
+            "t 1 5",
+            "s 5 5 5 6",
+            "s 4 6 5 6",
+            "s 4 4 5 4"
+          ]
+        },
+        {
+          "seed": 316109,
+          "outcome": "Out of moves",
+          "moves": 16,
+          "remaining": {
+            "crownlion": 21,
+            "riverfish": 4
+          },
+          "actions": [
+            "s 1 7 2 7",
+            "s 5 7 6 7",
+            "t 3 9",
+            "t 3 7",
+            "s 5 6 6 6",
+            "t 5 5",
+            "s 3 5 4 5",
+            "s 3 5 3 6",
+            "s 3 8 3 9",
+            "s 5 6 5 7",
+            "s 6 7 7 7",
+            "t 6 4",
+            "t 5 5",
+            "s 2 6 3 6",
+            "s 3 6 4 6",
+            "s 4 4 4 5"
+          ]
+        },
+        {
+          "seed": 316173,
+          "outcome": "Out of moves",
+          "moves": 16,
+          "remaining": {
+            "crownlion": 24,
+            "riverfish": 4
+          },
+          "actions": [
+            "s 5 7 6 7",
+            "s 1 7 2 7",
+            "s 5 9 6 9",
+            "s 0 8 0 9",
+            "t 5 6",
+            "s 1 7 1 8",
+            "t 1 6",
+            "s 3 6 3 7",
+            "t 6 7",
+            "t 3 6",
+            "s 3 9 4 9",
+            "t 4 8",
+            "s 6 6 6 7",
+            "s 6 5 6 6",
+            "s 3 5 3 6",
+            "t 4 5"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 317,
+      "definitionSha256": "2a57bcf3d6c8a11ed96732e389d2dd7cafa9ef6baa35dbcb30775c51c13088b0",
+      "attempts": [
+        {
+          "seed": 317037,
+          "outcome": "Won",
+          "moves": 25,
+          "remaining": {},
+          "actions": [
+            "s 2 6 2 7",
+            "s 0 5 1 5",
+            "s 1 5 2 5",
+            "t 0 5",
+            "s 1 2 1 3",
+            "t 1 3",
+            "s 1 2 1 3",
+            "t 0 7",
+            "t 2 4",
+            "t 1 3",
+            "s 2 3 2 4",
+            "t 0 9",
+            "t 0 4",
+            "s 2 4 3 4",
+            "t 2 8",
+            "t 3 2",
+            "t 2 5",
+            "s 1 2 2 2",
+            "s 3 8 4 8",
+            "s 2 2 2 3",
+            "t 1 0",
+            "s 0 3 1 3",
+            "s 1 3 2 3",
+            "s 2 3 2 4",
+            "s 5 4 6 4"
+          ]
+        },
+        {
+          "seed": 317109,
+          "outcome": "Out of moves",
+          "moves": 25,
+          "remaining": {
+            "floor": 1
+          },
+          "actions": [
+            "s 1 6 2 6",
+            "s 1 2 2 2",
+            "t 0 5",
+            "s 2 5 2 6",
+            "s 2 5 3 5",
+            "s 0 8 1 8",
+            "s 1 5 1 6",
+            "s 1 5 1 6",
+            "t 1 5",
+            "t 1 4",
+            "s 2 2 3 2",
+            "s 1 1 1 2",
+            "s 3 2 4 2",
+            "s 1 2 2 2",
+            "s 3 2 3 3",
+            "s 3 7 4 7",
+            "s 4 5 4 6",
+            "s 1 6 2 6",
+            "s 0 4 1 4",
+            "s 0 8 1 8",
+            "s 1 2 2 2",
+            "t 2 0",
+            "s 7 5 8 5",
+            "t 1 1",
+            "s 1 2 2 2"
+          ]
+        },
+        {
+          "seed": 317173,
+          "outcome": "Out of moves",
+          "moves": 25,
+          "remaining": {
+            "mummy": 11,
+            "floor": 16
+          },
+          "actions": [
+            "s 1 2 2 2",
+            "s 0 4 0 5",
+            "s 0 1 0 2",
+            "s 0 5 1 5",
+            "s 1 5 2 5",
+            "t 0 6",
+            "s 0 7 0 8",
+            "s 1 7 1 8",
+            "s 2 4 3 4",
+            "s 2 2 2 3",
+            "s 2 3 3 3",
+            "s 2 6 3 6",
+            "t 3 4",
+            "s 2 4 2 5",
+            "t 0 0",
+            "s 3 6 3 7",
+            "s 1 8 2 8",
+            "s 3 5 3 6",
+            "s 0 5 0 6",
+            "t 1 4",
+            "s 2 6 3 6",
+            "s 2 6 3 6",
+            "s 8 4 8 5",
+            "s 1 6 1 7",
+            "s 7 6 7 7"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 318,
+      "definitionSha256": "ec2d5b463d0f2472f802a9557816469e85d75d661518a603093d5bee9295581c",
+      "attempts": [
+        {
+          "seed": 318037,
+          "outcome": "Out of moves",
+          "moves": 18,
+          "remaining": {
+            "ghost": 29,
+            "frosttrellis": 8,
+            "bloom": 3
+          },
+          "actions": [
+            "s 4 7 4 8",
+            "s 5 8 5 9",
+            "s 5 6 6 6",
+            "s 4 7 4 8",
+            "s 2 10 3 10",
+            "s 5 6 6 6",
+            "s 3 4 4 4",
+            "t 5 4",
+            "t 3 7",
+            "s 0 3 1 3",
+            "t 1 0",
+            "s 2 8 3 8",
+            "s 2 7 3 7",
+            "s 7 10 8 10",
+            "t 7 8",
+            "s 6 6 6 7",
+            "s 3 6 4 6",
+            "t 5 4"
+          ]
+        },
+        {
+          "seed": 318109,
+          "outcome": "Out of moves",
+          "moves": 18,
+          "remaining": {
+            "ghost": 37,
+            "frosttrellis": 24,
+            "bloom": 8
+          },
+          "actions": [
+            "s 4 7 4 8",
+            "s 4 8 5 8",
+            "t 3 8",
+            "s 5 8 5 9",
+            "s 5 6 6 6",
+            "s 2 7 2 8",
+            "s 3 8 4 8",
+            "s 5 8 6 8",
+            "s 2 8 3 8",
+            "s 4 10 5 10",
+            "t 2 8",
+            "s 5 9 6 9",
+            "s 6 8 6 9",
+            "t 6 6",
+            "t 6 7",
+            "s 4 5 4 6",
+            "t 6 4",
+            "t 2 6"
+          ]
+        },
+        {
+          "seed": 318173,
+          "outcome": "Out of moves",
+          "moves": 18,
+          "remaining": {
+            "ghost": 39,
+            "frosttrellis": 32,
+            "bloom": 10,
+            "crate": 1
+          },
+          "actions": [
+            "s 4 7 4 8",
+            "s 4 8 5 8",
+            "s 2 7 3 7",
+            "s 2 7 3 7",
+            "s 2 9 3 9",
+            "t 2 7",
+            "t 3 6",
+            "s 2 6 3 6",
+            "s 2 7 3 7",
+            "t 2 6",
+            "t 2 8",
+            "s 2 6 3 6",
+            "s 2 6 2 7",
+            "s 4 6 4 7",
+            "s 5 6 6 6",
+            "s 3 7 3 8",
+            "t 3 8",
+            "s 6 6 6 7"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 319,
+      "definitionSha256": "46e44cb691b95b18c51fe7cd18eedfe7404238f37d638211520c6153b40c10c4",
+      "attempts": [
+        {
+          "seed": 319037,
+          "outcome": "Out of moves",
+          "moves": 25,
+          "remaining": {
+            "mummy": 5,
+            "millcart": 3,
+            "floor": 3
+          },
+          "actions": [
+            "s 5 7 5 8",
+            "t 5 4",
+            "t 7 4",
+            "s 5 5 5 6",
+            "s 7 2 7 3",
+            "t 6 1",
+            "s 5 7 6 7",
+            "s 5 6 5 7",
+            "t 4 7",
+            "s 5 6 6 6",
+            "t 5 5",
+            "s 2 6 3 6",
+            "s 4 6 4 7",
+            "s 4 9 4 10",
+            "t 0 3",
+            "s 5 7 5 8",
+            "s 3 9 3 10",
+            "t 3 9",
+            "s 4 3 5 3",
+            "s 1 6 1 7",
+            "s 6 2 6 3",
+            "t 0 6",
+            "t 3 2",
+            "s 4 8 4 9",
+            "s 4 9 4 10"
+          ]
+        },
+        {
+          "seed": 319109,
+          "outcome": "Out of moves",
+          "moves": 25,
+          "remaining": {
+            "millcart": 1,
+            "floor": 5
+          },
+          "actions": [
+            "s 5 7 5 8",
+            "s 5 4 5 5",
+            "s 5 3 6 3",
+            "s 5 1 5 2",
+            "s 5 5 5 6",
+            "s 4 2 4 3",
+            "t 1 7",
+            "t 5 0",
+            "s 4 5 4 6",
+            "s 1 8 1 9",
+            "s 5 5 5 6",
+            "s 3 6 4 6",
+            "t 3 5",
+            "s 4 1 4 2",
+            "s 5 3 5 4",
+            "t 0 5",
+            "s 6 1 6 2",
+            "s 3 2 3 3",
+            "s 5 1 6 1",
+            "s 5 2 6 2",
+            "s 2 5 2 6",
+            "s 5 4 5 5",
+            "s 5 3 6 3",
+            "s 5 1 5 2",
+            "s 6 8 7 8"
+          ]
+        },
+        {
+          "seed": 319173,
+          "outcome": "Out of moves",
+          "moves": 25,
+          "remaining": {
+            "floor": 33
+          },
+          "actions": [
+            "s 5 7 5 8",
+            "s 5 9 5 10",
+            "s 5 6 5 7",
+            "s 4 9 5 9",
+            "t 4 6",
+            "t 5 4",
+            "t 4 7",
+            "t 1 10",
+            "t 6 3",
+            "s 2 9 3 9",
+            "s 5 7 6 7",
+            "s 5 6 5 7",
+            "s 5 6 5 7",
+            "s 4 8 5 8",
+            "s 2 5 2 6",
+            "t 3 7",
+            "s 1 6 2 6",
+            "t 0 7",
+            "s 6 8 6 9",
+            "s 4 8 5 8",
+            "s 3 7 4 7",
+            "s 1 6 1 7",
+            "s 7 9 7 10",
+            "s 3 2 4 2",
+            "s 5 4 6 4"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 320,
+      "definitionSha256": "8541062c4893331c4c132a5bb5db02cad623e76266885814ef95daf6379fb925",
+      "attempts": [
+        {
+          "seed": 320037,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "camera": 2,
+            "lockergem": 27,
+            "diamondcase": 1,
+            "crate": 3,
+            "crownlion": 19
+          },
+          "actions": [
+            "s 1 8 2 8",
+            "t 1 6",
+            "s 2 8 3 8",
+            "t 2 6",
+            "s 3 8 4 8",
+            "s 3 9 4 9",
+            "s 1 6 1 7",
+            "s 0 6 0 7",
+            "s 3 8 3 9",
+            "s 2 7 2 8",
+            "s 4 8 4 9",
+            "s 5 8 5 9",
+            "s 3 7 3 8",
+            "s 3 9 3 10",
+            "t 3 8",
+            "t 2 7",
+            "t 0 5",
+            "s 2 6 2 7",
+            "t 2 4",
+            "s 4 7 4 8",
+            "t 4 7"
+          ]
+        },
+        {
+          "seed": 320109,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "camera": 1,
+            "lockergem": 24,
+            "diamondcase": 1,
+            "crownlion": 13
+          },
+          "actions": [
+            "s 1 8 2 8",
+            "t 1 6",
+            "s 0 8 1 8",
+            "s 0 8 1 8",
+            "t 1 5",
+            "s 3 9 4 9",
+            "s 1 7 1 8",
+            "t 1 8",
+            "s 2 8 3 8",
+            "t 3 5",
+            "s 1 6 2 6",
+            "t 2 4",
+            "s 1 4 1 5",
+            "s 3 2 3 3",
+            "s 2 9 3 9",
+            "s 3 8 3 9",
+            "s 4 8 4 9",
+            "t 3 7",
+            "s 0 6 0 7",
+            "s 4 7 4 8",
+            "t 4 5"
+          ]
+        },
+        {
+          "seed": 320173,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "camera": 2,
+            "lockergem": 20,
+            "diamondcase": 1,
+            "crate": 1,
+            "crownlion": 11
+          },
+          "actions": [
+            "s 1 8 2 8",
+            "t 1 6",
+            "s 2 8 3 8",
+            "t 1 9",
+            "s 1 6 1 7",
+            "s 0 6 1 6",
+            "s 0 5 1 5",
+            "t 1 6",
+            "s 2 2 3 2",
+            "t 3 6",
+            "s 3 2 3 3",
+            "s 3 6 3 7",
+            "s 0 6 1 6",
+            "s 1 5 2 5",
+            "t 3 5",
+            "t 0 7",
+            "s 4 8 5 8",
+            "s 5 8 5 9",
+            "s 1 4 1 5",
+            "s 3 7 4 7",
+            "s 6 7 7 7"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 321,
+      "definitionSha256": "58068b5f67dff64878b246c4319dba6e09aeeeb4b67b385da33e66f30b7c91ab",
+      "attempts": [
+        {
+          "seed": 321037,
+          "outcome": "Out of moves",
+          "moves": 35,
+          "remaining": {
+            "volt": 23
+          },
+          "actions": [
+            "s 1 6 2 6",
+            "s 0 6 0 7",
+            "s 0 8 0 9",
+            "t 0 7",
+            "s 0 6 0 7",
+            "s 1 8 1 9",
+            "s 0 4 0 5",
+            "t 1 8",
+            "s 3 7 3 8",
+            "t 3 8",
+            "s 3 5 3 6",
+            "s 3 4 3 5",
+            "s 1 4 1 5",
+            "t 1 3",
+            "s 4 5 4 6",
+            "s 5 8 6 8",
+            "s 3 6 3 7",
+            "s 0 3 1 3",
+            "s 0 5 1 5",
+            "s 6 3 7 3",
+            "s 2 3 2 4",
+            "t 7 1",
+            "s 1 7 2 7",
+            "s 1 5 2 5",
+            "s 1 3 2 3",
+            "s 3 5 3 6",
+            "s 5 5 5 6",
+            "s 2 7 2 8",
+            "s 2 3 2 4",
+            "s 2 4 3 4",
+            "s 2 2 2 3",
+            "s 3 6 4 6",
+            "t 7 4",
+            "s 6 2 7 2",
+            "s 6 1 7 1"
+          ]
+        },
+        {
+          "seed": 321109,
+          "outcome": "Out of moves",
+          "moves": 35,
+          "remaining": {
+            "petal": 1,
+            "volt": 27
+          },
+          "actions": [
+            "s 1 6 2 6",
+            "t 0 4",
+            "t 1 4",
+            "s 2 6 3 6",
+            "s 2 7 3 7",
+            "s 2 5 3 5",
+            "s 2 7 3 7",
+            "t 2 5",
+            "s 2 5 3 5",
+            "t 3 3",
+            "s 2 4 3 4",
+            "t 3 2",
+            "s 2 3 2 4",
+            "s 4 7 4 8",
+            "t 2 2",
+            "s 5 2 5 3",
+            "s 2 1 3 1",
+            "s 4 3 5 3",
+            "s 5 1 5 2",
+            "s 3 7 4 7",
+            "t 3 3",
+            "s 6 6 6 7",
+            "t 4 2",
+            "s 1 2 2 2",
+            "s 1 5 2 5",
+            "s 1 5 1 6",
+            "s 6 3 7 3",
+            "s 7 1 7 2",
+            "s 4 3 5 3",
+            "s 4 2 5 2",
+            "s 2 3 3 3",
+            "s 5 2 6 2",
+            "t 6 2",
+            "s 0 5 1 5",
+            "s 6 4 6 5"
+          ]
+        },
+        {
+          "seed": 321173,
+          "outcome": "Out of moves",
+          "moves": 35,
+          "remaining": {
+            "volt": 24
+          },
+          "actions": [
+            "s 1 6 2 6",
+            "t 0 6",
+            "s 3 7 3 8",
+            "s 5 6 5 7",
+            "s 1 6 1 7",
+            "t 1 4",
+            "s 2 4 2 5",
+            "t 2 3",
+            "s 4 3 5 3",
+            "s 4 7 5 7",
+            "t 1 3",
+            "s 5 5 6 5",
+            "t 5 2",
+            "s 0 3 1 3",
+            "t 8 5",
+            "s 6 4 7 4",
+            "t 5 3",
+            "s 7 5 8 5",
+            "s 0 8 1 8",
+            "s 5 3 5 4",
+            "s 3 3 4 3",
+            "s 5 3 6 3",
+            "s 4 3 5 3",
+            "s 5 2 5 3",
+            "s 5 3 5 4",
+            "s 2 3 2 4",
+            "s 2 3 2 4",
+            "s 2 2 2 3",
+            "t 0 6",
+            "s 3 7 3 8",
+            "s 2 6 3 6",
+            "s 1 5 2 5",
+            "s 4 5 4 6",
+            "s 3 3 4 3",
+            "s 1 3 2 3"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 322,
+      "definitionSha256": "f4db5e4e2ad50b5d1174372b3cde249a1c80c09a1975ad95f130cbc702908f66",
+      "attempts": [
+        {
+          "seed": 322037,
+          "outcome": "Out of moves",
+          "moves": 20,
+          "remaining": {
+            "crownlion": 21,
+            "ironseal": 4,
+            "floor": 25
+          },
+          "actions": [
+            "s 6 6 7 6",
+            "t 6 6",
+            "s 4 8 5 8",
+            "t 5 6",
+            "t 4 10",
+            "t 5 8",
+            "s 5 6 5 7",
+            "t 5 6",
+            "t 3 6",
+            "s 1 5 1 6",
+            "t 1 4",
+            "s 2 3 2 4",
+            "s 0 2 1 2",
+            "s 2 2 2 3",
+            "s 0 2 0 3",
+            "s 3 6 4 6",
+            "t 4 6",
+            "s 0 1 0 2",
+            "t 0 2",
+            "s 7 7 8 7"
+          ]
+        },
+        {
+          "seed": 322109,
+          "outcome": "Won",
+          "moves": 20,
+          "remaining": {},
+          "actions": [
+            "s 6 6 7 6",
+            "t 6 6",
+            "s 5 9 5 10",
+            "t 5 10",
+            "t 4 7",
+            "s 5 8 6 8",
+            "t 5 1",
+            "t 6 1",
+            "t 1 5",
+            "s 6 0 6 1",
+            "s 4 8 4 9",
+            "s 6 5 6 6",
+            "t 6 6",
+            "s 1 4 2 4",
+            "s 3 6 4 6",
+            "s 2 1 2 2",
+            "s 3 1 3 2",
+            "s 1 6 1 7",
+            "s 6 6 7 6",
+            "s 6 3 6 4"
+          ]
+        },
+        {
+          "seed": 322173,
+          "outcome": "Won",
+          "moves": 18,
+          "remaining": {},
+          "actions": [
+            "s 6 6 7 6",
+            "t 6 6",
+            "t 3 8",
+            "s 1 6 2 6",
+            "t 3 6",
+            "t 5 2",
+            "s 0 6 1 6",
+            "s 0 3 1 3",
+            "s 1 5 2 5",
+            "t 5 0",
+            "s 2 3 3 3",
+            "s 0 1 1 1",
+            "s 1 2 1 3",
+            "s 4 8 5 8",
+            "s 2 8 3 8",
+            "s 3 7 4 7",
+            "s 3 6 4 6",
+            "t 1 9"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 323,
+      "definitionSha256": "639d5679932f4657ffff5dc808382245b3d75b7d73a02317d64bf198086c3f00",
+      "attempts": [
+        {
+          "seed": 323037,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "crownlion": 15,
+            "rainlight": 8,
+            "bloom": 17,
+            "floor": 80
+          },
+          "actions": [
+            "s 2 7 2 8",
+            "s 3 7 4 7",
+            "t 2 7",
+            "s 2 7 3 7",
+            "t 3 8",
+            "s 6 8 7 8",
+            "t 7 8",
+            "t 1 9",
+            "s 0 10 1 10",
+            "s 5 8 6 8",
+            "t 6 8",
+            "s 7 9 7 10",
+            "t 6 8",
+            "t 5 8",
+            "t 0 10",
+            "s 4 6 4 7",
+            "s 4 6 5 6",
+            "s 5 6 5 7",
+            "s 4 5 4 6",
+            "s 4 5 4 6",
+            "t 4 5"
+          ]
+        },
+        {
+          "seed": 323109,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "crownlion": 8,
+            "rainlight": 8,
+            "bloom": 8,
+            "floor": 84
+          },
+          "actions": [
+            "s 2 7 2 8",
+            "s 3 7 4 7",
+            "s 1 10 2 10",
+            "t 1 9",
+            "s 2 6 2 7",
+            "t 2 7",
+            "t 0 10",
+            "s 1 7 1 8",
+            "t 2 6",
+            "s 3 6 4 6",
+            "s 0 7 0 8",
+            "s 3 5 3 6",
+            "s 4 8 4 9",
+            "t 0 5",
+            "t 4 5",
+            "s 5 6 5 7",
+            "s 5 6 5 7",
+            "s 5 6 5 7",
+            "s 5 5 5 6",
+            "s 4 3 4 4",
+            "t 4 4"
+          ]
+        },
+        {
+          "seed": 323173,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "crownlion": 10,
+            "rainlight": 1,
+            "bloom": 9,
+            "floor": 38
+          },
+          "actions": [
+            "s 2 7 2 8",
+            "s 3 7 4 7",
+            "s 2 7 2 8",
+            "t 2 7",
+            "t 0 10",
+            "t 5 9",
+            "t 3 10",
+            "s 6 9 6 10",
+            "s 1 7 2 7",
+            "s 5 8 5 9",
+            "t 6 9",
+            "t 5 7",
+            "s 2 8 3 8",
+            "s 4 6 4 7",
+            "s 2 5 3 5",
+            "t 3 6",
+            "t 3 3",
+            "s 1 4 2 4",
+            "s 0 5 1 5",
+            "s 2 7 3 7",
+            "s 4 7 5 7"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 324,
+      "definitionSha256": "9098dfa3a28ec5cc3fe361a5734a38950950d96d1326d542f476c26a515b97fd",
+      "attempts": [
+        {
+          "seed": 324037,
+          "outcome": "Out of moves",
+          "moves": 20,
+          "remaining": {
+            "sword": 2,
+            "mummy": 1,
+            "millcart": 2
+          },
+          "actions": [
+            "s 6 7 7 7",
+            "s 2 8 3 8",
+            "s 1 7 2 7",
+            "s 3 8 3 9",
+            "s 5 6 6 6",
+            "t 2 7",
+            "t 6 5",
+            "t 2 6",
+            "s 2 7 3 7",
+            "t 4 5",
+            "s 5 5 5 6",
+            "s 6 8 7 8",
+            "s 4 6 5 6",
+            "t 5 3",
+            "t 3 3",
+            "s 6 7 6 8",
+            "t 6 7",
+            "t 4 2",
+            "s 6 7 6 8",
+            "s 5 2 5 3"
+          ]
+        },
+        {
+          "seed": 324109,
+          "outcome": "Out of moves",
+          "moves": 20,
+          "remaining": {
+            "sword": 17,
+            "frosttrellis": 25,
+            "mummy": 21,
+            "millcart": 2
+          },
+          "actions": [
+            "s 2 8 3 8",
+            "s 6 7 7 7",
+            "s 6 9 6 10",
+            "t 6 8",
+            "t 6 7",
+            "s 7 6 7 7",
+            "s 6 7 7 7",
+            "t 6 6",
+            "s 2 6 2 7",
+            "s 2 10 3 10",
+            "s 0 7 1 7",
+            "t 1 6",
+            "s 7 7 7 8",
+            "s 5 6 5 7",
+            "s 6 8 7 8",
+            "s 6 7 6 8",
+            "s 6 8 6 9",
+            "s 6 8 6 9",
+            "s 6 9 7 9",
+            "t 6 9"
+          ]
+        },
+        {
+          "seed": 324173,
+          "outcome": "Out of moves",
+          "moves": 20,
+          "remaining": {
+            "sword": 18,
+            "frosttrellis": 20,
+            "mummy": 18,
+            "millcart": 2
+          },
+          "actions": [
+            "s 6 7 7 7",
+            "s 2 8 3 8",
+            "s 2 7 3 7",
+            "t 3 6",
+            "s 1 6 1 7",
+            "s 1 8 1 9",
+            "t 1 8",
+            "t 1 8",
+            "s 5 8 6 8",
+            "s 2 8 3 8",
+            "s 2 8 3 8",
+            "t 3 5",
+            "t 0 9",
+            "s 1 7 2 7",
+            "s 6 7 6 8",
+            "t 3 7",
+            "t 3 4",
+            "s 6 7 7 7",
+            "t 6 6",
+            "t 4 7"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 325,
+      "definitionSha256": "1920594249b28a39bdaa1513c1afeee89f80544f5c6c09167c68862fb5a906ec",
+      "attempts": [
+        {
+          "seed": 325037,
+          "outcome": "Out of moves",
+          "moves": 25,
+          "remaining": {
+            "sculpture": 4,
+            "crownlion": 1,
+            "watchlantern": 2,
+            "floor": 11
+          },
+          "actions": [
+            "s 6 6 6 7",
+            "s 4 7 5 7",
+            "s 5 6 5 7",
+            "s 5 6 5 7",
+            "s 2 8 3 8",
+            "s 6 3 6 4",
+            "s 6 4 7 4",
+            "t 3 7",
+            "t 3 7",
+            "s 5 6 6 6",
+            "s 6 5 6 6",
+            "t 6 3",
+            "s 2 5 2 6",
+            "s 2 6 3 6",
+            "s 4 3 4 4",
+            "s 3 2 4 2",
+            "s 2 2 2 3",
+            "t 2 2",
+            "s 1 4 1 5",
+            "s 0 7 0 8",
+            "s 0 6 0 7",
+            "s 5 4 5 5",
+            "t 5 4",
+            "s 2 0 2 1",
+            "s 0 5 0 6"
+          ]
+        },
+        {
+          "seed": 325109,
+          "outcome": "Out of moves",
+          "moves": 25,
+          "remaining": {
+            "sculpture": 9,
+            "crownlion": 9,
+            "watchlantern": 2,
+            "floor": 22
+          },
+          "actions": [
+            "s 6 6 6 7",
+            "s 5 4 6 4",
+            "s 5 2 5 3",
+            "s 7 2 7 3",
+            "s 4 7 5 7",
+            "s 8 5 8 6",
+            "s 2 5 2 6",
+            "s 2 5 3 5",
+            "t 5 3",
+            "t 3 7",
+            "t 4 6",
+            "s 2 6 2 7",
+            "s 3 4 3 5",
+            "t 4 4",
+            "s 7 6 7 7",
+            "s 6 4 7 4",
+            "s 2 6 3 6",
+            "s 3 5 4 5",
+            "s 2 4 3 4",
+            "s 3 3 3 4",
+            "t 1 7",
+            "t 2 4",
+            "t 3 2",
+            "s 1 8 1 9",
+            "t 1 8"
+          ]
+        },
+        {
+          "seed": 325173,
+          "outcome": "Out of moves",
+          "moves": 25,
+          "remaining": {
+            "sculpture": 10,
+            "crownlion": 16,
+            "watchlantern": 2,
+            "floor": 30
+          },
+          "actions": [
+            "s 6 6 6 7",
+            "s 2 8 3 8",
+            "s 5 2 5 3",
+            "s 7 6 7 7",
+            "s 6 3 7 3",
+            "s 7 2 7 3",
+            "s 3 8 3 9",
+            "t 5 7",
+            "s 4 7 5 7",
+            "t 5 3",
+            "s 6 4 6 5",
+            "s 3 7 3 8",
+            "t 3 7",
+            "s 0 10 1 10",
+            "s 7 2 8 2",
+            "s 7 5 8 5",
+            "s 4 6 5 6",
+            "s 6 2 6 3",
+            "s 5 3 6 3",
+            "s 5 2 6 2",
+            "s 6 2 7 2",
+            "t 5 3",
+            "s 3 6 4 6",
+            "s 4 5 5 5",
+            "s 2 5 3 5"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 326,
+      "definitionSha256": "86e66cea0227d72cf457834398af2eadd94e9ef4d2aff7c49d208a61c7576fa3",
+      "attempts": [
+        {
+          "seed": 326037,
+          "outcome": "Out of moves",
+          "moves": 27,
+          "remaining": {
+            "pumpkin": 7,
+            "floor": 5
+          },
+          "actions": [
+            "s 0 4 1 4",
+            "s 0 6 0 7",
+            "s 2 4 3 4",
+            "s 2 4 3 4",
+            "s 2 2 2 3",
+            "t 3 2",
+            "s 0 1 1 1",
+            "s 0 0 1 0",
+            "s 2 3 3 3",
+            "s 1 5 1 6",
+            "s 1 5 1 6",
+            "s 1 4 1 5",
+            "s 6 8 7 8",
+            "s 2 4 2 5",
+            "s 2 3 2 4",
+            "s 1 6 2 6",
+            "s 1 5 1 6",
+            "s 2 4 3 4",
+            "s 0 0 0 1",
+            "s 1 4 2 4",
+            "s 6 7 7 7",
+            "s 6 8 7 8",
+            "t 7 6",
+            "s 2 5 3 5",
+            "t 2 2",
+            "s 4 3 5 3",
+            "s 3 3 4 3"
+          ]
+        },
+        {
+          "seed": 326109,
+          "outcome": "Out of moves",
+          "moves": 27,
+          "remaining": {
+            "floor": 2
+          },
+          "actions": [
+            "s 0 4 1 4",
+            "s 2 4 3 4",
+            "s 2 4 3 4",
+            "s 0 4 1 4",
+            "s 2 3 2 4",
+            "s 2 2 2 3",
+            "s 2 3 2 4",
+            "t 1 4",
+            "s 2 5 2 6",
+            "s 1 6 2 6",
+            "t 1 5",
+            "s 3 4 3 5",
+            "s 2 7 3 7",
+            "t 0 6",
+            "s 1 6 2 6",
+            "s 0 6 1 6",
+            "s 0 5 1 5",
+            "s 2 7 3 7",
+            "s 1 4 2 4",
+            "s 2 3 3 3",
+            "t 6 5",
+            "t 1 0",
+            "s 2 4 3 4",
+            "s 0 7 0 8",
+            "s 1 2 2 2",
+            "s 2 2 2 3",
+            "s 6 3 6 4"
+          ]
+        },
+        {
+          "seed": 326173,
+          "outcome": "Out of moves",
+          "moves": 27,
+          "remaining": {
+            "bloom": 2,
+            "pumpkin": 4,
+            "floor": 1
+          },
+          "actions": [
+            "s 0 4 1 4",
+            "s 2 4 3 4",
+            "s 0 5 1 5",
+            "s 2 3 2 4",
+            "s 0 7 1 7",
+            "s 0 7 0 8",
+            "s 1 4 1 5",
+            "s 2 5 2 6",
+            "s 1 3 1 4",
+            "t 3 2",
+            "t 0 3",
+            "s 2 5 2 6",
+            "s 1 3 2 3",
+            "t 1 1",
+            "s 1 2 2 2",
+            "t 1 3",
+            "s 0 6 1 6",
+            "t 1 4",
+            "s 4 4 5 4",
+            "s 1 7 1 8",
+            "t 4 3",
+            "t 0 1",
+            "s 3 6 4 6",
+            "s 6 5 6 6",
+            "t 6 4",
+            "s 6 5 6 6",
+            "s 6 3 6 4"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 327,
+      "definitionSha256": "c96157178d7007d8ee1d8a6ea63f9d60139b3ef00cc45d30243b579305b88981",
+      "attempts": [
+        {
+          "seed": 327037,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "petal": 25,
+            "mummy": 27
+          },
+          "actions": [
+            "s 5 8 5 9",
+            "s 4 6 4 7",
+            "t 4 7",
+            "t 3 8",
+            "s 4 6 5 6",
+            "s 4 6 5 6",
+            "t 5 4",
+            "s 4 9 5 9",
+            "s 4 9 5 9",
+            "s 2 8 2 9",
+            "s 2 7 3 7",
+            "t 2 6",
+            "s 4 6 5 6",
+            "t 5 3",
+            "t 1 9",
+            "s 1 10 2 10",
+            "s 4 3 4 4",
+            "s 4 3 5 3",
+            "t 5 1",
+            "s 2 1 3 1",
+            "s 4 7 5 7",
+            "t 4 3",
+            "s 1 8 1 9",
+            "s 4 2 4 3"
+          ]
+        },
+        {
+          "seed": 327109,
+          "outcome": "Won",
+          "moves": 24,
+          "remaining": {},
+          "actions": [
+            "s 5 8 5 9",
+            "s 4 6 4 7",
+            "s 4 6 4 7",
+            "t 4 6",
+            "t 2 7",
+            "s 2 7 2 8",
+            "t 4 2",
+            "s 2 2 2 3",
+            "s 4 4 5 4",
+            "s 2 4 2 5",
+            "s 4 8 4 9",
+            "t 2 3",
+            "s 2 8 3 8",
+            "t 2 6",
+            "s 3 3 3 4",
+            "s 3 1 3 2",
+            "s 3 3 4 3",
+            "s 3 2 3 3",
+            "t 0 9",
+            "s 1 3 2 3",
+            "t 5 2",
+            "s 4 0 4 1",
+            "s 1 0 2 0",
+            "s 2 4 3 4"
+          ]
+        },
+        {
+          "seed": 327173,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "petal": 21,
+            "mummy": 22
+          },
+          "actions": [
+            "s 5 8 5 9",
+            "t 4 9",
+            "s 4 6 4 7",
+            "s 4 6 4 7",
+            "t 4 6",
+            "s 3 7 3 8",
+            "s 2 7 3 7",
+            "s 4 4 5 4",
+            "s 2 4 3 4",
+            "s 2 6 3 6",
+            "s 4 0 4 1",
+            "s 5 8 5 9",
+            "s 2 3 3 3",
+            "s 4 1 5 1",
+            "s 4 0 4 1",
+            "s 4 0 4 1",
+            "s 2 3 3 3",
+            "s 1 9 2 9",
+            "t 2 3",
+            "t 0 9",
+            "t 2 4",
+            "t 5 6",
+            "s 5 1 5 2",
+            "t 5 0"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 328,
+      "definitionSha256": "b968dab598456b2f24eb101cb0cd54ea491aeadb1abd1131a10f7d48534263b6",
+      "attempts": [
+        {
+          "seed": 328037,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "crownlion": 17,
+            "rainlight": 7,
+            "millcart": 3,
+            "floor": 35
+          },
+          "actions": [
+            "s 0 7 1 7",
+            "t 1 5",
+            "t 1 4",
+            "t 0 5",
+            "t 0 5",
+            "s 0 3 0 4",
+            "s 0 5 1 5",
+            "s 0 2 0 3",
+            "s 0 1 0 2",
+            "s 1 6 1 7",
+            "t 0 2",
+            "s 3 7 3 8",
+            "s 3 5 3 6",
+            "t 1 3",
+            "s 0 3 0 4",
+            "s 0 4 1 4",
+            "t 1 5",
+            "t 1 5",
+            "t 2 6",
+            "s 0 3 1 3",
+            "s 3 4 3 5",
+            "s 4 4 4 5",
+            "t 4 3",
+            "s 5 8 5 9"
+          ]
+        },
+        {
+          "seed": 328109,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "crownlion": 22,
+            "rainlight": 12,
+            "millcart": 4,
+            "floor": 76
+          },
+          "actions": [
+            "s 0 7 1 7",
+            "t 1 5",
+            "s 0 3 1 3",
+            "t 1 1",
+            "s 2 8 2 9",
+            "s 0 7 0 8",
+            "s 0 3 1 3",
+            "s 0 7 0 8",
+            "s 0 0 1 0",
+            "s 0 7 1 7",
+            "t 1 5",
+            "t 1 0",
+            "s 0 2 1 2",
+            "t 1 0",
+            "s 1 2 2 2",
+            "t 0 1",
+            "s 0 8 0 9",
+            "s 1 8 1 9",
+            "s 1 1 1 2",
+            "t 1 6",
+            "s 2 7 2 8",
+            "s 2 7 2 8",
+            "s 0 9 1 9",
+            "s 0 6 1 6"
+          ]
+        },
+        {
+          "seed": 328173,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "crownlion": 21,
+            "rainlight": 11,
+            "millcart": 4,
+            "floor": 36
+          },
+          "actions": [
+            "s 0 7 1 7",
+            "t 1 5",
+            "s 0 0 0 1",
+            "s 0 7 0 8",
+            "t 0 6",
+            "s 0 6 0 7",
+            "t 0 7",
+            "s 1 1 1 2",
+            "s 0 7 0 8",
+            "s 0 5 1 5",
+            "s 0 5 1 5",
+            "s 2 8 2 9",
+            "s 2 7 2 8",
+            "t 1 2",
+            "t 0 4",
+            "s 3 6 3 7",
+            "t 0 2",
+            "s 1 7 2 7",
+            "s 0 3 1 3",
+            "s 2 4 2 5",
+            "s 2 8 2 9",
+            "t 0 8",
+            "s 0 0 1 0",
+            "s 1 6 2 6"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 329,
+      "definitionSha256": "a8d5af72c412557f2310d6fc7689885177c42e77819660456c4e24ed4b032894",
+      "attempts": [
+        {
+          "seed": 329037,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "riverfish": 16,
+            "crownlion": 23,
+            "pumpkin": 3,
+            "volt": 15
+          },
+          "actions": [
+            "s 4 8 5 8",
+            "s 3 8 3 9",
+            "s 2 8 3 8",
+            "t 2 7",
+            "s 5 7 6 7",
+            "s 4 9 5 9",
+            "s 3 9 3 10",
+            "s 4 8 5 8",
+            "t 5 7",
+            "t 4 7",
+            "s 3 9 3 10",
+            "t 3 8",
+            "s 4 7 4 8",
+            "s 0 7 1 7",
+            "s 4 9 4 10",
+            "s 4 8 5 8",
+            "t 7 8",
+            "s 5 8 5 9",
+            "s 4 9 5 9",
+            "t 3 10",
+            "t 5 7",
+            "s 7 7 7 8",
+            "t 7 7",
+            "t 4 7"
+          ]
+        },
+        {
+          "seed": 329109,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "riverfish": 14,
+            "crownlion": 18,
+            "pumpkin": 3,
+            "volt": 16
+          },
+          "actions": [
+            "s 4 8 5 8",
+            "s 5 8 5 9",
+            "t 1 7",
+            "s 2 7 3 7",
+            "t 5 7",
+            "t 6 7",
+            "t 1 10",
+            "s 2 8 3 8",
+            "t 3 7",
+            "s 1 7 2 7",
+            "t 2 5",
+            "s 2 5 2 6",
+            "t 2 6",
+            "t 4 7",
+            "s 4 8 4 9",
+            "t 4 7",
+            "s 2 6 2 7",
+            "t 2 6",
+            "s 2 8 2 9",
+            "t 2 7",
+            "s 1 8 1 9",
+            "t 1 7",
+            "t 1 10",
+            "s 6 9 6 10"
+          ]
+        },
+        {
+          "seed": 329173,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "riverfish": 10,
+            "crownlion": 13,
+            "pumpkin": 2,
+            "volt": 18
+          },
+          "actions": [
+            "s 4 8 5 8",
+            "s 5 8 5 9",
+            "t 1 8",
+            "t 1 7",
+            "t 5 7",
+            "s 1 7 2 7",
+            "s 6 7 7 7",
+            "t 5 8",
+            "s 5 7 5 8",
+            "t 5 7",
+            "s 6 10 7 10",
+            "t 3 9",
+            "s 3 7 3 8",
+            "s 1 7 2 7",
+            "t 6 5",
+            "s 3 7 3 8",
+            "s 5 9 5 10",
+            "s 4 7 5 7",
+            "t 4 5",
+            "s 2 8 3 8",
+            "t 3 7",
+            "s 4 5 4 6",
+            "s 4 6 5 6",
+            "s 2 6 3 6"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 330,
+      "definitionSha256": "d6bb97f887c2e3e68cf6f6f1bcfb8f45d84e73a3a2cb31bb1f745dbc492d46c5",
+      "attempts": [
+        {
+          "seed": 330037,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "diamondcase": 3,
+            "coin": 6,
+            "mummy": 5,
+            "floor": 45
+          },
+          "actions": [
+            "s 5 8 6 8",
+            "s 4 8 4 9",
+            "s 6 9 6 10",
+            "t 6 9",
+            "s 4 9 5 9",
+            "t 5 7",
+            "t 4 6",
+            "s 5 7 5 8",
+            "t 3 9",
+            "s 5 8 5 9",
+            "t 5 8",
+            "t 5 8",
+            "s 4 7 5 7",
+            "t 4 6",
+            "s 3 8 4 8",
+            "t 2 7",
+            "s 4 6 4 7",
+            "t 4 5",
+            "s 5 4 5 5",
+            "t 3 5",
+            "t 2 10"
+          ]
+        },
+        {
+          "seed": 330109,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "diamondcase": 2,
+            "coin": 7,
+            "mummy": 10,
+            "floor": 43
+          },
+          "actions": [
+            "s 5 8 6 8",
+            "s 4 8 4 9",
+            "t 4 9",
+            "s 5 9 6 9",
+            "s 7 8 7 9",
+            "t 7 9",
+            "s 5 8 5 9",
+            "t 7 8",
+            "s 6 6 7 6",
+            "t 6 8",
+            "s 4 9 5 9",
+            "t 4 10",
+            "s 6 7 6 8",
+            "t 6 7",
+            "s 5 6 5 7",
+            "s 6 6 6 7",
+            "t 6 4",
+            "s 3 8 4 8",
+            "t 3 6",
+            "s 1 10 2 10",
+            "s 2 7 2 8"
+          ]
+        },
+        {
+          "seed": 330173,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "diamondcase": 2,
+            "coin": 1,
+            "mummy": 4,
+            "floor": 33
+          },
+          "actions": [
+            "s 5 8 6 8",
+            "s 5 8 5 9",
+            "t 5 7",
+            "s 6 8 6 9",
+            "t 4 5",
+            "s 4 8 5 8",
+            "t 4 6",
+            "s 5 6 6 6",
+            "t 3 5",
+            "t 5 4",
+            "t 5 6",
+            "s 2 7 2 8",
+            "s 7 8 7 9",
+            "s 7 8 8 8",
+            "t 7 7",
+            "s 7 7 8 7",
+            "s 6 5 7 5",
+            "s 2 8 2 9",
+            "t 7 4",
+            "s 2 6 2 7",
+            "s 1 6 2 6"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 331,
+      "definitionSha256": "81683d7527ee682da4a1c1f1b9a342be6e6b877ba9f7b0e6e8fc79283e2e545e",
+      "attempts": [
+        {
+          "seed": 331037,
+          "outcome": "Out of moves",
+          "moves": 20,
+          "remaining": {
+            "sculpture": 17,
+            "bloom": 11
+          },
+          "actions": [
+            "t 3 10",
+            "s 3 6 3 7",
+            "s 5 5 5 6",
+            "s 5 6 5 7",
+            "s 3 10 4 10",
+            "t 4 6",
+            "s 5 2 5 3",
+            "s 4 1 5 1",
+            "s 3 6 4 6",
+            "t 4 6",
+            "s 4 8 5 8",
+            "s 3 3 4 3",
+            "s 5 6 5 7",
+            "s 3 6 4 6",
+            "s 3 5 3 6",
+            "s 4 7 4 8",
+            "s 3 1 3 2",
+            "t 3 4",
+            "t 2 7",
+            "t 6 6"
+          ]
+        },
+        {
+          "seed": 331109,
+          "outcome": "Out of moves",
+          "moves": 20,
+          "remaining": {
+            "sculpture": 18,
+            "bloom": 13,
+            "emerald": 3
+          },
+          "actions": [
+            "t 3 0",
+            "s 3 9 3 10",
+            "s 3 10 4 10",
+            "s 3 10 4 10",
+            "t 3 6",
+            "s 3 8 4 8",
+            "s 4 8 5 8",
+            "s 3 7 4 7",
+            "s 5 3 5 4",
+            "s 5 8 5 9",
+            "s 5 7 6 7",
+            "t 5 6",
+            "s 3 5 3 6",
+            "s 3 9 4 9",
+            "t 4 7",
+            "s 2 8 3 8",
+            "t 3 7",
+            "s 4 6 4 7",
+            "t 3 8",
+            "s 3 9 4 9"
+          ]
+        },
+        {
+          "seed": 331173,
+          "outcome": "Out of moves",
+          "moves": 20,
+          "remaining": {
+            "sculpture": 17,
+            "bloom": 15,
+            "emerald": 3
+          },
+          "actions": [
+            "t 3 10",
+            "s 5 9 5 10",
+            "s 5 7 5 8",
+            "s 5 5 5 6",
+            "t 5 6",
+            "s 3 7 4 7",
+            "s 4 6 5 6",
+            "t 5 5",
+            "s 2 7 3 7",
+            "t 4 7",
+            "s 5 8 5 9",
+            "s 4 7 4 8",
+            "t 3 8",
+            "s 3 6 3 7",
+            "t 4 6",
+            "s 3 6 3 7",
+            "t 5 7",
+            "s 5 6 5 7",
+            "s 4 8 4 9",
+            "s 3 7 3 8"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 332,
+      "definitionSha256": "cb4e9d4f1859ea2df94cf61082d10aa3de6205311089b66f1517d25c657ca81b",
+      "attempts": [
+        {
+          "seed": 332037,
+          "outcome": "Out of moves",
+          "moves": 22,
+          "remaining": {
+            "sword": 54,
+            "crownlion": 12,
+            "petal": 10,
+            "ironseal": 2
+          },
+          "actions": [
+            "s 2 6 3 6",
+            "s 2 5 3 5",
+            "s 2 6 2 7",
+            "t 2 6",
+            "s 2 7 3 7",
+            "s 1 9 2 9",
+            "s 0 9 0 10",
+            "s 2 7 2 8",
+            "s 1 9 1 10",
+            "t 1 8",
+            "s 1 10 2 10",
+            "t 1 9",
+            "s 1 8 1 9",
+            "t 2 7",
+            "s 2 6 3 6",
+            "s 1 6 2 6",
+            "s 0 8 1 8",
+            "s 3 7 3 8",
+            "t 3 8",
+            "t 0 8",
+            "s 7 7 8 7",
+            "t 7 5"
+          ]
+        },
+        {
+          "seed": 332109,
+          "outcome": "Out of moves",
+          "moves": 22,
+          "remaining": {
+            "sword": 51,
+            "crownlion": 12,
+            "petal": 8,
+            "ironseal": 11
+          },
+          "actions": [
+            "s 2 6 3 6",
+            "s 1 6 1 7",
+            "s 2 7 3 7",
+            "t 3 5",
+            "t 3 5",
+            "t 3 5",
+            "s 2 6 3 6",
+            "s 2 5 2 6",
+            "t 2 5",
+            "s 1 7 1 8",
+            "s 2 7 3 7",
+            "t 2 8",
+            "t 2 5",
+            "s 2 9 3 9",
+            "s 2 10 3 10",
+            "s 2 9 3 9",
+            "s 2 7 3 7",
+            "t 2 6",
+            "s 2 7 3 7",
+            "s 2 5 2 6",
+            "t 1 6",
+            "t 1 7"
+          ]
+        },
+        {
+          "seed": 332173,
+          "outcome": "Out of moves",
+          "moves": 22,
+          "remaining": {
+            "sword": 54,
+            "crownlion": 2,
+            "petal": 1,
+            "ironseal": 2
+          },
+          "actions": [
+            "s 2 6 3 6",
+            "s 2 8 3 8",
+            "s 0 8 1 8",
+            "s 2 9 2 10",
+            "t 0 9",
+            "s 1 8 1 9",
+            "s 2 8 2 9",
+            "s 1 8 2 8",
+            "t 2 7",
+            "t 3 5",
+            "s 1 7 2 7",
+            "t 2 7",
+            "s 1 7 2 7",
+            "t 1 5",
+            "s 5 5 5 6",
+            "t 5 4",
+            "s 4 5 5 5",
+            "s 5 7 5 8",
+            "s 5 5 5 6",
+            "s 3 6 3 7",
+            "t 6 4",
+            "t 7 2"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 333,
+      "definitionSha256": "fe9ebee9a5e07ff65046537ba43a509bf06ad042dcb3192334a27cf679549eeb",
+      "attempts": [
+        {
+          "seed": 333037,
+          "outcome": "Out of moves",
+          "moves": 23,
+          "remaining": {
+            "frosttrellis": 8,
+            "rainlight": 3,
+            "floor": 14
+          },
+          "actions": [
+            "s 3 9 3 10",
+            "s 0 8 0 9",
+            "s 7 8 7 9",
+            "s 4 7 4 8",
+            "s 4 8 4 9",
+            "s 4 8 5 8",
+            "s 2 8 3 8",
+            "t 2 8",
+            "t 3 6",
+            "t 2 8",
+            "s 1 8 2 8",
+            "t 1 7",
+            "s 4 7 4 8",
+            "s 4 6 5 6",
+            "s 4 7 5 7",
+            "t 4 5",
+            "s 4 6 4 7",
+            "t 2 9",
+            "s 4 7 5 7",
+            "s 2 4 3 4",
+            "s 3 4 4 4",
+            "s 3 3 3 4",
+            "s 3 6 3 7"
+          ]
+        },
+        {
+          "seed": 333109,
+          "outcome": "Out of moves",
+          "moves": 23,
+          "remaining": {
+            "frosttrellis": 16,
+            "rainlight": 7,
+            "floor": 16
+          },
+          "actions": [
+            "s 7 8 7 9",
+            "s 3 8 4 8",
+            "s 1 8 1 9",
+            "s 2 9 3 9",
+            "s 3 8 4 8",
+            "t 3 6",
+            "s 3 7 4 7",
+            "t 3 6",
+            "t 2 6",
+            "s 3 6 3 7",
+            "t 3 7",
+            "s 2 7 2 8",
+            "s 2 7 2 8",
+            "s 3 7 3 8",
+            "t 3 5",
+            "t 3 9",
+            "s 3 3 4 3",
+            "t 4 4",
+            "s 4 4 4 5",
+            "s 1 6 2 6",
+            "s 2 8 3 8",
+            "s 3 7 4 7",
+            "s 4 4 5 4"
+          ]
+        },
+        {
+          "seed": 333173,
+          "outcome": "Out of moves",
+          "moves": 23,
+          "remaining": {
+            "frosttrellis": 8,
+            "rainlight": 4,
+            "riverfish": 2,
+            "floor": 8
+          },
+          "actions": [
+            "s 3 8 4 8",
+            "s 3 8 4 8",
+            "s 1 8 1 9",
+            "s 2 8 3 8",
+            "s 3 8 4 8",
+            "t 3 7",
+            "t 0 10",
+            "s 6 8 7 8",
+            "s 2 9 2 10",
+            "s 5 8 5 9",
+            "t 5 8",
+            "s 1 7 2 7",
+            "s 2 6 2 7",
+            "s 3 5 3 6",
+            "s 4 6 5 6",
+            "t 3 6",
+            "s 5 6 5 7",
+            "s 4 7 5 7",
+            "s 5 4 5 5",
+            "s 1 5 1 6",
+            "s 2 5 3 5",
+            "s 2 3 2 4",
+            "s 4 2 4 3"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 334,
+      "definitionSha256": "215d0e9aa5031032a2ebc4687f582eb0d4dfec1db0eeced3ed6c23561c15c0d1",
+      "attempts": [
+        {
+          "seed": 334037,
+          "outcome": "Out of moves",
+          "moves": 17,
+          "remaining": {
+            "crownlion": 5,
+            "mummy": 6,
+            "syrupbottle": 1,
+            "floor": 32
+          },
+          "actions": [
+            "s 5 4 5 5",
+            "s 3 2 4 2",
+            "s 3 2 4 2",
+            "s 3 6 4 6",
+            "t 4 0",
+            "s 4 4 4 5",
+            "s 4 5 4 6",
+            "s 4 5 4 6",
+            "t 3 5",
+            "s 4 4 5 4",
+            "s 0 7 0 8",
+            "t 6 2",
+            "t 1 5",
+            "s 1 7 1 8",
+            "s 3 4 3 5",
+            "s 5 2 6 2",
+            "s 5 5 6 5"
+          ]
+        },
+        {
+          "seed": 334109,
+          "outcome": "Out of moves",
+          "moves": 17,
+          "remaining": {
+            "crownlion": 11,
+            "mummy": 5,
+            "syrupbottle": 1,
+            "floor": 76
+          },
+          "actions": [
+            "s 5 4 5 5",
+            "s 3 2 4 2",
+            "s 4 3 5 3",
+            "t 4 6",
+            "s 3 6 4 6",
+            "s 4 7 5 7",
+            "s 3 5 4 5",
+            "s 3 4 3 5",
+            "t 5 4",
+            "s 3 5 4 5",
+            "s 5 3 6 3",
+            "s 6 3 6 4",
+            "t 7 3",
+            "t 4 3",
+            "s 4 2 5 2",
+            "t 3 4",
+            "s 1 7 1 8"
+          ]
+        },
+        {
+          "seed": 334173,
+          "outcome": "Won",
+          "moves": 16,
+          "remaining": {},
+          "actions": [
+            "s 5 4 5 5",
+            "s 3 2 4 2",
+            "s 3 4 4 4",
+            "s 3 0 3 1",
+            "s 3 5 3 6",
+            "s 3 5 3 6",
+            "t 3 4",
+            "s 5 3 5 4",
+            "s 5 1 5 2",
+            "s 3 2 4 2",
+            "s 3 0 3 1",
+            "s 7 5 7 6",
+            "s 5 5 5 6",
+            "s 7 6 7 7",
+            "s 4 5 5 5",
+            "s 0 7 1 7"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 335,
+      "definitionSha256": "03bcfa3d1a527cfac8620358d86720c9fa74db822090de4b1ba08e478976c95b",
+      "attempts": [
+        {
+          "seed": 335037,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "diamondcase": 2,
+            "crate": 17,
+            "watchlantern": 1,
+            "volt": 21
+          },
+          "actions": [
+            "s 3 6 3 7",
+            "s 3 7 3 8",
+            "s 2 7 2 8",
+            "s 1 7 2 7",
+            "s 0 8 1 8",
+            "t 1 7",
+            "s 2 8 2 9",
+            "s 0 8 1 8",
+            "t 2 6",
+            "t 2 5",
+            "t 2 4",
+            "t 0 8",
+            "s 4 7 4 8",
+            "s 3 9 4 9",
+            "s 3 7 4 7",
+            "s 3 8 3 9",
+            "s 4 7 4 8",
+            "s 3 9 4 9",
+            "s 2 7 2 8",
+            "s 0 7 0 8",
+            "s 0 7 1 7",
+            "s 1 8 2 8",
+            "t 1 7",
+            "s 3 8 4 8"
+          ]
+        },
+        {
+          "seed": 335109,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "diamondcase": 2,
+            "crate": 15,
+            "watchlantern": 1,
+            "volt": 21
+          },
+          "actions": [
+            "s 3 6 3 7",
+            "s 3 7 3 8",
+            "s 2 7 2 8",
+            "s 1 7 2 7",
+            "s 1 9 2 9",
+            "t 1 7",
+            "s 4 6 4 7",
+            "s 3 6 4 6",
+            "s 2 9 3 9",
+            "t 1 7",
+            "s 2 8 2 9",
+            "t 2 8",
+            "s 0 7 1 7",
+            "t 1 4",
+            "s 3 9 3 10",
+            "s 3 8 3 9",
+            "s 3 8 3 9",
+            "s 3 8 3 9",
+            "t 3 6",
+            "t 2 5",
+            "t 1 5",
+            "s 0 7 1 7",
+            "t 1 7",
+            "s 2 6 2 7"
+          ]
+        },
+        {
+          "seed": 335173,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "diamondcase": 2,
+            "crate": 7,
+            "watchlantern": 1,
+            "volt": 21
+          },
+          "actions": [
+            "s 3 6 3 7",
+            "s 3 7 3 8",
+            "s 2 7 2 8",
+            "s 1 7 2 7",
+            "s 3 6 4 6",
+            "t 3 6",
+            "t 2 5",
+            "s 1 5 2 5",
+            "t 1 8",
+            "s 2 6 2 7",
+            "s 3 8 4 8",
+            "t 4 5",
+            "s 3 5 3 6",
+            "s 2 5 3 5",
+            "t 2 4",
+            "s 4 9 4 10",
+            "t 4 8",
+            "s 2 8 2 9",
+            "t 2 9",
+            "s 1 6 2 6",
+            "t 1 4",
+            "s 4 4 5 4",
+            "s 1 8 2 8",
+            "s 2 6 2 7"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 336,
+      "definitionSha256": "ffde464a317e271bb9f7e6a867f080c745440a050ffb3ac139e398fe8fa817c5",
+      "attempts": [
+        {
+          "seed": 336037,
+          "outcome": "Out of moves",
+          "moves": 20,
+          "remaining": {
+            "mummy": 19,
+            "petal": 6,
+            "rainlight": 14
+          },
+          "actions": [
+            "s 4 7 4 8",
+            "s 3 7 3 8",
+            "t 3 8",
+            "s 3 8 4 8",
+            "t 4 7",
+            "s 5 6 6 6",
+            "s 6 9 6 10",
+            "t 6 9",
+            "s 4 8 5 8",
+            "t 4 7",
+            "s 3 8 3 9",
+            "s 5 9 5 10",
+            "s 3 7 3 8",
+            "t 3 8",
+            "t 5 7",
+            "t 1 9",
+            "t 6 9",
+            "s 5 6 5 7",
+            "t 4 9",
+            "s 4 8 5 8"
+          ]
+        },
+        {
+          "seed": 336109,
+          "outcome": "Out of moves",
+          "moves": 20,
+          "remaining": {
+            "mummy": 19,
+            "petal": 6,
+            "rainlight": 19
+          },
+          "actions": [
+            "s 4 7 4 8",
+            "s 5 10 6 10",
+            "s 5 9 6 9",
+            "t 4 10",
+            "s 5 9 5 10",
+            "s 3 8 3 9",
+            "t 3 8",
+            "s 3 6 4 6",
+            "s 4 8 5 8",
+            "s 3 8 3 9",
+            "s 3 8 3 9",
+            "s 3 6 3 7",
+            "s 5 9 5 10",
+            "s 2 6 3 6",
+            "s 3 8 3 9",
+            "t 3 7",
+            "s 4 6 4 7",
+            "t 5 9",
+            "s 2 6 3 6",
+            "t 4 8"
+          ]
+        },
+        {
+          "seed": 336173,
+          "outcome": "Out of moves",
+          "moves": 20,
+          "remaining": {
+            "mummy": 12,
+            "rainlight": 13
+          },
+          "actions": [
+            "s 4 7 4 8",
+            "t 3 8",
+            "s 5 9 6 9",
+            "t 5 8",
+            "t 3 7",
+            "s 4 8 4 9",
+            "t 4 8",
+            "t 5 6",
+            "s 4 5 4 6",
+            "s 4 6 5 6",
+            "s 3 6 4 6",
+            "s 4 7 4 8",
+            "s 3 9 3 10",
+            "t 3 9",
+            "s 4 4 4 5",
+            "t 4 5",
+            "s 3 4 3 5",
+            "t 4 7",
+            "s 0 5 0 6",
+            "t 2 4"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 337,
+      "definitionSha256": "d6ef38ec950fac48849b61a303756ab0f3568ac7dfe2fc2bfdb1ded6338c6e98",
+      "attempts": [
+        {
+          "seed": 337037,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "crownlion": 4,
+            "sculpture": 2,
+            "floor": 68
+          },
+          "actions": [
+            "s 7 6 7 7",
+            "s 7 7 7 8",
+            "s 7 8 7 9",
+            "t 7 7",
+            "s 7 5 7 6",
+            "s 7 3 7 4",
+            "s 7 2 7 3",
+            "s 7 2 7 3",
+            "s 5 6 5 7",
+            "s 5 7 6 7",
+            "s 5 5 6 5",
+            "s 6 3 6 4",
+            "s 4 7 5 7",
+            "s 5 7 6 7",
+            "s 7 4 7 5",
+            "s 7 4 7 5",
+            "s 0 6 1 6",
+            "t 1 4",
+            "t 5 4",
+            "t 1 6",
+            "s 2 5 3 5",
+            "t 2 5",
+            "s 8 4 8 5",
+            "s 5 5 5 6"
+          ]
+        },
+        {
+          "seed": 337109,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "crownlion": 2,
+            "sculpture": 6,
+            "pumpkin": 2,
+            "floor": 29
+          },
+          "actions": [
+            "s 7 6 7 7",
+            "s 8 7 8 8",
+            "s 7 8 8 8",
+            "s 7 5 7 6",
+            "s 6 8 7 8",
+            "t 6 5",
+            "s 6 7 7 7",
+            "t 6 4",
+            "s 5 7 6 7",
+            "s 7 7 7 8",
+            "s 7 7 8 7",
+            "s 7 8 8 8",
+            "s 7 6 7 7",
+            "s 6 5 7 5",
+            "s 6 5 7 5",
+            "s 2 1 2 2",
+            "s 4 5 5 5",
+            "s 1 2 2 2",
+            "s 1 6 2 6",
+            "s 4 6 5 6",
+            "t 1 2",
+            "s 0 4 1 4",
+            "s 1 5 2 5",
+            "s 2 5 3 5"
+          ]
+        },
+        {
+          "seed": 337173,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "crownlion": 13,
+            "sculpture": 12,
+            "floor": 78
+          },
+          "actions": [
+            "s 7 6 7 7",
+            "s 8 7 8 8",
+            "t 7 7",
+            "s 7 6 8 6",
+            "s 6 6 7 6",
+            "s 6 6 7 6",
+            "s 7 3 8 3",
+            "t 7 2",
+            "s 7 7 7 8",
+            "t 7 7",
+            "s 8 3 8 4",
+            "s 7 7 8 7",
+            "s 7 7 8 7",
+            "s 6 7 6 8",
+            "t 6 5",
+            "s 5 8 5 9",
+            "s 5 3 6 3",
+            "s 6 2 6 3",
+            "s 3 4 3 5",
+            "t 3 2",
+            "s 5 4 5 5",
+            "s 3 2 3 3",
+            "t 6 3",
+            "t 4 3"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 338,
+      "definitionSha256": "722ed0806b9f51cfa7ad3d1456fabada4140655d99b2c2510b2af67d94a9a8ac",
+      "attempts": [
+        {
+          "seed": 338037,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "crownlion": 8,
+            "millcart": 2,
+            "volt": 23
+          },
+          "actions": [
+            "s 5 10 6 10",
+            "s 4 8 5 8",
+            "s 7 8 8 8",
+            "t 7 8",
+            "s 2 9 3 9",
+            "s 2 8 2 9",
+            "t 4 7",
+            "s 3 6 4 6",
+            "t 8 6",
+            "t 6 5",
+            "s 5 5 5 6",
+            "t 5 3",
+            "t 2 7",
+            "t 1 4",
+            "s 2 7 3 7",
+            "t 7 4",
+            "s 6 6 7 6",
+            "s 1 4 2 4",
+            "s 2 4 2 5",
+            "s 4 4 5 4",
+            "s 1 1 1 2",
+            "s 6 5 7 5",
+            "s 6 9 7 9",
+            "t 7 3"
+          ]
+        },
+        {
+          "seed": 338109,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "crownlion": 14,
+            "millcart": 2,
+            "volt": 21
+          },
+          "actions": [
+            "s 2 7 3 7",
+            "s 5 7 5 8",
+            "t 5 7",
+            "s 5 6 6 6",
+            "s 6 6 6 7",
+            "s 5 6 5 7",
+            "s 3 7 4 7",
+            "s 3 6 3 7",
+            "s 3 7 4 7",
+            "s 6 7 7 7",
+            "t 7 7",
+            "t 5 6",
+            "s 2 7 2 8",
+            "s 1 5 2 5",
+            "t 1 6",
+            "s 3 4 3 5",
+            "s 3 3 3 4",
+            "s 4 4 4 5",
+            "s 2 7 3 7",
+            "s 1 5 1 6",
+            "s 1 6 2 6",
+            "s 7 7 7 8",
+            "s 5 6 6 6",
+            "s 3 2 3 3"
+          ]
+        },
+        {
+          "seed": 338173,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "crownlion": 2,
+            "millcart": 1,
+            "volt": 13
+          },
+          "actions": [
+            "s 2 7 3 7",
+            "s 4 8 4 9",
+            "s 3 7 4 7",
+            "s 5 7 5 8",
+            "s 5 6 5 7",
+            "t 5 5",
+            "s 6 7 6 8",
+            "t 7 5",
+            "s 4 5 4 6",
+            "s 6 4 6 5",
+            "s 4 7 5 7",
+            "s 5 7 6 7",
+            "s 5 6 6 6",
+            "s 4 3 5 3",
+            "s 5 8 6 8",
+            "t 0 3",
+            "t 5 7",
+            "s 4 7 4 8",
+            "s 2 0 2 1",
+            "s 5 6 5 7",
+            "s 1 6 2 6",
+            "s 1 0 1 1",
+            "s 6 0 6 1",
+            "s 3 5 4 5"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 339,
+      "definitionSha256": "861651c2ab8c8b987cce958fe251ff1fd88240b766197e9b1c1c456bdf4955e6",
+      "attempts": [
+        {
+          "seed": 339037,
+          "outcome": "Out of moves",
+          "moves": 23,
+          "remaining": {
+            "riverfish": 12,
+            "ironseal": 4,
+            "emerald": 2
+          },
+          "actions": [
+            "s 1 7 1 8",
+            "t 1 6",
+            "s 1 8 2 8",
+            "t 1 7",
+            "s 3 9 4 9",
+            "t 3 7",
+            "s 2 9 3 9",
+            "s 3 9 4 9",
+            "s 2 8 2 9",
+            "s 3 7 3 8",
+            "t 3 7",
+            "s 3 8 4 8",
+            "t 3 6",
+            "s 3 7 4 7",
+            "s 3 6 4 6",
+            "s 3 7 3 8",
+            "t 3 7",
+            "s 4 6 4 7",
+            "t 4 5",
+            "s 3 7 3 8",
+            "s 3 6 3 7",
+            "t 4 6",
+            "s 0 8 1 8"
+          ]
+        },
+        {
+          "seed": 339109,
+          "outcome": "Out of moves",
+          "moves": 23,
+          "remaining": {
+            "riverfish": 12,
+            "emerald": 2
+          },
+          "actions": [
+            "s 1 7 1 8",
+            "t 1 6",
+            "t 2 8",
+            "s 1 9 2 9",
+            "t 1 8",
+            "s 1 8 2 8",
+            "s 2 8 2 9",
+            "s 0 9 1 9",
+            "s 2 9 2 10",
+            "s 1 9 2 9",
+            "t 1 9",
+            "t 3 7",
+            "s 1 6 1 7",
+            "s 1 7 2 7",
+            "s 2 6 2 7",
+            "t 1 6",
+            "s 3 5 3 6",
+            "t 3 6",
+            "t 0 9",
+            "s 1 4 2 4",
+            "t 3 2",
+            "s 4 4 4 5",
+            "t 3 6"
+          ]
+        },
+        {
+          "seed": 339173,
+          "outcome": "Out of moves",
+          "moves": 23,
+          "remaining": {
+            "riverfish": 10,
+            "ironseal": 3,
+            "mummy": 1
+          },
+          "actions": [
+            "s 1 7 1 8",
+            "t 1 6",
+            "s 3 8 3 9",
+            "t 3 9",
+            "s 1 8 1 9",
+            "t 1 7",
+            "t 1 8",
+            "t 0 7",
+            "s 0 6 1 6",
+            "s 2 7 2 8",
+            "s 2 8 2 9",
+            "t 2 9",
+            "s 2 9 2 10",
+            "s 3 8 4 8",
+            "t 3 6",
+            "t 2 6",
+            "s 3 7 4 7",
+            "s 1 8 1 9",
+            "s 6 7 6 8",
+            "s 3 7 4 7",
+            "t 3 5",
+            "s 2 7 3 7",
+            "s 6 6 7 6"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 340,
+      "definitionSha256": "e11f92f33a26b80c5a8c995bca3d175480f3322e2b4d6a856e05fa47effc89c2",
+      "attempts": [
+        {
+          "seed": 340037,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "petal": 5,
+            "crownlion": 2,
+            "coin": 1,
+            "egg": 1,
+            "spiketrap": 13
+          },
+          "actions": [
+            "s 5 8 5 9",
+            "s 6 7 6 8",
+            "s 4 8 4 9",
+            "s 4 7 5 7",
+            "t 3 9",
+            "s 5 7 6 7",
+            "s 4 5 4 6",
+            "t 4 6",
+            "s 4 6 5 6",
+            "t 5 4",
+            "s 4 4 4 5",
+            "s 3 4 3 5",
+            "s 3 5 4 5",
+            "s 3 4 4 4",
+            "s 5 8 5 9",
+            "s 8 9 8 10",
+            "t 3 4",
+            "t 5 4",
+            "s 4 3 5 3",
+            "s 5 4 6 4",
+            "t 6 1"
+          ]
+        },
+        {
+          "seed": 340109,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "petal": 6,
+            "crownlion": 5,
+            "coin": 5,
+            "spiketrap": 15
+          },
+          "actions": [
+            "s 5 8 5 9",
+            "s 3 9 3 10",
+            "s 5 9 6 9",
+            "s 2 10 3 10",
+            "s 7 8 7 9",
+            "s 6 7 6 8",
+            "s 5 7 6 7",
+            "t 6 6",
+            "t 3 7",
+            "t 3 5",
+            "s 3 7 3 8",
+            "s 2 7 2 8",
+            "t 2 8",
+            "t 1 7",
+            "s 0 4 1 4",
+            "t 3 4",
+            "t 3 3",
+            "s 3 5 4 5",
+            "t 4 3",
+            "s 3 5 4 5",
+            "s 5 6 5 7"
+          ]
+        },
+        {
+          "seed": 340173,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "crownlion": 11,
+            "coin": 7,
+            "egg": 1,
+            "spiketrap": 15
+          },
+          "actions": [
+            "s 5 8 5 9",
+            "s 5 7 5 8",
+            "s 5 9 6 9",
+            "s 6 9 7 9",
+            "s 6 9 6 10",
+            "t 5 8",
+            "s 7 9 7 10",
+            "s 7 9 7 10",
+            "t 6 7",
+            "s 3 9 3 10",
+            "s 5 8 5 9",
+            "s 4 5 4 6",
+            "s 4 6 4 7",
+            "s 4 5 4 6",
+            "s 4 7 5 7",
+            "s 4 3 4 4",
+            "s 4 4 4 5",
+            "t 2 6",
+            "t 3 6",
+            "s 4 3 4 4",
+            "s 4 3 5 3"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 341,
+      "definitionSha256": "d4c7815f9f0dc7d9d2ea172e3390e2e2729a104e12c05d7a5031242183842630",
+      "attempts": [
+        {
+          "seed": 341037,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "mummy": 15,
+            "riverfish": 5,
+            "floor": 88
+          },
+          "actions": [
+            "s 4 7 5 7",
+            "s 3 7 3 8",
+            "t 3 7",
+            "s 3 8 4 8",
+            "t 4 6",
+            "s 4 7 5 7",
+            "s 3 7 3 8",
+            "s 3 7 4 7",
+            "s 4 6 4 7",
+            "t 4 5",
+            "t 1 6",
+            "t 3 5",
+            "s 4 5 5 5",
+            "t 4 4",
+            "t 1 5",
+            "s 0 8 0 9",
+            "t 1 9",
+            "s 8 6 8 7",
+            "t 3 3",
+            "s 2 3 3 3",
+            "s 4 3 5 3",
+            "s 3 6 3 7",
+            "s 4 5 5 5",
+            "s 3 3 4 3"
+          ]
+        },
+        {
+          "seed": 341109,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "mummy": 4,
+            "riverfish": 8,
+            "floor": 1
+          },
+          "actions": [
+            "s 4 7 5 7",
+            "s 3 7 3 8",
+            "t 3 7",
+            "t 1 8",
+            "s 1 9 2 9",
+            "s 4 8 4 9",
+            "s 4 8 5 8",
+            "s 6 7 7 7",
+            "t 7 7",
+            "s 4 8 5 8",
+            "s 0 8 0 9",
+            "s 7 8 7 9",
+            "s 5 7 5 8",
+            "s 7 6 7 7",
+            "t 0 3",
+            "t 3 6",
+            "t 1 10",
+            "s 1 5 1 6",
+            "t 6 4",
+            "s 5 7 6 7",
+            "s 6 6 7 6",
+            "t 6 0",
+            "s 5 5 6 5",
+            "s 6 3 6 4"
+          ]
+        },
+        {
+          "seed": 341173,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "mummy": 29,
+            "riverfish": 15,
+            "floor": 88
+          },
+          "actions": [
+            "s 4 7 5 7",
+            "s 3 7 3 8",
+            "t 3 7",
+            "s 3 8 4 8",
+            "t 4 6",
+            "t 1 8",
+            "t 4 8",
+            "s 7 8 7 9",
+            "s 6 7 6 8",
+            "s 6 6 7 6",
+            "t 4 9",
+            "s 1 9 2 9",
+            "s 2 8 3 8",
+            "t 2 6",
+            "s 5 6 5 7",
+            "t 3 4",
+            "t 3 4",
+            "t 4 4",
+            "t 5 6",
+            "t 3 7",
+            "s 3 7 3 8",
+            "t 5 9",
+            "t 7 9",
+            "s 7 5 7 6"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 342,
+      "definitionSha256": "7cf8091398b300484713981255e5381bbfbb067436b0721cab471c0078fa6113",
+      "attempts": [
+        {
+          "seed": 342037,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "ghost": 53,
+            "ironseal": 6,
+            "frosttrellis": 22,
+            "millcart": 1
+          },
+          "actions": [
+            "s 0 9 1 9",
+            "t 0 7",
+            "s 0 7 1 7",
+            "t 2 7",
+            "t 2 6",
+            "t 2 6",
+            "t 2 6",
+            "t 0 8",
+            "t 0 9",
+            "s 2 8 3 8",
+            "t 0 9",
+            "s 5 8 6 8",
+            "s 5 9 5 10",
+            "t 5 9",
+            "s 2 8 3 8",
+            "s 2 7 3 7",
+            "t 3 6",
+            "t 3 6",
+            "t 0 7",
+            "s 4 9 5 9",
+            "t 5 7",
+            "s 3 8 4 8",
+            "s 4 7 4 8",
+            "s 5 8 5 9"
+          ]
+        },
+        {
+          "seed": 342109,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "ghost": 69,
+            "ironseal": 2,
+            "frosttrellis": 27,
+            "millcart": 1
+          },
+          "actions": [
+            "s 0 9 1 9",
+            "t 0 7",
+            "s 3 7 3 8",
+            "s 1 8 1 9",
+            "s 0 8 1 8",
+            "s 2 10 3 10",
+            "t 2 9",
+            "s 3 7 3 8",
+            "t 3 7",
+            "s 1 8 1 9",
+            "s 0 7 1 7",
+            "t 1 7",
+            "t 2 5",
+            "t 0 5",
+            "t 3 7",
+            "t 4 7",
+            "s 0 9 0 10",
+            "s 2 6 3 6",
+            "t 2 4",
+            "s 5 8 6 8",
+            "s 3 10 4 10",
+            "t 3 8",
+            "t 1 7",
+            "t 0 6"
+          ]
+        },
+        {
+          "seed": 342173,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "ghost": 36,
+            "frosttrellis": 11,
+            "millcart": 1
+          },
+          "actions": [
+            "s 0 9 1 9",
+            "t 0 7",
+            "s 0 8 1 8",
+            "t 1 7",
+            "s 0 8 1 8",
+            "s 0 7 1 7",
+            "s 0 6 0 7",
+            "s 3 7 3 8",
+            "s 2 8 3 8",
+            "t 2 8",
+            "s 2 6 3 6",
+            "t 2 6",
+            "t 3 6",
+            "s 3 8 4 8",
+            "t 4 8",
+            "s 0 8 1 8",
+            "s 6 9 6 10",
+            "t 3 5",
+            "s 5 7 6 7",
+            "s 6 6 6 7",
+            "t 5 6",
+            "t 4 6",
+            "s 1 4 2 4",
+            "s 1 3 1 4"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 343,
+      "definitionSha256": "45f8712d4c832b754c6869ed4862378fcbf9de3a04e1ac9b90b4625cfd63a783",
+      "attempts": [
+        {
+          "seed": 343037,
+          "outcome": "Out of moves",
+          "moves": 17,
+          "remaining": {
+            "sculpture": 13,
+            "riverfish": 7,
+            "crownlion": 11
+          },
+          "actions": [
+            "s 3 6 3 7",
+            "t 3 5",
+            "s 3 3 3 4",
+            "t 3 4",
+            "s 5 8 6 8",
+            "t 5 7",
+            "t 4 4",
+            "s 2 2 3 2",
+            "s 3 6 4 6",
+            "t 2 3",
+            "s 3 5 4 5",
+            "s 6 8 6 9",
+            "s 2 4 3 4",
+            "s 2 4 3 4",
+            "s 2 6 3 6",
+            "t 2 4",
+            "t 1 7"
+          ]
+        },
+        {
+          "seed": 343109,
+          "outcome": "Out of moves",
+          "moves": 17,
+          "remaining": {
+            "sculpture": 13,
+            "crate": 2,
+            "riverfish": 6,
+            "crownlion": 11
+          },
+          "actions": [
+            "s 3 6 3 7",
+            "t 3 5",
+            "s 3 3 3 4",
+            "s 2 5 2 6",
+            "t 2 6",
+            "s 4 5 5 5",
+            "s 3 4 3 5",
+            "s 5 8 6 8",
+            "t 6 6",
+            "s 4 6 4 7",
+            "s 5 5 6 5",
+            "s 4 6 5 6",
+            "s 5 4 5 5",
+            "t 1 7",
+            "s 1 8 2 8",
+            "t 1 7",
+            "s 2 7 2 8"
+          ]
+        },
+        {
+          "seed": 343173,
+          "outcome": "Out of moves",
+          "moves": 17,
+          "remaining": {
+            "sculpture": 12,
+            "crate": 1,
+            "riverfish": 8,
+            "crownlion": 8
+          },
+          "actions": [
+            "s 3 6 3 7",
+            "t 3 5",
+            "s 3 3 3 4",
+            "t 3 4",
+            "s 2 4 2 5",
+            "s 2 4 3 4",
+            "s 2 4 3 4",
+            "s 2 5 2 6",
+            "t 2 2",
+            "s 3 4 3 5",
+            "t 3 4",
+            "s 6 9 6 10",
+            "s 3 7 4 7",
+            "t 3 5",
+            "t 6 6",
+            "s 5 9 5 10",
+            "s 6 9 6 10"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 344,
+      "definitionSha256": "df834ae92e446082a37d962fda96cfb37f854fcf9e4087f61ca770b42e13e743",
+      "attempts": [
+        {
+          "seed": 344037,
+          "outcome": "Out of moves",
+          "moves": 23,
+          "remaining": {
+            "ghost": 24,
+            "pumpkin": 4,
+            "crownlion": 2
+          },
+          "actions": [
+            "s 3 9 3 10",
+            "t 3 9",
+            "s 4 6 4 7",
+            "s 3 10 4 10",
+            "t 4 8",
+            "t 2 7",
+            "s 2 8 2 9",
+            "t 2 9",
+            "s 2 6 3 6",
+            "s 3 8 3 9",
+            "s 3 6 3 7",
+            "t 3 5",
+            "t 4 7",
+            "s 3 7 4 7",
+            "s 5 7 5 8",
+            "t 5 4",
+            "s 1 5 1 6",
+            "t 5 3",
+            "s 7 1 7 2",
+            "t 2 8",
+            "s 3 4 3 5",
+            "s 2 3 3 3",
+            "t 3 1"
+          ]
+        },
+        {
+          "seed": 344109,
+          "outcome": "Out of moves",
+          "moves": 23,
+          "remaining": {
+            "ghost": 37,
+            "pumpkin": 7,
+            "crownlion": 14,
+            "launcher": 1
+          },
+          "actions": [
+            "s 3 8 3 9",
+            "t 3 9",
+            "s 3 9 3 10",
+            "s 3 8 4 8",
+            "t 3 5",
+            "s 4 6 4 7",
+            "s 3 9 4 9",
+            "t 4 7",
+            "s 4 8 4 9",
+            "t 2 5",
+            "s 2 8 3 8",
+            "s 2 5 2 6",
+            "t 2 6",
+            "t 0 4",
+            "s 4 9 4 10",
+            "t 4 7",
+            "s 5 6 6 6",
+            "s 5 8 6 8",
+            "t 5 7",
+            "s 4 7 4 8",
+            "t 4 6",
+            "s 6 8 6 9",
+            "t 5 8"
+          ]
+        },
+        {
+          "seed": 344173,
+          "outcome": "Out of moves",
+          "moves": 23,
+          "remaining": {
+            "ghost": 36,
+            "pumpkin": 8,
+            "crownlion": 29,
+            "launcher": 1
+          },
+          "actions": [
+            "s 3 9 3 10",
+            "t 3 9",
+            "s 2 6 2 7",
+            "s 2 6 2 7",
+            "s 3 6 3 7",
+            "s 2 7 3 7",
+            "t 3 7",
+            "s 3 7 4 7",
+            "t 1 9",
+            "t 3 7",
+            "t 2 7",
+            "t 1 10",
+            "s 3 6 3 7",
+            "t 3 7",
+            "s 3 7 3 8",
+            "s 4 8 4 9",
+            "s 4 8 4 9",
+            "s 2 7 3 7",
+            "t 3 6",
+            "s 2 7 2 8",
+            "s 1 5 1 6",
+            "t 1 4",
+            "s 0 5 1 5"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 345,
+      "definitionSha256": "c88bc8a17363547480d407638a36558fbab3a3139da8d5e4cd65ccc83aceb655",
+      "attempts": [
+        {
+          "seed": 345037,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "camera": 1,
+            "frosttrellis": 16,
+            "bloom": 14,
+            "watchlantern": 4,
+            "floor": 47
+          },
+          "actions": [
+            "s 1 8 1 9",
+            "t 1 7",
+            "t 1 8",
+            "s 1 6 2 6",
+            "s 3 5 3 6",
+            "t 3 6",
+            "s 3 6 4 6",
+            "t 3 4",
+            "s 2 3 2 4",
+            "s 2 8 2 9",
+            "t 2 9",
+            "s 3 8 3 9",
+            "t 3 7",
+            "s 3 10 4 10",
+            "s 3 8 3 9",
+            "t 3 9",
+            "s 0 7 1 7",
+            "s 1 5 2 5",
+            "s 1 6 2 6",
+            "s 2 7 2 8",
+            "s 4 7 4 8",
+            "s 3 6 4 6",
+            "t 3 8",
+            "s 4 7 4 8"
+          ]
+        },
+        {
+          "seed": 345109,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "frosttrellis": 11,
+            "bloom": 7,
+            "watchlantern": 4,
+            "floor": 36
+          },
+          "actions": [
+            "s 1 4 2 4",
+            "t 0 7",
+            "t 0 5",
+            "s 1 5 1 6",
+            "t 3 6",
+            "t 2 9",
+            "s 2 10 3 10",
+            "s 2 6 2 7",
+            "s 2 6 2 7",
+            "t 1 2",
+            "s 1 2 2 2",
+            "s 1 1 1 2",
+            "t 1 2",
+            "t 1 6",
+            "s 4 7 4 8",
+            "s 3 5 4 5",
+            "s 3 8 4 8",
+            "t 4 7",
+            "s 3 8 3 9",
+            "s 5 7 5 8",
+            "t 5 6",
+            "t 0 1",
+            "s 3 6 4 6",
+            "s 6 6 6 7"
+          ]
+        },
+        {
+          "seed": 345173,
+          "outcome": "Out of moves",
+          "moves": 24,
+          "remaining": {
+            "camera": 1,
+            "frosttrellis": 11,
+            "bloom": 14,
+            "watchlantern": 4,
+            "floor": 42
+          },
+          "actions": [
+            "s 1 4 2 4",
+            "t 0 7",
+            "s 1 4 1 5",
+            "t 1 5",
+            "t 1 3",
+            "s 2 3 2 4",
+            "s 2 3 3 3",
+            "s 3 8 4 8",
+            "t 3 7",
+            "s 2 5 3 5",
+            "s 2 6 2 7",
+            "t 2 7",
+            "s 3 6 3 7",
+            "s 1 8 2 8",
+            "t 0 7",
+            "t 0 3",
+            "s 1 6 1 7",
+            "t 1 6",
+            "s 2 5 2 6",
+            "s 2 6 3 6",
+            "t 3 7",
+            "t 4 6",
+            "s 4 8 4 9",
+            "s 4 8 5 8"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 346,
+      "definitionSha256": "074fe4dbdd0e84f2fd46311c2d84f3d14c113484b52012faa0958340c84a3a8c",
+      "attempts": [
+        {
+          "seed": 346037,
+          "outcome": "Out of moves",
+          "moves": 23,
+          "remaining": {
+            "petal": 16,
+            "mummy": 9
+          },
+          "actions": [
+            "s 6 0 7 0",
+            "s 8 0 8 1",
+            "s 6 3 6 4",
+            "s 6 10 7 10",
+            "s 6 9 7 9",
+            "t 7 9",
+            "s 5 7 6 7",
+            "s 5 6 5 7",
+            "s 6 7 6 8",
+            "s 5 8 6 8",
+            "s 5 7 6 7",
+            "t 5 7",
+            "t 5 7",
+            "s 5 0 5 1",
+            "t 5 0",
+            "s 4 0 4 1",
+            "t 4 1",
+            "t 1 0",
+            "s 7 2 8 2",
+            "t 6 0",
+            "s 4 2 5 2",
+            "s 5 1 6 1",
+            "s 1 3 2 3"
+          ]
+        },
+        {
+          "seed": 346109,
+          "outcome": "Out of moves",
+          "moves": 23,
+          "remaining": {
+            "crownlion": 6,
+            "mummy": 13
+          },
+          "actions": [
+            "s 6 0 7 0",
+            "s 8 0 8 1",
+            "s 6 10 7 10",
+            "s 8 1 8 2",
+            "s 6 0 6 1",
+            "s 6 0 7 0",
+            "t 7 0",
+            "s 6 10 7 10",
+            "s 8 0 8 1",
+            "s 6 9 6 10",
+            "s 8 1 8 2",
+            "s 6 0 7 0",
+            "s 7 0 7 1",
+            "t 7 1",
+            "s 6 3 6 4",
+            "s 6 8 6 9",
+            "s 5 0 5 1",
+            "s 5 2 6 2",
+            "s 6 3 6 4",
+            "t 6 2",
+            "s 5 0 5 1",
+            "s 5 0 6 0",
+            "s 6 0 6 1"
+          ]
+        },
+        {
+          "seed": 346173,
+          "outcome": "Out of moves",
+          "moves": 23,
+          "remaining": {
+            "petal": 8,
+            "mummy": 12
+          },
+          "actions": [
+            "s 6 0 7 0",
+            "s 8 0 8 1",
+            "s 6 10 7 10",
+            "s 6 9 7 9",
+            "s 7 6 7 7",
+            "s 6 8 6 9",
+            "s 8 9 8 10",
+            "t 8 8",
+            "s 6 8 6 9",
+            "t 6 7",
+            "t 5 9",
+            "t 5 6",
+            "s 5 1 5 2",
+            "t 5 2",
+            "t 6 7",
+            "t 6 1",
+            "t 6 7",
+            "s 5 8 6 8",
+            "s 5 8 6 8",
+            "s 4 8 4 9",
+            "t 4 7",
+            "s 6 0 7 0",
+            "s 4 1 5 1"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 347,
+      "definitionSha256": "86a8b118096d0bc7c541661f358f0466f85820341234d8325b45b5e5bc91aeb4",
+      "attempts": [
+        {
+          "seed": 347037,
+          "outcome": "Out of moves",
+          "moves": 19,
+          "remaining": {
+            "crownlion": 11,
+            "riverfish": 8,
+            "floor": 70
+          },
+          "actions": [
+            "s 3 2 4 2",
+            "t 4 0",
+            "t 2 4",
+            "t 1 3",
+            "s 3 3 4 3",
+            "t 2 2",
+            "s 2 5 2 6",
+            "s 3 5 4 5",
+            "s 2 7 3 7",
+            "s 4 2 4 3",
+            "t 4 2",
+            "t 2 4",
+            "s 3 4 3 5",
+            "t 0 4",
+            "s 3 9 3 10",
+            "t 3 4",
+            "s 4 5 4 6",
+            "s 3 3 4 3",
+            "t 4 2"
+          ]
+        },
+        {
+          "seed": 347109,
+          "outcome": "Out of moves",
+          "moves": 19,
+          "remaining": {
+            "crownlion": 16,
+            "riverfish": 8,
+            "floor": 70
+          },
+          "actions": [
+            "s 3 2 4 2",
+            "t 4 0",
+            "s 1 4 2 4",
+            "s 3 3 3 4",
+            "s 2 5 3 5",
+            "t 3 3",
+            "s 3 4 4 4",
+            "t 2 5",
+            "s 3 2 4 2",
+            "s 3 4 4 4",
+            "s 3 5 3 6",
+            "s 3 1 4 1",
+            "s 3 5 4 5",
+            "s 4 6 4 7",
+            "s 3 5 3 6",
+            "s 3 5 3 6",
+            "s 4 7 4 8",
+            "s 5 7 5 8",
+            "s 4 8 5 8"
+          ]
+        },
+        {
+          "seed": 347173,
+          "outcome": "Won",
+          "moves": 19,
+          "remaining": {},
+          "actions": [
+            "s 3 2 4 2",
+            "t 4 0",
+            "s 3 4 4 4",
+            "s 2 3 2 4",
+            "s 3 4 3 5",
+            "s 2 5 3 5",
+            "t 3 5",
+            "s 3 2 3 3",
+            "s 4 7 4 8",
+            "s 2 1 2 2",
+            "t 4 7",
+            "s 1 4 2 4",
+            "s 0 6 1 6",
+            "s 2 6 3 6",
+            "s 5 3 5 4",
+            "t 5 3",
+            "s 3 8 4 8",
+            "s 3 2 4 2",
+            "s 5 6 5 7"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 348,
+      "definitionSha256": "39eb369680a54cb99e2de86f9c17ac1f4b365169281be34a2d5f81957794c6d8",
+      "attempts": [
+        {
+          "seed": 348037,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "mummy": 11,
+            "bloom": 1,
+            "volt": 36
+          },
+          "actions": [
+            "s 2 7 2 8",
+            "s 5 7 5 8",
+            "s 2 6 3 6",
+            "s 3 8 4 8",
+            "s 5 8 6 8",
+            "t 2 9",
+            "t 3 9",
+            "s 5 8 6 8",
+            "s 2 8 3 8",
+            "s 2 6 3 6",
+            "s 7 9 8 9",
+            "t 4 10",
+            "s 3 8 4 8",
+            "s 3 7 4 7",
+            "t 3 5",
+            "s 4 6 4 7",
+            "s 4 6 5 6",
+            "s 5 5 5 6",
+            "s 1 5 2 5",
+            "s 2 5 3 5",
+            "t 1 5"
+          ]
+        },
+        {
+          "seed": 348109,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "mummy": 28,
+            "launcher": 1,
+            "bloom": 7,
+            "volt": 36
+          },
+          "actions": [
+            "s 2 7 2 8",
+            "s 5 7 5 8",
+            "t 4 7",
+            "s 3 9 3 10",
+            "t 2 8",
+            "s 3 7 4 7",
+            "t 3 5",
+            "s 2 6 3 6",
+            "t 2 5",
+            "t 3 6",
+            "t 2 9",
+            "t 4 9",
+            "s 6 9 6 10",
+            "s 6 10 7 10",
+            "s 5 9 6 9",
+            "t 6 9",
+            "s 4 8 4 9",
+            "s 2 8 3 8",
+            "t 2 7",
+            "t 4 7",
+            "t 4 8"
+          ]
+        },
+        {
+          "seed": 348173,
+          "outcome": "Out of moves",
+          "moves": 21,
+          "remaining": {
+            "mummy": 27,
+            "launcher": 1,
+            "bloom": 8,
+            "volt": 36
+          },
+          "actions": [
+            "s 2 7 2 8",
+            "t 4 9",
+            "t 3 9",
+            "s 2 7 2 8",
+            "s 4 7 4 8",
+            "s 2 7 2 8",
+            "s 6 9 6 10",
+            "s 3 5 3 6",
+            "s 3 5 3 6",
+            "s 5 8 6 8",
+            "t 3 6",
+            "s 3 6 4 6",
+            "t 3 4",
+            "s 2 9 3 9",
+            "t 5 5",
+            "t 3 7",
+            "s 2 6 3 6",
+            "t 2 4",
+            "t 6 5",
+            "s 2 8 3 8",
+            "s 1 5 2 5"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 349,
+      "definitionSha256": "18a810a5939bd36e1dd36c447f574c123afa3fbb3cb38edc065ca70273518be6",
+      "attempts": [
+        {
+          "seed": 349037,
+          "outcome": "Out of moves",
+          "moves": 19,
+          "remaining": {
+            "crownlion": 11,
+            "crate": 10,
+            "sword": 8,
+            "floor": 60
+          },
+          "actions": [
+            "s 1 5 1 6",
+            "t 1 5",
+            "s 2 8 3 8",
+            "t 3 7",
+            "t 0 8",
+            "s 0 7 1 7",
+            "s 1 7 2 7",
+            "t 3 5",
+            "s 1 7 2 7",
+            "s 0 6 1 6",
+            "s 2 6 2 7",
+            "s 1 6 1 7",
+            "s 1 5 1 6",
+            "t 2 4",
+            "s 5 7 5 8",
+            "s 2 4 2 5",
+            "s 4 6 4 7",
+            "s 4 7 4 8",
+            "s 5 6 5 7"
+          ]
+        },
+        {
+          "seed": 349109,
+          "outcome": "Out of moves",
+          "moves": 19,
+          "remaining": {
+            "crownlion": 1,
+            "floor": 64
+          },
+          "actions": [
+            "s 1 5 1 6",
+            "t 1 5",
+            "s 2 8 3 8",
+            "t 3 7",
+            "s 2 5 2 6",
+            "t 1 5",
+            "t 3 8",
+            "s 0 5 1 5",
+            "s 4 7 4 8",
+            "t 4 5",
+            "s 0 6 1 6",
+            "s 0 5 0 6",
+            "s 2 3 2 4",
+            "t 5 5",
+            "t 5 4",
+            "s 2 8 2 9",
+            "s 3 7 4 7",
+            "s 5 4 6 4",
+            "s 5 6 6 6"
+          ]
+        },
+        {
+          "seed": 349173,
+          "outcome": "Out of moves",
+          "moves": 19,
+          "remaining": {
+            "syrupbottle": 1,
+            "crownlion": 13,
+            "crate": 11,
+            "sword": 10,
+            "floor": 66
+          },
+          "actions": [
+            "s 1 5 1 6",
+            "t 1 5",
+            "s 2 6 3 6",
+            "t 3 6",
+            "t 2 6",
+            "s 3 6 4 6",
+            "t 4 5",
+            "s 0 6 0 7",
+            "s 2 8 2 9",
+            "t 2 8",
+            "s 0 7 1 7",
+            "s 4 8 5 8",
+            "s 1 5 2 5",
+            "s 4 8 5 8",
+            "s 3 8 4 8",
+            "t 1 5",
+            "s 0 5 0 6",
+            "t 0 4",
+            "s 5 6 5 7"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 350,
+      "definitionSha256": "4ad25c6153bd42d269082168e4f73fc5c51eaf783091a3bb28ccf7e57ef01685",
+      "attempts": [
+        {
+          "seed": 350037,
+          "outcome": "Out of moves",
+          "moves": 16,
+          "remaining": {
+            "lockergem": 49,
+            "diamondcase": 2,
+            "rainlight": 2,
+            "laser": 2,
+            "petal": 27
+          },
+          "actions": [
+            "s 5 8 6 8",
+            "s 6 6 6 7",
+            "t 6 7",
+            "s 6 8 6 9",
+            "t 6 8",
+            "s 7 4 8 4",
+            "t 7 7",
+            "t 8 7",
+            "s 6 7 6 8",
+            "t 7 4",
+            "t 6 4",
+            "s 4 6 5 6",
+            "s 4 6 4 7",
+            "t 4 6",
+            "s 3 6 3 7",
+            "s 3 4 4 4"
+          ]
+        },
+        {
+          "seed": 350109,
+          "outcome": "Out of moves",
+          "moves": 16,
+          "remaining": {
+            "lockergem": 43,
+            "diamondcase": 2,
+            "rainlight": 1,
+            "laser": 2,
+            "petal": 21
+          },
+          "actions": [
+            "s 5 8 6 8",
+            "s 6 6 6 7",
+            "s 6 7 7 7",
+            "t 5 6",
+            "s 4 8 5 8",
+            "t 6 6",
+            "t 4 9",
+            "s 6 8 7 8",
+            "t 7 8",
+            "t 4 9",
+            "s 3 8 4 8",
+            "s 7 5 7 6",
+            "s 5 7 6 7",
+            "t 5 5",
+            "s 4 8 5 8",
+            "t 1 6"
+          ]
+        },
+        {
+          "seed": 350173,
+          "outcome": "Out of moves",
+          "moves": 16,
+          "remaining": {
+            "lockergem": 51,
+            "diamondcase": 2,
+            "laser": 2,
+            "petal": 20
+          },
+          "actions": [
+            "s 5 8 6 8",
+            "s 4 8 5 8",
+            "s 6 8 6 9",
+            "t 3 7",
+            "t 5 6",
+            "s 7 8 7 9",
+            "s 7 5 7 6",
+            "s 6 4 7 4",
+            "t 5 4",
+            "t 2 9",
+            "s 1 7 2 7",
+            "s 6 8 6 9",
+            "t 6 9",
+            "t 5 6",
+            "s 4 6 5 6",
+            "s 3 8 3 9"
+          ]
+        }
+      ]
+    }
+  ]
+}

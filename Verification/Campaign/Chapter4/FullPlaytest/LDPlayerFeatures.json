@@ -1,0 +1,253 @@
+{
+  "apkSHA256": "f9ae52391f9e7288eb418abd327efb460b8ed548aa0d884fc693fc119d028ab8",
+  "instances": 1,
+  "playbackSpeed": 1,
+  "cases": {
+    "frost-lesson": {
+      "level": 161,
+      "damagedPanes": 3,
+      "healedPanes": 3,
+      "startingPowers": [
+        "Rocket",
+        "Rainbow Orb"
+      ],
+      "status": "passed",
+      "directory": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\frost-lesson\\221906",
+      "endedAt": "2026-12-03T22:20:05+00:00",
+      "captures": {
+        "Damaged": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\frost-lesson\\221906\\Damaged.webp",
+          "sha256": "64cd02a36cec4269570fd6eb596548d41a07688079e5da73ac333e417486b4d3",
+          "publishedPath": "FeatureCaptures/L161-ThreeCrackedPanes.webp"
+        },
+        "HealedWithStartingPowers": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\frost-lesson\\221906\\HealedWithStartingPowers.webp",
+          "sha256": "a883c719fd3273c98051cfb49c351ae8a56ba55a37165543807998edface9234",
+          "publishedPath": "FeatureCaptures/L161-DeferredRocketAndOrb.webp"
+        }
+      }
+    },
+    "frost-chamber": {
+      "level": 169,
+      "panesBroken": 85,
+      "revealedTargets": {
+        "egg": 15,
+        "floor": 44,
+        "frosttrellis": 0,
+        "ironseal": 44,
+        "pumpkin": 15
+      },
+      "status": "passed",
+      "directory": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\frost-chamber\\221741",
+      "endedAt": "2026-12-03T22:18:28+00:00",
+      "captures": {
+        "ChamberOpened": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\frost-chamber\\221741\\ChamberOpened.webp",
+          "sha256": "435cbc867fbc4d2eb478b007ab1f510fa00baed6066f0e38412b48a9ea0da770",
+          "publishedPath": "FeatureCaptures/L169-ChamberOpened.webp"
+        }
+      }
+    },
+    "reel-wind": {
+      "level": 181,
+      "status": "passed",
+      "directory": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\reel-wind\\222005",
+      "endedAt": "2026-12-03T22:20:54+00:00",
+      "changedReelFootprintCells": 25,
+      "captures": {
+        "Wound": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\reel-wind\\222005\\Wound.webp",
+          "sha256": "651488bc8c7a69e7f442e5df77b4c8494467543d1de539f0dc294154c3e211ad",
+          "publishedPath": "FeatureCaptures/L181-ReelWound.webp"
+        }
+      }
+    },
+    "reel-and-tools": {
+      "level": 182,
+      "reelBedsCreated": 24,
+      "startingPower": "Rocket",
+      "tools": [
+        {
+          "tool": "Hammer",
+          "stockAfter": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "movesAfter": 39,
+          "goals": {
+            "crate": 24,
+            "petal": 24
+          }
+        },
+        {
+          "tool": "Axe",
+          "stockAfter": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "movesAfter": 39,
+          "goals": {
+            "crate": 23,
+            "petal": 19
+          }
+        },
+        {
+          "tool": "Ram",
+          "stockAfter": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "movesAfter": 39,
+          "goals": {
+            "crate": 22,
+            "petal": 19
+          }
+        },
+        {
+          "tool": "Atlas",
+          "stockAfter": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "movesAfter": 39,
+          "goals": {
+            "crate": 22,
+            "petal": 19
+          }
+        }
+      ],
+      "status": "passed",
+      "directory": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\reel-and-tools\\222054",
+      "endedAt": "2026-12-03T22:22:04+00:00",
+      "captures": {
+        "BedsAndStartingRocket": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\reel-and-tools\\222054\\BedsAndStartingRocket.webp",
+          "sha256": "5c8a79e6076ecd478e02ca3e24f4d30d77e79d95926cf1d40af1f81f00cc29f7",
+          "publishedPath": "FeatureCaptures/L182-BedsAndStartingRocket.webp"
+        },
+        "AfterAtlas": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\reel-and-tools\\222054\\AfterAtlas.webp",
+          "sha256": "f4c056d28c025522fda6df3e8150a9c91b6dc2a4772cdb441428913741360d78",
+          "publishedPath": "FeatureCaptures/L182-AllFourToolsUsed.webp"
+        }
+      }
+    },
+    "continue": {
+      "level": 151,
+      "costInQaCoins": 900,
+      "extraMoves": 5,
+      "canContinueAfterRelaunch": true,
+      "status": "passed",
+      "directory": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\continue\\222204",
+      "endedAt": "2026-12-03T22:24:20+00:00",
+      "captures": {
+        "RestoredContinueOffer": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\continue\\222204\\RestoredContinueOffer.webp",
+          "sha256": "80aaaa69f78da603e3d12798bb8cd6f4dce130fad59c37c669e53407d5589da1",
+          "publishedPath": "FeatureCaptures/L151-RestoredContinueOffer.webp"
+        },
+        "RestoredPurchasedBoard": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\continue\\222204\\RestoredPurchasedBoard.webp",
+          "sha256": "bb759258d7343528866ac88c34ceb6221f44de8c60042bd1f8665fcd4e3e54f5",
+          "publishedPath": "FeatureCaptures/L151-ContinueRestoredBoard.webp"
+        }
+      }
+    },
+    "finale": {
+      "level": 200,
+      "movesUsed": 13,
+      "seed": 2087501067,
+      "rewardsAfterRelaunch": {
+        "completed": 200,
+        "coins": 3550,
+        "stars": 200,
+        "lives": 5,
+        "tools": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "starting": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "chapterChest": 0
+      },
+      "nextLevel": 201,
+      "status": "passed",
+      "relaunchQualification": "Initial LDPlayer native crash after the saved chapter reward",
+      "nativeCrashTrace": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\finale\\222420\\RelaunchNativeCrash.log",
+      "repeatColdLaunches": [
+        {
+          "repeatLaunch": 1,
+          "startedAt": "2026-12-03T22:31:19+00:00",
+          "amStart": "Starting: Intent { cmp=com.heartoftherain.chapter4review/com.unity3d.player.UnityPlayerActivity }\r\nStatus: timeout\r\nLaunchState: UNKNOWN (-1)\r\nActivity: com.heartoftherain.chapter4review/com.unity3d.player.UnityPlayerActivity\r\nWaitTime: 16680\r\nComplete\r\n",
+          "status": "failed",
+          "error": "RuntimeError: Timed out waiting for settled Android state",
+          "endedAt": "2026-12-03T22:32:54+00:00",
+          "nativeCrashLogChanged": false
+        },
+        {
+          "repeatLaunch": 2,
+          "startedAt": "2026-12-03T22:32:55+00:00",
+          "amStart": "Starting: Intent { cmp=com.heartoftherain.chapter4review/com.unity3d.player.UnityPlayerActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.heartoftherain.chapter4review/com.unity3d.player.UnityPlayerActivity\r\nTotalTime: 12103\r\nWaitTime: 12157\r\nComplete\r\n",
+          "status": "passed",
+          "endedAt": "2026-12-03T22:34:15+00:00",
+          "nativeCrashLogChanged": false
+        },
+        {
+          "repeatLaunch": 3,
+          "startedAt": "2026-12-03T22:34:16+00:00",
+          "amStart": "Starting: Intent { cmp=com.heartoftherain.chapter4review/com.unity3d.player.UnityPlayerActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.heartoftherain.chapter4review/com.unity3d.player.UnityPlayerActivity\r\nTotalTime: 3448\r\nWaitTime: 3529\r\nComplete\r\n",
+          "status": "passed",
+          "endedAt": "2026-12-03T22:34:38+00:00",
+          "nativeCrashLogChanged": false
+        }
+      ],
+      "directory": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\finale\\222420",
+      "endedAt": "2026-12-03T22:34:42+00:00",
+      "captures": {
+        "Finale": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\finale\\222420\\Finale.webp",
+          "sha256": "be6bc6c3d900344b8cc52695962f9f0afc508b64b93b2522a64dea7afcd063b7",
+          "publishedPath": "FeatureCaptures/L200-Finale.webp"
+        },
+        "ChapterChest": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\finale\\222420\\ChapterChest.webp",
+          "sha256": "6c4fb2706147a50bb3d48f0dea4701568cba513d0afd9d4b6288eac5c1c514e8",
+          "publishedPath": "FeatureCaptures/L200-ChapterChest.webp"
+        },
+        "ColdRelaunch3": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\finale\\222420\\ColdRelaunch3.webp",
+          "sha256": "3be92281586df9d771468ecea3db01dde84322276a9d28a5f2f0ad5b2bb46e69",
+          "publishedPath": "FeatureCaptures/L200-ColdRelaunch.webp"
+        },
+        "Level201Frontier": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\finale\\222420\\Level201Frontier.webp",
+          "sha256": "62496e03cea684c4049ec686d898c226b0fdfdd2fac1b3dc5f91c7dcd18c3433",
+          "publishedPath": "FeatureCaptures/L200-Level201Frontier.webp"
+        }
+      },
+      "publishedNativeCrashTrace": {
+        "path": "LDPlayerColdStartTrace.txt",
+        "sha256": "009a8551d75bd22ba984c25bf8248368fdb3ea824a099d7f7ba819f37178182c"
+      }
+    }
+  },
+  "runtimeErrors": {
+    "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\AndroidFeatures\\RuntimeErrors.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  }
+}

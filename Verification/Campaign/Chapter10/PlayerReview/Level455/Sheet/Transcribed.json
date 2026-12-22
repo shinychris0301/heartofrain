@@ -1,0 +1,83 @@
+{
+  "editor": "Unity 2022.3.62f3",
+  "level": 455,
+  "seed": 455037,
+  "source": "Reconstructed visible chambers. Golden Heart targeting and refills.",
+  "editorScriptSHA256": "3b5b55710554c3c37d19e5ace9a7d688e78c3c99e6bf2e5c29fc73862374bb78",
+  "editorLog": [
+    "TRANSCRIBED455_SWAP 10 frames=110 first=8 end=5 before=8cf037197ae85f95 after=98ddddd33e37b506",
+    "TRANSCRIBED455_SWAP 7 frames=85 first=0 end=0 before=23edaf4c5dc94f44 after=ed9244e410ba5228",
+    "TRANSCRIBED455_OK"
+  ],
+  "fps": 24,
+  "width": 720,
+  "height": 1600,
+  "clips": {
+    "Move10.mp4": {
+      "frames": 110,
+      "sha256": "fc7e3e25611354bcbd8c2d0103010e9f67ff21de8adf1c6f069c5ea64e5e2936"
+    },
+    "Move7.mp4": {
+      "frames": 85,
+      "sha256": "484cbca485191d9dec47eb0c25c13cb9b8f7e970e737784159014353a2ef98bc"
+    }
+  },
+  "stills": {
+    "Move10-Before.png": {
+      "move": "10",
+      "frame": "0",
+      "seconds": "0.000000",
+      "clock": "1.195238",
+      "sha256": "4d80a685c373e415432378fe1f1ade89d742a584b00cdf301edf3ca71de67979"
+    },
+    "Move10-Hit.png": {
+      "move": "10",
+      "frame": "63",
+      "seconds": "2.541669",
+      "clock": "3.778574",
+      "sha256": "c174132af0be83835f237fd3ae92ad1b04159243c01a2d061ce37f94b3e9e058"
+    },
+    "Move10-Wave.png": {
+      "move": "10",
+      "frame": "69",
+      "seconds": "2.791669",
+      "clock": "4.028574",
+      "sha256": "2287aeb8ee8f71d9e0c6f0c0c7aadf7ae1f568f19391c2d2f085122afc58ae1a"
+    },
+    "Move10-After.png": {
+      "move": "10",
+      "frame": "109",
+      "seconds": "4.458331",
+      "clock": "5.695235",
+      "sha256": "78bd25b3d60eea6e1337edab94831f519828e2395f59055834d03589f3ffea34"
+    },
+    "Move7-Before.png": {
+      "move": "7",
+      "frame": "0",
+      "seconds": "0.000000",
+      "clock": "1.018200",
+      "sha256": "f9683ec743c5cc01a273bd5750dd871d416a9a6fe2e6c825b4b6f3387db2d0f5"
+    },
+    "Move7-Hit.png": {
+      "move": "7",
+      "frame": "39",
+      "seconds": "1.541667",
+      "clock": "2.601534",
+      "sha256": "f4b0215084f507285e586b5739bd0507abbcc5def87a25ca0acf8f4a052d10e9"
+    },
+    "Move7-Wave.png": {
+      "move": "7",
+      "frame": "42",
+      "seconds": "1.666667",
+      "clock": "2.726534",
+      "sha256": "03cc2165f265d7e6e068bee8c00f51a7e2b8aacd651e4cdaa258bf6004bd657f"
+    },
+    "Move7-After.png": {
+      "move": "7",
+      "frame": "84",
+      "seconds": "3.416668",
+      "clock": "4.476535",
+      "sha256": "e9b9857bde1388fa080896781d820bf205ba3f47003f0b89be0feb539ee50ece"
+    }
+  }
+}

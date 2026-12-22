@@ -1,0 +1,53 @@
+{
+  "editor": "Unity 2022.3.62f3",
+  "level": 455,
+  "sampleHz": 120,
+  "videoFps": 24,
+  "editorScriptSHA256": "94a2f0c3505f94838ff8a9981ffe6a765e5bdc8a38afa7f7bce610442e1c7fe7",
+  "editorLog": [
+    "TRACK455_TRIAL 78 frames=55 seed=978527099 before=614d1258fdc6bd8c after=e1904d0f68a4bd31",
+    "TRACK455_TRIAL 33 frames=55 seed=3114823287 before=3855ced388703004 after=f63875f533770e19",
+    "TRACK455_OK"
+  ],
+  "assemblySHA256": "5db8f200048d8053dfe4b28ff47e5a094662f558a58d4f1ee10abd0b1d6e5119",
+  "width": 720,
+  "height": 1600,
+  "clips": {
+    "Trial78.mp4": {
+      "frames": 55,
+      "sha256": "be7e9edc8d75833a08f831e2643d0c74622f1e18a19caa0ac136fae38d718d02"
+    },
+    "Trial33.mp4": {
+      "frames": 55,
+      "sha256": "362b1ed1229b62d9f662e077653f93e913ece703756abdfe62f92d8a87dcb5ed"
+    }
+  },
+  "stills": {
+    "Trial78.png": {
+      "request": 14,
+      "drawSample": {
+        "trial": "78",
+        "frame": "15",
+        "seconds": "0.633333",
+        "clock": "1.482193",
+        "rollAge": "0.027618"
+      },
+      "key": "emeraldSleeveChip419",
+      "drawsAtOnset": 10,
+      "sha256": "ca5eb52c03d7177dbf65460aeb6045cc4078b17a76b0310e1079f8a344bb54c1"
+    },
+    "Trial33.png": {
+      "request": 19,
+      "drawSample": {
+        "trial": "33",
+        "frame": "20",
+        "seconds": "2.366682",
+        "clock": "3.207820",
+        "rollAge": "0.066682"
+      },
+      "key": "cameraBindingHalo",
+      "drawsAtOnset": 1,
+      "sha256": "76333032bc3c0a66e749b878ba94f87bd5c114b163c415727c7c3a18bbc63a16"
+    }
+  }
+}

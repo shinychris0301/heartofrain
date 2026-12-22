@@ -1,0 +1,496 @@
+{
+  "serial": "127.0.0.1:5589",
+  "guest": "HeartRainChapter3Text376",
+  "instances": 1,
+  "apkSHA256": "1e506a49b8e8c1853bf626f117dafe20b1058660b9cb2c314d1c4e642979cf9c",
+  "unity": "2022.3.62f3",
+  "package": "com.heartoftherain.chapter4review",
+  "input": "Android touchscreen taps and swipes through Home and GameplayScreen",
+  "viewport": [
+    900,
+    1600
+  ],
+  "boardPlaybackSpeed": 6,
+  "fullAttempts": 11,
+  "clears": 3,
+  "levels": [
+    {
+      "level": 151,
+      "seed": 819913104,
+      "movesUsed": 22,
+      "moveBudget": 22,
+      "result": "Lost",
+      "coins": 0,
+      "lives": -1,
+      "stars": 0,
+      "terminalGoals": [
+        {
+          "family": "emerald",
+          "count": 0
+        },
+        {
+          "family": "ironseal",
+          "count": 53
+        },
+        {
+          "family": "volt",
+          "count": 20
+        }
+      ],
+      "observedEffects": [
+        "coil",
+        "emerald",
+        "ironseal",
+        "Volt"
+      ],
+      "attemptSHA256": "3338ed30c207a7ea483b452f8c1c51db9bea4dd0ae1386f37a53e57ba3a4ef36",
+      "frame": "LDPlayer/L151-Opening.webp",
+      "frameSHA256": "bda5a1a32c3926f6bbcea9f7604f88d5933fce6ed2f1d3d226127a9de665840a"
+    },
+    {
+      "level": 152,
+      "seed": 3473854610,
+      "movesUsed": 21,
+      "moveBudget": 21,
+      "result": "Lost",
+      "coins": 0,
+      "lives": -1,
+      "stars": 0,
+      "terminalGoals": [
+        {
+          "family": "floor",
+          "count": 74
+        },
+        {
+          "family": "launcher",
+          "count": 0
+        },
+        {
+          "family": "pumpkin",
+          "count": 0
+        },
+        {
+          "family": "sculpture",
+          "count": 5
+        },
+        {
+          "family": "syrupbottle",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "launcher",
+        "Pod",
+        "pumpkin",
+        "sculpture",
+        "syrupbottle"
+      ],
+      "attemptSHA256": "a16c3cfc85d3bfade400c2961cfb8c3e88aee1a9f7c6529168672dada71b45c7"
+    },
+    {
+      "level": 153,
+      "seed": 946533739,
+      "movesUsed": 26,
+      "moveBudget": 26,
+      "result": "Lost",
+      "coins": 0,
+      "lives": -1,
+      "stars": 0,
+      "terminalGoals": [
+        {
+          "family": "crate",
+          "count": 0
+        },
+        {
+          "family": "ghost",
+          "count": 3
+        },
+        {
+          "family": "ironseal",
+          "count": 22
+        },
+        {
+          "family": "rainlight",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "cabinet",
+        "crate",
+        "ghostbox"
+      ],
+      "attemptSHA256": "3f0535472301babf18a12d1a0a79dc3b057694218afdef284c402347baf865ab"
+    },
+    {
+      "level": 160,
+      "seed": 1537331216,
+      "movesUsed": 20,
+      "moveBudget": 20,
+      "result": "Lost",
+      "coins": 0,
+      "lives": -1,
+      "stars": 0,
+      "terminalGoals": [
+        {
+          "family": "camera",
+          "count": 2
+        },
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "lockergem",
+          "count": 50
+        },
+        {
+          "family": "pumpkin",
+          "count": 1
+        },
+        {
+          "family": "sculpture",
+          "count": 14
+        }
+      ],
+      "observedEffects": [
+        "camera",
+        "cameraBinding",
+        "laser",
+        "locker",
+        "pumpkin",
+        "sculpture",
+        "Seeker"
+      ],
+      "attemptSHA256": "c520c9ee3d3e3e0e205464275bef9fb045d2ad4dad97038981ada4e985b7de4d"
+    },
+    {
+      "level": 161,
+      "seed": 3274332646,
+      "movesUsed": 26,
+      "moveBudget": 26,
+      "result": "Lost",
+      "coins": 0,
+      "lives": -1,
+      "stars": 0,
+      "terminalGoals": [
+        {
+          "family": "frosttrellis",
+          "count": 18
+        }
+      ],
+      "observedEffects": [
+        "frosttrellis"
+      ],
+      "attemptSHA256": "802d408deb211d9475306a2550af6d7f6fb27a97cab4ec6899ac524181a08611",
+      "firstTwoMoves": [
+        {
+          "kind": "swap",
+          "goals": [
+            {
+              "family": "frosttrellis",
+              "count": 36
+            }
+          ]
+        },
+        {
+          "kind": "swap",
+          "goals": [
+            {
+              "family": "frosttrellis",
+              "count": 36
+            }
+          ]
+        }
+      ],
+      "frame": "LDPlayer/L161-Opening.webp",
+      "frameSHA256": "b5b24bbe2af04b3997ebe2b6b43e8e9110087c66d87444bb490eaddef54716fa"
+    },
+    {
+      "level": 169,
+      "seed": 25838141,
+      "movesUsed": 21,
+      "moveBudget": 21,
+      "result": "Lost",
+      "coins": 0,
+      "lives": -1,
+      "stars": 0,
+      "terminalGoals": [
+        {
+          "family": "egg",
+          "count": 0
+        },
+        {
+          "family": "floor",
+          "count": 17
+        },
+        {
+          "family": "frosttrellis",
+          "count": 0
+        },
+        {
+          "family": "ironseal",
+          "count": 6
+        },
+        {
+          "family": "pumpkin",
+          "count": 3
+        }
+      ],
+      "observedEffects": [
+        "egg",
+        "frosttrellis",
+        "ironseal",
+        "pumpkin"
+      ],
+      "attemptSHA256": "d00c9ead740dfc37576f45b1cbece954ca7fd85bcebfea1e99a747ebe0a0331b",
+      "firstTwoMoves": [
+        {
+          "kind": "tap",
+          "goals": [
+            {
+              "family": "egg",
+              "count": 15
+            },
+            {
+              "family": "floor",
+              "count": 44
+            },
+            {
+              "family": "frosttrellis",
+              "count": 0
+            },
+            {
+              "family": "ironseal",
+              "count": 44
+            },
+            {
+              "family": "pumpkin",
+              "count": 15
+            }
+          ]
+        },
+        {
+          "kind": "swap",
+          "goals": [
+            {
+              "family": "egg",
+              "count": 13
+            },
+            {
+              "family": "floor",
+              "count": 44
+            },
+            {
+              "family": "frosttrellis",
+              "count": 0
+            },
+            {
+              "family": "ironseal",
+              "count": 44
+            },
+            {
+              "family": "pumpkin",
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 181,
+      "seed": 34815874,
+      "movesUsed": 17,
+      "moveBudget": 25,
+      "result": "Won",
+      "coins": 50,
+      "lives": 0,
+      "stars": 1,
+      "terminalGoals": [],
+      "observedEffects": [],
+      "attemptSHA256": "200fc498cb66ecf3b9583e271d30ce02171d0983a77cc78d76c5815d7ad4048d",
+      "firstTwoMoves": [
+        {
+          "kind": "swap",
+          "goals": [
+            {
+              "family": "petal",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "kind": "swap",
+          "goals": [
+            {
+              "family": "petal",
+              "count": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 182,
+      "seed": 563713355,
+      "movesUsed": 25,
+      "moveBudget": 40,
+      "result": "Won",
+      "coins": 50,
+      "lives": 0,
+      "stars": 1,
+      "terminalGoals": [],
+      "observedEffects": [],
+      "attemptSHA256": "c3915b61cf22280dbe31d335f28a696912a1e2b6687636125f0ae29cad767cf3",
+      "firstTwoMoves": [
+        {
+          "kind": "swap",
+          "goals": [
+            {
+              "family": "crate",
+              "count": 24
+            },
+            {
+              "family": "petal",
+              "count": 24
+            }
+          ]
+        },
+        {
+          "kind": "swap",
+          "goals": [
+            {
+              "family": "crate",
+              "count": 24
+            },
+            {
+              "family": "petal",
+              "count": 18
+            }
+          ]
+        }
+      ],
+      "frame": "LDPlayer/L182-Opening.webp",
+      "frameSHA256": "59595c840980bf26335e87d251cf9806bff2569eade87d8b838d41bb812c1844"
+    },
+    {
+      "level": 185,
+      "seed": 1931962258,
+      "movesUsed": 24,
+      "moveBudget": 40,
+      "result": "Won",
+      "coins": 50,
+      "lives": 0,
+      "stars": 1,
+      "terminalGoals": [],
+      "observedEffects": [],
+      "attemptSHA256": "e3b9aeefe84ba4a098cf4d45a79eb1b6f4e3e325cd81b20725a5926efd96aa13",
+      "firstTwoMoves": [
+        {
+          "kind": "swap",
+          "goals": [
+            {
+              "family": "crate",
+              "count": 15
+            },
+            {
+              "family": "watchlantern",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "kind": "swap",
+          "goals": [
+            {
+              "family": "crate",
+              "count": 15
+            },
+            {
+              "family": "watchlantern",
+              "count": 3
+            }
+          ]
+        }
+      ],
+      "frame": "LDPlayer/L185-Opening.webp",
+      "frameSHA256": "b8f9a22f18aef31c3b45263af83ac327f6b7e208c825d14ead4217c662a6bf96"
+    },
+    {
+      "level": 190,
+      "seed": 1095125699,
+      "movesUsed": 21,
+      "moveBudget": 21,
+      "result": "Lost",
+      "coins": 0,
+      "lives": -1,
+      "stars": 0,
+      "terminalGoals": [
+        {
+          "family": "crate",
+          "count": 12
+        },
+        {
+          "family": "lockergem",
+          "count": 18
+        },
+        {
+          "family": "pumpkin",
+          "count": 5
+        },
+        {
+          "family": "watchlantern",
+          "count": 3
+        }
+      ],
+      "observedEffects": [
+        "crate",
+        "locker",
+        "pumpkin",
+        "Seeker",
+        "watchlantern"
+      ],
+      "attemptSHA256": "c41bc7ca45879da0702a013b2158bf62fc6ccd8f8913f171e0056422d0db77db",
+      "frame": "LDPlayer/L190-Terminal.webp",
+      "frameSHA256": "17b39e4aed2d2a6a2541a0744d501c2e6c43ad3a5b95e5d7f3579c7e33eaf48c"
+    },
+    {
+      "level": 200,
+      "seed": 3037493502,
+      "movesUsed": 25,
+      "moveBudget": 25,
+      "result": "Lost",
+      "coins": 0,
+      "lives": -1,
+      "stars": 0,
+      "terminalGoals": [
+        {
+          "family": "camera",
+          "count": 3
+        },
+        {
+          "family": "lockergem",
+          "count": 28
+        },
+        {
+          "family": "petal",
+          "count": 2
+        },
+        {
+          "family": "watchlantern",
+          "count": 5
+        }
+      ],
+      "observedEffects": [
+        "blossomreel",
+        "camera",
+        "cameraBinding",
+        "locker",
+        "petal",
+        "watchlantern"
+      ],
+      "attemptSHA256": "241b98d942be2c46aa2820c922769310b9f454408846bebbe2f1d6e2ce147494",
+      "frame": "LDPlayer/L200-Opening.webp",
+      "frameSHA256": "f99a149c936a9dd8e5305b723a4f81bc0b07cbf8c8c141785776ca8e8f4aea06"
+    }
+  ]
+}

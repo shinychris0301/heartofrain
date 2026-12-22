@@ -1,0 +1,78 @@
+{
+  "editor": "Unity 2022.3.62f3",
+  "game": "Golden Heart",
+  "level": 455,
+  "editorScriptSHA256": "3cfe5c3787f76e69650caf973976f22662b06fe57b8ffb62bf650b03c96761a5",
+  "editorLog": [
+    "SHEET455_MOVE 1 frames=0 pins=12",
+    "SHEET455_MOVE 2 frames=0 pins=12",
+    "SHEET455_MOVE 3 frames=40 pins=8",
+    "SHEET455_MOVE 4 frames=49 pins=4",
+    "SHEET455_MOVE 5 frames=83 pins=0",
+    "SHEET455_OK frames=172 pins=12 reveals=1"
+  ],
+  "fps": 24,
+  "width": 720,
+  "height": 1600,
+  "clips": {
+    "Move3.mp4": {
+      "frames": 40,
+      "complete": false,
+      "sha256": "dd1a11d0193bf0e7c46ff5d433821a43e5a13aa3244924aff236b4d0c1c03c65"
+    },
+    "Move4.mp4": {
+      "frames": 49,
+      "complete": true,
+      "sha256": "df11ac0ba1dc2f63ad33584550b5164c991202550466ceaf3bcc13676681cdf6"
+    },
+    "Move5.mp4": {
+      "frames": 83,
+      "complete": true,
+      "sha256": "a5c7f45851fa07c65b83fffb460b8e64fb10b444f1227c59591e808a47f407f8"
+    }
+  },
+  "stills": {
+    "AllPins.png": {
+      "turn": "3",
+      "frame": "0",
+      "seconds": "0.000000",
+      "clock": "5.530402",
+      "sha256": "30215d3bc36dc84ade61553a64c26cc99d69f573cf52bed128085a4cffcfa166"
+    },
+    "FourPins.png": {
+      "turn": "5",
+      "frame": "0",
+      "seconds": "0.000000",
+      "clock": "10.453190",
+      "sha256": "2479278fc41e73d6d35486dd96fe201eecf9c3fbda9ef47a0b99864bdb405753"
+    },
+    "OnePin.png": {
+      "turn": "5",
+      "frame": "26",
+      "seconds": "1.000007",
+      "clock": "11.494860",
+      "sha256": "ecd9853891eea299403eecd9a1ef66b37edae523918479b7fd27ebce1e5a9dcd"
+    },
+    "Release.png": {
+      "turn": "5",
+      "frame": "34",
+      "seconds": "1.333342",
+      "clock": "11.828190",
+      "sha256": "70f4684df7cbd969cf48bdebb1eb436da726d3ce987ba6a45d5ed5cdd145d282"
+    },
+    "Rollers.png": {
+      "turn": "5",
+      "frame": "40",
+      "seconds": "1.583344",
+      "clock": "12.078200",
+      "sha256": "9afb6fe74045e2075469b9c11d99059310e3b89a840baafce20cce2e639095f9"
+    },
+    "After.png": {
+      "turn": "5",
+      "frame": "64",
+      "seconds": "2.583350",
+      "clock": "13.078200",
+      "sha256": "379e407749070c9b4b64f7c6e342434f43c0bee0bf9796e696545dec33510345"
+    }
+  }
+}

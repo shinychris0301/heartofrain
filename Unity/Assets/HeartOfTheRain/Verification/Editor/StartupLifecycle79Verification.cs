@@ -118,7 +118,7 @@ namespace HeartOfTheRain.Verification {
             if(installedChecked)return;Check(!game.VerificationStartupPending&&game.VerificationStartupQueue.Length==expectedQueue.Length,"Worker result installs one complete tail");
             row.installedQueueHash=QueueHash(game.VerificationStartupQueue);row.exactQueue=row.installedQueueHash==row.expectedQueueHash;Check(row.exactQueue,"Installed full queue equals synchronous construction");
             var trace=game.VerificationStartup;Check(trace.workerThreadId!=0&&trace.workerThreadId!=trace.callerThreadId&&trace.callerThreadId==mainThread,"Compilation and dependency planning execute on another managed thread");
-            long startTrigger=trace.startedWithoutCameraWitness?trace.headEndedTicks:trace.cameraWitnessTicks;
+            long startTrigger=trace.startedWithoutCameraWitness?trace.headSubmittedTicks:trace.cameraWitnessTicks;
             Check(startTrigger>0&&trace.workerStartedTicks>=startTrigger&&trace.tailInstalledTicks>=trace.workerFinishedTicks,"Worker and tail installation follow the startup trigger");installedChecked=true;
         }
         static void Tick(){try{
@@ -164,10 +164,10 @@ namespace HeartOfTheRain.Verification {
                 case 9:
                     if(elapsed<.20)return;Check(game.Paused&&Math.Abs(Field<float>("clock")-pauseClock)<.00001f&&settled==0,"Pause remains stable after tail installation");game.SetPause(false);Next(3);break;
                 case 10:
-                    if(elapsed>5)throw new TimeoutException("Camera fallback did not start the worker after the swap");
+                    if(elapsed>5)throw new TimeoutException("Camera fallback did not start the worker after pose submission");
                     if(Volatile.Read(ref gate.entered)==0)return;
                     var fallback=game.VerificationStartup;
-                    Check(fallback.startedWithoutCameraWitness&&fallback.held&&fallback.headEndedFrame>0&&fallback.jobStartedFrame>fallback.headEndedFrame&&fallback.cameraWitnessFrame==0&&cameraEvents==0,"Fallback starts only after the submitted swap finishes without a camera witness");
+                    Check(fallback.startedWithoutCameraWitness&&fallback.headSubmittedFrame>0&&fallback.jobStartedFrame==fallback.headSubmittedFrame+1&&fallback.cameraWitnessFrame==0&&cameraEvents==0,"Fallback starts on the frame after pose submission without waiting for the swap to finish");
                     RapidInput();gate.release.Set();Next(3);break;
             }
         }catch(Exception error){Finish(error.ToString());}}

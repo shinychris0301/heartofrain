@@ -1,0 +1,11 @@
+# Golden Seeker combination model checks
+
+The four native Editor suites passed 10,602 checks in Unity 2022.3.62f3. Swiping two Golden Seekers horizontally or vertically in either direction consumed the two sources and one move. Each of five Golden flights hit a different eligible crate once at arrival. Restoring the checkpoint reproduced both target order and the settled board. [Targeting results](TargetPriority.json)
+
+The same fixtures covered obstacle, power-up and ordinary-tile target priorities. On a four-cell board, two remote crates each took one hit and three children dispersed. On a two-cell board, the pair was the only legal swap and all five children dispersed. A separate creation test retained the two flights of a single Golden Seeker. [Mixed-swap results](MixedSwapChecks.json.gz) · [Single-Seeker and Chapter 1 checks](SeekerAlternation.json)
+
+Playback timing passed for 15 combinations on each of the ordinary and Turtle playback paths, including Golden + Golden. [Timing results](ComboTiming.json)
+
+The full historical legal-swap suite also ran against the build 420 model and the model with the new combination. Both runs reached level 26, where the fixture asks for the first ordinary swap on a board that opens with six tappable Rockets and zero legal swaps. All 175 completed turn and final-state hash comparisons and all 451 legal-swap and checkpoint records matched between these two runs. Both runs differed from the suite’s archived checkpoint 73 expectations. The focused targeting suite exercised the two-cell Golden-pair guard directly. [Comparison and source hashes](Checks.json)
+
+To reproduce the four passing suites, run each method listed in [Checks.json](Checks.json) with Unity 2022.3.62f3 using `-batchmode -nographics -projectPath <project>/Unity -executeMethod <method>`. Set `HOTR_SEEKER_TARGET_OUTPUT` to an absolute JSON file on E:, `HOTR_REVIEW93_OUT` to an output directory on E:, and `HOTR_SEEKER145_OUT` to a separate output directory on E:. [Targeting fixture](../../../../Unity/Assets/HeartOfTheRain/Verification/Editor/SeekerTargetPriorityVerification.cs) · [Timing and combination fixture](../../../../Unity/Assets/HeartOfTheRain/Verification/Editor/MixedPowerSwapVerification.cs)

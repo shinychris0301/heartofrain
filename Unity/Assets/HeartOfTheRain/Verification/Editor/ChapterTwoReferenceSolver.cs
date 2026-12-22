@@ -28,6 +28,7 @@ namespace HeartOfTheRain.Verification
             public string bestStatus;
             public int bestMoves;
             public List<string> faults = new List<string>();
+            public ReplayMove[] firstFaultActions;
         }
         [Serializable] sealed class Report
         {
@@ -60,7 +61,14 @@ namespace HeartOfTheRain.Verification
 
         static double Durability(BoardModel board) => board.Pieces.Values.Where(piece => piece.IsAnchor && piece.family != "gem" &&
             piece.family != "power" && piece.family != "ghostbox" && piece.family != "referencevault" &&
-            piece.family != "coil" && piece.family != "volt" && piece.family != "locker").Sum(piece => (double)piece.hp + piece.coverHP);
+            piece.family != "coil" && piece.family != "volt" && piece.family != "locker").Sum(ObstacleWork);
+
+        static double ObstacleWork(Piece piece)
+        {
+            // Count the work inside sealed capsules so each stage of the release advances the search.
+            int contained = piece.family == "springreservoir" ? 12 : piece.family == "fishcapsule" ? 4 : 0;
+            return (double)piece.hp + piece.coverHP + contained;
+        }
 
         static double PowerValue(Piece piece)
         {
@@ -76,6 +84,13 @@ namespace HeartOfTheRain.Verification
             foreach (var goal in evaluation.initialGoals)
             {
                 int remaining = board.Goals[goal.Key];
+                if (goal.Key == BoardModel.RewardCoin) { score += remaining; continue; }
+                if (goal.Key=="petal" && goal.Value==0 && board.Level.UsesChapterFourReferenceRules)
+                {
+                    int tips = board.Pieces.Values.Count(p=>p.family=="blossomreel");
+                    score -= tips * 3 + remaining;
+                    continue;
+                }
                 double weight = goal.Key == "floor" ? (policy == 2 ? 140 : 85) :
                     goal.Key == "millcart" ? 95 : goal.Key == "syrupbottle" || goal.Key == "camera" ? 55 : 75;
                 score += weight * (goal.Value - remaining) / Math.Max(1, goal.Value);
@@ -91,24 +106,29 @@ namespace HeartOfTheRain.Verification
                 }
             }
             score += (policy == 3 ? 42 : 25) * (evaluation.initialDurability - Durability(board)) / Math.Max(1, evaluation.initialDurability);
+            bool prioritizeFish = board.Level.IsChapterFiveReference && policy >= 2 && evaluation.initialGoals.ContainsKey("riverfish");
+            if (prioritizeFish)
+                score -= 2.0 * board.Pieces.Values.Where(p => p.IsAnchor &&
+                    (p.family == "springreservoir" || p.family == "fishcapsule" || p.family == "riverfish")).Sum(ObstacleWork);
             int workspace = board.Pieces.Values.Count(piece => piece.Swappable);
             score += 10.0 * (workspace - evaluation.initialWorkspace) / Math.Max(1, board.Active.Count);
             double powers = 0, pair = 0;
             foreach (var power in board.Pieces.Values.Where(piece => piece.family == "power"))
             {
-                powers += PowerValue(power);
+                if (!board.Level.UsesChapterFourObstacles || board.CanActivatePower(power)) powers += PowerValue(power);
                 if (!board.Level.soilMode && board.Goals.TryGetValue("floor", out int floor) && floor > 0 &&
                     board.CoveredFloor.Contains(power.y * board.Level.columns + power.x)) powers += 3;
                 foreach (var other in new[] { board.At(power.x + 1, power.y), board.At(power.x, power.y + 1) })
                     if (other?.family == "power") pair = Math.Max(pair, 7 + PowerValue(power) * PowerValue(other));
             }
-            score += Math.Min(45, powers) * (policy == 1 ? 1.5 : .65) + Math.Min(75, pair) * (policy == 1 ? .75 : .35);
-            var vault = board.Pieces.Values.FirstOrDefault(piece => piece.family == "referencevault" && piece.IsAnchor);
-            if (evaluation.level.obstacles.Any(piece => piece.family == "referencevault"))
+            double powerScore = Math.Min(45, powers) * (policy == 1 ? 1.5 : .65) + Math.Min(75, pair) * (policy == 1 ? .75 : .35);
+            score += prioritizeFish ? powerScore * Math.Min(1.0, board.Moves / 5.0) : powerScore;
+            foreach (var anchor in evaluation.level.obstacles.Where(piece => piece.family == "referencevault"))
             {
-                var phases = evaluation.level.referenceVault.phases;
+                var phases = evaluation.level.VaultAt(anchor.x, anchor.y).phases;
                 int total = phases.Sum(phase => phase.count), remaining = 0;
-                if (vault != null)
+                var vault = board.At(anchor.x, anchor.y);
+                if (vault?.family == "referencevault")
                 {
                     int phase = Array.FindIndex(phases, value => value.color == vault.color);
                     remaining = vault.hp + phases.Skip(phase + 1).Sum(value => value.count);
@@ -117,13 +137,30 @@ namespace HeartOfTheRain.Verification
             }
             foreach (var cart in board.Pieces.Values.Where(piece => piece.family == "millcart"))
             {
-                if(!evaluation.level.IsChapterThree){score+=5.0*(board.Level.rows-cart.y-1)/board.Level.rows;continue;}
+                if(!evaluation.level.UsesChapterThreeObstacles){score+=5.0*(board.Level.rows-cart.y-1)/board.Level.rows;continue;}
                 var below=board.Active.Where(k=>k%board.Level.columns==cart.x && k/board.Level.columns<cart.y).ToArray();
                 int floors=below.Length;
                 // A shell over an independently fed island needs a horizontal
                 // roll before it can descend to that column's lowest cell.
                 int inlets=below.Count(k=>board.Spawns.Contains(k));
                 score+=65.0/(1+floors)+16.0*(board.Level.rows-floors)/board.Level.rows-20*inlets;
+            }
+            if (board.Level.UsesChapterFourObstacles)
+            {
+                foreach (var piece in board.Pieces.Values)
+                {
+                    if (piece.family == "frosttrellis")
+                    {
+                        int cracks = 4 - piece.hp;
+                        score += 1.8 * cracks * cracks;
+                    }
+                    else if (piece.family == "watchlantern")
+                    {
+                        int exit = board.Level.deliveryExits.Single(cell => cell.x == piece.x).y;
+                        score += 24.0 / (1 + piece.y - exit);
+                        if (piece.hp == 1) score += 9;
+                    }
+                }
             }
             return score;
         }
@@ -140,9 +177,9 @@ namespace HeartOfTheRain.Verification
             var first = board.At(move.ax, move.ay);
             var second = move.kind == "swap" ? board.At(move.bx, move.by) : null;
             if (first?.family == "power" && second?.family == "power") return 200 + PowerValue(first) * PowerValue(second);
-            if (board.Level.IsChapterThree && (first?.power==7 && second?.family=="volt" || second?.power==7 && first?.family=="volt"))
+            if (board.Level.UsesChapterThreeObstacles && (first?.power==7 && second?.family=="volt" || second?.power==7 && first?.family=="volt"))
                 return 90+board.Pieces.Values.Count(p=>p.family=="volt");
-            if (board.Level.IsChapterThree && (first?.family=="power" || second?.family=="power"))
+            if (board.Level.UsesChapterThreeObstacles && (first?.family=="power" || second?.family=="power"))
             {
                 var power=first.family=="power"?first:second;
                 var target=move.kind=="tap"?power:power==first?second:first;
@@ -190,10 +227,11 @@ namespace HeartOfTheRain.Verification
             if (board.MillCartOpeningPending)
                 return new List<ReplayMove> { Swap(board.Level.millCartOpeningSwap) };
             var all = board.LegalSwaps().Select(Swap).ToList();
-            if(board.Level.IsChapterThree)
+            if(board.Level.UsesChapterThreeObstacles)
                 all.AddRange(all.Where(m=>board.At(m.ax,m.ay)?.family=="power" && board.At(m.bx,m.by)?.family=="power")
                     .Select(m=>new ReplayMove{kind="swap",ax=m.bx,ay=m.by,bx=m.ax,by=m.ay}).ToArray());
-            foreach (var piece in board.Pieces.Values.Where(piece => piece.family == "power").OrderBy(piece => piece.y).ThenBy(piece => piece.x))
+            foreach (var piece in board.Pieces.Values.Where(piece => piece.family == "power" &&
+                (!board.Level.UsesChapterFourObstacles || board.CanActivatePower(piece))).OrderBy(piece => piece.y).ThenBy(piece => piece.x))
                 all.Add(new ReplayMove { kind = "tap", ax = piece.x, ay = piece.y });
             if (board.LaserOpeningPending442) all = all.Where(move => move.kind == "swap" && board.IsLaserOpeningSwap442(move.ax, move.ay, move.bx, move.by)).ToList();
             var ranked = all.Select(move => new { move, score = Priority(board, move), key = ActionKey(move) })
@@ -215,6 +253,14 @@ namespace HeartOfTheRain.Verification
             return CampaignReplayRules.Fingerprint(board) + ":" + state.random + ":" + state.nextId + ":" + ids.ToString("x16", CultureInfo.InvariantCulture);
         }
 
+        static List<ReplayMove> CoordinatesTo(Node node)
+        {
+            var path = new List<ReplayMove>();
+            for (; node.parent != null; node = node.parent) path.Add(node.move);
+            path.Reverse();
+            return path;
+        }
+
         internal static ReplayMove[] FindDeviceClear(BoardModel board, int milliseconds, int width, int branches)
         {
             return Search(board.Level, milliseconds, width, branches, new LevelResult(), opening: board)?.actions;
@@ -224,6 +270,7 @@ namespace HeartOfTheRain.Verification
         {
             var clock = Stopwatch.StartNew();
             int routeSeed = seed > 0 ? seed : level.tileSeed;
+            bool searchEndings = opening == null && level.IsChapterFiveReference && milliseconds >= 60000;
             if (opening == null)
             {
                 opening = new BoardModel(level, (uint)routeSeed);
@@ -268,7 +315,8 @@ namespace HeartOfTheRain.Verification
                                 if (board.Moves != parent.state.board.moves - 1) throw new InvalidOperationException("Search action changed the authored move cost.");
                                 board.Validate();
                                 int remaining = board.Goals.Values.Sum();
-                                if (remaining < report.bestRemaining)
+                                bool improved = remaining < report.bestRemaining;
+                                if (improved)
                                 {
                                     report.bestRemaining = remaining;
                                     report.bestGoals = board.Goals.OrderBy(goal => goal.Key, StringComparer.Ordinal)
@@ -282,15 +330,29 @@ namespace HeartOfTheRain.Verification
                                 var child = new Node { parent = parent, move = move, score = Score(board, evaluation, policy) };
                                 if (board.Status == "Won")
                                 {
-                                    var path = new List<ReplayMove>();
-                                    for (var cursor = child; cursor.parent != null; cursor = cursor.parent) path.Add(cursor.move);
-                                    path.Reverse();
                                     return new CampaignReplay { level = level.globalLevel, seed = routeSeed, budget = level.movesProposal,
-                                        expectedStatus = "Won", actions = path.ToArray() };
+                                        expectedStatus = "Won", actions = CoordinatesTo(child).ToArray() };
+                                }
+                                // Near the move limit, revisit the last few turns with a wider beam.
+                                // All prefix and suffix coordinates still go through the full replay verifier.
+                                if (searchEndings && improved && remaining <= 5 && board.Moves <= 1 && parent.parent?.parent != null)
+                                {
+                                    var prefix = parent.parent.parent;
+                                    var tailBudget = Math.Min(5000, milliseconds - (int)clock.ElapsedMilliseconds);
+                                    if (tailBudget > 0)
+                                    {
+                                        var tail = Search(level, tailBudget, 32, 96, new LevelResult(), routeSeed,
+                                            BoardModel.FromCheckpoint(level, prefix.state));
+                                        if (tail != null)
+                                        {
+                                            tail.actions = CoordinatesTo(prefix).Concat(tail.actions).ToArray();
+                                            return tail;
+                                        }
+                                    }
                                 }
                                 if (board.Status != "Playing") continue;
                                 child.state = board.Checkpoint(); child.key = StateKey(board, child.state);
-                                if(level.IsChapterThree && attempt>0)
+                                if(level.UsesChapterThreeObstacles && attempt>0)
                                 {
                                     // Explore alternative refill chains in otherwise close candidates.
                                     uint jitter=unchecked(child.state.random*2654435761u+(uint)attempt*2246822519u);
@@ -300,6 +362,13 @@ namespace HeartOfTheRain.Verification
                             }
                             catch (Exception error)
                             {
+                                if (report.faults.Count == 0)
+                                {
+                                    var path = new List<ReplayMove> { action };
+                                    for (var cursor = parent; cursor.parent != null; cursor = cursor.parent) path.Add(cursor.move);
+                                    path.Reverse();
+                                    report.firstFaultActions = path.ToArray();
+                                }
                                 if (report.faults.Count < 5) report.faults.Add(error.ToString());
                             }
                         }
@@ -330,7 +399,7 @@ namespace HeartOfTheRain.Verification
                     if (board.Moves != before - 1) throw new InvalidOperationException("Replay used a free or extra-cost action.");
                     board.Validate();
                 }
-                if (board.Status != "Won" || board.Goals.Values.Any(count => count != 0)) throw new InvalidOperationException("Replay does not complete every objective.");
+                if (board.Status != "Won" || (level.IsRewardRound ? board.Moves!=0 || board.Goals[BoardModel.RewardCoin]<=0 : board.Goals.Values.Any(count => count != 0))) throw new InvalidOperationException("Replay does not complete every objective.");
                 return true;
             }
             catch (Exception failure) { error = failure.ToString(); return false; }
@@ -341,8 +410,12 @@ namespace HeartOfTheRain.Verification
             if (level.chapterTwoReferenceVersion != 1) throw new InvalidOperationException("Search requires a versioned reference definition.");
             if (seed != level.tileSeed && !(level.retryOpeningSeeds ?? Array.Empty<int>()).Contains(seed)) throw new InvalidOperationException("Search requires an authored or configured retry seed.");
             var row = new LevelResult { level = level.globalLevel, seed = seed, budget = level.movesProposal };
-            var replay = Search(level, milliseconds, level.IsChapterThree?2:4, 14, row, seed);
+            var clock = Stopwatch.StartNew();
+            var replay = Search(level, milliseconds, level.UsesChapterThreeObstacles?2:4, 14, row, seed);
+            row.milliseconds = clock.Elapsed.TotalMilliseconds;
+            row.openingPassed = true;
             if (replay != null && !Verify(level, replay, out var error, seed)) throw new InvalidOperationException(error);
+            row.moves = replay?.actions.Length ?? 0;
             row.verified = replay != null; row.status = row.verified ? "Won" : "NO_VERIFIED_CLEAR_WITHIN_SEARCH";
             diagnostic = JsonUtility.ToJson(row, true);
             return replay;
@@ -358,7 +431,7 @@ namespace HeartOfTheRain.Verification
                 Path.GetFullPath(Path.Combine(Application.dataPath, "../../Verification/Campaign/Chapter2Reference/ArchiveVerification.json"));
             try
             {
-                if (!Path.GetFullPath(output).StartsWith("E:\\", StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Archive evidence must stay on E:.");
+                if (!Path.GetFullPath(output).StartsWith("F:\\", StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Archive evidence must stay on F:.");
                 Directory.CreateDirectory(Path.GetDirectoryName(output));
                 string archivePath = Path.Combine(Root, "CheckedReplays.json");
                 string original = File.Exists(archivePath) ? File.ReadAllText(archivePath) : "";
@@ -416,10 +489,17 @@ namespace HeartOfTheRain.Verification
             catch (Exception error) { Debug.LogException(error); if (Application.isBatchMode) EditorApplication.Exit(1); else throw; }
         }
 
-        static CampaignReplay ReproduceCoordinates(LevelData level, CampaignReplay candidate, LevelResult row)
+        internal static CampaignReplay ReproduceRoute(LevelData level, int seed, CampaignReplay candidate)
+        {
+            if (candidate == null || candidate.seed != seed || candidate.budget != level.movesProposal) return null;
+            return ReproduceCoordinates(level, candidate, new LevelResult { bestRemaining = int.MaxValue }, seed);
+        }
+
+        static CampaignReplay ReproduceCoordinates(LevelData level, CampaignReplay candidate, LevelResult row, int seed = 0)
         {
             if (candidate?.actions == null || candidate.level != level.globalLevel) return null;
-            var board = new BoardModel(level, (uint)level.tileSeed);
+            int routeSeed = seed == 0 ? level.tileSeed : seed;
+            var board = new BoardModel(level, (uint)routeSeed);
             var path = new List<ReplayMove>();
             row.bestRemaining = Math.Min(row.bestRemaining, board.Goals.Values.Sum());
             foreach (var proposal in candidate.actions)
@@ -434,7 +514,7 @@ namespace HeartOfTheRain.Verification
                 board.Validate(); move.after = CampaignReplayRules.Fingerprint(board); path.Add(move);
                 row.bestRemaining = Math.Min(row.bestRemaining, board.Goals.Values.Sum());
                 if (board.Status == "Won" && board.Goals.Values.All(count => count == 0))
-                    return new CampaignReplay { level = level.globalLevel, seed = level.tileSeed, budget = level.movesProposal,
+                    return new CampaignReplay { level = level.globalLevel, seed = routeSeed, budget = level.movesProposal,
                         expectedStatus = "Won", actions = path.ToArray() };
             }
             return null;
@@ -447,7 +527,7 @@ namespace HeartOfTheRain.Verification
                 Path.GetFullPath(Path.Combine(Application.dataPath, "../../Verification/Campaign/Chapter2Reference/ArchiveRecovery.json"));
             try
             {
-                if (!Path.GetFullPath(output).StartsWith("E:\\", StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Recovery evidence must stay on E:.");
+                if (!Path.GetFullPath(output).StartsWith("F:\\", StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Recovery evidence must stay on F:.");
                 Directory.CreateDirectory(Path.GetDirectoryName(output));
                 string archivePath = Path.Combine(Root, "CheckedReplays.json");
                 string original = File.Exists(archivePath) ? File.ReadAllText(archivePath) : "";
@@ -511,7 +591,7 @@ namespace HeartOfTheRain.Verification
             try
             {
                 var output = Path.GetFullPath(Output);
-                if (!output.StartsWith("E:\\", StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Solver evidence must stay on E:.");
+                if (!output.StartsWith("F:\\", StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Solver evidence must stay on F:.");
                 Directory.CreateDirectory(Path.GetDirectoryName(output));
                 var selectedText = Environment.GetEnvironmentVariable("HOTR_REFERENCE_SOLVER_LEVELS");
                 var selected = string.IsNullOrWhiteSpace(selectedText) ? Enumerable.Range(51, 50).ToHashSet() :

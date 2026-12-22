@@ -24,7 +24,7 @@ namespace HeartOfTheRain.Verification {
             var report=new Report();string output=Environment.GetEnvironmentVariable("HOTR_REVIEW330_OUTPUT");
             CampaignReplay replay=null;
             try{
-                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: output required",report);
+                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: output required",report);
                 var asset=AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HeartOfTheRain/Verification/Candidates/Level21_LanternCabinets330.json");
                 Need(asset!=null,"Level 21 candidate missing",report);
                 var level=JsonUtility.FromJson<LevelData>(asset.text);
@@ -97,7 +97,7 @@ namespace HeartOfTheRain.Verification {
                     expectedStatus="Won",actions=actions.ToArray()};
                 report.status="PASS_LEVEL21_CANDIDATE";
             }catch(Exception e){report.error=e.ToString();}
-            var full=Path.GetFullPath(output??"E:\\HOTR_BuildTemp\\Review330\\MissingOutput.json");
+            var full=Path.GetFullPath(output??"F:\\HOTR_BuildTemp\\Review330\\MissingOutput.json");
             Directory.CreateDirectory(Path.GetDirectoryName(full));File.WriteAllText(full,JsonUtility.ToJson(report,true));
             if(report.status=="PASS_LEVEL21_CANDIDATE"&&replay!=null)
                 File.WriteAllText(Path.Combine(Path.GetDirectoryName(full),"Level21Replay.json"),JsonUtility.ToJson(replay,true));

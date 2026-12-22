@@ -68,7 +68,7 @@ namespace HeartOfTheRain.M46 {
             if(GUI.Button(new Rect(574,y,124,38),"Play sample",button))PlaySample();
             GUI.enabled=!Busy;int[] kinds={4,5,21,11,7,16};string[] labels={"Rocket H","Rocket V","Bomb","Rain","Orb","Golden"};for(int i=0;i<kinds.Length;i++)if(GUI.Button(new Rect(22+i*114,y+48,108,38),(inject==kinds[i]?"✓ ":"")+labels[i],button)){inject=inject==kinds[i]?-1:kinds[i];message=inject<0?"Placement cancelled":"Review tool: choose a gem cell for "+ReviewScenario.Name(inject);}
             if(GUI.Button(new Rect(22,y+96,108,36),"Hint",button)){var hints=board.LegalSwaps();if(hints.Count>0){selected=hints[0][0];message="Swap highlighted cell with ("+(hints[0][1].x+1)+", "+(hints[0][1].y+1)+")";}}
-            GUI.enabled=true;GUI.Label(new Rect(144,y+98,550,50),"Review placement tools · do not consume moves.\nGolden creates two seekers; no Golden + Golden rule.",small);GUI.matrix=oldMatrix;
+            GUI.enabled=true;GUI.Label(new Rect(144,y+98,550,50),"Review placement tools · do not consume moves.\nOne Golden launches two seekers. Two Goldens launch five.",small);GUI.matrix=oldMatrix;
         }
         public static string DisplayFamily(string f){switch(f){case "crate":return "Crates";case "moss":return "Overgrowth";case "stone":return "Stones";case "pail":return "Jars";case "gate":return "Sluices";case "case":return "Cases";default:return f;}}
         void OnDestroy(){if(bank!=null)bank.Dispose();if(bodyMaterial!=null)Destroy(bodyMaterial);if(selectionSprite!=null)Destroy(selectionSprite);if(selectionTexture!=null)Destroy(selectionTexture);}

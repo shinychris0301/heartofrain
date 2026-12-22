@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "renderer": "GameplayScreen",
+  "width": 720,
+  "height": 1600,
+  "frames": [
+    {
+      "file": "Frames/Lantern-ActiveLock.webp",
+      "phase": "idle",
+      "level": 185,
+      "fragments": 0,
+      "visibleDraws": 89,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "captureSHA256": "c21417e5233efbdd7804ebe9f4a4e1d81c1bd69e95e2b04c3aeef9714e9fbff7",
+      "reviewSHA256": "b4e272524021998bd3184bdedfe90f77a4373287ab0668a22fc753581af3cb76"
+    },
+    {
+      "file": "Frames/Lantern-Stunned.webp",
+      "phase": "powerFall",
+      "level": 185,
+      "fragments": 18,
+      "visibleDraws": 123,
+      "eventTime": 0.462857186794281,
+      "phaseTime": 0.7728571891784668,
+      "captureSHA256": "5bc897dd9d62b146f0552e8d83abac7116c1424d9634d2972e4b91df00a04dcf",
+      "reviewSHA256": "e836554376f1b5f529ab430547faaf142bc754f6ab803cd705fad035a2e8f468"
+    },
+    {
+      "file": "Frames/Lantern-Relit.webp",
+      "phase": "lanternRelight",
+      "level": 185,
+      "fragments": 0,
+      "visibleDraws": 103,
+      "eventTime": 0.0,
+      "phaseTime": 0.11999999731779099,
+      "captureSHA256": "3d58b789b1fb1d494970773e9ff7a693cfa22e2e6d4e30edc79bc9c1abd652c5",
+      "reviewSHA256": "434a540797f795566e06a77078a2b4b473cca28dbf964330535bfc13e08a9a64"
+    },
+    {
+      "file": "Frames/Lantern-Delivered.webp",
+      "phase": "deliver",
+      "level": 185,
+      "fragments": 12,
+      "visibleDraws": 95,
+      "eventTime": 0.699999988079071,
+      "phaseTime": 0.8500000238418579,
+      "captureSHA256": "0ab49f3fa0cd7190386dccb7d3c8b202537e8b2a90217baf1ebdce7e44b64413",
+      "reviewSHA256": "43ff7299a857bbd8fbd4810f8157a1c85ddbd692bc9c717e417b5509152b5749"
+    }
+  ],
+  "engine": "Unity 2022.3.62f3",
+  "graphics": "Windows Editor, Direct3D 11",
+  "nativeLogSHA256": "8d93bf7f69d8202d28ace9e0fbeeb71d0367c0983bfef365537ad9f64177e02a",
+  "definitionSHA256": "6b1cc79faa379964cc9871412a9ea53b7229e9ead7e6a0d9549d6531a409fee7"
+}

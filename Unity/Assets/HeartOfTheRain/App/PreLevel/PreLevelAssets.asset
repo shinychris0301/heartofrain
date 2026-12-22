@@ -26,7 +26,7 @@ MonoBehaviour:
   - id: emeraldIcon
     sprite: {fileID: 21300000, guid: eaa563212acf4d498cb346912c68f674, type: 3}
   - id: Bomb
-    sprite: {fileID: 21300000, guid: e009a279259b587a97217bd9741a8b3b, type: 3}
+    sprite: {fileID: 21300000, guid: e7d141f8a5b14328b55e9c1ba8277bc0, type: 3}
   - id: BoosterSelected
     sprite: {fileID: 21300000, guid: 3c88b481bad3560a86047399982c6c25, type: 3}
   - id: BoosterSocket
@@ -38,7 +38,7 @@ MonoBehaviour:
   - id: Close
     sprite: {fileID: 21300000, guid: 0505a30085c255f4bb93a7b7472ed3bc, type: 3}
   - id: GoldenSeeker
-    sprite: {fileID: 21300000, guid: 131575e9235d578e8e15abdf98d29fc4, type: 3}
+    sprite: {fileID: 21300000, guid: 941e87b7685a42e583d3d1b2cfbb17e3, type: 3}
   - id: GoldenSeeker_R2
     sprite: {fileID: 21300000, guid: 4332873918fa5cf680044518928fc6d2, type: 3}
   - id: IvoryInset
@@ -52,7 +52,7 @@ MonoBehaviour:
   - id: QuantityBadge_R2
     sprite: {fileID: 21300000, guid: 5f1e1c45c30e570486f933a70983f521, type: 3}
   - id: RainbowOrb
-    sprite: {fileID: 21300000, guid: 61d9dde65fd553cf860f2f88edd14d1d, type: 3}
+    sprite: {fileID: 21300000, guid: bc79df574fb84c81a7354cb86f80ce8a, type: 3}
   - id: RainbowOrb_R2
     sprite: {fileID: 21300000, guid: 74ee4cf35c7f55d0b82605dd2660702c, type: 3}
   - id: RewardCoin
@@ -60,7 +60,7 @@ MonoBehaviour:
   - id: RewardStar_R2
     sprite: {fileID: 21300000, guid: 9d2490d544ec53708f4e51833da62fdf, type: 3}
   - id: Rocket
-    sprite: {fileID: 21300000, guid: eb3022bc2ca4567d9f1c71fd5c2d397c, type: 3}
+    sprite: {fileID: 21300000, guid: e5a7a0fb3eae46ec82bec7a370603bd6, type: 3}
   - id: SectionDivider_R2
     sprite: {fileID: 21300000, guid: 2b1a2a6da63d553284248a28e66f4263, type: 3}
   - id: SelectedCheck

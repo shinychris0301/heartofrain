@@ -66,7 +66,7 @@ def listener_owners(port):
             raise RuntimeError("Invalid local TCP table")
         owners = []
         for index in range(count):
-            row = TcpRow.from_buffer_copy(buffer.raw, 4 + index * ct.sizeof(TcpRow))
+            row = TcpRow.from_buffer(buffer, 4 + index * ct.sizeof(TcpRow))
             address = socket.inet_ntoa(struct.pack("<I", row.local_address))
             if row.state == 2 and address == "127.0.0.1" and socket.ntohs(row.local_port & 0xffff) == port:
                 owners.append(row.pid)

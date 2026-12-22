@@ -1,9 +1,9 @@
-param([string]$Output = $PSScriptRoot, [string]$Workspace = 'E:/HOTR_BuildTemp/LateChapterReferenceModel')
+param([string]$Output = $PSScriptRoot, [string]$Workspace = 'F:/HOTR_BuildTemp/LateChapterReferenceModel')
 $ErrorActionPreference = 'Stop'
 $workspacePath = [IO.Path]::GetFullPath($Workspace)
 $root = (Resolve-Path (Join-Path $PSScriptRoot '../../../..')).Path
-if ($workspacePath -notlike 'E:\*' -or (Join-Path $workspacePath 'Unity') -eq (Join-Path $root 'Unity')) {
-    throw 'Use an isolated E: model project.'
+if ($workspacePath -notlike 'F:\*' -or (Join-Path $workspacePath 'Unity') -eq (Join-Path $root 'Unity')) {
+    throw 'Use an isolated F: model project.'
 }
 $editor = Join-Path $workspacePath 'Unity/Assets/HeartOfTheRain/Verification/Editor'
 New-Item -ItemType Directory -Force $editor | Out-Null

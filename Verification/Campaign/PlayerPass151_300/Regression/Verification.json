@@ -1,0 +1,44 @@
+{
+    "unity":  "2022.3.62f3",
+    "levelCount":  150,
+    "routeCount":  450,
+    "historicalExact":  237,
+    "originalGesturesStillClearWithNewFingerprints":  45,
+    "replacedGestures":  168,
+    "verifiedMoves":  6976,
+    "androidReceipts":  [
+                            {
+                                "level":  249,
+                                "seed":  -373314022,
+                                "budget":  22,
+                                "moves":  14,
+                                "terminalFingerprint":  "04d0304695743361",
+                                "androidInputs":  true
+                            },
+                            {
+                                "level":  250,
+                                "seed":  1471292436,
+                                "budget":  22,
+                                "moves":  10,
+                                "terminalFingerprint":  "7e29976a415396b2",
+                                "androidInputs":  true
+                            }
+                        ],
+    "sourceMechanics":  "CHAPTER4_SOURCE_MECHANICS_OK coils=175 voltFlights=38 podFlights=12 bottleDischarges=3 blockedTaps=1 cageReleases=5 cameraRetirements=5 jewelCollections=115 adjacentRelease=True",
+    "auditLogSha256":  "4f847ba1e0c56da0bfe2470bbb268265900f91c678b025f5e6ec29bbe9f1d014",
+    "verifyLogSha256":  "3eef5b6e3780e9893410d01bdde5a2d51e6f58247297dab07975b1e7b6c23c17",
+    "currentRoutesSha256":  "c9cb3b69c3589d6e6370104c66b61d6f7dafce4aec452d3316571c22a380215b",
+    "resultsSha256":  "aa848c6e333cf4e06c21adce6b87b87d485fb6012c637e3eaab07ff55717ee70",
+    "runtime":  {
+                    "M46/Runtime/BoardModel.cs":  "29824997f51752a92bfb12e24dc5d148b6fd6925b91a425d4ad580afcc1be702",
+                    "M46/Runtime/LivePowerPlan.cs":  "6685b1474700250f9ce66112f6b6238e319d37022be12fa5e3c14c5b81557ea2",
+                    "M46/Runtime/ReviewPlan.cs":  "78938bbffa4aaa1b7f59501526cbd000c3c5169413aed249da2b729a81be57d4",
+                    "M46/Runtime/BoardPresentation.cs":  "40e8cac6a7abb9868a8a7e93df93b87e3b30b07a778d1b409ba04368a581d085",
+                    "M48/Runtime/AdvancedObstacleRulesPure.cs":  "e9d9681fcc88aa3a9cca875accb0eb34fee97927388e4abd9a7976b518289915",
+                    "M48/Runtime/EffectResourcesPure.cs":  "d89fcbd37d505df68d1f80b2d8b8f595200c1d3946bf5cffebf7fb8843ced4e4"
+                },
+    "publishedReview":  {
+                            "identicalReceipts":  452,
+                            "logSha256":  "8d6fab38981bfdc4af6d82c41da3f5464269799f7792be57acbc72e562179811"
+                        }
+}

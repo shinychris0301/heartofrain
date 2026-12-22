@@ -1,0 +1,407 @@
+{
+  "unity": "2022.3.62f3",
+  "capture": "GameplayScreen",
+  "level": 201,
+  "reservoirStatus": "PASS",
+  "combinedRun": "PASS",
+  "sourceLogSHA256": "1be393bd2be257efa8dbe19856ecb45829fb278a25753e7fbc0e6a50bcbcb1ac",
+  "screenGravity": "CHAPTER5_CAPSULE_SCREEN_FALL id=79 horizontal=False from=0,3 to=0,2",
+  "screenCollectionFlight": "EFFECT_ACROSS_PHASE FishFlight idle secondsAfterContact=0.840",
+  "modelLogSHA256": "cb4b284dac12a621926884f264d73a0a96b196ddbcc32a43ebc8ea09600426ba",
+  "modelResults": [
+    "CHAPTER5_CAPSULE_GRAVITY_OK both axes, both stages, rigid support, mask, two-lane timing and checkpoint",
+    "CHAPTER5_RESERVOIR_MODEL_OK adjacency, Rocket footprint, capsule side hits, 16 contacts, fish conservation and 16 checkpoint round-trips"
+  ],
+  "originalGravityFilm": {
+    "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_5b9d6d4c-6efc-40ef-9b68-bae08d05908c/Video/MV237_20261203T035444_430046500_0001.mp4",
+    "sha256": "c479dd474935da0e939c3f35e5fcf8d0eaad7c84fdf5e7f324c450470fdc2c9c",
+    "frameSeconds": [
+      37.574256,
+      37.840122,
+      38.023322,
+      38.273989,
+      38.458289
+    ],
+    "sourceCropXYXY": [
+      550,
+      318,
+      896,
+      862
+    ]
+  },
+  "referenceCollection": {
+    "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_f6c525b8-cc15-4d89-aaf1-3c17df8a51ef/Video/MV237_20261202T004449_787244800_0001.mp4",
+    "sha256": "6d4eaa83815fbf41dd3113c3bb058e9c704bd38500439b5aad9fda788210f656",
+    "selectedFrameSeconds": [
+      69.606367,
+      70.105533
+    ]
+  },
+  "campaignRoutes": {
+    "method": "HeartOfTheRain.Verification.SpringReservoirVerification.CheckCampaignRoutes",
+    "nativeLogSHA256": "e0b5b4b8edc08cb1173bef8b443bc6c3ba482d48bebe47edd213f4afc6f912c2",
+    "levels": [
+      "RESERVOIR_ROUTE_LEVEL level=201 seed=201037 initialFish=20 turns=9 steps=140 falls=7",
+      "RESERVOIR_ROUTE_LEVEL level=202 seed=202037 initialFish=24 turns=13 steps=165 falls=8",
+      "RESERVOIR_ROUTE_LEVEL level=203 seed=203037 initialFish=16 turns=13 steps=192 falls=6",
+      "RESERVOIR_ROUTE_LEVEL level=204 seed=204037 initialFish=16 turns=13 steps=217 falls=8",
+      "RESERVOIR_ROUTE_LEVEL level=205 seed=205037 initialFish=16 turns=21 steps=268 falls=7",
+      "RESERVOIR_ROUTE_LEVEL level=209 seed=209037 initialFish=8 turns=18 steps=207 falls=3",
+      "RESERVOIR_ROUTE_LEVEL level=210 seed=210037 initialFish=24 turns=19 steps=254 falls=13",
+      "RESERVOIR_ROUTE_LEVEL level=213 seed=213037 initialFish=8 turns=11 steps=134 falls=3",
+      "RESERVOIR_ROUTE_LEVEL level=216 seed=216037 initialFish=16 turns=13 steps=220 falls=4",
+      "RESERVOIR_ROUTE_LEVEL level=218 seed=218037 initialFish=16 turns=18 steps=246 falls=4",
+      "RESERVOIR_ROUTE_LEVEL level=222 seed=222037 initialFish=12 turns=9 steps=146 falls=3",
+      "RESERVOIR_ROUTE_LEVEL level=223 seed=223037 initialFish=20 turns=19 steps=263 falls=8",
+      "RESERVOIR_ROUTE_LEVEL level=225 seed=225037 initialFish=16 turns=12 steps=197 falls=7",
+      "RESERVOIR_ROUTE_LEVEL level=227 seed=227037 initialFish=12 turns=12 steps=137 falls=5",
+      "RESERVOIR_ROUTE_LEVEL level=228 seed=228037 initialFish=12 turns=14 steps=185 falls=7",
+      "RESERVOIR_ROUTE_LEVEL level=230 seed=230037 initialFish=8 turns=15 steps=211 falls=4",
+      "RESERVOIR_ROUTE_LEVEL level=237 seed=237037 initialFish=8 turns=13 steps=266 falls=4",
+      "RESERVOIR_ROUTE_LEVEL level=239 seed=239037 initialFish=8 turns=16 steps=217 falls=2",
+      "RESERVOIR_ROUTE_LEVEL level=241 seed=241037 initialFish=28 turns=18 steps=229 falls=10",
+      "RESERVOIR_ROUTE_LEVEL level=244 seed=244037 initialFish=8 turns=13 steps=166 falls=4",
+      "RESERVOIR_ROUTE_LEVEL level=249 seed=249037 initialFish=8 turns=14 steps=372 falls=4"
+    ],
+    "totals": "RESERVOIR_ROUTE_OK levels=21 turns=303 steps=4432 tanksOpened=76 casesOpened=152 fishCollected=304 horizontalFalls=53 verticalFalls=68 checkpoints=303"
+  },
+  "stateLog": [
+    "CHAPTER5_AUDIT CapsuleBefore id=77 xy=2,8 horizontal=False pixel=247,520 hp=2 goal=20",
+    "CHAPTER5_AUDIT CapsuleAfter id=77 xy=2,8 horizontal=False pixel=247,520 hp=1 goal=20",
+    "CHAPTER5_AUDIT FishBefore id=84 xy=1,4 horizontal=False pixel=172,858 hp=2 goal=20",
+    "CHAPTER5_AUDIT FishAfter id=84 xy=1,4 horizontal=False pixel=172,858 hp=1 goal=20",
+    "CHAPTER5_AUDIT collected id=84 goal=19 hudDuringFlight=20 hudAfterArrival=19"
+  ],
+  "selectedFrames": [
+    {
+      "file": "Reservoir-Capsules.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 21,
+      "visibleDraws": 97,
+      "eventTime": 0.9500000476837158,
+      "phaseTime": 1.1400001049041748,
+      "sha256": "4c1532e83338469169ab2d6aa0639621856c785433a4fbadd683790ab850a336"
+    },
+    {
+      "file": "CapsuleBefore.png",
+      "phase": "idle",
+      "level": 201,
+      "fragments": 0,
+      "visibleDraws": 72,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "sha256": "43874c7a6863e98bb05c89852a0d21186cbd1d3f94ae2d5a6a401350bbdfc3e9"
+    },
+    {
+      "file": "CapsuleLid.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 3,
+      "visibleDraws": 80,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.9900000095367432,
+      "sha256": "7c8941120181b58da237c5f9022808c5095384d4aeb5cba292fe9cc999c1f1eb"
+    },
+    {
+      "file": "CapsuleAfter.png",
+      "phase": "idle",
+      "level": 201,
+      "fragments": 0,
+      "visibleDraws": 67,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "sha256": "a6ded1f84e4477b9faa7b9797f6d96bf22c9a6d17f6193bdfb906a64444d394c"
+    },
+    {
+      "file": "FishLaunch.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 15,
+      "visibleDraws": 93,
+      "eventTime": 0.9500000476837158,
+      "phaseTime": 1.1100000143051147,
+      "sha256": "6ec68494b39badf8b98a26232f377da7bb33156d5b95c34448a681fd83c285d8"
+    },
+    {
+      "file": "FishBefore.png",
+      "phase": "idle",
+      "level": 201,
+      "fragments": 0,
+      "visibleDraws": 73,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "sha256": "6bf92a4c5fe48cee1b8b67b02a3fa9add96089ba4f575711f8ba44445a66cfea"
+    },
+    {
+      "file": "FishAfter.png",
+      "phase": "idle",
+      "level": 201,
+      "fragments": 0,
+      "visibleDraws": 69,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "sha256": "b6ff6b6e51e8dcc248ec4b7dc128d458e915065b544bc441c9a0aa797a71a57b"
+    },
+    {
+      "file": "FishCollection.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 5,
+      "visibleDraws": 82,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 1.1800000667572021,
+      "sha256": "cc541db66107750bfb1b0db614ae9815e097a075401b8e9cca3d70baf7e76dcc"
+    },
+    {
+      "file": "FishFlight.png",
+      "phase": "idle",
+      "level": 201,
+      "fragments": 0,
+      "visibleDraws": 71,
+      "eventTime": 0.0,
+      "phaseTime": 0.36559200286865234,
+      "sha256": "571fd157b69e086e25a1ecc26ddc4341ef8cfc91b33f838b7807948a25db8fc1"
+    },
+    {
+      "file": "FishCounted.png",
+      "phase": "idle",
+      "level": 201,
+      "fragments": 0,
+      "visibleDraws": 67,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "sha256": "bb25f41e78a3fe9017ee18648192c3d771f0f30ace255aec4c9e85ae5d53309b"
+    },
+    {
+      "file": "FallingCapsule.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 0,
+      "visibleDraws": 76,
+      "eventTime": 0.446823388338089,
+      "phaseTime": 0.446823388338089,
+      "sha256": "6f7bd81f16d4fe2a3eec77ebdd996bc4fdee0d36ba9817203ba29143c9bb1228"
+    },
+    {
+      "file": "Capsules-00.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 14,
+      "visibleDraws": 94,
+      "eventTime": 0.9500000476837158,
+      "phaseTime": 0.9500000476837158,
+      "sha256": "bb2c86e17a2468d972fa6856ea06b8383841ef9f52083e981c14fbbc7447aca9"
+    },
+    {
+      "file": "Capsules-01.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 14,
+      "visibleDraws": 93,
+      "eventTime": 0.9500000476837158,
+      "phaseTime": 0.9890909790992737,
+      "sha256": "a49098236e1e4f7423c53d1db77e1c0e671c9b9b03584494a29972c1f011a09b"
+    },
+    {
+      "file": "Capsules-02.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 16,
+      "visibleDraws": 95,
+      "eventTime": 0.9500000476837158,
+      "phaseTime": 1.0281819105148315,
+      "sha256": "0035bad9707e8151e7919ba56bb94639c36ff88423aa0352a6944974ebec5184"
+    },
+    {
+      "file": "Capsules-03.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 18,
+      "visibleDraws": 96,
+      "eventTime": 0.9500000476837158,
+      "phaseTime": 1.0672727823257446,
+      "sha256": "7bc7fbbfe6e367981a0415342f6eeac9da98035a809125425dedcd09402df0b0"
+    },
+    {
+      "file": "Capsules-04.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 19,
+      "visibleDraws": 97,
+      "eventTime": 0.9500000476837158,
+      "phaseTime": 1.1063636541366577,
+      "sha256": "7cedf44f0781a9fffa7ff591edd0b82d284b0410d79a42d76b8c64eefaff1dbe"
+    },
+    {
+      "file": "Capsules-05.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 21,
+      "visibleDraws": 97,
+      "eventTime": 0.9500000476837158,
+      "phaseTime": 1.1454546451568604,
+      "sha256": "9695038db220a1396b3613ca2b84fa69414f9eb52782e2141b1f582480b6f4a1"
+    },
+    {
+      "file": "Capsules-06.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 22,
+      "visibleDraws": 98,
+      "eventTime": 0.9500000476837158,
+      "phaseTime": 1.1845455169677734,
+      "sha256": "da13da30d392fdf8f1da34ab38cb093064ce4b8e47d1d12c40a2ab1aafaf9084"
+    },
+    {
+      "file": "Capsules-07.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 22,
+      "visibleDraws": 98,
+      "eventTime": 0.9500000476837158,
+      "phaseTime": 1.2236363887786865,
+      "sha256": "22bcd36f1280dfdaad2261509e83eb9e6bc69dd50339436934ebca685c7663ef"
+    },
+    {
+      "file": "Capsules-08.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 22,
+      "visibleDraws": 98,
+      "eventTime": 0.9500000476837158,
+      "phaseTime": 1.2627272605895996,
+      "sha256": "e71caa10aec62093ba4d9c30ca200cc9c95c5a1a4d18526ba983a3a21c196b10"
+    },
+    {
+      "file": "Capsules-09.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 22,
+      "visibleDraws": 97,
+      "eventTime": 0.9500000476837158,
+      "phaseTime": 1.3018182516098022,
+      "sha256": "95d67398d2736c9fbbc5d0f004b5fc5114da088b96db7ad6493930f9398a1869"
+    },
+    {
+      "file": "Capsules-10.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 22,
+      "visibleDraws": 98,
+      "eventTime": 0.9500000476837158,
+      "phaseTime": 1.3409091234207153,
+      "sha256": "25fe68ba78506147600ab01f4be53f126ed3131f3ff04ff40367419a570d6890"
+    },
+    {
+      "file": "Capsules-11.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 22,
+      "visibleDraws": 87,
+      "eventTime": 0.9500000476837158,
+      "phaseTime": 1.380000114440918,
+      "sha256": "45a1e8141b9e9ed65df42deea3b9d044e75f720a33fc27ba35ad3dd5c8662a1a"
+    }
+  ],
+  "comparisonCrops": [
+    {
+      "stage": "Before fix",
+      "sourceFile": "CapsuleBefore.png",
+      "sourceSHA256": "e49c0bf47d20f8ec217d10d235635492fcd500e21d9fd9bb32403a37d3efc8e9",
+      "cropXYXY": [
+        148,
+        433,
+        346,
+        607
+      ]
+    },
+    {
+      "stage": "Before fix",
+      "sourceFile": "CapsuleAfter.png",
+      "sourceSHA256": "367a977ebc6b192f8a29509061574196e2889032a3ee31b44edd364fde792512",
+      "cropXYXY": [
+        148,
+        433,
+        346,
+        607
+      ]
+    },
+    {
+      "stage": "Before fix",
+      "sourceFile": "FishAfter.png",
+      "sourceSHA256": "10e588aea329766bdc2e2a7ad491a9207a4435bf3dd430acc0a4c822c22e12fd",
+      "cropXYXY": [
+        374,
+        470,
+        572,
+        644
+      ]
+    },
+    {
+      "stage": "Before fix",
+      "sourceFile": "FishCollection.png",
+      "sourceSHA256": "5c0e90953465ac40d9ca4c189f8e64a37b9d06b6fa7d21fa6db6f81e646826c9",
+      "cropXYXY": [
+        374,
+        470,
+        572,
+        644
+      ]
+    },
+    {
+      "stage": "After fix",
+      "sourceFile": "CapsuleBefore.png",
+      "sourceSHA256": "43874c7a6863e98bb05c89852a0d21186cbd1d3f94ae2d5a6a401350bbdfc3e9",
+      "cropXYXY": [
+        148,
+        433,
+        346,
+        607
+      ]
+    },
+    {
+      "stage": "After fix",
+      "sourceFile": "CapsuleAfter.png",
+      "sourceSHA256": "a6ded1f84e4477b9faa7b9797f6d96bf22c9a6d17f6193bdfb906a64444d394c",
+      "cropXYXY": [
+        148,
+        433,
+        346,
+        607
+      ]
+    },
+    {
+      "stage": "After fix",
+      "sourceFile": "FishAfter.png",
+      "sourceSHA256": "b6ff6b6e51e8dcc248ec4b7dc128d458e915065b544bc441c9a0aa797a71a57b",
+      "cropXYXY": [
+        73,
+        771,
+        271,
+        945
+      ]
+    },
+    {
+      "stage": "After fix",
+      "sourceFile": "FishCollection.png",
+      "sourceSHA256": "cc541db66107750bfb1b0db614ae9815e097a075401b8e9cca3d70baf7e76dcc",
+      "cropXYXY": [
+        73,
+        771,
+        271,
+        945
+      ]
+    }
+  ],
+  "art": {
+    "fishcapsule_sealed": "b719302c41ef7981f25ed4abc573e96329699822cd63158aa1c6d1a898cc2a1f",
+    "capsule_lid_left": "f6d12f3fcce569abacc657948e23e7dc6848d4c16d21437297323bea29d86312",
+    "capsule_lid_center": "d4c56ebfd771d289444910a3558b520629e0e27cb9c173e47dd6b655a9d25f27",
+    "capsule_lid_right": "f82efbb2a123772c4d6c9174547d2ce142edbd9edd32c140eeef7b74f65b80d0",
+    "riverfish_swollen": "b42dad160f9fb827ba2b54567fff52b6d2bd823e05a7a41265b442ba18303bea",
+    "riverfish_free": "5a7dcc8b1fe442c88deb0e040e9e197e87b4d6ea7680b7d730842b4b8628f8d8"
+  },
+  "combinedFrameCount": 78,
+  "sourceEffectsSHA256": "77aec28609777f6489ba2e7556a48339043665e624e0cac65221d29f29648850"
+}

@@ -1,13 +1,13 @@
 param(
-    [string]$Workspace = 'E:/HOTR_BuildTemp/ApprovedArtModel20261126',
+    [string]$Workspace = 'F:/HOTR_BuildTemp/ApprovedArtModel20261126',
     [string]$Output = $PSScriptRoot,
     [switch]$Before
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path "$PSScriptRoot/../../../../..").Path
 $workspacePath = [IO.Path]::GetFullPath($Workspace)
-if ($workspacePath -notlike 'E:\*' -or (Join-Path $workspacePath 'Unity') -eq (Join-Path $repo 'Unity')) {
-    throw 'Use an isolated model project on E:.'
+if ($workspacePath -notlike 'F:\*' -or (Join-Path $workspacePath 'Unity') -eq (Join-Path $repo 'Unity')) {
+    throw 'Use an isolated model project on F:.'
 }
 $editor = Join-Path $workspacePath 'Unity/Assets/HeartOfTheRain/Verification/Editor'
 New-Item -ItemType Directory -Force $editor | Out-Null

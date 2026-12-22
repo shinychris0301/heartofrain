@@ -2,7 +2,7 @@
 
 This module is intentionally absent from service startup, routes and CLI. Its
 public entry point accepts memory only; Review274 applies the same private DDL
-to a guarded disposable E: copy. Neither path makes the new catalog live.
+to a guarded disposable F: copy. Neither path makes the new catalog live.
 """
 
 from collections import Counter, defaultdict

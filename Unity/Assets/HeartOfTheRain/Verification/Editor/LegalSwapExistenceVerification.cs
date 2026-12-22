@@ -56,7 +56,7 @@ namespace HeartOfTheRain.Verification {
             try {
                 Check(ExistsMethod!=null,"Live model existence probe is available");
                 var ui=AssetDatabase.LoadAssetAtPath<GameplayUIAssets>("Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset");
-                Check(ui!=null&&ui.boards!=null&&ui.boards.levels.Length==50,"All 50 approved authored boards are bound");
+                Check(ui!=null&&ui.boards!=null&&ui.boards.levels.Length>=50,"All 50 original campaign boards are bound");
                 r.baselineReportPath=Path.GetFullPath(Path.Combine(Application.dataPath,"../../Verification/Evidence/LocalCascade73/Native/LocalCascade.json"));
                 string archivedText=File.ReadAllText(r.baselineReportPath);var archived=JsonUtility.FromJson<ArchivedReport>(archivedText);r.baselineReportSHA256=HashBytes(File.ReadAllBytes(r.baselineReportPath));
                 Check(archived.status=="PASS_NATIVE_LOCAL_CASCADE73"&&archived.modelCases==350&&archived.rows.Count==350,"Immutable checkpoint73 native350 model hashes are available");
@@ -214,14 +214,12 @@ namespace HeartOfTheRain.Verification {
             var dead=new BoardModel(Corner());check(!Query(dead)(),"Masked L-shaped gems cannot form a line/square");Case(dead,"guard/no_legal_move");benchmarks.Add(new KeyValuePair<string,BoardModel>("masked_no_legal_move",dead));
             check(dead.InjectReviewPower(0,0,4),"Deadlock control source injected");Case(dead,"guard/power_on_deadlock");
             var turn=dead.Tap(0,0);check(turn.accepted&&dead.Status=="No legal moves"&&dead.Moves==9&&turn.steps.Last().label=="No legal moves","Failed 100-attempt reshuffle retains terminal reason and single move debit");Case(dead,"guard/failed_shuffle");
-            var golden=new BoardModel(Pair());golden.InjectReviewPower(0,0,16);golden.InjectReviewPower(1,0,16);
-            check(!Query(golden)(),"Unapproved Golden+Golden remains excluded");Case(golden,"guard/golden_golden");
-            string old=JsonUtility.ToJson(golden.Checkpoint());turn=golden.Swap(0,0,1,0);
-            check(!turn.accepted&&turn.reason=="This combination has no approved rule"&&old==JsonUtility.ToJson(golden.Checkpoint()),"Rejected unapproved combination is atomic");Case(golden,"guard/rejected_combo");
+            CheckDoubleGoldenOnlyMove(check,Case);
             var mixed=new BoardModel(Pair());mixed.InjectReviewPower(0,0,16);check(Query(mixed)(),"Power plus plain gem remains a legal action");Case(mixed,"guard/power_gem");
             var approved=new BoardModel(Pair());approved.InjectReviewPower(0,0,16);approved.InjectReviewPower(1,0,4);check(Query(approved)(),"Approved Golden+Rocket remains a legal action");Case(approved,"guard/approved_combo");
             var tied=new BoardModel(authored);foreach(var p in tied.Pieces.Values)if(p.family=="gem")p.color=0;
             check(tied.LegalSwaps().Count>1,"Multiple equivalent matching choices are present");Case(tied,"guard/multiple_matching_choices");benchmarks.Add(new KeyValuePair<string,BoardModel>("many_matching_choices",tied));
+            string old;
             foreach(string status in new[]{"Out of moves","No legal moves","Resolution limit","Engine fault"}) {
                 var ended=new BoardModel(authored);ended.VerificationForceStatus(status);Case(ended,"guard/"+status);
                 old=JsonUtility.ToJson(ended.Checkpoint());var swap=ended.LegalSwaps().First();turn=ended.Swap(swap[0].x,swap[0].y,swap[1].x,swap[1].y);
@@ -229,6 +227,19 @@ namespace HeartOfTheRain.Verification {
             }
             var zero=new BoardModel(authored);var saved=zero.Checkpoint();saved.board.moves=0;zero=BoardModel.FromCheckpoint(authored,saved);Case(zero,"guard/zero_budget");
             old=JsonUtility.ToJson(zero.Checkpoint());var legal=zero.LegalSwaps().First();check(!zero.Swap(legal[0].x,legal[0].y,legal[1].x,legal[1].y).accepted&&old==JsonUtility.ToJson(zero.Checkpoint()),"Existence does not bypass zero move budget");
+        }
+
+        internal static void CheckDoubleGoldenOnlyMove(Action<bool,string> check,Action<BoardModel,string> inspect=null) {
+            var board=new BoardModel(Pair());
+            check(board.InjectReviewPower(0,0,16)&&board.InjectReviewPower(1,0,16),"Install Golden Seekers on the two-cell mask");
+            check(Query(board)()&&board.LegalSwaps().Count==1,"Two Golden Seekers are the only legal swap on the masked board");
+            inspect?.Invoke(board,"guard/golden_golden");
+            var turn=board.Swap(0,0,1,0);
+            var plan=turn.steps.FirstOrDefault(s=>s.powerPlan!=null)?.powerPlan;
+            check(turn.accepted&&board.Moves==9&&plan?.kind==BoardModel.DoubleGoldenSeekerCombo&&
+                plan.createdSeekers==5&&plan.unassignedSeekers==5&&plan.flights.Length==0,
+                "The Golden pair spends one move with five untargeted launches on the two-cell mask");
+            inspect?.Invoke(board,"guard/golden_golden_settled");
         }
 
         static void Benchmark(string name,BoardModel board,Report r,Action<bool,string> check) {

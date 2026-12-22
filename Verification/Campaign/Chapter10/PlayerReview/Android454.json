@@ -1,0 +1,174 @@
+{
+  "android": "LDPlayer \u00b7 Android 14",
+  "level": 454,
+  "seed": 454173,
+  "endingPetalCount": 5,
+  "recordings": [
+    {
+      "clip": "Android454-Before.mp4",
+      "comparisonSecond": 5.2,
+      "videoSHA256": "f271f0ae283fd3fd99433c8e3675b9b103d736d12baf433ccad07f855d4d6530",
+      "apkSHA256": "61e1f3c17e854908d5e8b1d2eaee07b6ba4025ad03c0eeadebde12847e8742ca",
+      "qaVersion": "0.9.235-qa500.1"
+    },
+    {
+      "clip": "Android454-After.mp4",
+      "comparisonSecond": 4.25,
+      "videoSHA256": "0b870bd9e8fd72831e199bf0d2e42d86bb466170e753533bf0131e26d8d53d82",
+      "apkSHA256": "516b1c5a6797dd9f1bf76d9e118afe706c0307e7c2ce9d9ec6259419697461a1",
+      "qaVersion": "0.9.235-qa500.3"
+    }
+  ],
+  "gestures": [
+    {
+      "move": 1,
+      "action": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 9,
+        "bx": 4,
+        "by": 10,
+        "sx": 450,
+        "sy": 452,
+        "ex": 450,
+        "ey": 359
+      },
+      "after": "fe3dd955b31f622c"
+    },
+    {
+      "move": 2,
+      "action": {
+        "kind": "swap",
+        "ax": 3,
+        "ay": 6,
+        "bx": 4,
+        "by": 6,
+        "sx": 357,
+        "sy": 732,
+        "ex": 450,
+        "ey": 732
+      },
+      "after": "485b1ae0cdea8fc9"
+    },
+    {
+      "move": 3,
+      "action": {
+        "kind": "swap",
+        "ax": 3,
+        "ay": 5,
+        "bx": 4,
+        "by": 5,
+        "sx": 357,
+        "sy": 825,
+        "ex": 450,
+        "ey": 825
+      },
+      "after": "e3173865b45f3a7d"
+    },
+    {
+      "move": 4,
+      "action": {
+        "kind": "swap",
+        "ax": 5,
+        "ay": 8,
+        "bx": 6,
+        "by": 8,
+        "sx": 543,
+        "sy": 545,
+        "ex": 636,
+        "ey": 545
+      },
+      "after": "97b724cc2458bdf8"
+    },
+    {
+      "move": 5,
+      "action": {
+        "kind": "swap",
+        "ax": 5,
+        "ay": 5,
+        "bx": 5,
+        "by": 6,
+        "sx": 543,
+        "sy": 825,
+        "ex": 543,
+        "ey": 732
+      },
+      "after": "2c95129b7caf4847"
+    },
+    {
+      "move": 6,
+      "action": {
+        "kind": "swap",
+        "ax": 3,
+        "ay": 5,
+        "bx": 3,
+        "by": 6,
+        "sx": 357,
+        "sy": 825,
+        "ex": 357,
+        "ey": 732
+      },
+      "after": "8343e03c2bd99a69"
+    },
+    {
+      "move": 7,
+      "action": {
+        "kind": "swap",
+        "ax": 3,
+        "ay": 4,
+        "bx": 3,
+        "by": 5,
+        "sx": 357,
+        "sy": 918,
+        "ex": 357,
+        "ey": 825
+      },
+      "after": "f8b51fb80993003c"
+    },
+    {
+      "move": 8,
+      "action": {
+        "kind": "swap",
+        "ax": 5,
+        "ay": 5,
+        "bx": 6,
+        "by": 5,
+        "sx": 543,
+        "sy": 825,
+        "ex": 636,
+        "ey": 825
+      },
+      "after": "a3c81fe53f5ddf42"
+    },
+    {
+      "move": 9,
+      "action": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 6,
+        "bx": 5,
+        "by": 6,
+        "sx": 450,
+        "sy": 732,
+        "ex": 543,
+        "ey": 732
+      },
+      "after": "b5e6f9d41a3cc5a2"
+    },
+    {
+      "move": 10,
+      "action": {
+        "kind": "swap",
+        "ax": 5,
+        "ay": 5,
+        "bx": 5,
+        "by": 6,
+        "sx": 543,
+        "sy": 825,
+        "ex": 543,
+        "ey": 732
+      },
+      "after": "dec1b2242cea598f"
+    }
+  ]
+}

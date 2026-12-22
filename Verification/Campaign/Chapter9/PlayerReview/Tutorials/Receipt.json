@@ -1,0 +1,83 @@
+{
+  "engine": "Unity 2022.3.62f3",
+  "host": "Editor Play Mode",
+  "resolution": [
+    720,
+    1600
+  ],
+  "logSHA256": "05577f33ebbd7b9a2e9e3b3277fda1ac54fbe9965325746498be6c87bb6e16d4",
+  "checks": [
+    "CHAPTER9_STARTERS_OK levels=50 grants=2400 bloomOpenings=138 guardedAtlas=48",
+    "CHAPTER9_TUTORIAL_CARD_OK 401 locales=5 seconds=7.02",
+    "CHAPTER9_TOOL_PROMPTS_OK locales=5 prompts=15 sameButtonCancels=12 pauseCancels=3",
+    "CHAPTER9_TOOL_OK level=401 tool=Hammer moves=30 debit=1",
+    "CHAPTER9_TUTORIAL_CARD_OK 405 locales=5 seconds=7.01",
+    "CHAPTER9_TOOL_OK level=405 tool=Axe moves=35 debit=1",
+    "CHAPTER9_TOOL_OK level=405 tool=Ram moves=35 debit=1",
+    "CHAPTER9_TOOL_OK level=430 tool=Atlas moves=25 debit=1",
+    "CHAPTER9_TUTORIALS_OK levels=50 cards=401,405 freeTools=0 gestures=0 tools=4 emptyRequests=4"
+  ],
+  "sourceRecords": {
+    "401": {
+      "level": 401,
+      "title": "Snowman",
+      "instruction": "Clear Snow before the Snowman appears.",
+      "tutorial": {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_87afd94f-0fcf-4cb8-bfd7-9a3710de8f28/Screens/20261208T185422_433322000_Level401SnowmanTutorial.png",
+        "sha256": "9ea94eff74810b81f07633affa460964be12ed7a5a107141527ce7fe5a409520"
+      },
+      "opening": {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_87afd94f-0fcf-4cb8-bfd7-9a3710de8f28/Screens/20261208T185434_947685400_Level401AcknowledgeSnowman_after.png",
+        "sha256": "f235ecc8f897fa8f9aeec144182b26c8d9b5781b09a7b545adbc5e3fed71e600"
+      }
+    },
+    "405": {
+      "level": 405,
+      "title": "Blueprint",
+      "instruction": "Remove the pins to roll up the Blueprint.",
+      "tutorial": {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_b83c37c5-edd2-4f1d-97a2-541abaac1ad6/Screens/20261208T191843_160782800_L405AcknowledgeBlueprint_before.png",
+        "sha256": "0498f0b889c584e500c7efacbfee6415a9a90a1a9ef4799b4e516a047558314d"
+      },
+      "opening": {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_b83c37c5-edd2-4f1d-97a2-541abaac1ad6/Screens/20261208T191845_955508900_L405AcknowledgeBlueprint_after.png",
+        "sha256": "66f541096a4106266ca46736a50c3f895d48f5e5b6330fa9f7df1fc832beea19"
+      }
+    }
+  },
+  "redPixelsAtFourCorners": {
+    "before": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "after": [
+      152,
+      140,
+      159,
+      157
+    ]
+  },
+  "promptBrightPixels": {
+    "Level401-Hammer.png": 1009,
+    "Level401-Axe.png": 974,
+    "Level401-Ram.png": 845
+  },
+  "imageSHA256": {
+    "Before405.png": "51a012d20a5104c82ef9d5b4f4211f6be21aea284e247b3bc54510dd1f7b5f97",
+    "Tutorial401-en.png": "d8f2b4fd55fd011ed43d5f15f83df2ada5c63ebdf3fd1e6078879725b09f2f4e",
+    "Tutorial401-es.png": "6207a1b82654730739ab47e3b9468f1b610283bbdddbe1b5ab489665230649ac",
+    "Tutorial401-fr.png": "c54aa4f75b09e4be3b5e27a6d05e608cb3d74929a28337adb377bacf0a09f7a7",
+    "Tutorial401-de.png": "2122227cfc122d8ad0608395507eb11bdefe510ec5320d0d5f816b137982a24d",
+    "Tutorial401-ru.png": "0682d6104bcdfe862cb966a0af5732a8b92af67e67c3acab59da9589af9f5d0e",
+    "Tutorial405-en.png": "651107c323e6fdce2996c868a5c949e18ddd07f74d382349d2b4df55714e5a50",
+    "Tutorial405-es.png": "8e5ab3b032858fdaa0b87e526aae3b8884f25e56db231831d3099ed857610e25",
+    "Tutorial405-fr.png": "4734c7215d6366241824bef1e101379466e91263b60d86d16bf5ef80a1adcb78",
+    "Tutorial405-de.png": "3460346b90626f6f9f68d21d21b916e11c72baaff13024e15a76019383e57a1d",
+    "Tutorial405-ru.png": "b81ed8f7068e64135c6bf6cf9adc04d269b7df3e3f57bde16c260a8c1bbefd30",
+    "Level401-Hammer.png": "32af1dce8a57e4ab3c3393dfe760096967a353c3994594f337aa00886f12da5d",
+    "Level401-Axe.png": "8dc1888940348872044f4196566e07786816ff78bad8942b7a7605f6c8fd63bc",
+    "Level401-Ram.png": "9e58928db32d1976383351704d050122ab560f8bb5bf2c67334bd993de2a621a"
+  }
+}

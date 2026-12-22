@@ -27,6 +27,23 @@ namespace HeartOfTheRain.App.Profile {
             return prior&&ProfileJson.Hash(prior.text)==config?prior:null;
         }
 
+        static TextAsset ChapterEightPredecessor(int number, string config)
+        {
+            if (number < 351 || number > 400) return null;
+            string levelId = $"C08_L{number:D3}";
+            TextAsset match = null;
+            foreach (var folder in new[] { "HOTR_LegacyLevelsChapterEightLayouts",
+                "HOTR_LegacyLevelsChapterEightCounts", "HOTR_LegacyLevelsChapterEight" })
+            {
+                var previous = Resources.Load<TextAsset>($"{folder}/{levelId}");
+                if (!previous || ProfileJson.Hash(previous.text) != config) continue;
+                if (match && match.text != previous.text)
+                    throw new InvalidOperationException("Saved board configuration is ambiguous");
+                match = previous;
+            }
+            return match;
+        }
+
         static LevelData CompatibleRefill(TextAsset current,LevelData prior){
             if(!current)return null;
             var updated=JsonUtility.FromJson<LevelData>(current.text);
@@ -122,6 +139,8 @@ namespace HeartOfTheRain.App.Profile {
         public static LegacyLevelGraphics117 ResolveGraphics(M46Assets assets,int number,string config){
             if(!assets||assets.levels==null||number<1||number>assets.levels.Length||string.IsNullOrEmpty(config))throw new InvalidOperationException("Saved board configuration is unavailable");
             var current=assets.levels[number-1];if(current&&ProfileJson.Hash(current.text)==config)return null;
+            // Chapter 8 generates both graphics from the saved level's playable cells.
+            if (ChapterEightPredecessor(number, config)) return null;
             var refillPrior=RefillPredecessor(number,config);
             if(refillPrior){
                 if(CompatibleRefill(current,JsonUtility.FromJson<LevelData>(refillPrior.text))==null)
@@ -522,6 +541,7 @@ namespace HeartOfTheRain.App.Profile {
                 throw new InvalidOperationException("Saved board configuration is unavailable");
             var current=assets.levels[number-1];
             TextAsset selected=current&&ProfileJson.Hash(current.text)==config?current:null;
+            if (!selected) selected = ChapterEightPredecessor(number, config);
             if(!selected)selected=RefillPredecessor(number,config);
             if(!selected)selected=FloorPredecessor409(number,config);
             if(!selected)selected=PalettePredecessor402(number,config);

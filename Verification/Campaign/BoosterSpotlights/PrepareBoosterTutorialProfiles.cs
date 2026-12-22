@@ -11,7 +11,7 @@ public static class PrepareBoosterTutorialProfiles
     {
         foreach (int target in new[] { 17, 22, 29 })
         {
-            string folder = Path.Combine("E:/HOTR_BuildTemp/BoosterSpotlights364/Profiles", target.ToString());
+            string folder = Path.Combine("F:/HOTR_BuildTemp/BoosterSpotlights364/Profiles", target.ToString());
             var repo = new FileProfileRepository(folder, () => PlayerProfile.New(new[] { 5, 5, 3, 2 }));
             var service = new ProfileService(repo);
             for (int level = service.Read().completed + 1; level < target; level++)

@@ -8,7 +8,7 @@ namespace HeartOfTheRain.M46 {
    float alpha=hit!=null&&hit.afterHP==0?1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.25f,.8f,age)):1;
    if(open<1){var closed=Draw(list,"body","cabinetClosed431",clock,p.x+.5f,p.y+.5f,10);closed.pieceId=p.id;closed.alpha=1-open;closed.masked=true;}
    if(open>0){var frame=Draw(list,"body","cabinetFrame431",clock,p.x+.5f,p.y+.5f,10);frame.pieceId=p.id;frame.alpha=open*alpha;frame.masked=true;
-    for(int slot=0;slot<4;slot++)if((mask&(1<<slot))!=0){var lamp=Draw(list,"body","cabinetLight431",clock,p.x+.5f+(slot%2==0?-.25f:.25f),p.y+.5f+(slot<2?.16f:-.38f),12);lamp.pieceId=p.id;lamp.atlas=slot;lamp.masked=true;lamp.alpha=open*alpha;var tint=CabinetTint431(BoardModel.CabinetColor431(slot));lamp.red=tint.r;lamp.green=tint.g;lamp.blue=tint.b;}
+    for(int slot=0;slot<4;slot++)if((mask&(1<<slot))!=0){var lamp=Draw(list,"body","cabinetLight431",clock,p.x+.5f+(slot%2==0?-.25f:.25f),p.y+.5f+(slot<2?.16f:-.38f),12);lamp.pieceId=p.id;lamp.atlas=slot;lamp.masked=true;lamp.alpha=open*alpha;var tint=CabinetTint431(BoardModel.CabinetSlotColor(mask,slot));lamp.red=tint.r;lamp.green=tint.g;lamp.blue=tint.b;}
    }return true;
   }
  }

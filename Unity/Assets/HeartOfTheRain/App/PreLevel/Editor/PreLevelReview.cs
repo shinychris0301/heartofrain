@@ -1,5 +1,8 @@
 #if UNITY_EDITOR
+using System;
 using System.IO;
+using System.Linq;
+using HeartOfTheRain.M46;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -8,6 +11,8 @@ namespace HeartOfTheRain.App.PreLevel.Editor
     public static class PreLevelReview
     {
         const string Root="Assets/HeartOfTheRain/App/PreLevel";
+        static readonly string[] StartingBoosterKeys = { "Rocket", "Bomb", "RainbowOrb", "GoldenSeeker" };
+        static readonly int[] StartingPowerKinds = { 4, 21, 7, 16 };
         [MenuItem("Heart of the Rain/App/M56/Open Home to Pre-level Review")]
         public static void Open()
         {
@@ -24,7 +29,64 @@ namespace HeartOfTheRain.App.PreLevel.Editor
             }
             var a=AssetDatabase.LoadAssetAtPath<PreLevelAssets>(Root+"/PreLevelAssets.asset");
             if(!a||!a.home||!a.gameplay||!a.gameplay.boards||a.gameplay.boards.levels?.Length!=Profile.CampaignProgression.MaxSupportedLevel)throw new System.Exception("Missing Home/gameplay/level bindings.");
-            Debug.Log("M56 bindings and "+count+" sprite imports pass. Inspect Play mode for actual color, font and interaction parity.");
+            ValidateStartingBoosterArt(a.gameplay.boards, i => a.Find(StartingBoosterKeys[i]));
+            ValidateStartingBoosterLayout();
+            Debug.Log("M56 bindings, starting booster artwork and "+count+" sprite imports pass. Inspect Play mode for actual color, font and interaction parity.");
+        }
+        public static void ValidateStartingBoosterArt(M46Assets boards, Func<int, Sprite> portrait)
+        {
+            var presentation = new BoardPresentation { columns = StartingPowerKinds.Length, rows = 1 };
+            var snapshot = new BoardSnapshot
+            {
+                pieces = StartingPowerKinds.Select((kind, i) => new Piece { id = i + 1, x = i, family = "power", power = kind }).ToArray(),
+                goals = Array.Empty<Goal>()
+            };
+            var draws = presentation.SampleLive(null, snapshot, 0, 0);
+            using (var bank = new M46AtlasBank(boards))
+            {
+                for (int i = 0; i < StartingBoosterKeys.Length; i++)
+                {
+                    var expected = bank.Get(draws.Single(draw => draw.pieceId == i + 1));
+                    var actual = portrait(i);
+                    if (expected) bank.RetainExternalTexture(expected.texture);
+                    if (!actual || !expected || actual.rect.size != expected.rect.size ||
+                        !SourcePixels(actual).SequenceEqual(SourcePixels(expected)))
+                        throw new InvalidOperationException(StartingBoosterKeys[i] + " must match the gameplay idle crop.");
+                }
+            }
+        }
+
+        static Color[] SourcePixels(Sprite sprite)
+        {
+            // Read authored PNGs so platform-specific atlas compression cannot
+            // obscure a wrong source image or frame.
+            string path = AssetDatabase.GetAssetPath(sprite.texture);
+            var png = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+            try
+            {
+                if (!png.LoadImage(File.ReadAllBytes(path)))
+                    throw new InvalidOperationException("Could not decode " + path);
+                Rect rect = sprite.rect;
+                return png.GetPixels((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(png);
+            }
+        }
+
+        static void ValidateStartingBoosterLayout()
+        {
+            foreach (bool retry in new[] { false, true })
+            {
+                var frame = PreLevelLayout.Build(393, 852, new PreLevelViewData { retry = retry });
+                for (int i = 0; i < StartingBoosterKeys.Length; i++)
+                {
+                    var icon = frame.elements.Find(element => element.id == "booster-" + i + "-icon");
+                    if (icon == null || icon.asset != StartingBoosterKeys[i] || !icon.preserveAspect)
+                        throw new InvalidOperationException("Pre-level booster slot " + i + " must show " + StartingBoosterKeys[i] + ".");
+                }
+            }
         }
         [MenuItem("Heart of the Rain/App/M56/Capture Actual Game View")]
         public static void Capture()

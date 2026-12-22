@@ -38,7 +38,7 @@ namespace HeartOfTheRain.Verification {
         public static void Run(){
             var report=new Report();string path=Environment.GetEnvironmentVariable("HOTR_REVIEW321_OUTPUT");
             try{
-                Need(!string.IsNullOrWhiteSpace(path)&&Path.GetFullPath(path).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: output path required");
+                Need(!string.IsNullOrWhiteSpace(path)&&Path.GetFullPath(path).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: output path required");
                 string candidateText=File.ReadAllText("../Verification/Campaign/Review321/C01_L015_Candidate.json");
                 var level=JsonUtility.FromJson<LevelData>(candidateText);
                 var board=new BoardModel(level);board.ValidateCampaignOpening();

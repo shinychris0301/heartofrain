@@ -48,6 +48,6 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--device",default="emulator-5554")
-    parser.add_argument("--build-root",type=Path,default=Path("E:/HOTR_BuildTemp/ChapterTwo20261123"))
+    parser.add_argument("--build-root",type=Path,default=Path("F:/HOTR_BuildTemp/ChapterTwo20261123"))
     args=parser.parse_args()
     run(args.output,args.device,args.build_root)

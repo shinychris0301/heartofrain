@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "engine": "Unity 2022.3.62f3",
+  "graphics": "Windows Editor, Direct3D 11",
+  "renderer": "GameplayScreen",
+  "width": 720,
+  "height": 1600,
+  "captureLogSHA256": "f45673af3ee8175fb5cb9e17e54f239b3d345a6284cdcfbd1e072443a7a0e44f",
+  "captureRunReceiptSHA256": "e8185cb31ef82919c9a923858328e238e05bf0d318612b13fa525b00bd621bc6",
+  "pixelVerifiedPetalBeds": 24,
+  "levelDefinitionSHA256": "27e29e2e8c7d4808af934bb6e3b8726fd5c84af5211e6ec56347bd3fd582de95",
+  "sourceObservations": {
+    "Verification/Evidence/MatchVillains237/Derived/Campaign101_200/Level182TutorialAndManualOpening.json": "2c32303e3711b8fffd490d74633935429aa6624a38f72e8373a660ab0018195b",
+    "Verification/Evidence/MatchVillains237/Derived/Campaign101_200/Level181JesterCompletionAndCannon.json": "f9a009dfef5dd33bc9821ce7ec270ee8a54ba19effb4a75d13dae29a36f0eb84"
+  },
+  "frames": [
+    {
+      "file": "Reel-FullSpindle.webp",
+      "phase": "idle",
+      "level": 182,
+      "fragments": 0,
+      "visibleDraws": 76,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "witness": "Intact winding block, spring and flower head",
+      "pngSHA256": "98fd5aa32ca41124ea59020ca52ffaabab4cf239f72163b2d405611cbe3c1b04",
+      "webpSHA256": "7763863e9a017e453f39609b987bc00e208fc237d19fc50b024a54137e506d22"
+    },
+    {
+      "file": "Reel-TipRetracts.webp",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 9,
+      "visibleDraws": 93,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 1.0,
+      "witness": "Single Hammer hit and local wood fragments",
+      "pngSHA256": "d7f2cda9b3e3119df1b7030722cb43774b6e7de56aaf1ec0689911a81b51e633",
+      "webpSHA256": "13068faf1aa775da624819bd0be56bf5eda4de8456051bb7ebb4eeed1a9bb645"
+    },
+    {
+      "file": "Reel-LessonWave.webp",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 183,
+      "visibleDraws": 364,
+      "eventTime": 0.25,
+      "phaseTime": 0.48000001907348633,
+      "witness": "Three reels discharge, with separate flight and landing along the lanes",
+      "pngSHA256": "509ee949111e575faf8de00367cc8a446eb801724935de43c436a2ee851a758d",
+      "webpSHA256": "7b007adcc785089dcc43d66ecbfc7b5de80d6a27665713ac0e47fae4207ea79a"
+    },
+    {
+      "file": "Reel-LessonSettled.webp",
+      "phase": "idle",
+      "level": 182,
+      "fragments": 0,
+      "visibleDraws": 136,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "witness": "39 moves, 24 crates and 24 individually visible petal beds",
+      "pngSHA256": "453d648fc5dcaf665459021604eb2290c9639f1d97529a7d10ca57cfae2c95df",
+      "webpSHA256": "ab30a07d9030856fe1c4bce921f1b4c175915e4c26733fb5dcd150f2bafcdd2c"
+    }
+  ]
+}

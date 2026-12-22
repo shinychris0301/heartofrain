@@ -55,7 +55,7 @@ namespace HeartOfTheRain.Verification {
         public static void Run() {
             var report=new Report();var output=Environment.GetEnvironmentVariable("HOTR_REVIEW325_OUTPUT");
             try {
-                Need(!string.IsNullOrEmpty(output)&&Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: report required");
+                Need(!string.IsNullOrEmpty(output)&&Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: report required");
                 var assets=AssetDatabase.LoadAssetAtPath<M46Assets>("Assets/HeartOfTheRain/M48/M48Chapter01Boards.asset");
                 Need(assets!=null,"Active board asset missing");
                 var bindings=new[]{

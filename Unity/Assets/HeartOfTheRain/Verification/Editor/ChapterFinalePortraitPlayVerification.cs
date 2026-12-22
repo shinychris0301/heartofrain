@@ -6,6 +6,8 @@ using System.Linq;
 using System.Reflection;
 using HeartOfTheRain.App.Celebrations;
 using HeartOfTheRain.App.Home;
+using HeartOfTheRain.App.Journey;
+using HeartOfTheRain.App.LevelComplete;
 using HeartOfTheRain.App.Localization;
 using HeartOfTheRain.App.PreLevel;
 using HeartOfTheRain.App.Profile;
@@ -30,6 +32,9 @@ namespace HeartOfTheRain.Verification
             ?? "../.runtime/ChapterFinalePortrait/Play");
         static IEnumerator verification;
         static int checks, frame = -1;
+        static HomePage chapterHandoff;
+        static int storyEntries, chestEntries;
+        static bool wasReading, wasShowingChest;
         static double deadline;
         static string step = "start";
 
@@ -92,6 +97,24 @@ namespace HeartOfTheRain.Verification
                     throw new TimeoutException($"Chapter finale stalled at {step}, {Screen.width}x{Screen.height}.");
                 if (!EditorApplication.isPlaying || Time.frameCount == frame) return;
                 frame = Time.frameCount;
+                if (chapterHandoff)
+                {
+                    if (ChapterCelebrationPlayer.IsPlaying(chapterHandoff) || VictoryCelebrationPlayer.IsPlaying(chapterHandoff))
+                        throw new InvalidOperationException("A legacy celebration interrupted the chapter reward.");
+                    var result = chapterHandoff.GetComponentInChildren<LevelCompleteModal>();
+                    if (result && result.IsVisible)
+                        throw new InvalidOperationException("A result card interrupted the chapter reward.");
+                    var journey = chapterHandoff.GetComponent<JourneyPage>();
+                    bool reading = journey.IsVisible && journey.Reading;
+                    bool chest = chapterHandoff.GetComponent<ChapterChestView>();
+                    if (journey.IsVisible && !reading || reading && chest || chapterHandoff.PresentationInteractable ||
+                        chapterHandoff.PresentationVisible && !reading && !chest)
+                        throw new InvalidOperationException("An unexpected Home, archive or overlapping reward interrupted the chapter handoff.");
+                    if (reading && !wasReading) storyEntries++;
+                    if (chest && !wasShowingChest) chestEntries++;
+                    wasReading = reading;
+                    wasShowingChest = chest;
+                }
                 verification ??= Verify();
                 if (!verification.MoveNext()) Finish(null);
             }
@@ -105,7 +128,9 @@ namespace HeartOfTheRain.Verification
             while (!AtSize(0)) yield return null;
             var homeAssets = AssetDatabase.LoadAssetAtPath<HomePageAssets>("Assets/HeartOfTheRain/App/Home/HomePageAssets.asset");
             var preLevel = AssetDatabase.LoadAssetAtPath<PreLevelAssets>("Assets/HeartOfTheRain/App/PreLevel/PreLevelAssets.asset");
-            Check(homeAssets && preLevel && preLevel.gameplay, "The actual Home, pre-level, and campaign assets are available.");
+            var journeyAssets = AssetDatabase.LoadAssetAtPath<JourneyAssets>("Assets/HeartOfTheRain/App/Journey/JourneyAssets.asset");
+            Check(homeAssets && preLevel && preLevel.gameplay && journeyAssets && journeyAssets.catalog,
+                "The actual Home, pre-level, Journey and campaign assets are available.");
             var home = new GameObject("Isolated Level 50 finale Home").AddComponent<HomePage>();
             var serialized = new SerializedObject(home);
             serialized.FindProperty("assets").objectReferenceValue = homeAssets;
@@ -115,6 +140,9 @@ namespace HeartOfTheRain.Verification
             initial.completed = 49;
             initial.currentLevel = 50;
             host.VerificationRepository = new MemoryProfileRepository(initial);
+            var journey = home.gameObject.AddComponent<JourneyPage>();
+            journey.home = home;
+            journey.assets = journeyAssets;
             var flow = home.gameObject.AddComponent<HomeLevelFlow>();
             flow.home = home;
             flow.assets = preLevel;
@@ -145,9 +173,14 @@ namespace HeartOfTheRain.Verification
             game.Load(49, (uint)replay.seed, "chapter-finale-portrait-review");
             while (!game.InitializationComplete || game.Busy) yield return null;
             var route = replay.actions;
+            var before = host.Service.Read();
+            const string chapterRewardKey = "chapter-completion/1";
+            Check(before.completed == 49 && before.pendingChapterOpening == 0 && !before.rewards.Any(r => r.key == chapterRewardKey),
+                "The isolated profile has not earned its first chapter chest.");
             for (int i = 0; i < route.Length; i++)
             {
                 step = $"Level 50 route action {i + 1}";
+                if (i == route.Length - 1) chapterHandoff = home;
                 Check(game.ReviewReplayMove(route[i], out var error), step + ": " + error);
                 while (game && game.gameObject.activeInHierarchy && game.Busy)
                 {
@@ -157,58 +190,62 @@ namespace HeartOfTheRain.Verification
             }
             Check(game.Model.Status == "Won" && game.Model.Moves == 2 && game.Model.Goals.Values.All(value => value == 0),
                 "The live no-booster route clears every goal within the authored move budget.");
-            step = "first-clear finale";
-            while (!ChapterCelebrationPlayer.IsPlaying(home)) yield return null;
-            var finale = home.GetComponent<ChapterCelebrationPlayer>();
-            var saved = host.Service.Read();
-            const string chapterRewardKey = "chapter-completion/1";
-            var receipt = saved.attempts.Single(a => a.level == 50);
-            Check(receipt.state == "Won" && receipt.firstClear && saved.completed == 50,
-                $"The {route.Length}-action checked replay reached genuine first-clear settlement.");
-            Check(game.gameObject.activeInHierarchy && game.ReviewInputBlocked && !home.PresentationVisible &&
-                home.State.currentLevel == 51 && home.ProfileBackground == homeAssets.chapterTwoBackground &&
-                !saved.rewards.Any(r => r.key == chapterRewardKey),
-                "The finale covers the settled board. The Chapter 1 chest waits for the first visible Home frame.");
-
-            // Freeze only the fixture's clock so each requested shot captures a reproducible live mesh and UI pose.
-            Pause(finale);
-            CheckCompactLocales(finale);
-            Advance(finale, 3.65f);
-            yield return null;
-            Rect compact = CheckPortrait(finale, false);
-            CheckCompactLocales(finale);
-            string screenshot = Capture("Portrait_320x568.png");
-            while (!Captured(screenshot)) yield return null;
-
+            step = "open Chapter 2 story";
+            while (!journey.IsVisible || !journey.Reading)
+            {
+                if (home.GetComponent<ChapterChestView>()) throw new InvalidOperationException("The chapter chest opened before the story.");
+                EnsureHomeForeground(home);
+                yield return null;
+            }
+            var chapter = JsonUtility.FromJson<JourneyCatalog>(journeyAssets.catalog.text).chapters.Single(c => c.number == 2);
+            var settled = host.Service.Read();
+            Check(settled.completed == 50 && settled.currentLevel == 51 && settled.pendingChapterOpening == 2 &&
+                settled.attempts.Single(a => a.level == 50).firstClear &&
+                !settled.rewards.Any(r => r.key == chapterRewardKey),
+                "The Level 50 win is settled and the chest is unpaid when the Chapter 2 reader opens.");
+            flow.Open(51);
+            journey.Request("shop");
+            journey.Show();
+            Check(!modal.IsVisible && !flow.CanOpenAppSettings && journey.IsVisible && journey.Reading &&
+                !home.PresentationInteractable && !home.GetComponent<ChapterChestView>(),
+                "The reader owns input and cannot be replaced by the archive, Shop, level 51 or its chapter chest.");
             SetSize(1);
             while (!AtSize(1)) yield return null;
             yield return null;
-            Rect wide = CheckPortrait(finale, false);
-            Check(wide.width > compact.width && wide.height > compact.height, "The larger phone gets a larger physical portrait.");
-            screenshot = Capture("Portrait_393x852.png");
-            while (!Captured(screenshot)) yield return null;
-
-            step = "Chapter 2 crossfade";
-            var root = RectNode(finale.transform, "Chapter celebration");
-            var hook = RectNode(root, "Golden Heart courtyard").GetComponent<RawImage>();
-            Advance(finale, 5.325f);
-            Check(hook.color.a > .25f && hook.color.a < .75f, "Normal motion visibly crossfades to the Chapter 2 courtyard.");
-            Advance(finale, CelebrationMotion.FinaleDuration);
-            yield return null;
-            var approvedArt = CelebrationAssets.Load().Chapter(1);
-            Check(hook.texture == approvedArt.hook.texture && hook.color.a > .99f,
-                "The actual Chapter 2 courtyard art is fully visible at the closing beat.");
-            CheckText(root, "Story text");
-            Check(CheckText(root, "Continue text").text == CelebrationText.T("Continue"), "The finished scene offers the localized Continue action.");
-            screenshot = Capture("Chapter2_393x852.png");
-            while (!Captured(screenshot)) yield return null;
-            SetSize(0);
-            while (!AtSize(0)) yield return null;
-            yield return null;
-            CheckCompactLocales(finale);
-            Continue(finale);
-            Check(!finale.IsVisible && ChapterCelebrationPlayer.ConsumedInputThisFrame,
-                "Continue closes the real cinematic and consumes its input before the Home handoff.");
+            for (int visit = 0; visit < 4; visit++)
+            {
+                int beat = visit % 2;
+                bool back = visit == 1;
+                step = "Chapter 2 story " + (beat == 0 ? "opening" : "ending");
+                var button = StoryNode(journey, back ? "reader-prev" : "reader-next").GetComponent<Button>();
+                while (!button.IsInteractable()) yield return null;
+                Check(journey.ReviewState.readingChapter == 2 && journey.ReviewState.beat == beat &&
+                    MatchesStory(StoryNode(journey, "reader-heading"), StoryLocale.Title(chapter)) &&
+                    MatchesStory(StoryNode(journey, "reader-copy"), beat == 0 ? StoryLocale.Opening(chapter) : StoryLocale.Ending(chapter)) &&
+                    StoryNode(journey, "Story artwork").GetComponent<RawImage>().texture == journeyAssets.Find(chapter.art).texture,
+                    "The visible reader displays the Chapter 2 illustration, title and the complete text for this page.");
+                if (visit < 2)
+                {
+                    var storyFrame = Capture(beat == 0 ? "Chapter2_Opening_393x852.png" : "Chapter2_Ending_393x852.png");
+                    while (!Captured(storyFrame)) yield return null;
+                }
+                if (visit == 3)
+                {
+                    var readingProfile = host.Service.Read();
+                    Check(readingProfile.pendingChapterOpening == 2 && !readingProfile.rewards.Any(r => r.key == chapterRewardKey) &&
+                        button.GetComponent<HomeControlLabel>().action == "reader-close",
+                        "Page turns preserve the unpaid chapter reward. The ending offers Done.");
+                    SetSize(0);
+                    while (!AtSize(0)) yield return null;
+                    yield return null;
+                    button = StoryNode(journey, "reader-next").GetComponent<Button>();
+                    while (!button.IsInteractable()) yield return null;
+                }
+                ClickContinue(button, "The Journey reader accepts the pointer on its page control.");
+                yield return null;
+            }
+            journey.Request("reader-close");
+            Check(!journey.IsVisible && !journey.Reading, "Done and a repeated dismissal leave the reader closed.");
             step = "open chapter reward on Home";
             while (!home.GetComponent<ChapterChestView>())
             {
@@ -216,23 +253,60 @@ namespace HeartOfTheRain.Verification
                 yield return null;
             }
             Check(!flow.Playing && home.PresentationVisible && !home.PresentationInteractable,
-                "The first visible Home frame opens the chest and keeps Start disabled.");
+                "The first visible Home frame after the reader opens the chest and keeps Start disabled.");
             var chest = RectNode(home.transform, "Chapter reward");
             var chestContinue = RectNode(chest, "Continue").GetComponent<Button>();
             Check(chestContinue, "The chapter chest provides its own Continue button.");
+            var shared = RectNode(chest, "Reward chest reveal");
+            var chestSprite = RectNode(shared, "Gift chest").GetComponent<Image>();
+            string opening = null;
             step = "enable chapter reward Continue";
             while (!chestContinue.IsInteractable() || !home.RewardPresentationForeground)
             {
                 EnsureHomeForeground(home);
+                if (opening == null && chestSprite.gameObject.activeInHierarchy && chestSprite.color.a > .75f)
+                {
+                    Check(chestSprite.sprite == DailyGiftDesignAssets.Load().chest && !chestContinue.gameObject.activeSelf,
+                        "The Prize Wheel's open chest appears directly above Home before Continue.");
+                    opening = Capture("ChapterChest_320x568.png");
+                }
                 yield return null;
             }
+            Check(opening != null, "Observed the chest opening on the live Level 50 win.");
+            while (!Captured(opening)) yield return null;
             var opened = host.Service.Read();
+            var receipt = opened.attempts.Single(a => a.level == 50);
+            Check(receipt.state == "Won" && receipt.firstClear && receipt.completedBefore == 49 && receipt.completedAfter == 50 &&
+                opened.completed == 50 && opened.currentLevel == 51,
+                $"The {route.Length}-action Level 50 win was settled before the chapter reward.");
             var openedReceipt = opened.rewards.Single(r => r.key == chapterRewardKey);
-            Check(!home.PresentationInteractable && !openedReceipt.chapterChestSeen && !openedReceipt.chapterChestConfirmed &&
-                opened.coins == saved.coins + 1000 && opened.stars == saved.stars &&
-                opened.tools.SequenceEqual(saved.tools.Select(q => q + 3)) &&
-                opened.starting.SequenceEqual(saved.starting.Select(q => q + 3)),
+            Check(!home.PresentationInteractable && opened.pendingChapterOpening == 0 && !openedReceipt.chapterChestSeen && !openedReceipt.chapterChestConfirmed &&
+                opened.coins == before.coins + receipt.awardedCoins + 1000 && opened.stars == before.stars + receipt.awardedStars &&
+                opened.tools.SequenceEqual(before.tools.Select(q => q + 3)) &&
+                opened.starting.SequenceEqual(before.starting.Select(q => q + 3)),
                 "The chest grants its reward once at opening and waits for player confirmation with Start disabled.");
+            var labels = shared.GetComponentsInChildren<Text>().Where(label => label.name == "Gift quantity").ToArray();
+            var icons = shared.GetComponentsInChildren<Image>().Where(icon => icon.name == "Gift prize").ToArray();
+            Check(!chestSprite.gameObject.activeSelf &&
+                labels.Length == 9 && labels.Count(label => label.text == "1000") == 1 && labels.Count(label => label.text == "3") == 8 &&
+                icons.Length == 9 && icons.All(icon => icon.sprite && icon.color.a > .99f),
+                "The chest fades as its nine prize images and all granted quantities settle.");
+            flow.Open(51);
+            Check(!modal.IsVisible && !flow.CanOpenAppSettings, "The chest owns Home input until Continue.");
+            for (int i = 0; i < Sizes.Length; i++)
+            {
+                SetSize(i);
+                while (!AtSize(i)) yield return null;
+                yield return null;
+                var screenshot = Capture($"ChapterReward_{Sizes[i].x}x{Sizes[i].y}.png");
+                while (!Captured(screenshot)) yield return null;
+            }
+            Check(storyEntries == 1 && chestEntries == 1 &&
+                !home.GetComponent<ChapterCelebrationPlayer>() && !home.GetComponent<VictoryCelebrationPlayer>(),
+                "The first chapter clear shows the next story once and its chest once without either legacy celebration.");
+            chapterHandoff = null;
+            EnsureHomeForeground(home);
+            yield return null;
             ClickContinue(chestContinue, "The chapter reward Continue button accepts pointer input.");
             step = "confirm chapter reward and release Home";
             while (!home.PresentationInteractable)
@@ -244,7 +318,7 @@ namespace HeartOfTheRain.Verification
             var confirmedReceipt = rewarded.rewards.Single(r => r.key == chapterRewardKey);
             var notice = home.GetComponent<CampaignFrontierNotice>();
             Check((!chest || !chest.gameObject.activeSelf) && !notice.IsVisible && home.State.currentLevel == 51 &&
-                home.ProfileBackground == homeAssets.chapterTwoBackground && confirmedReceipt.chapterChestSeen &&
+                home.ProfileBackground == homeAssets.chapterTwoBackground && rewarded.pendingChapterOpening == 0 && confirmedReceipt.chapterChestSeen &&
                 confirmedReceipt.chapterChestConfirmed && rewarded.coins == opened.coins && rewarded.stars == opened.stars &&
                 rewarded.tools.SequenceEqual(opened.tools) && rewarded.starting.SequenceEqual(opened.starting),
                 "Chapter 2 Home offers level 51 after the chest and the chapter reward is recorded once.");
@@ -252,133 +326,32 @@ namespace HeartOfTheRain.Verification
             flow.Open(51);
             Check(modal.IsVisible, "Level 51 opens from the normal chapter handoff.");
             modal.Requested("close");
-
-            step = "reduced-motion portrait";
-            SetSize(1);
-            while (!AtSize(1)) yield return null;
             yield return null;
-            home.State.reduceMotion = true;
-            int callbacks = 0;
-            bool covered = false;
-            Check(ChapterCelebrationPlayer.TryPlay(home, 1, () => { callbacks++; covered = finale.IsVisible; }),
-                "Reduced-motion coverage reopens only the same presentation over the isolated Home.");
-            Pause(finale);
-            Advance(finale, 3.65f);
+            journey.Show();
+            journey.Request("view:2");
+            Check(journey.Reading && journey.ReviewState.readingChapter == 2 && journey.ReviewState.beat == 0,
+                "The player can reread the same story from the Journey archive.");
+            journey.Request("reader-close");
+            Check(journey.IsVisible && !journey.Reading, "Manually closing an archived story returns to the archive.");
+            journey.Hide();
             yield return null;
-            var still = CheckPortrait(finale, true);
-            Check(Mathf.Abs(still.width - wide.width) < 1 && Mathf.Abs(still.height - wide.height) < 1 &&
-                Vector2.Distance(still.center, wide.center) < 1, "Reduced motion uses the same portrait framing as the animated view.");
-            screenshot = Capture("Reduced_393x852.png");
-            while (!Captured(screenshot)) yield return null;
-            Advance(finale, CelebrationMotion.FinaleDuration);
-            Continue(finale);
-            finale.Finish();
-            Check(callbacks == 1 && covered && !finale.IsVisible, "The callback runs once while the scene still covers Home.");
+            var reread = host.Service.Read();
+            Check(!home.GetComponent<ChapterChestView>() && home.PresentationInteractable && reread.pendingChapterOpening == 0 &&
+                reread.rewards.Count(r => r.key == chapterRewardKey) == 1 && reread.coins == rewarded.coins &&
+                reread.tools.SequenceEqual(rewarded.tools) && reread.starting.SequenceEqual(rewarded.starting),
+                "Revisiting the story after Continue leaves the cleared chapter and its single grant settled.");
         }
 
-        // This route supersedes the older ten-action Review 469 replay after seeker targeting changed.
-        // It is the Level 50 visible-policy clear in SeekerTargetPriority/Final/Campaign/NativePlayerDiagnostics.json.
-        internal static CampaignReplay CheckedLevel50Replay(LevelData level)
+        internal static CampaignReplay CheckedLevel50Replay(LevelData level) =>
+            PlayerRegressionSuite.CheckedLevel50Replay(level);
+
+        static RectTransform StoryNode(JourneyPage journey, string name) =>
+            journey.GetComponentsInChildren<RectTransform>().Single(node => node.name == name);
+
+        static bool MatchesStory(RectTransform node, string source)
         {
-            const int authoredSeed = 467050;
-            if (level.globalLevel != 50 || level.tileSeed != authoredSeed)
-                throw new InvalidOperationException("The current Level 50 review fixture requires its authored definition and seed.");
-            var board = new BoardModel(level, authoredSeed);
-            var route = CurrentRoute();
-            foreach (var action in route)
-            {
-                action.before = CampaignReplayRules.Fingerprint(board);
-                var outcome = action.kind == "tap" ? board.Tap(action.ax, action.ay) : board.Swap(action.ax, action.ay, action.bx, action.by);
-                if (!outcome.accepted) throw new InvalidOperationException("Current Level 50 review input rejected: " + outcome.reason);
-                action.after = CampaignReplayRules.Fingerprint(board);
-            }
-            if (board.Status != "Won" || board.Moves != 2 || board.Goals.Values.Any(value => value != 0))
-                throw new InvalidOperationException("The current Level 50 review route should win with two moves left.");
-            return new CampaignReplay { level = 50, seed = authoredSeed, budget = level.movesProposal, expectedStatus = board.Status, actions = route };
-        }
-
-        static ReplayMove[] CurrentRoute() => new[] {
-            Swap(1, 9, 1, 10), Tap(1, 10), Swap(2, 8, 2, 9), Tap(2, 9), Swap(2, 7, 3, 7), Tap(3, 6),
-            Tap(0, 8), Swap(1, 2, 1, 3), Tap(4, 4), Swap(4, 5, 4, 6), Tap(4, 6), Swap(7, 6, 7, 7),
-            Tap(3, 1), Swap(4, 2, 4, 3), Swap(2, 7, 3, 7), Swap(4, 5, 5, 5), Swap(1, 9, 2, 9),
-            Swap(6, 2, 6, 3), Swap(3, 5, 3, 6), Swap(4, 6, 4, 7), Tap(1, 8), Swap(3, 1, 4, 1)
-        };
-
-        static ReplayMove Swap(int ax, int ay, int bx, int by) => new ReplayMove { kind = "swap", ax = ax, ay = ay, bx = bx, by = by };
-        static ReplayMove Tap(int x, int y) => new ReplayMove { kind = "tap", ax = x, ay = y };
-
-        static void CheckCompactLocales(ChapterCelebrationPlayer finale)
-        {
-            var type = typeof(ChapterCelebrationPlayer);
-            var root = RectNode(finale.transform, "Chapter celebration");
-            var safe = Bounds(RectNode(root, "Safe area"));
-            int original = GameLocale.Current;
-            for (int locale = 0; locale < GameLocale.Codes.Length; locale++)
-            {
-                GameLocale.Select(locale);
-                type.GetMethod("Reflow", Instance).Invoke(finale, null);
-                type.GetMethod("Sample", Instance).Invoke(finale, null);
-                Canvas.ForceUpdateCanvases();
-                foreach (string name in new[] { "Chapter title", "Chapter name", "Chapter range", "Speaker", "Story text", "Continue text" })
-                    Check(Contains(safe, Bounds(CheckText(root, name).rectTransform)), $"{GameLocale.Codes[locale]} {name} stays inside the compact safe area.");
-            }
-            GameLocale.Select(original);
-            type.GetMethod("Reflow", Instance).Invoke(finale, null);
-            type.GetMethod("Sample", Instance).Invoke(finale, null);
-        }
-
-        static Rect CheckPortrait(ChapterCelebrationPlayer finale, bool reduced)
-        {
-            Canvas.ForceUpdateCanvases();
-            var root = RectNode(finale.transform, "Chapter celebration");
-            var stage = RectNode(root, "Story stage");
-            var safe = RectNode(root, "Safe area");
-            var viewport = new Rect(0, 0, Screen.width, Screen.height);
-            var background = Bounds(stage);
-            Check(stage.parent == root && !stage.IsChildOf(safe) && Contains(background, viewport) && Contains(viewport, background),
-                "The story stage covers the entire physical viewport outside the safe UI hierarchy.");
-            var well = RectNode(stage, "Restored well").GetComponent<RawImage>();
-            Check(well.texture && Contains(Bounds(well.rectTransform), viewport), "The restoration art covers every screen edge.");
-            var actor = RectNode(root, "Animated Daria");
-            var frame = Bounds(actor);
-            // The source square includes transparent padding outside the common mesh/still envelope.
-            var portrait = Rect.MinMaxRect(frame.xMin + frame.width * .122f, frame.yMax - frame.height * .892f,
-                frame.xMin + frame.width * .84f, frame.yMax - frame.height * .086f);
-            var caption = Bounds(RectNode(root, "Story caption"));
-            var title = Bounds(RectNode(root, "Chapter title"));
-            var button = Bounds(RectNode(root, "Continue"));
-            Check(Contains(Screen.safeArea, portrait) && Contains(Screen.safeArea, caption) && Contains(Screen.safeArea, title) &&
-                Contains(Screen.safeArea, button), "Portrait, title, caption, and Continue remain in the safe display area.");
-            Check(portrait.width >= Screen.safeArea.width * .80f && Mathf.Abs(portrait.center.x - Screen.safeArea.center.x) < 2,
-                "The speaker is framed as a large centered portrait.");
-            float handsBottom = frame.yMax - frame.height * .755f;
-            Check(portrait.yMax <= title.yMin + 1 && handsBottom >= caption.yMax + 8 &&
-                portrait.yMin < caption.yMax && portrait.yMin > caption.yMin,
-                "Dariya's face and hands stay above the dialogue card while the waist is framed by its upper edge.");
-            var mesh = actor.GetComponentInChildren<M68MeshGraphic>(true);
-            var still = RectNode(actor, "M68 reduced motion").GetComponent<RawImage>();
-            Check(mesh && still && mesh.enabled != reduced && still.enabled == reduced && (!reduced || still.color.a > .99f),
-                "Daria uses the authored mesh or reduced-motion still in the matching frame.");
-            foreach (string field in new[] { "Chapter title", "Chapter name", "Chapter range", "Speaker", "Story text", "Continue text" })
-                CheckText(root, field);
-            Check(CheckText(root, "Continue text").text == CelebrationText.T("Skip"), "The active story gives players a localized Skip action.");
-            return portrait;
-        }
-
-        static Text CheckText(Transform root, string name)
-        {
-            var label = RectNode(root, name).GetComponent<Text>();
-            Check(label && !string.IsNullOrEmpty(label.text) && label.font && label.fontSize >= 11 &&
-                label.text.All(c => char.IsWhiteSpace(c) || label.font.HasCharacter(c)) &&
-                label.preferredHeight <= label.rectTransform.rect.height + 2 && label.cachedTextGenerator.vertexCount > 0,
-                name + " renders readable localized characters within its layout.");
-            return label;
-        }
-
-        static void Continue(ChapterCelebrationPlayer finale)
-        {
-            var button = RectNode(RectNode(finale.transform, "Chapter celebration"), "Continue").GetComponent<Button>();
-            ClickContinue(button, "The live Continue button accepts pointer input.");
+            string rendered = string.Concat(node.GetComponentsInChildren<Text>().Select(line => line.text));
+            return rendered.Length > 0 && rendered.Where(c => !char.IsWhiteSpace(c)).SequenceEqual(source.Where(c => !char.IsWhiteSpace(c)));
         }
 
         static void ClickContinue(Button button, string check)
@@ -398,29 +371,8 @@ namespace HeartOfTheRain.Verification
         static RectTransform RectNode(Transform root, string name)
         {
             var node = root.GetComponentsInChildren<RectTransform>(true).SingleOrDefault(item => item.name == name);
-            Check(node, "Missing finale element: " + name);
+            Check(node, "Missing chapter reward element: " + name);
             return node;
-        }
-
-        static Rect Bounds(RectTransform node)
-        {
-            var corners = new Vector3[4];
-            node.GetWorldCorners(corners);
-            return Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y);
-        }
-
-        static bool Contains(Rect outer, Rect inner) => inner.xMin >= outer.xMin - 1 && inner.yMin >= outer.yMin - 1 &&
-            inner.xMax <= outer.xMax + 1 && inner.yMax <= outer.yMax + 1;
-
-        static void Pause(ChapterCelebrationPlayer finale) => typeof(ChapterCelebrationPlayer)
-            .GetMethod("OnApplicationPause", Instance).Invoke(finale, new object[] { true });
-
-        static void Advance(ChapterCelebrationPlayer finale, float time)
-        {
-            var type = typeof(ChapterCelebrationPlayer);
-            var clock = (CelebrationPlaybackSession)type.GetField("playback", Instance).GetValue(finale);
-            clock.Advance(time - clock.Elapsed, true);
-            type.GetMethod("Sample", Instance).Invoke(finale, null);
         }
 
         static string Capture(string filename)

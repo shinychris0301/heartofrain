@@ -1,0 +1,70 @@
+{
+  "engine": "2022.3.62f3",
+  "versionCode": 10,
+  "package": "com.heartoftherain.chapter4review",
+  "apkSHA256": "22a2e1318e470fd6427159be004770a4d6918035ee1d95fc9191b87174b7522e",
+  "guest": "HeartRainChapter3Text376",
+  "instances": 1,
+  "playbackSpeed": 1,
+  "level198": {
+    "seed": 2822341169,
+    "hits": [
+      {
+        "hammersUsed": 1,
+        "visibleFrost": 12,
+        "tipHP": 3,
+        "moves": 24
+      },
+      {
+        "hammersUsed": 2,
+        "visibleFrost": 12,
+        "tipHP": 2,
+        "moves": 24
+      },
+      {
+        "hammersUsed": 3,
+        "visibleFrost": 12,
+        "tipHP": 1,
+        "moves": 24
+      },
+      {
+        "hammersUsed": 4,
+        "visibleFrost": 6,
+        "tipHP": 0,
+        "moves": 24
+      }
+    ],
+    "comparison": "Level198-BeforeAfter.mp4",
+    "survivor": "L198-Survivor.webp",
+    "earlierBuild": 9,
+    "earlierAPK_SHA256": "411611a6337bb0363d7508b5c79189abe4cc86d064119201e6e72b69fb977ce9",
+    "earlierRecordingSHA256": "be5f83da96c43ca4a35f37759f798e48d650cc649868b6c5983394cade82f4a7",
+    "currentRecordingSHA256": "963ecce28b03aec3fb619a49b48cf320b9febd9f6f6c755114f4497ac65d3d82"
+  },
+  "level169": {
+    "seed": 2144862815,
+    "panes": [
+      85,
+      0
+    ],
+    "moves": [
+      21,
+      20
+    ],
+    "goals": {
+      "egg": 15,
+      "floor": 44,
+      "frosttrellis": 0,
+      "ironseal": 44,
+      "pumpkin": 15
+    },
+    "recording": "L169-BombShatter.mp4",
+    "revealed": "L169-Revealed.webp"
+  },
+  "filesSHA256": {
+    "Level198-BeforeAfter.mp4": "29358e09526d7817a259b5739b83de213e83443d6da3d9beca13ab9535374590",
+    "L169-BombShatter.mp4": "2131b4cce5081cf56ae2b7ef0c026bff0ae2f376ecb42827419184a62ec0d43f",
+    "L169-Revealed.webp": "578ce275d7a574f84ec51ebb1182206229331b094fcd17ba00bf4aaca8ba1f4e",
+    "L198-Survivor.webp": "a06a1ab70785e1f3c8d0fc3a0487accf95ad0b30003d8b588e84aa9d1341d5d0"
+  }
+}

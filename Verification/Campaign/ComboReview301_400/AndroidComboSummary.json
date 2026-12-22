@@ -1,0 +1,86 @@
+{
+  "attempts": 100,
+  "won": 100,
+  "moves": 1679,
+  "combinations": 501,
+  "perKind": {
+    "2": 90,
+    "3": 47,
+    "6": 39,
+    "8": 73,
+    "9": 58,
+    "10": 15,
+    "12": 25,
+    "13": 22,
+    "14": 9,
+    "15": 28,
+    "17": 30,
+    "18": 27,
+    "19": 16,
+    "20": 20,
+    "22": 2
+  },
+  "normalSpeedPerKind": {
+    "2": 6,
+    "3": 1,
+    "6": 3,
+    "8": 7,
+    "9": 5,
+    "10": 1,
+    "12": 1,
+    "13": 5,
+    "14": 1,
+    "15": 1,
+    "17": 2,
+    "18": 2,
+    "19": 1,
+    "20": 1,
+    "22": 1
+  },
+  "normalSpeedLevels": [
+    301,
+    305,
+    326,
+    341,
+    348,
+    351,
+    381,
+    394
+  ],
+  "finalWallet": {
+    "currentLevel": 400,
+    "completed": 400,
+    "coins": 9500,
+    "lives": 5,
+    "stars": 400,
+    "tools": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "starting": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "pendingChapterOpening": 0
+  },
+  "apkSHA256": "ad64d834860670c58216f848838889acb57e165121ab107f02be12ebe2c99c13",
+  "profilesPreserved": {
+    "com.heartoftherain.game": {
+      "count": 88,
+      "sha256": "7c158c9038ff6acb513cff558458b719b443720cbc7ddad5e292557adac15002"
+    },
+    "com.heartoftherain.chapter7review": {
+      "count": 6,
+      "sha256": "bbc6c363f3912351f43250b5a9c4e944b9ce911a3ab95ff16425f3e014c0144c"
+    },
+    "com.heartoftherain.campaignreview400": {
+      "count": 3,
+      "sha256": "380a50f1227393d4deb9ce14ea052185b5281f75343ba422471a13d67c1991da"
+    }
+  },
+  "archiveSHA256": "f3a9783f0dfd3354fbf0659b2830d58496efd4fc5a66cd13e997364bb6d4cf03"
+}

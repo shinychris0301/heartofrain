@@ -13,11 +13,11 @@ import numpy as np
 from PIL import Image
 from device_visuals import HERE,Visuals,matching_colors,point
 
-WORK=Path("E:/HOTR_BuildTemp/IntegratedCampaign361")
+WORK=Path("F:/HOTR_BuildTemp/IntegratedCampaign361")
 QUEUE=WORK/"Routes"
 PACKAGE="com.heartoftherain.game"
 PROFILE=f"/sdcard/Android/data/{PACKAGE}/files/Profiles/Direct132-v1/profile.json"
-ADB=["E:/AndroidDev/Sdk/platform-tools/adb.exe","-s","127.0.0.1:5559"]
+ADB=["F:/AndroidDev/Sdk/platform-tools/adb.exe","-s","127.0.0.1:5559"]
 IDENTITIES={"127.0.0.1:5559":b"Campaign361","127.0.0.1:5563":b"Features361","127.0.0.1:5565":b"Upgrade361","127.0.0.1:5567":b"Direct362"}
 IMAGES=HERE/"Images"
 STAGES=HERE/"Stages"

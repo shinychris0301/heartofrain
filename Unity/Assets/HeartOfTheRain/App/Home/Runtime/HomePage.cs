@@ -25,7 +25,7 @@ namespace HeartOfTheRain.App.Home
         private Canvas canvas;
         private CanvasScaler scaler;
         private RectTransform canvasRect, safeViewport, content;
-        private RawImage background;
+        private RawImage background, wellBase;
         private CanvasGroup fade;
         private ScrollRect scroll;
         private EventSystem ownedEvents;
@@ -204,6 +204,13 @@ namespace HeartOfTheRain.App.Home
             get {
                 // A completed chapter can also be projected as 50/50 before the next chapter's 0/50.
                 int chapter=state.chapterNumber+(state.completedLevelsInChapter>=state.levelsPerChapter?1:0);
+                if(chapter>=11&&assets.chapterElevenBackground)return assets.chapterElevenBackground;
+                if(chapter>=10&&assets.chapterTenBackground)return assets.chapterTenBackground;
+                if(chapter>=9&&assets.chapterNineBackground)return assets.chapterNineBackground;
+                if(chapter>=8&&assets.chapterEightBackground)return assets.chapterEightBackground;
+                if(chapter>=7&&assets.chapterSevenBackground)return assets.chapterSevenBackground;
+                if(chapter>=6&&assets.chapterSixBackground)return assets.chapterSixBackground;
+                if(chapter>=5&&assets.chapterFiveBackground)return assets.chapterFiveBackground;
                 if(chapter>=4&&assets.chapterFourBackground)return assets.chapterFourBackground;
                 if(chapter>=3&&assets.chapterThreeBackground)return assets.chapterThreeBackground;
                 if(chapter>=2&&assets.chapterTwoBackground)return assets.chapterTwoBackground;
@@ -404,27 +411,55 @@ namespace HeartOfTheRain.App.Home
             // Shared button feedback transforms only child visuals, leaving anchors and touch bounds fixed.
             foreach(var button in actions.Values)button.GetComponent<HomeButtonFeedback>().CaptureVisuals();
             MainNavigationFeedback.Bind(nodes,state.reduceMotion);
-            // Home's Chapter 1 variant extends the shared painting vertically
-            // so portrait phones show both sides of the original composition.
-            Sprite art=ProfileBackground;
-            if(art)
-            {
-                background.texture=art.texture;
-                // Artwork fills the display; only interactive content is clipped to the safe area.
-                float bw=Screen.width/scale,bh=Screen.height/scale;
-                float cover=Mathf.Max(bw/art.rect.width,bh/art.rect.height);
-                float artW=art.rect.width*cover,artH=art.rect.height*cover;
-                Rect tr=art.textureRect;
-                // Center the current chapter artwork on the display.
-                float verticalAnchor=.5f;
-                background.uvRect=new Rect((tr.x+(1-bw/artW)*tr.width/2)/art.texture.width,
-                    (tr.y+(1-bh/artH)*tr.height*verticalAnchor)/art.texture.height,
-                    bw/artW*tr.width/art.texture.width,bh/artH*tr.height/art.texture.height);
-                Place(background.rectTransform,0,0,bw,bh);
-            }
+            LayoutChapterArtwork(ProfileBackground, Screen.width / scale, Screen.height / scale);
             previousSize=new Vector2Int(Screen.width,Screen.height);previousSafe=Screen.safeArea;previousScale=scale;
             if(!string.IsNullOrEmpty(focus))Focus(focus);
         }
+
+        private void LayoutChapterArtwork(Sprite art, float width, float height)
+        {
+            if (!art)
+            {
+                if (wellBase) wellBase.gameObject.SetActive(false);
+                return;
+            }
+
+            var texture = art.texture;
+            var region = art.textureRect;
+            var uv = new Rect(region.x / texture.width, region.y / texture.height,
+                region.width / texture.width, region.height / texture.height);
+            background.texture = texture;
+            float fittedHeight = width * art.rect.height / art.rect.width;
+
+            // Chapter 11 has faces near both edges. Keep the group and winch at
+            // their original aspect ratio. Only the well below the winch extends
+            // behind the progress bar and navigation on taller phones.
+            if (art == assets.chapterElevenBackground && height > fittedHeight)
+            {
+                const float well = 0.235f; // Lower 23.5% starts below the winch and hands.
+                float split = fittedHeight * (1f - well);
+                background.uvRect = new Rect(uv.x, uv.y + uv.height * well, uv.width, uv.height * (1f - well));
+                Place(background.rectTransform, 0, 0, width, split);
+                if (!wellBase)
+                {
+                    wellBase = Rect("Well", background.transform).gameObject.AddComponent<RawImage>();
+                    wellBase.raycastTarget = false;
+                }
+                wellBase.texture = texture;
+                wellBase.uvRect = new Rect(uv.x, uv.y, uv.width, uv.height * well);
+                Place(wellBase.rectTransform, 0, split, width, height - split);
+                wellBase.gameObject.SetActive(true);
+                return;
+            }
+
+            if (wellBase) wellBase.gameObject.SetActive(false);
+            // All other backgrounds keep their centered cover crop across the full display.
+            float u = uv.width * Mathf.Min(1f, fittedHeight / height);
+            float v = uv.height * Mathf.Min(1f, height / fittedHeight);
+            background.uvRect = new Rect(uv.center.x - u * .5f, uv.center.y - v * .5f, u, v);
+            Place(background.rectTransform, 0, 0, width, height);
+        }
+
         private void RenderHomeAvatar()
         {
             RectTransform host;if(!nodes.TryGetValue("avatar-slot",out host))return;

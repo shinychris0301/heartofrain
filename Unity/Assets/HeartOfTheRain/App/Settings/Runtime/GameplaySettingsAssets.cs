@@ -9,6 +9,7 @@ namespace HeartOfTheRain.App.Settings
     {
         public PreLevelAssets approvedUI; public HomeSprite[] sprites;
         public Material exitButtonMaterial;
+        public Material quickControlActive, quickControlMuted, quickControlExit;
         [Tooltip("Background music played during a level.")] public AudioClip reviewMusic;
         public AudioClip menuMusic;
         public AudioClip MenuMusic => menuMusic ? menuMusic : reviewMusic;

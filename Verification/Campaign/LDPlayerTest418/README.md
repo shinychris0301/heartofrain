@@ -1,0 +1,9 @@
+# Golden Heart test build 418 on LDPlayer
+
+The test package is Golden Heart 0.9.229 (418) for `com.heartoftherain.game`. Build staging used the current 300-level catalog and checked the sources for the winter loading illustration, shared reward chest and restored Prize Wheel icons. The project keeps its release version in source. The Android test artifact and intermediate build work are on E:.
+
+The dedicated GoldenHeartTileGrade410 guest is LDPlayer slot 1 on Android 14. Before the installation it held signed build 417. The installed base APK matched the signed 417 artifact. Both saves and PlayerPrefs were independently read and hashed before the update. [Baseline receipt](BeforeInstall.json)
+
+Gradle's local cache lacked Android dependencies. The final package combines the freshly compiled build 418 Unity player with the verified Android app layer from signed build 417. The audit matched all 300 level definitions and catalog entries, the four gameplay portraits, and every RGB pixel of the updated launch image. The APK passed production signature verification, the ARM64 check and 16 KiB alignment. The generated Gradle export was removed after signing and hashing. [Test APK](E:/HOTR_BuildTemp/LDPlayerTest418/GoldenHeart_0.9.229_418.apk) · [Build receipt](Build.json) · [Packaging audit](AndroidPackageRecovery.json)
+
+LDPlayer updated in place from build 417. The installed APK matched the signed build 418 byte for byte. Both saves and PlayerPrefs matched their pre-install hashes before first launch. Android showed two system-app response dialogs during startup, for Launcher3 and System UI. Dismissing them with Wait let Golden Heart reach the eligible Daily Gift, above level 151 on Home. The gift remains available for testing and the wheel journal still contains zero spins. [Installation receipt](Install.json) · [Launch receipt](Launch.json) · [LDPlayer screenshot](LaunchScreen.png)

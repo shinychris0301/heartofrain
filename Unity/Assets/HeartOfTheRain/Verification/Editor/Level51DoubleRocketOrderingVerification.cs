@@ -85,9 +85,10 @@ namespace HeartOfTheRain.Verification {
                 // This is not the live scheduler and is labelled accordingly.
                 turn=new TurnResult();Call(board,"BeginTurn",turn);
                 var pending=(Queue<Activation>)typeof(BoardModel).GetField("pending",Flags).GetValue(board);
-                Call(board,"ResolveActivation",new Activation{kind=4,originId=board.At(7,4).id},turn);
-                var dirty=(HashSet<int>)Call(board,"Gravity",turn);
-                while(pending.Count>0){Call(board,"ResolveActivation",pending.Dequeue(),turn);dirty.UnionWith((HashSet<int>)Call(board,"Gravity",turn));}
+                var dirty=new HashSet<int>();
+                Call(board,"ResolveActivation",new Activation{kind=4,originId=board.At(7,4).id},turn,dirty);
+                dirty.UnionWith((HashSet<int>)Call(board,"Gravity",turn));
+                while(pending.Count>0){Call(board,"ResolveActivation",pending.Dequeue(),turn,dirty);dirty.UnionWith((HashSet<int>)Call(board,"Gravity",turn));}
                 Call(board,"Settle",turn,dirty,true);
             }
             var result=new Result{name=name,scope=prototype?"Native Unity fixture-only private API hypothesis; not live scheduler behavior.":"Native Unity live BoardModel.Tap; reference-shaped component, not authored level.",

@@ -28,7 +28,7 @@ namespace HeartOfTheRain.Verification {
         public static void Run(){
             var r=new Report();string output=Environment.GetEnvironmentVariable("HOTR_REVIEW360_OUTPUT");
             try{
-                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: output required",r);
+                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: output required",r);
                 var asset=AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HeartOfTheRain/Verification/Candidates/Level44_EggCabinet360.json");
                 Need(asset!=null,"Level 44 candidate missing",r);
                 var level=JsonUtility.FromJson<LevelData>(asset.text);var board=new BoardModel(level);
@@ -74,7 +74,7 @@ namespace HeartOfTheRain.Verification {
                 Need(r.bestStatus=="Won"&&r.bestVacant==0,"No checked Level 44 clear within 19 moves",r);
                 r.status="PASS_LEVEL44_PREFLIGHT";
             }catch(Exception e){r.error=e.ToString();}
-            var full=Path.GetFullPath(output??"E:\\HOTR_BuildTemp\\Review360\\MissingOutput.json");
+            var full=Path.GetFullPath(output??"F:\\HOTR_BuildTemp\\Review360\\MissingOutput.json");
             Directory.CreateDirectory(Path.GetDirectoryName(full));File.WriteAllText(full,JsonUtility.ToJson(r,true));
             EditorApplication.Exit(r.status=="PASS_LEVEL44_PREFLIGHT"?0:1);
         }

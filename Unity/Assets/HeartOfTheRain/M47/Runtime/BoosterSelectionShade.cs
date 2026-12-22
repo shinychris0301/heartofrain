@@ -10,8 +10,9 @@ namespace HeartOfTheRain.M47
         int FocusedBooster()
         {
             if (pause || ReviewInputBlocked || hud.IsBlocking || board.Status != "Playing") return -1;
-            // The Atlas begins shuffling on the icon tap, without a targeting step.
-            if (current?.booster?.kind == BoosterKind.Atlas) return (int)BoosterKind.Atlas;
+            // Keep the tap focused through the book's arrival. Clear the shade when it lifts.
+            if (current?.booster?.kind == BoosterKind.Atlas)
+                return clock - started < BoosterTimeline.AtlasLiftStart ? (int)BoosterKind.Atlas : -1;
             if (!CanAct) return -1;
             if (board.OpeningHammerPending && hammerStage > 0) return (int)BoosterKind.Hammer;
             if (board.GuidedOpeningAxePending && hud.OpeningAxeExplanationSeen432) return (int)BoosterKind.Axe;

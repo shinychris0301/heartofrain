@@ -414,8 +414,8 @@ namespace HeartOfTheRain.Verification
             if (!string.IsNullOrWhiteSpace(output))
             {
                 output = Path.GetFullPath(output);
-                Require(string.Equals(Path.GetPathRoot(output), @"E:\", StringComparison.OrdinalIgnoreCase),
-                    "Draft verification reports must be saved on E:.");
+                Require(string.Equals(Path.GetPathRoot(output), @"F:\", StringComparison.OrdinalIgnoreCase),
+                    "Draft verification reports must be saved on F:.");
             }
             try
             {

@@ -1,0 +1,313 @@
+{
+  "unity": "2022.3.62f3",
+  "levels": 50,
+  "trialsPerPolicyAndLevel": 36,
+  "configuredBoardSeedsPerLevel": 3,
+  "scoringStyles": 3,
+  "tieBreakReplicates": 4,
+  "informedStrategySHA256": "3c6c39d82effb3e85787f3cd34c6b9b83ac0a9ec0646db13e293576b605fd9b3",
+  "cohorts": {
+    "prior": {
+      "attempts": 1800,
+      "wins": 210,
+      "losses": 1590,
+      "levelsWithWins": 35,
+      "acceptedMoves": 40390,
+      "faults": 0,
+      "log": "E:/HOTR_BuildTemp/Chapter6PlayerReviewFinal/ConfiguredSeeds/Unity.log",
+      "logSHA256": "6d456e72f3504ae0342327b35c348203e99fe8eaa9e23001e78eeb03bd36f88b"
+    },
+    "goalAware": {
+      "attempts": 1800,
+      "wins": 355,
+      "losses": 1445,
+      "levelsWithWins": 39,
+      "acceptedMoves": 39689,
+      "faults": 0,
+      "log": "E:/HOTR_BuildTemp/Chapter6PlayerReviewFinal/ConfiguredSeedsGoalAware/Unity.log",
+      "logSHA256": "f9b2e7de2d0a909302f796d40a1de3afa9b525a781eee7153748cf19032f9290"
+    }
+  },
+  "witnesses": {
+    "251": {
+      "policy": "goalAware",
+      "seed": 251037,
+      "style": 0,
+      "decisionSeed": 2510001,
+      "moves": 25
+    },
+    "253": {
+      "policy": "goalAware",
+      "seed": 253037,
+      "style": 0,
+      "decisionSeed": 2530002,
+      "moves": 18
+    },
+    "254": {
+      "policy": "goalAware",
+      "seed": 254037,
+      "style": 0,
+      "decisionSeed": 2540000,
+      "moves": 22
+    },
+    "255": {
+      "policy": "goalAware",
+      "seed": 255109,
+      "style": 1,
+      "decisionSeed": 2550112,
+      "moves": 21
+    },
+    "256": {
+      "policy": "goalAware",
+      "seed": 256037,
+      "style": 0,
+      "decisionSeed": 2560003,
+      "moves": 26
+    },
+    "257": {
+      "policy": "goalAware",
+      "seed": 257037,
+      "style": 0,
+      "decisionSeed": 2570002,
+      "moves": 21
+    },
+    "259": {
+      "policy": "goalAware",
+      "seed": 259037,
+      "style": 1,
+      "decisionSeed": 2590012,
+      "moves": 25
+    },
+    "260": {
+      "policy": "prior",
+      "seed": 260109,
+      "style": 2,
+      "decisionSeed": 2600122,
+      "moves": 21
+    },
+    "261": {
+      "policy": "goalAware",
+      "seed": 261037,
+      "style": 0,
+      "decisionSeed": 2610000,
+      "moves": 19
+    },
+    "262": {
+      "policy": "goalAware",
+      "seed": 262037,
+      "style": 0,
+      "decisionSeed": 2620000,
+      "moves": 17
+    },
+    "263": {
+      "policy": "prior",
+      "seed": 263037,
+      "style": 0,
+      "decisionSeed": 2630000,
+      "moves": 17
+    },
+    "265": {
+      "policy": "goalAware",
+      "seed": 265109,
+      "style": 1,
+      "decisionSeed": 2650110,
+      "moves": 23
+    },
+    "266": {
+      "policy": "goalAware",
+      "seed": 266037,
+      "style": 0,
+      "decisionSeed": 2660000,
+      "moves": 19
+    },
+    "267": {
+      "policy": "goalAware",
+      "seed": 267037,
+      "style": 0,
+      "decisionSeed": 2670001,
+      "moves": 19
+    },
+    "268": {
+      "policy": "goalAware",
+      "seed": 268037,
+      "style": 0,
+      "decisionSeed": 2680000,
+      "moves": 17
+    },
+    "270": {
+      "policy": "goalAware",
+      "seed": 270037,
+      "style": 0,
+      "decisionSeed": 2700001,
+      "moves": 23
+    },
+    "272": {
+      "policy": "goalAware",
+      "seed": 272173,
+      "style": 0,
+      "decisionSeed": 2720202,
+      "moves": 23
+    },
+    "273": {
+      "policy": "goalAware",
+      "seed": 273037,
+      "style": 1,
+      "decisionSeed": 2730013,
+      "moves": 20
+    },
+    "274": {
+      "policy": "goalAware",
+      "seed": 274037,
+      "style": 0,
+      "decisionSeed": 2740000,
+      "moves": 23
+    },
+    "275": {
+      "policy": "goalAware",
+      "seed": 275037,
+      "style": 0,
+      "decisionSeed": 2750003,
+      "moves": 22
+    },
+    "278": {
+      "policy": "prior",
+      "seed": 278037,
+      "style": 0,
+      "decisionSeed": 2780001,
+      "moves": 20
+    },
+    "279": {
+      "policy": "prior",
+      "seed": 279037,
+      "style": 0,
+      "decisionSeed": 2790003,
+      "moves": 20
+    },
+    "281": {
+      "policy": "goalAware",
+      "seed": 281037,
+      "style": 0,
+      "decisionSeed": 2810000,
+      "moves": 19
+    },
+    "282": {
+      "policy": "goalAware",
+      "seed": 282037,
+      "style": 0,
+      "decisionSeed": 2820002,
+      "moves": 23
+    },
+    "284": {
+      "policy": "goalAware",
+      "seed": 284037,
+      "style": 0,
+      "decisionSeed": 2840000,
+      "moves": 20
+    },
+    "285": {
+      "policy": "goalAware",
+      "seed": 285109,
+      "style": 1,
+      "decisionSeed": 2850110,
+      "moves": 23
+    },
+    "286": {
+      "policy": "goalAware",
+      "seed": 286037,
+      "style": 0,
+      "decisionSeed": 2860000,
+      "moves": 15
+    },
+    "287": {
+      "policy": "goalAware",
+      "seed": 287037,
+      "style": 1,
+      "decisionSeed": 2870013,
+      "moves": 22
+    },
+    "288": {
+      "policy": "goalAware",
+      "seed": 288037,
+      "style": 1,
+      "decisionSeed": 2880012,
+      "moves": 24
+    },
+    "289": {
+      "policy": "goalAware",
+      "seed": 289037,
+      "style": 0,
+      "decisionSeed": 2890001,
+      "moves": 20
+    },
+    "290": {
+      "policy": "goalAware",
+      "seed": 290037,
+      "style": 2,
+      "decisionSeed": 2900023,
+      "moves": 23
+    },
+    "292": {
+      "policy": "goalAware",
+      "seed": 292037,
+      "style": 2,
+      "decisionSeed": 2920023,
+      "moves": 22
+    },
+    "293": {
+      "policy": "goalAware",
+      "seed": 293037,
+      "style": 0,
+      "decisionSeed": 2930001,
+      "moves": 16
+    },
+    "294": {
+      "policy": "goalAware",
+      "seed": 294037,
+      "style": 0,
+      "decisionSeed": 2940003,
+      "moves": 22
+    },
+    "295": {
+      "policy": "prior",
+      "seed": 295037,
+      "style": 1,
+      "decisionSeed": 2950010,
+      "moves": 18
+    },
+    "296": {
+      "policy": "goalAware",
+      "seed": 296037,
+      "style": 0,
+      "decisionSeed": 2960000,
+      "moves": 22
+    },
+    "297": {
+      "policy": "goalAware",
+      "seed": 297037,
+      "style": 0,
+      "decisionSeed": 2970000,
+      "moves": 19
+    },
+    "298": {
+      "policy": "prior",
+      "seed": 298037,
+      "style": 2,
+      "decisionSeed": 2980020,
+      "moves": 19
+    },
+    "299": {
+      "policy": "goalAware",
+      "seed": 299109,
+      "style": 0,
+      "decisionSeed": 2990102,
+      "moves": 24
+    },
+    "300": {
+      "policy": "goalAware",
+      "seed": 300037,
+      "style": 2,
+      "decisionSeed": 3000021,
+      "moves": 24
+    }
+  }
+}

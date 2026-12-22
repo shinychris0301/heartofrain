@@ -1,19 +1,19 @@
 param(
     [string]$Output,
-    [string]$Workspace = 'E:/HOTR_BuildTemp/LateChapterReferenceModel',
+    [string]$Workspace = 'F:/HOTR_BuildTemp/LateChapterReferenceModel',
     [ValidateSet(1,2)][int]$Chapter = 2,
     [switch]$Verify,
     [switch]$WaitForCompletion,
     [string]$Journal
 )
 $ErrorActionPreference = 'Stop'
-$defaultOutput = if ($Chapter -eq 1) {'E:/HOTR_BuildTemp/PlayerReview001_100/Manual'} else {'E:/HOTR_BuildTemp/PlayerBoardReview051_100/ManualBoards'}
+$defaultOutput = if ($Chapter -eq 1) {'F:/HOTR_BuildTemp/PlayerReview001_100/Manual'} else {'F:/HOTR_BuildTemp/PlayerBoardReview051_100/ManualBoards'}
 if (!$Output) {$Output = $defaultOutput}
 if (!$Journal) {$Journal = $defaultOutput}
 $root = (Resolve-Path "$PSScriptRoot/../../../../..").Path
 $workspacePath = [IO.Path]::GetFullPath($Workspace)
-if ($workspacePath -notlike 'E:\*' -or (Join-Path $workspacePath 'Unity') -eq (Join-Path $root 'Unity')) {
-    throw 'Use an isolated E: model workspace.'
+if ($workspacePath -notlike 'F:\*' -or (Join-Path $workspacePath 'Unity') -eq (Join-Path $root 'Unity')) {
+    throw 'Use an isolated F: model workspace.'
 }
 $editor = Join-Path $workspacePath 'Unity/Assets/HeartOfTheRain/Verification/Editor'
 New-Item -ItemType Directory -Force $editor | Out-Null

@@ -9,17 +9,20 @@ from pathlib import Path
 
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "Tools"))
+from hotr_ldplayer import find_ldconsole
+
 HERE = Path(__file__).resolve().parent
 CAMPAIGN = HERE.parents[1]
 sys.path.insert(0, str(CAMPAIGN / "Integrated001_100"))
 import play_device as game
 from device_visuals import Visuals, point
 
-WORK = Path("E:/HOTR_BuildTemp/ChapterThreePlayerReview")
+WORK = Path("F:/HOTR_BuildTemp/ChapterThreePlayerReview")
 BOARDS = WORK / "Boards"
-OLD = Path("E:/HOTR_BuildTemp/ChapterThree150")
+OLD = Path("F:/HOTR_BuildTemp/ChapterThree150")
 OUTPUT = HERE / "Android"
-CONSOLE = "E:/LDPlayer/LDPlayer14/ldconsole.exe"
+CONSOLE = str(find_ldconsole())
 SERIAL = "127.0.0.1:5589"
 INTRO = {101, 121, 141, 145}
 PROFILE_NAMES = ("profile.json", "profile.backup.json")
@@ -91,7 +94,7 @@ def restore():
 def stage(n):
     one_player()
     folder = WORK / "Backup"
-    source = Path("E:/HOTR_BuildTemp/ChapterReward375/Unpaid100.json") if n == 101 else folder / PROFILE_NAMES[0]
+    source = Path("F:/HOTR_BuildTemp/ChapterReward375/Unpaid100.json") if n == 101 else folder / PROFILE_NAMES[0]
     wrap = json.loads(source.read_bytes())
     p = json.loads(wrap["payload"])
     assert not any(a["level"] >= n for a in p["attempts"])

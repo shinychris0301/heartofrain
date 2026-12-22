@@ -1,0 +1,18 @@
+# Build 421 native UI review
+
+Eight Unity 2022.3.62f3 fixtures completed successfully. Each isolated Editor project matched all 426 runtime C# files listed in the input manifest for the signed 0.9.232 (421) Android package. The fixtures recorded 165 images. The gallery contains 33 full-resolution samples reviewed for layout and artwork. [Gallery](Gallery.html) · [Results and image hashes](Results.json) · [Original Unity receipts](UnityReceipts.zip)
+
+| Surface | Execution and result |
+|---|---|
+| In-level tools | 308 checks on the live Hammer, Axe, Ram and Atlas offer cards. They covered the two phone sizes used by the fixture, empty inventory, balance-dependent controls, cancellation, duplicate taps, pending saves and purchase retries. Three cards have screenshots. |
+| Out of moves | 54 connected checks. The player reached the offer, encountered controlled ad loading failure and dismissal, then completed an ad. The game granted five moves once, preserved coins and lives, and restored the continued board after reload. |
+| Shop video coins | 567 checks across 15 locale/viewport combinations. The Shop displayed loading, ready and unavailable states. A controlled provider exercised reward settlement, coin movement into the wallet and reduced motion. |
+| Prize Wheel | 1,268 checks across normal and reduced motion. For 18 free and paid award cases, native sprite paths matched on the segment and the claim. Rocket, Bomb and Rainbow Orb all used their respective gameplay idle artwork. The fixture also exercised insufficient coins and the full-lives coin substitution. |
+| Lives and refill | 3,276 checks across 168 layouts. The fixture covered all five locales, life counts, the refill modal, a confirmed loss and refill, hidden Home, and reduced motion. |
+| Bottom navigation | 7,543 checks across 80 cases for the five tabs. The fixture verified the shared UGUI control, selected state, hit handling and route binding. Its screenshots show the navigation component in isolation. |
+| Responsive display | 14,780 checks across 72 projection/inverse-mapping cases using eight portrait viewport and inset configurations. The Home image uses the actual UGUI hierarchy. Two separate synthetic diagnostic frames establish coverage of the lower display band. Device insets were simulated in the Editor. |
+| Pre-level goals | The fixture checked the icon and opening quantity for every configured goal across all 300 levels and 26 families. It captured eight pre-level cards and one live board opening. |
+
+The Prize Wheel presents distinct Rocket and Bomb silhouettes on both the dial and the award screen. The tool cards, rewarded Continue offers and pre-level goal rows fit their tested portraits. One clarity observation concerns the Petal objective. On 35 levels with Blossom Reels the preview shows an opening count of zero. New petals become targets when a reel releases them. The level 251 preview shows a zero beside the petal while the other two goals already have positive counts. [Rocket award](Screens/Wheel-Award-Free-3-Rocket.webp) · [Bomb award](Screens/Wheel-Award-Paid-7-Bomb.webp) · [Level 251 preview](Screens/Goals-L251-Preview.webp)
+
+The runs used isolated local profiles, controlled ad responses and Editor rendering. They cover local UI behavior through success, cancellation, failure and restoration. Real payment processing, delivery from an ad network, external social services, physical touch, and device-specific safe insets require separate validation. The editor-stage evidence can be rebuilt from the raw captures and the package input manifest. [Publisher](publish.py) · [Signed package audit](../../PackageAudit.json)

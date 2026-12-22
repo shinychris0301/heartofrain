@@ -1,0 +1,29 @@
+{
+  "unity": "2022.3.62f3",
+  "catalogSize": 250,
+  "openingSeedsChecked": 150,
+  "acceptedFirstMoves": 150,
+  "openingAndPostMoveCheckpointRestores": 300,
+  "verifiedTeachingTrials": 6,
+  "settlement": "200 to 201 and 250 to a single Chapter 5 Home chest payout",
+  "verifyLogSHA256": "a65fd8c849df73c73210a1e3859104e4031671b85238c5e6be897b049bd66fff",
+  "chapterFourRegressionLogSHA256": "f6a13d842e80a2d479e45b97c3f6643f7fac96cfc263bc101e512ed123122411",
+  "screenClears": [
+    {
+      "first": 201,
+      "last": 250,
+      "completed": 50,
+      "moves": 724,
+      "logSHA256": "df541a0d2cc2409f050df284d0cdd41d4757a8533b582bffd2f17ec95ca9b231"
+    }
+  ],
+  "standardMovesRange": [
+    9,
+    26
+  ],
+  "configuredSeedClears": 150,
+  "referenceAudit": "ReferenceAudit.json",
+  "openings": "../Levels151_250Playtest/OpeningChecks5.json",
+  "routeResults": "RouteResults.json",
+  "detailedEvidence": "../Levels151_250Playtest/NativeVerification.json"
+}

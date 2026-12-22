@@ -1,0 +1,41 @@
+{
+    "status": "PASS",
+    "unity": "2022.3.62f3",
+    "width": 720,
+    "height": 1600,
+    "cases": [
+        {
+            "completed": 450,
+            "storedLevel": 450,
+            "presentedChapter": 10,
+            "coinsBefore": 9250,
+            "coinsAfter": 10250,
+            "displayedLevel": 451,
+            "openedLevel": 451,
+            "frontier": false,
+            "paidOnce": true,
+            "frames": [
+                "Chapter10-Opening.png",
+                "Chapter9-Reward.png",
+                "Level451-Preview.png",
+                "Level451-Gameplay.png"
+            ]
+        },
+        {
+            "completed": 500,
+            "storedLevel": 500,
+            "presentedChapter": 11,
+            "coinsBefore": 10594,
+            "coinsAfter": 11594,
+            "displayedLevel": 501,
+            "openedLevel": 0,
+            "frontier": true,
+            "paidOnce": true,
+            "frames": [
+                "Chapter11-Opening.png",
+                "Chapter10-Reward.png",
+                "Level501-Frontier.png"
+            ]
+        }
+    ]
+}

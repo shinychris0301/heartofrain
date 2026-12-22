@@ -1,0 +1,81 @@
+{
+  "unity": "2022.3.62f3",
+  "renderer": "GameplayScreen",
+  "size": [
+    720,
+    1600
+  ],
+  "logSHA256": "64f478d083dffb954176d7b4cd498df7f32fccbc94116f2e9954965da3d61e74",
+  "coveringLevels": [
+    301,
+    400
+  ],
+  "firstVisitCards": [
+    301,
+    305,
+    351
+  ],
+  "inRangeFreeInventoryToolLessons": 0,
+  "aimCancellation": [
+    "Hammer",
+    "Axe",
+    "Ram"
+  ],
+  "rearmedHammerHits": 1,
+  "rearmedHammerMoveCost": 0,
+  "rearmedHammerStockCost": 1,
+  "firstVisitKeySwipes": 2,
+  "startingSelections": 16,
+  "level305Seeds": 3,
+  "level305CombinationChecks": 48,
+  "moves": [
+    32,
+    31,
+    30
+  ],
+  "soil": [
+    70,
+    67,
+    65
+  ],
+  "caseDial": [
+    12,
+    12,
+    11
+  ],
+  "whiteGlyphPixelsBefore": 0,
+  "whiteGlyphPixelsAfter": 787,
+  "testMarker": "PLAYER_TUTORIALS_301_400_OK levels=100 cards=301,305,351 freeTools=0 paidCancel=3 paidHit=1 rainKeySwipes=2 starterOpenings=48",
+  "frames": [
+    {
+      "file": "Level353-HammerArmedBefore.webp",
+      "pngSHA256": "92614c57b50f54168c9152c46716e5eb965a234b3c35737ea82414f6bb6e6cc0",
+      "webpSHA256": "5b124af6d259182a6388d4e27b594e029ca19fd2f79ed42c37adf010ad1a1417"
+    },
+    {
+      "file": "Level353-HammerArmed.webp",
+      "pngSHA256": "2685914621e016d6771bf9f9bd633f100769dbbbac87ce0af4a601bcef1c9034",
+      "webpSHA256": "ec8aa89824b8631e9ea51cc2d27d5fc4930771a1e73deae8327080df4207bfe9"
+    },
+    {
+      "file": "Level353-HammerCancelled.webp",
+      "pngSHA256": "9e2bd38d924c4cbcd6374a6477438bddcb5579a8b4b6fb9a39d17569a95fa8b6",
+      "webpSHA256": "ad3200b4e625e142c25777bd9c1bc98c8aeac5628e7241aa771f7388b90f60e1"
+    },
+    {
+      "file": "RainKey-Collected.webp",
+      "pngSHA256": "9b08281311da019e0a8d170b7637807855f2dc35b26d812600fe780f68bc2194",
+      "webpSHA256": "fc1a7cabe6edcf3299aa84be6cea726b73ac76bd8f79a6a50b2f0ee6e72ce4d1"
+    },
+    {
+      "file": "RainKey-Step1.webp",
+      "pngSHA256": "e40f1a385e152c04516e1d3838f1afcc9187b3e871af778935b81e4f0c4f9141",
+      "webpSHA256": "14c5cef1604ecf7b07c6fef1fc9716fad6749c766fa310edcf49f4730c4231f6"
+    },
+    {
+      "file": "RainKey-Step2.webp",
+      "pngSHA256": "cd560581b9c78b76218eb79e7a543b00f41f91811d4278254e80664dd599647e",
+      "webpSHA256": "db53d547dd92a099814602707d897995de844de88fa1c991ec92da0c4905f36e"
+    }
+  ]
+}

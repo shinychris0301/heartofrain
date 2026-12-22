@@ -1,4 +1,4 @@
-"""SQLite file-backed migration and rollback on disposable E: SDK125 copies."""
+"""SQLite file-backed migration and rollback on disposable F: SDK125 copies."""
 
 from contextlib import closing
 import hashlib
@@ -104,12 +104,14 @@ class DiskRehearsal274Tests(unittest.TestCase):
                         self.source.parent / 'second-working.sqlite3',
                         fixture.APPROVAL, fixture.PINS, fixture.PINSET):
                     self.fail('second rehearsal must not own the directory')
-        with self.assertRaisesRegex(HistoryMigrationError, 'e_drive_disposable_copy_required'):
-            with open_stopped_disk_rehearsal('C:/outside.sqlite3',
-                    self.source.parent / 'third-backup.sqlite3',
-                    self.source.parent / 'third-working.sqlite3',
-                    fixture.APPROVAL, fixture.PINS, fixture.PINSET):
-                self.fail('non-E source must be rejected')
+        for outside in ('C:/outside.sqlite3', fixture.ROOT / 'outside.sqlite3'):
+            with self.subTest(source=outside), self.assertRaisesRegex(
+                    HistoryMigrationError, 'f_drive_disposable_copy_required'):
+                with open_stopped_disk_rehearsal(outside,
+                        self.source.parent / 'third-backup.sqlite3',
+                        self.source.parent / 'third-working.sqlite3',
+                        fixture.APPROVAL, fixture.PINS, fixture.PINSET):
+                    self.fail('source outside the F: verification cache must be rejected')
 
 
 if __name__ == '__main__':

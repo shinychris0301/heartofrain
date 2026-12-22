@@ -1,9 +1,15 @@
 #if UNITY_EDITOR
 using System.IO;using UnityEditor;using UnityEditor.SceneManagement;using UnityEngine;
+using HeartOfTheRain.App.Home;
+using HeartOfTheRain.App.PreLevel.Editor;
 namespace HeartOfTheRain.App.Shop.Editor
 {
  public static class ShopReview
  {
+  static readonly string[] StartingKeys={"Rocket","Bomb","RainbowOrb","GoldenSeeker"};
+  static readonly string[] ToolKeys={"ShopHammer","ShopAxe","ShopRam","ShopAtlas"};
+  static readonly string[] GameplayToolKeys={"boosterHammer","boosterAxe","boosterRam","boosterAtlas"};
+
   [MenuItem("Heart of the Rain/App/M63/Open Shop Review")]
   public static void Open(){if(EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())EditorSceneManager.OpenScene("Assets/HeartOfTheRain/App/Shop/Scenes/M63_Shop_Review.unity");}
   [MenuItem("Heart of the Rain/App/M63/Reset Shop Preview")]
@@ -18,12 +24,27 @@ namespace HeartOfTheRain.App.Shop.Editor
    var s=new ShopSession(JsonUtility.FromJson<ShopCatalog>(a.catalog.text));
    foreach(var v in a.sprites)if(!v.sprite)throw new System.Exception("Missing sprite "+v.id);
    foreach(var o in s.Specials)a.Find(o.art);foreach(var o in s.Mega)a.Find(o.art);foreach(var o in s.Coins)a.Find(o.art);
-   foreach(var key in new[]{"Rocket","Bomb","RainbowOrb","GoldenSeeker","RewardCoin","Nav_Active"})a.Find(key);
+   var gameplay=a.teams.leaderboard.journey.preLevel.gameplay;
+   PreLevelReview.ValidateStartingBoosterArt(gameplay.boards,i=>a.Find(StartingKeys[i]));
+   for(int i=0;i<StartingKeys.Length;i++)
+   {
+    var tool=gameplay.Get(GameplayToolKeys[i]);
+    if(!tool||a.Find(ToolKeys[i])!=tool)throw new System.Exception("Shop is not using the gameplay artwork for "+ToolKeys[i]);
+   }
+   foreach(var key in new[]{"RewardCoin","Nav_Active"})if(!a.Find(key))throw new System.Exception("Missing Shop icon "+key);
    foreach(var key in new[]{ShopButtonStyle.Preview,ShopButtonStyle.Action,ShopButtonStyle.Disabled})if(!ShopButtonSkin.Resolve(key))throw new System.Exception("Missing Shop button skin "+key);
    foreach(var key in new[]{"TA_Close_Disc","TA_Icon_Close"})if(!a.Find(key))throw new System.Exception("Missing Shop close art "+key);
    foreach(var size in new[]{new Vector2(360,640),new Vector2(900,1600),new Vector2(960,540)})
    {
     var frame=ShopLayout.Build(size.x,size.y,s,0);
+    if(s.CurrentSpecial!=null)ValidateBundleArtwork(frame.specials,"slide-"+(s.Specials.Length>1?1:0)+"-offer-"+s.CurrentSpecial.id);
+    foreach(var offer in s.Mega)ValidateBundleArtwork(frame.content,"offer-"+offer.id);
+    foreach(var offers in new[]{s.Specials,s.Mega})foreach(var offer in offers)
+    {
+     if(!s.Open(offer.id))throw new System.Exception("Shop offer detail did not open for "+offer.id);
+     ValidateBundleArtwork(ShopLayout.Build(size.x,size.y,s,0).overlay,"detail-rewards");
+     s.Close();
+    }
     foreach(var section in new[]{frame.content,frame.specials})foreach(var button in section.elements.FindAll(e=>e.id.EndsWith("-view-art",System.StringComparison.Ordinal)))
      if(button.asset!=ShopButtonStyle.Preview||!button.sliced)throw new System.Exception("Offer detail buttons must use the Shop secondary style");
     var background=frame.chrome.elements.Find(e=>e.id=="background");
@@ -46,7 +67,18 @@ namespace HeartOfTheRain.App.Shop.Editor
     if(System.Math.Abs(dock.y-plateTop)>.1f||frame.viewportY+frame.viewportHeight>barTop-1)throw new System.Exception("Offers viewport extends under the bar image");
     if(note.y+note.height>frame.content.height-4)throw new System.Exception("Shop footer cannot scroll fully into view");
    }
-   Debug.Log("Shop bindings, shared background, title, bar boundary and scrolling footer valid. Purchases are unavailable in this design preview.");
+   Debug.Log("Shop gameplay icons, offer cards and details, shared background, title, bar boundary and scrolling footer valid. Purchases are unavailable in this design preview.");
+  }
+
+  static void ValidateBundleArtwork(HomeFrame frame,string id)
+  {
+   for(int i=0;i<StartingKeys.Length;i++)
+   {
+    var power=frame.elements.Find(e=>e.id==id+"-power-"+i+"-icon");
+    var tool=frame.elements.Find(e=>e.id==id+"-tool-"+i);
+    if(power==null||power.asset!=StartingKeys[i]||!power.preserveAspect||tool==null||tool.asset!=ToolKeys[i]||!tool.preserveAspect)
+     throw new System.Exception("Shop bundle artwork is missing or out of order for "+id);
+   }
   }
  }
 }

@@ -1,0 +1,312 @@
+{
+  "status": "PASS",
+  "renderer": "GameplayScreen",
+  "width": 720,
+  "height": 1600,
+  "frames": [
+    {
+      "file": "Bell-Closed.webp",
+      "phase": "idle",
+      "level": 351,
+      "fragments": 0,
+      "visibleDraws": 42,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "pngSha256": "039b62cc9bd82ef1c7a69c140e3ffff074cd00f8bcb7cae15a6a997766df6aee",
+      "webpSha256": "46e01623b8e0dae47dbb05dcc021e1d2e16f7ea479946cc4fae9314e66d534e3"
+    },
+    {
+      "file": "Bell-Opened.webp",
+      "phase": "settled",
+      "level": 351,
+      "fragments": 10,
+      "visibleDraws": 68,
+      "eventTime": -0.11999988555908203,
+      "phaseTime": 0.012534141540527344,
+      "pngSha256": "a545d722cf4436792931af94e221a3a0b1ee4408ff2e28a791762f2db72be76d",
+      "webpSha256": "333fcb73e8ceef13f75ca4e6ea19d4114c5d539d8e6aeef608073c4a272db094"
+    },
+    {
+      "file": "Bell-Doors-Scattered.webp",
+      "phase": "idle",
+      "level": 351,
+      "fragments": 10,
+      "visibleDraws": 64,
+      "eventTime": 0.0,
+      "phaseTime": 0.2100081443786621,
+      "pngSha256": "273651f8f7e7ab33f13a385c9d06a937b4e567025a9ea483d9be0fbf7eda6fa4",
+      "webpSha256": "94ff0f150f69ac6073be26e6e6f3aa5c272c733cbb6b6c284775a6d51bbe1cf6"
+    },
+    {
+      "file": "Bell-Clapper.webp",
+      "phase": "settled",
+      "level": 351,
+      "fragments": 4,
+      "visibleDraws": 60,
+      "eventTime": -0.11999988555908203,
+      "phaseTime": 0.012724876403808594,
+      "pngSha256": "8221eedffcb45a077d686aaa479dac6e84bdca53e1b43b411b7e3c8f1da55359",
+      "webpSha256": "25d695aabf0b0da168f72b521dbb7f44979954fbd74099911aca84a2ca510f3c"
+    },
+    {
+      "file": "Bell-Lip.webp",
+      "phase": "settled",
+      "level": 351,
+      "fragments": 4,
+      "visibleDraws": 60,
+      "eventTime": -0.11999988555908203,
+      "phaseTime": 0.013734817504882812,
+      "pngSha256": "36564d64ece501c417ed42a9d2beadfa9af9adb9c0c9a89bbf5c4d07a22a2d82",
+      "webpSha256": "4b61fce8753c7c3db87f9ca20c0fb90a801d83583c8a2264fbd90edbf0d07726"
+    },
+    {
+      "file": "Bell-Casting.webp",
+      "phase": "settled",
+      "level": 351,
+      "fragments": 4,
+      "visibleDraws": 60,
+      "eventTime": -0.11999988555908203,
+      "phaseTime": 0.014580726623535156,
+      "pngSha256": "28e2e56bb7d9ded74981af3934851bd727099723048525f5e969d219acc70c4c",
+      "webpSha256": "2cd4ae8b179eafc5292d97c8a1d6d6b0b33fef8b72801f3455f7680f977acdea"
+    },
+    {
+      "file": "Bell-Shatter.webp",
+      "phase": "powerFall",
+      "level": 351,
+      "fragments": 20,
+      "visibleDraws": 76,
+      "eventTime": 1.4600000381469727,
+      "phaseTime": 0.9200000166893005,
+      "pngSha256": "1576358d141f78f287b599efd1b922a3a48806ac712ad49dc82736c23a1ae380",
+      "webpSha256": "9b3f8e7785594afa2d0f9fe0ae94cc712a4224c715470d34bb29fbf2b0fb44bc"
+    },
+    {
+      "file": "Bell-Frame-Scattered.webp",
+      "phase": "powerFall",
+      "level": 351,
+      "fragments": 20,
+      "visibleDraws": 71,
+      "eventTime": 1.4600000381469727,
+      "phaseTime": 1.1500000953674316,
+      "pngSha256": "3978bdb3fa913a538cc5b53171d07b62b7aaa94c287f99c6439119bcf5fc48e8",
+      "webpSha256": "71166205862bcf5e268429c89c79a60211bfd4f8e4ea7f109677420bdf77a043"
+    },
+    {
+      "file": "Bell-Flight.webp",
+      "phase": "powerFall",
+      "level": 351,
+      "fragments": 20,
+      "visibleDraws": 62,
+      "eventTime": 1.4600000381469727,
+      "phaseTime": 1.290000081062317,
+      "pngSha256": "e764122e234ed6e7a78503c9c98e820ddcfa30b1bbddf456e419cb674accaa03",
+      "webpSha256": "42ba60146c7a1d655fc09dc4acea956b2e1c04402cfc2d2be61da343dede0ea1"
+    },
+    {
+      "file": "Bell-Discharge.webp",
+      "phase": "powerFall",
+      "level": 351,
+      "fragments": 11,
+      "visibleDraws": 107,
+      "eventTime": 1.4600000381469727,
+      "phaseTime": 1.5800000429153442,
+      "pngSha256": "a39d1359b91cbc139793070d24654e6d3e0f3244cfba1d05bc8dd02fc5445093",
+      "webpSha256": "059bd84c646b12f311c9c63bc7dc2e782d6b8b6145fd27013d3a5fb847a8c213"
+    },
+    {
+      "file": "Bell-Full-Cross.webp",
+      "phase": "powerFall",
+      "level": 351,
+      "fragments": 10,
+      "visibleDraws": 95,
+      "eventTime": 1.4600000381469727,
+      "phaseTime": 1.7314000129699707,
+      "pngSha256": "3b2194241c9d431506a0306a831199e42fb55f491e345e9edeb599765979e2a9",
+      "webpSha256": "846a5753a5c2fd7b62a365a5d351fecad4f892f18faf0f5d3929bcd9b9bb5490"
+    },
+    {
+      "file": "Bell-Collection.webp",
+      "phase": "powerFall",
+      "level": 351,
+      "fragments": 10,
+      "visibleDraws": 98,
+      "eventTime": 1.4600000381469727,
+      "phaseTime": 1.8300000429153442,
+      "pngSha256": "f10bb136a3ceccaa3736b2705bbb239f31ab1b52374964631416637d16c125f7",
+      "webpSha256": "0d7745e587b758190f68b5331f34384af530f0dc755fb2a2522041348fa7752e"
+    },
+    {
+      "file": "Pumpkin-Release.webp",
+      "phase": "powerFall",
+      "level": 352,
+      "fragments": 7,
+      "visibleDraws": 77,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 1.059999942779541,
+      "pngSha256": "8fcfc7206b2d296a27649af62b2b92ae046de5e387f0f5a7b86e1795e1c92612",
+      "webpSha256": "1bbbcd3a6165b9df32852bce15561867b5ae8be5b0031c6e310fe19540325f49"
+    },
+    {
+      "file": "Linen-Release.webp",
+      "phase": "powerFall",
+      "level": 261,
+      "fragments": 7,
+      "visibleDraws": 114,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.9600000381469727,
+      "pngSha256": "df7026f33d8a4a901426a4d878ac40d92ed2a579b527764f98db87f2568ab249",
+      "webpSha256": "26b45488746fe7c252945d70ffa8ae2b887aa0d221714f9a566c892ee12e6669"
+    },
+    {
+      "file": "Linen-Scattered.webp",
+      "phase": "powerFall",
+      "level": 261,
+      "fragments": 7,
+      "visibleDraws": 113,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 1.1299999952316284,
+      "pngSha256": "943cad7d42745a8d3fc7a44f2ba98a9c5e0522071359429641746bc25fc5e61c",
+      "webpSha256": "7ee704dec2926010e22236e9d287ffc6d59ca7fe2d885a43a8834742aa53b949"
+    },
+    {
+      "file": "Bell-Closed-ReducedMotion.webp",
+      "phase": "idle",
+      "level": 351,
+      "fragments": 0,
+      "visibleDraws": 42,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "pngSha256": "846c951488f98c14f34a22328aef7946de4b9c967cd1efa49904a29c9a7e3fbd",
+      "webpSha256": "36a494ab5d45a36db39e394bc608c8013d0853f39cec10fe2aac2fa015c522a0"
+    },
+    {
+      "file": "Bell-Opened-ReducedMotion.webp",
+      "phase": "settled",
+      "level": 351,
+      "fragments": 4,
+      "visibleDraws": 62,
+      "eventTime": -0.11999988555908203,
+      "phaseTime": 0.013344764709472656,
+      "pngSha256": "a1898cdb461712f51385ce583b49cf094638389254cdd85ba347be833ef129e8",
+      "webpSha256": "33d386890d59f614586867a3b1483bd3d3ff3a08de76c5f49b39019ddb6a83a9"
+    },
+    {
+      "file": "Bell-Clapper-ReducedMotion.webp",
+      "phase": "settled",
+      "level": 351,
+      "fragments": 2,
+      "visibleDraws": 58,
+      "eventTime": -0.11999988555908203,
+      "phaseTime": 0.013277053833007812,
+      "pngSha256": "a7b61f9ea8a89e7476d138554bec39b7caca4b7ffa35df158d77383f6f59aed7",
+      "webpSha256": "79c10a7959de118b09471541a9dec06c27879ae68d73564e2d3ea201cdd03f2c"
+    },
+    {
+      "file": "Bell-Lip-ReducedMotion.webp",
+      "phase": "settled",
+      "level": 351,
+      "fragments": 2,
+      "visibleDraws": 58,
+      "eventTime": -0.11999988555908203,
+      "phaseTime": 0.013257026672363281,
+      "pngSha256": "98e3f8d801089ab6d56abfd1f6a26c30a33f43a5e79adff26f4297e8a31d3dde",
+      "webpSha256": "3170977e336a2cf83a189bb763314c6243d84ada418a07ce3952ed7bc855487b"
+    },
+    {
+      "file": "Bell-Casting-ReducedMotion.webp",
+      "phase": "settled",
+      "level": 351,
+      "fragments": 2,
+      "visibleDraws": 58,
+      "eventTime": -0.11999988555908203,
+      "phaseTime": 0.013392448425292969,
+      "pngSha256": "7f15252ad9eddcdca00d4e4a8b398059bc3eaa08d4d345e56a356d45b9a46238",
+      "webpSha256": "d68609401fbb2d488724ed8842c224992a353442f8d1f3650c3d71772c15eec7"
+    },
+    {
+      "file": "Bell-Shatter-ReducedMotion.webp",
+      "phase": "powerFall",
+      "level": 351,
+      "fragments": 8,
+      "visibleDraws": 64,
+      "eventTime": 1.4600000381469727,
+      "phaseTime": 0.9200000166893005,
+      "pngSha256": "49ee267cf959f6af1b77c334fde92d1d060848507b2c45dab296db9d3490201b",
+      "webpSha256": "5d9b2dacfaf0b64e4c3a4c02844cd4f51a85d7c3aff979f0134c52e2199b5742"
+    },
+    {
+      "file": "Bell-Flight-ReducedMotion.webp",
+      "phase": "powerFall",
+      "level": 351,
+      "fragments": 0,
+      "visibleDraws": 46,
+      "eventTime": 1.4600000381469727,
+      "phaseTime": 1.290000081062317,
+      "pngSha256": "49c5b3f7ab04509b256256a6fa472670058f8a62ea4ab3c26d64fe6bdc6688c1",
+      "webpSha256": "b0f91a2e0776d03ea39a778df0f83f4e847b9b6acb7fb7c95cafc22198325a77"
+    },
+    {
+      "file": "Bell-Discharge-ReducedMotion.webp",
+      "phase": "powerFall",
+      "level": 351,
+      "fragments": 4,
+      "visibleDraws": 69,
+      "eventTime": 1.4600000381469727,
+      "phaseTime": 1.5800000429153442,
+      "pngSha256": "bfdbda62cdfae5748c36afd1c97d5976ddceab4b7ef7b4f17d6de321873c8fe0",
+      "webpSha256": "111409620e3c7409fc4c28a8b118dfe3b21209f85e82acfac980a8354a8611f1"
+    },
+    {
+      "file": "Bell-Full-Cross-ReducedMotion.webp",
+      "phase": "powerFall",
+      "level": 351,
+      "fragments": 4,
+      "visibleDraws": 73,
+      "eventTime": 1.4600000381469727,
+      "phaseTime": 1.6974000930786133,
+      "pngSha256": "c5956fe6a742e66d03198b98e7f7c8f231ff7c38a373edec2935b18a4b8151ae",
+      "webpSha256": "075e5487999f1024cb91f4c7a2a1d5fdc0f5121e0db183bbe62a29355416dd79"
+    },
+    {
+      "file": "Bell-Collection-ReducedMotion.webp",
+      "phase": "powerFall",
+      "level": 351,
+      "fragments": 0,
+      "visibleDraws": 58,
+      "eventTime": 1.4600000381469727,
+      "phaseTime": 1.8300000429153442,
+      "pngSha256": "1f13722fc41b693bdd5621024b068ee4cbe71dbd1f415903923af04f349dfd10",
+      "webpSha256": "e896729f9280c25070e6be72047cebc24d7bf6c1a11dc18a66330cc09305c9f0"
+    },
+    {
+      "file": "Pumpkin-Release-ReducedMotion.webp",
+      "phase": "powerFall",
+      "level": 352,
+      "fragments": 3,
+      "visibleDraws": 73,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 1.059999942779541,
+      "pngSha256": "705d83b4f62205a707ff158a4b93d5d7bbb0f6e997d0856c343196ebb148fa3c",
+      "webpSha256": "f212bc31c76901ecb3a0523f58d1a148e48391f918924c4473bbfea09452628b"
+    },
+    {
+      "file": "Linen-Release-ReducedMotion.webp",
+      "phase": "powerFall",
+      "level": 261,
+      "fragments": 3,
+      "visibleDraws": 110,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.9600000381469727,
+      "pngSha256": "9c06d6182ec96093f567c1924681d9e68b24ef1aabf48a96702f4a2eeac4f3dc",
+      "webpSha256": "225a4e050609782ee7fdae646de6570bbe41177912087d3a52efb4e634e0b220"
+    }
+  ],
+  "level352Sha256": "1478e17dc8d112ff52e9d81e9733ef9cb7a84a10d4329300b479394213ef89f3",
+  "level352Pumpkins": 44,
+  "fixtures": {
+    "351": "Original 8 by 6 two-cabinet test board in a private catalog",
+    "261": "Campaign Linen Sprout level",
+    "352": "Campaign Pumpkin level"
+  }
+}

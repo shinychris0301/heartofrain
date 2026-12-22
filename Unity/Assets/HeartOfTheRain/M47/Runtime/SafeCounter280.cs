@@ -1,46 +1,63 @@
+using System;
 using System.Linq;
-using UnityEngine;
 using HeartOfTheRain.M46;
+using UnityEngine;
 
-namespace HeartOfTheRain.M47 {
-    public sealed partial class GameplayScreen {
-        bool UseFinaleSafeCounter => board.Level.FloorRevealedBySafe && board.Level.cabinetColorVersion == 1;
+namespace HeartOfTheRain.M47
+{
+    public sealed partial class GameplayScreen
+    {
+        ObstacleCell[] vaultCounterAnchors = Array.Empty<ObstacleCell>();
 
-        void CreateSafeCounter(){
-            if(UseFinaleSafeCounter)hud.SafeDesign416=true;
-            hud.SetSafeCounter(null,Vector2.zero);
-            hud.SetSecondVaultCounter(null,Vector2.zero);
+        void CreateSafeCounter()
+        {
+            var concealedCases = board.Level.AllReferenceVaults().SelectMany(v => v.payload ?? Array.Empty<ObstacleCell>())
+                .Where(o => o.family==ChapterSevenArtwork.Case);
+            vaultCounterAnchors = board.Level.obstacles.Concat(concealedCases).Where(o => o.family=="safe" || o.family=="referencevault" ||
+                o.family==ChapterSevenArtwork.Case).ToArray();
+            hud.PrepareVaultCounters(vaultCounterAnchors.Length);
         }
 
-        void UpdateSafeCounter(){
-            if(board==null||board.Level.obstacles==null||!board.Level.obstacles.Any(o=>o.family=="safe"||o.family=="referencevault"))return;
-            BoardSnapshot shown=current==null?idle:current.before;
-            if(current!=null&&clock-started>=.12f&&current.damage.Any(d=>d.family=="safe"))
-                shown=current.after;
-            bool finaleLock=UseFinaleSafeCounter;
-            var safe=finaleLock||SafePresentation416.EnabledFor(board.Level)
-                ?SafePresentation416.Visible(idle,current,clock-started,finaleLock)
-                :shown.pieces.FirstOrDefault(p=>(p.family=="safe"||p.family=="referencevault")&&p.IsAnchor);
-            if(safe!=null&&safe.family=="referencevault"&&current!=null){
-                var contact=current.damage.Where(d=>d.id==safe.id&&clock-started>=d.time).OrderBy(d=>d.time).LastOrDefault();
-                if(contact!=null){safe=safe.Copy();safe.hp=contact.afterHP;safe.color=contact.afterColor;if(safe.hp<=0)safe=null;}
-            }
-            if(safe==null){hud.SetSafeCounter(null,Vector2.zero);hud.SetSecondVaultCounter(null,Vector2.zero);return;}
-            var cell=finaleLock||safeVisual!=null?SafePresentation416.CounterCell(safe):new Vector2(safe.x+(safe.safeWidth-1)*.5f,safe.y+(safe.safeWidth==4?2.55f:3.55f));
-            if(safe.family=="referencevault"){
-                var definition=board.Level.VaultAt(safe.x,safe.y);
-                cell=new Vector2(safe.x+(definition.width-1)*.5f,safe.y+(definition.height-1)*.5f);
-            }
-            var world=root.TransformPoint(Position(cell.x,cell.y));
-            hud.SetSafeCounter(safe,view.WorldToScreenPoint(world));
-            if(board.Level.additionalReferenceVaults?.Length>0){
-                var other=shown.pieces.FirstOrDefault(p=>p.family=="referencevault" && p.IsAnchor && p.id!=safe.id);
-                Vector2 position=Vector2.zero;
-                if(other!=null){
-                    var def=board.Level.VaultAt(other.x,other.y);
-                    position=view.WorldToScreenPoint(root.TransformPoint(Position(other.x+(def.width-1)*.5f,other.y+(def.height-1)*.5f)));
+        void UpdateSafeCounter()
+        {
+            var shown = current == null ? idle : current.before;
+            if (shown == null || vaultCounterAnchors.Length == 0) return;
+            for (int i=0; i<vaultCounterAnchors.Length; i++)
+            {
+                var location = vaultCounterAnchors[i];
+                Piece source = null;
+                foreach (var piece in shown.pieces)
+                    if (piece.x==location.x && piece.y==location.y && piece.family==location.family && piece.IsAnchor)
+                    {
+                        source=piece;
+                        break;
+                    }
+                float age = clock-started;
+                if (source == null && current != null && location.family == ChapterSevenArtwork.Case)
+                {
+                    foreach (var cover in shown.pieces)
+                        if (cover.x==location.x && cover.y==location.y && cover.family=="referencevault" &&
+                            current.removed.Exists(r => r.piece.id==cover.ownerId && r.time<=age))
+                        {
+                            source = current.created.Find(p=>p.family==location.family && p.x==location.x && p.y==location.y);
+                            break;
+                        }
                 }
-                hud.SetSecondVaultCounter(other,position);
+                var visible = SafePresentation416.VisibleAnchor(source,current,age,board.Level.FloorRevealedBySafe);
+                Vector2 screen = Vector2.zero;
+                float cellPixels = 0;
+                if (visible != null)
+                {
+                    var definition = visible.family=="referencevault" ? board.Level.VaultAt(visible.x,visible.y) : null;
+                    bool jewelCase = visible.family == ChapterSevenArtwork.Case;
+                    Vector2 cell = jewelCase ? new Vector2(visible.x + 1, visible.y + .05f) :
+                        definition == null ? SafePresentation416.CounterCell(visible) :
+                        new Vector2(visible.x+(definition.width-1)*.5f,visible.y+(definition.height-1)*.5f);
+                    screen = view.WorldToScreenPoint(root.TransformPoint(Position(cell.x,cell.y)));
+                    if (jewelCase)
+                        cellPixels = Mathf.Abs(view.WorldToScreenPoint(root.TransformPoint(Position(cell.x+1,cell.y))).x-screen.x);
+                }
+                hud.ShowVaultCounter(i,visible,screen,cellPixels);
             }
         }
     }

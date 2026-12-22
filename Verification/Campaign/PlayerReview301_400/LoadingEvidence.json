@@ -1,0 +1,52 @@
+{
+  "level": 301,
+  "delayPerFrameMilliseconds": 730,
+  "oldDeadlineSeconds": 15,
+  "original": {
+    "unity": "2022.3.62f3",
+    "mode": "original",
+    "slowSeconds": 14.608057299999999,
+    "lastWorkSeconds": 13.796806799999999,
+    "pausedSeconds": 0.0,
+    "stalledForegroundSeconds": 0.0,
+    "missingSeconds": 0.0,
+    "slowFrames": 19,
+    "productiveFrames": 17,
+    "textures": 50,
+    "sprites": 50,
+    "renderers": 294,
+    "readyLevel": 0,
+    "retryLevel": 0,
+    "slowCancelled": true,
+    "stalledCancelled": false,
+    "missingCancelled": false,
+    "errors": []
+  },
+  "originalReservation": {
+    "reservedUtc": "2026-12-11T15:09:56.3185608Z",
+    "cancelledUtc": "2026-12-11T15:10:11.5157390Z",
+    "elapsedSeconds": 15.1971782
+  },
+  "corrected": {
+    "unity": "2022.3.62f3",
+    "mode": "corrected",
+    "slowSeconds": 22.687268500000002,
+    "lastWorkSeconds": 21.138006100000005,
+    "pausedSeconds": 4.0122598000000025,
+    "stalledForegroundSeconds": 15.075877699999992,
+    "missingSeconds": 0.4861721999999986,
+    "slowFrames": 30,
+    "productiveFrames": 27,
+    "textures": 50,
+    "sprites": 50,
+    "renderers": 450,
+    "readyLevel": 301,
+    "retryLevel": 301,
+    "slowCancelled": false,
+    "stalledCancelled": true,
+    "missingCancelled": true,
+    "errors": [
+      "Missing texture resource: HOTR_AnimationR1/Effects/HOTR_Review_Deliberately_Missing_Tile"
+    ]
+  }
+}

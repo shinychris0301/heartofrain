@@ -30,8 +30,8 @@ namespace HeartOfTheRain.Verification {
 
         public static void RunAudio(){
             string path=Environment.GetEnvironmentVariable("HOTR_PRELEVEL_AUDIO_OUTPUT");
-            if(string.IsNullOrWhiteSpace(path)||!Path.GetFullPath(path).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase)){
-                Debug.LogError("An E: audio report path is required");EditorApplication.Exit(1);return;
+            if(string.IsNullOrWhiteSpace(path)||!Path.GetFullPath(path).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase)){
+                Debug.LogError("An F: audio report path is required");EditorApplication.Exit(1);return;
             }
             var report=new AudioReport();
             try{
@@ -149,8 +149,8 @@ namespace HeartOfTheRain.Verification {
             var owned=new List<Object>();
             string path=Environment.GetEnvironmentVariable("HOTR_REVIEW318_GOALS_OUTPUT");
             try{
-                if(string.IsNullOrWhiteSpace(path)||!Path.GetFullPath(path).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidOperationException("E: report path required");
+                if(string.IsNullOrWhiteSpace(path)||!Path.GetFullPath(path).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException("F: report path required");
                 var bank=AssetDatabase.LoadAssetAtPath<M46Assets>("Assets/HeartOfTheRain/M48/M48Chapter01Boards.asset");
                 var art=AssetDatabase.LoadAssetAtPath<PreLevelAssets>("Assets/HeartOfTheRain/App/PreLevel/PreLevelAssets.asset");
                 if(!bank||bank.levels?.Length!=HeartOfTheRain.App.Profile.CampaignProgression.MaxSupportedLevel||!art||!art.gameplay||art.gameplay.boards!=bank)

@@ -4,22 +4,27 @@ using System.Linq;
 
 namespace HeartOfTheRain.M46
 {
-    public enum ChapterPayload { Volt, Pod, Seeker }
+    public enum ChapterPayload { Volt, Pod, Seeker, ReservoirCapsule, ReservoirFish, BloomPower, StormBellStrike }
 
     // A receipt for an actual model event. Coordinates and identity survive
     // chain compilation, including a recipient consumed by the next power.
     [Serializable] public sealed class ChapterEmission
     {
         public ChapterPayload payload;
+        public bool verticalTarget,verticalSource;
         public int sourceId, sourceX, sourceY, targetId, x, y, socket;
         public float contact, launch, arrival;
 
         internal ChapterEmission OnTrack(PlaybackTrack track)
+            => AtTimes(BoardPlayback.TrackTime(track, contact), BoardPlayback.TrackTime(track, launch),
+                BoardPlayback.TrackTime(track, arrival));
+
+        internal ChapterEmission AtTimes(float contactTime, float launchTime, float arrivalTime)
         {
             var copy = (ChapterEmission)MemberwiseClone();
-            copy.contact = BoardPlayback.TrackTime(track, contact);
-            copy.launch = BoardPlayback.TrackTime(track, launch);
-            copy.arrival = BoardPlayback.TrackTime(track, arrival);
+            copy.contact = contactTime;
+            copy.launch = launchTime;
+            copy.arrival = arrivalTime;
             return copy;
         }
     }
@@ -31,6 +36,7 @@ namespace HeartOfTheRain.M46
         public const int VoltColor = 6;
         int remainingKnightReserve, pendingVolts;
         int[] knightReserveByColumn;
+        HashSet<int> knightEntranceKeys;
         readonly HashSet<int> generatedVoltIds = new HashSet<int>();
 
         public Piece LockerLessonRocket()
@@ -41,7 +47,7 @@ namespace HeartOfTheRain.M46
                 .OrderBy(p=>p.id).FirstOrDefault();
         }
 
-        bool CanDisplaceChapterThree(Piece piece) => Level.IsChapterThree && piece != null &&
+        bool CanDisplaceChapterThree(Piece piece) => Level.UsesChapterThreeObstacles && piece != null &&
             (piece.family == "egg" || piece.family == "ironseal");
 
         bool TryAddChapterThree(ObstacleCell cell)
@@ -54,7 +60,7 @@ namespace HeartOfTheRain.M46
                 case "locker": hp = 1; break;
                 default: return false;
             }
-            if (!Level.IsChapterThree || cell.hp != hp) throw new ArgumentException("Invalid " + cell.family + " opening");
+            if (!Level.UsesChapterThreeObstacles || cell.hp != hp) throw new ArgumentException("Invalid " + cell.family + " opening");
             var root = new Piece { family = cell.family, x = cell.x, y = cell.y, hp = hp,
                 color = cell.family=="coil" ? -1 : cell.color };
             Add(root);
@@ -71,8 +77,15 @@ namespace HeartOfTheRain.M46
         }
 
         bool GoalPending(string family) => Goals.TryGetValue(family, out int count) && count > 0;
-        int UnissuedVolts() => Goals.TryGetValue("volt",out int remaining)
-            ? remaining-pendingVolts-Pieces.Values.Count(p=>p.family=="volt") : 0;
+        int VoltDemand()
+        {
+            if (Goals.TryGetValue("volt",out int remaining)) return remaining;
+            if (!Level.UsesChapterFourReferenceRules || Level.referenceVault?.phases == null ||
+                !Level.referenceVault.phases.Any(phase=>phase.color==VoltColor)) return 0;
+            return Pieces.Values.Where(p=>p.IsAnchor && p.family=="referencevault" && p.color==VoltColor)
+                .Sum(p=>p.hp);
+        }
+        int UnissuedVolts() => VoltDemand()-pendingVolts-Pieces.Values.Count(p=>p.family=="volt");
 
         // The only input in the recorded L109 opening is this Rocket. Its wave
         // retracts all nine bars to two cells before the first normal refill.
@@ -87,9 +100,10 @@ namespace HeartOfTheRain.M46
             }
         }
         bool ChapterThreeTargetNeeded(Piece piece) =>
+            piece.family == "coop" ? piece.occupied && GoalPending("goldenegg") :
             piece.family == "locker" ? GoalPending("lockergem") :
-            piece.family == "coil" ? piece.color!=0 && GoalPending("volt") :
-            piece.family == "volt" ? GoalPending("volt") : true;
+            piece.family == "coil" ? piece.color!=0 && VoltDemand()>0 :
+            piece.family == "volt" ? VoltDemand()>0 : true;
 
         static void RecordChapterContact(Piece piece, BoardStep step, float time, string activation, int before, int after)
         {
@@ -102,17 +116,21 @@ namespace HeartOfTheRain.M46
         {
             if (!GoalPending(family)) return;
             GoalDelta(family, -1);
-            float lift = family == "sculpture" ? .17f : family == "launcher" ? .39f : .045f;
+            bool fish = family == "riverfish";
+            float lift = fish ? 0f : family == "sculpture" ? .17f : family == "launcher" ? .39f : .045f;
             step.collections.Add(new GoalCollection { family = family, x = source.x, y = source.y,
-                offsetX = family == "launcher" ? .5f : 0, offsetY = family == "launcher" ? .5f : 0,
-                launch = time + lift, arrival = time + lift + (family == "lockergem" ? .81f : .61f) });
+                offsetX = family == "diamondcase" ? 1f : family == "launcher" ? .5f : 0,
+                offsetY = family == "diamondcase" ? 1f : family == "launcher" ? .5f : 0,
+                launch = time + lift, arrival = time + lift + (fish ? 1.10f : family == "lockergem" ? .81f : .61f) });
         }
 
         static ChapterEmission Emit(BoardStep step, ChapterPayload payload, Piece source, Piece target, int socket,
             float contact, float leadIn)
         {
             int dx = target.x - source.x, dy = target.y - source.y;
-            float flight = .34f + Math.Min(.29f, .044f * (float)Math.Sqrt(dx * dx + dy * dy));
+            float distance = (float)Math.Sqrt(dx * dx + dy * dy);
+            float flight = payload==ChapterPayload.BloomPower ? .30f + Math.Min(.25f,.025f*distance) :
+                .34f + Math.Min(.29f,.044f*distance);
             float launch = contact + leadIn;
             var eventData = new ChapterEmission { payload = payload, socket = socket, sourceId = source.id,
                 sourceX = source.x, sourceY = source.y, targetId = target.id, x = target.x, y = target.y,
@@ -128,7 +146,7 @@ namespace HeartOfTheRain.M46
         {
             if (Level.referenceKnightReserve == 0) return;
             var supply = Level.referenceKnightReserveByColumn;
-            if (!Level.IsChapterThree || supply == null || supply.Length != Level.columns ||
+            if (!Level.UsesChapterThreeObstacles || supply == null || supply.Length != Level.columns ||
                 supply.Sum() != Level.referenceKnightReserve || supply.Any(count => count < 0))
                 throw new ArgumentException("Invalid Knight lane supply");
             for (int x = 0; x < supply.Length; x++)
@@ -136,6 +154,17 @@ namespace HeartOfTheRain.M46
                     throw new ArgumentException("Knight lane has no refill entrance");
             remainingKnightReserve = Level.referenceKnightReserve;
             knightReserveByColumn = (int[])supply.Clone();
+            if (Level.knightRefillEntrances == null) return;
+            knightEntranceKeys = new HashSet<int>();
+            foreach (var entrance in Level.knightRefillEntrances)
+            {
+                if (entrance == null || !Inside(entrance.x, entrance.y) || supply[entrance.x] == 0 ||
+                    !Spawns.Contains(Key(entrance.x, entrance.y)) || !knightEntranceKeys.Add(Key(entrance.x, entrance.y)))
+                    throw new ArgumentException("Knight refill entrance must be a distinct supplied spawn");
+            }
+            for (int x = 0; x < supply.Length; x++)
+                if (supply[x] > 0 && !knightEntranceKeys.Any(key => key % Level.columns == x))
+                    throw new ArgumentException("Knight reserve has no designated entrance");
         }
 
         void RestoreKnightReserve(BoardCheckpoint state)
@@ -186,7 +215,7 @@ namespace HeartOfTheRain.M46
                     }
                     return true;
                 case "coil":
-                    if (piece.color==0 || !GoalPending("volt")) return true;
+                    if (piece.color==0 || VoltDemand()==0) return true;
                     int charge = piece.hp;
                     piece.hp = charge == 1 ? 3 : charge - 1;
                     RecordChapterContact(piece, step, time, activation, charge, piece.hp);
@@ -267,8 +296,26 @@ namespace HeartOfTheRain.M46
             // the last outstanding Volts have been issued.
             if (step.damage.Any(d=>d.family=="coil") && UnissuedVolts()==0)
                 foreach(var coil in Pieces.Values.Where(p=>p.family=="coil")) { coil.color=0; coil.hp=3; }
-            if (!step.damage.Any(d => d.family=="locker") || !GoalPending("lockergem")) return;
+            if (!step.damage.Any(d => d.family=="locker")) return;
             var lockers = Pieces.Values.Where(p=>p.family=="locker").OrderBy(p=>p.id).ToArray();
+            if (!GoalPending("lockergem"))
+            {
+                if (Level.UsesChapterFourReferenceRules)
+                {
+                    // L190's final jewel releases the whole bank before gravity carries
+                    // the three Watch Lanterns into the newly opened bottom cells.
+                    float release = step.damage.Where(d=>d.family=="locker").Max(d=>d.time);
+                    foreach (var locker in lockers)
+                    {
+                        var contact = step.damage.LastOrDefault(d=>d.id==locker.id && d.time==release);
+                        if (contact != null) contact.afterHP = 0;
+                        else RecordChapterContact(locker,step,release,"locker_bank_opens",1,0);
+                        RemoveGem(locker,step,release,"obstacle");
+                    }
+                    step.duration = Math.Max(step.duration, release + .65f);
+                }
+                return;
+            }
             if (lockers.Length>0 && !lockers.Any(p=>p.color==1)) lockers[Rand(lockers.Length)].color=1;
         }
 

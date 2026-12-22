@@ -89,9 +89,9 @@ namespace HeartOfTheRain.Verification {
                 step.removed.Add(new Removed{piece=one,cause="match"});
                 var tileView=new BoardPresentation{columns=9,rows=9};tileView.Add(step,0);
                 var earlyTile=tileView.Sample(step,snapshot,.1f,0).Single(d=>d.bank=="animation"&&d.key=="Tile_Heart_Break");
-                var lateTile=tileView.Sample(step,snapshot,.72f,0).Single(d=>d.bank=="animation"&&d.key=="Tile_Heart_Break");
-                Check(lateTile.y<earlyTile.y-.7f&&lateTile.alpha>0&&lateTile.alpha<1,"Tile debris descends and fades after the old half-second cutoff");
-                Check(!tileView.Sample(step,snapshot,.9f,0).Any(d=>d.bank=="animation"&&d.key=="Tile_Heart_Break"),"Tile fragments finish before one second");
+                var lateTile=tileView.Sample(step,snapshot,.54f,0).Single(d=>d.bank=="animation"&&d.key=="Tile_Heart_Break");
+                Check(lateTile.y<earlyTile.y-.4f&&lateTile.sx<earlyTile.sx&&lateTile.alpha>0&&lateTile.alpha<1,"Tile debris compacts, descends and fades into the refill");
+                Check(!tileView.Sample(step,snapshot,.63f,0).Any(d=>d.bank=="animation"&&d.key=="Tile_Heart_Break"),"Tile fragments finish after the bounded effect tail");
                 var empty=new BoardSnapshot{pieces=Array.Empty<Piece>(),goals=Array.Empty<Goal>()};
                 var hit=new BoardStep{kind="power",before=empty,after=empty};hit.damage.Add(new Damage{id=2,x=2,y=3,family="crate",beforeHP=2,afterHP=1});
                 var clear=new BoardStep{kind="power",before=empty,after=empty};clear.damage.Add(new Damage{id=3,x=2,y=3,family="crate",beforeHP=1,afterHP=0});
@@ -112,6 +112,99 @@ namespace HeartOfTheRain.Verification {
                 report.status="PASS";
             }catch(Exception ex){report.status="FAIL";report.error=ex.ToString();Debug.LogException(ex);}
             finally{bank?.Dispose();File.WriteAllText(Path.Combine(output,"UnityCheck.json"),JsonUtility.ToJson(report,true));EditorApplication.Exit(report.status=="PASS"?0:1);}
+        }
+
+        [Serializable] sealed class MatchFeedbackReport {
+            public string status, error;
+            public int checks, naturalRecipes, regularColors, overlappingRefills;
+        }
+
+        public static void RunMatchFeedback(){
+            var report=new MatchFeedbackReport();
+            string output=Path.GetFullPath(Environment.GetEnvironmentVariable("HOTR_MATCH_FEEDBACK_OUTPUT")??"../Verification/Evidence/GameplayFlow20261206");
+            Directory.CreateDirectory(output);
+            void Check(bool ok,string why){report.checks++;if(!ok)throw new InvalidOperationException(why);}
+            try{
+                var ui=AssetDatabase.LoadAssetAtPath<GameplayUIAssets>("Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset");
+                Check(ui&&ui.boards,"Live M48 asset");
+                using(var bank=new M46AtlasBank(ui.boards)){
+                    foreach(int kind in new[]{4,5,21,7,11,16}){
+                        int recipe=kind==16?11:kind;
+                        var level=M70R2Fixtures.Match(recipe);
+                        var board=new BoardModel(level);
+                        if(kind==16){
+                            var resume=board.Checkpoint();
+                            resume.seekerBirthCount=1;
+                            board=BoardModel.FromCheckpoint(level,resume);
+                        }
+                        var source=M70R2Fixtures.From(recipe);
+                        var turn=board.Swap(source.x,source.y,4,4);
+                        var match=turn.steps.First(s=>s.kind=="match");
+                        var power=match.created.Single(p=>p.family=="power");
+                        Check(turn.accepted&&power.power==kind&&power.x==4&&power.y==4,"Recipe and anchor: "+kind);
+                        string model=JsonUtility.ToJson(board.Checkpoint());
+                        string rawTurn=JsonUtility.ToJson(turn);
+                        var step=BoardPlayback.Build(turn.steps,board.Level).First(s=>s.created.Any(p=>p.id==power.id));
+                        var view=new BoardPresentation{columns=board.Level.columns,rows=board.Level.rows};
+                        view.Add(step,0);
+                        float contact=match.removed.Where(r=>r.cause=="match").Min(r=>r.time);
+                        int atlas=BoardPresentation.PowerAtlas(kind);
+                        var before=view.Sample(step,step.before,contact-.001f,0);
+                        Check(before.Single(d=>d.pieceId==power.id).bank=="body"&&!before.Any(d=>d.key=="StarCreate"),"Anchor tile stays until match contact: "+kind);
+                        var atBirth=view.Sample(step,step.before,contact+.001f,0);
+                        Check(atBirth.Single(d=>d.pieceId==power.id).key==BoardPresentation.CreationClip(atlas)&&atBirth.Any(d=>d.key=="StarCreate"),"Birth pose and star start together: "+kind);
+                        var early=view.Sample(step,step.before,contact+.10f,0).Single(d=>d.pieceId==power.id);
+                        var sprite=bank.Get(early);
+                        var idle=bank.Get(new DrawSprite{bank="originalPower",atlas=atlas,key=BoardPresentation.Idle(atlas)});
+                        Check(early.bank=="originalPower"&&early.atlas==atlas&&sprite&&idle&&sprite.texture==idle.texture,"Birth uses the approved gameplay atlas: "+kind);
+                        Check(sprite.rect.width>=idle.rect.width*.5f&&sprite.rect.height>=idle.rect.height*.5f,"A recognizable birth silhouette is present within 100 ms: "+kind);
+                        var starTail=view.Sample(step,step.before,contact+.29f,0);
+                        var pos=starTail.Single(d=>d.pieceId==power.id);
+                        var star=starTail.Single(d=>d.key=="StarCreate");
+                        Check(star.alpha>0&&star.alpha<1&&star.x==pos.x&&star.y==pos.y,"The star fades while following the newborn: "+kind);
+                        float birthWindow=kind==11||kind==16?.18f:.36f;
+                        float stable=contact+birthWindow+.02f;
+                        var settle=view.Sample(null,step.after,stable,0).Single(d=>d.pieceId==power.id);
+                        Check(settle.key==BoardPresentation.Idle(atlas)&&Math.Abs(settle.age-.02f)<.001f,"Continuous idle handoff: "+kind);
+                        Check(Enumerable.Range(1,30).Any(i=>{
+                            float age=contact+i*.01f;
+                            if(!step.motion.Any(m=>TileFall.Moving(m,age)))return false;
+                            return view.Sample(step,step.before,age,0).Any(d=>d.bank=="animation"&&d.order==40&&d.alpha>0);
+                        }),"Ordinary falling and debris overlap: "+kind);
+                        Check(model==JsonUtility.ToJson(board.Checkpoint())&&rawTurn==JsonUtility.ToJson(turn),"Visual feedback leaves the solve and durable checkpoint intact: "+kind);
+                        report.naturalRecipes++;
+                        report.overlappingRefills++;
+                    }
+                    var starter=new Piece{id=1,x=2,y=3,family="power",power=4};
+                    var ready=new BoardSnapshot{pieces=new[]{starter},goals=Array.Empty<Goal>()};
+                    var startingView=new BoardPresentation();
+                    startingView.RegisterPowerCreation(starter,0);
+                    var startingPose=startingView.Sample(null,ready,.30f,0).Single(d=>d.pieceId==starter.id);
+                    Check(startingPose.key=="Create"&&Math.Abs(startingPose.age-.30f)<.001f,"Direct starter retains its authored formation clock");
+                    foreach(var (color,key) in new[]{(1,"Tile_Leaf_Break"),(2,"Tile_Heart_Break"),(4,"Tile_Sun_Break"),(5,"Tile_WaterDrop_Break")}){
+                        var piece=new Piece{id=1,x=2,y=3,family="gem",color=color};
+                        var before=new BoardSnapshot{pieces=new[]{piece},goals=Array.Empty<Goal>()};
+                        var after=new BoardSnapshot{pieces=Array.Empty<Piece>(),goals=Array.Empty<Goal>()};
+                        var step=new BoardStep{kind="match",before=before,after=after};
+                        const float contact=.05f;
+                        step.removed.Add(new Removed{piece=piece,cause="match",time=contact});
+                        var view=new BoardPresentation{columns=9,rows=9};
+                        view.Add(step,0);
+                        Check(!view.Sample(step,before,contact-.001f,0).Any(d=>d.key==key),"No debris before tile contact: "+color);
+                        var first=view.Sample(step,before,contact+.01f,0).Single(d=>d.key==key);
+                        var last=view.Sample(null,after,contact+.54f,0).Single(d=>d.key==key);
+                        var firstSprite=bank.Get(first);
+                        var lastSprite=bank.Get(last);
+                        Check(firstSprite&&lastSprite&&firstSprite.texture!=lastSprite.texture,"Original authored debris frames advance: "+color);
+                        Check(last.y<first.y-.4f&&last.sx<first.sx&&last.alpha<first.alpha&&last.alpha>0,"Debris separates, falls and fades: "+color);
+                        Check(!view.Sample(null,after,contact+.63f,0).Any(d=>d.key==key),"Bounded tile debris tail: "+color);
+                        report.regularColors++;
+                    }
+                }
+                report.status="PASS";
+            }catch(Exception error){report.status="FAIL";report.error=error.ToString();Debug.LogException(error);}
+            File.WriteAllText(Path.Combine(output,"NativeMatchFeedback.json"),JsonUtility.ToJson(report,true));
+            EditorApplication.Exit(report.status=="PASS"?0:1);
         }
     }
 }

@@ -78,7 +78,7 @@ namespace HeartOfTheRain.M46
 
     public sealed partial class BoardPresentation
     {
-        static void CoilCharge(List<DrawSprite> list, Piece piece, BoardStep step, Damage hit, float age, DrawSprite body)
+        void CoilCharge(List<DrawSprite> list, Piece piece, BoardStep step, Damage hit, float age, DrawSprite body)
         {
             bool exhausted = piece.color == 0;
             int charge = 3 - piece.hp;
@@ -112,6 +112,16 @@ namespace HeartOfTheRain.M46
             water.sx = body.sx;
             water.sy = body.sy;
             if (exhausted) water.alpha = .42f;
+
+            if (StrongObstacleFeedback && !exhausted)
+            {
+                // A lit cap distinguishes an empty reservoir that can still
+                // charge from an exhausted Coil that remains an obstacle.
+                var lamp = Draw(list,"body","collectionGlint",age,body.x+.025f,body.y+.37f,12,.18f+.025f*charge);
+                lamp.masked = true;
+                lamp.pieceId = piece.id;
+                ColorEffect(lamp,aqua,.81f);
+            }
         }
     }
 }

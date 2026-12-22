@@ -1,0 +1,69 @@
+{
+  "level": 330,
+  "opening": "Level330-opening.webp",
+  "completedBefore": 329,
+  "activeCells": 93,
+  "goals": [
+    {
+      "family": "coin",
+      "count": 18
+    },
+    {
+      "family": "diamondcase",
+      "count": 3
+    },
+    {
+      "family": "floor",
+      "count": 51
+    },
+    {
+      "family": "launcher",
+      "count": 1
+    },
+    {
+      "family": "mummy",
+      "count": 26
+    }
+  ],
+  "moves": 21,
+  "refillSeed": 3011079879,
+  "inputs": [
+    {
+      "gesture": {
+        "kind": "swap",
+        "ax": 5,
+        "ay": 8,
+        "bx": 6,
+        "by": 8,
+        "sx": 543.1818237304688,
+        "sy": 545.4544677734375,
+        "ex": 636.3636474609375,
+        "ey": 545.4544677734375
+      },
+      "movesLeft": 20,
+      "goals": [
+        {
+          "family": "coin",
+          "count": 18
+        },
+        {
+          "family": "diamondcase",
+          "count": 3
+        },
+        {
+          "family": "floor",
+          "count": 51
+        },
+        {
+          "family": "launcher",
+          "count": 1
+        },
+        {
+          "family": "mummy",
+          "count": 26
+        }
+      ],
+      "fingerprint": "4f4ee095c31ed254"
+    }
+  ]
+}

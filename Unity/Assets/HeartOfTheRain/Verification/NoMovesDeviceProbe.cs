@@ -55,15 +55,23 @@ namespace HeartOfTheRain.Verification {
         public static void VerifyConfirmation(NoMovesPage page,Action<bool,string> check){
             Canvas.ForceUpdateCanvases();var panel=page.Nodes["No Moves content"];
             var keep=page.Nodes["Keep attempt"];var end=page.Nodes["End attempt"];
-            check(keep.rect.height>=57&&end.rect.height>=48,"Confirmation buttons keep full touch heights");
+            check(keep.rect.height>=57&&(keep.rect.size-end.rect.size).sqrMagnitude<.01f,"Confirmation buttons have identical, full-size touch areas");
             foreach(var button in new[]{keep,end}){
                 check(Mathf.Abs(button.anchoredPosition.x+button.rect.width/2-panel.rect.width/2)<.1f,"Confirmation button is centered: "+button.name);
                 check(button.rect.width<=panel.rect.width-39.9f&&button.anchoredPosition.y-button.rect.height>=-panel.rect.height+17.9f,"Confirmation button stays within panel: "+button.name);
                 var face=button.GetComponent<Button>().targetGraphic as Image;
-                check(face&&face.type==Image.Type.Sliced,"Confirmation uses approved sliced artwork: "+button.name);
+                check(face&&face.type==Image.Type.Sliced&&face.sprite==page.art.primary,"Confirmation uses the shared sliced primary artwork: "+button.name);
                 float density=face.pixelsPerUnitMultiplier*face.sprite.pixelsPerUnit/face.canvas.referencePixelsPerUnit;
-                check(Mathf.Abs(density-(button==keep?300f/35:4))<.01f,"Confirmation preserves source corner density: "+button.name);
+                check(Mathf.Abs(density-300f/35)<.01f,"Confirmation preserves primary corner density: "+button.name);
             }
+            var keepFace=(Image)keep.GetComponent<Button>().targetGraphic;
+            var endFace=(Image)end.GetComponent<Button>().targetGraphic;
+            check(endFace.material==page.art.endButtonMaterial&&endFace.material!=keepFace.material&&
+                endFace.material.HasProperty("_GreenFaceToRed")&&endFace.material.GetFloat("_GreenFaceToRed")>.5f,
+                "Only End Level maps the primary button face to red");
+            var keepText=keep.GetComponentInChildren<Text>();var endText=end.GetComponentInChildren<Text>();
+            check(keepText&&endText&&keepText.fontSize==endText.fontSize&&keepText.color==Color.white&&endText.color==keepText.color,
+                "Confirmation buttons use matching white label styles");
             check(keep.anchoredPosition.y-keep.rect.height>end.anchoredPosition.y+8,"Confirmation buttons have clear separation");
         }
         void CheckShop(bool bottom){VerifyShopBounds(controller.Page,(ok,message)=>{report.boundsChecks++;if(!ok)throw new Exception(message);},bottom);}

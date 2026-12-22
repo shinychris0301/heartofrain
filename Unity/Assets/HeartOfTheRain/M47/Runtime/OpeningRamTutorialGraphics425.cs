@@ -95,14 +95,14 @@ namespace HeartOfTheRain.M47 {
   internal static void Quad(VertexHelper h,Rect r,Color c){int n=h.currentVertCount;h.AddVert(new Vector3(r.xMin,r.yMin),c,Vector2.zero);h.AddVert(new Vector3(r.xMax,r.yMin),c,Vector2.zero);h.AddVert(new Vector3(r.xMax,r.yMax),c,Vector2.zero);h.AddVert(new Vector3(r.xMin,r.yMax),c,Vector2.zero);h.AddTriangle(n,n+1,n+2);h.AddTriangle(n,n+2,n+3);}
  }
 
- // Rendering and input use the same holes. Partitioning handles overlapping
- // holes in full-screen mode. Board aiming draws only over playable cells.
+ // The gesture holes pass input. An observation can also stay visible while
+ // the shade still catches input there. Board aiming only shades playable cells.
  [RequireComponent(typeof(CanvasRenderer))]
  public sealed class RamSpotlight425:BoosterBoardShade,ICanvasRaycastFilter {
-  Rect first,second,settings;bool secondActive,inputOnly;
-  public void Set(Rect primary,Rect extra,bool useExtra,Rect settingsPass,bool shieldOnly=false){
-   if(first==primary && second==extra && secondActive==useExtra && settings==settingsPass && inputOnly==shieldOnly)return;
-   first=primary;second=extra;secondActive=useExtra;settings=settingsPass;inputOnly=shieldOnly;
+  Rect first,second,settings,observation;bool secondActive,inputOnly;
+  public void Set(Rect primary,Rect extra,bool useExtra,Rect settingsPass,bool shieldOnly=false,Rect observed=default){
+   if(first==primary && second==extra && secondActive==useExtra && settings==settingsPass && inputOnly==shieldOnly && observation==observed)return;
+   first=primary;second=extra;secondActive=useExtra;settings=settingsPass;inputOnly=shieldOnly;observation=observed;
    if(inputOnly)canvasRenderer.cullTransparentMesh=false;
    SetVerticesDirty();
   }
@@ -111,15 +111,36 @@ namespace HeartOfTheRain.M47 {
    bool action=HasBoardMask && TargetBounds.width>0?IsTarget(local):first.Contains(local);
    return !action && !(secondActive && second.Contains(local)) && !settings.Contains(local);
   }
-  public static List<Rect> PaintedRects(Rect full,Rect primary,Rect extra,bool useExtra){
-   var xs=new List<float>{full.xMin,full.xMax};var ys=new List<float>{full.yMin,full.yMax};foreach(var hole in useExtra?new[]{primary,extra}:new[]{primary}){xs.Add(Mathf.Clamp(hole.xMin,full.xMin,full.xMax));xs.Add(Mathf.Clamp(hole.xMax,full.xMin,full.xMax));ys.Add(Mathf.Clamp(hole.yMin,full.yMin,full.yMax));ys.Add(Mathf.Clamp(hole.yMax,full.yMin,full.yMax));}xs.Sort();ys.Sort();var pieces=new List<Rect>();for(int x=0;x<xs.Count-1;x++)for(int y=0;y<ys.Count-1;y++){var r=Rect.MinMaxRect(xs[x],ys[y],xs[x+1],ys[y+1]);if(r.width<=0||r.height<=0||primary.Contains(r.center)||useExtra&&extra.Contains(r.center))continue;pieces.Add(r);}return pieces;
+  public static List<Rect> PaintedRects(Rect full,Rect primary,Rect extra,bool useExtra,Rect observed=default){
+   bool showObserved=observed.width>0 && observed.height>0;
+   var xs=new List<float>{full.xMin,full.xMax};
+   var ys=new List<float>{full.yMin,full.yMax};
+   void AddEdges(Rect hole){
+    xs.Add(Mathf.Clamp(hole.xMin,full.xMin,full.xMax));
+    xs.Add(Mathf.Clamp(hole.xMax,full.xMin,full.xMax));
+    ys.Add(Mathf.Clamp(hole.yMin,full.yMin,full.yMax));
+    ys.Add(Mathf.Clamp(hole.yMax,full.yMin,full.yMax));
+   }
+   AddEdges(primary);
+   if(useExtra)AddEdges(extra);
+   if(showObserved)AddEdges(observed);
+   xs.Sort();ys.Sort();
+   var pieces=new List<Rect>();
+   for(int x=0;x<xs.Count-1;x++)for(int y=0;y<ys.Count-1;y++){
+    var r=Rect.MinMaxRect(xs[x],ys[y],xs[x+1],ys[y+1]);
+    var center=r.center;
+    if(r.width<=0 || r.height<=0 || primary.Contains(center) || useExtra && extra.Contains(center) ||
+       showObserved && observed.Contains(center))continue;
+    pieces.Add(r);
+   }
+   return pieces;
   }
   protected override void OnPopulateMesh(VertexHelper h){
    // The selected panel supplies the black backdrop during the explanation.
    // Keep this graphic available to the existing tutorial raycast filter.
    if(inputOnly){h.Clear();Quad(h,rectTransform.rect,Color.clear);return;}
    if(HasBoardMask){base.OnPopulateMesh(h);return;}
-   h.Clear();foreach(var r in PaintedRects(rectTransform.rect,first,second,secondActive))Quad(h,r,color);
+   h.Clear();foreach(var r in PaintedRects(rectTransform.rect,first,second,secondActive,observation))Quad(h,r,color);
   }
  }
  // Full-size cream/gold game card; no small bitmap is stretched.

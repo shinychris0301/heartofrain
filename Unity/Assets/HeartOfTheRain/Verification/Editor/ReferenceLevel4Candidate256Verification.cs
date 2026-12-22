@@ -194,7 +194,7 @@ namespace HeartOfTheRain.Verification {
                 report.status="PASS_LEVEL4_CANDIDATE256";
             }catch(Exception error){report.error=error.ToString();report.status="FAIL_LEVEL4_CANDIDATE256";}
             var output=Environment.GetEnvironmentVariable("HOTR_LEVEL4_256_OUT");
-            if(string.IsNullOrEmpty(output))throw new InvalidOperationException("Explicit E: output required");
+            if(string.IsNullOrEmpty(output))throw new InvalidOperationException("Explicit F: output required");
             Directory.CreateDirectory(output);File.WriteAllText(System.IO.Path.Combine(output,"Level4Candidate_Checks.json"),JsonUtility.ToJson(report,true));
             EditorApplication.Exit(report.error==""?0:1);
         }

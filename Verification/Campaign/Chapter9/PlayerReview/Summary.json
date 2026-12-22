@@ -1,0 +1,80 @@
+{
+  "host": "Stand-alone .NET 10 using Assembly-CSharp.dll",
+  "levels": 50,
+  "samplesPerStrategy": 90,
+  "attempts": 9000,
+  "inputs": 170425,
+  "faults": 0,
+  "wins": 800,
+  "goalFirstWins": 418,
+  "comboFirstWins": 382,
+  "goalFirstPairs": 8191,
+  "comboFirstPairs": 12599,
+  "pairCountsByPowerID": {
+    "7+7": 248,
+    "4+21": 3665,
+    "4+11": 2130,
+    "4+16": 1929,
+    "11+16": 2462,
+    "7+21": 792,
+    "7+11": 799,
+    "4+4": 2672,
+    "7+16": 609,
+    "4+7": 1501,
+    "16+21": 985,
+    "21+21": 1473,
+    "11+21": 1135,
+    "16+16": 144,
+    "11+11": 246
+  },
+  "pairedOutcomes": {
+    "Both": 223,
+    "Pairs only": 159,
+    "Goals only": 195,
+    "Neither": 3923
+  },
+  "syrupCells": 40936,
+  "winterEvents": {
+    "grow": 131458,
+    "snowman": 160610,
+    "snow": 76466,
+    "pin": 26791,
+    "unroll": 3080
+  },
+  "bands": {
+    "Forgiving": 2,
+    "Very hard": 17,
+    "Severe": 19,
+    "No sample clear": 9,
+    "Hard": 2,
+    "Mixed": 1
+  },
+  "noSampleClear": [
+    407,
+    411,
+    421,
+    426,
+    431,
+    433,
+    439,
+    441,
+    450
+  ],
+  "rainKeyTimingReplay": {
+    "beforeAssemblySHA256": "76e9d0a610c1e7f63ec34410e407cb8883e8d01647f3356a8ad570b9bd4a4a49",
+    "baselineSHA256": "841f194f1d912a64eda553f42373c45730e44645881ccaf143721c9ea1c11904",
+    "identicalTrialGroups": 50,
+    "identicalAttempts": 9000,
+    "identicalCombinationTurns": 169
+  },
+  "referenceLosses": 88,
+  "referenceWinPairs": 224,
+  "primaryReplayTurns": 663,
+  "primaryReplayPairs": 169,
+  "archiveSHA256": "5f8ecfcb5a31017022a060543f1b2c9404ec49e20c10ad8fa4a8d5ac87cc7626",
+  "assemblySHA256": "4ae4245b3dfae0e1ad0597df9234a0928bb3c2393ddd60c96e598caad8997c74",
+  "policySHA256": "e963101415295b85c190e38a3fb804bcd01839c12bcca0f07b165efc27d9656e",
+  "witnessSHA256": "fdaa598133364c247a2b54e5835aae34b7d65e5f717d6f43389a9485b4174f7d",
+  "referenceSHA256": "887eb389e0457565e3f6d485a7708024e32dd7c7eae0171abaa9c07f96dbe2ab",
+  "primarySHA256": "f384f6981eb075272e2e90d7464295c9d114adda61b8d1e4a46f95ace3552479"
+}

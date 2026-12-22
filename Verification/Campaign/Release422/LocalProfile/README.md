@@ -1,0 +1,11 @@
+# Local Profile authority and saved campaign statistics
+
+The local Profile page uses the saved appearance name and the ready local campaign for its header, level, chapter, chapter progress and stars. A direct-wallet installation can contain a server gateway before a social session exists. Opening the page in that state keeps rename local and omits the remote records footer. When confirmed social data is present, the public name and records come from that account. The four progression cards still represent the direct player's campaign.
+
+The comparison used Unity 2022.3.62f3 and 720 × 1600 Game View captures. Both projects opened an isolated file-backed level 151 profile with 150 clears and 178 stars. The frozen project matched the signed 421 input hashes for both affected runtime files. It reproduced the missing name and five dash values. The corrected project displayed **Rainkeeper**, level **151**, chapter **4**, **0 / 50** and **178**. [Frozen 421](Before421.webp) · [Corrected local Profile](LocalProgress.webp)
+
+The fixture rejected a blank name, accepted and trimmed **Rowan**, and verified it from a new production appearance-store instance using a disposable PlayerPrefs key. Closing and reopening Profile preserved the name and all four statistics. A source change while the rename dialog was open discarded its unsaved text. [Reopened local name](LocalRename.webp)
+
+A pure server account without confirmed records continued to show unavailable values and disabled public rename. A controlled, confirmed social snapshot supplied the name **Public Rowan**, seven first clears and nine wins while the direct-wallet campaign kept its own level and stars. Closing that social source restored the stored local name and editable rename dialog. This exercised the actual UI and controller against a fixture record without contacting an online service. [Connected records control](ConnectedRecords.webp) · [Native execution and image hashes](Checks.json)
+
+Run `run.ps1 -Project <isolated full-art E: project> -Output <E: result directory>` for the corrected runtime. The optional `-Verify421Baseline` flag exercises an already-staged 421 runtime and expects the recorded failure to reproduce. [Fixture](LocalProfileProgressVerification.cs) · [Runner](run.ps1)

@@ -42,6 +42,14 @@ namespace HeartOfTheRain.App.PreLevel
 
     public static class ObstacleIntroductionRules
     {
+        static ObstacleIntroductionCard Reservoir201()=>new ObstacleIntroductionCard("springreservoir","springreservoir",201,
+            new[]{"Spring Reservoir","Estanque del manantial","Bassin de la source","Quellbecken","Родниковый бассейн"},
+            new[]{"Hit the reservoir four times with nearby matches or power-ups. Open the capsules, then free the fish.",
+            "Golpea el estanque cuatro veces con combinaciones cercanas o potenciadores. Abre las cápsulas y libera los peces.",
+            "Touchez le bassin quatre fois avec des alignements voisins ou des bonus. Ouvrez les capsules, puis libérez les poissons.",
+            "Triff das Becken viermal mit benachbarten Kombinationen oder Extras. Öffne die Kapseln und befreie die Fische.",
+            "Четырежды ударьте по бассейну комбинациями рядом или усилителями. Откройте капсулы, чтобы освободить рыбок."},7);
+
         static ObstacleIntroductionCard Vault422()=>new ObstacleIntroductionCard("safeVault","safeLocked",15,
             new[]{"The treasure vault","La cámara del tesoro","La chambre au trésor","Die Schatzkammer","Сокровищница"},
             new[]{"Collect Suns, then Water Drops as shown on the lock. The vault reveals 20 coins and three emeralds. Clear the crates and spread rainwater across the board.",
@@ -139,6 +147,69 @@ namespace HeartOfTheRain.App.PreLevel
                 "Соберите 20 сердец, затем 20 листьев в любой части поля. Дверцы откроют 25 монет: убирайте их комбинациями рядом или усилителями. Удары по закрытому сейфу его не открывают."});
         }
         static readonly ObstacleIntroductionCard[] Cards={
+            new ObstacleIntroductionCard("coop","coop",451,
+                new[]{"Hen","Gallina","Poule","Henne","Курочка"},
+                new[]{"Match beside a hen to collect a Golden Egg. Hens change coops after each move.",
+                    "Combina junto a una gallina para recoger un huevo de oro. Cambian de nido en cada turno.",
+                    "Alignez des pièces près d’une poule pour obtenir un œuf d’or. Elles changent de nid à chaque coup.",
+                    "Kombiniere neben einer Henne für ein goldenes Ei. Die Hennen wechseln nach jedem Zug das Nest.",
+                    "Собирайте комбинации рядом с курочкой, чтобы получить золотое яйцо. Каждый ход курочки меняют гнёзда."},7),
+            new ObstacleIntroductionCard("snow","snow_figure",401,
+                new[]{"Snowman","Muñeco de nieve","Bonhomme de neige","Schneemann","Снеговик"},
+                new[]{"Clear snow with a match or power-up before a snowman grows. Snowmen take an extra hit.",
+                    "Quita la nieve con combinaciones o potenciadores. Si aparece un muñeco, necesitarás un golpe más.",
+                    "Retirez la neige avec un alignement ou un bonus. Si un bonhomme de neige apparaît, il faudra un coup de plus.",
+                    "Räume Schnee mit Kombinationen oder Extras weg, bevor ein Schneemann wächst. Er braucht einen Treffer mehr.",
+                    "Уберите снег комбинацией или усилителем, пока не вырос снеговик. На него нужен ещё один удар."},7),
+            new ObstacleIntroductionCard("blueprint","blueprint",405,
+                new[]{"Blueprint","Plano","Plan","Bauplan","Чертёж"},
+                new[]{"Match beside the blueprint or hit it with power-ups. Remove all the pins to roll it up.",
+                    "Haz combinaciones junto al plano o usa potenciadores. Quita todas las chinchetas para enrollarlo.",
+                    "Alignez des pièces près du plan ou utilisez des bonus. Retirez toutes les punaises pour l’enrouler.",
+                    "Kombiniere neben dem Bauplan oder triff ihn mit Extras. Entferne alle Nadeln, um ihn aufzurollen.",
+                    "Собирайте комбинации рядом с чертежом или бейте по нему усилителями. Снимите все кнопки, чтобы свернуть его."},7),
+            new ObstacleIntroductionCard("stormbell","stormBell",351,
+                new[]{"Storm Bell","Campana de tormenta","Cloche d’orage","Sturmglocke","Грозовой колокол"},
+                new[]{"Hit the bell five times with power-ups. Lightning strikes a row and a column.",
+                    "Golpea la campana cinco veces con potenciadores. Un rayo recorre una fila y una columna.",
+                    "Touchez la cloche cinq fois avec des bonus. Un éclair frappe une ligne et une colonne.",
+                    "Triff die Glocke fünfmal mit Extras. Ein Blitz trifft eine Reihe und eine Spalte.",
+                    "Пять раз ударьте по колоколу усилителями. Молния поразит ряд и столбец."},7),
+            new ObstacleIntroductionCard("crownlion","crownlion_2",301,
+                new[]{"Crowned Guardian","Guardián coronado","Gardien couronné","Gekrönter Wächter","Коронованный страж"},
+                new[]{"Knock off the crown with a power-up. Then make a match beside the guardian to collect it.",
+                    "Derriba la corona con un potenciador. Luego haz una combinación junto al guardián para recogerlo.",
+                    "Faites tomber la couronne avec un bonus. Formez ensuite un alignement près du gardien pour le récupérer.",
+                    "Schlage die Krone mit einem Extra herunter. Bilde dann eine Kombination neben dem Wächter, um ihn einzusammeln.",
+                    "Сбейте корону усилителем. Затем соберите комбинацию рядом со стражем, чтобы забрать его."},7),
+            new ObstacleIntroductionCard("diamondcase","diamondcase",305,
+                new[]{"Rose Jewel Case","Vitrina de la gema rosa","Écrin du joyau rose","Roséjuwel-Vitrine","Витрина с розовым самоцветом"},
+                new[]{"Uncover each Rain Key from end to end. Each complete key lowers the counter. The last one opens the case.",
+                    "Descubre cada llave de lluvia de un extremo al otro. Cada llave completa baja el contador. La última abre la vitrina.",
+                    "Dégagez chaque clé de pluie d’un bout à l’autre. Chaque clé découverte fait baisser le compteur. La dernière ouvre l’écrin.",
+                    "Lege jeden Regenschlüssel vollständig frei. Jeder freie Schlüssel senkt den Zähler. Der letzte öffnet die Vitrine.",
+                    "Полностью откройте каждый дождевой ключ. Каждый открытый ключ уменьшает счётчик. Последний откроет витрину."},8),
+            new ObstacleIntroductionCard("mummy","mummy_3",261,
+                new[]{"Linen Sprout","Brote de lino","Pousse emmaillotée","Leinenspross","Росток в пелёнке"},
+                new[]{"Make three matches beside the wrapped sprout to free it.",
+                "Haz tres combinaciones junto al brote envuelto para liberarlo.",
+                "Faites trois alignements à côté de la pousse emmaillotée pour la libérer.",
+                "Bilde drei Kombinationen neben dem eingewickelten Spross, um ihn zu befreien.",
+                "Соберите три комбинации рядом с запелёнатым ростком, чтобы его освободить."},5),
+            new ObstacleIntroductionCard("bloom","bloom",231,
+                new[]{"Snap Bloom","Flor mordedora","Fleur mordante","Schnappblüte","Цветок-ловушка"},
+                new[]{"Match beside a bloom to remove it and free any power-up inside.",
+                "Combina junto a la flor para eliminarla y liberar el potenciador atrapado.",
+                "Alignez des pièces près de la fleur pour la retirer et libérer le bonus capturé.",
+                "Bilde Kombinationen neben der Blüte, um sie zu entfernen und das gefangene Extra zu befreien.",
+                "Собирайте комбинации рядом с цветком, чтобы убрать его и освободить усилитель."},7),
+            new ObstacleIntroductionCard("spiketrap","spiketrap_raised",235,
+                new[]{"Briar Plate","Placa de espinas","Plaque à épines","Dornenplatte","Шипастая плита"},
+                new[]{"Hit a plate with a power-up to raise its thorns. Hit the raised thorns with another power-up to clear them.",
+                "Golpea una placa con un potenciador para alzar sus espinas. Usa otro potenciador para eliminarlas.",
+                "Touchez une plaque avec un bonus pour lever ses épines. Un autre bonus les élimine.",
+                "Triff die Platte mit einem Extra, um die Dornen anzuheben. Ein weiterer Treffer mit einem Extra entfernt sie.",
+                "Ударьте по плите усилителем, чтобы поднять шипы. Ещё один удар усилителем уберёт их."},7),
             new ObstacleIntroductionCard("coil","coil",101,
                 new[]{"Rain Coil","Bobina de lluvia","Bobine de pluie","Regenspule","Дождевая катушка"},
                 new[]{"Make three matches beside a Coil to release Volts. Match Volts or hit them with a power-up to collect them.",
@@ -167,6 +238,27 @@ namespace HeartOfTheRain.App.PreLevel
                 "Touchez les coffrets avec des fusées ou d’autres bonus pour récolter des bijoux. Un coffret brillant libère un chercheur doré.",
                 "Triff Schmuckfächer mit Raketen oder anderen Extras, um Juwelen zu sammeln. Ein glänzendes Fach setzt einen goldenen Sucher frei.",
                 "Ударяйте по шкатулкам ракетами и другими усилителями, чтобы собирать самоцветы. Сияющая шкатулка выпускает золотого искателя."},7),
+            new ObstacleIntroductionCard("frosttrellis","frostGoal",161,
+                new[]{"Frost Trellis","Enrejado helado","Treillis givré","Frostspalier","Морозная решётка"},
+                new[]{"Match beside the ice or use a power-up. Hit one spot four times to break the wall. Each missed move heals that spot a little.",
+                "Combina junto al hielo o usa un potenciador. Cuatro golpes en el mismo punto rompen el muro. Cada turno sin golpear lo repara un poco.",
+                "Alignez des pièces près de la glace ou utilisez un bonus. Quatre impacts au même endroit brisent le mur. Un coup sans impact le répare un peu.",
+                "Bilde Kombinationen neben dem Eis oder nutze ein Extra. Vier Treffer an derselben Stelle brechen die Wand. Ohne Treffer heilt die Stelle etwas.",
+                "Собирайте комбинации рядом со льдом или используйте усилитель. Четыре удара в одно место разбивают стену. Без удара трещина частично затянется."},7),
+            new ObstacleIntroductionCard("blossomreel","blossomreel",181,
+                new[]{"Blossom Reel","Carrete florido","Bobine fleurie","Blütenspule","Цветочная катушка"},
+                new[]{"Match beside the reel to wind it up. When the blossom reaches the base, it strikes along its row or column. Clear the petals it leaves.",
+                "Combina junto al carrete para enrollarlo. Cuando la flor alcanza la base, golpea en línea recta. Elimina los pétalos que deja.",
+                "Alignez des pièces près de la bobine pour l’enrouler. Quand la fleur atteint la base, elle frappe en ligne droite. Retirez les pétales.",
+                "Bilde Kombinationen neben der Spule. Erreicht die Blüte die Basis, trifft sie die Felder in ihrer Richtung. Räume die Blütenblätter weg.",
+                "Собирайте комбинации рядом с катушкой. Когда цветок дойдёт до основания, он ударит по линии. Уберите оставшиеся лепестки."},7),
+            new ObstacleIntroductionCard("watchlantern","watchlantern_2",185,
+                new[]{"Watch Lantern","Farol guardián","Lanterne de veille","Wachlaterne","Дозорный фонарь"},
+                new[]{"Drop the lantern to an exit. It locks power-ups directly to its left or right. Hit it with a power-up to free them for your next move.",
+                "Lleva el farol a una salida. Bloquea los potenciadores justo a su izquierda o derecha. Golpéalo con un potenciador para liberarlos durante tu próxima jugada.",
+                "Faites descendre la lanterne jusqu’à une sortie. Elle bloque les bonus juste à sa gauche ou à sa droite. Touchez-la avec un bonus pour les libérer au prochain coup.",
+                "Lass die Laterne bis zum Ausgang fallen. Sie sperrt Extras direkt links oder rechts neben sich. Triff sie mit einem Extra, um sie für deinen nächsten Zug freizugeben.",
+                "Опустите фонарь к выходу. Он блокирует усилители сразу слева и справа. Попадите по нему усилителем, чтобы освободить их на следующий ход."},8),
             new ObstacleIntroductionCard("pumpkin","pumpkin_2",61,
                 new[]{"Pumpkin","Calabaza","Citrouille","Kürbis","Тыква"},
                 new[]{"Match beside a Pumpkin twice or hit it with power-ups. The first hit lights it; the second clears it. Pumpkins fall into empty spaces.",
@@ -344,6 +436,9 @@ namespace HeartOfTheRain.App.PreLevel
             var present=new HashSet<string>(StringComparer.Ordinal);
             if(current.obstacles!=null)foreach(var obstacle in current.obstacles)
                 if(obstacle!=null&&obstacle.family!=null)present.Add(obstacle.family);
+            if(current.spikeTrapCells?.Length>0)present.Add("spiketrap");
+            if(current.snowCells?.Length>0)present.Add("snow");
+            if(current.blueprints?.Length>0)present.Add("blueprint");
             if(current.soilMode)present.Add("soil");
             else if(current.coveredFloorCells!=null&&Array.Exists(current.coveredFloorCells,c=>c!=null))present.Add("floor");
             var result=new List<ObstacleIntroductionCard>();
@@ -352,6 +447,7 @@ namespace HeartOfTheRain.App.PreLevel
             if(current.globalLevel==13&&current.emeraldSleeveLayers==2)result.Add(Sleeve419());
             if(current.globalLevel==14&&current.emeraldSleeveLayers==2)result.Add(Columns421());
             if(current.globalLevel==15&&current.safeLockVersion==1)result.Add(Vault422());
+            if(current.globalLevel==201&&present.Contains("springreservoir"))result.Add(Reservoir201());
             return result.ToArray();
         }
 
@@ -366,6 +462,9 @@ namespace HeartOfTheRain.App.PreLevel
             var present=new HashSet<string>(StringComparer.Ordinal);
             if(current.obstacles!=null)foreach(var obstacle in current.obstacles)
                 if(obstacle!=null&&obstacle.family!=null)present.Add(obstacle.family);
+            if(current.spikeTrapCells?.Length>0)present.Add("spiketrap");
+            if(current.snowCells?.Length>0)present.Add("snow");
+            if(current.blueprints?.Length>0)present.Add("blueprint");
             if(current.soilMode)present.Add("soil");
             else if(current.coveredFloorCells!=null&&Array.Exists(current.coveredFloorCells,c=>c!=null))present.Add("floor");
             var first=new Dictionary<string,int>(StringComparer.Ordinal);
@@ -376,6 +475,9 @@ namespace HeartOfTheRain.App.PreLevel
                 else if(level.coveredFloorCells!=null&&Array.Exists(level.coveredFloorCells,c=>c!=null)){
                     int before;if(!first.TryGetValue("floor",out before)||level.globalLevel<before)first["floor"]=level.globalLevel;
                 }
+                if(level.spikeTrapCells?.Length>0 && (!first.TryGetValue("spiketrap",out int priorTrap) || level.globalLevel<priorTrap))first["spiketrap"]=level.globalLevel;
+                if(level.snowCells?.Length>0 && (!first.TryGetValue("snow",out int priorSnow) || level.globalLevel<priorSnow))first["snow"]=level.globalLevel;
+                if(level.blueprints?.Length>0 && (!first.TryGetValue("blueprint",out int priorSheet) || level.globalLevel<priorSheet))first["blueprint"]=level.globalLevel;
                 if(level.obstacles==null)continue;
                 foreach(var obstacle in level.obstacles)
                 {
@@ -396,6 +498,7 @@ namespace HeartOfTheRain.App.PreLevel
             if(current.globalLevel==13&&current.emeraldSleeveLayers==2)result.Add(Sleeve419());
             if(current.globalLevel==14&&current.emeraldSleeveLayers==2)result.Add(Columns421());
             if(current.globalLevel==15&&current.safeLockVersion==1)result.Add(Vault422());
+            if(current.globalLevel==201&&present.Contains("springreservoir"))result.Add(Reservoir201());
             return result.ToArray();
         }
     }

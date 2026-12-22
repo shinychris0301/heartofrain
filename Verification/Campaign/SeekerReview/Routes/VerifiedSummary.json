@@ -1,0 +1,54 @@
+{
+  "host": "Managed .NET 10",
+  "runtime": "0c09efab131a2e7b7cda03ce744a05fb259901c560be10ebb44836faa8354af8",
+  "sha256": "a2f8a4cc49d894cc18055452b954035fd2c5c937d809002df59c1f54c4b2ea62",
+  "runs": 1200,
+  "levels": 500,
+  "primary": {
+    "actions": 6764,
+    "turn": 6760,
+    "pairs": 1531,
+    "seekers": 3661
+  },
+  "all": {
+    "actions": 17026,
+    "turn": 17022,
+    "pairs": 3835,
+    "seekers": 9363
+  },
+  "level455": [
+    {
+      "level": 455,
+      "seed": 455037,
+      "budget": 23,
+      "turn": 14,
+      "pairs": 3,
+      "seekers": 7,
+      "definition": "8d01db8d9c1e267bd1016a1fb8b24646ac409756dddac6e9b9f5f20a313ccab8",
+      "sha256": "9192d3515eb8c7e310fecb2cf252f077ec2a04bdbbed15821fa2d68cd10194f4",
+      "actions": 14
+    },
+    {
+      "level": 455,
+      "seed": 455109,
+      "budget": 23,
+      "turn": 14,
+      "pairs": 3,
+      "seekers": 10,
+      "definition": "8d01db8d9c1e267bd1016a1fb8b24646ac409756dddac6e9b9f5f20a313ccab8",
+      "sha256": "9b4d1f8c8ed8f5b6299e1c1120755ea3c5da0e2d2b7d4b804c14cda288752a78",
+      "actions": 14
+    },
+    {
+      "level": 455,
+      "seed": 455173,
+      "budget": 23,
+      "turn": 10,
+      "pairs": 2,
+      "seekers": 6,
+      "definition": "8d01db8d9c1e267bd1016a1fb8b24646ac409756dddac6e9b9f5f20a313ccab8",
+      "sha256": "e576981d977b81cc07900baae22019cc874c4a996a2a4b2825139afc03724a49",
+      "actions": 10
+    }
+  ]
+}

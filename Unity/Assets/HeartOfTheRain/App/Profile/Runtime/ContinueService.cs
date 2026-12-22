@@ -60,7 +60,9 @@ namespace HeartOfTheRain.App.Profile {
         static AttemptRecord Find(PlayerProfile p,string id)=>p.attempts.First(a=>a.id==id);
         public AttemptRecord Read(string id)=>Find(profiles.Read(),id);
         static string EncodeExhaustedBoard(BoardCheckpoint board){
-            if(board.board.status!="Out of moves"||board.board.moves!=0||board.board.goals.All(g=>g.count==0))throw new InvalidOperationException("The board has not exhausted its moves");
+            if(board.board.status!="Out of moves"||board.board.moves!=0||
+                board.board.goals.All(g=>g.count==0) && !BoardModel.HasBlossomReel(board.board.pieces))
+                throw new InvalidOperationException("The board has not exhausted its moves");
             return JsonUtility.ToJson(board);
         }
         static bool CaptureBoard(AttemptRecord attempt,BoardCheckpoint board,string json,Func<LevelData> resolve){

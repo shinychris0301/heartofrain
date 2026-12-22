@@ -1,0 +1,58 @@
+{
+  "level": 301,
+  "opening": "Level301-opening.webp",
+  "completedBefore": 300,
+  "activeCells": 86,
+  "goals": [
+    {
+      "family": "crownlion",
+      "count": 30
+    }
+  ],
+  "moves": 30,
+  "refillSeed": 3590310589,
+  "inputs": [
+    {
+      "gesture": {
+        "kind": "swap",
+        "ax": 6,
+        "ay": 5,
+        "bx": 6,
+        "by": 6,
+        "sx": 637.77783203125,
+        "sy": 778.0555419921875,
+        "ex": 637.77783203125,
+        "ey": 684.166748046875
+      },
+      "movesLeft": 29,
+      "goals": [
+        {
+          "family": "crownlion",
+          "count": 30
+        }
+      ],
+      "fingerprint": "8579cb0b7eb394c6"
+    },
+    {
+      "gesture": {
+        "kind": "swap",
+        "ax": 6,
+        "ay": 4,
+        "bx": 6,
+        "by": 5,
+        "sx": 637.77783203125,
+        "sy": 871.9444580078125,
+        "ex": 637.77783203125,
+        "ey": 778.0555419921875
+      },
+      "movesLeft": 28,
+      "goals": [
+        {
+          "family": "crownlion",
+          "count": 30
+        }
+      ],
+      "fingerprint": "bc94efba297310a1"
+    }
+  ]
+}

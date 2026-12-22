@@ -75,7 +75,7 @@ namespace HeartOfTheRain.Verification {
                     report.scope=requested.EndsWith("/C01_L004.json",StringComparison.Ordinal)
                         ?"Native Unity Editor Play Mode using active Level 4 JSON through the actual GameplayScreen; archived moss reload, no full reference-parity claim."
                         :"Native Unity Editor Play Mode using an isolated floor candidate through the actual GameplayScreen; no full reference-parity claim.";
-                Check(!string.IsNullOrEmpty(output),"Explicit E: output required");Directory.CreateDirectory(output);
+                Check(!string.IsNullOrEmpty(output),"Explicit F: output required");Directory.CreateDirectory(output);
                 deadline=EditorApplication.timeSinceStartup+90;
                 var assets=AssetDatabase.LoadAssetAtPath<GameplayUIAssets>("Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset");
                 Check(assets!=null,"Gameplay assets missing");

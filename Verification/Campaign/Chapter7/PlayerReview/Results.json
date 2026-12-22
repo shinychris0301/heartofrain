@@ -1,0 +1,33 @@
+{
+  "levels": 50,
+  "androidWins": 8,
+  "androidLosses": 42,
+  "androidInputs": 1047,
+  "initialWins": 237,
+  "initialAttempts": 1500,
+  "followupWins": 24,
+  "followupAttempts": 1320,
+  "noSampledClear": [
+    309,
+    311,
+    331,
+    332,
+    348
+  ],
+  "android": {
+    "package": "com.heartoftherain.chapter7review",
+    "apkSHA256": "a420e8e82e10bd77329ecfabca6157b4cf024a6f8372cb4529b3187c91f78567",
+    "slot": 1,
+    "guest": "GoldenHeartTileGrade410",
+    "serial": "127.0.0.1:5557",
+    "android": "14",
+    "input": "Android touchscreen",
+    "decision": "Goal-aware visible board only"
+  },
+  "studyUnity": "2022.3.62f3",
+  "hashes": {
+    "Difficulty.csv": "117134b366e6962279e2f532dc2345f11904cfc8c41c63f8c36cc8045a28e07a",
+    "AndroidAttempts.zip": "6eac9931882c9589b4463ff0ae96c5ae825a41ac7abe94d7d3e1be5cfe31791a",
+    "FreshSeedAttempts.zip": "1b062c1adf68ca3c6df1746a26c226ff12fe9af9cc4a0dd054e24c976dec2fd1"
+  }
+}

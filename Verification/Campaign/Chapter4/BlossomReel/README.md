@@ -1,0 +1,31 @@
+# Blossom Reel design and motion
+
+## Petal bed artwork
+
+Petal beds now resemble fallen petals pressed into dark earth. The painted folds, warm peach highlights, and burgundy shadows draw on Golden Heart’s Blossom Reel head. Broad petal clusters remain visible around the gems. Mirrored cells break up the repeated pattern, and a brief highlight catches two folds when each bed lands. [Before and after](PaintedPetals/Comparison.webp) · [Exposed bed and bare-floor control](PaintedPetals/Unity-Level182-Exposed.webp) · [Planting on the live board](PaintedPetals/Unity-Level182-Sweep.webp)
+
+The objective illustration is a compact cluster of three folded petals. The brighter front petal and dark overlaps keep the shape readable beside a counter at HUD size. The level preview, gameplay HUD, and collection animation share this sprite. [Level preview](PaintedPetals/Android-Level182-Preview.webp) · [Gameplay HUD](PaintedPetals/Android-Level182-Settled.webp)
+
+Unity verified the new floor art in all 24 covered cells and against bare floor. It also checked the live HUD icon, the level preview binding, and the planting highlight. Android QA15 captured the preview and completed the level 182 guided swipe at normal speed on one LDPlayer guest. The board settled with 39 moves, 24 crates, and 24 petal beds. The combined obstacle suite passed 44 captured checks, and Unity's model check passed all 50 chapter levels. [Verification](PaintedPetals/Evidence.json) · [Previous petal bed comparison](PetalBeds/Comparison.webp)
+
+The built-in ImageGen outputs were centered and sized for the existing 2D sprite bindings. [Art prompts and source sprites](PaintedPetals/ArtPrompts.md) · [Artwork binding](../../../../Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterFourArtwork.cs) · [Planting animation](../../../../Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterFourEffects.cs) · [Capture checks](../../../../Unity/Assets/HeartOfTheRain/Verification/Editor/ChapterFourEffectReview.cs)
+
+## Winding and release
+
+The reference Reel holds its winding block in place as the flower retracts from the far end. The final contact draws the flower into the case and sends one moving front along its lane. Petal beds appear in its wake. [Reference winding, 5.50–5.95 seconds](../../../Evidence/MatchVillains237/ADBBlueStacks/Boot_2b95c7ac-0a9f-42b2-8eee-82323e6a0a48/Video/MV237_20261130T140741_913148900_0001.mp4#t=5.50,5.95) · [Reference discharge, 11.41–11.92 seconds](../../../Evidence/MatchVillains237/ADBBlueStacks/Boot_2b95c7ac-0a9f-42b2-8eee-82323e6a0a48/Video/MV237_20261130T140215_832756700_0002.mp4#t=11.41,11.92)
+
+Golden Heart’s carved walnut case, jade face, copper spring, and coral flower give each phase its own cue. During a normal wind, the case rocks on its own square, a glint follows the crank, and the spring stays connected to the flower. Simultaneous hits retract their combined length in one motion. The case stays intact through the wind. [Matched winding and release frames](Review/BeforeAfter.webp) · [Level 181 multi-hit wind](Review/Reel-VerticalWinding.webp) · [Level 183 downward wind](Review/Reel-DownwardWinding.webp)
+
+On the final contact, the docked flower continues straight into its lane. Wood and brass chips drop from the case behind the gems. A short trail follows the flower, and a petal settles into each newly planted floor cell. A cell the sweep crosses without planting gets a brief contact flash. At the same level 182 sample, the draw list fell from 421 entries to 196. [Departure](Review/Reel-PetalsInFlight.webp) · [Lane contact](Review/Reel-LaneImpact.webp) · [Settled petal beds](Review/Reel-LessonSettled.webp)
+
+The model checks cover one segment per contact, discharge on the last contact, directed impacts along the lane, and a sweep continuing past a permanent Rain Coil. A crate above a petal bed takes the first hit. A separate hit can collect the exposed bed. The 64 Reel anchors span ten chapter openings. [Level 181 opening](../Gallery.html#level181) · [Level 182 opening](../Gallery.html#level182) · [Layout audit](../ReferenceAudit.json) · [Model checks](../../../../Unity/Assets/HeartOfTheRain/Verification/Editor/ChapterFourObstacleVerification.cs)
+
+Unity 2022.3.62f3 captured 11 checked stills and three motion sequences on the live GameplayScreen. The vertical tutorial showed a nine-cell Reel drawing back to six cells during one wind. The level 182 guide launched three distinct flowers. The settled frame confirmed 39 moves, 24 crates remaining, and 24 visible petal beds. [Runtime animation](../../../../Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterFourEffects.cs) · [Capture checks](../../../../Unity/Assets/HeartOfTheRain/Verification/Editor/ChapterFourEffectReview.cs)
+
+Both tutorial swipes passed at normal speed with zero booster stock on one LDPlayer guest using Android QA13. The level 181 swipe left every case intact while winding three Reels. The level 182 swipe released the same three Reels as the reference gesture and left 24 crates and 24 petal beds at 39 moves. The comparison aligns the two recordings at release and plays them at their recorded speed. [Level 181 winding](Review/Level181-Winding.mp4) · [Level 182 release comparison](Review/Level182-ReleaseComparison.mp4) · [Android receipt](Review/Android.json)
+
+Current Unity GameplayScreen replays cleared all ten Reel stages, including level 198 in 12 of 24 moves and level 200 in 20 of 25. The combined obstacle capture passed all 43 checked stills. The model check passed all 50 chapter stages, and the layout audit matched all 4,311 playable cells. [Native verification and replay results](Review/Native.json) · [Chapter openings](../Gallery.html) · [Layout evidence](../ReferenceAudit.json)
+
+## Stage difficulty
+
+Level 182 is the introductory stage. The previous three-seed, unboosted difficulty sample also rates levels 181, 184, and 196 moderate, levels 183 and 192 demanding, and levels 189, 194, 198, and 200 severe. The hardest stages combine Reel cleanup with other goals that need early attention. Level 189 needs deliberate Volt collection, level 194 splits attention between sword racks and pumpkins, level 198 adds the Coil bank, and level 200 puts Cameras, Lockers, and Lanterns around the same power lanes. [Difficulty and individual play notes](../PlayerReview/Difficulty.md)

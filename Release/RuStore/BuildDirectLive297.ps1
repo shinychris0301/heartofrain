@@ -5,8 +5,8 @@ $project = Join-Path $repo '.verification-cache\Live293\Game'
 $config = Join-Path $PSScriptRoot 'direct-live-297.json'
 $apk = Join-Path $PSScriptRoot 'Builds\HeartOfTheRain_DirectLive297.apk'
 $evidence = Join-Path $repo 'Verification\Evidence\Release297'
-$unity = 'E:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Unity.exe'
-$javaHome = 'E:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK'
+$unity = 'F:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Unity.exe'
+$javaHome = 'F:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK'
 $privateDirectory = Join-Path $env:LOCALAPPDATA 'HeartOfTheRain\ReleaseSigning\RuStore'
 $keystore = Join-Path $privateDirectory 'heartoftherain-release.keystore'
 $protectedPath = Join-Path $privateDirectory 'password.dpapi'
@@ -58,7 +58,7 @@ if (-not $VerifyOnly) {
         $env:HOTR_DIRECT137_APK = $apk
         $env:HOTR_DIRECT137_OUT = $evidence
         $env:HOTR_BUILD_CHANNEL = 'direct_live'
-        $env:GRADLE_USER_HOME = 'E:\HOTR_FontGradleCache'
+        $env:GRADLE_USER_HOME = 'F:\HOTR_FontGradleCache'
         $env:JAVA_HOME = $javaHome
         $log = Join-Path $evidence 'Unity6Signed297.log'
         $arguments = '-batchmode -nographics -projectPath "' + $project + '" -buildTarget Android -executeMethod HeartOfTheRain.App.RuStore.Editor.DirectSandboxBuild137.Run -logFile "' + $log + '"'
@@ -79,7 +79,7 @@ if ($receipt.status -ne 'PASS_DIRECT_LIVE293' -or $receipt.versionCode -ne 297 -
 }
 $actualHash = (Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($actualHash -ne $receipt.apkSha256) { throw 'The APK SHA-256 differs from the Unity receipt.' }
-$sdk = 'E:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK'
+$sdk = 'F:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK'
 $aapt = Join-Path $sdk 'build-tools\36.0.0\aapt.exe'
 $apksigner = Join-Path $sdk 'build-tools\36.0.0\apksigner.bat'
 $env:JAVA_HOME = $javaHome

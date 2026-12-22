@@ -1,0 +1,124 @@
+{
+  "unity": "2022.3.62f3",
+  "level": 231,
+  "coordinates": "Board x,y from bottom left",
+  "sourceViews": [
+    {
+      "event": "231 flower capture",
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6e2235de-1805-4599-9542-83c0f5c7f9f4/Video/MV237_20261203T013906_906140700_0001.mp4",
+      "sha256": "5b3d7bdcf7bb3efa966e31ea45f4c1dc905127eb1ae1e772af6cd2f2ba2db8cc",
+      "startSeconds": 62.67,
+      "endSeconds": 63.18
+    },
+    {
+      "event": "231 flower release",
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6e2235de-1805-4599-9542-83c0f5c7f9f4/Video/MV237_20261203T014055_748286800_0001.mp4",
+      "sha256": "f3b91fa43a235080010a4e7558682b0c2ccb22109f73995a1580ae258ad055f6",
+      "startSeconds": 4.55,
+      "endSeconds": 5.05
+    },
+    {
+      "event": "231 starter-power catches",
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6e2235de-1805-4599-9542-83c0f5c7f9f4/Video/MV237_20261203T014055_748286800_0001.mp4",
+      "sha256": "f3b91fa43a235080010a4e7558682b0c2ccb22109f73995a1580ae258ad055f6",
+      "startSeconds": 6.375,
+      "endSeconds": 7.0
+    }
+  ],
+  "previousResults": "../Chapter5/ParityReview/InteractionEvidence.json",
+  "modelMethod": "HeartOfTheRain.Verification.ChapterFiveGardenVerification.Run",
+  "modelLogSHA256": "4d98e935d983ad870f6305054e8ed08a35fbf7bad2b2858119ee277e86d3fbd3",
+  "unboostedProbeLogSHA256": "cfd36078a5bc8ac007847967e51189f746fc8b56ae9b5b7bf835b393d4d5232c",
+  "legacyCheckpointVerification": {
+    "origin": "Both v13 checkpoints were created by executing the compiled M46 BoardModel from the earlier Android QA APK inside an isolated Unity Editor. The first uses that emulator run's seed with no starters. The second uses the standard seed and carries three already-committed starter kinds.",
+    "apkSHA256": "cdc00d956a334008490dbb8d5d394dfb6880c6b6018dab558cbf4a3f7b244a1e",
+    "earlierAssemblySHA256": "c7b3422758c04531a81542d17bef929b17fd0a87824c58762e615ade73ce4d70",
+    "levelDefinitionSHA256": "b032ced4e2dd0da5e8617aa2e26d5aacc46d44b2813a4f23e74ba5613b15b096",
+    "creationLogSHA256": "a1048485c799c619e7793e69f2a3de20ad4b749a444cfa3c1d67729d7d92ea00",
+    "fixture": "../../../Unity/Assets/HeartOfTheRain/Verification/Editor/LegacyHeldBlooms231.json",
+    "fixtureSHA256": "455663935703f99a863e05f13c76c13639730d656b75c228524cc5af6bf1bc09",
+    "result": "Current FromGameplayCheckpoint402 restored both original board states unchanged, then the second gesture freed the stored Seeker exactly once. Moves and pending starter counts were conserved and both boards checkpointed again."
+  },
+  "geometricAssertions": [
+    "The power drops to (5,4). The flower at (4,4) reaches toward the stationary power, bites and retracts.",
+    "At the bite, the closed head is at (5,4) and the painted base stays at (4,4). Reduced Motion closes the stationary flower.",
+    "The released power passes approximately 1.93 cells above the socket and lands at (6,3)."
+  ],
+  "additionalModelChecks": [
+    "An existing Rocket stays free on a diagonal and is captured after falling into a directly adjacent cell.",
+    "An immediate Bomb grant on a non-tutorial board is caught at turn zero. Restoring the checkpoint cannot duplicate the grant.",
+    "Captures in each simultaneous three-power delivery preserve each selected kind.",
+    "Original grouped-bed release, counter and checkpoint restoration tests remain active."
+  ],
+  "captureStageSeconds": {
+    "bite": 0.16,
+    "retracted": 0.5
+  },
+  "seeds": [
+    {
+      "seed": 231037,
+      "unboostedImmediateFlowerGoal": 28,
+      "unboostedRestingFreedPower": [
+        6,
+        3
+      ],
+      "releaseDurationSeconds": 0.3559,
+      "deliveredStarters": 3,
+      "adjacentStartersCaptured": 3,
+      "startersRemainingOnBoard": 0,
+      "boostedGoalAfterSubsequentCascades": 23
+    },
+    {
+      "seed": 231109,
+      "unboostedImmediateFlowerGoal": 28,
+      "unboostedRestingFreedPower": [
+        6,
+        3
+      ],
+      "releaseDurationSeconds": 0.3559,
+      "deliveredStarters": 3,
+      "adjacentStartersCaptured": 3,
+      "startersRemainingOnBoard": 0,
+      "boostedGoalAfterSubsequentCascades": 27
+    },
+    {
+      "seed": 231173,
+      "unboostedImmediateFlowerGoal": 28,
+      "unboostedRestingFreedPower": [
+        6,
+        3
+      ],
+      "releaseDurationSeconds": 0.3559,
+      "deliveredStarters": 3,
+      "adjacentStartersCaptured": 3,
+      "startersRemainingOnBoard": 0,
+      "boostedGoalAfterSubsequentCascades": 26
+    }
+  ],
+  "scope": "Native model and renderer pose checks in an isolated Unity Editor. The reference reports an immediate flower goal of 28 and a later settled goal of 25 with its recorded chest and refill stream. Matching all later randomized cascades, general release destinations and priority between equally eligible flowers remains unverified.",
+  "landingHandoff": {
+    "source": "The filmed Seeker remains full size on arrival. The earlier capture shrank to its creation sprite after the flight.",
+    "nativeModelLogSHA256": "06fe90bdf1ae1d36d6d3974fea51555ebc5fce176aca7580fab29c7112431983",
+    "afterArrivalPose": "The captured power uses the idle atlas pose at the photographed destination immediately after arrival and on the settled board.",
+    "targetCell": [
+      6,
+      3
+    ],
+    "pairedFrames": [
+      {
+        "label": "Before",
+        "sha256": "b06d4a626e258ebee79f85d37d555683467c600b40d43b0585549985c4d30896",
+        "phase": "powerFall",
+        "phaseTime": 0.4699999988079071
+      },
+      {
+        "label": "After",
+        "sha256": "5b9e02e79afe11a2cb37d946400ef7bf5ea188fc020cca99ac3a2c18719b3961",
+        "phase": "powerFall",
+        "phaseTime": 0.4699999988079071
+      }
+    ],
+    "settledFramebufferSHA256": "14219c9559e49f2b8c38ac101214e8208392ad143599ee2a3b6c72c17fd7ee26",
+    "comparison": "Obstacles/BloomLanding.webp"
+  }
+}

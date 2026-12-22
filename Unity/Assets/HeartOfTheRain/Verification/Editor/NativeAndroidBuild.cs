@@ -90,8 +90,8 @@ namespace HeartOfTheRain.Verification
                     string toolchain = Path.Combine(EditorApplication.applicationContentsPath, "PlaybackEngines/AndroidPlayer");
                     foreach (var tool in tools.Where(p => p.PropertyType == typeof(bool))) tool.SetValue(null, false);
                     string sdk = Environment.GetEnvironmentVariable("HOTR_NATIVE_ANDROID_SDK");
-                    if (string.IsNullOrEmpty(sdk) || !Path.GetFullPath(sdk).StartsWith("E:\\", StringComparison.OrdinalIgnoreCase) || !Directory.Exists(sdk))
-                        throw new InvalidOperationException("Select an existing E: copy of the pinned Android SDK.");
+                    if (string.IsNullOrEmpty(sdk) || !Path.GetFullPath(sdk).StartsWith("F:\\", StringComparison.OrdinalIgnoreCase) || !Directory.Exists(sdk))
+                        throw new InvalidOperationException("Select an existing F: copy of the pinned Android SDK.");
                     AndroidExternalToolsSettings.sdkRootPath = Path.GetFullPath(sdk);
                     AndroidExternalToolsSettings.ndkRootPath = Path.Combine(toolchain, "NDK");
                     AndroidExternalToolsSettings.jdkRootPath = Path.Combine(toolchain, "OpenJDK");
@@ -118,8 +118,8 @@ namespace HeartOfTheRain.Verification
                 if (!string.IsNullOrEmpty(debugKey))
                 {
                     debugKey = Path.GetFullPath(debugKey);
-                    if (!debugKey.StartsWith("E:\\", StringComparison.OrdinalIgnoreCase) || !File.Exists(debugKey))
-                        throw new InvalidOperationException("Explicit internal debug keystore must exist on E:.");
+                    if (!debugKey.StartsWith("F:\\", StringComparison.OrdinalIgnoreCase) || !File.Exists(debugKey))
+                        throw new InvalidOperationException("Explicit internal debug keystore must exist on F:.");
                     PlayerSettings.Android.useCustomKeystore = true;
                     PlayerSettings.Android.keystoreName = debugKey;
                     PlayerSettings.Android.keyaliasName = "androiddebugkey";

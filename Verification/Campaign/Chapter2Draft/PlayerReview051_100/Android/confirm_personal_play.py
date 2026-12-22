@@ -12,7 +12,7 @@ from pathlib import Path
 from play_session import ADB, PACKAGE, save
 
 
-ROOT = Path("E:/HOTR_BuildTemp/PlayerBoardReview051_100")
+ROOT = Path("F:/HOTR_BuildTemp/PlayerBoardReview051_100")
 
 
 def read(path):
@@ -196,8 +196,8 @@ def verify_playback(build_root, apk, requested):
 
 def play(args):
     root, output = args.journal.resolve(), args.output.resolve()
-    if output.drive.lower() != "e:":
-        raise ValueError("Choose an E: output directory")
+    if output.drive.lower() != "f:":
+        raise ValueError("Choose an F: output directory")
     output.mkdir(parents=True, exist_ok=True)
     progress = output/"Progress.json"
     meta = read(progress) if progress.exists() else {"package": PACKAGE, "device": args.device, "complete": {}}
@@ -279,7 +279,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=ROOT/"AndroidPersonalConfirmation")
     parser.add_argument("--device", default="emulator-5554")
     parser.add_argument("--playback", type=int, choices=(1,4), default=1)
-    parser.add_argument("--build-root", type=Path, default=Path("E:/HOTR_BuildTemp/ChapterTwo20261123"))
+    parser.add_argument("--build-root", type=Path, default=Path("F:/HOTR_BuildTemp/ChapterTwo20261123"))
     parser.add_argument("--first", type=int, default=51)
     parser.add_argument("--last", type=int, default=100)
     cli = parser.parse_args()

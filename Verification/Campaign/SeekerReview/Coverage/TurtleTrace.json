@@ -1,0 +1,172 @@
+{
+  "assembly": "0c09efab131a2e7b7cda03ce744a05fb259901c560be10ebb44836faa8354af8",
+  "filter": "All targeted actors with at least one stationary Turtle action in a turn, including later cascades.",
+  "targets": [
+    {
+      "input": "126advancedGoldenOrb",
+      "x": 7,
+      "y": 4,
+      "id": 66,
+      "events": [
+        {
+          "source": "turn_2_power_1/child_21",
+          "fromX": 7,
+          "toX": 0,
+          "damage": 0
+        },
+        {
+          "source": "turn_2_power_2",
+          "fromX": 0,
+          "toX": 7,
+          "damage": 0
+        },
+        {
+          "source": "turn_2_power_6",
+          "fromX": 7,
+          "toX": 0,
+          "damage": 0
+        },
+        {
+          "source": "turn_2_match_10",
+          "fromX": 0,
+          "toX": 0,
+          "damage": 0
+        },
+        {
+          "source": "turn_2_match_13",
+          "fromX": 0,
+          "toX": 0,
+          "damage": 0
+        },
+        {
+          "source": "turn_2_power_17",
+          "fromX": 0,
+          "toX": 7,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "input": "289advancedRainOrb",
+      "x": 1,
+      "y": 5,
+      "id": 72,
+      "events": [
+        {
+          "source": "turn_2_power_1/child_31",
+          "fromX": 1,
+          "toX": 7,
+          "damage": 0
+        },
+        {
+          "source": "turn_2_match_6",
+          "fromX": 7,
+          "toX": 7,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "input": "289openGoldenOrb",
+      "x": 1,
+      "y": 1,
+      "id": 76,
+      "events": [
+        {
+          "source": "turn_1_power_1/child_31",
+          "fromX": 1,
+          "toX": 1,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "input": "289openGoldenOrb",
+      "x": 1,
+      "y": 9,
+      "id": 68,
+      "events": [
+        {
+          "source": "turn_1_power_1/child_33",
+          "fromX": 1,
+          "toX": 1,
+          "damage": 0
+        },
+        {
+          "source": "turn_1_match_5",
+          "fromX": 1,
+          "toX": 7,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "input": "289openGoldenOrb",
+      "x": 7,
+      "y": 5,
+      "id": 73,
+      "events": [
+        {
+          "source": "turn_1_power_1/child_34",
+          "fromX": 7,
+          "toX": 7,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "input": "289openGoldenOrb",
+      "x": 1,
+      "y": 3,
+      "id": 74,
+      "events": [
+        {
+          "source": "turn_1_power_1/child_35",
+          "fromX": 1,
+          "toX": 1,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "input": "289openGoldenOrb",
+      "x": 1,
+      "y": 7,
+      "id": 70,
+      "events": [
+        {
+          "source": "turn_1_power_1/child_37",
+          "fromX": 1,
+          "toX": 1,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "input": "53advancedGoldenOrb",
+      "x": 6,
+      "y": 4,
+      "id": 91,
+      "events": [
+        {
+          "source": "turn_2_power_1/child_40",
+          "fromX": 6,
+          "toX": 0,
+          "damage": 0
+        },
+        {
+          "source": "turn_2_power_3",
+          "fromX": 0,
+          "toX": 8,
+          "damage": 3
+        },
+        {
+          "source": "turn_2_power_6",
+          "fromX": 8,
+          "toX": 8,
+          "damage": 0
+        }
+      ]
+    }
+  ]
+}

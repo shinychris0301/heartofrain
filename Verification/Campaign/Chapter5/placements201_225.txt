@@ -1,0 +1,141 @@
+# Reviewed native opening coordinates measured from the top left.
+# Each ice line is a separate connected piece. Reel/bar suffixes locate its base.
+[201]
+springreservoir 2:1,5 4:3 6:1,5
+[202]
+springreservoir 3:6 5:4,6 7:2,4,6
+sculpture 5-9:8 9:4-7
+[203]
+reelT4 3:0-3
+reelR5 3-6:4
+springreservoir 7,9:0,2
+[204]
+crate2 3-5:2-6 6-9:3-5
+springreservoir 6,8:1,6
+ghostbox 6-9:0,8 10:0-2,6-8
+[205]
+watchlantern 0:4,6,8
+violet1 1-5:4-8
+vault 6:0 4x5 heart12,water9
+vault 6:4 5x5 leaf10,sun12
+[206]
+reelB5 2:0,8
+reelB4 2:1,7
+reelB3 2:2,6
+reelB2 2:3,5
+sculpture 4:4 5:3-5 6:2-6 7:1-7 8-9:1,4,7 10:1-7
+swordrack 8:2,5
+[207]
+launcher 0:4
+cabinet 2,4:4 6:2,4
+ironseal 0-5:0-3 6-8:0-1 9-10:0-3
+paint 9-10:2-3
+[208]
+millcart 0:4
+pumpkin 0:0-3,5-8 1:0-2,6-8 2:0-1,7-8 3:0,8 6:0,8 7:0-1,7-8 8:0-2,6-8 9:0-1,7-8 10:0,8
+reelL9 5:0
+reelL7 6:1
+reelL5 7:2
+reelL3 8:3
+ghostbox 9:2-6 10:1-2,6-7
+[209]
+ice 3:0-1 4-6:0
+ice 3:6-7 4-6:7
+ice 7-9:0 10:0-1
+ice 7-9:7 10:6-7
+springreservoir 4:1 8:5
+swordrack 4:3,5 6:1,5 8:1,3
+launcher 6:3
+[210]
+watchlantern 0:1,4
+crate1 2:5 3:4-5 4:3-5 5:2-5 6:1-5 7:0-5
+springreservoir 2,4,6:6 8:0,2,4
+laser 1,3,5:8
+syrupbottle 7:8
+[211]
+reelB7 1:2
+reelB6 1:3
+reelB5 1:4
+reelB4 1:5
+reelL4 5:5
+reelL5 6:4
+reelL6 7:3
+reelL7 8:2
+cabinet 5,7:0 9:0,2,4
+[212]
+ghostbox 0-1:7-8 7-8:0-1
+egg 0:4 1:4-5 2:4-6 3:4-7 4:0-8 5:1-4 6:2-4 7:3-4 8:4
+ice 5:5-8 6-8:5
+ice 6:6-8 7-8:6
+launcher 7:7 9:5
+[213]
+ironseal 0-3:0-1,4,7-8
+reelB5 4:0-1,4,7-8
+springreservoir 9:0,7
+[214]
+barT3 4:0
+barT4 3:1
+barT5 2:2
+barT6 1:3
+barT7 0:4
+crate2 7:0-4
+sculpture 8-10:1-3
+coil 8-10:0,4
+[215]
+watchlantern 1-3:3-4
+swordrack 4:3 6:2,4 8:1,3,5
+locker 8-9:0,7 10:0-2,5-7
+paint 10:3-4
+empty 10:3-4
+[216]
+pumpkin 0-2,8-10:3-5 4-6:0-1,7-8
+springreservoir 2,7:0,7
+[217]
+ice 0-10:3
+ice 0-3:4
+ice 4-6:4
+ice 7-10:4
+ice 0-10:5
+millcart 0:6-8
+reelB4 1:6-8
+violet2 6-10:6-8
+[218]
+barB4 2:1-4
+barR4 6-9:5
+springreservoir 6,8:1,3
+coil 6-9:0 10:0-4
+[219]
+reelT4 0:3-8
+crate3 4:3-8 5-6:3,6 7:0-8 8-9:0,3,6
+cabinet 5:4,7 8:1,4,7
+sculpture 10:0-8
+[220]
+violet2 2-8:2-6
+millcart 4:0,8
+watchlantern 5:0-1,7-8
+camera 7:0,7 9:0,2,5,7
+soil violet,camera
+[221]
+reelB5 0,6:0,8
+reelB3 0,8:2,6
+ice 2:3,5 3:2-3,5-6 4:1-2,6-7 5:0-1,7-8 6:1-2,6-7 7:2-3,5-6 8:3-5 9:4
+[222]
+springreservoir 5:0 7:1 9:2
+egg 0:0-4 1:0-6 2-4:0-8 5-6:2-5 7-8:3-5 9-10:4-5
+paint 7-8:0
+empty 7-8:0
+[223]
+millcart 0:3
+springreservoir 1:7 5:3 7:7 8:0 9:7
+cabinet 3,5:5,7 7,9:2,4
+soil 0:3-6 1-2:2-8 3-6:0-8 7-9:0-5,7-8 10:2-5,7-8
+[224]
+reelB10 1:2,3
+launcher 2:4
+swordrack 4,6,8:4 3,5,7:6
+ghostbox 2-9:8
+[225]
+springreservoir 2,4:0,7
+vault 6:1 7x5 heart8,sun10,leaf12,water8
+soil 7-10:1-7
+exit 10:1-3,5-7

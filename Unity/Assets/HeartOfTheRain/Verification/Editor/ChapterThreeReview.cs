@@ -95,7 +95,9 @@ namespace HeartOfTheRain.Verification
             Require(paid.coins==initial.coins+1000 && paid.tools.Zip(initial.tools,(a,b)=>a-b).All(n=>n==3) &&
                 paid.starting.Zip(initial.starting,(a,b)=>a-b).All(n=>n==3) && ProfileService.NextChapterChest(paid)==0,"Chapter 3 reward settlement mismatch");
             var finale=CelebrationAssets.Load().Chapter(3);
-            Require(finale.hook==ChapterThreeAssets().home.chapterFourBackground && CampaignFrontier.IsBeyondAvailable(151,150,150),"Wrong Chapter 4 frontier");
+            int available=ChapterThreeAssets().gameplay.boards.levels.Length;
+            Require(finale.hook==ChapterThreeAssets().home.chapterFourBackground && CampaignFrontier.DisplayLevel(150,150,available)==151 &&
+                !CampaignFrontier.IsBeyondAvailable(151,150,available),"Wrong Chapter 4 frontier");
             foreach(string line in finale.captions.Concat(finale.speakers))Require(!string.IsNullOrEmpty(CelebrationText.T(line)),"Missing finale caption");
             Debug.Log("CHAPTER3_PROGRESSION_OK");
         }
@@ -334,22 +336,39 @@ namespace HeartOfTheRain.Verification
         }
 
 
-        static IEnumerator ChapterThreeScreens()
+        static IEnumerator ChapterThreeScreens() => CampaignOpeningScreens(101,3);
+
+        [Serializable] sealed class TerminalBoardReceipt
+        {
+            public int level,budget,turns,movesLeft;
+            public uint seed;
+            public string status,terminalFingerprint;
+            public Goal[] remaining;
+        }
+
+        static IEnumerator CampaignOpeningScreens(int firstLevel, int chapter)
         {
             Require(SystemInfo.graphicsDeviceType!=GraphicsDeviceType.Null,"Graphics device required");
             Application.runInBackground=true;
-            bool photographCards=Environment.GetEnvironmentVariable("HOTR_CHAPTER3_CARDS")=="1";
+            string key="CHAPTER"+chapter;
+            string Option(string suffix)=>Environment.GetEnvironmentVariable("HOTR_"+key+"_"+suffix);
+            bool terminalCapture=chapter==6 && Option("TERMINAL_CAPTURE")=="1";
+            bool photographCards=Option("CARDS")=="1";
             GameLocale.Select(photographCards?4:0);
             var assets=ChapterThreeAssets();
-            var game=new GameObject("Chapter 3 opening review").AddComponent<GameplayScreen>();
-            game.uiAssets=assets.gameplay; game.initialLevel=101; game.showLevelIntro=false;
+            var game=new GameObject("Chapter "+chapter+" opening review").AddComponent<GameplayScreen>();
+            game.uiAssets=assets.gameplay; game.initialLevel=firstLevel; game.showLevelIntro=false;
             game.HintsEnabled=false;game.ReviewInputBlocked=true;
-            string play=Environment.GetEnvironmentVariable("HOTR_CHAPTER3_PLAYBACK");
-            if(!string.IsNullOrEmpty(play)) {game.DeferTerminalPresentation=true;game.playbackSpeed=12;}
+            string play=Option("PLAYBACK");
+            if(!string.IsNullOrEmpty(play))
+            {
+                game.DeferTerminalPresentation=true;
+                game.playbackSpeed=Option("FAST_REVIEW")=="1" ? 48 : 12;
+            }
             while(Screen.width!=CaptureWidth || Screen.height!=CaptureHeight || !game.Ready)yield return null;
-            string selected=Environment.GetEnvironmentVariable("HOTR_CHAPTER3_SCREEN_LEVELS");
-            var numbers=string.IsNullOrEmpty(selected)?Enumerable.Range(101,50).ToArray():selected.Split(',').Select(int.Parse).ToArray();
-            string journal=Environment.GetEnvironmentVariable("HOTR_CHAPTER3_PERSONAL_JOURNAL");
+            string selected=Option("SCREEN_LEVELS");
+            var numbers=string.IsNullOrEmpty(selected)?Enumerable.Range(firstLevel,CampaignProgression.LevelsPerChapter).ToArray():selected.Split(',').Select(int.Parse).ToArray();
+            string journal=Option("PERSONAL_JOURNAL");
             if(!string.IsNullOrEmpty(journal))
             {
                 var playback=PlayPersonalJournal(game,journal,numbers);
@@ -365,13 +384,14 @@ namespace HeartOfTheRain.Verification
                 do {yield return null;}while(!game.InitializationComplete || game.Busy);
                 Require(game.CurrentLevel==number && game.Model.Turn==0 && !game.GetComponent<GameplayHUD>().IsBlocking,"Unexpected opening "+number);
                 Require(game.Model.Active.Count==level.activeCells.Length && game.Model.Moves==level.movesProposal,"Opening mismatch "+number);
+                if(chapter==5 && level.referenceVault?.width>0)CheckChapterFiveVaultScreen(game,level);
                 int foliage=level.obstacles.Count(piece=>piece.family=="violet");
                 if(foliage>0){
                     var bed=ArtField<ConnectedGrassBed413>(game,"grassBed");
                     var hud=game.GetComponent<GameplayHUD>();
                     Require(bed!=null && bed.VisibleCells==foliage && hud.VioletGoalIcon==bed.Icon,
-                        "Chapter 3 must use the connected bed art on the board and in the HUD on level "+number);
-                    Debug.Log($"CHAPTER3_FOLIAGE_OK {number} {bed.VisibleCells} ({bed.FlowerCells447} flower cells)");
+                        "Chapter "+chapter+" must use the connected bed art on the board and in the HUD on level "+number);
+                    Debug.Log($"{key}_FOLIAGE_OK {number} {bed.VisibleCells} ({bed.FlowerCells447} flower cells)");
                 }
                 if(photographCards){
                     foreach(var card in ObstacleIntroductionRules.Plan(level,number-1,false,false)){
@@ -381,24 +401,25 @@ namespace HeartOfTheRain.Verification
                         while(Time.realtimeSinceStartupAsDouble<reveal)yield return null;
                         var photo=CapturePlate($"Tutorial{number}.png");
                         while(photo.MoveNext())yield return null;
-                        while(!dismissed)yield return null;
+                while(!dismissed)yield return null;
                         game.SetPause(false);
-                        Debug.Log("CHAPTER3_CARD_OK "+number);
+                        Debug.Log(key+"_CARD_OK "+number);
                     }
                 }
                 if(string.IsNullOrEmpty(play)){
                     var plate=CapturePlate($"Level{number}.png");
                     while(plate.MoveNext())yield return null;
-                    Debug.Log("CHAPTER3_CAPTURE_OK "+number);
+                    Debug.Log(key+"_CAPTURE_OK "+number);
                 }else{
-                    if(Environment.GetEnvironmentVariable("HOTR_CHAPTER3_REFRESH_OPENINGS")=="1"){
+                    if(Option("REFRESH_OPENINGS")=="1"){
                         if(route.seed!=level.tileSeed){
                             game.Load(number-1,(uint)level.tileSeed);
                             do{yield return null;}while(!game.InitializationComplete || game.Busy);
                         }
                         var opening=CapturePlate($"Level{number}.png");
                         while(opening.MoveNext())yield return null;
-                        bool captureKnightDrop=number==134 && Environment.GetEnvironmentVariable("HOTR_CHAPTER3_KNIGHT_DROP_CAPTURE")=="1";
+                        Debug.Log(key+"_CAPTURE_OK "+number);
+                        bool captureKnightDrop=number==134 && Option("KNIGHT_DROP_CAPTURE")=="1";
                         if(captureKnightDrop){
                             var drop=CaptureKnightBankMovement(game);
                             while(drop.MoveNext())yield return drop.Current;
@@ -423,8 +444,28 @@ namespace HeartOfTheRain.Verification
                         Require(game.ReviewReplayMove(move,out string error),"Level "+number+" turn "+game.Model.Turn+" "+error);
                         do{yield return null;}while(game.Busy);
                     }
-                    Require(game.Model.Status=="Won" && game.Model.Goals.Values.All(n=>n==0),"Incomplete screen replay "+number);
-                    Debug.Log("CHAPTER3_SCREEN_WIN "+number+" "+route.actions.Length+"/"+level.movesProposal);
+                    if(terminalCapture)
+                    {
+                        var fingerprint=CampaignReplayRules.Fingerprint(game.Model);
+                        Require(route.actions.Length>0 && fingerprint==route.actions.Last().after &&
+                            game.Model.Status==route.expectedStatus && game.Model.Turn==route.actions.Length &&
+                            game.Model.Moves==level.movesProposal-route.actions.Length,"Terminal replay differs on "+number);
+                        Require(game.Model.Status=="Won" && game.Model.Goals.Values.All(value=>value==0) ||
+                            game.Model.Status=="Out of moves" && game.Model.Moves==0 && game.Model.Goals.Values.Any(value=>value>0),
+                            "Invalid terminal objective state on "+number);
+                        var frame=CapturePlate($"Terminal{number}.png");
+                        while(frame.MoveNext())yield return frame.Current;
+                        var receipt=new TerminalBoardReceipt {level=number,budget=level.movesProposal,turns=game.Model.Turn,
+                            movesLeft=game.Model.Moves,seed=unchecked((uint)route.seed),status=game.Model.Status,
+                            terminalFingerprint=fingerprint,remaining=game.Model.Snapshot().goals};
+                        File.WriteAllText(Path.Combine(ScreenshotFolder,$"Terminal{number}.json"),JsonUtility.ToJson(receipt,true));
+                        Debug.Log(key+"_SCREEN_TERMINAL "+number+" "+game.Model.Status+" "+route.actions.Length+"/"+level.movesProposal+" "+fingerprint);
+                    }
+                    else
+                    {
+                        Require(game.Model.Status=="Won" && (level.IsRewardRound ? game.Model.Moves==0 && game.Model.Goals[BoardModel.RewardCoin]>0 : game.Model.Goals.Values.All(n=>n==0)),"Incomplete screen replay "+number);
+                        Debug.Log(key+"_SCREEN_WIN "+number+" "+route.actions.Length+"/"+level.movesProposal);
+                    }
                 }
             }
         }

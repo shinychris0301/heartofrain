@@ -21,9 +21,17 @@ namespace HeartOfTheRain.M46
     [Serializable] public class ReviewBlast {public int x,y,radius=2;public float start,scale;public bool affectsCells=true;}
     [Serializable] public class ReviewPlan
     {
+        internal const float RainbowSwirlPlaybackScale = 1.5f;
+        internal const float RainbowSwirlChargeSeconds = .30f / RainbowSwirlPlaybackScale;
+        internal const float RainbowSwirlImpactDelay = .10f / RainbowSwirlPlaybackScale;
+        internal const float RainbowSwirlBeamSpacing = .12f / RainbowSwirlPlaybackScale;
+        internal const float RainbowSwirlSweepLimit = 2.40f / RainbowSwirlPlaybackScale;
+
         public int columns,rows,kind,originX,originY;public ReviewFlight flight;public ReviewFlight[] flights;public ReviewSeekerLaunch[] seekerLaunches;public float launchTime;public bool rocketVertical;public int requestedTargetX=-1,requestedTargetY=-1;public float primary,duration=4.1f;
         public ReviewTile[] tiles;public ReviewFx[] effects;public ReviewPower[] powers;public ReviewBlast[] blasts;public ReviewBeam[] beams;public int targetColor;public float activation;
         public ReviewGoldenGroup[] goldenGroups;public int convertedCount,createdSeekers,unassignedSeekers;public float settleAfter;
+        bool HasMultipleSeekerFlights=>(kind>=14&&kind<=20)||kind==BoardModel.DoubleGoldenSeekerCombo;
+        internal bool HasSeekerFlights=>(kind>=11&&kind<=13)||HasMultipleSeekerFlights;
         [NonSerialized] Dictionary<int,ReviewTile> tileIndex;[NonSerialized] ReviewTile[] indexedTiles;
         // Cell lookup for the per-gem glow sample, built once per tile array
         // instead of scanning every tile for every gem every frame.
@@ -36,7 +44,8 @@ namespace HeartOfTheRain.M46
         struct Hit {public float time,dx,dy;public Hit(float t,float x,float y){time=t;dx=x;dy=y;}}
         public static ReviewPlan Build(int c,int r,int kind,Vector2Int origin,bool blockers,int targetColor=5,Vector2Int? targetCell=null,bool rocketVertical=false,LiveBoardInput live=null)
         {
-            if(kind>=17&&kind<=20)return GoldenSeekerComboPlan.Build(c,r,kind,origin,blockers,targetColor,targetCell,rocketVertical,live);
+            if((kind>=17&&kind<=20)||kind==BoardModel.DoubleGoldenSeekerCombo)
+                return GoldenSeekerComboPlan.Build(c,r,kind,origin,blockers,targetColor,targetCell,rocketVertical,live);
             c=Mathf.Clamp(c,3,15);r=Mathf.Clamp(r,3,15);kind=Mathf.Clamp(kind,0,21);bool autoColor=(kind==8||kind==9||kind==15)&&targetColor<0;targetColor=live!=null&&kind==7&&targetColor==BoardModel.VoltColor?targetColor:Mathf.Clamp(targetColor,0,5);
             int ox=origin.x<0?c/2:Mathf.Clamp(origin.x,0,c-1),oy=origin.y<0?r/2:Mathf.Clamp(origin.y,0,r-1),partner=live!=null?live.PartnerX:ox+1<c?ox+1:ox-1,partnerY=live!=null?live.PartnerY:oy;
             var requested=targetCell??new Vector2Int(-1,-1);ReviewFlight flight=null;var flights=new List<ReviewFlight>();var seekerLaunches=new List<ReviewSeekerLaunch>();float launchTime=0;var aimedTargets=new HashSet<int>();var covered=new HashSet<int>();var converted=new Dictionary<int,float>();var beams=new List<ReviewBeam>();int[,] grid=live!=null?live.Grid:Layout.MakeLayout(c,r);if(live!=null)covered.UnionWith(live.Obstacles);float activation=0;
@@ -92,22 +101,49 @@ namespace HeartOfTheRain.M46
                 for(int y=0;y<r;y++)for(int x=0;x<c;x++)
                 {bool wood=blockers&&((x-ox==-2&&y==oy)||(x-ox==1&&y-oy==1)||(x==ox&&y-oy==2));if(grid[x,y]==targetColor&&(x!=ox||y!=oy)&&!wood)targets.Add(new Vector2Int(x,y));}
                 targets.Sort((a,b)=>{int da=(a.x-ox)*(a.x-ox)+(a.y-oy)*(a.y-oy),db=(b.x-ox)*(b.x-ox)+(b.y-oy)*(b.y-oy);if(da!=db)return da.CompareTo(db);return a.y!=b.y?a.y.CompareTo(b.y):a.x.CompareTo(b.x);});
-                primary=activation;
+                float spacing = Mathf.Min(RainbowSwirlBeamSpacing,
+                    RainbowSwirlSweepLimit / Mathf.Max(1, targets.Count - 1));
+                float sourceContact = activation + RainbowSwirlImpactDelay;
+                primary = sourceContact;
+                var originPoint = new Vector2(ox, oy + .18f);
                 for(int k=0;k<targets.Count;k++)
-                {var cell=targets[k];float distance=Vector2.Distance(new Vector2(ox,oy+.18f),cell);var b=new ReviewBeam{x=ox,y=oy+.18f,targetX=cell.x,targetY=cell.y,start=activation+k*.032f,travel=.075f+distance/65,bend=0};beams.Add(b);primary=Mathf.Max(primary,b.start+b.travel);}
-                primary+=.09f;
-                Emit(19,"OR_Create",.2f,.6f,ox,oy,22);Emit(19,"OR_Idle",.8f,.3f,ox,oy,22);Emit(19,"OR_Charge",1.1f,10f/30f,ox,oy,22);
+                {
+                    var cell = targets[k];
+                    float start = activation + k * spacing;
+                    float travel = .075f + Vector2.Distance(originPoint, cell) / 65f;
+                    float arrival = start + travel;
+                    float contact = arrival + RainbowSwirlImpactDelay;
+                    if (k == 0) sourceContact = contact - .0005f;
+                    var direction = ((Vector2)cell - (Vector2)origin).normalized;
+                    var beamDirection = (Vector2)cell - originPoint;
+                    float angle = Mathf.Atan2(beamDirection.y, beamDirection.x) * Mathf.Rad2Deg;
+                    beams.Add(new ReviewBeam {
+                        x = originPoint.x, y = originPoint.y, targetX = cell.x, targetY = cell.y,
+                        start = start, travel = travel, end = arrival + .12f
+                    });
+                    Emit(20, "OR_Target", arrival, RainbowSwirlImpactDelay + .035f, cell.x, cell.y, 31);
+                    Emit(21, "OR_Hit", contact, .12f, cell.x, cell.y, 36, 1, angle);
+                    Emit(21, "OR_Stars", contact + .015f, .15f, cell.x, cell.y, 46, 1, angle);
+                    Touch(cell.x, cell.y, contact, direction.x * .25f, direction.y * .25f);
+                    primary = Mathf.Max(primary, contact);
+                }
+                float chargeStart = activation - RainbowSwirlChargeSeconds;
+                Emit(19,"OR_Create",.2f,.6f,ox,oy,22);
+                Emit(19,"OR_Idle",.8f,chargeStart-.8f,ox,oy,22);
+                Emit(19,"OR_Charge",chargeStart,RainbowSwirlChargeSeconds,ox,oy,22);
+                Emit(21,"OR_SpinStars",chargeStart+.008f,.19f,ox,oy,24,ramp:.024f);
                 Emit(19,"OR_Channel",activation,primary-activation,ox,oy,22);Emit(19,"OR_Release",primary,8f/60f,ox,oy,22);
                 Emit(20,"OR_Gather",.2f,.6f,ox,oy,19);Emit(20,"OR_Pulse",1.18f,8f/30f,ox,oy,19);Emit(20,"OR_Flash",primary,10f/60f,ox,oy,26);
                 Emit(21,"OR_Orbit",activation,primary-activation,ox,oy,19,ramp:.045f);
-                Emit(21,"OR_SpinStars",activation,primary-activation,ox,oy,24,ramp:.045f);
-                Touch(ox,oy,primary,0,0);
-                for(int k=0;k<beams.Count;k++)
-                {var b=beams[k];float arrival=b.start+b.travel,contact=primary+k*.004f;b.end=contact+.06f;Emit(20,"OR_Target",arrival,contact-arrival+.035f,b.targetX,b.targetY,31);Emit(21,"OR_Hit",contact,16f/60f,b.targetX,b.targetY,36);Emit(21,"OR_Stars",contact+.025f,14f/30f,b.targetX,b.targetY,46,1,((b.targetX*17+b.targetY*11)%5-2)*12);float dx=b.targetX-ox,dy=b.targetY-oy,norm=Mathf.Max(.001f,Mathf.Sqrt(dx*dx+dy*dy));Touch(b.targetX,b.targetY,contact,dx/norm*.25f,dy/norm*.25f);}
+                // The source cell is contacted first. Keep its visible body until
+                // the last target breaks, then use the existing release pose.
+                Touch(ox,oy,sourceContact,0,0);
             }
             else if(kind==8)
             {
-                activation=1.25f+8f/30f;var eligible=new List<Vector2Int>();var counts=new int[6];
+                bool merged=live?.RocketMerged==true;
+                float charging=merged?0:1.25f;
+                activation=charging+8f/30f;var eligible=new List<Vector2Int>();var counts=new int[6];
                 for(int y=0;y<r;y++)for(int x=0;x<c;x++)
                 {bool source=((y==oy&&x==ox)||(y==partnerY&&x==partner)),wood=blockers&&((x-ox==-2&&y==oy)||(x-ox==1&&y-oy==1)||(x==ox&&y-oy==2));if(!source&&!wood){if(live==null||live.CanConvert(x,y)){eligible.Add(new Vector2Int(x,y));counts[grid[x,y]]++;}}}
                 if(autoColor){targetColor=0;for(int color=1;color<6;color++)if(counts[color]>counts[targetColor])targetColor=color;}
@@ -117,9 +153,12 @@ namespace HeartOfTheRain.M46
                 for(int k=0;k<targets.Count;k++)
                 {var cell=targets[k];float start=activation+k*.024f,travel=.075f+Vector2.Distance(new Vector2(ox,oy+.18f),cell)/65,conversion=start+travel+.04f;converted[cell.y*c+cell.x]=conversion;primary=Mathf.Max(primary,conversion);beams.Add(new ReviewBeam{x=ox,y=oy+.18f,targetX=cell.x,targetY=cell.y,start=start,travel=travel,bend=0,end=conversion+.06f});}
                 primary+=.24f;
-                Emit(19,"OR_Idle",0,.45f,ox,oy,22);Power(9,partner,partnerY,.45f,0);
-                Emit(22,(live==null?partner:live.VisualPartnerX)>ox?"ORC_Merge_Right":"ORC_Merge_Left",.45f,.8f,ox,oy,22);Emit(22,"ORC_Charge",1.25f,8f/30f,ox,oy,22);Emit(23,"ORC_Gather",.45f,.8f,ox,oy,19);
-                Emit(20,"OR_Pulse",1.25f,8f/30f,ox,oy,19);Emit(19,"OR_Channel",activation,primary-activation,ox,oy,22);Emit(19,"OR_Release",primary,8f/60f,ox,oy,22);
+                if(!merged){
+                    Emit(19,"OR_Idle",0,.45f,ox,oy,22);Power(9,partner,partnerY,.45f,0);
+                    Emit(22,(live==null?partner:live.VisualPartnerX)>ox?"ORC_Merge_Right":"ORC_Merge_Left",.45f,.8f,ox,oy,22);Emit(23,"ORC_Gather",.45f,.8f,ox,oy,19);
+                }
+                Emit(22,"ORC_Charge",charging,8f/30f,ox,oy,22);
+                Emit(20,"OR_Pulse",charging,8f/30f,ox,oy,19);Emit(19,"OR_Channel",activation,primary-activation,ox,oy,22);Emit(19,"OR_Release",primary,8f/60f,ox,oy,22);
                 Emit(21,"OR_Orbit",activation,primary-activation,ox,oy,19,ramp:.045f);Emit(21,"OR_SpinStars",activation,primary-activation,ox,oy,24,ramp:.045f);Emit(20,"OR_Flash",primary,10f/60f,ox,oy,26);
                 for(int k=0;k<beams.Count;k++)
                 {var b=beams[k];int x=b.targetX,y=b.targetY;float arrival=b.start+b.travel,conversion=converted[y*c+x],launch=primary+k*.045f;bool vertical=(x*7+y*11+k)%2==1;
@@ -174,8 +213,8 @@ namespace HeartOfTheRain.M46
                 float launch=32f/30f;activation=37f/30f;var cross=new HashSet<int>();
                 foreach(var q in new[]{new Vector2Int(ox,oy),new Vector2Int(ox-1,oy),new Vector2Int(ox+1,oy),new Vector2Int(ox,oy-1),new Vector2Int(ox,oy+1)})if(q.x>=0&&q.x<c&&q.y>=0&&q.y<r)cross.Add(q.y*c+q.x);
                 if(blockers)foreach(var q in new[]{new Vector2Int(1,r-2),new Vector2Int(c-2,r-2),new Vector2Int(c-2,1)})if(q.x!=ox||q.y!=oy)covered.Add(q.y*c+q.x);
-                var candidates=new List<Vector2Int>();for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(covered.Contains(y*c+x)&&!cross.Contains(y*c+x))if(live==null||live.CanTarget(x,y))candidates.Add(new Vector2Int(x,y));
-                if(candidates.Count==0)for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(!cross.Contains(y*c+x))if(live==null||live.CanTarget(x,y))candidates.Add(new Vector2Int(x,y));
+                var candidates=new List<Vector2Int>();for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(covered.Contains(y*c+x)&&!cross.Contains(y*c+x))if(live==null||live.CanAim(x,y))candidates.Add(new Vector2Int(x,y));
+                if(candidates.Count==0)for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(!cross.Contains(y*c+x))if(live==null||live.CanAim(x,y))candidates.Add(new Vector2Int(x,y));
                 candidates.Sort((a,b)=>{int da=(a.x-ox)*(a.x-ox)+(a.y-oy)*(a.y-oy),db=(b.x-ox)*(b.x-ox)+(b.y-oy)*(b.y-oy);if(da!=db)return db.CompareTo(da);return a.y!=b.y?a.y.CompareTo(b.y):a.x.CompareTo(b.x);});
                 var target=requested.x>=0&&requested.x<c&&requested.y>=0&&requested.y<r&&!cross.Contains(requested.y*c+requested.x)?requested:candidates[0];int tx=target.x,ty=target.y;
                 float dx=tx-ox,dy=ty-oy,distance=Mathf.Sqrt(dx*dx+dy*dy),mx=(ox+tx)*.5f,my=(oy+ty)*.5f,nx=-dy/distance,ny=dx/distance,sign=nx*((c-1)*.5f-mx)+ny*((r-1)*.5f-my)>=0?1:-1,bend=Mathf.Min(3.2f,.32f*distance+1.10f);
@@ -199,8 +238,8 @@ namespace HeartOfTheRain.M46
                 float launch=1.05f;activation=1.05f+10f/60f;var cross=new HashSet<int>();
                 foreach(var q in new[]{new Vector2Int(ox,oy),new Vector2Int(ox-1,oy),new Vector2Int(ox+1,oy),new Vector2Int(ox,oy-1),new Vector2Int(ox,oy+1)})if(q.x>=0&&q.x<c&&q.y>=0&&q.y<r)cross.Add(q.y*c+q.x);
                 if(blockers)foreach(var q in new[]{new Vector2Int(1,r-2),new Vector2Int(c-2,r-2),new Vector2Int(c-2,1)})if(q.y!=oy||(q.x!=ox&&q.x!=partner))covered.Add(q.y*c+q.x);
-                var candidates=new List<Vector2Int>();for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(covered.Contains(y*c+x)&&!cross.Contains(y*c+x))if(live==null||live.CanTarget(x,y))candidates.Add(new Vector2Int(x,y));
-                if(candidates.Count==0)for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(!cross.Contains(y*c+x))if(live==null||live.CanTarget(x,y))candidates.Add(new Vector2Int(x,y));
+                var candidates=new List<Vector2Int>();for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(covered.Contains(y*c+x)&&!cross.Contains(y*c+x))if(live==null||live.CanAim(x,y))candidates.Add(new Vector2Int(x,y));
+                if(candidates.Count==0)for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(!cross.Contains(y*c+x))if(live==null||live.CanAim(x,y))candidates.Add(new Vector2Int(x,y));
                 candidates.Sort((a,b)=>{int da=(a.x-ox)*(a.x-ox)+(a.y-oy)*(a.y-oy),db=(b.x-ox)*(b.x-ox)+(b.y-oy)*(b.y-oy);if(da!=db)return db.CompareTo(da);return a.y!=b.y?a.y.CompareTo(b.y):a.x.CompareTo(b.x);});
                 var target=requested.x>=0&&requested.x<c&&requested.y>=0&&requested.y<r&&!cross.Contains(requested.y*c+requested.x)?requested:candidates[0];int tx=target.x,ty=target.y;
                 float dx=tx-ox,dy=ty-oy,distance=Mathf.Sqrt(dx*dx+dy*dy),mx=(ox+tx)*.5f,my=(oy+ty)*.5f,nx=-dy/distance,ny=dx/distance,sign=nx*((c-1)*.5f-mx)+ny*((r-1)*.5f-my)>=0?1:-1,bend=Mathf.Min(3.2f,.32f*distance+1.10f);
@@ -227,8 +266,8 @@ namespace HeartOfTheRain.M46
                 float launch=1.05f;activation=1.05f+10f/60f;var cross=new HashSet<int>();
                 foreach(var q in new[]{new Vector2Int(ox,oy),new Vector2Int(ox-1,oy),new Vector2Int(ox+1,oy),new Vector2Int(ox,oy-1),new Vector2Int(ox,oy+1)})if(q.x>=0&&q.x<c&&q.y>=0&&q.y<r)cross.Add(q.y*c+q.x);
                 if(blockers)foreach(var q in new[]{new Vector2Int(1,r-2),new Vector2Int(c-2,r-2),new Vector2Int(c-2,1)})if(q.y!=oy||(q.x!=ox&&q.x!=partner))covered.Add(q.y*c+q.x);
-                var candidates=new List<Vector2Int>();for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(covered.Contains(y*c+x)&&!cross.Contains(y*c+x))if(live==null||live.CanTarget(x,y))candidates.Add(new Vector2Int(x,y));
-                if(candidates.Count==0)for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(!cross.Contains(y*c+x))if(live==null||live.CanTarget(x,y))candidates.Add(new Vector2Int(x,y));
+                var candidates=new List<Vector2Int>();for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(covered.Contains(y*c+x)&&!cross.Contains(y*c+x))if(live==null||live.CanAim(x,y))candidates.Add(new Vector2Int(x,y));
+                if(candidates.Count==0)for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(!cross.Contains(y*c+x))if(live==null||live.CanAim(x,y))candidates.Add(new Vector2Int(x,y));
                 candidates.Sort((a,b)=>{int da=(a.x-ox)*(a.x-ox)+(a.y-oy)*(a.y-oy),db=(b.x-ox)*(b.x-ox)+(b.y-oy)*(b.y-oy);if(da!=db)return db.CompareTo(da);return a.y!=b.y?a.y.CompareTo(b.y):a.x.CompareTo(b.x);});
                 var target=requested.x>=0&&requested.x<c&&requested.y>=0&&requested.y<r&&!cross.Contains(requested.y*c+requested.x)?requested:candidates[0];int tx=target.x,ty=target.y;
                 float dx=tx-ox,dy=ty-oy,distance=Mathf.Sqrt(dx*dx+dy*dy),mx=(ox+tx)*.5f,my=(oy+ty)*.5f,nx=-dy/distance,ny=dx/distance,sign=nx*((c-1)*.5f-mx)+ny*((r-1)*.5f-my)>=0?1:-1,bend=Mathf.Min(3.2f,.32f*distance+1.10f);
@@ -257,14 +296,14 @@ namespace HeartOfTheRain.M46
                 foreach(var q in new[]{new Vector2Int(ox,oy),new Vector2Int(ox-1,oy),new Vector2Int(ox+1,oy),new Vector2Int(ox,oy-1),new Vector2Int(ox,oy+1)})if(q.x>=0&&q.x<c&&q.y>=0&&q.y<r)cross.Add(q.y*c+q.x);
                 if(blockers)foreach(var q in new[]{new Vector2Int(1,r-2),new Vector2Int(c-2,r-2),new Vector2Int(c-2,1)})if(q.y!=oy||(q.x!=ox&&q.x!=partner))covered.Add(q.y*c+q.x);
                 var available=new List<Vector2Int>();var selected=new List<Vector2Int>();
-                for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(!cross.Contains(y*c+x))if(live==null||live.CanTarget(x,y))available.Add(new Vector2Int(x,y));
-                if(available.Contains(requested)){selected.Add(requested);available.Remove(requested);}
+                for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(!cross.Contains(y*c+x))if(live==null||live.CanAim(x,y))available.Add(new Vector2Int(x,y));
+                if(available.Contains(requested)){selected.Add(requested);available.Remove(requested);live?.Seekers?.Land(requested.x,requested.y);}
                 while(selected.Count<3&&available.Count>0)
                 {
                     var pool=BestSeekerTargets(available);if(pool.Count==0)break;
                     float Spread(Vector2Int q){float best=selected.Count==0?0:float.PositiveInfinity;foreach(var v in selected)best=Mathf.Min(best,(q-v).sqrMagnitude);return best;}
                     pool.Sort((a,b)=>{int order=Spread(b).CompareTo(Spread(a));if(order!=0)return order;float da=(a.x-cx)*(a.x-cx)+(a.y-oy)*(a.y-oy),db=(b.x-cx)*(b.x-cx)+(b.y-oy)*(b.y-oy);order=db.CompareTo(da);return order!=0?order:a.y!=b.y?a.y.CompareTo(b.y):a.x.CompareTo(b.x);});
-                    selected.Add(pool[0]);available.Remove(pool[0]);
+                    selected.Add(pool[0]);available.Remove(pool[0]);live?.Seekers?.Land(pool[0].x,pool[0].y);
                 }
                 selected.Sort((a,b)=>a.x!=b.x?a.x.CompareTo(b.x):a.y.CompareTo(b.y));
                 Emit(29,"RS_Idle",0,.45f,ox,oy,22,1.4f);Emit(29,"RS_Idle",0,.45f,partner,partnerY,22,1.4f);
@@ -314,7 +353,8 @@ namespace HeartOfTheRain.M46
                 Emit(21,"OR_Orbit",activation,launchTime-activation,ox,oy,19,ramp:.045f);Emit(21,"OR_SpinStars",activation,launchTime-activation,ox,oy,24,ramp:.045f);Emit(20,"OR_Flash",launchTime,10f/60f,ox,oy,26);
                 var offsets=new[]{new Vector2Int(0,0),new Vector2Int(-1,0),new Vector2Int(1,0),new Vector2Int(0,-1),new Vector2Int(0,1)};
                 var crossUnion=new HashSet<int>();foreach(var q in targets)foreach(var d in offsets){var v=q+d;if(v.x>=0&&v.x<c&&v.y>=0&&v.y<r)crossUnion.Add(v.y*c+v.x);}
-                var available=new List<Vector2Int>();for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(!crossUnion.Contains(y*c+x)&&!source.Contains(y*c+x))if(live==null||live.CanTarget(x,y))available.Add(new Vector2Int(x,y));
+                if(live?.Seekers!=null)foreach(var q in targets)live.Seekers.Launch(q.x,q.y);
+                var available=new List<Vector2Int>();for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(!crossUnion.Contains(y*c+x)&&!source.Contains(y*c+x))if(live==null||live.CanAim(x,y))available.Add(new Vector2Int(x,y));
                 primary=launchTime;
                 for(int i=0;i<targets.Count;i++)
                 {
@@ -327,7 +367,7 @@ namespace HeartOfTheRain.M46
                     var pool=BestSeekerTargets(available,targetColor);
                     if(pool.Count==0){Emit(38,"OS_Dissolve",launch,8f/60f,x,y,22,1.4f);primary=Mathf.Max(primary,launch);continue;}
                     pool.Sort((a,q)=>{int da=(a.x-x)*(a.x-x)+(a.y-y)*(a.y-y),db=(q.x-x)*(q.x-x)+(q.y-y)*(q.y-y);return da!=db?db.CompareTo(da):a.y!=q.y?a.y.CompareTo(q.y):a.x.CompareTo(q.x);});
-                    var target=pool[0];available.Remove(target);int tx=target.x,ty=target.y;aimedTargets.Add(ty*c+tx);
+                    var target=pool[0];available.Remove(target);live?.Seekers?.Land(target.x,target.y);int tx=target.x,ty=target.y;aimedTargets.Add(ty*c+tx);
                     float start=launch+10f/60f,dx=tx-x,dy=ty-y,distance=Mathf.Sqrt(dx*dx+dy*dy),nx=-dy/distance,ny=dx/distance,mx=(x+tx)/2f,my=(y+ty)/2f;
                     float sign=nx*((c-1)/2f-mx)+ny*((r-1)/2f-my)>=0?1:-1,bend=Mathf.Min(3.2f,.32f*distance+1.10f);
                     var f=new ReviewFlight{x=x,y=y,targetX=tx,targetY=ty,start=start,travel=Mathf.Ceil(Mathf.Clamp(.70f+distance/20,.8f,1.4f)/.2f-1e-5f)*.2f,controlX=Mathf.Clamp(x+.12f*dx+nx*bend*sign,.15f,c-1.15f),controlY=Mathf.Clamp(y+.12f*dy+ny*bend*sign,.15f,r-1.15f),control2X=Mathf.Clamp(x+.72f*dx-nx*bend*.85f*sign,.15f,c-1.15f),control2Y=Mathf.Clamp(y+.72f*dy-ny*bend*.85f*sign,.15f,r-1.15f)};
@@ -351,14 +391,14 @@ namespace HeartOfTheRain.M46
                 foreach(var q in new[]{new Vector2Int(ox,oy),new Vector2Int(ox-1,oy),new Vector2Int(ox+1,oy),new Vector2Int(ox,oy-1),new Vector2Int(ox,oy+1)})if(q.x>=0&&q.x<c&&q.y>=0&&q.y<r)cross.Add(q.y*c+q.x);
                 if(blockers)foreach(var q in new[]{new Vector2Int(1,r-2),new Vector2Int(c-2,r-2),new Vector2Int(c-2,1)})if(q.y!=oy||q.x!=ox)covered.Add(q.y*c+q.x);
                 var available=new List<Vector2Int>();var selected=new List<Vector2Int>();
-                for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(!cross.Contains(y*c+x))if(live==null||live.CanTarget(x,y))available.Add(new Vector2Int(x,y));
-                if(available.Contains(requested)){selected.Add(requested);available.Remove(requested);}
+                for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(!cross.Contains(y*c+x))if(live==null||live.CanAim(x,y))available.Add(new Vector2Int(x,y));
+                if(available.Contains(requested)){selected.Add(requested);available.Remove(requested);live?.Seekers?.Land(requested.x,requested.y);}
                 while(selected.Count<2&&available.Count>0)
                 {
                     var pool=BestSeekerTargets(available);if(pool.Count==0)break;
                     float Spread(Vector2Int q){float best=selected.Count==0?0:float.PositiveInfinity;foreach(var v in selected)best=Mathf.Min(best,(q-v).sqrMagnitude);return best;}
                     pool.Sort((a,b)=>{int order=Spread(b).CompareTo(Spread(a));if(order!=0)return order;float da=(a.x-cx)*(a.x-cx)+(a.y-oy)*(a.y-oy),db=(b.x-cx)*(b.x-cx)+(b.y-oy)*(b.y-oy);order=db.CompareTo(da);return order!=0?order:a.y!=b.y?a.y.CompareTo(b.y):a.x.CompareTo(b.x);});
-                    selected.Add(pool[0]);available.Remove(pool[0]);
+                    selected.Add(pool[0]);available.Remove(pool[0]);live?.Seekers?.Land(pool[0].x,pool[0].y);
                 }
                 selected.Sort((a,b)=>a.x!=b.x?a.x.CompareTo(b.x):a.y.CompareTo(b.y));
                 Emit(40,"GS_Create",.1f,.3f,ox,oy,22,1.4f);Emit(40,"GS_Idle",.4f,.4f,ox,oy,22,1.4f);Emit(40,"GS_Charge",.8f,8f/30f,ox,oy,22,1.4f);
@@ -480,7 +520,7 @@ namespace HeartOfTheRain.M46
         {
             if(e.flightMotion>0)
             {
-                var flight=(kind>=14&&kind<=20)?flights[e.flightIndex]:this.flight;
+                var flight=HasMultipleSeekerFlights?flights[e.flightIndex]:this.flight;
                 float u=Mathf.Clamp01((e.start+age-flight.start)/flight.travel);var point=FlightPoint(flight,u);float height=FlightHeight(flight,u);
                 FlightPhase(flight,u,out float w,out float v);
                 if(e.flightMotion==3)return new Vector3(point.x,point.y,1.05f+.18f*Mathf.Sin(Mathf.PI*u));
@@ -491,9 +531,9 @@ namespace HeartOfTheRain.M46
         }
         public float EffectAngle(ReviewFx e,float age)
         {
-            if(kind>=11&&kind<=20&&e.flightMotion==1)
+            if(HasSeekerFlights&&e.flightMotion==1)
             {
-                var flight=(kind>=14&&kind<=20)?flights[e.flightIndex]:this.flight;
+                var flight=HasMultipleSeekerFlights?flights[e.flightIndex]:this.flight;
                 float u=Mathf.Clamp01((e.start+age-flight.start)/flight.travel),s=FlightProgress(flight,u),v=1-s;
                 float dx=3*v*v*(flight.controlX-flight.x)+6*v*s*(flight.control2X-flight.controlX)+3*s*s*(flight.targetX-flight.control2X),dy=3*v*v*(flight.controlY-flight.y)+6*v*s*(flight.control2Y-flight.controlY)+3*s*s*(flight.targetY-flight.control2Y);
                 return Mathf.Clamp(-Mathf.Atan2(dx,Mathf.Abs(dy)+.5f)*Mathf.Rad2Deg*.75f,-38,38)*Mathf.SmoothStep(0,1,u/.14f);
@@ -502,9 +542,14 @@ namespace HeartOfTheRain.M46
         }
         public float TargetGlow(ReviewTile tile,float t)
         {
-            if((kind>=11&&kind<=20)&&!((kind==15||kind==20)&&tile.convertedAt>=0)){var flight=this.flight;if(kind>=14&&kind<=20){flight=null;foreach(var candidate in flights)if(candidate.targetX==tile.x&&candidate.targetY==tile.y){flight=candidate;break;}}if(flight==null)return 0;float age=t-flight.start-.1f;if(tile.incoming||tile.reserved||tile.wood||tile.x!=flight.targetX||tile.y!=flight.targetY||age<0||t>=tile.hit+.035f)return 0;return .55f*Mathf.SmoothStep(0,1,age/.15f);}
+            if(HasSeekerFlights&&!((kind==15||kind==20)&&tile.convertedAt>=0)){var flight=this.flight;if(HasMultipleSeekerFlights){flight=null;foreach(var candidate in flights)if(candidate.targetX==tile.x&&candidate.targetY==tile.y){flight=candidate;break;}}if(flight==null)return 0;float age=t-flight.start-.1f;if(tile.incoming||tile.reserved||tile.wood||tile.x!=flight.targetX||tile.y!=flight.targetY||age<0||t>=tile.hit+.035f)return 0;return .55f*Mathf.SmoothStep(0,1,age/.15f);}
             if(kind==10){float age=t-(primary-.22f);if(tile.incoming||tile.reserved||tile.wood||tile.hit<0||age<0||t>=tile.hit+.035f)return 0;float pulse=Mathf.Sin(age*18);return Mathf.SmoothStep(0,1,age/.22f)*(.40f+.12f*pulse*pulse);}
             if((kind!=7&&kind!=8&&kind!=9&&kind!=15&&kind!=20)||tile.incoming||tile.reserved||tile.wood||tile.hit<0)return 0;
+            if (kind == 7)
+            {
+                float sinceArrival = t - tile.hit + RainbowSwirlImpactDelay;
+                return t < tile.hit + .035f ? Mathf.SmoothStep(0, 1, sinceArrival / .028f) : 0f;
+            }
             foreach(var b in beams)
             {
                 if(b.targetX!=tile.x||b.targetY!=tile.y)continue;

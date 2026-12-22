@@ -1,0 +1,43 @@
+{
+  "engine": "2022.3.62f3",
+  "guest": "HeartRainChapter3Text376",
+  "instances": 1,
+  "package": "com.heartoftherain.chapter4review",
+  "versionCode": 9,
+  "apkSHA256": "411611a6337bb0363d7508b5c79189abe4cc86d064119201e6e72b69fb977ce9",
+  "level": 198,
+  "seed": 3600421964,
+  "speed": 1,
+  "opening": "AndroidOpening.webp",
+  "survivor": "AndroidSurvivor.webp",
+  "hits": [
+    {
+      "hammersUsed": 1,
+      "visibleFrost": 12,
+      "tipHP": 3,
+      "moves": 24
+    },
+    {
+      "hammersUsed": 2,
+      "visibleFrost": 12,
+      "tipHP": 2,
+      "moves": 24
+    },
+    {
+      "hammersUsed": 3,
+      "visibleFrost": 12,
+      "tipHP": 1,
+      "moves": 24
+    },
+    {
+      "hammersUsed": 4,
+      "visibleFrost": 6,
+      "tipHP": 0,
+      "moves": 24
+    }
+  ],
+  "framesSHA256": {
+    "AndroidOpening.webp": "dc40afd34f6d18e571e8981152e4f9349f3e3b6b2ec6ee3d6fff57c1f34d5c46",
+    "AndroidSurvivor.webp": "49f0eb0433feeb2b4c81f17574c78ffd9c09a779932cc25532c4ca4228060f8e"
+  }
+}

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   band: {fileID: 21300000, guid: bc8167dd7ec35aa780f0a5fbd2749cd4, type: 3}
   notice: {fileID: 21300000, guid: 9346654dd05d5c91bfba5aac2202d127, type: 3}
-  hero: {fileID: 21300000, guid: d44062016c7f5caca12af0288ec9ce64, type: 3}
+  hero: {fileID: 21300000, guid: 2f94ac12376c453ab71d615e309ba465, type: 3}
   badge: {fileID: 21300000, guid: 2ef9072c6f4659a48fa09f59dd0583b5, type: 3}
   coin: {fileID: 21300000, guid: ddc3b24940f45c63849314b575d95ba3, type: 3}
   wallet: {fileID: 21300000, guid: 610e9fde7676584a8ab7387a96bcc515, type: 3}
@@ -26,6 +26,7 @@ MonoBehaviour:
   primary: {fileID: 21300000, guid: 14a80ba11e8f50598176afa21c9ca5c0, type: 3}
   close: {fileID: 21300000, guid: dfcb312489db58b1b40ba996134b92ff, type: 3}
   chrome: {fileID: 21300000, guid: ce160dfabad851f39bd4f32eacb5c86d, type: 3}
+  endButtonMaterial: {fileID: 2100000, guid: f27a159079ad4dc09ca7d88e8caf3915, type: 2}
   continuePrefab: {fileID: 874802103962504130, guid: a90e1913b88a1674fb6c9b969a71930f, type: 3}
   titleFont: {fileID: 12800000, guid: c8788ad069a35eff90dc88314e5dcc9e, type: 3}
   bodyFont: {fileID: 12800000, guid: 4e75215013ed57a0bda4bc72d1b42945, type: 3}

@@ -35,6 +35,7 @@ namespace HeartOfTheRain.M47 {
             if(powerPreparationOwner!=owner){powerPreparationOwner=owner;powerPreparationGeometry=target.PrepareSprite;}
             yield return owner.WarmPowerFrames(resources,powerPreparationGeometry);
             yield return owner.WarmR1Frames(resources,powerPreparationGeometry);
+            if(owner==bank&&target==effects)yield return owner.PrewarmPowerReadiness(board);
             }finally {if(owner==bank)queuePresentationPrefetches--;}
         }
     }

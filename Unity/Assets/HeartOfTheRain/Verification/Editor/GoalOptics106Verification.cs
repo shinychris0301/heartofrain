@@ -193,11 +193,9 @@ namespace HeartOfTheRain.Verification {
             Check(jade&&jade.texture.width<=512&&jade.border==Vector4.zero&&reviewAssets.Get("Booster_JadeBrass")==jade,
                 "Production and gameplay review share the approved compact sprite");
             var quickSettings=AssetDatabase.LoadAssetAtPath<GameplaySettingsAssets>("Assets/HeartOfTheRain/App/Settings/GameplaySettingsAssets.asset");
-            var settingsDisc=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/M47/Art/Settings_EnamelBrass.png");
-            var settingsIcon=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/M47/Art/Icon_Settings_Ivory.png");
-            Check(settingsDisc&&settingsDisc!=quickSettings.Find("ToggleOn")&&assets.Get("Settings_Disc")==settingsDisc&&
-                reviewAssets.Get("Settings_Disc")==settingsDisc&&settingsIcon&&assets.Get("Icon_Settings")==settingsIcon&&
-                reviewAssets.Get("Icon_Settings")==settingsIcon,
+            var settingsDisc=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/App/Settings/Art/SettingsGear.png");
+            Check(settingsDisc&&settingsDisc!=quickSettings.Find("QuickControl")&&assets.Get("Settings_Gear")==settingsDisc&&
+                reviewAssets.Get("Settings_Gear")==settingsDisc,
                 "Production and gameplay review share the dedicated Settings artwork");
             var goals=Goals(0,4);
             foreach(var size in new[]{new Vector2Int(720,1600),new Vector2Int(390,844),new Vector2Int(320,720)})
@@ -262,21 +260,15 @@ namespace HeartOfTheRain.Verification {
             var button=bar.Find("Settings").GetComponent<Button>();
             var face=button.image;
             var bounds=face.rectTransform;
-            var glyph=button.transform.Find("Icon_Settings").GetComponent<Image>();
             Check(face.sprite==disc&&face.type==Image.Type.Simple&&face.preserveAspect&&face.raycastTarget&&
                 bounds.sizeDelta==new Vector2(98,98)&&Inside(bounds,bar),
                 "Settings keeps its square touch area and fits inside the gameplay footer");
-            Check(glyph.sprite==assets.Get("Icon_Settings")&&glyph.preserveAspect&&!glyph.raycastTarget&&
-                Inside(glyph.rectTransform,bounds)&&
-                Vector3.Distance(bounds.TransformPoint(bounds.rect.center),glyph.rectTransform.TransformPoint(glyph.rectTransform.rect.center))<=1.1f,
-                "The gear remains centered over the enamel face");
             Check(face.material==face.defaultMaterial,
                 "The dedicated Settings artwork renders with its painted palette");
             var pixels=Render(fixture,face);
             var painted=Bounds(pixels,fixture.width,fixture.height);
-            var center=pixels[(int)painted.center.y*fixture.width+(int)painted.center.x];
             var corner=pixels[(int)painted.yMin*fixture.width+(int)painted.xMin];
-            Check(center.a>220&&center.b>=center.g+8&&center.g>=center.r+10&&corner.a<25&&
+            Check(corner.a<25&&pixels.Any(pixel=>pixel.a>220&&pixel.b>=pixel.g+8&&pixel.g>=pixel.r+10)&&
                 pixels.Any(pixel=>pixel.a>220&&pixel.r>148&&pixel.r>=pixel.g+3&&pixel.g>=pixel.b+8),
                 "GPU renders blue enamel with transparent corners and a warm metal rim");
             bool opened=false;

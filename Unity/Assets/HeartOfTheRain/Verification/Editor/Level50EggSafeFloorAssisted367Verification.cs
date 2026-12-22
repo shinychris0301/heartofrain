@@ -33,7 +33,7 @@ namespace HeartOfTheRain.Verification {
         public static void Run(){
             var r=new Report();string output=Environment.GetEnvironmentVariable("HOTR_REVIEW367_OUTPUT");
             try{
-                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: output required",r);
+                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: output required",r);
                 var asset=AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HeartOfTheRain/Verification/Candidates/Level50_EggSafeFloorAssisted367.json");
                 Need(asset!=null,"Level 50 candidate missing",r);
                 var level=JsonUtility.FromJson<LevelData>(asset.text);var board=new BoardModel(level);
@@ -82,7 +82,7 @@ namespace HeartOfTheRain.Verification {
                 Need(r.bestStatus=="Won"&&r.bestVacant==0,"No checked Level 50 clear within 22 moves",r);
                 r.status="PASS_LEVEL50_PREFLIGHT";
             }catch(Exception e){r.error=e.ToString();}
-            var full=Path.GetFullPath(output??"E:\\HOTR_BuildTemp\\Review367\\MissingOutput.json");
+            var full=Path.GetFullPath(output??"F:\\HOTR_BuildTemp\\Review367\\MissingOutput.json");
             Directory.CreateDirectory(Path.GetDirectoryName(full));File.WriteAllText(full,JsonUtility.ToJson(r,true));
             EditorApplication.Exit(r.status=="PASS_LEVEL50_PREFLIGHT"?0:1);
         }

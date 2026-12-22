@@ -13,8 +13,8 @@ namespace HeartOfTheRain.Verification {
             string output=Environment.GetEnvironmentVariable("HOTR_REVIEW277_CAMPAIGN_OUTPUT");
             CampaignValidationReport report=null;
             try{
-                if(string.IsNullOrWhiteSpace(output)||!Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidOperationException("E: report path required");
+                if(string.IsNullOrWhiteSpace(output)||!Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException("F: report path required");
                 var bank=AssetDatabase.LoadAssetAtPath<M46Assets>("Assets/HeartOfTheRain/M48/M48Chapter01Boards.asset");
                 var replay=Resources.Load<TextAsset>("HOTR_Playtests/Campaign_Replays");
                 if(!bank||bank.levels?.Length!=HeartOfTheRain.App.Profile.CampaignProgression.MaxSupportedLevel||!replay)

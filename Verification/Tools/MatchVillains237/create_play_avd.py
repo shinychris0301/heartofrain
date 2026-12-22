@@ -22,9 +22,9 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[3]
-SDK = Path("E:/AndroidDev/Sdk")
-AVD_HOME = Path("E:/AndroidDev/avd")
-JAVA = Path("E:/HeartRainUnity6LTS95/6000.3.27f1/Editor/Data/PlaybackEngines/AndroidPlayer/OpenJDK")
+SDK = Path("F:/AndroidDev/Sdk")
+AVD_HOME = Path("F:/AndroidDev/avd")
+JAVA = Path("F:/HeartRainUnity6LTS95/6000.3.27f1/Editor/Data/PlaybackEngines/AndroidPlayer/OpenJDK")
 CACHE = ROOT / ".verification-cache/MatchVillains237/GooglePlayImage"
 OUT = ROOT / "Verification/Evidence/MatchVillains237/Setup"
 PACKAGE = "system-images;android-36;google_apis_playstore;x86_64"

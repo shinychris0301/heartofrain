@@ -25,7 +25,9 @@ namespace HeartOfTheRain.Verification
                     d.bank == "body" && d.key == "tile5" : d.bank == "chapterCut" && d.key.StartsWith(material))).ToArray();
             var first=Chips(at);
             var later=Chips(at+.08f);
-            Require(first.Length>=3 && later.Length>=3 && first.Any(d=>d.alpha>.8f),"Missing material chips for "+damage.family);
+            int minimum = damage.family == "coil" ? 5 : damage.family == "launcher" && damage.afterHP > 0 ? 6 : 3;
+            Require(first.Length>=minimum && later.Length>=minimum && first.Any(d=>d.alpha>.8f && d.sx>.16f),
+                "Missing visible material chips for "+damage.family);
             Require(Math.Abs(first[0].angle-later[0].angle)>2 && Math.Abs(first[0].y-later[0].y)+
                 Math.Abs(first[0].x-later[0].x)>.03f,"Static debris for "+damage.family);
         }
@@ -37,6 +39,9 @@ namespace HeartOfTheRain.Verification
             var compiled=BoardPlayback.Build(result.steps,model.Level);
             int count=0;
             foreach(var s in raw)
+            {
+                var art = new BoardPresentation();
+                art.Add(s, 0);
                 foreach(var e in s.emissions)
                 {
                     count++;
@@ -46,7 +51,13 @@ namespace HeartOfTheRain.Verification
                             c.activation.EndsWith("/pod/"+e.sourceId+"/"+e.socket)),"Pod landed away from its actual damage");
                     else
                         Require(s.created.Any(p=>p.id==e.targetId && p.x==e.x && p.y==e.y),"Flight missed its newborn tile");
+                    string fragments=e.payload==ChapterPayload.Pod?"pod":e.payload==ChapterPayload.Volt?"volt":"jewel";
+                    var landed=art.Sample(s,s.before,e.arrival+.12f,0);
+                    Require(landed.Count(d=>d.bank=="chapterCut" && d.key.StartsWith(fragments,StringComparison.Ordinal) &&
+                        d.order>=46&&d.order<=47&&d.alpha>.8f&&(d.x-e.x)*(d.x-e.x)+(d.y-e.y)*(d.y-e.y)<1.9f)>=5,
+                        "Chapter payload reached its destination without visible material fragments");
                 }
+            }
             Require(compiled.Sum(s=>s.emissions?.Count??0)==count,"Compiler dropped or duplicated a flight");
             foreach(var s in compiled.Where(s=>s.emissions!=null))
             {

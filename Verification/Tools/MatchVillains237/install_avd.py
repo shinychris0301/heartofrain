@@ -8,7 +8,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / 'Verification/Evidence/MatchVillains237/Setup'
-ADB = 'E:/AndroidDev/Sdk/platform-tools/adb.exe'
+ADB = 'F:/AndroidDev/Sdk/platform-tools/adb.exe'
 PACKAGE = 'com.goodjobgames.matchvillains'
 
 def main():

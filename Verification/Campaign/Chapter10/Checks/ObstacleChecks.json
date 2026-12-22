@@ -1,0 +1,279 @@
+{
+  "host": "Managed .NET board tests",
+  "runtime": "10.0.14",
+  "levels": 50,
+  "attemptsPerLevel": 27,
+  "resultsSha256": "4da235e17dd5bf26d7f0a6ab6d3280c99cc19500690a8ad1979456ccb1a861a5",
+  "assemblySha256": "a1adad86d4869f0c59581bf2ec1602ca09bd8461baeab97e4f0eb103988ee028",
+  "probeSha256": "318033e12d64889a4a7db24969a305625582d9143a3477aff966f1502625db38",
+  "levelSha256": {
+    "451": "c90370ab75b7ee91aac907cb09dc2a5bfda9cf543c1d126be573ae72ea0c6567",
+    "452": "cc45a912d8f3bb57bc2b123cf342b759733a383dc5ac2534cc13be40de48f7e9",
+    "453": "d1cd12896972db80c03a14195009c9402ca1397b5b4d35f47a42c9f260bb3704",
+    "454": "5d4835bcea04c27f7a5afe89fe1f788fd3af55d91310440712f1e8c8ff69592e",
+    "455": "8d01db8d9c1e267bd1016a1fb8b24646ac409756dddac6e9b9f5f20a313ccab8",
+    "456": "74e64f2abb6dc05ac7a0f570dc31ddaffacb43476370935b8d9a8d454aec6c46",
+    "457": "abd1424a20d6aae6eca2457c8988cb95570847ed087685837afab698bbf5a9fe",
+    "458": "5d38e891ac1ed7504c83e45429fb409efc4edade0ade0af76a22d84d634fa9e2",
+    "459": "f72429cf24d138b45224be249ca5597c2b4c257683024e227fb3ac4e9d31e74e",
+    "460": "72312f586947b513f0dd7c9d347854db8bcef64242eeaed3221e13ece2408e86",
+    "461": "db4d43aede5ed18426f1a12cfb48481a7fae1920c4d764065f3d67b6a3fed7aa",
+    "462": "cd15784d4ed72c62983b26da63f8890e16b94016713840f4edb6ad40f5422f32",
+    "463": "26b6f486b54dcf9063f0ba00d531c903208018fffbc7a00306b6edf67b26462b",
+    "464": "262649c9277e953eb7a7f12130d78c3134e41a86b475cad6881ee62f14d2e21c",
+    "465": "d50d0b3fd8887e0a1020164dddfefbb363c62b2eea16296333051bcc7ad0fa0c",
+    "466": "ef022b23c0acbf3aacaa24a7942d620730e156b936b47732511cbf22b0f22648",
+    "467": "2542d92986fe642a71e64aadd4beea679f6f7e0c097333d2412125fe0d249cf1",
+    "468": "66f793d9153a1c359a7df80b40c24851bbb8187a8b828aa95c2b448a54cbd7cc",
+    "469": "4c01867041db16dad0393ec551763230429ed4d30bc77c46de31c1744ac291fd",
+    "470": "ddc6aa85fbd9b879ed1baa841c23a2ab722f3358cb8560d3089ee084d5a85143",
+    "471": "bfa8d297a790cb29557b6e8f06b9e968d2e9000652f75a63259497a4e1a7423a",
+    "472": "39577c18d7b4ce803565260af22fa5190490e9917a093307e9e85ad5e71b083c",
+    "473": "d0cdf32a5abdef53ae5326ad0938a933d9bcebe07a791900ec74efb388e5905c",
+    "474": "46e0fa06e1fefc16484c330d409d5670f7e372add64426fa3346981682986b36",
+    "475": "895b27d53dc1565e0986cbace3f7663e3df59883e0b90ce5ab01f345d4c18060",
+    "476": "04663a3431617c19994f51509dcfbf9c9a4a7161612445f4853eddc956774e00",
+    "477": "b5bedcc2c27bf71a258e6acc11a8018c389809ef122210e319bdc43a30b4c978",
+    "478": "47a83d2e6ee97a4e232f9957ef6f3c29a1532ac03a88ba983a2671414f24897e",
+    "479": "b4f0d9b3e8a82aecf6be6efb113697993f9a02748ac33b95a441ea1920ce0908",
+    "480": "248a5f381ecf551b0a5ea1a20829ca5026841e8c8c8e7eda46fb69e77d9c843d",
+    "481": "d3fd37804044f11a6a1e97008504d66ea6df76573b321286bb81e22af1f9ca5f",
+    "482": "83822c7fb1c258a7d9f98621635c32757c315d23fe959e848bf3f6b675f5ff4d",
+    "483": "f98320031e435ecf25d06220f671f4635620f14800b80fa1d35d91766470e046",
+    "484": "cd24c4e1fe48acddf5051560bb8b7398e87e0b790cc9a0982e09bc5f1d6d4cd4",
+    "485": "ad93ac2353caaf7c0eec20f0dc194b1e9e6049a6bf9c728cc7889800b0709554",
+    "486": "2166de1f440fb8c708f30034b67cc37806034a1695092ddf78213b6b2c864f8b",
+    "487": "fb4a434ef17bd412e568ca86b086c3f8eea01e4a7446e513c0e02d1483e4dabd",
+    "488": "20661bd1500fbaa1aa281ee2e8deca91f5a40d16cbbb0bfce5e8a7aadd4f3455",
+    "489": "3ed58d9be5a9c1056b15a1ad773c57817d3107f06b8bb70cdcd99423173b0378",
+    "490": "85e99348fe1e4baf14ea9cd806b9c14336cd205044af5beda731f78755b48433",
+    "491": "2261a458ed8a18856597daff15891e7ce56ff3a2057b99fca3466a672d7e3fed",
+    "492": "f41eb532c46403ad6691aa768a254087ea85448247407210137884927c135058",
+    "493": "c4722b18787c09d23af0395f2d913b0c9922e2ef7442370579d36c6af07f9350",
+    "494": "ec499fe99f3cc2be4d64590289d98fc932be7c727246929b501f3a5ab7632e2c",
+    "495": "ee5ca9efd907126024d0a9ffda898fda4ddf687ccf8cd66abfbf691f6a58a90b",
+    "496": "7143d1b29f852a495cfd2751f3e3d597fbf769c9909e3329b8154c13fb6a9325",
+    "497": "68e308d87e9eef189476e0b0e51652795a1534f6cfe6e631d1b6f5bfadba8f2f",
+    "498": "916f510b044481d4e710ed797a589187ff11343b4064fb5b7e6985b35fd69d2a",
+    "499": "0ba0cf7e5138ec069f248fcf7064d2f522c7fffbfb7aad9de0fc2cf07c898b69",
+    "500": "8e208e6940740d09b8be44fadb78c745f620361665f918a56aada87439cb9cf2"
+  },
+  "refillComparison": [
+    {
+      "trial": 0,
+      "seed": 498037,
+      "previous": "No legal moves",
+      "previousTurn": 5,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 1,
+      "seed": 498109,
+      "previous": "No legal moves",
+      "previousTurn": 2,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 2,
+      "seed": 498173,
+      "previous": "No legal moves",
+      "previousTurn": 4,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 3,
+      "seed": 498037,
+      "previous": "No legal moves",
+      "previousTurn": 3,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 4,
+      "seed": 498109,
+      "previous": "No legal moves",
+      "previousTurn": 3,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 5,
+      "seed": 498173,
+      "previous": "No legal moves",
+      "previousTurn": 4,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 6,
+      "seed": 498037,
+      "previous": "No legal moves",
+      "previousTurn": 6,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 7,
+      "seed": 498109,
+      "previous": "No legal moves",
+      "previousTurn": 2,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 8,
+      "seed": 498173,
+      "previous": "No legal moves",
+      "previousTurn": 5,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 9,
+      "seed": 498037,
+      "previous": "No legal moves",
+      "previousTurn": 6,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 10,
+      "seed": 498109,
+      "previous": "No legal moves",
+      "previousTurn": 5,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 11,
+      "seed": 498173,
+      "previous": "No legal moves",
+      "previousTurn": 0,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 12,
+      "seed": 498037,
+      "previous": "No legal moves",
+      "previousTurn": 3,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 13,
+      "seed": 498109,
+      "previous": "No legal moves",
+      "previousTurn": 6,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 14,
+      "seed": 498173,
+      "previous": "No legal moves",
+      "previousTurn": 2,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 15,
+      "seed": 498037,
+      "previous": "No legal moves",
+      "previousTurn": 5,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 16,
+      "seed": 498109,
+      "previous": "No legal moves",
+      "previousTurn": 5,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 17,
+      "seed": 498173,
+      "previous": "No legal moves",
+      "previousTurn": 7,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 18,
+      "seed": 498037,
+      "previous": "No legal moves",
+      "previousTurn": 4,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 19,
+      "seed": 498109,
+      "previous": "No legal moves",
+      "previousTurn": 5,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 20,
+      "seed": 498173,
+      "previous": "No legal moves",
+      "previousTurn": 4,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 21,
+      "seed": 498037,
+      "previous": "No legal moves",
+      "previousTurn": 6,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 22,
+      "seed": 498109,
+      "previous": "No legal moves",
+      "previousTurn": 4,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 23,
+      "seed": 498173,
+      "previous": "No legal moves",
+      "previousTurn": 6,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 24,
+      "seed": 498037,
+      "previous": "No legal moves",
+      "previousTurn": 5,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 25,
+      "seed": 498109,
+      "previous": "No legal moves",
+      "previousTurn": 3,
+      "current": "Out of moves",
+      "currentTurn": 17
+    },
+    {
+      "trial": 26,
+      "seed": 498173,
+      "previous": "Out of moves",
+      "previousTurn": 17,
+      "current": "Out of moves",
+      "currentTurn": 17
+    }
+  ]
+}

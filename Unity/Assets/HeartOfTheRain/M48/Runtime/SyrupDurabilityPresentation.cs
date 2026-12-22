@@ -23,9 +23,9 @@ namespace HeartOfTheRain.M46
 
     internal static class SyrupDurabilityArtwork
     {
-        public static Texture2D Create(int lit)
+        public static Texture2D Create(int lit, int beads = 3)
         {
-            const int width = 144;
+            int width = 144 + (beads - 3) * 38;
             const int height = 50;
             var pixels = new Color32[width * height];
             Color outline = new Color32(40, 24, 19, 255);
@@ -41,16 +41,16 @@ namespace HeartOfTheRain.M46
                 for (int x = 0; x < width; x++)
                 {
                     var point = new Vector2(x + .5f - width * .5f, y + .5f - height * .5f);
-                    var corner = new Vector2(Mathf.Abs(point.x) - 55, Mathf.Abs(point.y) - 7);
+                    var corner = new Vector2(Mathf.Abs(point.x) - (width * .5f - 17), Mathf.Abs(point.y) - 7);
                     float edge = new Vector2(Mathf.Max(0, corner.x), Mathf.Max(0, corner.y)).magnitude +
                         Mathf.Min(0, Mathf.Max(corner.x, corner.y)) - 14;
                     float polish = Mathf.Clamp01((point.y + 14) / 28);
                     Color pixel = outline;
                     Paint(ref pixel, Color.Lerp(antiqueBrass, polishedBrass, polish), edge + 2f);
                     Paint(ref pixel, plate, edge + 7f);
-                    for (int bead = 0; bead < 3; bead++)
+                    for (int bead = 0; bead < beads; bead++)
                     {
-                        var center = point - new Vector2((bead - 1) * 38, 0);
+                        var center = point - new Vector2((bead - (beads - 1) * .5f) * 38, 0);
                         float distance = center.magnitude;
                         Paint(ref pixel, antiqueBrass, distance - 16.5f);
                         Paint(ref pixel, Color.Lerp(antiqueBrass, polishedBrass, Mathf.Clamp01((center.y + 12) / 24)),
@@ -73,7 +73,7 @@ namespace HeartOfTheRain.M46
                 }
             var texture = new Texture2D(width, height, TextureFormat.RGBA32, false)
             {
-                name = "Syrup Bottle durability " + lit,
+                name = beads == 3 ? "Syrup Bottle durability " + lit : "Reservoir pressure " + lit + " of " + beads,
                 filterMode = FilterMode.Bilinear,
                 wrapMode = TextureWrapMode.Clamp
             };

@@ -1,0 +1,35 @@
+{
+  "engine": "2022.3.62f3",
+  "renderer": "GameplayScreen",
+  "stills": 23,
+  "shatterIntervals": {
+    "198": {
+      "panes": 6,
+      "seconds": 0.27
+    },
+    "169": {
+      "panes": 85,
+      "seconds": 0.67
+    }
+  },
+  "motionSamples": {
+    "Trellis-Shattered": 17,
+    "Trellis-StepShatter": 25,
+    "FrostPayload-StillCovered": 29
+  },
+  "checks": [
+    "Two complementary fragments emerge from the first pane",
+    "Large fragments and rails retain scale and draw behind live pieces",
+    "Large-sheet debris uses sparse pane fragments",
+    "The collection flight uses a small ice shard",
+    "The tail loses opacity while the goal count and payload timeline stay correct"
+  ],
+  "effectLogSHA256": "341f8d721d81f21fa57e87c85db91eb8d770d974bf95acc41d74575c8bef1f81",
+  "sequence": {
+    "file": "Sequence.webp",
+    "sha256": "a4471cc00265409a14bada7cceefcaf5cf20cd3cb62a067ae1e7601636294b1f"
+  },
+  "combinedFrames": 40,
+  "combinedLogSHA256": "d309e36b4725f49aec4086a5550dc340173cd49f7db97ae7a203cfc9c6aa0ea8",
+  "campaignModelLogSHA256": "1c406080c5dd33e523769ba0600e03ea95addaf2101a48768ceb02c21a109008"
+}

@@ -30,7 +30,9 @@ namespace HeartOfTheRain.M46 {
                         At(Level.freeOpeningAxeColumn,y)?.family=="violet")==10;
                 if(!level22&&!level23)throw new InvalidOperationException("Opening Axe geometry differs.");
             }
-            if (Active.Any(key => !Pieces.ContainsKey(key) && !CoveredFloor.Contains(key) && !OpeningRamPending && !OpeningAxePending && !Level.soilStartsBare))
+            var vacant = new HashSet<int>((Level.openingVacancies ?? Array.Empty<Cell>()).Select(c=>Key(c.x,c.y)));
+            if (vacant.Any(key => !Level.UsesChapterFourObstacles || !Active.Contains(key) || Pieces.ContainsKey(key)) ||
+                Active.Any(key => !Pieces.ContainsKey(key) && !CoveredFloor.Contains(key) && !vacant.Contains(key) && !CanClearSnow(key%Level.columns,key/Level.columns) && !OpeningRamPending && !OpeningAxePending && !Level.soilStartsBare))
                 throw new InvalidOperationException("Opening contains an unfilled uncovered cell.");
             if(Level.soilStartsBare&&Level.chapterTwoReferenceVersion!=1&&(Level.globalLevel!=32||Level.columns!=9||Level.rows!=9||
                 Active.Count!=81||Active.Count(key=>!Pieces.ContainsKey(key))!=36||
@@ -50,10 +52,15 @@ namespace HeartOfTheRain.M46 {
                 Goals.ContainsKey("floor")&&Goals["floor"]==45;
             bool eggEncounter=Level.globalLevel==41&&Goals.Count==1&&Goals.ContainsKey("egg")&&Goals["egg"]==63&&
                 Level.obstacles!=null&&Level.obstacles.Count(o=>o.family=="egg"&&o.hp==1)==63;
-            int minimumTargets=Level.chapterTwoReferenceVersion==1||Level.globalLevel>=1&&Level.globalLevel<=7||safeCoinEncounter||emeraldEncounter||ghostEncounter||cabinetEncounter||soilEncounter||eggEncounter?1:2;
-            if (Goals.Count < minimumTargets || Goals.Count > (Level.chapterTwoReferenceVersion == 1 ? 5 : 4) || Goals.Any(g => g.Value <= 0))
+            bool reservoirEncounter=Level.IsChapterFive&&Level.globalLevel==201&&Goals.Count==1&&Goals.ContainsKey("riverfish")&&
+                Level.obstacles.Length>0&&Level.obstacles.All(o=>o.family=="springreservoir");
+            int minimumTargets=Level.chapterTwoReferenceVersion==1||Level.globalLevel>=1&&Level.globalLevel<=7||safeCoinEncounter||emeraldEncounter||ghostEncounter||cabinetEncounter||soilEncounter||eggEncounter||reservoirEncounter?1:2;
+            bool hasPetalSource = DynamicPetalGoal && HasBlossomReel(Pieces.Values);
+            if (Goals.Count < minimumTargets || Goals.Count > (Level.chapterTwoReferenceVersion == 1 ? 5 : 4) ||
+                Goals.Any(g => g.Value < 0 || g.Value == 0 && !Level.IsRewardRound && !(hasPetalSource && g.Key == "petal")))
                 throw new InvalidOperationException("Chapter 1 target count is outside its level band.");
-            if (Pieces.Values.Where(p => p.IsAnchor && p.family != "gem" && p.family != "power").Any(p => !Goals.ContainsKey(GoalFamily(p)) && !(Level.IsChapterThree && p.family=="syrupbottle" && Goals.ContainsKey("floor"))))
+            bool vaultNeedsVolts = Level.UsesChapterFourReferenceRules && VoltDemand() > 0;
+            if (!Level.IsRewardRound && Pieces.Values.Where(p => p.IsAnchor && p.family != "gem" && p.family != "power" && p.family != "blueprint").Any(p => !Goals.ContainsKey(GoalFamily(p)) && !(vaultNeedsVolts && p.family=="coil") && !(hasPetalSource && p.family == "blossomreel") && !(Level.UsesChapterThreeObstacles && p.family=="syrupbottle" && Goals.ContainsKey("floor"))))
                 throw new InvalidOperationException("Obstacle family is missing from the targets.");
             if (Level.activeColors == null || Level.activeColors.Length == 0 || Level.activeColors.Distinct().Count() != Level.activeColors.Length || Level.activeColors.Any(c => c < 0 || c > 5))
                 throw new InvalidOperationException("Invalid active color palette.");
@@ -127,7 +134,7 @@ namespace HeartOfTheRain.M48 {
                         row.verifiedActions++;
                     }
                     row.finalStatus=board.Status;
-                    if(board.Status!=run.expectedStatus||board.Goals.Any(g=>g.Value!=0)) throw new InvalidOperationException("Replay did not finish with all targets cleared.");
+                    if(board.Status!=run.expectedStatus||!level.IsRewardRound&&board.Goals.Any(g=>g.Value!=0)) throw new InvalidOperationException("Replay did not finish with all targets cleared.");
                 } catch(Exception ex) {row.status="FAIL";row.error=ex.Message;report.errors.Add("Replay "+row.level+": "+ex.Message);}
             }
             if(report.errors.Count>0)report.status="FAIL_CAMPAIGN_LOGIC";

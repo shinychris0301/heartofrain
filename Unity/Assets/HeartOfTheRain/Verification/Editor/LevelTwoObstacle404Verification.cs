@@ -67,7 +67,7 @@ namespace HeartOfTheRain.Verification {
                 Need(board.Status=="Won"&&board.Goals["crate"]==0,"Default-seed Level 2 route clears without tools or Continue");report.routeMovesLeft=board.Moves;
                 report.status="PASS_LEVEL2_NATIVE404";exit=0;
             }catch(Exception e){report.status="FAIL_LEVEL2_NATIVE404";report.error=e.ToString();}
-            string output=Environment.GetEnvironmentVariable("HOTR_REVIEW404_NATIVE_OUTPUT");if(string.IsNullOrEmpty(output))throw new InvalidOperationException("Explicit E: output required");
+            string output=Environment.GetEnvironmentVariable("HOTR_REVIEW404_NATIVE_OUTPUT");if(string.IsNullOrEmpty(output))throw new InvalidOperationException("Explicit F: output required");
             Directory.CreateDirectory(Path.GetDirectoryName(output));File.WriteAllText(output,JsonUtility.ToJson(report,true));Debug.Log(report.status+" "+report.error);EditorApplication.Exit(exit);
         }
         static Turn Row(int action,BoardModel board,TurnResult result)=>new Turn{action=action,accepted=result.accepted,reason=result.reason,moves=board.Moves,crates=board.Goals["crate"],hits=result.steps.Sum(s=>s.damage.Count(d=>d.family=="crate")),removed=result.steps.Sum(s=>s.removed.Count(r=>r.piece.family=="crate")),powers=board.Pieces.Values.Where(p=>p.family=="power").Select(p=>p.power).ToArray()};

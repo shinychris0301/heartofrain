@@ -1,0 +1,574 @@
+{
+  "level": 350,
+  "seed": 1264654370,
+  "attempt": "0bc54b6be6d64df794ad176bf15cc2b4",
+  "grid": [
+    74.445068359375,
+    1247.49951171875,
+    93.8887939453125,
+    -93.8887939453125
+  ],
+  "calibrator": 301,
+  "replaySHA256": "5d23dfc500e9a499eea965af31284079b96a46bc2d233dcf8eb20ecb0817c08c",
+  "apkSHA256": "df9264f3f7ca8913309416b89a7eac3ed32d029d2e9e73772d5f5158c8246ddd",
+  "serial": "127.0.0.1:5557",
+  "inputs": [
+    {
+      "command": "s5,8,6,8",
+      "android": {
+        "kind": "swap",
+        "ax": 5,
+        "ay": 8,
+        "bx": 6,
+        "by": 8,
+        "sx": 544,
+        "sy": 496,
+        "ex": 638,
+        "ey": 496
+      },
+      "before": "47e526bb2787f6d0",
+      "after": "03cafae915d4f59c",
+      "expectedAfter": "03cafae915d4f59c",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 5,
+        "ay": 8,
+        "bx": 6,
+        "by": 8,
+        "sx": 543.888916015625,
+        "sy": 496.388916015625,
+        "ex": 637.77783203125,
+        "ey": 496.388916015625
+      }
+    },
+    {
+      "command": "s8,8,7,8",
+      "android": {
+        "kind": "swap",
+        "ax": 8,
+        "ay": 8,
+        "bx": 7,
+        "by": 8,
+        "sx": 826,
+        "sy": 496,
+        "ex": 732,
+        "ey": 496
+      },
+      "before": "03cafae915d4f59c",
+      "after": "1c567a85cdd3136a",
+      "expectedAfter": "1c567a85cdd3136a",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 7,
+        "ay": 8,
+        "bx": 8,
+        "by": 8,
+        "sx": 731.6666870117188,
+        "sy": 496.388916015625,
+        "ex": 825.5556030273438,
+        "ey": 496.388916015625
+      }
+    },
+    {
+      "command": "s7,7,6,7",
+      "android": {
+        "kind": "swap",
+        "ax": 7,
+        "ay": 7,
+        "bx": 6,
+        "by": 7,
+        "sx": 732,
+        "sy": 590,
+        "ex": 638,
+        "ey": 590
+      },
+      "before": "1c567a85cdd3136a",
+      "after": "27e2be031691f406",
+      "expectedAfter": "27e2be031691f406",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 6,
+        "ay": 7,
+        "bx": 7,
+        "by": 7,
+        "sx": 637.77783203125,
+        "sy": 590.2777709960938,
+        "ex": 731.6666870117188,
+        "ey": 590.2777709960938
+      }
+    },
+    {
+      "command": "s7,5,8,5",
+      "android": {
+        "kind": "swap",
+        "ax": 7,
+        "ay": 5,
+        "bx": 8,
+        "by": 5,
+        "sx": 732,
+        "sy": 778,
+        "ex": 826,
+        "ey": 778
+      },
+      "before": "27e2be031691f406",
+      "after": "d031226e1973c7a5",
+      "expectedAfter": "d031226e1973c7a5",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 7,
+        "ay": 5,
+        "bx": 8,
+        "by": 5,
+        "sx": 731.6666870117188,
+        "sy": 778.0555419921875,
+        "ex": 825.5556030273438,
+        "ey": 778.0555419921875
+      }
+    },
+    {
+      "command": "s3,8,3,9",
+      "android": {
+        "kind": "swap",
+        "ax": 3,
+        "ay": 8,
+        "bx": 3,
+        "by": 9,
+        "sx": 356,
+        "sy": 496,
+        "ex": 356,
+        "ey": 403
+      },
+      "before": "d031226e1973c7a5",
+      "after": "2a49548eb64b610c",
+      "expectedAfter": "2a49548eb64b610c",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 3,
+        "ay": 8,
+        "bx": 3,
+        "by": 9,
+        "sx": 356.111083984375,
+        "sy": 496.388916015625,
+        "ex": 356.111083984375,
+        "ey": 402.5
+      }
+    },
+    {
+      "command": "s4,7,5,7",
+      "android": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 7,
+        "bx": 5,
+        "by": 7,
+        "sx": 450,
+        "sy": 590,
+        "ex": 544,
+        "ey": 590
+      },
+      "before": "2a49548eb64b610c",
+      "after": "3419ffe5369339d8",
+      "expectedAfter": "3419ffe5369339d8",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 7,
+        "bx": 5,
+        "by": 7,
+        "sx": 450.0,
+        "sy": 590.2777709960938,
+        "ex": 543.888916015625,
+        "ey": 590.2777709960938
+      }
+    },
+    {
+      "command": "t4,6",
+      "android": {
+        "kind": "tap",
+        "ax": 4,
+        "ay": 6,
+        "bx": 4,
+        "by": 6,
+        "sx": 450,
+        "sy": 684,
+        "ex": 450,
+        "ey": 684
+      },
+      "before": "3419ffe5369339d8",
+      "after": "6eafcefb1409b0d4",
+      "expectedAfter": "6eafcefb1409b0d4",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 3,
+        "ay": 6,
+        "bx": 4,
+        "by": 6,
+        "sx": 356.111083984375,
+        "sy": 684.166748046875,
+        "ex": 450.0,
+        "ey": 684.166748046875
+      }
+    },
+    {
+      "command": "s1,6,2,6",
+      "android": {
+        "kind": "swap",
+        "ax": 1,
+        "ay": 6,
+        "bx": 2,
+        "by": 6,
+        "sx": 168,
+        "sy": 684,
+        "ex": 262,
+        "ey": 684
+      },
+      "before": "6eafcefb1409b0d4",
+      "after": "249ebd0c1102538d",
+      "expectedAfter": "249ebd0c1102538d",
+      "visibleRecommendation": {
+        "kind": "tap",
+        "ax": 1,
+        "ay": 6,
+        "bx": 1,
+        "by": 6,
+        "sx": 168.33331298828125,
+        "sy": 684.166748046875,
+        "ex": 168.33331298828125,
+        "ey": 684.166748046875
+      }
+    },
+    {
+      "command": "s5,6,6,6",
+      "android": {
+        "kind": "swap",
+        "ax": 5,
+        "ay": 6,
+        "bx": 6,
+        "by": 6,
+        "sx": 544,
+        "sy": 684,
+        "ex": 638,
+        "ey": 684
+      },
+      "before": "249ebd0c1102538d",
+      "after": "59435899a2b75c11",
+      "expectedAfter": "59435899a2b75c11",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 5,
+        "ay": 6,
+        "bx": 6,
+        "by": 6,
+        "sx": 543.888916015625,
+        "sy": 684.166748046875,
+        "ex": 637.77783203125,
+        "ey": 684.166748046875
+      }
+    },
+    {
+      "command": "s3,3,3,2",
+      "android": {
+        "kind": "swap",
+        "ax": 3,
+        "ay": 3,
+        "bx": 3,
+        "by": 2,
+        "sx": 356,
+        "sy": 966,
+        "ex": 356,
+        "ey": 1060
+      },
+      "before": "59435899a2b75c11",
+      "after": "24e46eb16dfdfd07",
+      "expectedAfter": "24e46eb16dfdfd07",
+      "visibleRecommendation": {
+        "kind": "tap",
+        "ax": 3,
+        "ay": 3,
+        "bx": 3,
+        "by": 3,
+        "sx": 356.111083984375,
+        "sy": 965.8333129882812,
+        "ex": 356.111083984375,
+        "ey": 965.8333129882812
+      }
+    },
+    {
+      "command": "s5,4,5,5",
+      "android": {
+        "kind": "swap",
+        "ax": 5,
+        "ay": 4,
+        "bx": 5,
+        "by": 5,
+        "sx": 544,
+        "sy": 872,
+        "ex": 544,
+        "ey": 778
+      },
+      "before": "24e46eb16dfdfd07",
+      "after": "79de7cc9e17cc02e",
+      "expectedAfter": "79de7cc9e17cc02e",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 5,
+        "ay": 4,
+        "bx": 5,
+        "by": 5,
+        "sx": 543.888916015625,
+        "sy": 871.9444580078125,
+        "ex": 543.888916015625,
+        "ey": 778.0555419921875
+      }
+    },
+    {
+      "command": "s6,4,6,5",
+      "android": {
+        "kind": "swap",
+        "ax": 6,
+        "ay": 4,
+        "bx": 6,
+        "by": 5,
+        "sx": 638,
+        "sy": 872,
+        "ex": 638,
+        "ey": 778
+      },
+      "before": "79de7cc9e17cc02e",
+      "after": "9fbaa0c0e7a3e6b0",
+      "expectedAfter": "9fbaa0c0e7a3e6b0",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 6,
+        "ay": 4,
+        "bx": 6,
+        "by": 5,
+        "sx": 637.77783203125,
+        "sy": 871.9444580078125,
+        "ex": 637.77783203125,
+        "ey": 778.0555419921875
+      }
+    },
+    {
+      "command": "s6,4,5,4",
+      "android": {
+        "kind": "swap",
+        "ax": 6,
+        "ay": 4,
+        "bx": 5,
+        "by": 4,
+        "sx": 638,
+        "sy": 872,
+        "ex": 544,
+        "ey": 872
+      },
+      "before": "9fbaa0c0e7a3e6b0",
+      "after": "a2dc5ed81ab5dadf",
+      "expectedAfter": "a2dc5ed81ab5dadf",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 5,
+        "ay": 4,
+        "bx": 6,
+        "by": 4,
+        "sx": 543.888916015625,
+        "sy": 871.9444580078125,
+        "ex": 637.77783203125,
+        "ey": 871.9444580078125
+      }
+    },
+    {
+      "command": "s1,2,1,3",
+      "android": {
+        "kind": "swap",
+        "ax": 1,
+        "ay": 2,
+        "bx": 1,
+        "by": 3,
+        "sx": 168,
+        "sy": 1060,
+        "ex": 168,
+        "ey": 966
+      },
+      "before": "a2dc5ed81ab5dadf",
+      "after": "14885c192992b538",
+      "expectedAfter": "14885c192992b538",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 1,
+        "ay": 1,
+        "bx": 1,
+        "by": 2,
+        "sx": 168.33331298828125,
+        "sy": 1153.611083984375,
+        "ex": 168.33331298828125,
+        "ey": 1059.72216796875
+      }
+    },
+    {
+      "command": "s3,7,2,7",
+      "android": {
+        "kind": "swap",
+        "ax": 3,
+        "ay": 7,
+        "bx": 2,
+        "by": 7,
+        "sx": 356,
+        "sy": 590,
+        "ex": 262,
+        "ey": 590
+      },
+      "before": "14885c192992b538",
+      "after": "",
+      "expectedAfter": "732623cdfdcf564f",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 2,
+        "ay": 7,
+        "bx": 3,
+        "by": 7,
+        "sx": 262.2221984863281,
+        "sy": 590.2777709960938,
+        "ex": 356.111083984375,
+        "ey": 590.2777709960938
+      }
+    }
+  ],
+  "before": {
+    "currentLevel": 350,
+    "completed": 349,
+    "coins": 2500,
+    "lives": 5,
+    "stars": 349,
+    "tools": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "starting": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pendingChapterOpening": 0
+  },
+  "storyWallet": {
+    "currentLevel": 351,
+    "completed": 350,
+    "coins": 2550,
+    "lives": 5,
+    "stars": 350,
+    "tools": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "starting": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pendingChapterOpening": 8
+  },
+  "chapterOpened": 8,
+  "chestWallet": {
+    "currentLevel": 351,
+    "completed": 350,
+    "coins": 3550,
+    "lives": 5,
+    "stars": 350,
+    "tools": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "starting": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "pendingChapterOpening": 0
+  },
+  "chapterGrant": {
+    "coins": 1000,
+    "stars": 0,
+    "starting": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "tools": [
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "firstClear": {
+    "id": "0bc54b6be6d64df794ad176bf15cc2b4",
+    "seed": 1264654370,
+    "level": 350,
+    "state": "Won",
+    "firstClear": true,
+    "completedBefore": 349,
+    "completedAfter": 350,
+    "awardedCoins": 50,
+    "awardedStars": 1,
+    "livesAfter": 5
+  },
+  "confirmed": {
+    "currentLevel": 351,
+    "completed": 350,
+    "coins": 3550,
+    "lives": 5,
+    "stars": 350,
+    "tools": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "starting": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "pendingChapterOpening": 0
+  },
+  "reloaded": {
+    "currentLevel": 351,
+    "completed": 350,
+    "coins": 3550,
+    "lives": 5,
+    "stars": 350,
+    "tools": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "starting": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "pendingChapterOpening": 0
+  },
+  "screensSHA256": {
+    "Opening.webp": "f089c2dccb1aaf651ceb0ebe551c45d1a3a5f1d2b6f73a139683177d5a591ee6",
+    "WinningMove.webp": "aaa237e20e51d473ec941594cc73d3938759422773d90ede73d68fc46f524092",
+    "ChapterOpening.webp": "0a1c594c0b2a36b095f5f8b191fcf8cfe21e70e8bff02b0f107ef20e9762bad7",
+    "ChapterChest.webp": "58c24d96ac9b305081b529ec6725ecfd107b8be7f2bd62384355b5c46392cf5b",
+    "AfterChest.webp": "5aa02ed3c28d11b5674b48456b90f689c6447f108940ab3f55e0242c9bd72dd2",
+    "AfterColdRestart.webp": "ec3dbda35399467b04aa684ec5f6e4b3098d49ea2c4959fa20519320271ad476"
+  }
+}

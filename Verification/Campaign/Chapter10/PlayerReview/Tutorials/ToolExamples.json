@@ -1,0 +1,543 @@
+{
+  "host": "Stand-alone .NET",
+  "runtime": "10.0.14",
+  "assemblySHA256": "13883c4c6ad6b815f6f42c231318a6725c06bf5b4b3565a26b0150819dcf640e",
+  "replaySHA256": "63df6f424942911775023ac799a3c40fa9baae02c5b33f4b11ee9cf76fe97587",
+  "scriptSHA256": "659c0858e47f262cffa913116a24f4ee54cbff9b2aec0d5b26870e996e24dc64",
+  "examples": [
+    {
+      "level": 476,
+      "seed": 476037,
+      "turn": 11,
+      "moves": 11,
+      "tool": "Atlas",
+      "x": 0,
+      "y": 0,
+      "before": 1,
+      "after": 0,
+      "ice": [],
+      "motion": 91,
+      "goalsBefore": {
+        "rainlight": 0,
+        "bloom": 0,
+        "syrupbottle": 0,
+        "floor": 1
+      },
+      "goalsAfter": {
+        "rainlight": 0,
+        "bloom": 0,
+        "syrupbottle": 0,
+        "floor": 1
+      }
+    },
+    {
+      "level": 476,
+      "seed": 476109,
+      "turn": 8,
+      "moves": 14,
+      "tool": "Atlas",
+      "x": 0,
+      "y": 0,
+      "before": 1,
+      "after": 0,
+      "ice": [],
+      "motion": 52,
+      "goalsBefore": {
+        "rainlight": 10,
+        "bloom": 9,
+        "syrupbottle": 0,
+        "floor": 18
+      },
+      "goalsAfter": {
+        "rainlight": 10,
+        "bloom": 9,
+        "syrupbottle": 0,
+        "floor": 18
+      }
+    },
+    {
+      "level": 476,
+      "seed": 476173,
+      "turn": 9,
+      "moves": 13,
+      "tool": "Atlas",
+      "x": 0,
+      "y": 0,
+      "before": 1,
+      "after": 0,
+      "ice": [],
+      "motion": 78,
+      "goalsBefore": {
+        "rainlight": 3,
+        "bloom": 0,
+        "syrupbottle": 0,
+        "floor": 20
+      },
+      "goalsAfter": {
+        "rainlight": 3,
+        "bloom": 0,
+        "syrupbottle": 0,
+        "floor": 20
+      }
+    },
+    {
+      "level": 495,
+      "seed": 495037,
+      "turn": 7,
+      "moves": 23,
+      "tool": "Ram",
+      "x": 6,
+      "y": 1,
+      "before": 1,
+      "after": 0,
+      "ice": [
+        {
+          "x": 5,
+          "y": 1,
+          "beforeHP": 4,
+          "afterHP": 3
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "beforeHP": 4,
+          "afterHP": 3
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "beforeHP": 4,
+          "afterHP": 3
+        },
+        {
+          "x": 8,
+          "y": 1,
+          "beforeHP": 4,
+          "afterHP": 3
+        }
+      ],
+      "motion": 0,
+      "goalsBefore": {
+        "rainlight": 7,
+        "frosttrellis": 8,
+        "egg": 6,
+        "coin": 12,
+        "spiketrap": 20
+      },
+      "goalsAfter": {
+        "rainlight": 5,
+        "frosttrellis": 8,
+        "egg": 5,
+        "coin": 12,
+        "spiketrap": 20
+      }
+    },
+    {
+      "level": 495,
+      "seed": 495037,
+      "turn": 7,
+      "moves": 23,
+      "tool": "Axe",
+      "x": 8,
+      "y": 4,
+      "before": 1,
+      "after": 0,
+      "ice": [
+        {
+          "x": 8,
+          "y": 1,
+          "beforeHP": 3,
+          "afterHP": 2
+        },
+        {
+          "x": 8,
+          "y": 0,
+          "beforeHP": 4,
+          "afterHP": 3
+        }
+      ],
+      "motion": 0,
+      "goalsBefore": {
+        "rainlight": 5,
+        "frosttrellis": 8,
+        "egg": 5,
+        "coin": 12,
+        "spiketrap": 20
+      },
+      "goalsAfter": {
+        "rainlight": 5,
+        "frosttrellis": 8,
+        "egg": 5,
+        "coin": 8,
+        "spiketrap": 20
+      }
+    },
+    {
+      "level": 495,
+      "seed": 495037,
+      "turn": 7,
+      "moves": 23,
+      "tool": "Hammer",
+      "x": 8,
+      "y": 1,
+      "before": 1,
+      "after": 0,
+      "ice": [
+        {
+          "x": 8,
+          "y": 1,
+          "beforeHP": 2,
+          "afterHP": 1
+        }
+      ],
+      "motion": 0,
+      "goalsBefore": {
+        "rainlight": 5,
+        "frosttrellis": 8,
+        "egg": 5,
+        "coin": 8,
+        "spiketrap": 20
+      },
+      "goalsAfter": {
+        "rainlight": 5,
+        "frosttrellis": 8,
+        "egg": 5,
+        "coin": 8,
+        "spiketrap": 20
+      }
+    },
+    {
+      "level": 495,
+      "seed": 495037,
+      "turn": 7,
+      "moves": 23,
+      "tool": "Atlas",
+      "x": 0,
+      "y": 0,
+      "before": 1,
+      "after": 0,
+      "ice": [],
+      "motion": 59,
+      "goalsBefore": {
+        "rainlight": 5,
+        "frosttrellis": 8,
+        "egg": 5,
+        "coin": 8,
+        "spiketrap": 20
+      },
+      "goalsAfter": {
+        "rainlight": 5,
+        "frosttrellis": 8,
+        "egg": 5,
+        "coin": 8,
+        "spiketrap": 20
+      }
+    },
+    {
+      "level": 495,
+      "seed": 495109,
+      "turn": 7,
+      "moves": 23,
+      "tool": "Ram",
+      "x": 6,
+      "y": 1,
+      "before": 1,
+      "after": 0,
+      "ice": [
+        {
+          "x": 5,
+          "y": 1,
+          "beforeHP": 4,
+          "afterHP": 3
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "beforeHP": 4,
+          "afterHP": 3
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "beforeHP": 4,
+          "afterHP": 3
+        },
+        {
+          "x": 8,
+          "y": 1,
+          "beforeHP": 4,
+          "afterHP": 3
+        }
+      ],
+      "motion": 0,
+      "goalsBefore": {
+        "rainlight": 12,
+        "frosttrellis": 8,
+        "egg": 15,
+        "coin": 12,
+        "spiketrap": 20
+      },
+      "goalsAfter": {
+        "rainlight": 12,
+        "frosttrellis": 8,
+        "egg": 14,
+        "coin": 12,
+        "spiketrap": 20
+      }
+    },
+    {
+      "level": 495,
+      "seed": 495109,
+      "turn": 7,
+      "moves": 23,
+      "tool": "Axe",
+      "x": 8,
+      "y": 4,
+      "before": 1,
+      "after": 0,
+      "ice": [
+        {
+          "x": 8,
+          "y": 1,
+          "beforeHP": 3,
+          "afterHP": 2
+        },
+        {
+          "x": 8,
+          "y": 0,
+          "beforeHP": 4,
+          "afterHP": 3
+        }
+      ],
+      "motion": 0,
+      "goalsBefore": {
+        "rainlight": 12,
+        "frosttrellis": 8,
+        "egg": 14,
+        "coin": 12,
+        "spiketrap": 20
+      },
+      "goalsAfter": {
+        "rainlight": 12,
+        "frosttrellis": 8,
+        "egg": 8,
+        "coin": 9,
+        "spiketrap": 20
+      }
+    },
+    {
+      "level": 495,
+      "seed": 495109,
+      "turn": 7,
+      "moves": 23,
+      "tool": "Hammer",
+      "x": 8,
+      "y": 1,
+      "before": 1,
+      "after": 0,
+      "ice": [
+        {
+          "x": 8,
+          "y": 1,
+          "beforeHP": 2,
+          "afterHP": 1
+        }
+      ],
+      "motion": 0,
+      "goalsBefore": {
+        "rainlight": 12,
+        "frosttrellis": 8,
+        "egg": 8,
+        "coin": 9,
+        "spiketrap": 20
+      },
+      "goalsAfter": {
+        "rainlight": 12,
+        "frosttrellis": 8,
+        "egg": 8,
+        "coin": 9,
+        "spiketrap": 20
+      }
+    },
+    {
+      "level": 495,
+      "seed": 495109,
+      "turn": 7,
+      "moves": 23,
+      "tool": "Atlas",
+      "x": 0,
+      "y": 0,
+      "before": 1,
+      "after": 0,
+      "ice": [],
+      "motion": 55,
+      "goalsBefore": {
+        "rainlight": 12,
+        "frosttrellis": 8,
+        "egg": 8,
+        "coin": 9,
+        "spiketrap": 20
+      },
+      "goalsAfter": {
+        "rainlight": 12,
+        "frosttrellis": 8,
+        "egg": 8,
+        "coin": 9,
+        "spiketrap": 20
+      }
+    },
+    {
+      "level": 495,
+      "seed": 495173,
+      "turn": 12,
+      "moves": 18,
+      "tool": "Ram",
+      "x": 6,
+      "y": 1,
+      "before": 1,
+      "after": 0,
+      "ice": [
+        {
+          "x": 5,
+          "y": 1,
+          "beforeHP": 4,
+          "afterHP": 3
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "beforeHP": 4,
+          "afterHP": 3
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "beforeHP": 4,
+          "afterHP": 3
+        },
+        {
+          "x": 8,
+          "y": 1,
+          "beforeHP": 4,
+          "afterHP": 3
+        }
+      ],
+      "motion": 0,
+      "goalsBefore": {
+        "rainlight": 12,
+        "frosttrellis": 8,
+        "egg": 13,
+        "coin": 12,
+        "spiketrap": 20
+      },
+      "goalsAfter": {
+        "rainlight": 11,
+        "frosttrellis": 8,
+        "egg": 12,
+        "coin": 12,
+        "spiketrap": 20
+      }
+    },
+    {
+      "level": 495,
+      "seed": 495173,
+      "turn": 12,
+      "moves": 18,
+      "tool": "Axe",
+      "x": 8,
+      "y": 4,
+      "before": 1,
+      "after": 0,
+      "ice": [
+        {
+          "x": 8,
+          "y": 1,
+          "beforeHP": 3,
+          "afterHP": 2
+        },
+        {
+          "x": 8,
+          "y": 0,
+          "beforeHP": 4,
+          "afterHP": 3
+        }
+      ],
+      "motion": 0,
+      "goalsBefore": {
+        "rainlight": 11,
+        "frosttrellis": 8,
+        "egg": 12,
+        "coin": 12,
+        "spiketrap": 20
+      },
+      "goalsAfter": {
+        "rainlight": 11,
+        "frosttrellis": 8,
+        "egg": 10,
+        "coin": 9,
+        "spiketrap": 20
+      }
+    },
+    {
+      "level": 495,
+      "seed": 495173,
+      "turn": 12,
+      "moves": 18,
+      "tool": "Hammer",
+      "x": 8,
+      "y": 1,
+      "before": 1,
+      "after": 0,
+      "ice": [
+        {
+          "x": 8,
+          "y": 1,
+          "beforeHP": 2,
+          "afterHP": 1
+        }
+      ],
+      "motion": 0,
+      "goalsBefore": {
+        "rainlight": 11,
+        "frosttrellis": 8,
+        "egg": 10,
+        "coin": 9,
+        "spiketrap": 20
+      },
+      "goalsAfter": {
+        "rainlight": 11,
+        "frosttrellis": 8,
+        "egg": 10,
+        "coin": 9,
+        "spiketrap": 20
+      }
+    },
+    {
+      "level": 495,
+      "seed": 495173,
+      "turn": 12,
+      "moves": 18,
+      "tool": "Atlas",
+      "x": 0,
+      "y": 0,
+      "before": 1,
+      "after": 0,
+      "ice": [],
+      "motion": 53,
+      "goalsBefore": {
+        "rainlight": 11,
+        "frosttrellis": 8,
+        "egg": 10,
+        "coin": 9,
+        "spiketrap": 20
+      },
+      "goalsAfter": {
+        "rainlight": 11,
+        "frosttrellis": 8,
+        "egg": 10,
+        "coin": 9,
+        "spiketrap": 20
+      }
+    }
+  ]
+}

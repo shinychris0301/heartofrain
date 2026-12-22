@@ -1,0 +1,77 @@
+{
+  "unity": "2022.3.62f3",
+  "levels": {
+    "15": {
+      "status": "PASS_LEVEL15_NATIVE422",
+      "checks": 1332,
+      "engineErrors": 0,
+      "gpuSamples": 3,
+      "routeActions": 12,
+      "routeMovesLeft": 23,
+      "coinsRevealed": 20,
+      "nativeReportSha256": "81840cf7a2372654098fe9ffac5d1faf75478ff1e33372182ff3e59eadd25f25",
+      "foldFrames": 34,
+      "crystalsRevealed": 3
+    },
+    "20": {
+      "status": "PASS_LEVEL20_NATIVE430",
+      "checks": 6692,
+      "engineErrors": 0,
+      "gpuSamples": 8,
+      "routeActions": 13,
+      "routeMovesLeft": 18,
+      "coinsRevealed": 35,
+      "nativeReportSha256": "5c0d3b28f424ba4e897623e3cce6006d2510b7fa16b16dc7bad425640f87e2df",
+      "foldFrames": 34,
+      "boxesRevealed": 19
+    },
+    "55": {
+      "level": 55,
+      "seed": 67335,
+      "releaseMove": 6,
+      "foldSamples": 16,
+      "createdCoins": 18,
+      "createdCrates": 10,
+      "createdCarts": 2,
+      "markedAge": 0.2085399627685547,
+      "leftWidthRatio": 0.6299294829368591,
+      "rightWidthRatio": 0.6299294829368591,
+      "maxPivotDrift": 1.3113021850585938e-06,
+      "firstHiddenAge": 0.5735683441162109
+    }
+  },
+  "captures": {
+    "Level015-Revealed.webp": {
+      "originalPath": "E:/HOTR_BuildTemp/VaultFootprints/Hinged/L15/NativePayload.png",
+      "originalSha256": "548978e941685c9b9fcaa4a7343051e88710a371aa50f29dfcd97ecf2e70f84f",
+      "sha256": "987f4404082ffbfd5317a27640ac5af00941ea0ba71ba87d3716525beab04157"
+    },
+    "Level020-Folding.webp": {
+      "originalPath": "E:/HOTR_BuildTemp/VaultFootprints/Hinged/L20/NativeDoor25.png",
+      "originalSha256": "ba680542cf2cbab696c38523ce567818abf9f263aff5ff93b5f71534f1e1bb77",
+      "sha256": "0132fd32b21c410fe0ea3e050947cd031bffa42d14692435ebd769f0bd7d9069"
+    },
+    "Level055-Closed.webp": {
+      "originalPath": "E:/HOTR_BuildTemp/VaultFootprints/Hinged/L55Final/Level055-Closed.png",
+      "originalSha256": "6695ff9ad4a6e2f0bae50830607468f43b5f4b6dd474dbbd3bbb1bebe1c14087",
+      "sha256": "ddd63bb532a2cd974d7a28ffc29770ff709a001714c8a9309ddc983cd5b0447c"
+    },
+    "Level055-Folding.webp": {
+      "originalPath": "E:/HOTR_BuildTemp/VaultFootprints/Hinged/L55Final/Level055-Folding.png",
+      "originalSha256": "19c18faaa105482292d0011b555f3724c07b3bd4088717dd090dd1dcab53b56f",
+      "sha256": "4b6ac37216d7de54b43c954ea5b74a30768202e0a04f602f9ed2317dbd3a2757"
+    },
+    "Level055-Revealed.webp": {
+      "originalPath": "E:/HOTR_BuildTemp/VaultFootprints/Hinged/L55Final/Level055-Revealed.png",
+      "originalSha256": "84eb6d7297f37b0f32412f82fce8a75bb49703c8d6ff4c8988971bbad76a795e",
+      "sha256": "dbc7436863cb4e284ca0cf11609ccf4799380ecc9b620af83075f5068bd6a5b7"
+    }
+  },
+  "runtime": {
+    "M47/Runtime/SafePresentation416.cs": "7b9f487cbd28dd913a737228555516fbb131b1e4143d57df03095d8cb6596705",
+    "M48/Runtime/ReferenceVaultPanels.cs": "7ce2701ccee83acc000d2b10e2c2e312325e59cae3fb4860c18732f358fcba2f",
+    "Verification/Editor/HingedVaultMotionReview.cs": "ebb6604a8705fed08d2d083954b27ab9e3e27605a866bd483fbc9b44c200a0b4",
+    "Verification/Editor/LevelTwentyVault430Verification.cs": "f3663e570d905df9a05d5e572e7717760aa6f6e9c42aefede2bc8613c81d94c4",
+    "Verification/Editor/LevelFifteenVault422Verification.cs": "775e336b21e9c957b5ffefbd7e7d39c29356264072cf739554b63d6c30e0e252"
+  }
+}

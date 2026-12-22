@@ -114,7 +114,7 @@ namespace HeartOfTheRain.Verification {
                 report.minimumRemaining=report.paths.Min(path=>path.minimumRemaining);
                 report.status=report.faults>0?"FAIL_MODEL_HAZARD":report.wins>0?"PASS_WIN_PATH_FOUND":"BOUNDED_SEARCH_NO_WIN";
             }catch(Exception error){report.error=error.ToString();report.status="FAIL_SETUP";}
-            string output=Environment.GetEnvironmentVariable("HOTR_LEVEL4_258_OUT");Need(!string.IsNullOrEmpty(output),"Explicit E: output required");
+            string output=Environment.GetEnvironmentVariable("HOTR_LEVEL4_258_OUT");Need(!string.IsNullOrEmpty(output),"Explicit F: output required");
             Directory.CreateDirectory(output);File.WriteAllText(Path.Combine(output,"Level4Paths_Checks.json"),JsonUtility.ToJson(report,true));
             EditorApplication.Exit(report.faults>0||report.error!=""?1:0);
         }

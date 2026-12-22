@@ -12,8 +12,7 @@ namespace HeartOfTheRain.App.Profile {
         static string Name(RewardGrant g)=>g.starting[0]>0?"rocket":g.starting[1]>0?"bomb":g.starting[2]>0?"orb":g.tools[0]>0?"hammer":"coins";
         static string Quantity(RewardGrant g){int n=0;foreach(var v in g.starting)n+=v;foreach(var v in g.tools)n+=v;return n>0?"×"+n:g.coins.ToString();}
         static void Reward(HomeFrame f,string id,string parent,RewardGrant g,float x,float y,float w,float iconHeight,int font=17,string color=Navy){
-            string icon=Icon(g);float iw=icon=="DG_Rocket"?iconHeight*51/43:iconHeight;
-            Add(f,id+"-icon",parent,"sprite",icon,x+(w-iw)/2,y,iw,iconHeight);
+            Add(f,id+"-icon",parent,"sprite",Icon(g),x+(w-iconHeight)/2,y,iconHeight,iconHeight);
             Add(f,id+"-quantity",parent,"text",Quantity(g),x,y+iconHeight+2,w,25,font,color);
         }
         public static HomeFrame Build(float width,float height,DailyGiftView state){
@@ -45,9 +44,9 @@ namespace HeartOfTheRain.App.Profile {
                     Add(f,"hero-plus","reward","text","+",half,10,12,25,18,"#AF8B39");
                     Reward(f,"hero-coins","reward",new RewardGrant{coins=reward.coins},half+12,0,half,shortView?26:39,20);
                 }else{
-                    float sz=shortView?36:46,iw=Icon(reward)=="DG_Rocket"?sz*51/46:sz;
-                    Add(f,"hero-icon","reward","sprite",Icon(reward),0,0,iw,sz);
-                    Add(f,"hero-quantity","reward","text",Quantity(reward),iw+3,0,rw-iw-3,sz,shortView?29:34);
+                    float sz=shortView?36:46;
+                    Add(f,"hero-icon","reward","sprite",Icon(reward),0,0,sz,sz);
+                    Add(f,"hero-quantity","reward","text",Quantity(reward),sz+3,0,rw-sz-3,sz,shortView?29:34);
                 }
                 if(!shortView)Add(f,"hero-name","hero","text",DailyGiftDesignText.T(reward.coins>0&&reward.starting[2]>0?"bonusRewards":Name(reward)),left,heroH-51,rw,24,12,Muted);
                 Add(f,"hero-day","hero","text",DailyGiftDesignText.Day(current+1),left,heroH-29,rw,24,12,"#3A7234");

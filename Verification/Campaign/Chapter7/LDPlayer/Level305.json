@@ -1,0 +1,70 @@
+{
+  "level": 305,
+  "opening": "Level305-opening.webp",
+  "completedBefore": 304,
+  "activeCells": 91,
+  "goals": [
+    {
+      "family": "diamondcase",
+      "count": 1
+    },
+    {
+      "family": "floor",
+      "count": 70
+    }
+  ],
+  "moves": 32,
+  "refillSeed": 2677559725,
+  "inputs": [
+    {
+      "gesture": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 9,
+        "bx": 5,
+        "by": 9,
+        "sx": 450.0,
+        "sy": 452.272705078125,
+        "ex": 543.1818237304688,
+        "ey": 452.272705078125
+      },
+      "movesLeft": 31,
+      "goals": [
+        {
+          "family": "diamondcase",
+          "count": 1
+        },
+        {
+          "family": "floor",
+          "count": 67
+        }
+      ],
+      "fingerprint": "bb9a4a815eb7079b"
+    },
+    {
+      "gesture": {
+        "kind": "swap",
+        "ax": 5,
+        "ay": 10,
+        "bx": 5,
+        "by": 9,
+        "sx": 543.1818237304688,
+        "sy": 359.0909423828125,
+        "ex": 543.1818237304688,
+        "ey": 452.272705078125
+      },
+      "movesLeft": 30,
+      "goals": [
+        {
+          "family": "diamondcase",
+          "count": 1
+        },
+        {
+          "family": "floor",
+          "count": 65
+        }
+      ],
+      "fingerprint": "dee7f63e0351fc12"
+    }
+  ]
+}

@@ -21,7 +21,7 @@ namespace HeartOfTheRain.Verification {
         public static void Run(){
             string output=Environment.GetEnvironmentVariable("HOTR_REVIEW342_LASER_OUTPUT");var report=new Report();
             try{
-                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: output required",report);
+                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: output required",report);
                 Need(Hit!=null,"Gameplay obstacle contact missing",report);
                 var level=new LevelData{
                     id="C01_L030",globalLevel=30,columns=9,rows=9,movesProposal=30,tileSeed=30,

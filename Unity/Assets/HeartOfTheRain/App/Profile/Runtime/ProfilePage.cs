@@ -23,6 +23,7 @@ namespace HeartOfTheRain.App.Profile
         readonly Button[] tabs=new Button[4];readonly Dictionary<string,RectTransform> nodes=new Dictionary<string,RectTransform>();
         readonly float[] scrollPositions={1,1,1,1};int tab,locale=-1;bool renameOpen;string error="",selectionError="",teamName="",teamRole="";
         Vector2Int size;Rect safeRect;float lastScale,lastKeyboard=-1;GameObject previousFocus;
+        bool renameUsesServer;
         string collectionKey,statsKey;bool prepared;
         public bool IsPrepared=>prepared;
         public bool IsVisible=>canvas&&canvas.gameObject.activeSelf;
@@ -65,7 +66,8 @@ namespace HeartOfTheRain.App.Profile
             previousFocus=EventSystem.current?EventSystem.current.currentSelectedGameObject:null;
             home.ShowEvents(false);Build();RefreshBackdrop();canvas.gameObject.SetActive(true);home.SetPresentation(true,false);
             renameOpen=false;selectionError="";renameLayer.gameObject.SetActive(false);mainGroup.interactable=mainGroup.blocksRaycasts=true;
-            Layout();Canvas.ForceUpdateCanvases();outerScroll.verticalNormalizedPosition=1;Focus(close.gameObject);if(ServerSelected)OpenServerProfile();
+            Layout();Canvas.ForceUpdateCanvases();outerScroll.verticalNormalizedPosition=1;Focus(close.gameObject);
+            if(ServerSelected)OpenServerProfile();else if(onlineGateway)CloseServerProfile();
         }
         public void Hide(bool restoreHome=true)
         {
@@ -79,7 +81,7 @@ namespace HeartOfTheRain.App.Profile
         void SelectTab(int value){selectionError="";scrollPositions[tab]=scroll.enabled?scroll.verticalNormalizedPosition:1;tab=value;RefreshText();RenderCollection();Focus(tabs[tab].gameObject);}
         void BeginRename()
         {
-            renameOpen=true;error="";nameInput.text=Snapshot.displayName;
+            renameOpen=true;renameUsesServer=ServerSelected;error="";nameInput.text=Snapshot.displayName;
             renameLayer.gameObject.SetActive(true);mainGroup.interactable=mainGroup.blocksRaycasts=false;RefreshText();LayoutRename();
             Focus(nameInput.gameObject);nameInput.ActivateInputField();if(ServerSelected)OnlineProfileChanged();
         }
@@ -88,7 +90,13 @@ namespace HeartOfTheRain.App.Profile
             if(!renameOpen)return;renameOpen=false;nameInput.DeactivateInputField();renameLayer.gameObject.SetActive(false);
             mainGroup.interactable=mainGroup.blocksRaycasts=true;error="";Focus(edit.gameObject);
         }
-        void SaveName(){if(ServerSelected){SaveServerName();return;}if(store.Rename(nameInput.text,out error))CancelRename();else{errorLabel.text=ProfileText.T(error);Focus(nameInput.gameObject);nameInput.ActivateInputField();}}
+        void SaveName(){
+            if(!renameOpen)return;
+            if(renameUsesServer!=ServerSelected){CancelRename();return;}
+            if(renameUsesServer){SaveServerName();return;}
+            if(store.Rename(nameInput.text,out error))CancelRename();
+            else{errorLabel.text=ProfileText.T(error);Focus(nameInput.gameObject);nameInput.ActivateInputField();}
+        }
         void Build()
         {
             if(canvas)return;
@@ -134,6 +142,9 @@ namespace HeartOfTheRain.App.Profile
         void Update()
         {
             if(!IsVisible)return;float keyboard=TouchScreenKeyboard.visible?TouchScreenKeyboard.area.yMax:0;
+            if(renameOpen && renameUsesServer!=ServerSelected)CancelRename();
+            if(ServerSelected && ProfileGateway!=onlineGateway)OpenServerProfile();
+            else if(!ServerSelected && onlineGateway)CloseServerProfile();
             if(size.x!=Screen.width||size.y!=Screen.height||safeRect!=Screen.safeArea||Mathf.Abs(lastScale-home.CurrentUIScale)>.01f||locale!=GameLocale.Revision)Layout();
             if(statsKey!=StatsKey()){RefreshText();RenderCollection();}
             if(renameOpen&&Mathf.Abs(lastKeyboard-keyboard)>.5f)LayoutRename();
@@ -223,7 +234,7 @@ namespace HeartOfTheRain.App.Profile
             }
             UpdateFonts(content);Canvas.ForceUpdateCanvases();scroll.enabled=content.rect.height>viewport.rect.height+.1f;scroll.verticalNormalizedPosition=scrollPositions[tab];collectionKey=key;
         }
-        bool StatsAvailable {get{var host=home.GetComponent<PlayerProfileHost>();return host&&host.Ready&&(!ServerSelected||onlineProfile?.Records!=null);}}
+        bool StatsAvailable {get{var host=home.GetComponent<PlayerProfileHost>();return host&&host.Ready&&(host.LocalEconomyMode||!ServerSelected||onlineProfile?.Records!=null);}}
         int StatsColumns=>(Screen.safeArea.width>0?Screen.safeArea.width:Screen.width)<340?1:2;
         string StatsKey()=>StatsAvailable+"|"+home.State.currentLevel+"|"+home.State.chapterNumber+"|"+home.State.completedLevelsInChapter+"|"+home.State.levelsPerChapter+"|"+home.State.stars+ServerStatsKey();
         void RenderStats(float width,float gap)

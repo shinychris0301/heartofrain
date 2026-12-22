@@ -29,7 +29,7 @@ namespace HeartOfTheRain.Verification {
         public static void Run(){
             var report=new Report();string output=Environment.GetEnvironmentVariable("HOTR_REVIEW354_OUTPUT");
             try{
-                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: output required",report);
+                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: output required",report);
                 var asset=AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HeartOfTheRain/Verification/Candidates/Level39_SpiritPillarSoil354.json");
                 Need(asset!=null,"Level 39 candidate missing",report);
                 var level=JsonUtility.FromJson<LevelData>(asset.text);var board=new BoardModel(level);board.ValidateCampaignOpening();
@@ -95,7 +95,7 @@ namespace HeartOfTheRain.Verification {
                 Need(report.path!=null&&report.terminalVacant==0,"No checked Level 39 clear within 25 moves",report);
                 report.status="PASS_LEVEL39_CANDIDATE";
             }catch(Exception e){report.error=e.ToString();}
-            var full=Path.GetFullPath(output??"E:\\HOTR_BuildTemp\\Review354\\MissingOutput.json");
+            var full=Path.GetFullPath(output??"F:\\HOTR_BuildTemp\\Review354\\MissingOutput.json");
             Directory.CreateDirectory(Path.GetDirectoryName(full));File.WriteAllText(full,JsonUtility.ToJson(report,true));
             EditorApplication.Exit(report.status=="PASS_LEVEL39_CANDIDATE"?0:1);
         }

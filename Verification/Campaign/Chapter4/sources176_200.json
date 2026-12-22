@@ -1,0 +1,684 @@
+{
+  "176": {
+    "goals": {
+      "syrupbottle": 2,
+      "sculpture": 14,
+      "frosttrellis": 28,
+      "pumpkin": 29,
+      "floor": 87
+    },
+    "notes": "Both bottles are horizontal. The five HUD counters and unpainted start are visible. The TNT's entry source is unknown."
+  },
+  "177": {
+    "goals": {
+      "crate": 33,
+      "sword": 60,
+      "ironseal": 20,
+      "launcher": 1,
+      "millcart": 1
+    },
+    "notes": "The four-port device matches the two-by-two Seed Launcher. Confirmed against the retained Level 130 launcher opening. The upper-left TNT's entry source is unknown."
+  },
+  "178": {
+    "goals": {
+      "frosttrellis": 41,
+      "launcher": 2,
+      "crate": 12,
+      "floor": 41,
+      "violet": 15
+    },
+    "notes": "Thirteen separately outlined frost blocks cover the 41 cells. The 41 soil positions beneath that bank are inferred from the opening quota and the lower-bank reveal during play. The red four-port units match the Seed Launcher.",
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_4b377562-5308-4e05-9b16-bb719fd9b7f1/Screens/20261130T105659_554074500_Continuous_L178_A1_G1_10_after_0.png",
+        "sha256": "17d3aea121f2a543cebf01f5285c10165e7835360c432af37eaf18b07545f2df"
+      }
+    ]
+  },
+  "179": {
+    "goals": {
+      "sculpture": 9,
+      "egg": 45,
+      "volt": 33
+    }
+  },
+  "180": {
+    "goals": {
+      "lockergem": 75,
+      "frosttrellis": 18,
+      "coin": 15,
+      "laser": 2,
+      "volt": 15
+    },
+    "notes": "The settled gate displays Yellow 5, Green 9 and Red 6 in that order. Counts are visible at the first captured frame of each phase. The revealed 54-cell chamber contains six three-cell ice blocks plus the recorded coins, coils and lockers. The quota for locker jewels is shared.",
+    "vaultPayload": [
+      {
+        "x": 0,
+        "y": 5,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 3,
+        "y": 5,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 4,
+        "y": 5,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 6,
+        "y": 5,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 7,
+        "y": 5,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 8,
+        "y": 5,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 7,
+        "y": 4,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 8,
+        "y": 4,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 7,
+        "y": 3,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 8,
+        "y": 3,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "family": "coil",
+        "hp": 3
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "family": "coil",
+        "hp": 3
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 7,
+        "y": 2,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 8,
+        "y": 2,
+        "family": "coil",
+        "hp": 3
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "family": "coil",
+        "hp": 3
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "family": "coil",
+        "hp": 3
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 7,
+        "y": 1,
+        "family": "frosttrellis",
+        "hp": 4
+      },
+      {
+        "x": 8,
+        "y": 1,
+        "family": "coil",
+        "hp": 3
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "family": "coil",
+        "hp": 3
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "family": "coil",
+        "hp": 3
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 7,
+        "y": 0,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 8,
+        "y": 0,
+        "family": "coil",
+        "hp": 3
+      }
+    ],
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6ef7a963-4e54-41be-9e89-e88300aa92a7/Screens/20261130T122035_210379800_Continuous_L180_A1_G0_1_before_0.png",
+        "sha256": "aa062904cf332b82d1351f7fe7d704fdab48dba4e04499bcae017c126b8a7f56"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6ef7a963-4e54-41be-9e89-e88300aa92a7/Screens/20261130T122105_286923200_Continuous_L180_A1_G0_3_after.png",
+        "sha256": "a9ba8bc5fee13d33123642945a4ee6078065703528cac66c33b23ac36ff34c9a"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6ef7a963-4e54-41be-9e89-e88300aa92a7/Screens/20261130T122219_973748900_Continuous_L180_A1_G1_5_after_0.png",
+        "sha256": "1b0421fa88b48bfdd2256a38b29a6d5470c95d335f6a1b53064a88498da37090"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6ef7a963-4e54-41be-9e89-e88300aa92a7/Screens/20261130T122337_926958300_Continuous_L180_A1_G1_10_after_0.png",
+        "sha256": "31eebe142ac92be3c40b7ae4ae51fc990afeaf4d36c374584587d09b0cfb517a"
+      }
+    ],
+    "leftFacingGuardians": [
+      {
+        "x": 4,
+        "y": 6
+      }
+    ]
+  },
+  "181": {
+    "goals": {
+      "petal": 0
+    },
+    "notes": "The six reels have nine, seven or five cells from base to tip. The tutorial starts the visible petal counter at zero. Owned or timed start powers in the central lane are excluded."
+  },
+  "182": {
+    "goals": {
+      "crate": 36,
+      "petal": 0
+    },
+    "notes": "All four ordinary tiles are visible in the tutorial spotlight. The only opening move swaps the upper red and yellow. The lower two crate banks have one and two reinforcement bands respectively. The selected vertical Rocket first appears in source row 1, column 2, after the three-reel discharge at 39 moves.",
+    "evidence": [
+      "Verification/Evidence/MatchVillains237/Derived/Campaign101_200/Level182TutorialAndManualOpening.json",
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_2b95c7ac-0a9f-42b2-8eee-82323e6a0a48/Screens/20261130T140639_384882700_L182_A1_AfterForcedSwapSettled.png"
+    ],
+    "colorGridTopDown": [
+      "########r",
+      "########y",
+      "########r",
+      "########r",
+      "#########",
+      "#########",
+      "#########",
+      "#########",
+      "#########",
+      "#########"
+    ]
+  },
+  "183": {
+    "goals": {
+      "ghost": 100,
+      "ironseal": 24,
+      "petal": 0
+    }
+  },
+  "184": {
+    "goals": {
+      "rainlight": 20,
+      "frosttrellis": 16,
+      "petal": 0
+    }
+  },
+  "185": {
+    "goals": {
+      "crate": 15,
+      "watchlantern": 3
+    },
+    "notes": "The original horizontal Rocket is present before the lesson. The pre-input unlock, catch spotlight, and entry-animation frames expose the prescribed opening swap. For the few regular tiles concealed by the foreground character or instruction, the two guided moves leave the lower rows intact.",
+    "colorGridTopDown": [
+      "#########",
+      "rybggbgrb",
+      "gg#rygbyg",
+      "ygrybryby",
+      "brybgbgyg",
+      "y#yg#gr#b",
+      "r#gb#yb#g",
+      "r#bb#rg#b",
+      "##ry#br##",
+      "#########"
+    ],
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_77b5c76f-8723-47c4-a39b-fdb5ef49f807/Screens/20261130T151552_892254100_Continuous_L185_OpeningReview_4.png",
+        "sha256": "a83641305ac97fa8cf2b27727fb68133029a62661d03fde92806ec847efc8aec"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_77b5c76f-8723-47c4-a39b-fdb5ef49f807/Screens/20261130T151804_256514500_L185_A1_AcknowledgePoliceNewItem_after.png",
+        "sha256": "193dfb68498e9df37aecf42c2d8cfee7948559bade9570d6b163d9d77074960c"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_77b5c76f-8723-47c4-a39b-fdb5ef49f807/Screens/20261130T151926_378813100_L185_A1_Resume38Checkpoint.png",
+        "sha256": "8cde7e168f73ae5aa3c305f57aea7e3d5e574a9182546fe9be2478067ccb288a"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_77b5c76f-8723-47c4-a39b-fdb5ef49f807/Screens/20261130T152623_233582300_Continuous_L185_A1_G0_7_after_0.png",
+        "sha256": "c69678cb6ca029f7144a089e55f230651681aac365879befb786d401fb28723b"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_77b5c76f-8723-47c4-a39b-fdb5ef49f807/Screens/20261130T152634_937966200_Continuous_L185_A1_G0_8_after_0.png",
+        "sha256": "08cc6dff4166f0f89ae761d8239737d8d449c3f748e6bc52994af58bd4ed69ed"
+      }
+    ]
+  },
+  "186": {
+    "goals": {
+      "sculpture": 27,
+      "launcher": 2,
+      "emerald": 2,
+      "volt": 123
+    },
+    "notes": "Both long emeralds start inside their visible armored sleeves. The four-port units use the Seed Launcher. The reference added Super Snitches during entry."
+  },
+  "187": {
+    "goals": {
+      "frosttrellis": 12,
+      "sword": 50,
+      "violet": 24,
+      "floor": 80
+    },
+    "notes": "The single twelve-cell L-shaped ice block and the four visible purple floor seeds have separate borders. Starting Snitches in the right lane came from the entry sequence."
+  },
+  "188": {
+    "goals": {
+      "pumpkin": 42,
+      "sculpture": 14,
+      "millcart": 2,
+      "floor": 42
+    },
+    "notes": "The 42 soil cells lie directly beneath the pumpkin bank. Both Turtle openings and all fourteen carving blocks use the ledger coordinates."
+  },
+  "189": {
+    "goals": {
+      "petal": 0,
+      "emerald": 4,
+      "frosttrellis": 17,
+      "volt": 99
+    },
+    "notes": "One seventeen-cell ice block bends across the center. All four emeralds have metal sleeves. The first three reel releases across rows 2–4 generate 24 Confetti. At ten moves, the only two purple floors left are row 4 column 8 and row 10 column 0. Eight Coils still occupy swept rows.",
+    "evidence": [
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_a54712c0-c462-4740-94e5-890c3c532ef9/Screens/20261130T175232_084662700_Continuous_L189_A1_G0_2_after_0.png",
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_a54712c0-c462-4740-94e5-890c3c532ef9/Screens/20261130T175810_776847900_Continuous_L189_A1_G2_16_after_0.png"
+    ]
+  },
+  "190": {
+    "goals": {
+      "lockergem": 30,
+      "crate": 30,
+      "pumpkin": 20,
+      "watchlantern": 3
+    },
+    "notes": "All three Watch Lanterns wait on the nine Jewel Lockers while one jewel remains. The winning recording at 50.4 to 55.5 seconds shows the last jewel, the entire Locker bank disappearing, and the Lanterns falling into their bottom cells and flying to the goal. The left and right exits are on row 10, and the center exit is on row 9.",
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_13dd1b5f-5567-4713-9f42-0d5349577545/Video/MV237_20261130T181613_003323400_0001.mp4",
+        "sha256": "34ffc039e4e359ca8931d45a3d2a211ff384fd7980a9d475616aae46dfcccff8",
+        "start": 50.4,
+        "end": 55.5
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/Derived/L190_A2_WinCheckpoint/Observation.json",
+        "sha256": "d16db55f2f29fbe8bb270435825d1321e0604303e4a76a8ee875d688e6932d5a"
+      }
+    ]
+  },
+  "191": {
+    "goals": {
+      "sculpture": 12,
+      "ghost": 16,
+      "syrupbottle": 2,
+      "crate": 28,
+      "floor": 80
+    }
+  },
+  "192": {
+    "goals": {
+      "frosttrellis": 30,
+      "petal": 0,
+      "launcher": 1,
+      "millcart": 2
+    },
+    "notes": "The central V chest is a temporary entry animation. It is absent from the settled first-input frame, with intact reel bodies and five event powers in the upper chamber. The three outlined ice shapes compose the entire thirty-cell lower chamber.",
+    "source": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_a9b7bd7d-b971-491f-923c-0e96b8ec5aba/Screens/20261130T183245_468034000_Continuous_L192_A1_G0_1_before_0.png",
+    "sha256": "7ded094c1e47f4c178ae02abeca25c8320d444a80345614770dc717dc837c636"
+  },
+  "193": {
+    "goals": {
+      "ironseal": 20,
+      "rainlight": 16,
+      "floor": 16,
+      "violet": 14,
+      "volt": 15
+    },
+    "notes": "The soil region beneath the four bulb cabinets is inferred from play. After all Knights and flowers clear, the one remaining bulb is accompanied by four remaining soil cells. The five Snitches arrived during entry.",
+    "source": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_061d6f92-1e56-4444-a1f3-a45d5e2d4537/Screens/20261130T183951_680333300_Continuous_L193_A1_G0_1_before_0.png",
+    "sha256": "0c647d112860de00a09a9f669eb9847945444a04bf08dcc25ba33d98f21f0dd9",
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/Derived/Campaign101_200/Level193A1TerminalGoals.json",
+        "sha256": "076e9975be14a242825cf7aec77720918d7f49b8526021ad837b4e7654143518"
+      }
+    ]
+  },
+  "194": {
+    "goals": {
+      "petal": 0,
+      "pumpkin": 28,
+      "launcher": 1,
+      "sword": 50
+    }
+  },
+  "195": {
+    "goals": {
+      "crate": 24,
+      "laser": 2,
+      "frosttrellis": 16,
+      "watchlantern": 4
+    },
+    "notes": "There are three separate ice blocks in the four Police columns, including one shared two-column rectangle. The two lasers display a horizontal beam. The winning final move opens the crate foundation and collects the remaining Lanterns.",
+    "leftFacingGuardians": [
+      {
+        "x": 3,
+        "y": 4
+      }
+    ],
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_30e4b712-784b-4b6e-9497-eef38ea7c17a/Video/MV237_20261130T220929_523820500_0001.mp4",
+        "sha256": "206d5e75e87368ee15ec8adc6a75e2f3debd9b8e0d8b72fe971e018edd7bcf52",
+        "start": 64.5,
+        "end": 69.7
+      }
+    ]
+  },
+  "196": {
+    "goals": {
+      "sculpture": 10,
+      "petal": 0,
+      "violet": 30
+    },
+    "notes": "The visible Orb came after selecting an owned starter. It does not define an authored opening power."
+  },
+  "197": {
+    "goals": {
+      "frosttrellis": 24,
+      "crate": 20,
+      "ironseal": 24,
+      "millcart": 3,
+      "floor": 87
+    },
+    "notes": "Six bare purple cells along the lower edge are the starting floor seeds. Each column of the blue bank has a separate vertical border."
+  },
+  "198": {
+    "goals": {
+      "petal": 0,
+      "frosttrellis": 12,
+      "egg": 25,
+      "volt": 21
+    },
+    "notes": "The settled frame preserves two six-cell stepped ice shapes and four reel lengths. Five Snitches arrived during the LUCKY animation. With one move left on attempt 3, the 11 Confetti on the HUD match 11 visible floor cells around the six exhausted Coils.",
+    "evidence": [
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_1a585e7a-71f9-4e77-978a-f9cae21b3fce/Screens/20261130T232227_652943600_Continuous_L198_A3_G0_23_after_0.png"
+    ],
+    "source": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_99f202b9-18dd-4d82-adc4-8bb0cdc72644/Screens/20261130T230129_925724000_Continuous_L198_A1_G0_1_before_0.png",
+    "sha256": "f2f54a090dac8667f60389965197c65f6175a6326bf38696dbc981d06729a880"
+  },
+  "199": {
+    "goals": {
+      "launcher": 2,
+      "emerald": 2,
+      "syrupbottle": 2,
+      "sword": 60,
+      "floor": 89
+    },
+    "notes": "The ten-cell bars have opposite bases and armored sleeves. The two green doors are the established two-cell bottle housings and the six purple doors match the ten-sword rack."
+  },
+  "200": {
+    "goals": {
+      "petal": 0,
+      "camera": 3,
+      "lockergem": 30,
+      "watchlantern": 6
+    },
+    "notes": "The three purple canisters in blue sockets match the existing Camera body's shape, lens and charge ring in the Level 130 and 140 references. The six single-cell gold doors match Jewel Lockers. All 16 visible regulars alternate Water and Heart. The final two Lanterns wait over the stacked right-hand Cameras. The Camera and Lantern goals finish before the Jewel Locker quota.",
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_d2bdc2a1-ea19-43a3-99dd-b50f7335c044/Screens/20261201T015218_978308600_Continuous_L200_A3_G0_12_after_0.png",
+        "sha256": "bd1b2521aefa155e109cf82fc42369e3e4f349273c25b18031148f3947ff3d8c"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_d2bdc2a1-ea19-43a3-99dd-b50f7335c044/Screens/20261201T015259_817541700_Continuous_L200_A3_G1_1_after_0.png",
+        "sha256": "8db98f9988606c7bec0efc3cfac0410b7c7c86108ac1d98da14b08cd0929b9cb"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_d2bdc2a1-ea19-43a3-99dd-b50f7335c044/Screens/20261201T015310_197892000_Continuous_L200_A3_G1_2_after_0.png",
+        "sha256": "6b8d2f9a8f641e1e6e49ff6c95c75ffe6b1f067f4589d0e21b8db6f3c6a9124f"
+      }
+    ]
+  }
+}

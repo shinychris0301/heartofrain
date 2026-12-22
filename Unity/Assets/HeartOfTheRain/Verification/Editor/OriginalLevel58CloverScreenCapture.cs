@@ -19,7 +19,7 @@ using Motion = HeartOfTheRain.M46.Motion;
 
 namespace HeartOfTheRain.Verification {
     [InitializeOnLoad] public static class OriginalLevel58CloverScreenCapture {
-        internal const string Project = @"E:\Projects\Heart_of_the_Rain";
+        internal const string Project = @"F:\Projects\Heart_of_the_Rain";
         internal const string DefinitionSHA = "6fbeead2fd8de9aa8849d744fbff7135e519077cb242dc8c3975086545197de7";
         internal const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic;
         const string Session = "HOTR.Original58Clover.Screen";
@@ -33,7 +33,7 @@ namespace HeartOfTheRain.Verification {
         internal static string Hash(string value) { using (var h = SHA256.Create()) return BitConverter.ToString(h.ComputeHash(Encoding.UTF8.GetBytes(value))).Replace("-", "").ToLowerInvariant(); }
         public static void Run() {
             if (!Application.isBatchMode || Application.unityVersion != "2022.3.62f3") throw new InvalidOperationException("Canonical Unity2022 graphics batch required.");
-            if (!Path.GetPathRoot(Path.GetFullPath(Output)).Equals(@"E:\", StringComparison.OrdinalIgnoreCase) || File.Exists(Path.Combine(Output, "Verification.json"))) throw new InvalidOperationException("Fresh E: capture output required.");
+            if (!Path.GetPathRoot(Path.GetFullPath(Output)).Equals(@"F:\", StringComparison.OrdinalIgnoreCase) || File.Exists(Path.Combine(Output, "Verification.json"))) throw new InvalidOperationException("Fresh F: capture output required.");
             Directory.CreateDirectory(Output); EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var group = Group(); var editor = typeof(Editor).Assembly;
             var size = Activator.CreateInstance(editor.GetType("UnityEditor.GameViewSize"), BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, null,

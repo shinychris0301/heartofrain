@@ -1,9 +1,10 @@
-"""Export an isolated Android review player in the existing qualified E: projection."""
+"""Export an isolated Android review player in the existing qualified F: projection."""
 import argparse
 import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -11,9 +12,9 @@ import sys
 HERE = Path(__file__).resolve().parent
 DRAFT = HERE.parent.parent
 ROOT = DRAFT.parents[2]
-WORK = Path("E:/HOTR_BuildTemp/ChapterTwo20261123")
+WORK = Path("F:/HOTR_BuildTemp/ChapterTwo20261123")
 GAME = WORK / "Game"
-ENGINE = Path("E:/HeartRainUnity6LTS95/6000.3.27f1/Editor")
+ENGINE = Path("F:/HeartRainUnity6LTS95/6000.3.27f1/Editor")
 KIT = ENGINE / "Data/PlaybackEngines/AndroidPlayer"
 FROZEN = DRAFT / "Level073DeviceReview/Android/Build073A/FrozenHarness"
 PACKAGE = "com.hotr.campaignassetreview"
@@ -34,14 +35,14 @@ def build(run, manual_board=False):
     package = "com.hotr.playerboardreview" if manual_board else PACKAGE
     probe_source = DRAFT / "PlayerReview051_100/Android/PlayerBoardProbe.cs" if manual_board else HERE / "CampaignAssetProbe.cs"
     if run.parent != WORK or not run.name.startswith(prefix) or run.exists():
-        raise ValueError(f"Specify a new {prefix} directory under the qualified E: build workspace.")
+        raise ValueError(f"Specify a new {prefix} directory under the qualified F: build workspace.")
     out = run / "Evidence"
     backup = run / "ProjectionBefore"
     scratch = run / "Temp"
     for folder in (out, backup, scratch):
         folder.mkdir(parents=True)
     env = os.environ.copy()
-    env.update(TEMP=str(scratch), TMP=str(scratch), GRADLE_USER_HOME="E:/HOTR_FontGradleCache",
+    env.update(TEMP=str(scratch), TMP=str(scratch), GRADLE_USER_HOME="F:/HOTR_FontGradleCache",
                ANDROID_HOME=str(KIT / "SDK"), ANDROID_USER_HOME=str(WORK / "AndroidUser"),
                JAVA_HOME=str(KIT / "OpenJDK"), HOTR_CHAPTER_TWO_ANDROID_BUILD="1",
                HOTR_CHAPTER_TWO_ANDROID_OUTPUT=str(out), HOTR_CHAPTER_TWO_ANDROID_GENERATED=str(run / "Gradle"),
@@ -77,6 +78,8 @@ def build(run, manual_board=False):
         if not manual_board:
             write(package_dir / "CheckedRoutes.json", {"runs": list(cohort.values())})
         source = (FROZEN / "ChapterTwoAndroid73ABuild.cs").read_text("utf-8-sig")
+        # Rebase the frozen harness's workspace guards and QA key in the generated copy only.
+        source = re.sub(r"\b[A-Z]:(?=[/\\]HOTR_BuildTemp| projection required\.)", WORK.drive, source)
         start = source.index("        [Serializable] sealed class Preflight")
         source = source[:start] + source[source.index("        public static bool IsReviewBuild", start):]
         for old, new in (
@@ -170,7 +173,7 @@ def build(run, manual_board=False):
     write(out / "Apk.json", {"apk": str(apk), "sha256": sha(apk), "package": package,
                              "unity": receipt["unity"], "compiledInputsSHA256": sha(out / "CompiledInputs.json")})
     # The ~3 GB Gradle export is only an intermediate: the APK is copied out and hashed above, and no later step
-    # reads the export. Remove it so review builds do not fill E:. Set HOTR_KEEP_GRADLE_EXPORT=1 to keep it.
+    # reads the export. Remove it so review builds do not fill F:. Set HOTR_KEEP_GRADLE_EXPORT=1 to keep it.
     if os.environ.get("HOTR_KEEP_GRADLE_EXPORT") != "1" and apk.is_file() and sha(apk) == json.loads((out / "Apk.json").read_bytes())["sha256"]:
         export = run / "Gradle"
         if export.parent == run and run.parent == WORK:

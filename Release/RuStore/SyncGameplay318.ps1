@@ -4,11 +4,11 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $source = Join-Path $repo 'Unity\Assets\HeartOfTheRain'
-$target = 'E:\HOTR_BuildTemp\Release318\Game\Assets\HeartOfTheRain'
-if (-not $source.StartsWith('E:\', [StringComparison]::OrdinalIgnoreCase) -or
-    -not $target.StartsWith('E:\', [StringComparison]::OrdinalIgnoreCase) -or
+$target = 'F:\HOTR_BuildTemp\Release318\Game\Assets\HeartOfTheRain'
+if (-not $source.StartsWith('F:\', [StringComparison]::OrdinalIgnoreCase) -or
+    -not $target.StartsWith('F:\', [StringComparison]::OrdinalIgnoreCase) -or
     -not (Test-Path -LiteralPath $target -PathType Container)) {
-    throw 'The E: release clone must exist before synchronization.'
+    throw 'The F: release clone must exist before synchronization.'
 }
 
 $files = [Collections.Generic.List[string]]::new()

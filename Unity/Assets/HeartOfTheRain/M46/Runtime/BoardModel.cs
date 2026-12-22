@@ -6,7 +6,7 @@ namespace HeartOfTheRain.M46
     [Serializable] public class Cell { public int x,y; public Cell(){} public Cell(int x,int y){this.x=x;this.y=y;} }
     [Serializable] public class GemCell:Cell { public int color; }
     [Serializable] public class OpeningPowerCell:Cell { public int kind; }
-    [Serializable] public class ObstacleCell:Cell { public string family; public int hp; public int color=-1,safeCoinCount,safeWidth; public bool horizontal,reverse,safeRevealEmeralds; }
+    [Serializable] public class ObstacleCell:Cell { public int[] lampColors; public string family; public int hp; public int color=-1,safeCoinCount,safeWidth; public bool horizontal,reverse,safeRevealEmeralds; }
     [Serializable] public class Goal { public string family; public int count; }
     [Serializable] public class GrowthRule {
         // Opt-in for new configurations; legacy level JSON leaves this false.
@@ -18,12 +18,60 @@ namespace HeartOfTheRain.M46
     }
     [Serializable] public class LevelData {
         public int tilePaletteVersion;
-        public int chapterTwoReferenceVersion, chapterThreeReferenceVersion, referenceKnightReserve;
+        public int chapterTwoReferenceVersion, chapterThreeReferenceVersion, chapterFourVersion, referenceKnightReserve;
         public int[] referenceKnightReserveByColumn;
+        public int[] pumpkinReserveByColumn;
+        public Cell[] knightRefillEntrances, leftFacingGuardians;
+        public bool GuardianFacesRight(Cell guardian) => guardianRayDirection452 == 1 &&
+            !(leftFacingGuardians?.Any(cell => cell.x == guardian.x && cell.y == guardian.y) ?? false);
         public bool IsChapterThree => chapterThreeReferenceVersion == 1 && globalLevel >= 101 && globalLevel <= 150 && id == $"C03_L{globalLevel:D3}";
-        public bool UsesTopFedGapPresentation => (globalLevel == 138 || globalLevel == 146) && IsChapterThree;
-        public bool UsesReferenceCampaign => IsChapterTwo || IsChapterThree;
+        public bool IsChapterFour => chapterFourVersion == 1 && globalLevel >= 151 && globalLevel <= 200 && id == $"C04_L{globalLevel:D3}";
+        public int chapterFiveVersion, chapterSixVersion, chapterSevenVersion, chapterEightVersion;
+        public DiamondKeyCell[] diamondKeys;
+        public Cell[] concealedGuardianCells;
+        public bool IsChapterSeven => chapterSevenVersion == 1 && chapterTwoReferenceVersion == 1 &&
+            globalLevel >= 301 && globalLevel <= 350 && id == $"C07_L{globalLevel:D3}";
+        public bool IsChapterEight => chapterEightVersion == 1 && chapterTwoReferenceVersion == 1 &&
+            globalLevel >= 351 && globalLevel <= 400 && id == $"C08_L{globalLevel:D3}";
+        public int chapterNineVersion, chapterTenVersion;
+        public Cell[] snowCells, snowmanCells;
+        public BlueprintDefinition[] blueprints;
+        public bool IsChapterNine => chapterNineVersion == 1 && chapterTwoReferenceVersion == 1 &&
+            globalLevel >= 401 && globalLevel <= 450 && id == $"C09_L{globalLevel:D3}";
+        public bool IsChapterTen => chapterTenVersion == 1 && chapterTwoReferenceVersion == 1 &&
+            globalLevel >= 451 && globalLevel <= 500 && id == $"C10_L{globalLevel:D3}";
+        public bool IsRewardRound => globalLevel == 500 && IsChapterTen;
+        public bool UsesChapterNineObstacles => IsChapterNine || IsChapterTen;
+        public bool UsesChapterEightObstacles => IsChapterEight || UsesChapterNineObstacles;
+        public bool UsesChapterSevenObstacles => IsChapterSeven || UsesChapterEightObstacles;
+        public bool UsesChapterSixObstacles => IsChapterSix || UsesChapterSevenObstacles;
+        public int[] mummyReserveByColumn, guardianReserveByColumn;
+        public Cell[] concealedMummyCells;
+        public bool IsChapterSix => chapterSixVersion == 1 && chapterTwoReferenceVersion == 1 &&
+            globalLevel >= 251 && globalLevel <= 300 && id == $"C06_L{globalLevel:D3}";
+        public BloomBed[] bloomBeds;
+        public bool IsChapterFive => chapterFiveVersion == 1 && globalLevel >= 201 && globalLevel <= 250 && id == $"C05_L{globalLevel:D3}";
+        public int chapterFourReferenceVersion;
+        public FrostWallDefinition[] frostWalls;
+        public Cell[] openingVacancies, concealedKnightCells;
+        internal bool EntireSoilBoard => UsesChapterFiveReferenceRules && soilMode && coveredFloorCells?.Length == 0;
+        public bool IsChapterFiveReference => IsChapterFive && chapterTwoReferenceVersion == 1;
+        public bool UsesChapterFiveReferenceRules => IsChapterFiveReference || UsesChapterSixObstacles;
+        public bool UsesChapterFiveObstacles => IsChapterFive || UsesChapterSixObstacles;
+        public bool UsesChapterFourObstacles => IsChapterFour || UsesChapterFiveReferenceRules;
+        public bool UsesChapterFourReferenceRules => chapterFourReferenceVersion == 1 || UsesChapterFiveReferenceRules;
+        public bool UsesChapterThreeObstacles => IsChapterThree || UsesChapterFourObstacles;
+        public bool topFedGapTransit;
+        public bool UsesTopFedGapPresentation => (globalLevel == 138 || globalLevel == 146) && IsChapterThree ||
+            UsesChapterFourObstacles && topFedGapTransit;
+        public bool UsesReferenceCampaign => IsChapterTwo || UsesChapterThreeObstacles;
         public ReferenceVaultDefinition[] additionalReferenceVaults;
+        internal IEnumerable<ReferenceVaultDefinition> AllReferenceVaults()
+        {
+            if (referenceVault != null) yield return referenceVault;
+            foreach (var vault in additionalReferenceVaults ?? Array.Empty<ReferenceVaultDefinition>())
+                if (vault != null) yield return vault;
+        }
         public ReferenceVaultDefinition VaultAt(int x,int y) =>
             referenceVault!=null && referenceVault.x==x && referenceVault.y==y ? referenceVault :
             additionalReferenceVaults?.FirstOrDefault(v=>v!=null && v.x==x && v.y==y);
@@ -40,7 +88,7 @@ namespace HeartOfTheRain.M46
         public int[] retryOpeningSeeds;
         public string retryOpeningStyle;
         public Cell[] retryPinnedTiles;
-        public Cell[] activeCells,spawnPoints,deliveryExits,coveredFloorCells,safeRevealGhostCells; public GemCell[] initialTiles; public OpeningPowerCell[] initialPowerUps;
+        public Cell[] activeCells,spawnPoints,deliveryExits,coveredFloorCells,safeRevealGhostCells,petalCells,spikeTrapCells; public GemCell[] initialTiles; public OpeningPowerCell[] initialPowerUps;
         public Cell[] concealedPumpkinCells;
         public ReferenceVaultDefinition referenceVault;
         public int referenceEggReserve;
@@ -77,8 +125,9 @@ namespace HeartOfTheRain.M46
             55 or 60 or 64 or 76 or 94 => 2,
             52 or 53 or 78 => 3,
             54 or 59 or 67 => 4,
-            _ => IsChapterThree ? obstacles.Count(o => o.family == "millcart") : 0
+            _ => UsesChapterThreeObstacles ? obstacles.Count(o => o.family == "millcart") + StoredTurtles : 0
         };
+        internal int StoredTurtles => IsChapterTen ? AllReferenceVaults().Sum(v => v.payload?.Count(p => p.family=="millcart") ?? 0) : 0;
         public bool UsesTurtleRoll => turtleRollVersion == 1 && AuthoredTurtleCount > 0;
         public bool MillCartSweepCourse=>millCartCrateSweep||millCartEggSweep;
         public Cell[] millCartOpeningSwap;
@@ -111,7 +160,8 @@ namespace HeartOfTheRain.M46
         public ObstacleCell[] obstacles; public Goal[] goals; public int[] activeColors; public GrowthRule mossRegrowth;
     }
     [Serializable] public class Piece:Cell {
-        public int id,color=-1,hp,power=-1,ownerId,safeCoinCount,safeWidth,coverHP; public string family; public bool horizontal,reverse,safeRevealEmeralds;
+        public int id,color=-1,hp,power=-1,ownerId,safeCoinCount,safeWidth,coverHP,lastTrellisHit; public string family; public bool horizontal,reverse,safeRevealEmeralds;
+        public bool occupied;
         public bool CameraBound => family == "power" && ownerId > 0;
         public bool CameraTargeted => family == "power" && ownerId < 0;
         public int CameraBindingOwnerId => family == "power" && ownerId != int.MinValue ? Math.Abs(ownerId) : 0;
@@ -119,11 +169,11 @@ namespace HeartOfTheRain.M46
         public bool IsAnchor {get{return FootprintOwnerId==0||FootprintOwnerId==id;}}
         public Piece Copy(){return (Piece)MemberwiseClone();}
         public bool Movable { get {return family=="gem"||family=="power"||family=="crate"||family=="pail";} }
-        public bool FallsIn(LevelData level) {return (Movable||family=="volt"||family=="egg"&&level!=null&&level.fallingEggs||family=="pumpkin"&&level!=null&&level.chapterTwoReferenceVersion==1||family=="millcart"&&level!=null&&level.UsesReferenceCampaign||family=="ironseal"&&level!=null&&level.referenceKnightReserve>0)&&!(family=="crate"&&level!=null&&level.anchoredCrates);}
+        public bool FallsIn(LevelData level) {return (Movable||family=="coin"&&level?.IsRewardRound==true||family=="volt"||family=="egg"&&level!=null&&level.fallingEggs||family=="pumpkin"&&level!=null&&level.chapterTwoReferenceVersion==1||family=="millcart"&&level!=null&&level.UsesReferenceCampaign||family=="ironseal"&&level!=null&&level.referenceKnightReserve>0||family=="watchlantern"&&level!=null&&level.UsesChapterFourObstacles||family=="riverfish"&&level!=null&&level.UsesChapterFiveObstacles||family=="mummy"&&level!=null&&level.UsesChapterSixObstacles||family=="crownlion"&&level!=null&&level.UsesChapterSevenObstacles)&&!(family=="crate"&&level!=null&&level.anchoredCrates);}
         public bool IsMatchPiece => family=="gem" || family=="volt";
         public bool Swappable {get{return IsMatchPiece||family=="power"&&!CameraBound;}}
     }
-    [Serializable] public class BoardSnapshot { public Piece[] pieces; public Goal[] goals; public Cell[] coveredFloorCells; public int moves,turn; public string status; }
+    [Serializable] public class BoardSnapshot { public Piece[] pieces; public Goal[] goals; public Cell[] coveredFloorCells,petalCells,spikeTrapCells,diamondKeyCells; public int moves,turn; public string status; public Cell[] snowCells,snowmanCells; public BlueprintPin[] blueprintPins; }
     [Serializable] public class Damage:Cell { public int id,beforeHP,afterHP,beforeCoverHP,afterCoverHP,beforeColor,afterColor; public string family,activation; public float time; }
     [Serializable] public class Removed { public Piece piece; public float time; public string cause; }
     [Serializable] public class LaserInterception {public int powerId,laserId;public float x,y,time;}
@@ -158,12 +208,14 @@ namespace HeartOfTheRain.M46
         public List<ChapterEmission> emissions;
         public List<LaserInterception> laserInterceptions=new List<LaserInterception>();
         public List<FloorCover> floorChanges=new List<FloorCover>();
+        public List<PetalChange> petalChanges;
+        public List<WinterChange> winterChanges;
         public List<Contact> obstacleContacts=new List<Contact>();
         public TurtleRollActivation turtleRoll;
     }
     [Serializable] public class TurnResult { public bool accepted; public string reason; public List<BoardStep> steps=new List<BoardStep>(); }
     public class Activation {
-        public int kind,originId,partnerId=-1,color=-1,triggerOriginId; public bool vertical; public float triggerTime;
+        public int kind,originId,partnerId=-1,color=-1,triggerOriginId; public bool vertical,playerTriggered; public float triggerTime;
         public Piece consumedSource;public ReviewPlan consumedPlan;public LiveBoardInput consumedInput;public TurtlePowerContact turtleContact;
     }
     public sealed partial class BoardModel {
@@ -254,10 +306,19 @@ namespace HeartOfTheRain.M46
             if(level==null||level.columns<3||level.rows<3)throw new ArgumentException("Invalid level");
             if(level.tilePaletteVersion<0||level.tilePaletteVersion>1)throw new ArgumentException("Unsupported tile palette");
             if(level.chapterThreeReferenceVersion!=0 && (!level.IsChapterThree || level.chapterTwoReferenceVersion!=1)) throw new ArgumentException("Invalid Chapter 3 definition");
+            if(level.chapterFourVersion!=0 && (!level.IsChapterFour || level.chapterTwoReferenceVersion!=1)) throw new ArgumentException("Invalid Chapter 4 definition");
+            if(level.chapterTenVersion!=0 && !level.IsChapterTen) throw new ArgumentException("Invalid Chapter 10 definition");
+            if(level.chapterNineVersion!=0 && !level.IsChapterNine) throw new ArgumentException("Invalid Chapter 9 definition");
+            if(level.chapterEightVersion!=0 && (level.chapterEightVersion!=1 || !level.UsesChapterEightObstacles)) throw new ArgumentException("Invalid Chapter 8 definition");
+            if(level.chapterSevenVersion!=0 && !level.IsChapterSeven) throw new ArgumentException("Invalid Chapter 7 definition");
+            if(level.chapterSixVersion!=0 && !level.IsChapterSix) throw new ArgumentException("Invalid Chapter 6 definition");
+            if(level.chapterFiveVersion!=0 && !level.IsChapterFive) throw new ArgumentException("Invalid Chapter 5 definition");
+            if(level.chapterFourReferenceVersion!=0 && (level.chapterFourReferenceVersion!=1 || !level.IsChapterFour))
+                throw new ArgumentException("Invalid Chapter 4 reference version");
             if(level.chapterTwoReferenceVersion!=0&&(level.chapterTwoReferenceVersion!=1||!level.UsesReferenceCampaign))
                 throw new ArgumentException("Unsupported Chapter 2 reference version");
             if(level.cameraBindingVersion!=0&&(level.cameraBindingVersion!=1||level.chapterTwoReferenceVersion!=1||
-                level.obstacles?.Any(piece=>piece.family=="camera")!=true))
+                level.obstacles?.Any(piece=>piece.family=="camera")!=true && !(level.UsesChapterSixObstacles && level.AllReferenceVaults().Any(v=>v.payload?.Any(p=>p.family=="camera")==true))))
                 throw new ArgumentException("Camera binding requires a reference board with a Camera");
             if(level.MillCartSweepCourse&&(!level.UsesReferenceCampaign||level.chapterTwoReferenceVersion==0&&
                 (level.millCartCrateSweep&&level.globalLevel!=51||level.millCartEggSweep&&level.globalLevel!=52)||
@@ -267,7 +328,7 @@ namespace HeartOfTheRain.M46
             if(level.millCartSweepVersion!=0&&(level.millCartSweepVersion!=1||!level.MillCartSweepCourse))
                 throw new ArgumentException("Unsupported Mill Cart sweep version");
             if(level.turtleRollVersion!=0&&(!level.UsesTurtleRoll||level.chapterTwoReferenceVersion!=1||!level.UsesReferenceCampaign||
-                (level.globalLevel==55?level.obstacles.Any(o=>o.family=="millcart")||level.referenceVault?.payload?.Count(o=>o.family=="millcart")!=2:level.obstacles.Count(o=>o.family=="millcart")!=level.AuthoredTurtleCount)))
+                (level.globalLevel==55?level.obstacles.Any(o=>o.family=="millcart")||level.referenceVault?.payload?.Count(o=>o.family=="millcart")!=2:level.obstacles.Count(o=>o.family=="millcart")+level.StoredTurtles!=level.AuthoredTurtleCount)))
                 throw new ArgumentException("Turtle rolling requires a reviewed course with its authored live or deferred actor count");
             var cartLesson=level.millCartOpeningSwap;
             if(cartLesson!=null&&cartLesson.Length>0&&(!level.MillCartSweepCourse||cartLesson.Length!=2||cartLesson.Any(cell=>cell==null)))
@@ -315,8 +376,9 @@ namespace HeartOfTheRain.M46
             if(level.tilePaletteVersion==1)level=RegularTiles402.Upgrade(level);
             bool referenceGuardian=level.chapterTwoReferenceVersion==1&&level.guardianSealVersion442==1&&
                 level.laserPowerBarriers&&(level.guardianRayDirection452==0||level.guardianRayDirection452==1)&&
-                level.obstacles.Any(obstacle=>obstacle.family=="laser")&&
-                level.obstacles.Where(obstacle=>obstacle.family=="laser").All(obstacle=>obstacle.hp==3);
+                (level.obstacles.Any(obstacle=>obstacle.family=="laser") ||
+                    level.IsChapterTen && level.AllReferenceVaults().Any(v=>v.payload?.Any(p=>p.family=="laser")==true))&&
+                level.obstacles.Where(obstacle=>obstacle.family=="laser").All(obstacle=>obstacle.hp==(level.IsRewardRound?1:3));
             if(level.freeOpeningHammer&&(level.globalLevel!=12||level.freeOpeningRam||level.freeOpeningAxe||level.freeOpeningHammerX!=4||level.freeOpeningHammerY!=9||!level.obstacles.Any(o=>o.family=="crate"&&o.hp==1&&o.x==4&&o.y==9)))throw new ArgumentException("Invalid opening Hammer target");
             if(level.freeOpeningRam&&(level.freeOpeningRamRow<0||level.freeOpeningRamRow>=level.rows))throw new ArgumentException("Invalid opening Ram row");
             if(!referenceGuardian&&(level.guardianRayDirection452!=0&&(level.guardianRayDirection452!=1||level.globalLevel!=40||level.guardianSealVersion442!=1||!level.laserPowerBarriers||!level.anchoredCrates||level.refillBelowFixedObstacles||level.soilClearVersion443!=1||level.columns!=9||level.rows!=10||level.activeCells.Length!=84||level.initialPowerUps.Length!=0||level.obstacles.Length!=30||level.obstacles.Count(o=>o.family=="crate"&&o.hp==2)!=28||level.obstacles.Count(o=>o.family=="laser"&&o.hp==3&&o.x==0&&(o.y==3||o.y==6))!=2))&&!(level.globalLevel==45&&level.guardianRayDirection452==1&&level.guardianSealVersion442==1&&level.laserPowerBarriers&&level.fallingEggs&&level.floorTransportVersion==3&&!level.refillBelowFixedObstacles&&level.rows==11&&(level.columns==9&&level.activeCells.Length==85||level.columns==8&&level.activeCells.Length==83)&&level.initialPowerUps.Length==0&&level.obstacles.Length==65&&level.obstacles.Count(o=>o.family=="egg"&&o.hp==1)==63&&level.obstacles.Count(o=>o.family=="laser"&&o.hp==3&&o.x==0&&(o.y==2||o.y==5))==2))throw new ArgumentException("Unsupported rightward Guardian definition");
@@ -337,11 +399,13 @@ namespace HeartOfTheRain.M46
             foreach(var c in level.spawnPoints??new Cell[0])Spawns.Add(Key(c.x,c.y));
             foreach(var c in level.deliveryExits??new Cell[0])Exits.Add(Key(c.x,c.y));
             foreach(var g in level.goals)Goals.Add(g.family,g.count);
-            if(Goals.ContainsKey("floor")!=(CoveredFloor.Count>0||ReferenceSourceFloorPending)||
+            if(Goals.ContainsKey("floor")!=(HasSoilOrCoveredFloor||ReferenceSourceFloorPending)||
                 (Goals.ContainsKey("floor")&&Goals["floor"]!=Active.Count-CoveredFloor.Count))
                 throw new ArgumentException("Covered floor goal does not match active cells");
             ValidateCisternOpening();
             ValidateConcealedPumpkins();
+            InitializeMummies();
+            InitializeDiamondKeys();
             if(level.soilClearVersion443!=0&&!level47Soil&&!(level.chapterTwoReferenceVersion==1&&level.soilMode&&level.soilClearVersion443==1)&&(level.soilClearVersion443!=1||(level.globalLevel!=31&&level.globalLevel!=32&&level.globalLevel!=33&&level.globalLevel!=34&&level.globalLevel!=39&&level.globalLevel!=40)||!level.soilMode||level.columns!=9||level.rows!=(level.globalLevel==33||level.globalLevel==34||level.globalLevel==39||level.globalLevel==40?10:9)||level.globalLevel==31&&level.obstacles.Length!=0||level.globalLevel==32&&level.emeraldBarVersion444!=1||level.globalLevel==33&&(!level.obstacles.All(o=>o.family=="ghostbox")||level.obstacles.Length!=45||level.ghostReleaseLimitPerTurn!=-1||level.refillBelowFixedObstacles)||level.globalLevel==34&&(level.cabinetColorVersion!=1||!level.anchoredCrates||level.obstacles.Count(o=>o.family=="crate"&&o.hp==1)!=24||level.obstacles.Count(o=>o.family=="cabinet"&&o.hp==5)!=6||level.obstacles.Length!=30||level.refillBelowFixedObstacles)))throw new ArgumentException("Unsupported timed Soil definition");
             if(level.soilMode&&(!Goals.ContainsKey("floor")||Goals["floor"]<1))
                 throw new ArgumentException("Soil requires an uncleared floor objective");
@@ -352,7 +416,8 @@ namespace HeartOfTheRain.M46
                !((level.globalLevel==16||level.globalLevel==17||level.globalLevel==18||level.globalLevel==19||level.globalLevel==24||level.globalLevel==27||level.globalLevel==36||level.globalLevel==39&&level.emeraldBankVersion451==1||level.globalLevel==33&&level.soilClearVersion443==1||reviewedLevel47||level47Soil)&&level.ghostReleaseLimitPerTurn==-1))
                 throw new ArgumentException("Unsupported authored spirit release limit");
             foreach(var g in level.initialTiles)Add(new Piece{x=g.x,y=g.y,color=g.color,family="gem"});
-            if((level.initialPowerUps?.Length??0)>6)throw new ArgumentException("Too many authored opening Rockets");
+            if(level.IsRewardRound || Goals.ContainsKey(RewardCoin)) ValidateRewardOpening();
+            else if((level.initialPowerUps?.Length??0)>6)throw new ArgumentException("Too many authored opening Rockets");
             foreach(var power in level.initialPowerUps??Array.Empty<OpeningPowerCell>()){
                 bool eventSeeker=(level.globalLevel>=28&&level.globalLevel<=34)&&power!=null&&(power.kind==11||power.kind==16);
                 bool level33Tnt=level.globalLevel==33&&power!=null&&power.kind==7;
@@ -364,14 +429,22 @@ namespace HeartOfTheRain.M46
                 bool level46Seeker=level.globalLevel==46&&power!=null&&(power.kind==11||power.kind==16);
                 bool level47Seeker=level.globalLevel==47&&power!=null&&(power.kind==11||power.kind==16);
                 bool level50Finale=level.globalLevel==50&&power!=null&&(power.kind==7||power.kind==11||power.kind==16||power.kind==21);
+                bool chapterFivePower=level.UsesChapterFiveReferenceRules&&power!=null&&(power.kind==7||power.kind==11||power.kind==16);
                 bool referenceBomb=level.chapterTwoReferenceVersion==1&&power!=null&&power.kind==21;
-                if(power==null||(power.kind!=4&&power.kind!=5&&!eventSeeker&&!level33Tnt&&!level35To39Bomb&&!level40Orb&&!level42OrbTnt&&!level44SeekerBomb&&!level45Seeker&&!level46Seeker&&!level47Seeker&&!level50Finale&&!referenceBomb))throw new ArgumentException("Only authored Rockets or level-specific opening powers are supported");
+                if(power==null||(power.kind!=4&&power.kind!=5&&!eventSeeker&&!level33Tnt&&!level35To39Bomb&&!level40Orb&&!level42OrbTnt&&!level44SeekerBomb&&!level45Seeker&&!level46Seeker&&!level47Seeker&&!level50Finale&&!referenceBomb&&!chapterFivePower))throw new ArgumentException("Only authored Rockets or level-specific opening powers are supported");
                 Add(new Piece{x=power.x,y=power.y,family="power",power=power.kind});
             }
+            InitializeCoops();
             foreach(var o in level.obstacles)AddObstacle(o);
+            InitializeChapterFourFloor();
+            InitializeSpikeTraps(level.spikeTrapCells);
+            InitializeBloomBeds();
+            InitializeFrostWalls();
             InitializeObstacleLayers();
+            InitializeConcealedGuardians();
             InitializeKnightReserve();
             InitializeReferenceEggReserve();
+            InitializeWinterObstacles();
             if(level.mossRegrowth!=null&&level.mossRegrowth.enabled&&(level.mossRegrowth.Interval<1||level.mossRegrowth.Limit<0))throw new ArgumentException("Invalid moss regrowth rule");
             Validate();
             if(Level.tilePaletteVersion==1)RepairTilePalette402();
@@ -382,10 +455,10 @@ namespace HeartOfTheRain.M46
         public int Key(int x,int y){return y*Level.columns+x;}
         public bool Inside(int x,int y){return x>=0&&y>=0&&x<Level.columns&&y<Level.rows&&Active.Contains(Key(x,y));}
         public Piece At(int x,int y){Piece p;return Inside(x,y)&&Pieces.TryGetValue(Key(x,y),out p)?p:null;}
-        bool CanFall(Piece p){return p!=null&&p.FallsIn(Level)&&
+        bool CanFall(Piece p){return p!=null&&p.FallsIn(Level)&&!UnderBlueprint(p)&&
             // A queued source owns its launch cell until it fires. Ordinary
             // carriers and newly earned powers retain their normal gravity.
-            !(TurtleRollEnabled&&p.family=="power"&&queued.Contains(p.id));}
+            p.id!=chargingOrbId && !(TurtleRollEnabled&&p.family=="power"&&queued.Contains(p.id));}
         void Add(Piece p){if(!Inside(p.x,p.y)||At(p.x,p.y)!=null)throw new InvalidOperationException("Occupied or inactive cell");if(p.id==0)p.id=nextId++;Pieces.Add(Key(p.x,p.y),p);}
         int Rand(int max){random^=random<<13;random^=random>>17;random^=random<<5;return (int)(random%(uint)max);}
         int NewColor(){var c=Level.activeColors;return c!=null&&c.Length>0?c[Rand(c.Length)]:Rand(6);}
@@ -398,6 +471,17 @@ namespace HeartOfTheRain.M46
             if(VerificationUseLegacySnapshot)snapshot=LegacySnapshot();else
 #endif
             snapshot=SnapshotFromScratch();
+            // The chapter's target strip follows the surveyed order, including
+            // levels with both patterned Eggs and Golden Eggs.
+            if (Level.chapterTenVersion==1)
+                for (int i=0; i<snapshot.goals.Length; i++)
+                {
+                    string family=Level.goals[i].family;
+                    snapshot.goals[i].family=family;
+                    snapshot.goals[i].count=Goals[family];
+                }
+            if (remainingDiamondKeys != null) snapshot.diamondKeyCells = DiamondKeySnapshot();
+            if (Level.UsesChapterNineObstacles) CaptureWinter(snapshot);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             WorkDone(WorkStage.Snapshot,work);
             VerificationSnapshot79Observer?.Invoke(snapshot);
@@ -444,23 +528,24 @@ namespace HeartOfTheRain.M46
             count=Goals.Count;if(snapshotGoals.Length<count)snapshotGoals=new SnapshotGoal[Math.Max(count,snapshotGoals.Length*2)];index=0;
             foreach(var goal in Goals){int at=index++;while(at>0&&GoalSnapshotOrder.Compare(snapshotGoals[at-1].family,goal.Key)>0){snapshotGoals[at]=snapshotGoals[at-1];at--;}snapshotGoals[at]=new SnapshotGoal{family=goal.Key,count=goal.Value};}
             var goals=count==0?Array.Empty<Goal>():new Goal[count];for(int i=0;i<count;i++){var goal=snapshotGoals[i];goals[i]=new Goal{family=goal.family,count=goal.count};}Array.Clear(snapshotGoals,0,count);
-            return new BoardSnapshot{pieces=pieces,goals=goals,coveredFloorCells=CoveredFloorSnapshot(),moves=Moves,turn=Turn,status=Status};
+            return new BoardSnapshot{pieces=pieces,goals=goals,coveredFloorCells=CoveredFloorSnapshot(),petalCells=PetalSnapshot(),spikeTrapCells=FlatTrapSnapshot(),moves=Moves,turn=Turn,status=Status};
         }
         Cell[] CoveredFloorSnapshot()=>CoveredFloor.Count==0?null:CoveredFloor.OrderBy(k=>k).Select(k=>new Cell(k%Level.columns,k/Level.columns)).ToArray();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         // Exact checkpoint74 control for matched native measurements only.
-        BoardSnapshot LegacySnapshot()=>new BoardSnapshot{pieces=Pieces.Values.OrderBy(p=>p.id).Select(p=>p.Copy()).ToArray(),goals=Goals.OrderBy(p=>p.Key).Select(p=>new Goal{family=p.Key,count=p.Value}).ToArray(),coveredFloorCells=CoveredFloorSnapshot(),moves=Moves,turn=Turn,status=Status};
+        BoardSnapshot LegacySnapshot()=>new BoardSnapshot{pieces=Pieces.Values.OrderBy(p=>p.id).Select(p=>p.Copy()).ToArray(),goals=Goals.OrderBy(p=>p.Key).Select(p=>new Goal{family=p.Key,count=p.Value}).ToArray(),coveredFloorCells=CoveredFloorSnapshot(),petalCells=PetalSnapshot(),spikeTrapCells=FlatTrapSnapshot(),moves=Moves,turn=Turn,status=Status};
 #endif
         BoardStep Start(string kind,float duration,string label){return new BoardStep{kind=kind,duration=duration,label=label,before=Snapshot()};}
-        void Finish(BoardStep s,TurnResult result){if(Level.IsChapterThree && s.damage.Count>0)FinishChapterThreeContacts(s);s.obstacleSurfaces=null;Validate();s.after=Snapshot();result.steps.Add(s);}
+        void Finish(BoardStep s,TurnResult result){if(Level.UsesChapterEightObstacles && s.removed.Count>0)DischargeStormBells(s);if(Level.UsesChapterThreeObstacles && s.damage.Count>0)FinishChapterThreeContacts(s);if(coveredSheets!=null)UnrollBlueprints(s);if(remainingDiamondKeys?.Count>0)ReleaseUncoveredKeys(s);s.obstacleSurfaces=null;Validate();s.after=Snapshot();result.steps.Add(s);}
         void GoalDelta(string f,int delta){if(Goals.ContainsKey(f))Goals[f]+=delta;}
         bool FloorSpreadAvailable=>(!Level.FloorRevealedByEmerald||Goals["emerald"]==0)&&
             (!Level.FloorRevealedBySafe||!Pieces.Values.Any(p=>p.family=="safe"));
-        internal bool CanClearSoilWithPower => Level.soilMode&&CoveredFloor.Count>0&&FloorSpreadAvailable;
+        bool HasSoilOrCoveredFloor => CoveredFloor.Count>0 || Level.EntireSoilBoard;
+        internal bool CanClearSoilWithPower => Level.soilMode&&HasSoilOrCoveredFloor&&FloorSpreadAvailable;
         void CoverFloor(IEnumerable<int> keys,BoardStep step=null,float time=0,string activation=null){
             if(!Goals.ContainsKey("floor")||!FloorSpreadAvailable)return;
             foreach(int key in keys){
-                if(!Active.Contains(key))continue;
+                if(!Active.Contains(key)||UnderBlueprint(key))continue;
                 // Intact obstacles protect the soil underneath.
                 Piece body;
                 if(Level.soilMode&&(CoverAtStart(step,activation,key)!=0||Pieces.TryGetValue(key,out body)&&ShieldsLowerLayer(body)))continue;
@@ -477,6 +562,9 @@ namespace HeartOfTheRain.M46
             var ids=validationIds;var counts=validationCounts;ids.Clear();counts.Clear();
             foreach(var kv in Pieces){var p=kv.Value;if(!Inside(p.x,p.y)||kv.Key!=Key(p.x,p.y)||!ids.Add(p.id))throw new InvalidOperationException("Occupancy invariant failed");
                 if(p.family=="gem"&&(p.color<0||p.color>5||Level.tilePaletteVersion==1&&!RegularTiles402.Contains(p.color)))throw new InvalidOperationException("Invalid gem color");
+                if(p.family=="mummy") ValidateMummy(p);
+                if(p.family=="stormbell") ValidateStormBell(p);
+                if(p.family=="crownlion" || p.family=="diamondcase") ValidateChapterSevenPiece(p);
                 if(p.family=="cistern"&&(!Level.UsesReferenceCampaign||p.hp>2||p.ownerId!=0))throw new InvalidOperationException("Invalid Rainwater Cistern state");
                 if(p.family=="ironseal"&&(!Level.UsesReferenceCampaign||p.hp>2||p.ownerId!=0))throw new InvalidOperationException("Invalid Iron Seal state");
                 if(p.family=="millcart"&&(!Level.UsesReferenceCampaign||p.hp!=1||p.ownerId!=0))throw new InvalidOperationException("Invalid Mill Cart state");
@@ -484,12 +572,19 @@ namespace HeartOfTheRain.M46
                 if(p.family=="swordrack"&&(Level.chapterTwoReferenceVersion!=1||p.hp>11||p.ownerId==0))throw new InvalidOperationException("Invalid Sword Rack state");
                 if(p.family=="syrupbottle"&&(Level.chapterTwoReferenceVersion!=1||p.hp>3||p.ownerId==0))throw new InvalidOperationException("Invalid Syrup Bottle state");
                 if(p.family=="camera"&&(Level.chapterTwoReferenceVersion!=1||p.hp>4||p.ownerId==0))throw new InvalidOperationException("Invalid Camera state");
+                if(ReservoirFamily(p.family)) ValidateReservoirPiece(p);
+                if(p.family=="bloom" || p.family=="spiketrap" || p.family=="bloomsoil") ValidateGardenObstacle(p);
                 if(p.family!="gem"&&p.family!="power"){if(p.family!="pail"&&p.hp<1)throw new InvalidOperationException("Invalid obstacle HP");if(p.IsAnchor){string family=GoalFamily(p);if(!counts.ContainsKey(family))counts[family]=0;counts[family]+=GoalUnits(p);if(p.family=="safe"&&p.safeRevealEmeralds){if(!counts.ContainsKey("emerald"))counts["emerald"]=0;counts["emerald"]+=3;}}}}
+            AddDeferredMummyCounts(counts);
+            if(Level.UsesChapterNineObstacles)ValidateWinter(counts);
+            if(Level.UsesChapterSevenObstacles) ValidateChapterSevenCounts(counts);
             if(Level.concealedPumpkinCells!=null){
                 int deferred=Level.concealedPumpkinCells.Count(cell=>At(cell.x,cell.y)?.family=="violet");
                 if(deferred>0){int current;counts.TryGetValue("pumpkin",out current);counts["pumpkin"]=current+deferred;}
             }
-            if(Level.IsChapterThree)ValidateChapterThree(counts);
+            if(Level.UsesChapterThreeObstacles)ValidateChapterThree(counts);
+            if(Level.UsesChapterFourObstacles){ValidateChapterFour(counts);CountFrostPayload(counts);}
+            if (flatTraps.Count > 0) { counts.TryGetValue("spiketrap",out int raised); counts["spiketrap"]=raised+flatTraps.Count; }
             AddDeferredReferenceVaultGoalCounts(counts);
             AddReferenceEggReserveGoalCounts(counts);
             // Sealed four-column Safes reserve their hidden cabinet bulbs until
@@ -505,20 +600,28 @@ namespace HeartOfTheRain.M46
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             WorkDone(WorkStage.Footprint,footprint);
 #endif
-            if(Goals.ContainsKey("floor")!=(CoveredFloor.Count>0||ReferenceSourceFloorPending))throw new InvalidOperationException("Covered floor goal mismatch");
+            if(Goals.ContainsKey("floor")!=(HasSoilOrCoveredFloor||ReferenceSourceFloorPending))throw new InvalidOperationException("Covered floor goal mismatch");
             foreach(int key in CoveredFloor)if(!Active.Contains(key))throw new InvalidOperationException("Covered floor outside board");
             foreach(var g in Goals){
+                if(g.Key=="goldenegg"){ValidateCoops(g.Value);continue;}
+                if(g.Key==RewardCoin){
+                    if(!Level.IsRewardRound || g.Value<0 || g.Value>=nextId)
+                        throw new InvalidOperationException("Invalid reward balance");
+                    continue;
+                }
                 if(g.Key=="ghost"){
                     var authored=Level.goals.FirstOrDefault(q=>q.family=="ghost");
                     int boxes=Pieces.Values.Count(q=>q.family=="ghostbox");
                     int deferred=Pieces.Values.Any(q=>q.family=="safe"&&q.IsAnchor&&q.safeWidth==9)?Level.safeRevealGhostCells?.Length??0:0;
+                    int stored = Level.IsChapterTen ? VaultGhostBoxes(false) : 0;
+                    if (stored > 0) deferred += VaultGhostBoxes(true);
                     if(authored==null||authored.count<1||g.Value<0||g.Value>authored.count||
                        (g.Value==0)!=(boxes+deferred==0)||
-                       boxes>Level.obstacles.Count(q=>q.family=="ghostbox")+(Level.safeRevealGhostCells?.Length??0))
+                       boxes>stored+Level.obstacles.Count(q=>q.family=="ghostbox")+(Level.safeRevealGhostCells?.Length??0))
                         throw new InvalidOperationException("Ghost collection and box state mismatch");
                     continue;
                 }
-                if(Level.IsChapterThree && (g.Key=="volt"||g.Key=="lockergem")) { ValidateSourceGoal(g); continue; }
+                if(Level.UsesChapterThreeObstacles && (g.Key=="volt"||g.Key=="lockergem")) { ValidateSourceGoal(g); continue; }
                 int n;if(g.Key=="floor")n=Active.Count-CoveredFloor.Count;else counts.TryGetValue(g.Key,out n);
                 if(g.Value<0||g.Value!=n)throw new InvalidOperationException("Goal count mismatch: "+g.Key);
             }
@@ -564,11 +667,13 @@ namespace HeartOfTheRain.M46
         }
         static int CreatedKind(Match m){if(Math.Max(m.maxH,m.maxV)>=5)return 7;if(m.maxH>=3&&m.maxV>=3)return 21;if(m.maxH>=4)return 4;if(m.maxV>=4)return 5;if(m.square)return 11;return -1;}
         void Exchange(Piece a,Piece b){int x=a.x,y=a.y;a.x=b.x;a.y=b.y;b.x=x;b.y=y;Pieces[Key(a.x,a.y)]=a;Pieces[Key(b.x,b.y)]=b;}
+        public const int DoubleGoldenSeekerCombo = 22;
         public static int Combo(int a,int b){
             bool ar=a==4||a==5,br=b==4||b==5;
             if(ar&&br)return 6;if((ar&&b==21)||(br&&a==21))return 2;if(a==21&&b==21)return 3;
             if(a==7&&b==7)return 10;if((a==7&&br)||(b==7&&ar))return 8;if((a==7&&b==21)||(b==7&&a==21))return 9;
             if((a==11&&br)||(b==11&&ar))return 12;if((a==11&&b==21)||(b==11&&a==21))return 13;if(a==11&&b==11)return 14;
+            if(a==16&&b==16)return DoubleGoldenSeekerCombo;
             if((a==7&&b==11)||(b==7&&a==11))return 15;if((a==16&&br)||(b==16&&ar))return 17;if((a==16&&b==21)||(b==16&&a==21))return 18;
             if((a==16&&b==11)||(b==16&&a==11))return 19;if((a==16&&b==7)||(b==16&&a==7))return 20;return -1;
         }
@@ -580,8 +685,8 @@ namespace HeartOfTheRain.M46
                 Exchange(a,b);bool ok=HasMatchAt(a)||HasMatchAt(b);Exchange(a,b);if(ok)result.Add(new[]{new Cell(a.x,a.y),new Cell(b.x,b.y)});
             }return result;
         }
-        public bool SwapEndpoint(Piece piece)=>piece!=null&&(piece.Swappable||CanDisplaceChapterThree(piece)||Level.chapterTwoReferenceVersion==1&&piece.family=="coin");
-        bool CanSwapPair(Piece a,Piece b)=>a!=null&&b!=null&&(a.Swappable&&b.Swappable||CanDisplaceChapterThree(a)&&b.Swappable||CanDisplaceChapterThree(b)&&a.Swappable||
+        public bool SwapEndpoint(Piece piece)=>piece!=null&&!UnderBlueprint(piece)&&!WatchLanternLocksPower(piece)&&(piece.Swappable||CanDisplaceChapterThree(piece)||Level.chapterTwoReferenceVersion==1&&piece.family=="coin");
+        bool CanSwapPair(Piece a,Piece b)=>a!=null&&b!=null&&!UnderBlueprint(a)&&!UnderBlueprint(b)&&!WatchLanternLocksPower(a)&&!WatchLanternLocksPower(b)&&(a.Swappable&&b.Swappable||CanDisplaceChapterThree(a)&&b.Swappable||CanDisplaceChapterThree(b)&&a.Swappable||
             Level.chapterTwoReferenceVersion==1&&(a.family=="power"&&a.Swappable&&b.family=="coin"||a.family=="coin"&&b.family=="power"&&b.Swappable));
         // Settlement only asks whether a swap exists. Keep the public ordered
         // list for hints/replays, but stop this probe at its first legal pair.
@@ -638,12 +743,16 @@ namespace HeartOfTheRain.M46
             int combo=a.family=="power"&&b.family=="power"?Combo(a.power,b.power):-1;
             if(a.family=="power"&&b.family=="power"&&combo<0){result.reason="This combination has no approved rule";return result;}
             bool aOnFloor=FloorSpreadAvailable&&CoveredFloor.Contains(Key(ax,ay)),bOnFloor=FloorSpreadAvailable&&CoveredFloor.Contains(Key(bx,by));
-            var step=Start("swap",.18f,"Swap");Exchange(a,b);var dirty=new HashSet<int>{a.id,b.id};var groups=Matches(dirty);
+            bool mergingRocket=combo==8 && Level.UsesChapterFourReferenceRules;
+            var step=Start("swap",.18f,"Swap");
+            if(!mergingRocket || a.power==7)Exchange(a,b);
+            var dirty=new HashSet<int>{a.id,b.id};var groups=Matches(dirty);
             if(a.family!="power"&&b.family!="power"&&groups.Count==0){Exchange(a,b);result.reason="No match";return result;}
             BeginTurn(result);if(aOnFloor)floorCarriers.Add(a.id);if(bOnFloor)floorCarriers.Add(b.id);
-            step.motion.Add(new Motion{id=a.id,fromX=ax,fromY=ay,toX=bx,toY=by});step.motion.Add(new Motion{id=b.id,fromX=bx,fromY=by,toX=ax,toY=ay});Finish(step,result);
+            step.motion.Add(new Motion{id=a.id,fromX=ax,fromY=ay,toX=bx,toY=by});
+            step.motion.Add(new Motion{id=b.id,fromX=bx,fromY=by,toX=mergingRocket?bx:ax,toY=mergingRocket?by:ay});Finish(step,result);
             if(combo>=0){var source=a;var partner=b;if(combo==2&&source.power!=21){source=b;partner=a;}else if((combo==8||combo==9||combo==10||combo==15||combo==20)&&source.power!=7){source=b;partner=a;}else if(combo>=17&&combo<=19&&source.power!=16){source=b;partner=a;}else if(combo>=12&&combo<=14&&source.power!=11){source=b;partner=a;}
-                pending.Enqueue(new Activation{kind=combo,originId=source.id,partnerId=partner.id,vertical=a.power==5||b.power==5});queued.Add(a.id);queued.Add(b.id);}
+                pending.Enqueue(new Activation{kind=combo,originId=source.id,partnerId=partner.id,vertical=a.power==5||b.power==5,playerTriggered=true});queued.Add(a.id);queued.Add(b.id);}
             else if(a.family=="power"||b.family=="power"){
                 var p=a.family=="power"?a:b;var other=p==a?b:a;
                 // Capture the swapped gem's color before its match can create
@@ -651,7 +760,7 @@ namespace HeartOfTheRain.M46
                 // reserve its reward until the originating power wave ends.
                 // Eggs, Knights and Coins carry no tile color (0 is the reserved Lantern ID), so an
                 // Orb swapped with one would clear nothing; it picks a color as when it is tapped.
-                pending.Enqueue(new Activation{kind=p.power,originId=p.id,color=other.IsMatchPiece?other.color:-1});queued.Add(p.id);
+                pending.Enqueue(new Activation{kind=p.power,originId=p.id,color=other.IsMatchPiece?other.color:-1,playerTriggered=true});queued.Add(p.id);
                 ResolveMatches(groups,result,a.id,b.id,ax!=bx?4:5,true);
             }
             else ResolveMatches(groups,result,a.id,b.id,ax!=bx?4:5);
@@ -663,6 +772,7 @@ namespace HeartOfTheRain.M46
             if(OpeningAtlasPending||OpeningRamPending||OpeningAxePending||OpeningHammerPending)return new TurnResult{reason="Use the free opening tool first"};
             var result=new TurnResult();var p=At(x,y);if(Status!="Playing"||Moves==0||p==null||p.family!="power"){result.reason="Tap a power-up";return result;}
             if(p.CameraBound){result.reason="This power-up is bound by the Camera";return result;}
+            if(WatchLanternLocksPower(p)){result.reason="This power-up is held by a Watch Lantern";return result;}
             bool onFloor=FloorSpreadAvailable&&CoveredFloor.Contains(Key(x,y));BeginTurn(result);if(onFloor)floorCarriers.Add(p.id);
             pending.Enqueue(new Activation{kind=p.power,originId=p.id});queued.Add(p.id);Settle(result,new HashSet<int>());return result;
         }
@@ -672,26 +782,79 @@ namespace HeartOfTheRain.M46
             Pieces.Remove(Key(p.x,p.y));step.removed.Add(new Removed{piece=p.Copy(),time=time,cause=cause});
             // A Safe counts collected gems, including power clears. Its state is
             // held by the board pieces so an interrupted attempt restores it.
-            if(p.family=="volt")CollectVolt(p,step,time);
+            if(p.family=="volt"){CollectVolt(p,step,time);if(Level.UsesChapterFourReferenceRules)CollectSafeColor(VoltColor,step,time);}
             if(p.family=="gem"&&(cause=="match"||cause=="power"))CollectSafeColor(p.color,step,time);
         }
-        bool IgnoresObstacleHit(Piece p)=>p.family=="safe"||p.family=="referencevault"||p.family=="pail"||ProtectedMillCart(p)||
+        bool IgnoresObstacleHit(Piece p)=>p.family=="diamondcase"||p.family=="bloomsoil"||p.family=="safe"||p.family=="referencevault"||p.family=="pail"||ProtectedMillCart(p)||
             p.family=="coin"&&protectedSafeCoins.Contains(p.id);
 
         internal bool PowerAlreadyQueued(int id)=>queued.Contains(id);
 
+        internal bool SeekerCanRoll(Piece p){
+            if(!TurtleRollEnabled || p.family!="millcart")return false;
+            return TurtleRun(p,-1,out var left,out _)>0 || left!=null ||
+                   TurtleRun(p,1,out var right,out _)>0 || right!=null;
+        }
+
+        internal bool CanCarryFloor(Piece origin,Piece partner) =>
+            !Level.soilMode && FloorSpreadAvailable && GoalPending("floor") && HasSoilOrCoveredFloor &&
+            (CoveredFloor.Contains(Key(origin.x,origin.y)) || floorCarriers.Contains(origin.id) ||
+             partner!=null && (CoveredFloor.Contains(Key(partner.x,partner.y)) || floorCarriers.Contains(partner.id)));
+
+        // Some generators have a shared per-turn limit or disappear together.
+        internal int SeekerHitLimit(string family){
+            switch(family){
+                case "coop":return Goals.TryGetValue("goldenegg",out int eggs)?eggs:0;
+                case "locker":return Goals.TryGetValue("lockergem",out int jewels)?jewels:0;
+                case "ghostbox":
+                    if(!CanReleaseGhost)return 0;
+                    if(Level.globalLevel==39&&Level.emeraldBankVersion451==0)return 1;
+                    return Math.Min(Goals["ghost"],GhostReleaseLimit-ghostsReleasedThisTurn);
+                case "cabinet":
+                    if(Level.cabinetColorVersion!=1&&Level.cabinetHitLimitPerTurn>0)
+                        return Level.cabinetHitLimitPerTurn-cabinetHitsThisTurn;
+                    break;
+            }
+            return int.MaxValue;
+        }
+
+        internal FrostWallDefinition SeekerWall(Piece p) =>
+            p.family=="frosttrellis"&&frostWallAt.TryGetValue(Key(p.x,p.y),out var wall)?wall:null;
+
+        internal int SeekerHitCapacity(Piece p,int color){
+            if(!CanDamageSeekerObstacle(p,color))return 0;
+            switch(p.family){
+                case "frosttrellis":
+                    var wall=SeekerWall(p);
+                    if(wall==null&&p.lastTrellisHit==Turn ||
+                       wall!=null&&pendingFrostContact!=null&&SeekerWall(pendingFrostContact)==wall)return 0;
+                    break;
+                case "ghostbox":case "coop":case "locker":case "coil":return int.MaxValue;
+                case "snow":case "watchlantern":return 1;
+                case "blossomreel":if(DynamicPetalGoal)return p.hp-1;break;
+                case "cabinet":
+                    if(Level.cabinetColorVersion==1&&CabinetBit431(color)!=0)
+                        return (p.hp==5?1:0)+CabinetLights431(AvailableCabinetSlots(p.color,color));
+                    break;
+            }
+            return Math.Max(1,p.hp+p.coverHP);
+        }
+
         internal bool CanDamageSeekerObstacle(Piece p,int color){
-            if(IgnoresObstacleHit(p) || Level.IsChapterThree && !ChapterThreeTargetNeeded(p))return false;
+            if(UnderBlueprint(p))return PinsAt(p)>0;
+            if(IgnoresObstacleHit(p) || Level.UsesChapterThreeObstacles && !ChapterThreeTargetNeeded(p) ||
+                p.family=="watchlantern"&&p.hp==1)return false;
             if(p.family=="ghostbox")return CanReleaseGhost;
             if(p.family!="cabinet")return true;
             if(Level.cabinetColorVersion!=1)return CanHitLegacyCabinet;
-            int bit=CabinetBit431(color);
-            return p.hp==5||(bit==0?p.color!=0:(p.color&bit)!=0);
+            return p.hp==5 || CabinetBit431(color)==0 || AvailableCabinetSlots(p.color,color)!=0;
         }
 
-        void Hit(Piece p,BoardStep step,float time,string activation,bool direct,int color){
+        void Hit(Piece p,BoardStep step,float time,string activation,bool direct,int color,bool clearPetal=true){
             BeginLayerContact(step,activation);
             if(p==null)return;
+            if(UnderBlueprint(p)){HitBlueprint(p,step,time,activation,direct);return;}
+            if(direct && clearPetal)ClearSurfaceLayers(p.x,p.y,step,time,activation);
             int cover=CoverAtStart(step,activation,Key(p.x,p.y));
             if(cover!=0&&cover!=(p.FootprintOwnerId==0?p.id:p.FootprintOwnerId))return;
             if(p.ownerId!=0&&!p.IsAnchor)p=Pieces.Values.FirstOrDefault(q=>q.id==p.ownerId);
@@ -699,10 +862,10 @@ namespace HeartOfTheRain.M46
             if(p.family=="gem"){if(direct)RemoveGem(p,step,time,"power");return;}
             if(p.family=="power"){
                 if(p.CameraBound){
-                    if(direct?step.kind=="power":step.kind=="match")ReleaseCameraPower(p,step,time,activation);
+                    if(direct?IsPowerContact(step,activation):step.kind=="match")ReleaseCameraPower(p,step,time,activation);
                     return;
                 }
-                if(direct&&!protectedSwapBirths.Contains(p.id)&&(!CameraBindingEnabled||!acceptedDamage.Contains(activation+"/"+p.id))&&queued.Add(p.id))
+                if(direct&&!LanternSuppressesContact(p,step,activation)&&!protectedSwapBirths.Contains(p.id)&&(!CameraBindingEnabled||!acceptedDamage.Contains(activation+"/"+p.id))&&queued.Add(p.id))
                     pending.Enqueue(new Activation{kind=p.power,originId=p.id,triggerTime=powerStart+time,triggerOriginId=powerOrigin});
                 return;
             }
@@ -711,13 +874,25 @@ namespace HeartOfTheRain.M46
                 return; // A body hit activates the shell, never its objective or HP.
             }
             if(IgnoresObstacleHit(p)||(!direct&&(p.family=="case"||p.family=="camera"||p.family=="laser"||p.family=="ironseal"||p.family=="millcart"||(p.family=="gate"&&color!=5))))return;
+            if(!direct && (p.family=="stormbell" || p.family=="crownlion" && p.hp==2))return;
             if(!acceptedDamage.Add(activation+"/"+p.id))return;
-            if(Level.IsChapterThree && HitChapterThree(p,step,time,activation,direct))return;
+            if(Level.UsesChapterFourObstacles && (HitFrostWall(p,step,time,activation) || HitChapterFour(p,step,time,activation,direct)))return;
+            if(Level.UsesChapterFiveObstacles && (HitReservoirObstacle(p,step,time,activation) || HitGardenObstacle(p,step,time,activation,direct)))return;
+            if(p.family=="coop"){HitCoop(p,step,time);return;}
+            if(p.family=="snow"){HitSnowman(p,step,time,activation);return;}
+            if(p.family=="stormbell"){HitStormBell(p,step,time,activation);return;}
+            if(p.family=="crownlion"){HitCrownedGuardian(p,step,time,activation);return;}
+            if(p.family=="mummy"){HitMummy(p,step,time,activation);return;}
+            if(Level.UsesChapterThreeObstacles && HitChapterThree(p,step,time,activation,direct))return;
             if(HitAdvanced(p,step,time,activation,direct,color))return;
             if(p.family=="crate"&&Level.crateMatchContactVersion==1){var prior=step.damage.LastOrDefault(d=>d.id==p.id);if(prior!=null)time=Math.Max(time,prior.time+.16f);step.duration=Math.Max(step.duration,time+.24f);}
             int hp=p.hp;p.hp--;if(p.family=="moss")mossHit=true;
             step.damage.Add(new Damage{x=p.x,y=p.y,id=p.id,family=p.family,beforeHP=hp,afterHP=p.hp,time=time,activation=activation});
-            if(p.hp==0){Pieces.Remove(Key(p.x,p.y));GoalDelta(p.family,-1);var old=p.Copy();old.hp=hp;step.removed.Add(new Removed{piece=old,time=time,cause="obstacle"});RevealConcealedPumpkin(p,step,activation);}
+            if(p.hp==0){
+                Pieces.Remove(Key(p.x,p.y));
+                if(Level.IsRewardRound && p.family=="coin") CollectRewardCoin(p,step,time);
+                else GoalDelta(p.family,-1);
+                var old=p.Copy();old.hp=hp;step.removed.Add(new Removed{piece=old,time=time,cause="obstacle"});RevealConcealedPumpkin(p,step,activation);RevealConcealedMummy(p,step,activation);}
         }
         void Adjacent(int x,int y,int color,string id,float time,BoardStep step,List<MillCartContact> carts=null){
             foreach(var offset in D){
@@ -731,30 +906,35 @@ namespace HeartOfTheRain.M46
                 Hit(p,step,time,Level.crateMatchContactVersion==1&&p!=null&&p.family=="crate"?id+"/cell_"+Key(x,y):id,false,color);
             }
         }
-        void ResolveMatches(List<Match> groups,TurnResult result,int preferred=-1,int secondary=-1,int swapRocket=-1,bool protectCreated=false){
+        void ResolveMatches(List<Match> groups,TurnResult result,int preferred=-1,int secondary=-1,int swapRocket=-1,bool protectCreated=false,HashSet<int> landed=null){
             if(groups.Count==0)return;var step=Start("match",.28f,"Match and obstacle contact");
             var carts=Goals.TryGetValue("millcart",out int remainingCarts)&&remainingCarts>0?new List<MillCartContact>():null;
             // Decide every group against the floor state at phase start. A
             // simultaneous neighboring match must not gain coverage just
             // because another group in this same phase spread first.
-            bool[] spreads=CoveredFloor.Count==0||!FloorSpreadAvailable?null:groups.Select(m=>Level.soilMode||m.cells.Any(k=>CoveredFloor.Contains(k)||Pieces.ContainsKey(k)&&floorCarriers.Contains(Pieces[k].id))).ToArray();
+            bool[] spreads=!HasSoilOrCoveredFloor||!FloorSpreadAvailable?null:groups.Select(m=>Level.soilMode||m.cells.Any(k=>CoveredFloor.Contains(k)||Pieces.ContainsKey(k)&&floorCarriers.Contains(Pieces[k].id))).ToArray();
             int groupIndex=0;
             foreach(var m in groups){string id=ActivationId("match");int kind=m.color==VoltColor?-1:CreatedKind(m);if((kind==4||kind==5)&&swapRocket>=0)kind=swapRocket;
+                // The reward round's three-wide center forms horizontal Rockets
+                // from falling vertical fours, reaching both coin wings.
+                if(Level.IsRewardRound && swapRocket<0 && kind==5)kind=4;
                 BeginLayerContact(step,id);
                 // The dragged tile now occupies the gesture destination. If only
                 // its partner matches, use that matching endpoint instead.
                 // A Pod fired by an earlier group can clear or replace every member of this group.
                 int keep=m.cells.Where(k=>Pieces.TryGetValue(k,out var piece)&&piece.IsMatchPiece&&piece.color==m.color)
-                    .OrderBy(k=>Pieces[k].id==preferred?0:Pieces[k].id==secondary?1:2).ThenBy(k=>k).DefaultIfEmpty(-1).First();
+                    .OrderBy(k=>Pieces[k].id==preferred?0:Pieces[k].id==secondary?1:landed?.Contains(Pieces[k].id)==true?2:3).ThenBy(k=>k).DefaultIfEmpty(-1).First();
                 if(keep<0){groupIndex++;continue;}
                 foreach(int k in m.cells.OrderBy(k=>k)){Piece p;if(!Pieces.TryGetValue(k,out p)||!p.IsMatchPiece||p.color!=m.color)continue;Adjacent(p.x,p.y,m.color,id,.05f,step,carts);
-                    if(Level.IsChapterThree && (!Pieces.TryGetValue(k,out var survivor)||survivor!=p||!p.IsMatchPiece))continue;
+                    if(Level.UsesChapterThreeObstacles && (!Pieces.TryGetValue(k,out var survivor)||survivor!=p||!p.IsMatchPiece))continue;
+                    ClearSurfaceLayers(p.x,p.y,step,.05f,id);
                     if(k==keep&&kind>=0){
                         // Square matches alternate Rain and Golden seekers within
                         // this attempt. Count only a power that was actually born.
                         int bornKind=kind==11?(seekerBirthCount++%2==0?11:16):kind;
                         CollectSafeColor(p.color,step,.05f);
-                        p.family="power";p.power=bornKind;p.color=-1;step.created.Add(p.Copy());if(protectCreated)protectedSwapBirths.Add(p.id);
+                        p.family="power";p.power=bornKind;p.color=-1;step.created.Add(p.Copy());
+                        if(protectCreated)protectedSwapBirths.Add(p.id);
                     }
                     else RemoveGem(p,step,.05f,"match");}
                 if(spreads!=null&&spreads[groupIndex])CoverFloor(m.cells,(Level.soilMode?Level.soilClearVersion443>0:Level.floorTransportVersion>=1)?step:null,.05f,id);
@@ -762,16 +942,41 @@ namespace HeartOfTheRain.M46
             }Finish(step,result);
             if(carts!=null)RollMillCarts(carts,result);
         }
-        void ResolveActivation(Activation request,TurnResult result){
+        int chargingOrbId;
+        void MergeRocketIntoOrb(Piece orb,Piece rocket,TurnResult result,HashSet<int> dirty){
+            var merge=Start("orbRocketMerge",.24f,"Rocket joins Rainbow Orb");
+            string activation=ActivationId("orb_merge");
+            ClearSurfaceLayers(rocket.x,rocket.y,merge,0,activation);
+            RemoveGem(rocket,merge,0,"source");
+            RaiseSpikeTrap(rocket.x,rocket.y,merge,0,activation);
+            merge.powerSourceSnapshot=orb.Copy();
+            Finish(merge,result);
+            chargingOrbId=orb.id;
+            try{
+                // The Orb stays at the gesture destination as the partner's lane
+                // refills. A match made by that fall can earn a power before conversion.
+                var landed=Gravity(result);
+                dirty.UnionWith(landed);
+                var matches=Matches(landed);
+                if(matches.Count==0)return;
+                ResolveMatches(matches,result,landed:landed);
+                dirty.UnionWith(Gravity(result));
+            }finally{chargingOrbId=0;}
+        }
+
+        void ResolveActivation(Activation request,TurnResult result,HashSet<int> dirty){
             bool detached=TurtleRollEnabled&&request.consumedSource!=null;
             var origin=detached?request.consumedSource:Pieces.Values.FirstOrDefault(p=>p.id==request.originId);if(origin==null||origin.family!="power"||origin.CameraBound)return;
+            if(!detached&&!request.playerTriggered&&WatchLanternLocksPower(origin)){queued.Remove(origin.id);return;}
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             long work=WorkStart();
 #endif
             var partner=Pieces.Values.FirstOrDefault(p=>p.id==request.partnerId);if(partner!=null&&partner.CameraBound)return;
-            bool spreadsFloor=CoveredFloor.Count>0&&
+            bool spreadsFloor=HasSoilOrCoveredFloor&&
                 (Level.soilMode||CoveredFloor.Contains(Key(origin.x,origin.y))||floorCarriers.Contains(origin.id)||
                  partner!=null&&(CoveredFloor.Contains(Key(partner.x,partner.y))||floorCarriers.Contains(partner.id)));
+            bool mergedRocket=request.kind==8 && request.playerTriggered && partner!=null && Level.UsesChapterFourReferenceRules;
+            if(mergedRocket)MergeRocketIntoOrb(origin,partner,result,dirty);
             var step=Start("power",1,"Power-up activation");step.triggerTime=request.triggerTime;step.triggerOriginId=request.triggerOriginId;powerStart=request.triggerTime;powerOrigin=origin.id;string id=ActivationId("power");
             if(TurtleRollEnabled)step.powerActivationId=id;
             if(detached){
@@ -781,9 +986,11 @@ namespace HeartOfTheRain.M46
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             long planning=WorkStart();
 #endif
-            var live=request.consumedInput??new LiveBoardInput(this,origin,partner,protectedSwapBirths);
+            var live=request.consumedInput??new LiveBoardInput(this,origin,partner,protectedSwapBirths,mergedRocket);
             var plan=request.consumedPlan??LivePowerPlan.Build(this,request,live);step.powerPlan=plan;
             var contacts=LivePowerPlan.Contacts(plan,live,id);step.duration=Math.Max(.5f,Math.Max(plan.settleAfter,contacts.Count>0?contacts.Max(c=>c.time)+.26f:plan.primary+.4f));
+            var refillColumns=BombMummyRefillColumns(request,contacts);
+            List<(Piece reel,Contact contact)> delayedReels=null;
             if(FloorSpreadAvailable&&Goals.ContainsKey("floor")&&!Level.soilMode&&Level.floorTransportVersion>=1)RegisterFloorWave409(step,contacts,origin,partner);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             WorkDone(WorkStage.Planning,planning);
@@ -791,7 +998,7 @@ namespace HeartOfTheRain.M46
             // A passed item has already lost its world body at the crossing.
             // Its detached source/plan may fire from a cell now owned by the
             // Turtle; never remove that new occupant by the old coordinate.
-            if(!detached)RemoveGem(origin,step,0,"source");if(partner!=null)RemoveGem(partner,step,0,"source");
+            if(!detached){ClearSurfaceLayers(origin.x,origin.y,step,0,id);RemoveGem(origin,step,0,"source");RaiseSpikeTrap(origin.x,origin.y,step,0,id);}if(partner!=null&&!mergedRocket){ClearSurfaceLayers(partner.x,partner.y,step,0,id);RemoveGem(partner,step,0,"source");RaiseSpikeTrap(partner.x,partner.y,step,0,id);}
             // Converted bodies are owned by the power-up timeline. Their cells
             // remain visually reserved until all carriers/payloads finish.
             var conversions=(plan.tiles??new ReviewTile[0]).Where(t=>t.convertedAt>=0&&live.CanConvert(t.x,t.y)).ToArray();
@@ -800,16 +1007,29 @@ namespace HeartOfTheRain.M46
                 if(op.Item2==0){var t=(ReviewTile)op.Item3;var p=At(t.x,t.y);if(p!=null&&p.family=="gem")RemoveGem(p,step,t.convertedAt,"convert");continue;}
                 var c=(Contact)op.Item3;var piece=At(c.x,c.y);int sharedOwner=live.SharedOwnerAt(c.x,c.y);
                 BeginLayerContact(step,c.activation);
+                ClearSurfaceLayers(c.x,c.y,step,c.time,c.activation);
                 // Later child projectiles retain their obstacle reservation even
                 // when an earlier child has already released its targeted top cell.
                 if(sharedOwner!=0)piece=Pieces.Values.FirstOrDefault(q=>q.id==sharedOwner);
-                if(c.adjacentColorClear&&piece!=null&&piece.family=="gem")Adjacent(c.x,c.y,c.color,c.activation,c.time,step);
-                Hit(piece,step,c.time,c.activation,true,c.color);
+                if(c.adjacentColorClear&&piece!=null&&piece.family=="gem"){
+                    Adjacent(c.x,c.y,c.color,c.activation,c.time,step);
+                    // A neighboring reservoir can replace this gem with a capsule or a fish.
+                    // The finishing color clear belongs only to the gem present at contact.
+                    if(Level.UsesChapterFiveReferenceRules && At(c.x,c.y)!=piece)piece=null;
+                }
+                var delayed=ReelAfterMummyRefill(piece,c.activation,refillColumns);
+                if(delayed==null)Hit(piece,step,c.time,c.activation,true,c.color);
+                else {
+                    if(delayedReels==null)delayedReels=new List<(Piece,Contact)>();
+                    if(!delayedReels.Any(entry=>entry.reel.id==delayed.id))delayedReels.Add((delayed,c));
+                }
+                RaiseSpikeTrap(c.x,c.y,step,c.time,c.activation);
                 if(spreadsFloor&&Level.soilMode&&Level.soilClearVersion443>0)CoverFloor(new[]{Key(c.x,c.y)},step,c.time,c.activation);
             }
             RetractOpeningEmeralds(step,origin,id,step.duration);
             if(spreadsFloor&&(Level.soilMode?Level.soilClearVersion443==0:Level.floorTransportVersion==0))CoverFloor(contacts.Select(c=>Key(c.x,c.y)));
             Finish(step,result);
+            if(delayedReels!=null)DischargeReelsAfterMummyRefill(delayedReels,refillColumns,result,dirty);
             FlushTurtleBodyContacts(result);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             WorkDone(WorkStage.Activation,work);
@@ -826,6 +1046,7 @@ namespace HeartOfTheRain.M46
             // Separate snapshots retain the elbow in each path for playback.
             while(true){
                 VerticalGravity(result,dirty);
+                if(Level.UsesChapterFiveReferenceRules && Goals.ContainsKey("riverfish") && DropFishCapsules(result,dirty))continue;
                 BoardStep slide=null;var used=new HashSet<int>();
                 // Newly vacated sources belong to the next vertical pass, not
                 // this wave. Otherwise upstream bodies can move before the hit
@@ -837,10 +1058,11 @@ namespace HeartOfTheRain.M46
                         int sx=x+(side==0?-1:1),entry=y;
                         if((Level.spiritRefillVersion==1||Level.eggBedTransportVersion455==1||Level.chapterTwoReferenceVersion==1))while(Inside(x,entry+1)&&At(x,entry+1)?.family=="violet")entry++;
                         var source=At(sx,entry+1);var corner=At(sx,entry);
-                        // Never cross a mask hole or a corner sealed by two
-                        // fixed cells. Delivered jars must remain on their exit.
+                        // The Chapter 6 cabinet maze feeds diagonally around
+                        // the corners of its two-cell furniture (level 266).
                         bool spiritCorner=corner!=null&&((Level.spiritRefillVersion==1||Level.eggBedTransportVersion455==1)&&(corner.family=="ghostbox"||corner.family=="violet")||Level.chapterTwoReferenceVersion==1&&corner.family=="violet");
-                        if(!CanFall(source)||used.Contains(source.id)||!Inside(sx,entry)||(corner!=null&&!CanFall(corner)&&!spiritCorner)||(source.family=="pail"&&Exits.Contains(Key(sx,entry+1))))continue;
+                        bool cabinetCorner=corner?.family=="cabinet"&&At(x,entry+1)?.family=="cabinet"&&Level.UsesChapterSixObstacles;
+                        if(!CanFall(source)||used.Contains(source.id)||!Inside(sx,entry)||(corner!=null&&!CanFall(corner)&&!spiritCorner&&!cabinetCorner)||(source.family=="pail"&&Exits.Contains(Key(sx,entry+1)))||source.family=="watchlantern")continue;
                         if(crystalLanes.Contains(x)&&source.family!="gem"&&source.family!="power")continue;
                         if(slide==null)slide=Start("gravity",.2f,"Slide beneath obstacles");
                         Pieces.Remove(Key(sx,entry+1));used.Add(source.id);
@@ -900,11 +1122,30 @@ namespace HeartOfTheRain.M46
             WorkDone(WorkStage.Vertical,work);
 #endif
         }
+        // The two recorded Rain Key swaps have scripted refills. Match the actual
+        // cleared line before substituting the photographed colors on this turn.
+        int RainKeyLessonRefillStage(TurnResult turn)
+        {
+            if (Level.globalLevel != 305 || !Level.IsChapterSeven || Turn < 1 || Turn > 2 ||
+                turn.steps.Count == 0 || turn.steps[0].kind != "swap" || turn.steps.Any(s => s.kind == "gravity")) return 0;
+            int sx = Turn == 1 ? 4 : 5, sy = Turn == 1 ? 9 : 10;
+            if (!turn.steps[0].motion.Any(m => m.fromX == sx && m.fromY == sy && m.toX == 5 && m.toY == 9)) return 0;
+            var cleared = turn.steps.SelectMany(s => s.removed).Select(r => r.piece).Where(p => p.family == "gem").ToArray();
+            if (cleared.Length != 3) return 0;
+            if (Turn == 1 && cleared.All(p => p.color == 4 && p.x == 5 && p.y >= 8 && p.y <= 10)) return 1;
+            if (Turn == 2 && cleared.All(p => p.color == 5 && p.y == 9 && p.x >= 3 && p.x <= 5)) return 2;
+            return 0;
+        }
+
         // A mask gap is empty space in a reference column, while a fixed
         // obstacle blocks it. New pieces still originate above its top entrance.
-        void ReferenceVerticalGravity(TurnResult result,HashSet<int> dirty){
+        void ReferenceVerticalGravity(TurnResult result,HashSet<int> dirty,HashSet<int> selectedColumns=null){
             BoardStep step=null;
+            int reelLessonStage=ReelLessonStage(result);
+            var iceLessonRefill=IceLessonRefill(result);
+            int rainKeyLesson=RainKeyLessonRefillStage(result);
             for(int x=0;x<Level.columns;x++){
+                if(selectedColumns!=null&&!selectedColumns.Contains(x))continue;
                 var rows=Active.Where(key=>key%Level.columns==x).Select(key=>key/Level.columns).OrderBy(y=>y).ToArray();
                 if(rows.Length==0)continue;
                 int entrance=rows[rows.Length-1],segmentTop=-1;
@@ -912,7 +1153,7 @@ namespace HeartOfTheRain.M46
                 void Compact(){
                     if(slots.Count==0)return;
                     var pieces=slots.Select(y=>At(x,y)).Where(piece=>piece!=null).ToArray();
-                    bool refill=Level.IsChapterThree ? Spawns.Contains(Key(x,segmentTop)) :
+                    bool refill=Level.IsChapterThree || Level.UsesChapterFourReferenceRules ? ReferenceInlet(x,segmentTop) :
                         segmentTop==entrance&&Spawns.Contains(Key(x,entrance));
                     bool changed=refill&&pieces.Length<slots.Count;
                     for(int i=0;i<pieces.Length;i++)if(pieces[i].y!=slots[i])changed=true;
@@ -927,13 +1168,18 @@ namespace HeartOfTheRain.M46
                         if(from!=to){step.motion.Add(new Motion{id=piece.id,fromX=x,fromY=from,toX=x,toY=to});dirty.Add(piece.id);}
                     }
                     if(refill)for(int offset=0;target<slots.Count;target++,offset++){
-                        int to=slots[target];var piece=NewReferenceRefillPiece(x,to);Pieces.Add(Key(x,to),piece);
+                        int to=slots[target];var piece=NewReferenceRefillPiece(x,to,segmentTop);
+                        if(reelLessonStage>=0){int color=ReelLessonRefill(reelLessonStage,x,to);if(color>=0)piece.color=color;}
+                        if(iceLessonRefill!=null && to==10 && x>=3 && x<=5)piece.color=iceLessonRefill[x-3];
+                        if(rainKeyLesson==1 && x==5 && to>=8)piece.color=to==10?5:to==9?1:4;
+                        if(rainKeyLesson==2 && to==10 && x>=3 && x<=5)piece.color=x==4?5:2;
+                        Pieces.Add(Key(x,to),piece);
                         step.motion.Add(new Motion{id=piece.id,fromX=x,fromY=segmentTop+1+offset,toX=x,toY=to,spawned=true});dirty.Add(piece.id);
                     }
                     slots.Clear();
                 }
                 foreach(int y in rows){
-                    if(Level.IsChapterThree && segmentTop>=0 && Spawns.Contains(Key(x,segmentTop))){
+                    if((Level.IsChapterThree || Level.UsesChapterFourReferenceRules) && segmentTop>=0 && ReferenceInlet(x,segmentTop)){
                         Compact();segmentTop=-1;
                     }
                     var piece=At(x,y);
@@ -945,8 +1191,14 @@ namespace HeartOfTheRain.M46
             if(step!=null)Finish(step,result);
         }
         bool Deliver(TurnResult result){
-            var jars=Pieces.Values.Where(p=>p.family=="pail"&&Exits.Contains(Key(p.x,p.y))).ToArray();if(jars.Length==0)return false;
-            var step=Start("deliver",.8f,"Restoration jar delivered");foreach(var p in jars){RemoveGem(p,step,.7f,"delivery");GoalDelta("pail",-1);}Finish(step,result);return true;
+            var arrivals=Pieces.Values.Where(p=>(p.family=="pail"||p.family=="watchlantern")&&Exits.Contains(Key(p.x,p.y))&&!UnderBlueprint(p)).ToArray();if(arrivals.Length==0)return false;
+            bool lanternDelivery=arrivals.Any(p=>p.family=="watchlantern");
+            var step=Start("deliver",lanternDelivery?1.30f:.8f,lanternDelivery?"Watch Lantern delivered":"Restoration jar delivered");
+            foreach(var p in arrivals){
+                RemoveGem(p,step,.7f,"delivery");GoalDelta(p.family,-1);
+                if(p.family=="watchlantern")step.collections.Add(new GoalCollection{family=p.family,x=p.x,y=p.y,launch=.70f,arrival=1.30f});
+            }
+            Finish(step,result);return true;
         }
         static bool SingleRocket(Activation a)=>a.partnerId<0&&(a.kind==4||a.kind==5);
         static bool RefillsBetweenChainedPowers(Activation resolved,Activation next,TurnResult result,int firstStep){
@@ -961,7 +1213,7 @@ namespace HeartOfTheRain.M46
                 FlushTurtleBodyContacts(result);
                 while(pending.Count>0){
                     var resolving=pending.Dequeue();int firstStep=result.steps.Count;
-                    ResolveActivation(resolving,result);
+                    ResolveActivation(resolving,result,dirty);
                     if(result.steps.Count>512){Status="Resolution limit";break;}
                     // Level 51's retained two-Rocket chain lets an existing
                     // survivor enter the cleared lane before the child strikes.
@@ -973,19 +1225,35 @@ namespace HeartOfTheRain.M46
                         dirty.UnionWith(Gravity(result));
                         Deliver(result);DeliverMillCarts(result);
                     }
-                }FinishFloorWaves409();powerStart=0;powerOrigin=0;protectedSwapBirths.Clear();
+                }FinishFloorWaves409(result);powerStart=0;powerOrigin=0;protectedSwapBirths.Clear();
+                ReleaseEmbeddedFrostWall(result);
                 if(Status!="Playing")break;
                 // Collection is a separate phase so new gems cannot enter a jar
                 // cell while its approved collection sprite still occupies it.
                 if(Deliver(result)||DeliverMillCarts(result))continue;
                 dirty.UnionWith(Gravity(result));if(Deliver(result)||DeliverMillCarts(result))continue;
+                if(CaptureLandedBloomPowers(result))continue;
+                if(revealedGems?.Count>0){dirty.UnionWith(revealedGems);revealedGems.Clear();}
                 if(generatedVoltIds.Count!=0){dirty.UnionWith(generatedVoltIds);generatedVoltIds.Clear();}
-                var matches=Matches(dirty);if(matches.Count==0)break;ResolveMatches(matches,result);dirty.Clear();
+                var matches=Matches(dirty);
+                if(matches.Count==0){
+                    if(deferredStartingPowers!=null && GoalPending("bloom")){
+                        DeliverDeferredStartingPowers(result);
+                        if(CaptureLandedBloomPowers(result))continue;
+                    }
+                    break;
+                }
+                ResolveMatches(matches,result);dirty.Clear();
             }
             if(Status=="Playing"){
-                if(Goals.Values.All(n=>n==0))Status="Won";
+                if(advanceThreatClock)MendChapterFourTrellises(result);
+                if(advanceThreatClock)RelightWatchLanterns(result);
+                if(advanceThreatClock && coopPeriod>0)RotateCoops(result);
+                if(advanceThreatClock && snow!=null)GrowSnowmen(result);
+                DeliverDeferredStartingPowers(result);
+                if(AllGoalsComplete)Status="Won";
                 else if(Moves==0)Status="Out of moves";
-                else {if(advanceThreatClock){Regrow(result);AdvanceCameraBinding(result);}if(!Pieces.Values.Any(p=>p.family=="power"&&!p.CameraBound)&&!HasLegalSwap())Shuffle(result);}
+                else {if(advanceThreatClock){Regrow(result);AdvanceCameraBinding(result);}if(!Pieces.Values.Any(CanActivatePower)&&!HasLegalSwap())Shuffle(result);}
             }
             var end=Start("settled",.06f,Status);Finish(end,result);
         }

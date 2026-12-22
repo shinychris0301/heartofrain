@@ -1,0 +1,294 @@
+{
+  "engine": "2022.3.62f3",
+  "guest": "HeartRainChapter3Text376",
+  "instances": 1,
+  "package": "com.heartoftherain.chapter4review",
+  "versionCode": 13,
+  "apkSHA256": "443ba96fa4a2781bfab2bb24c23f047ef679da3a46eeae84a1f5a211c0c3cb7a",
+  "speed": 1,
+  "fixtures": [
+    {
+      "level": 181,
+      "seed": 1978651027,
+      "move": {
+        "kind": "swap",
+        "ax": 3,
+        "ay": 2,
+        "bx": 4,
+        "by": 2,
+        "sx": 356.81817626953125,
+        "sy": 1104.5455322265625,
+        "ex": 450.0,
+        "ey": 1104.5455322265625
+      },
+      "moves": [
+        25,
+        24
+      ],
+      "openingGoals": {
+        "petal": 0
+      },
+      "goals": {
+        "petal": 0
+      },
+      "anchorsBefore": [
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          1,
+          2,
+          7
+        ],
+        [
+          2,
+          1,
+          9
+        ],
+        [
+          6,
+          1,
+          9
+        ],
+        [
+          7,
+          2,
+          7
+        ],
+        [
+          8,
+          3,
+          5
+        ]
+      ],
+      "anchorsAfter": [
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          1,
+          2,
+          7
+        ],
+        [
+          2,
+          1,
+          6
+        ],
+        [
+          6,
+          1,
+          5
+        ],
+        [
+          7,
+          2,
+          6
+        ],
+        [
+          8,
+          3,
+          5
+        ]
+      ],
+      "retracted": [
+        [
+          [
+            2,
+            1
+          ],
+          9,
+          6
+        ],
+        [
+          [
+            6,
+            1
+          ],
+          9,
+          5
+        ],
+        [
+          [
+            7,
+            2
+          ],
+          7,
+          6
+        ]
+      ],
+      "released": [],
+      "opening": "L181-Opening.webp",
+      "settled": "L181-Settled.webp",
+      "recording": {
+        "name": "L181-Reel.mp4",
+        "duration": 7.538067,
+        "width": 540,
+        "height": 960,
+        "averageFrameRate": "4050000/113071",
+        "source": "Android screenrecord",
+        "secondsFromLaunchToTouchRequest": 1.062,
+        "localCapture": "E:/HOTR_BuildTemp/BlossomReelReview/AndroidReelQA13/L181-Reel.mp4"
+      },
+      "filesSHA256": {
+        "L181-Opening.webp": "49495f532860765779c8d5edf0cfcbea848a42d04ee39786d35f2f5d6ab91421",
+        "L181-Settled.webp": "b471c42ef15e6b87de2ed0441090fd21220f641f080031eab0598c8293534871",
+        "L181-Reel.mp4": "9ddebd85a0af1b88361e7f02f611c991fd1858249cfc84be1e43aea0f7a57daf"
+      }
+    },
+    {
+      "level": 182,
+      "seed": 53613512,
+      "move": {
+        "kind": "swap",
+        "ax": 8,
+        "ay": 8,
+        "bx": 8,
+        "by": 9,
+        "sx": 825.5556030273438,
+        "sy": 496.388916015625,
+        "ex": 825.5556030273438,
+        "ey": 402.5
+      },
+      "moves": [
+        40,
+        39
+      ],
+      "openingGoals": {
+        "crate": 36,
+        "petal": 0
+      },
+      "goals": {
+        "crate": 24,
+        "petal": 24
+      },
+      "anchorsBefore": [
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          4,
+          4
+        ],
+        [
+          0,
+          5,
+          4
+        ],
+        [
+          7,
+          0,
+          4
+        ],
+        [
+          7,
+          1,
+          4
+        ],
+        [
+          7,
+          2,
+          4
+        ],
+        [
+          7,
+          6,
+          4
+        ],
+        [
+          7,
+          7,
+          4
+        ],
+        [
+          7,
+          8,
+          4
+        ]
+      ],
+      "anchorsAfter": [
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          4,
+          4
+        ],
+        [
+          0,
+          5,
+          4
+        ],
+        [
+          7,
+          0,
+          4
+        ],
+        [
+          7,
+          1,
+          4
+        ],
+        [
+          7,
+          2,
+          4
+        ]
+      ],
+      "retracted": [],
+      "released": [
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "opening": "L182-Opening.webp",
+      "settled": "L182-Settled.webp",
+      "recording": {
+        "name": "L182-Reel.mp4",
+        "duration": 7.586478,
+        "width": 540,
+        "height": 960,
+        "averageFrameRate": "19890000/682783",
+        "source": "Android screenrecord",
+        "secondsFromLaunchToTouchRequest": 1.062,
+        "localCapture": "E:/HOTR_BuildTemp/BlossomReelReview/AndroidReelQA13/L182-Reel.mp4"
+      },
+      "filesSHA256": {
+        "L182-Opening.webp": "3bbee2be13b98e7d1eeea359ffda44d5966a694aa89c631681cb5ebbfe87d05a",
+        "L182-Settled.webp": "38611bc6f362f8bd7dde7ab38b809f4dd2ded5a09e7ad21e5eb70d7d6d404dc3",
+        "L182-Reel.mp4": "1379a896e3bec5ddf631373e052a17e94f6b5db3b61bd0b6378116d9f59dafe0"
+      }
+    }
+  ],
+  "runtimeSHA256": "cda922858310ee528e01871f58deb8cd7f62ce19402751ef60ccb1c6c071d824",
+  "apk": "E:/HOTR_BuildTemp/BlossomReelReview/AndroidQA13/GoldenHeart-Chapter4-Review.apk",
+  "reviewClips": [
+    {
+      "file": "Level181-Winding.mp4",
+      "sha256": "b639a771088d209026cf149bfc6f7888984ba2e2618dbb73dab6e6bc8f29ddec"
+    },
+    {
+      "file": "Level182-ReleaseComparison.mp4",
+      "sha256": "712568a5a917c3411bc1468ca2c398dfcce8b409bc0dac7925ce2b368d3c3715"
+    }
+  ]
+}

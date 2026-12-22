@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "unity": "2022.3.62f3",
+  "width": 720,
+  "height": 1600,
+  "cases": [
+    {
+      "completed": 350,
+      "storedLevel": 350,
+      "presentedChapter": 8,
+      "coinsBefore": 7250,
+      "coinsAfter": 8250,
+      "displayedLevel": 351,
+      "openedLevel": 351,
+      "frontier": false,
+      "paidOnce": true,
+      "frames": [
+        {
+          "file": "Chapter8-Opening.webp",
+          "pngSha256": "c43da56f97a1a395053d908300d3b657c4e3062556066bb5f430c01e8c87c409",
+          "webpSha256": "ccaca5c90938f67839391cb93e410a17674c1a8c7da55150fe0f68239d77962e"
+        },
+        {
+          "file": "Chapter7-Reward.webp",
+          "pngSha256": "41682212e687d1801686f215a02de4897ea640d26f14a56f71d7bb3e6e50f2ad",
+          "webpSha256": "b888bb44d68b1fe1aedd745ab2582d844a26d3456227dc957d999474cdd71057"
+        },
+        {
+          "file": "Level351-Preview.webp",
+          "pngSha256": "3dcfe11d62c4dcd64d20e997fc43a5dfc1b874d69a76090afc05b3c28e08d91c",
+          "webpSha256": "894118f41922ffd3e172b369f01d0a95b267dbb9038f4234d901fa985128f849"
+        },
+        {
+          "file": "Level351-Gameplay.webp",
+          "pngSha256": "4ccb4e18f950400930c3533b4d0f225bebe56e7aee8bb154c47fa1c57f7d3303",
+          "webpSha256": "ca49d2fedcf448a4d653294376bc1f2c5c437cb84b6f89bda668da189ceabf59"
+        }
+      ],
+      "levelDefinition": "Unity/Assets/HeartOfTheRain/M47/Data/Levels/C08_L351.json",
+      "startedAttemptConfigSHA256": "57f44902f100cbbe00099c1f15bb26ffaf8245f5d3117491005896c2967f5cf1"
+    },
+    {
+      "completed": 400,
+      "storedLevel": 400,
+      "presentedChapter": 9,
+      "coinsBefore": 8250,
+      "coinsAfter": 9250,
+      "displayedLevel": 401,
+      "openedLevel": 0,
+      "frontier": true,
+      "paidOnce": true,
+      "frames": [
+        {
+          "file": "Chapter9-Opening.webp",
+          "pngSha256": "0334676897e68056412001afdbed245619ed1d587472b2740d92bf5ab39cb6f7",
+          "webpSha256": "4844a2bc1e1d8d5643c5bc731d7dfd0cfc49dca3bd1edb210aebc758a508684b"
+        },
+        {
+          "file": "Chapter8-Reward.webp",
+          "pngSha256": "741cb90e9fad5ed839a2474b6d5a2aa1a50bd1d4fc6d4a2a1a45543029a4d018",
+          "webpSha256": "e2b474abfc9a287d09f5e7d001417abb9029dd7f2d8d44e39471fa5e1467a35c"
+        },
+        {
+          "file": "Level401-Frontier.webp",
+          "pngSha256": "10ecec6228ed6ad8909246ae3350344415f5ed9c864ca3aa1ee27c5286bebcdb",
+          "webpSha256": "e319899b47f80cf89944e3a7039bd5a608a6864e9102285a5a3995c482025ae9"
+        }
+      ]
+    }
+  ],
+  "unityLogSha256": "54b13d554b17d02ba04b5a3e83137d6f5a4b2e8d0636c02be6be6855f2cc225b"
+}

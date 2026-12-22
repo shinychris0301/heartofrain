@@ -1,0 +1,170 @@
+{
+  "host": "Managed .NET 10 presentation timeline probe",
+  "baseline": true,
+  "routeArchiveSHA256": "63df6f424942911775023ac799a3c40fa9baae02c5b33f4b11ee9cf76fe97587",
+  "assemblySHA256": "a1adad86d4869f0c59581bf2ec1602ca09bd8461baeab97e4f0eb103988ee028",
+  "probeSHA256": "c4b4641a8b73592c351866057177d71d2fede8b2812d93f9f1f483c6b19e8fe6",
+  "passes": 135,
+  "moves": 2165,
+  "samples": 225141,
+  "hz": 24,
+  "invalid": 39,
+  "placements": 840,
+  "inChain": 78,
+  "early": 65,
+  "flightErrors": 9,
+  "order453": [
+    "rainlight",
+    "crate",
+    "goldenegg"
+  ],
+  "witnesses": [
+    {
+      "seed": 454173,
+      "turn": 10,
+      "x": 8,
+      "y": 3,
+      "placed": 2.8446317,
+      "cleared": 1.7096313,
+      "launch": 1.7096313,
+      "arrival": 1.7096313
+    }
+  ],
+  "faults": [
+    {
+      "level": 453,
+      "seed": 453037,
+      "badCount": 0,
+      "minimum": 0,
+      "badOrder": 1324,
+      "badTimings": 0,
+      "badFlights": 0
+    },
+    {
+      "level": 453,
+      "seed": 453109,
+      "badCount": 0,
+      "minimum": 0,
+      "badOrder": 1445,
+      "badTimings": 0,
+      "badFlights": 0
+    },
+    {
+      "level": 453,
+      "seed": 453173,
+      "badCount": 0,
+      "minimum": 0,
+      "badOrder": 1428,
+      "badTimings": 0,
+      "badFlights": 0
+    },
+    {
+      "level": 454,
+      "seed": 454037,
+      "badCount": 0,
+      "minimum": 0,
+      "badOrder": 0,
+      "badTimings": 4,
+      "badFlights": 2
+    },
+    {
+      "level": 454,
+      "seed": 454109,
+      "badCount": 24,
+      "minimum": -9,
+      "badOrder": 0,
+      "badTimings": 19,
+      "badFlights": 2
+    },
+    {
+      "level": 454,
+      "seed": 454173,
+      "badCount": 15,
+      "minimum": -16,
+      "badOrder": 0,
+      "badTimings": 22,
+      "badFlights": 2
+    },
+    {
+      "level": 465,
+      "seed": 465173,
+      "badCount": 0,
+      "minimum": 0,
+      "badOrder": 0,
+      "badTimings": 3,
+      "badFlights": 0
+    },
+    {
+      "level": 475,
+      "seed": 475109,
+      "badCount": 0,
+      "minimum": 0,
+      "badOrder": 0,
+      "badTimings": 1,
+      "badFlights": 1
+    },
+    {
+      "level": 475,
+      "seed": 475173,
+      "badCount": 0,
+      "minimum": 0,
+      "badOrder": 0,
+      "badTimings": 5,
+      "badFlights": 0
+    },
+    {
+      "level": 481,
+      "seed": 481037,
+      "badCount": 0,
+      "minimum": 0,
+      "badOrder": 0,
+      "badTimings": 2,
+      "badFlights": 0
+    },
+    {
+      "level": 481,
+      "seed": 481109,
+      "badCount": 0,
+      "minimum": 0,
+      "badOrder": 0,
+      "badTimings": 3,
+      "badFlights": 0
+    },
+    {
+      "level": 481,
+      "seed": 481173,
+      "badCount": 0,
+      "minimum": 0,
+      "badOrder": 0,
+      "badTimings": 1,
+      "badFlights": 0
+    },
+    {
+      "level": 485,
+      "seed": 485109,
+      "badCount": 0,
+      "minimum": 0,
+      "badOrder": 0,
+      "badTimings": 1,
+      "badFlights": 0
+    },
+    {
+      "level": 491,
+      "seed": 491037,
+      "badCount": 0,
+      "minimum": 0,
+      "badOrder": 0,
+      "badTimings": 3,
+      "badFlights": 1
+    },
+    {
+      "level": 491,
+      "seed": 491173,
+      "badCount": 0,
+      "minimum": 0,
+      "badOrder": 0,
+      "badTimings": 1,
+      "badFlights": 1
+    }
+  ]
+}

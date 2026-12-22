@@ -29,7 +29,7 @@ namespace HeartOfTheRain.Verification {
         public static void Run(){
             var report=new Report();string path=Environment.GetEnvironmentVariable("HOTR_REVIEW292_LEVEL14_OUTPUT");
             try{
-                Need(!string.IsNullOrWhiteSpace(path)&&Path.GetFullPath(path).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: output required");
+                Need(!string.IsNullOrWhiteSpace(path)&&Path.GetFullPath(path).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: output required");
                 var source=AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HeartOfTheRain/M47/Data/Levels/C01_L014_VioletCandidate_R1.json");
                 Need(source,"Candidate JSON is missing");var level=JsonUtility.FromJson<LevelData>(source.text);
                 var active=AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HeartOfTheRain/M47/Data/Levels/C01_L014.json");

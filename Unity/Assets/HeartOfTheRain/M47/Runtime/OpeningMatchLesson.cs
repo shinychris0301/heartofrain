@@ -11,11 +11,22 @@ namespace HeartOfTheRain.M47
         Cell lessonFrom, lessonTo;
         int hammerStage;
         public bool EarlyMatchActive => lessonFrom != null;
-        public static bool HasMatchLesson(int level) => level==1 || level==4 || level==5 || level==10;
+        public static bool HasMatchLesson(int level) => level==1 || level==4 || level==5 || level==10 ||
+            IsChapterFourMatchLesson(level) || IsGardenLesson(level);
 
         public void BeginMatchLesson()
         {
             if(board==null || board.Turn!=0 || !HasMatchLesson(CurrentLevel))return;
+            if(IsGardenLesson(CurrentLevel))
+            {
+                BeginGardenLesson();
+                return;
+            }
+            if(IsChapterFourMatchLesson(CurrentLevel))
+            {
+                BeginChapterFourMatchLesson();
+                return;
+            }
             Cell from, to;
             switch(CurrentLevel)
             {
@@ -41,11 +52,21 @@ namespace HeartOfTheRain.M47
 
         bool LessonSwipe(int x,int y,int tx,int ty) => lessonTo!=null &&
             (lessonFrom.x==x && lessonFrom.y==y && lessonTo.x==tx && lessonTo.y==ty ||
-             lessonTo.x==x && lessonTo.y==y && lessonFrom.x==tx && lessonFrom.y==ty);
+             (!IsChapterFourMatchLesson(CurrentLevel) && !IsGardenLesson(CurrentLevel) && lessonTo.x==x && lessonTo.y==y && lessonFrom.x==tx && lessonFrom.y==ty));
 
         void AdvanceMatchLesson(TurnResult result)
         {
             lessonFrom=lessonTo=null;
+            if(IsGardenLesson(CurrentLevel))
+            {
+                if((CurrentLevel==231 || CurrentLevel==305) && board.Turn==1) BeginGardenLesson();
+                return;
+            }
+            if(IsChapterFourMatchLesson(CurrentLevel))
+            {
+                if(board.Turn==1 && (CurrentLevel==161 || CurrentLevel==185)) BeginChapterFourMatchLesson();
+                return;
+            }
             if(CurrentLevel!=5)return;
             var seeker=CreatedSeeker(board,result);
             if(seeker!=null)lessonFrom=new Cell(seeker.x,seeker.y);
@@ -70,6 +91,8 @@ namespace HeartOfTheRain.M47
         };
         string MatchLessonCaption()
         {
+            if(IsGardenLesson(CurrentLevel)) return GardenLessonCaption();
+            if(IsChapterFourMatchLesson(CurrentLevel)) return ChapterFourMatchLessonCaption();
             int index=CurrentLevel==1?0:CurrentLevel==4?1:CurrentLevel==10?4:lessonTo==null?3:2;
             return MatchInstructions[index][Mathf.Clamp(GameLocale.Current,0,4)];
         }

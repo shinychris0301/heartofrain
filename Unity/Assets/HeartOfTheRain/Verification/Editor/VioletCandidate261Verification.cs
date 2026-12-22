@@ -67,7 +67,7 @@ namespace HeartOfTheRain.Verification {
                 report.status="PASS_VIOLET_CANDIDATE261";
             }catch(Exception error){report.error=error.ToString();report.status="FAIL_VIOLET_CANDIDATE261";}
             var output=Environment.GetEnvironmentVariable("HOTR_VIOLET261_OUT");
-            if(string.IsNullOrEmpty(output))throw new InvalidOperationException("Explicit E: output required");
+            if(string.IsNullOrEmpty(output))throw new InvalidOperationException("Explicit F: output required");
             Directory.CreateDirectory(output);
             File.WriteAllText(Path.Combine(output,"VioletCandidate_Checks.json"),JsonUtility.ToJson(report,true));
             EditorApplication.Exit(report.error==""?0:1);

@@ -1,0 +1,142 @@
+{
+  "status": "PASS",
+  "renderer": "GameplayScreen",
+  "width": 720,
+  "height": 1600,
+  "frames": [
+    {
+      "file": "Frames/Volt-InFlight.webp",
+      "phase": "powerFall",
+      "level": 151,
+      "fragments": 102,
+      "visibleDraws": 218,
+      "eventTime": 2.553328514099121,
+      "phaseTime": 2.4733285903930664,
+      "originalSHA256": "c600598b5b6f19d30f119932614b342339488e216bb44055a9a7db6e9fe2593e",
+      "reviewSHA256": "11993f3daebff88542c3d4ffc24d2df86a9583bd4f461cf8232b37935f900223"
+    },
+    {
+      "file": "Frames/Volt-Landing.webp",
+      "phase": "powerFall",
+      "level": 151,
+      "fragments": 99,
+      "visibleDraws": 189,
+      "eventTime": 2.553328514099121,
+      "phaseTime": 2.6433284282684326,
+      "originalSHA256": "4a354f9269396a029df21284e0d43cdd5afcfcf78dda0267dbc076ffc9922d73",
+      "reviewSHA256": "ff28f523370d158502d3c0b15eafa7a6407fdb15e507e03d8e029804112a0ea5"
+    },
+    {
+      "file": "Frames/Launcher-PodWake.webp",
+      "phase": "powerFall",
+      "level": 152,
+      "fragments": 163,
+      "visibleDraws": 286,
+      "eventTime": 2.707409381866455,
+      "phaseTime": 2.6374094486236572,
+      "originalSHA256": "1c51579641fe5e3ad58eff94e5dd1046cc1dfb13db823dda69de8d4d1a5a9cea",
+      "reviewSHA256": "fbdefa0f4fe0cde27329e7fdee86c39ca99b6a1b4cd3181e9ff8284e0dddfcd9"
+    },
+    {
+      "file": "Frames/Launcher-PodContact.webp",
+      "phase": "powerFall",
+      "level": 152,
+      "fragments": 175,
+      "visibleDraws": 327,
+      "eventTime": 2.707409381866455,
+      "phaseTime": 2.8074092864990234,
+      "originalSHA256": "f5fc9030076b22036c3e04dd64493deaad3bf767f514ba3ff3e9fc09e0c30d8d",
+      "reviewSHA256": "54e928b4864563250b94218f4a2b8ee77cad44cbb9874a686c192115a5dc9f41"
+    },
+    {
+      "file": "Frames/SpiritBox-BeforeReveal.webp",
+      "phase": "powerFall",
+      "level": 153,
+      "fragments": 0,
+      "visibleDraws": 80,
+      "eventTime": 2.9502978324890137,
+      "phaseTime": 2.920297861099243,
+      "originalSHA256": "68b1928fb546ce61d8ed9f9eb908dcc9ef82f0119078bfee8ae9ae22115a95c4",
+      "reviewSHA256": "d98a0ef0e772c22754c95fed372aaebd8818a5800879d141d56ef1ec9b54bde4"
+    },
+    {
+      "file": "Frames/SpiritBox-KnightReveal.webp",
+      "phase": "powerFall",
+      "level": 153,
+      "fragments": 322,
+      "visibleDraws": 450,
+      "eventTime": 2.9502978324890137,
+      "phaseTime": 3.0902979373931885,
+      "originalSHA256": "c17b9333986a4e41c3b9ca28929a9fb6b24345045206ee13483054e2ff2352f8",
+      "reviewSHA256": "3da9331ddbcaf04d226d0917e495a48c4ec5c63636a7da30b6b6f134e764c2af"
+    },
+    {
+      "file": "Frames/Kingfisher-SandstoneScatter.webp",
+      "phase": "powerFall",
+      "level": 160,
+      "fragments": 19,
+      "visibleDraws": 107,
+      "eventTime": 1.9633334875106812,
+      "phaseTime": 2.1433334350585938,
+      "originalSHA256": "8a95638e153ebbdfe9c26f87e9ddcb6e25efa55e06cd8d820649ca7bbaa12bc5",
+      "reviewSHA256": "c98873e4e442b33f84dbf02677d1ce31ee264cbab70dd5d059a60d56588c7638"
+    },
+    {
+      "file": "Frames/Camera-LensScatter.webp",
+      "phase": "powerFall",
+      "level": 160,
+      "fragments": 38,
+      "visibleDraws": 124,
+      "eventTime": 3.7003695964813232,
+      "phaseTime": 3.8903696537017822,
+      "originalSHA256": "76159b284600e76e7db943ab080eda7d858ff908f476aaf5d6bb948c2ebaaa7b",
+      "reviewSHA256": "28ea39997c76a7a989300cd37740e4e1e7d5fa8bc58ea409709b30317ee58b08"
+    },
+    {
+      "file": "Frames/Coil-ReadyToCharge.webp",
+      "phase": "idle",
+      "level": 189,
+      "fragments": 0,
+      "visibleDraws": 119,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "e6a227c58814d19a384fa6b9785cbbf37aeff6aa720bc76d285a40fe36d99829",
+      "reviewSHA256": "e1d3a73f00181150a0c478028f8e212a61bc46f780db55f4a2661825752ba5d4"
+    },
+    {
+      "file": "Frames/Coil-Spent.webp",
+      "phase": "idle",
+      "level": 189,
+      "fragments": 0,
+      "visibleDraws": 103,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "30d528c00eaf2a086c71274aa9229f7bdf5bb8eb6b6c3fd699b8bf35da38a852",
+      "reviewSHA256": "e8cd0c0e0b2ad317c54cc67e8a3a7b8af8f7385e07418b46cf5924e3ad89e193"
+    }
+  ],
+  "engine": "Unity 2022.3.62f3",
+  "graphics": "Windows Editor, Direct3D 11",
+  "captureLogSHA256": "4dad43a0041e4d1c156ef8a9e08546471af9c3bb556ac655bc94941a627faf95",
+  "definitions": {
+    "151": "b44329daf6c4706f97858f9e14e2d743f78fb3e88102670d1fd73cc8f92c7940",
+    "152": "1c4ba83063a2d91f1f2329f79d95723b922ef14e58120bfdf50dc594d4e1527c",
+    "153": "1baced55756059b093d6e6f72bb9dbfa41daec01c78927e00693b487067efe0c",
+    "160": "96dd84822055a87bb4e62a2bd92f2fb902d2e46e38460f6ed30c2e6e75c497a4",
+    "189": "4aec9d0591d23d7432bc39cd45c879e37b8b877afb63326fdd8c0eaec3f9207c"
+  },
+  "voltGoalPixelAudit": {
+    "regionTopLeft": [
+      360,
+      78
+    ],
+    "regionBottomRight": [
+      500,
+      203
+    ],
+    "beforePinkPixels": 0,
+    "afterPinkPixels": 1389,
+    "beforeSHA256": "c717fc6ad9d05554815d01d9ceba50258719f5543d279cb5d6cc92ca8711e350",
+    "afterSHA256": "4a354f9269396a029df21284e0d43cdd5afcfcf78dda0267dbc076ffc9922d73"
+  }
+}

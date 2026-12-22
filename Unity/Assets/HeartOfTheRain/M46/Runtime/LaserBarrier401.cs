@@ -7,10 +7,10 @@ namespace HeartOfTheRain.M46 {
             if(!Level.laserPowerBarriers||power.family!="power"||fromY<=toY)return false;
             Piece first=null;float pointX=0,pointY=float.NegativeInfinity;
             foreach(var laser in Pieces.Values){
-                if(laser.family!="laser"||!laser.IsAnchor||laser.hp<=0)continue;
+                if(laser.family!="laser"||!laser.IsAnchor||laser.hp<=0||UnderBlueprint(laser))continue;
                 float ray=laser.y+.5f;if(fromY<=ray||toY>=ray||ray<=pointY)continue;
                 float x=fromX+(toX-fromX)*(fromY-ray)/(fromY-toY);
-                if(Level.guardianRayDirection452==1?x<=laser.x+.5f:x>=laser.x-.5f)continue;
+                if(Level.GuardianFacesRight(laser)?x<=laser.x+.5f:x>=laser.x-.5f)continue;
                 first=laser;pointX=x;pointY=ray;
             }
             if(first==null)return false;

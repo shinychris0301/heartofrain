@@ -43,8 +43,8 @@ namespace HeartOfTheRain.Verification {
         }
         public static void Run() {
             output = Environment.GetEnvironmentVariable("HOTR_RETRY_HUD_OUTPUT");
-            if(string.IsNullOrEmpty(output) || !Path.GetFullPath(output).StartsWith("E:\\", StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("Explicit E: HOTR_RETRY_HUD_OUTPUT is required");
+            if(string.IsNullOrEmpty(output) || !Path.GetFullPath(output).StartsWith("F:\\", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Explicit F: HOTR_RETRY_HUD_OUTPUT is required");
             SessionState.SetBool(SessionKey, true);
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             EditorApplication.update -= Tick;

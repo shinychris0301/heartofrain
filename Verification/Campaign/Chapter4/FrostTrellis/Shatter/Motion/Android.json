@@ -1,0 +1,74 @@
+{
+  "engine": "2022.3.62f3",
+  "versionCode": 11,
+  "package": "com.heartoftherain.chapter4review",
+  "apkSHA256": "28358b2eebd085b09e2c312be71dec5e74473b07bb5c385b5cba7990eaa185de",
+  "guest": "HeartRainChapter3Text376",
+  "instances": 1,
+  "playbackSpeed": 1,
+  "level198": {
+    "seed": 3307550760,
+    "hits": [
+      {
+        "hammersUsed": 1,
+        "visibleFrost": 12,
+        "tipHP": 3,
+        "moves": 24
+      },
+      {
+        "hammersUsed": 2,
+        "visibleFrost": 12,
+        "tipHP": 2,
+        "moves": 24
+      },
+      {
+        "hammersUsed": 3,
+        "visibleFrost": 12,
+        "tipHP": 1,
+        "moves": 24
+      },
+      {
+        "hammersUsed": 4,
+        "visibleFrost": 6,
+        "tipHP": 0,
+        "moves": 24
+      }
+    ],
+    "comparison": "Level198-Comparison.mp4",
+    "survivor": "L198-Survivor.webp",
+    "baselineVersion": 10,
+    "baselineAPK_SHA256": "22a2e1318e470fd6427159be004770a4d6918035ee1d95fc9191b87174b7522e",
+    "baselineRecordingSHA256": "963ecce28b03aec3fb619a49b48cf320b9febd9f6f6c755114f4497ac65d3d82",
+    "currentRecordingSHA256": "1ea836d02695ab407615c7315e05fe0b8a5a6eb7cbc7b6e9a76813a52da2c48d",
+    "alignedClipStarts": [
+      2.46,
+      2.3
+    ]
+  },
+  "level169": {
+    "seed": 3206358745,
+    "panes": [
+      85,
+      0
+    ],
+    "moves": [
+      21,
+      20
+    ],
+    "goals": {
+      "egg": 15,
+      "floor": 44,
+      "frosttrellis": 0,
+      "ironseal": 44,
+      "pumpkin": 15
+    },
+    "recording": "L169-BombShatter.mp4",
+    "revealed": "L169-Revealed.webp"
+  },
+  "filesSHA256": {
+    "Level198-Comparison.mp4": "c1d4827902c4bd3b60fd0b9d8b60f5050fd0e6ff8a563eb037b8681f56aacd01",
+    "L198-Survivor.webp": "f0f5eaafcbc4e26ac756e414e9153b420604a16726eb442fb36ae04a93670539",
+    "L169-BombShatter.mp4": "82a888af3edf7189ec9ec57408e337400e776bdbdf3650018d8a2eada83baf76",
+    "L169-Revealed.webp": "578ce275d7a574f84ec51ebb1182206229331b094fcd17ba00bf4aaca8ba1f4e"
+  }
+}

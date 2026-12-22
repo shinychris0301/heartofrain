@@ -11,6 +11,13 @@ namespace HeartOfTheRain.App.Home
         public Sprite chapterTwoBackground;
         public Sprite chapterThreeBackground;
         public Sprite chapterFourBackground;
+        public Sprite chapterFiveBackground;
+        public Sprite chapterSixBackground;
+        public Sprite chapterSevenBackground;
+        public Sprite chapterEightBackground;
+        public Sprite chapterNineBackground;
+        public Sprite chapterTenBackground;
+        public Sprite chapterElevenBackground;
         public Font regularFont;
         public Font boldFont;
         public HeartOfTheRain.Branding.Fonts.OptionFFontRoles fontRoles;

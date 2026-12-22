@@ -41,7 +41,8 @@ class CampaignOwnedRuntime276Tests(unittest.TestCase):
             return (await client.get('/readyz')).status_code
 
     def setUp(self):
-        scratch = Path('E:/HOTR_Review276Temp')
+        # Staging rejects private data inside the source tree.
+        scratch = Path(ROOT.anchor) / 'HOTR_Review276Temp'
         scratch.mkdir(parents=True, exist_ok=True)
         with patch.object(tempfile, 'tempdir', str(scratch)):
             self.f = Fixture()

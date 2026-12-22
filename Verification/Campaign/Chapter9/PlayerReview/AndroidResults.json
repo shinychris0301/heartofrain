@@ -1,0 +1,865 @@
+{
+  "guest": "GoldenHeartTileGrade410",
+  "android": "14",
+  "apkSHA256": "9ace8ad2bca43e0b5c5d661a727cdd3b0d6b3abb2ae0608221035108aba9a8c1",
+  "package": "com.heartoftherain.campaignreview450",
+  "routeSource": "Chapter9/WinningReplays.zip",
+  "moves": 663,
+  "powerPairs": 169,
+  "saveFiles": {
+    "com.heartoftherain.game": 88,
+    "com.heartoftherain.chapter7review": 6,
+    "com.heartoftherain.campaignreview400": 3,
+    "com.heartoftherain.comboreview400": 3
+  },
+  "chapterWallet": {
+    "currentLevel": 450,
+    "completed": 450,
+    "coins": 6000,
+    "lives": 5,
+    "stars": 450,
+    "tools": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "starting": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "pendingChapterOpening": 0
+  },
+  "archiveSHA256": "9b6ac934b44c66fe272fa997a4d6fde5c32637adf07d9ccdb1d8400772a36e7c",
+  "normalSpeed": [
+    401,
+    405,
+    430,
+    445
+  ],
+  "stages": [
+    {
+      "level": 401,
+      "rating": "Forgiving",
+      "moves": 8,
+      "limit": 30,
+      "pairs": 3,
+      "speed": 1.0,
+      "lesson": "snow",
+      "events": {
+        "grow": 33,
+        "snowman": 49,
+        "snow": 40
+      },
+      "coins": 2550,
+      "stars": 401,
+      "terminal": "5edd337ae7a4bf7c",
+      "routeSHA256": "eec6f2462289976aa5e0d7d79595736de4884a8066efb41ab98cba02a9236366"
+    },
+    {
+      "level": 402,
+      "rating": "Very hard",
+      "moves": 7,
+      "limit": 16,
+      "pairs": 2,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "grow": 38,
+        "snow": 66,
+        "snowman": 50
+      },
+      "coins": 2600,
+      "stars": 402,
+      "terminal": "8b57a2299625285c",
+      "routeSHA256": "031306c6cfb3c92e7959ac0c67b82f27e6b4ab658281d2d6753719ede07a7d9f"
+    },
+    {
+      "level": 403,
+      "rating": "Very hard",
+      "moves": 10,
+      "limit": 16,
+      "pairs": 2,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "snowman": 18,
+        "grow": 6,
+        "snow": 12
+      },
+      "coins": 2650,
+      "stars": 403,
+      "terminal": "149a55ce76202f19",
+      "routeSHA256": "5d8842d404eaf74853c7823f15cd1276598cdd5b458531a5c86d7eb561af465a"
+    },
+    {
+      "level": 404,
+      "rating": "Severe",
+      "moves": 16,
+      "limit": 21,
+      "pairs": 7,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "snowman": 37,
+        "snow": 59,
+        "grow": 17
+      },
+      "coins": 2700,
+      "stars": 404,
+      "terminal": "51556f0b42edcbac",
+      "routeSHA256": "d001aa5b532d6972ba83310d87cb8dc65aabe2ac3ff306cb7d8fc07e9d22f0c7"
+    },
+    {
+      "level": 405,
+      "rating": "Forgiving",
+      "moves": 11,
+      "limit": 35,
+      "pairs": 4,
+      "speed": 1.0,
+      "lesson": "blueprint",
+      "events": {
+        "pin": 27,
+        "unroll": 3
+      },
+      "coins": 2750,
+      "stars": 405,
+      "terminal": "535acb51a00c0c6b",
+      "routeSHA256": "5f97d1482b06f5446f9d02a544e06761b136537face5dc9beae5baed2d2a3b62"
+    },
+    {
+      "level": 406,
+      "rating": "Very hard",
+      "moves": 12,
+      "limit": 19,
+      "pairs": 3,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 2800,
+      "stars": 406,
+      "terminal": "96d743bf11d34b7d",
+      "routeSHA256": "40736f9e443fa1ee6466efe521c161613b219f4d20e735f8d5b079c6b37357ce"
+    },
+    {
+      "level": 407,
+      "rating": "No sample clear",
+      "moves": 15,
+      "limit": 16,
+      "pairs": 5,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 2850,
+      "stars": 407,
+      "terminal": "13077552f21caf31",
+      "routeSHA256": "871c8bcbfd054ea37346fd8033629ea6b009e88dd02fa0752d1826fc162b7531"
+    },
+    {
+      "level": 408,
+      "rating": "Severe",
+      "moves": 16,
+      "limit": 21,
+      "pairs": 3,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 2900,
+      "stars": 408,
+      "terminal": "a0e9392e873a0b3b",
+      "routeSHA256": "095558296b162bba5814152a0683728ea356e70fe7af65e464f4d04c1b9f693f"
+    },
+    {
+      "level": 409,
+      "rating": "Severe",
+      "moves": 19,
+      "limit": 25,
+      "pairs": 3,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "grow": 13,
+        "snowman": 13,
+        "snow": 61
+      },
+      "coins": 2950,
+      "stars": 409,
+      "terminal": "cb675e45bc87406e",
+      "routeSHA256": "02719fa40469cc2ac2d8e36599e838b4078342b8bb26e8a674f26eab190a8cb0"
+    },
+    {
+      "level": 410,
+      "rating": "Very hard",
+      "moves": 10,
+      "limit": 24,
+      "pairs": 2,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "pin": 18,
+        "unroll": 1,
+        "snowman": 47,
+        "grow": 15,
+        "snow": 45
+      },
+      "coins": 3000,
+      "stars": 410,
+      "terminal": "4be52e85e1ee7594",
+      "routeSHA256": "4e370da6bcc26cd35cdc3e3724b1fd4313d5b8056b5ae09eb518d7bd2c3509ee"
+    },
+    {
+      "level": 411,
+      "rating": "No sample clear",
+      "moves": 17,
+      "limit": 20,
+      "pairs": 3,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 3050,
+      "stars": 411,
+      "terminal": "f985430cece87eeb",
+      "routeSHA256": "c49144af16664bd032dce39742a695ea4eba31c617b71c4f9d34d7d703e04cec"
+    },
+    {
+      "level": 412,
+      "rating": "Hard",
+      "moves": 9,
+      "limit": 21,
+      "pairs": 4,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 3100,
+      "stars": 412,
+      "terminal": "fb01b5fe71628cc4",
+      "routeSHA256": "94d9ab649a5f1e470eb468de3e4bfe2a4649b288d0b8f0ca58d92ce0aa005ef3"
+    },
+    {
+      "level": 413,
+      "rating": "Severe",
+      "moves": 13,
+      "limit": 16,
+      "pairs": 2,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "snowman": 13,
+        "grow": 3,
+        "snow": 10
+      },
+      "coins": 3150,
+      "stars": 413,
+      "terminal": "f72af9f9a89d947e",
+      "routeSHA256": "9d61b9a39d1af8dd710cdd5420f5f6b1e2187b29a2c1ea499e3377d20e476612"
+    },
+    {
+      "level": 414,
+      "rating": "Severe",
+      "moves": 13,
+      "limit": 18,
+      "pairs": 2,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "snow": 62,
+        "grow": 18,
+        "snowman": 50
+      },
+      "coins": 3200,
+      "stars": 414,
+      "terminal": "bd2af96e9fa22f12",
+      "routeSHA256": "4c5e6488cb558f231e0614306bb112ad9fdea16117ff4cd4eea93b82bd2b9641"
+    },
+    {
+      "level": 415,
+      "rating": "Very hard",
+      "moves": 14,
+      "limit": 21,
+      "pairs": 6,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "pin": 52,
+        "unroll": 3
+      },
+      "coins": 3250,
+      "stars": 415,
+      "terminal": "4e6be294ab803931",
+      "routeSHA256": "a0f4dc52101b4193d176b010265a1ca0e06aa4584d26e0ae1e3e52cde9e45f8f"
+    },
+    {
+      "level": 416,
+      "rating": "Severe",
+      "moves": 10,
+      "limit": 18,
+      "pairs": 2,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "snowman": 41,
+        "snow": 64,
+        "grow": 13
+      },
+      "coins": 3300,
+      "stars": 416,
+      "terminal": "f2b11735dc331f75",
+      "routeSHA256": "c88032a53f4e4c15133ca66629cb14ddd38ab719a53e8419b9ed043862a897bb"
+    },
+    {
+      "level": 417,
+      "rating": "Severe",
+      "moves": 16,
+      "limit": 21,
+      "pairs": 3,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 3350,
+      "stars": 417,
+      "terminal": "a036f94cd4022eff",
+      "routeSHA256": "4cc59292d72080d0ad4dc2853fdca9c375832a42193e054e57b2f7d3c3ccc265"
+    },
+    {
+      "level": 418,
+      "rating": "Very hard",
+      "moves": 12,
+      "limit": 17,
+      "pairs": 3,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "snowman": 67,
+        "snow": 38,
+        "grow": 29
+      },
+      "coins": 3400,
+      "stars": 418,
+      "terminal": "3b93a78b45e2efd0",
+      "routeSHA256": "8d07e4d7cadf99615a1e452a7b87390264e3ab14e972298f4d5ed0694b2bf3f8"
+    },
+    {
+      "level": 419,
+      "rating": "Mixed",
+      "moves": 10,
+      "limit": 18,
+      "pairs": 2,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 3450,
+      "stars": 419,
+      "terminal": "c6dd5e24c279d3ec",
+      "routeSHA256": "1181ef0cab3574f56915f7415a2e973434a7c804f49fe3781a6f31ef7c03ed95"
+    },
+    {
+      "level": 420,
+      "rating": "Very hard",
+      "moves": 13,
+      "limit": 18,
+      "pairs": 3,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "grow": 17,
+        "snowman": 29,
+        "snow": 30
+      },
+      "coins": 3500,
+      "stars": 420,
+      "terminal": "a240f597213578ff",
+      "routeSHA256": "96c21b96dc092f6a313efc8f39708a3693c14590c64e009061d9617ee5434e43"
+    },
+    {
+      "level": 421,
+      "rating": "No sample clear",
+      "moves": 18,
+      "limit": 23,
+      "pairs": 4,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 3550,
+      "stars": 421,
+      "terminal": "4a49ab54e640c8d9",
+      "routeSHA256": "e212d00688b44f89e9825ea8d4b6a83654b606e8149bb5c52801ada6e3e7c61b"
+    },
+    {
+      "level": 422,
+      "rating": "Severe",
+      "moves": 12,
+      "limit": 16,
+      "pairs": 2,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "grow": 3,
+        "snow": 25,
+        "snowman": 3
+      },
+      "coins": 3600,
+      "stars": 422,
+      "terminal": "b5258bcac073484f",
+      "routeSHA256": "8ac7467b3698bfd5f66b5333db08864d4f9ff3cfd1f6593ad82a4c4e91afb69f"
+    },
+    {
+      "level": 423,
+      "rating": "Severe",
+      "moves": 11,
+      "limit": 16,
+      "pairs": 3,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "snowman": 32,
+        "grow": 14,
+        "snow": 36
+      },
+      "coins": 3650,
+      "stars": 423,
+      "terminal": "bd302bc4cd37f15f",
+      "routeSHA256": "5a9718fc8548310877e2615112f90c8d02413c96fd5c00c445b3d38c67d7cca7"
+    },
+    {
+      "level": 424,
+      "rating": "Severe",
+      "moves": 13,
+      "limit": 16,
+      "pairs": 1,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 3700,
+      "stars": 424,
+      "terminal": "73f213892f6fe9a4",
+      "routeSHA256": "bf59bf9cd6cc582104302341d9d27bf4953d0edf060882ccf3f0e57ff2eec86f"
+    },
+    {
+      "level": 425,
+      "rating": "Very hard",
+      "moves": 13,
+      "limit": 18,
+      "pairs": 5,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "pin": 9,
+        "unroll": 1
+      },
+      "coins": 3750,
+      "stars": 425,
+      "terminal": "b3db5a5828e648c0",
+      "routeSHA256": "cb7b2e58fbd6d16a66c2bbd83c328099e107e627abe1b8ffdea6f4b63e4f83c4"
+    },
+    {
+      "level": 426,
+      "rating": "No sample clear",
+      "moves": 14,
+      "limit": 17,
+      "pairs": 5,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "snowman": 69,
+        "snow": 62,
+        "grow": 31
+      },
+      "coins": 3800,
+      "stars": 426,
+      "terminal": "006255ec91513def",
+      "routeSHA256": "9dd96332012d2a3217f07dae763341a6b3ebea69adfbbafdaa779b888e43413c"
+    },
+    {
+      "level": 427,
+      "rating": "Very hard",
+      "moves": 15,
+      "limit": 22,
+      "pairs": 6,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "grow": 23,
+        "snowman": 38,
+        "snow": 27
+      },
+      "coins": 3850,
+      "stars": 427,
+      "terminal": "5a5d5783e7f06581",
+      "routeSHA256": "86a0b82946dc0a0a1ecb54229d1d0fc797d79833b9e5fee0ed88164bafef8c76"
+    },
+    {
+      "level": 428,
+      "rating": "Very hard",
+      "moves": 9,
+      "limit": 16,
+      "pairs": 3,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 3900,
+      "stars": 428,
+      "terminal": "a569286d218da8dd",
+      "routeSHA256": "b8989e2931e3622ce3dc7359d21754684d4e297397f1bb77d756bed345d25067"
+    },
+    {
+      "level": 429,
+      "rating": "Severe",
+      "moves": 14,
+      "limit": 19,
+      "pairs": 4,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "grow": 12,
+        "snowman": 27,
+        "snow": 42
+      },
+      "coins": 3950,
+      "stars": 429,
+      "terminal": "13ecfecc4ebbded6",
+      "routeSHA256": "c49ad51f11ecdcb71f58c4551c51e26d869234ebb23d06288146b424ba6018b1"
+    },
+    {
+      "level": 430,
+      "rating": "Very hard",
+      "moves": 12,
+      "limit": 25,
+      "pairs": 6,
+      "speed": 1.0,
+      "lesson": null,
+      "events": {
+        "pin": 10,
+        "unroll": 2
+      },
+      "coins": 4000,
+      "stars": 430,
+      "terminal": "071d49c0918f7db5",
+      "routeSHA256": "6bf1f9afd81dcd7d79640fed4788b716550dae98a784f70394a977c69990f3f0"
+    },
+    {
+      "level": 431,
+      "rating": "No sample clear",
+      "moves": 22,
+      "limit": 22,
+      "pairs": 6,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "snowman": 45,
+        "grow": 25,
+        "snow": 54
+      },
+      "coins": 4050,
+      "stars": 431,
+      "terminal": "f11cc1bf29956f06",
+      "routeSHA256": "dfe59bc19235afa32e04ccc8ff9fb26eb8f55fb2b831ffcb645508f08ae0eac8"
+    },
+    {
+      "level": 432,
+      "rating": "Severe",
+      "moves": 12,
+      "limit": 16,
+      "pairs": 2,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 4100,
+      "stars": 432,
+      "terminal": "9ffae70cb695a8c1",
+      "routeSHA256": "876976dc333d57353a7d6540e12c4a23cf355d61aa3ab725b23526e50961771b"
+    },
+    {
+      "level": 433,
+      "rating": "No sample clear",
+      "moves": 16,
+      "limit": 20,
+      "pairs": 5,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "snowman": 25,
+        "snow": 15,
+        "grow": 10
+      },
+      "coins": 4150,
+      "stars": 433,
+      "terminal": "f1107c1e8534dc40",
+      "routeSHA256": "31c4af4d394a3681d163e9a9c2bbba51e15b3568e0078055ceda784bb8650f4f"
+    },
+    {
+      "level": 434,
+      "rating": "Very hard",
+      "moves": 13,
+      "limit": 16,
+      "pairs": 3,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 4200,
+      "stars": 434,
+      "terminal": "a0cf575152438c9e",
+      "routeSHA256": "fa2cd8ed2fc71651e8d518ecf1668d8a75ecc62a2f4125cbc732ae6f489907e2"
+    },
+    {
+      "level": 435,
+      "rating": "Very hard",
+      "moves": 8,
+      "limit": 20,
+      "pairs": 2,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "pin": 12,
+        "unroll": 2,
+        "snowman": 24,
+        "snow": 48,
+        "grow": 4
+      },
+      "coins": 4250,
+      "stars": 435,
+      "terminal": "67317a0b5719894f",
+      "routeSHA256": "8e935fc999feb24c56feed65722c34f6555ae4e3aed9c688609a023a3019e355"
+    },
+    {
+      "level": 436,
+      "rating": "Hard",
+      "moves": 14,
+      "limit": 19,
+      "pairs": 3,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "snowman": 42,
+        "grow": 18,
+        "snow": 24
+      },
+      "coins": 4300,
+      "stars": 436,
+      "terminal": "0d6822bb350d549a",
+      "routeSHA256": "2ff501806687bdfb54a49fc97ed72d1761e452ea0d88e1a3faec8a58e4747770"
+    },
+    {
+      "level": 437,
+      "rating": "Severe",
+      "moves": 10,
+      "limit": 18,
+      "pairs": 1,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 4350,
+      "stars": 437,
+      "terminal": "2f559b75f0e87c54",
+      "routeSHA256": "dd7575a4752bca7944122da8b8b9274eef13ce4de0bb478bbdbc5eded4836a76"
+    },
+    {
+      "level": 438,
+      "rating": "Severe",
+      "moves": 16,
+      "limit": 21,
+      "pairs": 3,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 4400,
+      "stars": 438,
+      "terminal": "e1d2628496111709",
+      "routeSHA256": "83b8103ec4fd5f39dd9e3eadca0a422bb0cba552cd3f2e25cea52b14dde42a5b"
+    },
+    {
+      "level": 439,
+      "rating": "No sample clear",
+      "moves": 14,
+      "limit": 18,
+      "pairs": 6,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "snowman": 44,
+        "snow": 58,
+        "grow": 18
+      },
+      "coins": 4450,
+      "stars": 439,
+      "terminal": "5a386538412dd857",
+      "routeSHA256": "230eb37d2dad953fd8fdbf110d640e243748e057ca42192a10f32a1b567f6b77"
+    },
+    {
+      "level": 440,
+      "rating": "Severe",
+      "moves": 14,
+      "limit": 21,
+      "pairs": 3,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 4500,
+      "stars": 440,
+      "terminal": "62a262c8e5185013",
+      "routeSHA256": "a9cb5bfe6dd3cd40533f579eb8ab66bb023fdeabf4619b03c239ef32cc088cc7"
+    },
+    {
+      "level": 441,
+      "rating": "No sample clear",
+      "moves": 20,
+      "limit": 22,
+      "pairs": 4,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 4550,
+      "stars": 441,
+      "terminal": "122e7dbb8917171f",
+      "routeSHA256": "ebed822093a77d33a8851abd77d5a15d49acd3d668e237fd6353538b0d3374e7"
+    },
+    {
+      "level": 442,
+      "rating": "Very hard",
+      "moves": 10,
+      "limit": 16,
+      "pairs": 3,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "snow": 44,
+        "snowman": 15,
+        "grow": 4
+      },
+      "coins": 4600,
+      "stars": 442,
+      "terminal": "d06167d84e3a4f24",
+      "routeSHA256": "fb667d6365b82a716191b8bdeb50a753b3b4d37cde0da159efa9128f4bcad2fe"
+    },
+    {
+      "level": 443,
+      "rating": "Very hard",
+      "moves": 12,
+      "limit": 18,
+      "pairs": 3,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 4650,
+      "stars": 443,
+      "terminal": "18c666d548fc0b4d",
+      "routeSHA256": "9672ef4d972115e049a825f782e90c1021c5528868dacea6088a95bee754ebd4"
+    },
+    {
+      "level": 444,
+      "rating": "Very hard",
+      "moves": 15,
+      "limit": 18,
+      "pairs": 4,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "grow": 6,
+        "snowman": 6,
+        "snow": 24
+      },
+      "coins": 4700,
+      "stars": 444,
+      "terminal": "0f4c48652ea4a0e0",
+      "routeSHA256": "0242a15123dafbc0a01eba8126916eef54489f56fd68159063fa43fdac157c7a"
+    },
+    {
+      "level": 445,
+      "rating": "Severe",
+      "moves": 12,
+      "limit": 17,
+      "pairs": 3,
+      "speed": 1.0,
+      "lesson": null,
+      "events": {
+        "pin": 9,
+        "unroll": 3
+      },
+      "coins": 4750,
+      "stars": 445,
+      "terminal": "77bbf9c23cfab7ba",
+      "routeSHA256": "4d3fd00cb98d77c08fa2242c8de6b2b47f7ef69ce531ee525b487c18c51a43cd"
+    },
+    {
+      "level": 446,
+      "rating": "Very hard",
+      "moves": 10,
+      "limit": 18,
+      "pairs": 3,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 4800,
+      "stars": 446,
+      "terminal": "1d94c29b70a655f0",
+      "routeSHA256": "8bc822845f70f97d48839eb401db488cab26a3a4e8296cd25705dd0472dbd782"
+    },
+    {
+      "level": 447,
+      "rating": "Severe",
+      "moves": 14,
+      "limit": 24,
+      "pairs": 4,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 4850,
+      "stars": 447,
+      "terminal": "2b9cb07a74b279b8",
+      "routeSHA256": "a6d48d9c5623999ebb49f224affefb3f56bbc10d629e2d41a9c5f04190e5f09d"
+    },
+    {
+      "level": 448,
+      "rating": "Severe",
+      "moves": 15,
+      "limit": 16,
+      "pairs": 2,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "snowman": 25,
+        "grow": 13,
+        "snow": 12
+      },
+      "coins": 4900,
+      "stars": 448,
+      "terminal": "d7779095f88767ad",
+      "routeSHA256": "62b05399c532bcf439632605da57084b5ff8ca9bfbaa5e8ab3ef3be761c2ce55"
+    },
+    {
+      "level": 449,
+      "rating": "Severe",
+      "moves": 18,
+      "limit": 22,
+      "pairs": 2,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {},
+      "coins": 4950,
+      "stars": 449,
+      "terminal": "a2005375c134a805",
+      "routeSHA256": "c6bab91c4808ddfa5bfc226639ce1b79503f8c6334be83b9a5d5f5dce6fd1118"
+    },
+    {
+      "level": 450,
+      "rating": "No sample clear",
+      "moves": 16,
+      "limit": 16,
+      "pairs": 4,
+      "speed": 24.0,
+      "lesson": null,
+      "events": {
+        "pin": 14,
+        "unroll": 3,
+        "snowman": 17,
+        "grow": 5,
+        "snow": 46
+      },
+      "coins": 5000,
+      "stars": 450,
+      "terminal": "3dddc04462dfbc51",
+      "routeSHA256": "f7305b13328bc87bcd138821ebac9b6ada17c9113be649423b2190af5f8c27ba"
+    }
+  ]
+}

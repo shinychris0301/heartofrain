@@ -106,11 +106,7 @@ namespace HeartOfTheRain.App.NoMoves {
                 Wallet(body,pw,0);var panel=R("Continue panel",body);Place(panel,0,54,pw,ph);Picture(panel,"Continue band",art?art.band:null,0,0,pw,ph,true);
                 Label(panel,"Continue title",NoMovesText.T("continue"),24,4,pw-48,52,30,true,new Color32(255,247,225,255));Close(panel,pw);
                 float left=pw*.46f;
-                float side=Mathf.Max(0,Mathf.Min(left,hero)-20);
-                float avatarX=(left-side)*.5f,avatarY=60+(hero-side)*.5f;
-                var avatar=Picture(panel,"Player avatar",home.PlayerAvatar,avatarX,avatarY,side,side,false,true);
-                if(home.PlayerAvatar&&home.PlayerAvatarMask)
-                    Place(NoMovesOverlayView.CropAvatar(avatar,home.PlayerAvatarMask),avatarX,avatarY,side,side);
+                Picture(panel,"Dariya",art?art.hero:null,4,60,left-4,hero,false,true);
                 float bw=compact?78:99,bh=compact?88:112,ox=left+(pw-left-bw)/2;Picture(panel,"Offer halo",art?art.halo:null,left,60,pw-left,hero,false,true);Picture(panel,"Moves badge",art?art.badge:null,ox,64,bw,bh,false,true);
                 int extraMoves=quote!=null?quote.moves:ShowRewarded?5:0;
                 string moves=extraMoves==0?"\u2014":"+"+extraMoves;Label(panel,"Extra move count",moves,ox,64,bw,bh,compact?36:44,true,Color.white);
@@ -146,16 +142,19 @@ namespace HeartOfTheRain.App.NoMoves {
         }
         void Wallet(Transform root,float width,float y){var wallet=Button(root,"Wallet","shop","",Mathf.Max(0,width-158),y,158,42,art?art.wallet:null);Picture(wallet.transform,"Wallet coin",art?art.coin:null,9,9,24,24,false,true);Label(wallet.transform,"Wallet amount",coins.ToString("N0"),37,0,112,42,19,true,Color.white);}
         void BuildConfirm(float w,float h,float pw){
-            const float ph=310;Place(body,(w-pw)/2,(h-ph)/2,pw,ph);
+            const float ph=319;Place(body,(w-pw)/2,(h-ph)/2,pw,ph);
             Picture(body,"End panel",art?art.chrome:null,0,0,pw,ph,true,false,3.891f);
             Label(body,"End title",NoMovesText.T("endTitle"),20,12,pw-40,50,28,true,Color.white);
             Picture(body,"Lost heart",art?art.heart:null,(pw-54)/2,70,54,54,false,true);
             Label(body,"Life loss warning",NoMovesText.T("loseLife"),12,130,pw-24,38,18,false,new Color32(27,47,66,255));
-            // Match the approved compact primary: fit localized copy and preserve its gold corners.
-            float keepWidth=Mathf.Clamp(Measure(NoMovesText.T("keep"),22)+50,185,pw-40);
-            float endWidth=Mathf.Clamp(Measure(NoMovesText.T("end"),18)+46,185,pw-40);
-            Button(body,"Keep attempt","back",NoMovesText.T("keep"),(pw-keepWidth)/2,178,keepWidth,57,art?art.primary:null);
-            Button(body,"End attempt","end",NoMovesText.T("end"),(pw-endWidth)/2,244,endWidth,48,art?art.secondary:null,18);
+            const float actionHeight=57;
+            string keepLabel=NoMovesText.T("keep"),endLabel=NoMovesText.T("end");
+            float actionWidth=Mathf.Clamp(Mathf.Max(Measure(keepLabel,22),Measure(endLabel,22))+50,185,pw-40);
+            float actionX=(pw-actionWidth)/2;
+            var primary=art?art.primary:null;
+            Button(body,"Keep attempt","back",keepLabel,actionX,178,actionWidth,actionHeight,primary);
+            var end=Button(body,"End attempt","end",endLabel,actionX,244,actionWidth,actionHeight,primary);
+            if(art&&primary)end.image.material=art.endButtonMaterial;
         }
         void BuildShop(float w,float h,float pw){
             pw=Mathf.Min(w-20,600);float ph=Mathf.Min(h-38,700);Place(body,(w-pw)/2,(h-ph)/2,pw,ph);Picture(body,"Shop panel",art?art.chrome:null,0,0,pw,ph,true,false,3.891f);Label(body,"Shop title",NoMovesText.T("shop"),20,3,pw-40,56,30,true,Color.white);Close(body,pw);

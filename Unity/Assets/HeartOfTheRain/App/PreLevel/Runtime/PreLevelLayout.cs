@@ -20,7 +20,12 @@ namespace HeartOfTheRain.App.PreLevel
         static string Clock(int seconds){seconds=Math.Max(0,seconds);return (seconds/60).ToString("00")+":"+(seconds%60).ToString("00");}
         static void Goals(HomeFrame f,PreLevelViewData s,float x,float y,float w)
         {
-            Label(f,"targets-label","Targets",x,y,w,22,18);
+            int generatedPetal = Array.FindIndex(s.goals, goal => goal.family == "petal" && goal.count == 0);
+            if (generatedPetal >= 0 && (s.definition?.UsesChapterFourReferenceRules != true ||
+                s.definition.obstacles == null || !Array.Exists(s.definition.obstacles, piece => piece.family == "blossomreel")))
+                generatedPetal = -1;
+            if (generatedPetal >= 0) y -= 12;
+            Label(f,"targets-label",s.definition?.IsRewardRound==true?"Collect coins":"Targets",x,y,w,22,18);
             int n=s.goals.Length;float span=Math.Min(w,n*80),cell=span/Math.Max(1,n);
             var artwork=GoalIconLayout106.Artwork(cell);
             var count=GoalIconLayout106.Counter(cell,artwork,artwork.size-Vector2.one*2);
@@ -29,9 +34,11 @@ namespace HeartOfTheRain.App.PreLevel
                 var goal=s.goals[i];string slot="target-slot-"+i;
                 Add(f,slot,"group",x+(w-span)/2+i*cell,y+25,cell,GoalIconLayout106.GoalHeight);
                 Art(f,"target-"+i,GameplayHUD.GoalSprite(goal.family),artwork.x,artwork.y,artwork.width,artwork.height,parent:slot);
-                Label(f,"target-count-"+i,goal.count.ToString(),count.x,count.y,count.width,count.height,
+                Label(f,"target-count-"+i,i == generatedPetal ? string.Empty : goal.count.ToString(),count.x,count.y,count.width,count.height,
                     GoalIconLayout106.CounterFontSize(artwork.width),"#FFFFFF",parent:slot);
             }
+            if (generatedPetal >= 0)
+                Label(f,"petal-source","Blossom Reels leave petals.",x,y+25+GoalIconLayout106.GoalHeight+1,w,18,13,Secondary);
         }
         static void Rewards(HomeFrame f,PreLevelViewData s,float x,float y,float w)
         {
@@ -102,7 +109,10 @@ namespace HeartOfTheRain.App.PreLevel
             string playAction=noLives?"refill":"play";
             Hit(f,"play",playAction,playAction=="refill"?"Refill lives for "+s.refillCoins+" coins":(s.retry?"Retry level ":"Play level ")+s.level,(pw-228)/2,playY,228,66);
             float closeX=pw-50,closeY=s.retry?23:18;
-            Art(f,"close-art","Close",closeX+6,closeY+6,32,32);Hit(f,"close","close",s.retry?"Return Home without restarting":"Close level preview",closeX,closeY,44,44);
+            const float closeHitSize=44f,closeArtSize=32f*1.3f;
+            const float closeInset=(closeHitSize-closeArtSize)*.5f;
+            Art(f,"close-art","Close",closeX+closeInset,closeY+closeInset,closeArtSize,closeArtSize);
+            Hit(f,"close","close",s.retry?"Return Home without restarting":"Close level preview",closeX,closeY,closeHitSize,closeHitSize);
             return f;
         }
         static HomeFrame Lives(float width,float height,PreLevelViewData s)

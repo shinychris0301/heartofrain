@@ -11,8 +11,8 @@ from pathlib import Path
 
 
 PACKAGE = "com.hotr.playerboardreview"
-ADB = "E:/AndroidDev/Sdk/platform-tools/adb.exe"
-DEFAULT_SESSION = Path("E:/HOTR_BuildTemp/PlayerBoardReview051_100/ManualAndroid")
+ADB = "F:/AndroidDev/Sdk/platform-tools/adb.exe"
+DEFAULT_SESSION = Path("F:/HOTR_BuildTemp/PlayerBoardReview051_100/ManualAndroid")
 
 
 def save(path, value):
@@ -32,8 +32,8 @@ def save(path, value):
 class Session:
     def __init__(self, directory, device):
         self.directory = directory.resolve()
-        if self.directory.drive.lower() != "e:":
-            raise ValueError("Choose a session directory on E:.")
+        if self.directory.drive.lower() != "f:":
+            raise ValueError("Choose a session directory on F:.")
         self.directory.mkdir(parents=True, exist_ok=True)
         self.device = device
         self.record = self.directory / "session.json"

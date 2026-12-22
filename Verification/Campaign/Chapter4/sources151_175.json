@@ -1,0 +1,428 @@
+{
+  "151": {
+    "additionalEntrances": ["2:0-8", "8:0-1,3-5,7-8"],
+    "knightEntrances": ["8:0-1,3-5,7-8"],
+    "knightReserveByColumn": [
+      7,
+      7,
+      0,
+      7,
+      8,
+      7,
+      0,
+      7,
+      7
+    ],
+    "notes": "The photo shows 21 Knights on seven three-cell islands. The HUD starts at 71. Further Knights occupy these same islands after hits. Fifty reserves are divided across these seven columns; the individual reserve capacities are inferred.",
+    "evidence": [
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_f25a6a9b-7d17-4ecc-94ac-43c31956e858/Screens/20261129T162902_705616500_Continuous_L151_A1_G1_10_after_0.png",
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_f25a6a9b-7d17-4ecc-94ac-43c31956e858/Screens/20261129T162912_936090700_Continuous_L151_A1_G1_11_after_0.png"
+    ]
+  },
+  "153": {
+    "notes": "When the shared Spirit quota is met, the 22 source cells in the left chamber reveal a complete 11-by-2 Knight bank. The intervening column remains a gap.",
+    "evidence": [
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e7bffa25-0c41-4b7b-b094-3fd955768145/Screens/20261129T170751_821515400_Continuous_L153_A2_G0_14_after_0.png",
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e7bffa25-0c41-4b7b-b094-3fd955768145/Screens/20261129T170822_118618400_Continuous_L153_A2_G0_15_after_0.png"
+    ]
+  },
+  "154": {
+    "notes": "The two-cell slot separating the Sculptures on source row 7 is a bordered hole. The earlier 84-cell physical envelope included it. The visible board has 82 cells. The 28 soil cells are inferred from the 28-Sculpture bank and soil goal."
+  },
+  "155": {
+    "vaultPayload": [
+      {
+        "x": 0,
+        "y": 10,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 1,
+        "y": 10,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 10,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 3,
+        "y": 10,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 0,
+        "y": 9,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 1,
+        "y": 9,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 9,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 3,
+        "y": 9,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 0,
+        "y": 8,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 1,
+        "y": 8,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 8,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 3,
+        "y": 8,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 0,
+        "y": 7,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 1,
+        "y": 7,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 7,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 3,
+        "y": 7,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 0,
+        "y": 6,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 1,
+        "y": 6,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 6,
+        "family": "locker",
+        "hp": 1
+      },
+      {
+        "x": 3,
+        "y": 6,
+        "family": "locker",
+        "hp": 1
+      }
+    ],
+    "notes": "The Safe accepts 18 collected Volts. Its first visible open face shows ten coins and ten closed Jewel Lockers in complementary staircases, before collection.",
+    "evidence": [
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_317a6dfe-0855-4743-b792-29b5cebf37ed/Screens/20261129T174505_272460100_Continuous_L155_A3_G0_16_after_0.png"
+    ]
+  },
+  "157": {
+    "notes": "The reference player selected a Rocket and Orb before entering. Their positions use regular tiles in the unboosted board."
+  },
+  "158": {
+    "notes": "Brown soil is visible beneath all 24 Spirit Boxes. The sand-colored carving blocks in column 5 are Sculptures rather than floor."
+  },
+  "160": {
+    "leftFacingGuardians": [{"x": 7, "y": 7}],
+    "notes": "The upper two-cell laser points left and the lower laser points right. Two purple swiveling Cameras occupy the lower left. Regular starting colors and locker shine can vary during event deliveries."
+  },
+  "161": {
+    "source": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_a0526058-09cb-4202-9b2f-6b8caf301748/Screens/20261130T015940_787097600_L161_A1_TutorialM1_MatchBesideIceWall_before.png",
+    "sha256": "7ea1bbf7c371d099e57cc559ab54b5b3ba322a5bb9655cac2d70dd2a35f521a8",
+    "colorRows": [
+      "gbbybgygb",
+      "yybrryrgr",
+      "rggbbgryr",
+      "gbryygybg",
+      "#########",
+      "#########",
+      "#########",
+      "#########",
+      "#########",
+      "#########",
+      "#########"
+    ],
+    "notes": "Two pre-input photographs show all 36 initial colors under complementary tutorial overlays. The first swap moves yellow from column 6 to column 5 on source row 3. Columns 3–5 refill green/red/yellow on source row 0. The second swap on row 2 mends the band and refills those columns yellow/green/green. The selected horizontal Rocket and Orb appear after the second move at row 1, columns 8 and 0 respectively.",
+    "evidence": [
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_a0526058-09cb-4202-9b2f-6b8caf301748/Screens/20261130T015743_279808600_Continuous_L161_OpeningReview_5.png",
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_a0526058-09cb-4202-9b2f-6b8caf301748/Screens/20261130T015946_365277300_L161_A1_TutorialM1_MatchBesideIceWall_after.png",
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_a0526058-09cb-4202-9b2f-6b8caf301748/Screens/20261130T020021_797334300_L161_A1_TutorialM2_AwayMatchHealInstruction_before.png",
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_a0526058-09cb-4202-9b2f-6b8caf301748/Screens/20261130T020027_557994900_L161_A1_TutorialM2_AwayMatchHealInstruction_after.png"
+    ]
+  },
+  "162": {
+    "notes": "Two nested frost regions have 27 and 23 cells. The subsequent reveal shows Pumpkins lining the outer columns and both inner sidewalls. All 38 positions fit these four vertical strips, with lengths 10, 9, 9 and 10; the bottom horizontal interiors refill with gems.",
+    "evidence": [
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_7af82a3a-c8e4-40d9-ae25-40053edad598/Screens/20261130T021012_447242300_Continuous_L162_A1_G1_4_after_0.png",
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_7af82a3a-c8e4-40d9-ae25-40053edad598/Screens/20261130T021153_713311000_Continuous_L162_A1_G1_9_after_0.png"
+    ]
+  },
+  "163": {
+    "notes": "A settled pre-input image independently locates the eight colored-bulb cabinets beneath the entry chest animation.",
+    "evidence": [
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e8de8efd-325d-49c5-83e7-f37cadf8dc81/Screens/20261130T022015_791739600_Continuous_L163_A1_G0_1_before_0.png"
+    ]
+  },
+  "165": {
+    "vaultPayload": [
+      {
+        "x": 2,
+        "y": 6,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 3,
+        "y": 6,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 4,
+        "y": 6,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 5,
+        "y": 6,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 6,
+        "y": 6,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 3,
+        "y": 5,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 4,
+        "y": 5,
+        "family": "coil",
+        "hp": 3
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 6,
+        "y": 5,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "family": "coil",
+        "hp": 3
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "family": "coil",
+        "hp": 3
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "family": "coin",
+        "hp": 1
+      }
+    ],
+    "notes": "The Safe goes from Blue 6 to Green 10 to Yellow 8. The open 5-by-5 footprint contains 22 coins around three Coils in the center column.",
+    "evidence": [
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_acb9c791-4807-4bb5-b0f3-e5f39ba5db85/Screens/20261130T030039_099393700_Continuous_L165_A1_G0_1_after_0.png",
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_acb9c791-4807-4bb5-b0f3-e5f39ba5db85/Screens/20261130T030217_014305000_Continuous_L165_A1_G1_6_after_0.png",
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_acb9c791-4807-4bb5-b0f3-e5f39ba5db85/Screens/20261130T030246_657283800_Continuous_L165_A1_G1_9_after_0.png"
+    ]
+  },
+  "167": {
+    "notes": "18 soil cells are visible in the lower chambers. The 23 contiguous Sculpture positions complete the native 41-soil quota. Soil underneath the opaque blocks is inferred."
+  },
+  "168": {
+    "goals": {
+      "launcher": 1,
+      "sword": 40,
+      "emerald": 8,
+      "floor": 80
+    },
+    "notes": "The lower-right red four-port body and HUD icon match the Seed Launcher. It is labelled Coil in the earlier ledger. The gray upper bars have armored sleeves. A stock TNT covers the last position in the alternating red/green opening bank."
+  },
+  "169": {
+    "embeddedBombFloor": ["#########", "#########", "#########", "#########", "##ybyby##", "##bybyb##", "##ybyby##", "#########", "#########", "#########", "#########"],
+    "notes": "The four exposed Bombs sit in openings in one sheet. The first activation clears all 85 ice cells. The first reveal shows 44 Knights on soil, 15 eggs, 15 pumpkins, and a five-by-three checkerboard of Sun and Water Drop tiles. All four other goal counters keep their opening values.",
+    "evidence": [
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_ded6a31a-4862-4ca7-9106-976dede92b6e/Screens/20261130T063334_730013300_L169_A1_M1_ActivateExposedLowerTNT_after.png",
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_ded6a31a-4862-4ca7-9106-976dede92b6e/Screens/20261130T063613_969821900_Continuous_L169_A1_G0_1_before_0.png"
+    ]
+  },
+  "170": {
+    "notes": "The bottom frost block has three distinct seams and the horizontal block above it is separate. Bottle contents become visible in the side casings after damage.",
+    "evidence": [
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_bc0a545f-2929-4ae1-8c6d-792942f35335/Screens/20261130T064414_041188600_Continuous_L170_A1_G1_16_after_0.png"
+    ]
+  },
+  "172": {
+    "goals": {
+      "ghost": 88,
+      "launcher": 1,
+      "frosttrellis": 44,
+      "ironseal": 34
+    },
+    "knightReserveByColumn": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      10,
+      10
+    ],
+    "notes": "The four elbow-shaped ice bands each span 11 cells. The steel and red 2-by-2 object and HUD icon match the Seed Launcher. Knights replenish the three rightmost columns as the ice opens. The assigned eight, ten and ten reserve pieces reconcile the six visible Knights with the quota of 34. Exact reserve counts by column are inferred.",
+    "evidence": [
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_57f90087-6150-402d-9b06-b2bdb620e79d/Screens/20261130T080112_129159800_Continuous_L172_A2_G0_7_after_0.png",
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_57f90087-6150-402d-9b06-b2bdb620e79d/Screens/20261130T080157_664934300_Continuous_L172_A2_G0_10_after_0.png",
+      "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_57f90087-6150-402d-9b06-b2bdb620e79d/Screens/20261130T080217_315441300_Continuous_L172_A2_G0_11_after_0.png"
+    ]
+  },
+  "174": {
+    "goals": {
+      "launcher": 2,
+      "sword": 40,
+      "crate": 16,
+      "frosttrellis": 12,
+      "floor": 32
+    },
+    "notes": "The two red four-port bodies and HUD icon match Seed Launchers. Soil underneath the 16 crate cells and four 2-by-2 sword racks is inferred from the 32-soil goal."
+  }
+}

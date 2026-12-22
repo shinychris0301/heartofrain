@@ -39,8 +39,8 @@ namespace HeartOfTheRain.Verification
         {
             if(!string.IsNullOrEmpty(CaptureFolder))
             {
-                if(!Application.isBatchMode || !Path.GetFullPath(CaptureFolder).StartsWith("E:\\", StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidOperationException("Run the portrait capture in a separate Unity batch process with an E: output.");
+                if(!Application.isBatchMode || !Path.GetFullPath(CaptureFolder).StartsWith("F:\\", StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException("Run the portrait capture in a separate Unity batch process with an F: output.");
                 DariyaPosePreview.SelectPortraitView();
                 SessionState.SetBool(Key+".portrait",true);
             }

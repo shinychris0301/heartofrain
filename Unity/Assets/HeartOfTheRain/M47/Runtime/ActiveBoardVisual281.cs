@@ -7,8 +7,10 @@ namespace HeartOfTheRain.M47 {
     // The tray and full-cell mask share the resolved level's playable cells.
     public sealed class ActiveBoardVisual281 : IDisposable {
         const int Cell = 64, Border = 15, RimWidth = 10;
-        static readonly Color32[] LightCell = BuildCell(148, 184, 189);
-        static readonly Color32[] ShadeCell = BuildCell(143, 179, 184);
+        [Flags]
+        enum SharedEdge { None = 0, Left = 1, Right = 2, Bottom = 4, Top = 8 }
+
+        static BoardPaint paint;
         readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
         public readonly Sprite Surface, Mask;
 
@@ -21,14 +23,24 @@ namespace HeartOfTheRain.M47 {
             var mask = new Color32[width * height];
             var distance = new ushort[width * height];
             Array.Fill(distance,ushort.MaxValue);
+            var skin = paint ?? (paint = new BoardPaint());
             var used = new HashSet<int>();
             foreach(var c in level.activeCells) {
                 if(c == null || c.x < 0 || c.x >= level.columns || c.y < 0 || c.y >= level.rows ||
                     !used.Add(c.y * level.columns + c.x))
                     throw new ArgumentException("Invalid playable board cell",nameof(level));
+            }
+
+            foreach (var c in level.activeCells) {
                 int left=Border+c.x*Cell,bottom=Border+c.y*Cell;
                 AddRimDistance(distance,width,left,bottom);
-                var face=(c.x+c.y)%2==0?LightCell:ShadeCell;
+                int index = c.y * level.columns + c.x;
+                var shared = SharedEdge.None;
+                if (c.x > 0 && used.Contains(index - 1)) shared |= SharedEdge.Left;
+                if (c.x + 1 < level.columns && used.Contains(index + 1)) shared |= SharedEdge.Right;
+                if (c.y > 0 && used.Contains(index - level.columns)) shared |= SharedEdge.Bottom;
+                if (c.y + 1 < level.rows && used.Contains(index + level.columns)) shared |= SharedEdge.Top;
+                var face = skin.Face(shared, (c.x + c.y) % 2 != 0);
                 for(int y=0;y<Cell;y++) {
                     int offset=(bottom+y)*width+left;
                     Array.Copy(face,y*Cell,surface,offset,Cell);
@@ -38,24 +50,10 @@ namespace HeartOfTheRain.M47 {
             for(int y=0;y<height;y++)for(int x=0;x<width;x++) {
                 int index=y*width+x;
                 if(distance[index]>0&&distance[index]<=RimWidth*RimWidth)
-                    surface[index]=RimColor(Mathf.Sqrt(distance[index]),y/(float)(height-1));
+                    surface[index]=skin.Rim(Mathf.Sqrt(distance[index]),y/(float)(height-1));
             }
             Surface=Build(surface,width,height,"Active board tray");
             Mask=Build(mask,width,height,"Playable cell mask");
-        }
-
-        static Color32[] BuildCell(int red,int green,int blue) {
-            var result=new Color32[Cell*Cell];
-            const float center=(Cell-1)*.5f,corner=3f,inside=center-.65f-corner;
-            var channel=new Color32(126,159,169,255);
-            for(int y=0;y<Cell;y++)for(int x=0;x<Cell;x++) {
-                float dx=Mathf.Abs(x-center)-inside,dy=Mathf.Abs(y-center)-inside;
-                float edge=Mathf.Min(Mathf.Max(dx,dy),0)+new Vector2(Mathf.Max(dx,0),Mathf.Max(dy,0)).magnitude-corner;
-                int bevel=Mathf.RoundToInt(Mathf.Clamp01((edge+2)/2)*(y>=center?-7:4));
-                var enamel=new Color32((byte)(red+bevel),(byte)(green+bevel),(byte)(blue+bevel),255);
-                result[y*Cell+x]=Color32.Lerp(channel,enamel,Mathf.Clamp01(.5f-edge));
-            }
-            return result;
         }
 
         static void AddRimDistance(ushort[] distance,int width,int left,int bottom) {
@@ -70,11 +68,102 @@ namespace HeartOfTheRain.M47 {
             }
         }
 
-        static Color32 RimColor(float distance,float height) {
-            if(distance<=2.2f)return new Color32(35,68,79,255);
-            if(distance<=5.5f)return Color32.Lerp(new Color32(156,112,60,255),new Color32(237,199,127,255),height);
-            if(distance<=7.8f)return new Color32(41,77,89,255);
-            return new Color32(17,42,56,(byte)Mathf.RoundToInt(175*Mathf.Clamp01((RimWidth+.5f-distance)/2.7f)));
+        sealed class BoardPaint {
+            // The 512px source bevel spans four texels at the tray's 64px cell resolution.
+            const float PaintedBevelWidth = 4f, SharedBevelScale = .30f, BlendSpan = 8f;
+            const float CompressedBevelWidth = PaintedBevelWidth * SharedBevelScale;
+            const int EdgeSamples = 4;
+            // Bronze sampled from the painted Frost Trellis rails.
+            static readonly Color RimShadow = new Color32(86, 54, 36, 255);
+            static readonly Color RimBronze = new Color32(154, 96, 62, 255);
+            static readonly Color RimHighlight = new Color32(210, 160, 112, 255);
+            readonly Color32[][] cellFaces = new Color32[32][];
+            readonly Color32[] trim = new Color32[(RimWidth*2+1)*128];
+            readonly Texture2D cell = Load("Board_Cell");
+            readonly Texture2D backplate = Load("Board_Backplate");
+
+            public BoardPaint() {
+                var frame = Load("Board_GoldFrame");
+                // Follow the irregular mask with a strip of the painted frame.
+                // The rectangular sample prefab never defines a playable cell.
+                for(int y=0;y<128;y++)for(int x=0;x<=RimWidth*2;x++) {
+                    float height = Mathf.Lerp(.12f,.88f,y/127f);
+                    float distance = x/(RimWidth*2f);
+                    var gold = frame.GetPixelBilinear(Mathf.Lerp(.078f,.012f,distance),height);
+                    var under = backplate.GetPixelBilinear(.07f,height);
+                    // Keep the painted bevel shading and define the outer edge over bright scenery.
+                    float tone = Mathf.InverseLerp(.15f,.92f,Color.Lerp(under,gold,gold.a).grayscale);
+                    var color = Color.Lerp(RimShadow,RimBronze,Mathf.InverseLerp(0,.60f,tone));
+                    color = Color.Lerp(color,RimHighlight,Mathf.InverseLerp(.60f,1,tone));
+                    float outerBevel = Mathf.InverseLerp(.70f,.94f,distance);
+                    color = Color.Lerp(color,RimShadow,Mathf.SmoothStep(0,.82f,outerBevel));
+                    color.a = .92f*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.82f,1,distance)));
+                    trim[y*(RimWidth*2+1)+x] = color;
+                }
+            }
+
+            public Color32[] Face(SharedEdge shared, bool shaded) {
+                int variant = (int)shared * 2 + (shaded ? 1 : 0);
+                if (cellFaces[variant] != null) return cellFaces[variant];
+
+                var pixels = new Color32[Cell * Cell];
+                bool left = (shared & SharedEdge.Left) != 0;
+                bool right = (shared & SharedEdge.Right) != 0;
+                bool bottom = (shared & SharedEdge.Bottom) != 0;
+                bool top = (shared & SharedEdge.Top) != 0;
+                for (int y = 0; y < Cell; y++) {
+                    var underside = backplate.GetPixelBilinear(.5f, Mathf.Lerp(.25f, .75f, (y + .5f) / Cell));
+                    underside.a = 1;
+                    int rows = SamplesForPixel(y, bottom, top);
+                    for (int x = 0; x < Cell; x++) {
+                        int columns = SamplesForPixel(x, left, right);
+                        var color = Color.clear;
+                        for (int row = 0; row < rows; row++) {
+                            float v = FaceCoordinate(y + (row + .5f) / rows, bottom, top);
+                            for (int column = 0; column < columns; column++) {
+                                float u = FaceCoordinate(x + (column + .5f) / columns, left, right);
+                                var face = cell.GetPixelBilinear(u, v);
+                                color += Color.Lerp(underside, face, face.a);
+                            }
+                        }
+                        color /= rows * columns;
+                        color.a = 1;
+                        if (shaded) color = Color.Lerp(color, underside, .12f);
+                        pixels[y * Cell + x] = color;
+                    }
+                }
+                return cellFaces[variant] = pixels;
+            }
+
+            // Average the compressed painted edge over the output texel to retain subpixel detail.
+            static int SamplesForPixel(int pixel, bool sharedLow, bool sharedHigh) {
+                bool nearLow = sharedLow && pixel < CompressedBevelWidth;
+                bool nearHigh = sharedHigh && Cell - 1 - pixel < CompressedBevelWidth;
+                return nearLow || nearHigh ? EdgeSamples : 1;
+            }
+
+            static float FaceCoordinate(float position, bool sharedLow, bool sharedHigh) {
+                if (sharedLow && position < BlendSpan)
+                    position = SourceEdgeDistance(position);
+                else if (sharedHigh && Cell - position < BlendSpan)
+                    position = Cell - SourceEdgeDistance(Cell - position);
+                return position / Cell;
+            }
+
+            static float SourceEdgeDistance(float distance) {
+                if (distance <= CompressedBevelWidth) return distance / SharedBevelScale;
+                float blend = Mathf.InverseLerp(CompressedBevelWidth, BlendSpan, distance);
+                return Mathf.Lerp(PaintedBevelWidth, BlendSpan, blend);
+            }
+
+            static Texture2D Load(string name) {
+                var texture = Resources.Load<Texture2D>(GameplayRefreshArt.Root+"Board/"+name);
+                if(!texture||!texture.isReadable)throw new InvalidOperationException("Missing readable board artwork: "+name);
+                return texture;
+            }
+
+            public Color32 Rim(float distance,float height) =>
+                trim[Mathf.RoundToInt(height*127)*(RimWidth*2+1)+Mathf.Clamp(Mathf.RoundToInt(distance*2),0,RimWidth*2)];
         }
         Sprite Build(Color32[] pixels, int width, int height, string name) {
             var texture = new Texture2D(width, height, TextureFormat.RGBA32, false) {

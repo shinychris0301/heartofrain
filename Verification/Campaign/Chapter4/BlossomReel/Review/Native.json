@@ -1,0 +1,232 @@
+{
+  "status": "PASS",
+  "renderer": "GameplayScreen",
+  "width": 720,
+  "height": 1600,
+  "frames": [
+    {
+      "file": "Reel-FullSpindle.png",
+      "phase": "idle",
+      "level": 182,
+      "fragments": 0,
+      "visibleDraws": 94,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "sourceSHA256": "2ec169d0e2fc327f23d35149c3c5da730900dfdd110498c045413ceb3adfa7aa"
+    },
+    {
+      "file": "Reel-Winding.png",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 1,
+      "visibleDraws": 103,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.875,
+      "sourceSHA256": "70ba997339252264f796e81b3f06480305386a6f02fafd6c355776cd66a8b879"
+    },
+    {
+      "file": "Reel-TipRetracts.png",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 0,
+      "visibleDraws": 100,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 1.0,
+      "sourceSHA256": "029bf83e384cf2e68c1e55329f966f377aad3e3514fa65a4e1543471ea036e91"
+    },
+    {
+      "file": "Reel-PetalsInFlight.png",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 12,
+      "visibleDraws": 111,
+      "eventTime": 1.0,
+      "phaseTime": 0.9750000238418579,
+      "sourceSHA256": "3e3228bde8e9d8ebb5c90b88afb368e8c5e747cded4379c1f8c69748c11c9264",
+      "publishedStill": "Reel-PetalsInFlight.webp",
+      "publishedStillSHA256": "54af67cea0e38ac7fc199ad4c015cb0ca697888f3c68119257c390492e1c48bf"
+    },
+    {
+      "file": "Reel-LaneImpact.png",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 10,
+      "visibleDraws": 147,
+      "eventTime": 1.0,
+      "phaseTime": 1.2799999713897705,
+      "sourceSHA256": "38f55514e01864a2070332fe7e98f7e84569a373856aea61180da156acf66e80",
+      "publishedStill": "Reel-LaneImpact.webp",
+      "publishedStillSHA256": "0fd9b252e77902b964b1b58e34baac3072e912a7480b8841e71d1496266c6a23"
+    },
+    {
+      "file": "Reel-PetalBeds.png",
+      "phase": "idle",
+      "level": 182,
+      "fragments": 0,
+      "visibleDraws": 139,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "sourceSHA256": "31f536c1b209c3c14686be2489a3b3b4f7555318082fdf8c5f9512acbb40d93b"
+    },
+    {
+      "file": "Reel-LessonWave.png",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 36,
+      "visibleDraws": 196,
+      "eventTime": 0.25,
+      "phaseTime": 0.48000001907348633,
+      "sourceSHA256": "1028bf8c3d1f89de10c9bda9f5e6511610129e99abcf422d415a2da997c8596a"
+    },
+    {
+      "file": "Reel-LessonSettled.png",
+      "phase": "idle",
+      "level": 182,
+      "fragments": 0,
+      "visibleDraws": 147,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "sourceSHA256": "123924fb0210b72cc7cb510833747fa10b93bdb6c2c41a3cc2a19680d27a5fd4",
+      "publishedStill": "Reel-LessonSettled.webp",
+      "publishedStillSHA256": "e56e1ec8799355c4fdee5ca7662f22ebd399f6c4067ea1e1fac02b11ffbb54e4"
+    },
+    {
+      "file": "Reel-VerticalWinding.png",
+      "phase": "powerFall",
+      "level": 181,
+      "fragments": 6,
+      "visibleDraws": 90,
+      "eventTime": 0.05000000074505806,
+      "phaseTime": 0.125,
+      "sourceSHA256": "5d79afc93e425bf1eb029fbd801b181129a586796462ef81cd1b013c7e01f6bf",
+      "publishedStill": "Reel-VerticalWinding.webp",
+      "publishedStillSHA256": "f008631bc4f0b58fd1fc28ceb0661b270c436a1354e067222b8c13f18cf7a3db"
+    },
+    {
+      "file": "Reel-VerticalRetracted.png",
+      "phase": "powerFall",
+      "level": 181,
+      "fragments": 0,
+      "visibleDraws": 83,
+      "eventTime": 0.05000000074505806,
+      "phaseTime": 0.25,
+      "sourceSHA256": "1498f3e36845e6737e063200a0f3470eb90bac65425469d1501c52318a7cbfcc"
+    },
+    {
+      "file": "Reel-DownwardWinding.png",
+      "phase": "powerFall",
+      "level": 183,
+      "fragments": 1,
+      "visibleDraws": 99,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.875,
+      "sourceSHA256": "f62fffd3a0a9d8f5252eb60e544b7f432e6aa3fe6a857e8485f903037cb971d6",
+      "publishedStill": "Reel-DownwardWinding.webp",
+      "publishedStillSHA256": "60c776957d10dd10cb35d470fafeb42070efffba6384822be976954aea5f29a8"
+    }
+  ],
+  "unity": "2022.3.62f3",
+  "runtimeSHA256": "cda922858310ee528e01871f58deb8cd7f62ce19402751ef60ccb1c6c071d824",
+  "captureLogSHA256": "779d8c10a6efe4f7106b3e7822a10f15b87d0d9162a25583654fda3ae23b682c",
+  "modelLogSHA256": "e2b7639a9b891e0ae67d55cc1742d9cfcac9d72c1cdf98f686e6ceff6cea6449",
+  "routeLogSHA256": "b97025d1fdb1834cb49710c6e182a410beac4317bc2bed0d41f26ccc46d73fed",
+  "modelLevels": 50,
+  "release": {
+    "level": 182,
+    "phaseTime": 0.48000001907348633,
+    "comparison": "BeforeAfter.webp",
+    "comparisonSHA256": "461432a0b0210c310163969df33fbe7c1ac48ac74d9646099530f36be8498850",
+    "previousVisibleDraws": 421,
+    "updatedVisibleDraws": 196,
+    "flyingReels": 3,
+    "photographedSettledPetalBeds": 24,
+    "cratesRemaining": 24,
+    "movesRemaining": 39
+  },
+  "routes": [
+    {
+      "level": 181,
+      "movesUsed": 6,
+      "moveBudget": 25,
+      "opening": "../../Gallery.html#level181",
+      "captureSHA256": "394b92a37477fab11855357be6efed5636402ef02a65d7a38ca76e3b54ecf87c",
+      "definitionSHA256": "d9703b74a26fa4e3da1e71f121ea036474144c9b0d5003aebdf1aff648441d47"
+    },
+    {
+      "level": 182,
+      "movesUsed": 8,
+      "moveBudget": 40,
+      "opening": "../../Gallery.html#level182",
+      "captureSHA256": "09e43abc6d1235870fa893b85111be7b5fadf077a3725ac1007ccbc0ad06413c",
+      "definitionSHA256": "27e29e2e8c7d4808af934bb6e3b8726fd5c84af5211e6ec56347bd3fd582de95"
+    },
+    {
+      "level": 183,
+      "movesUsed": 9,
+      "moveBudget": 24,
+      "opening": "../../Gallery.html#level183",
+      "captureSHA256": "3958277d1fae7e0cdf17edbf4a2f024fa562519cd6d7e88fe940c47d158f5c19",
+      "definitionSHA256": "1adb18beaf28c9bf7786e6366f1d56d2f35cef4d1ae0f4b0775ba7aefeefae40"
+    },
+    {
+      "level": 184,
+      "movesUsed": 8,
+      "moveBudget": 17,
+      "opening": "../../Gallery.html#level184",
+      "captureSHA256": "7b22f69f081e5d652a6954d00741c507fb82b74958e673e6e4d93952205d4f14",
+      "definitionSHA256": "e02a66b0f780be425ec0ee57d5bb91bd110f9f2aa5aa3ca0b585a678c439a2e6"
+    },
+    {
+      "level": 189,
+      "movesUsed": 17,
+      "moveBudget": 29,
+      "opening": "../../Gallery.html#level189",
+      "captureSHA256": "efc143cba958eef0ef54622c5ce43432067cf6a8af748200bdda2f3ce39cdb30",
+      "definitionSHA256": "4aec9d0591d23d7432bc39cd45c879e37b8b877afb63326fdd8c0eaec3f9207c"
+    },
+    {
+      "level": 192,
+      "movesUsed": 7,
+      "moveBudget": 16,
+      "opening": "../../Gallery.html#level192",
+      "captureSHA256": "41a608619f41ba2159650556290d92bf6db0306668fc69c56132d098b08d2016",
+      "definitionSHA256": "f9404a501a41d236dde763eb10c65140d8449ef8de808b13f54761b80c511db8"
+    },
+    {
+      "level": 194,
+      "movesUsed": 13,
+      "moveBudget": 21,
+      "opening": "../../Gallery.html#level194",
+      "captureSHA256": "85ea02fe36e2615b755f86290a472da8f78c027f3eec5878bb34e420d26bbf44",
+      "definitionSHA256": "97dfb6d5bc3a298750f47aebb20083c63febc5dda964753d05ecc5dd7d325e4a"
+    },
+    {
+      "level": 196,
+      "movesUsed": 9,
+      "moveBudget": 25,
+      "opening": "../../Gallery.html#level196",
+      "captureSHA256": "a010dd9b605941c8bbad7ede45d0b2878ffe4cd7f4f32c326fb65e79eeff2492",
+      "definitionSHA256": "95452f457eacb64a7dfcb765c9cee11d36d56d43908c7764d6e4811625848e45"
+    },
+    {
+      "level": 198,
+      "movesUsed": 12,
+      "moveBudget": 24,
+      "opening": "../../Gallery.html#level198",
+      "captureSHA256": "f87c702773b4d0dbcf7ceeb0a61a8ec5dae35c185141d426b592b2c98b8ac9c8",
+      "definitionSHA256": "5fd0f73b4d256928b385e5b269af35dec4c5c9bd5d282323b6853afc436aaa78"
+    },
+    {
+      "level": 200,
+      "movesUsed": 20,
+      "moveBudget": 25,
+      "opening": "../../Gallery.html#level200",
+      "captureSHA256": "389d1aae2b7a0a2cfbcee97a70e640270a8073ab2a7e14d27e6c66ab3f383bcb",
+      "definitionSHA256": "e826a524c6be2851e4fb9b87b66e1fde783e3b9336aa7af89b5786b9f74b6060"
+    }
+  ],
+  "combinedObstacleCapture": {
+    "checkedStills": 43,
+    "logSHA256": "5dee2663030cb6b7c4312a9330b6ee22c95f93d9ff339f45c0ed2e5983a53fae"
+  }
+}

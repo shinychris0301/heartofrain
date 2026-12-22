@@ -1,0 +1,901 @@
+level,seed,policy,status,turns,movesLeft,outstandingGoals,minimumBoardLegalChoices,longestNoProgress,terminalFingerprint,verifiedRouteMoves,verifiedRouteHeadroom
+151,151037,0,Out of moves,22,0,"ironseal 46, volt 24",5,2,c55180911b8ba4b5,19,3
+151,151037,1,Out of moves,22,0,"ironseal 61, volt 24",5,2,5187a75c559d54ae,19,3
+151,151037,2,Out of moves,22,0,"ironseal 37, volt 22",5,3,ceeed6f6acc27625,19,3
+151,151109,0,Out of moves,22,0,"ironseal 39, volt 24",4,3,9559d52fe86565ca,22,0
+151,151109,1,Out of moves,22,0,"ironseal 56, volt 22",4,2,90525530c4364af6,22,0
+151,151109,2,Out of moves,22,0,"ironseal 50, volt 24",4,4,0970d2cc6e311add,22,0
+151,151173,0,Out of moves,22,0,"ironseal 40, volt 21",3,4,55d1af2a050c3fdf,21,1
+151,151173,1,Out of moves,22,0,"emerald 1, ironseal 54, volt 22",3,3,67bb2e4a23c17ba9,21,1
+151,151173,2,Out of moves,22,0,"ironseal 49, volt 24",3,2,ef78db3f48584df1,21,1
+152,152037,0,Out of moves,21,0,"floor 86, launcher 1, pumpkin 9, sculpture 27, syrupbottle 2",3,3,76f0aacd8feb98a3,11,10
+152,152037,1,Out of moves,21,0,"floor 84, launcher 1, pumpkin 8, sculpture 8, syrupbottle 1",3,2,39f1449739d90565,11,10
+152,152037,2,Out of moves,21,0,"floor 86, launcher 1, pumpkin 10, sculpture 26, syrupbottle 2",3,2,8d2a6a1a2f08b2dc,11,10
+152,152109,0,Out of moves,21,0,"floor 86, pumpkin 9, sculpture 22, syrupbottle 2",4,2,c4f9afd7d51b790b,12,9
+152,152109,1,Out of moves,21,0,"floor 86, launcher 1, pumpkin 13, sculpture 22, syrupbottle 2",4,2,870b107166e3abf6,12,9
+152,152109,2,Out of moves,21,0,"floor 82, pumpkin 4, sculpture 5",4,2,71f29efdf5901cda,12,9
+152,152173,0,Out of moves,21,0,"floor 52, pumpkin 1, sculpture 2",9,2,7ee624250f21a3b7,14,7
+152,152173,1,Out of moves,21,0,"floor 82, pumpkin 2, sculpture 8",9,2,cf55da01cd7fccc6,14,7
+152,152173,2,Out of moves,21,0,"floor 80, launcher 1, pumpkin 6, sculpture 18, syrupbottle 2",9,2,de7e2cee88e874b6,14,7
+153,153037,0,Out of moves,26,0,ironseal 13,3,3,80082708f15af412,11,15
+153,153037,1,Out of moves,26,0,"ironseal 16, rainlight 1",2,2,9c146159b9310058,11,15
+153,153037,2,Out of moves,26,0,"ironseal 5, rainlight 1",2,2,76025123e8070a16,11,15
+153,153109,0,Out of moves,26,0,"ghost 6, ironseal 22",2,1,00edfb1465f9cb90,21,5
+153,153109,1,Out of moves,26,0,"ghost 23, ironseal 22, rainlight 8",3,3,99bfb8aebaf15814,21,5
+153,153109,2,Out of moves,26,0,"ghost 18, ironseal 22, rainlight 6",3,4,33b455d74cfe2dcd,21,5
+153,153173,0,Out of moves,26,0,"ghost 20, ironseal 22, rainlight 3",3,1,170bbd7dc3c9007d,11,15
+153,153173,1,Out of moves,26,0,"ghost 34, ironseal 22, rainlight 7",2,2,57a7037b857f08e0,11,15
+153,153173,2,Out of moves,26,0,ironseal 3,2,1,87edc093b794dbaa,11,15
+154,154037,0,Out of moves,25,0,"floor 27, launcher 2, sculpture 25, sword 2",5,0,2464c7af4fd21c44,12,13
+154,154037,1,Won,25,0,,5,1,2d333a06acf96a74,12,13
+154,154037,2,Out of moves,25,0,"floor 10, sculpture 3",4,0,78688de8f2df7c9d,12,13
+154,154109,0,Out of moves,25,0,"floor 28, launcher 2, sculpture 23, sword 7",2,1,9a72088eb2e45317,14,11
+154,154109,1,Out of moves,25,0,"floor 27, launcher 1, sculpture 26, sword 9",2,1,3e5f0cea7e191847,14,11
+154,154109,2,Out of moves,25,0,"floor 28, launcher 2, sculpture 28, sword 2",2,1,57da03f087b41133,14,11
+154,154173,0,Out of moves,25,0,"floor 2, sculpture 2",3,1,041cd57d325ad1f3,18,7
+154,154173,1,Out of moves,25,0,"floor 7, sculpture 3",3,0,255150d20e2a8b0f,18,7
+154,154173,2,Out of moves,25,0,"floor 7, sculpture 3",4,2,a33323cd88f6c81c,18,7
+155,155037,0,Out of moves,22,0,"coin 10, lockergem 15",6,3,3e9954474793263d,11,11
+155,155037,1,Out of moves,22,0,"coin 10, lockergem 15, violet 1",3,1,436f7b78a80f987f,11,11
+155,155037,2,Out of moves,22,0,"coin 10, lockergem 15",6,3,7b5544707bd269d6,11,11
+155,155109,0,Out of moves,22,0,"coin 1, lockergem 8",6,2,0ebbfdadaf8d5210,12,10
+155,155109,1,Out of moves,22,0,"coin 4, lockergem 12",6,3,e8c15054185007fc,12,10
+155,155109,2,Out of moves,22,0,lockergem 3,6,2,2acae6d667be4ad7,12,10
+155,155173,0,Out of moves,22,0,"coin 10, lockergem 15, violet 1",6,3,001905c57c233979,14,8
+155,155173,1,Out of moves,22,0,lockergem 2,4,1,b2ad207a0674ced0,14,8
+155,155173,2,Out of moves,22,0,"coin 7, lockergem 15",6,1,37e3418f6278a4ea,14,8
+156,156037,0,Won,27,1,,4,3,d4fdf109c6241df3,9,19
+156,156037,1,Out of moves,28,0,"floor 79, pumpkin 2, sculpture 4",5,3,2634218bb8296f87,9,19
+156,156037,2,Out of moves,28,0,"floor 22, sculpture 2",4,3,806897358a25c7a8,9,19
+156,156109,0,Out of moves,28,0,"floor 79, sculpture 8",9,3,32cd2a5609ee767f,15,13
+156,156109,1,Out of moves,28,0,"floor 79, pumpkin 2, sculpture 12",7,1,e3065c9385f1685c,15,13
+156,156109,2,Out of moves,28,0,"floor 26, sculpture 1",9,1,e864721fd92f87ef,15,13
+156,156173,0,Out of moves,28,0,"floor 41, sculpture 5",8,3,4357fe9bf338dd90,14,14
+156,156173,1,Won,24,4,,6,2,32405d3d78343134,14,14
+156,156173,2,Out of moves,28,0,"floor 77, sculpture 4",8,1,9536a2afe9aab85e,14,14
+157,157037,0,Out of moves,20,0,"crate 13, launcher 2, millcart 2, sword 9",3,1,6d7ad30d8c37b1dc,13,7
+157,157037,1,Out of moves,20,0,"crate 16, launcher 2, millcart 2, sword 40",3,2,0a6a8c258b7cd88f,13,7
+157,157037,2,Out of moves,20,0,"crate 16, launcher 2, millcart 2, sword 29",3,0,5b1e48e41159ded1,13,7
+157,157109,0,Out of moves,20,0,"crate 16, launcher 2, millcart 2, sword 34",2,1,b843c463731823b0,15,5
+157,157109,1,Out of moves,20,0,"crate 16, launcher 2, millcart 2, sword 24",2,1,8d26d09759da79c6,15,5
+157,157109,2,Out of moves,20,0,"crate 15, launcher 2, millcart 2, sword 25",2,1,3296ef12025a3003,15,5
+157,157173,0,Out of moves,20,0,"crate 13, launcher 1, millcart 2, sword 18",1,1,12bd262e0072f620,11,9
+157,157173,1,Out of moves,20,0,"crate 16, launcher 2, millcart 2, sword 24",1,1,d2aa31995717e336,11,9
+157,157173,2,Out of moves,20,0,"crate 13, launcher 2, millcart 2, sword 12",2,2,40a9b56ebab7924f,11,9
+158,158037,0,Out of moves,25,0,"floor 6, sculpture 2",4,1,effc37974528ecf8,15,10
+158,158037,1,Out of moves,25,0,"emerald 3, floor 24, ghost 26, sculpture 9",4,2,6206bfb4b8442914,15,10
+158,158037,2,Out of moves,25,0,"emerald 3, floor 24, ghost 1, sculpture 3",4,1,afae7579044b34fb,15,10
+158,158109,0,Out of moves,25,0,"emerald 2, floor 24, ghost 17, sculpture 6",6,2,f15f6fe97ff203ad,11,14
+158,158109,1,Out of moves,25,0,"floor 24, ghost 3, sculpture 6",6,2,29fa08189ec9d266,11,14
+158,158109,2,Out of moves,25,0,"floor 24, ghost 10, sculpture 5",5,2,612cb31d4b4e4217,11,14
+158,158173,0,Out of moves,25,0,"floor 24, ghost 15, sculpture 10",3,1,adac0381d8eb5550,17,8
+158,158173,1,Out of moves,25,0,"floor 24, ghost 32, sculpture 8",3,3,b9cfc327a75e72c1,17,8
+158,158173,2,Out of moves,25,0,"floor 24, ghost 14, sculpture 6",3,1,73be4af34bad0cec,17,8
+159,159037,0,Out of moves,24,0,"crate 9, floor 83, rainlight 1, sword 17, syrupbottle 3",6,2,14b03e50c27449c9,13,11
+159,159037,1,Out of moves,24,0,"crate 6, floor 83, rainlight 3, sword 12, syrupbottle 3",6,2,8f68d6fa21cf5034,13,11
+159,159037,2,Out of moves,24,0,"crate 12, floor 83, rainlight 2, sword 31, syrupbottle 3",4,2,2a57685eda296a0f,13,11
+159,159109,0,Out of moves,24,0,"crate 12, floor 85, rainlight 1, sword 28, syrupbottle 4",3,1,d1472e3e19cfc664,13,11
+159,159109,1,Out of moves,24,0,floor 3,7,2,530fcf47925dcbb8,13,11
+159,159109,2,Out of moves,24,0,"crate 8, floor 81, sword 22, syrupbottle 2",3,2,898d67f689a016ff,13,11
+159,159173,0,Won,23,1,,7,2,3105e23de8c3b13e,16,8
+159,159173,1,Out of moves,24,0,floor 1,7,1,b0d5ba31929a900f,16,8
+159,159173,2,Out of moves,24,0,"crate 1, floor 83, sword 9, syrupbottle 3",3,1,8d9109cf47bb7d84,16,8
+160,160037,0,Out of moves,20,0,"camera 2, laser 2, lockergem 48, pumpkin 6, sculpture 14",1,2,0df0eddc9442f4a7,17,3
+160,160037,1,Out of moves,20,0,"camera 1, laser 1, lockergem 36, sculpture 13",2,3,fe4a2bb0c5f6bc77,17,3
+160,160037,2,Out of moves,20,0,"camera 2, laser 2, lockergem 51, pumpkin 5, sculpture 14",2,1,d5002b64c657ba76,17,3
+160,160109,0,Out of moves,20,0,"camera 2, lockergem 48, pumpkin 2, sculpture 14",1,2,f6dc789eb39225dd,18,2
+160,160109,1,Out of moves,20,0,"camera 2, laser 2, lockergem 41, pumpkin 3, sculpture 14",3,3,f1da6f50561845ce,18,2
+160,160109,2,Out of moves,20,0,"camera 2, laser 2, lockergem 43, pumpkin 4, sculpture 12",3,2,06ff61db348b76ad,18,2
+160,160173,0,Out of moves,20,0,"camera 2, laser 2, lockergem 55, pumpkin 10, sculpture 14",1,2,672617834da19edd,17,3
+160,160173,1,Out of moves,20,0,"camera 2, laser 2, lockergem 52, pumpkin 10, sculpture 14",2,1,7b0b070166a477d0,17,3
+160,160173,2,Out of moves,20,0,"camera 2, laser 2, lockergem 51, pumpkin 5, sculpture 14",1,3,a0f0b4070166d6c6,17,3
+161,161037,0,Out of moves,26,0,frosttrellis 36,6,1,7cfdd610c84c8c3c,10,16
+161,161037,1,Won,16,10,,6,1,f16c8d904a67d5d8,10,16
+161,161037,2,Won,16,10,,6,1,391b11edd4e4f28a,10,16
+161,161109,0,Out of moves,26,0,frosttrellis 18,6,3,deca696143bbde7b,7,19
+161,161109,1,Won,21,5,,6,2,481098738be35f04,7,19
+161,161109,2,Won,20,6,,6,2,71e4e89c7cad054b,7,19
+161,161173,0,Won,20,6,,6,2,21f8cb716da93d0d,8,18
+161,161173,1,Won,21,5,,6,3,2f65358111eb690b,8,18
+161,161173,2,Out of moves,26,0,frosttrellis 27,4,3,e2a7da7c3bee26c8,8,18
+162,162037,0,Out of moves,20,0,pumpkin 4,14,1,13cfec54f404854c,7,13
+162,162037,1,Won,17,3,,14,0,1faa39af28b55745,7,13
+162,162037,2,Won,17,3,,14,0,1faa39af28b55745,7,13
+162,162109,0,Out of moves,20,0,pumpkin 27,10,0,6007c816a56e76c8,7,13
+162,162109,1,Out of moves,20,0,pumpkin 9,14,0,191a088ae304bb07,7,13
+162,162109,2,Out of moves,20,0,"frosttrellis 27, pumpkin 33",14,0,affaeaabec198d12,7,13
+162,162173,0,Out of moves,20,0,pumpkin 17,14,1,9dfcdfd7282aeaa7,7,13
+162,162173,1,Out of moves,20,0,"frosttrellis 27, pumpkin 30",11,0,73134d36dd61f7fe,7,13
+162,162173,2,Out of moves,20,0,pumpkin 25,11,0,49ba704587da3353,7,13
+163,163037,0,Out of moves,26,0,"floor 80, rainlight 6",2,2,8097f3774c03fc2f,14,12
+163,163037,1,Out of moves,26,0,floor 77,2,2,3eaeed9bf20f3bfc,14,12
+163,163037,2,Out of moves,26,0,"floor 80, frosttrellis 9, rainlight 19",2,2,8819bcbb3970e5e6,14,12
+163,163109,0,Out of moves,26,0,"floor 80, frosttrellis 9, rainlight 14",5,4,324fdb24b00ada8a,18,8
+163,163109,1,Won,23,3,,5,2,75eec6a66b14d927,18,8
+163,163109,2,Out of moves,26,0,"floor 80, rainlight 2",5,1,80101307b3b4f7f6,18,8
+163,163173,0,Out of moves,26,0,"floor 80, rainlight 5",8,3,5c6522c67b31899a,14,12
+163,163173,1,Out of moves,26,0,"floor 80, rainlight 5",8,3,5c6522c67b31899a,14,12
+163,163173,2,Out of moves,26,0,"floor 72, rainlight 2",4,3,4464af4c9278d06a,14,12
+164,164037,0,Out of moves,21,0,"emerald 1, frosttrellis 10, ghost 92, launcher 2, sculpture 9",5,2,4a93f57e3851d4f5,9,12
+164,164037,1,Out of moves,21,0,"emerald 1, frosttrellis 20, ghost 86, launcher 2, sculpture 9",4,1,89c3aae7eb1c8a09,9,12
+164,164037,2,Out of moves,21,0,"emerald 1, frosttrellis 20, ghost 94, launcher 2, sculpture 10",4,2,1b845bfbf2e2d403,9,12
+164,164109,0,Out of moves,21,0,"frosttrellis 20, ghost 84, launcher 2, sculpture 9",5,3,edb0e07f7b1682d9,9,12
+164,164109,1,Out of moves,21,0,"frosttrellis 10, ghost 83, launcher 2, sculpture 9",5,2,58ef90ac86f0df48,9,12
+164,164109,2,Out of moves,21,0,"frosttrellis 20, ghost 88, launcher 2, sculpture 9",2,1,32963a644e587423,9,12
+164,164173,0,Out of moves,21,0,"frosttrellis 10, ghost 74, launcher 1, sculpture 7",5,2,b099bee8a70808e4,10,11
+164,164173,1,Out of moves,21,0,"ghost 58, launcher 1, sculpture 2",5,2,6f18623857b0fcf8,10,11
+164,164173,2,Out of moves,21,0,ghost 14,2,1,ee18c6e5ba0c274d,10,11
+165,165037,0,Out of moves,25,0,"coin 3, frosttrellis 16, lockergem 31, volt 10",12,1,c2a23fa02902e4eb,15,10
+165,165037,1,Out of moves,25,0,"frosttrellis 16, lockergem 36, volt 10",10,2,8b4f07bc267b76fd,15,10
+165,165037,2,Out of moves,25,0,volt 9,13,1,59e270d847bbe8c1,15,10
+165,165109,0,Out of moves,25,0,"frosttrellis 9, lockergem 31, volt 25",13,1,a39fbb12456979df,14,11
+165,165109,1,Out of moves,25,0,"coin 5, frosttrellis 16, lockergem 41, volt 35",12,1,09d2f763a1ceef7d,14,11
+165,165109,2,Out of moves,25,0,"coin 1, frosttrellis 16, lockergem 31, volt 27",7,1,c25797722c258bbc,14,11
+165,165173,0,Out of moves,25,0,"coin 7, frosttrellis 7, lockergem 26, volt 33",13,1,605d1458f9df9593,17,8
+165,165173,1,Out of moves,25,0,"frosttrellis 16, lockergem 33, volt 12",15,1,237fb8fc878b48da,17,8
+165,165173,2,Out of moves,25,0,"coin 1, frosttrellis 16, lockergem 46, volt 32",6,1,00aa8cd3cd373d62,17,8
+166,166037,0,Out of moves,24,0,"crate 6, floor 50, millcart 2",9,2,356f2fcbfcb04c8b,11,13
+166,166037,1,Out of moves,24,0,floor 1,9,1,fa1636a5402d7cd4,11,13
+166,166037,2,Out of moves,24,0,floor 20,9,1,cba18289f761b0b2,11,13
+166,166109,0,Won,21,3,,9,1,0a2ba4c57121e66b,9,15
+166,166109,1,Out of moves,24,0,"floor 87, millcart 1",9,1,3df5b80de604fabb,9,15
+166,166109,2,Out of moves,24,0,"floor 2, millcart 1",9,2,e97add9b1ade9bdd,9,15
+166,166173,0,Out of moves,24,0,floor 29,9,1,a217d722b9c156e2,15,9
+166,166173,1,Out of moves,24,0,"crate 9, floor 88, millcart 2",9,6,f27e0b73ceb451d6,15,9
+166,166173,2,Out of moves,24,0,"crate 2, floor 66, millcart 1",9,1,337007b2db3da658,15,9
+167,167037,0,Out of moves,25,0,"floor 21, rainlight 1, sculpture 17",2,2,8d6c056e77af1744,12,13
+167,167037,1,Out of moves,25,0,"floor 29, rainlight 2, sculpture 16",2,1,fd02f33674dcbbda,12,13
+167,167037,2,Out of moves,25,0,"floor 28, rainlight 3, sculpture 19",2,3,7d34f5d64b85f17c,12,13
+167,167109,0,Out of moves,25,0,"floor 15, sculpture 9",6,1,e59a62b2001b9a62,16,9
+167,167109,1,Won,25,0,,7,2,530aaa69d956ea1d,16,9
+167,167109,2,Out of moves,25,0,"floor 18, sculpture 13",6,2,3b999614902f0ab1,16,9
+167,167173,0,Out of moves,25,0,"floor 19, rainlight 1, sculpture 13",7,3,445559a91747b8dd,15,10
+167,167173,1,Out of moves,25,0,"floor 22, sculpture 16",7,2,9ed37a23050ace96,15,10
+167,167173,2,Out of moves,25,0,"floor 20, rainlight 1, sculpture 12",7,2,69565c40e24ef649,15,10
+168,168037,0,Out of moves,18,0,"emerald 2, floor 52, sword 20",10,4,5c887d2cd189e9ff,12,6
+168,168037,1,Out of moves,18,0,"emerald 1, floor 80, sword 23",6,1,bb91af968e5fef45,12,6
+168,168037,2,Out of moves,18,0,"emerald 1, floor 80, sword 23",6,1,bb91af968e5fef45,12,6
+168,168109,0,Out of moves,18,0,"floor 4, sword 12",5,1,81f55e6e8266cbb3,10,8
+168,168109,1,Out of moves,18,0,"emerald 2, floor 6, launcher 1, sword 23",5,4,8515bea6645fad3b,10,8
+168,168109,2,Out of moves,18,0,"floor 1, sword 12",5,2,efdfaa362af0af99,10,8
+168,168173,0,Out of moves,18,0,"emerald 6, floor 80, launcher 1, sword 35",11,2,0febcb1921af2cdc,13,5
+168,168173,1,Out of moves,18,0,"emerald 4, floor 80, launcher 1, sword 33",11,2,8a6dfbce530154e2,13,5
+168,168173,2,Out of moves,18,0,"floor 72, sword 8",11,1,47bafb1f28b0e25b,13,5
+169,169037,0,Out of moves,21,0,floor 2,4,2,247d8edcb0a5259a,12,9
+169,169037,1,Out of moves,21,0,"floor 10, ironseal 4",4,1,22095aec1178c963,12,9
+169,169037,2,Won,15,6,,4,0,674dac4812601655,12,9
+169,169109,0,Won,13,8,,4,0,edb1d594529299ba,14,7
+169,169109,1,Out of moves,21,0,floor 1,4,1,0ec721d4ca9b17c5,14,7
+169,169109,2,Won,18,3,,4,0,205fdb9bc8ed10b5,14,7
+169,169173,0,Out of moves,21,0,"floor 3, ironseal 1",4,1,f2b6bcc43457fd44,12,9
+169,169173,1,Out of moves,21,0,"floor 9, ironseal 1",4,3,84f2ea67749a12f3,12,9
+169,169173,2,Out of moves,21,0,"floor 13, ironseal 7, pumpkin 2",4,2,d1776f51627317b4,12,9
+170,170037,0,Out of moves,23,0,"floor 95, frosttrellis 21",6,1,33933f6a75edfbb1,13,10
+170,170037,1,Out of moves,23,0,"floor 93, frosttrellis 21, lockergem 20",6,2,539b9eb289b8def4,13,10
+170,170037,2,Out of moves,23,0,"floor 91, frosttrellis 21, lockergem 10",6,3,4247f4367cc4b96d,13,10
+170,170109,0,Out of moves,23,0,"floor 91, frosttrellis 31, lockergem 26",6,2,a1fd1c8767feda40,15,8
+170,170109,1,Out of moves,23,0,"floor 91, frosttrellis 31, lockergem 25",6,2,9d55b00fc44d204e,15,8
+170,170109,2,Out of moves,23,0,"floor 93, frosttrellis 21, lockergem 22",6,2,cb10e72f6a16a2b6,15,8
+170,170173,0,Won,19,4,,6,1,0a81171c385b3052,10,13
+170,170173,1,Won,20,3,,6,1,abf4dc19b4489d4e,10,13
+170,170173,2,Out of moves,23,0,"floor 38, frosttrellis 6",6,1,b44fc5799e07c8f6,10,13
+171,171037,0,Out of moves,33,0,sculpture 2,6,2,dfd09d7c165b71f1,11,22
+171,171037,1,Won,28,5,,6,4,d0afbe4a7e79bc9e,11,22
+171,171037,2,Out of moves,33,0,"rainlight 2, sculpture 2, volt 3",6,6,6b4354af1948b4d4,11,22
+171,171109,0,Won,28,5,,5,1,8d18281aabe7658d,13,20
+171,171109,1,Out of moves,33,0,"sculpture 2, volt 6",5,2,c4a29c9707cd5caa,13,20
+171,171109,2,Out of moves,33,0,"rainlight 3, volt 4",5,3,e5fb23b2fae7c7e9,13,20
+171,171173,0,Won,27,6,,4,2,7243515b58fa50e3,11,22
+171,171173,1,Won,31,2,,4,2,1e2d1ce149b1c7f1,11,22
+171,171173,2,Won,31,2,,4,2,eef332824723cc06,11,22
+172,172037,0,Out of moves,23,0,"frosttrellis 22, ghost 68, ironseal 19, launcher 1",7,1,f6ea39e837489dbb,13,10
+172,172037,1,Out of moves,23,0,"frosttrellis 33, ghost 77, ironseal 28",5,1,189c913b3c987fa5,13,10
+172,172037,2,Out of moves,23,0,"frosttrellis 22, ghost 69, ironseal 19, launcher 1",5,1,6976f2b7d9f49a0b,13,10
+172,172109,0,Out of moves,23,0,"frosttrellis 11, ghost 50, ironseal 22, launcher 1",8,1,1cdf71f6aeac2a7b,15,8
+172,172109,1,Out of moves,23,0,"frosttrellis 33, ghost 62, ironseal 19",2,1,d9f435b8c8e6f582,15,8
+172,172109,2,Out of moves,23,0,"frosttrellis 22, ghost 58, ironseal 16, launcher 1",4,1,f5debd9ca2a3e298,15,8
+172,172173,0,Out of moves,23,0,"frosttrellis 22, ghost 51, ironseal 19, launcher 1",7,2,352798b74497c27c,12,11
+172,172173,1,Won,20,3,,7,2,8df1a856e2285e40,12,11
+172,172173,2,Out of moves,23,0,"frosttrellis 44, ghost 69, ironseal 24, launcher 1",4,2,70b7d72ecd0811f5,12,11
+173,173037,0,Out of moves,24,0,"floor 17, millcart 1, sculpture 2",3,1,29bdf63134e102b2,16,8
+173,173037,1,Out of moves,24,0,"emerald 4, floor 84, millcart 2, sculpture 20",1,3,8b6e7ae874a9f755,16,8
+173,173037,2,Out of moves,24,0,"emerald 5, floor 84, millcart 2, sculpture 23",1,4,873e0e92ad2d1445,16,8
+173,173109,0,Out of moves,24,0,"emerald 5, floor 71, millcart 2, sculpture 23",2,1,8f75323da8b89ab2,15,9
+173,173109,1,Out of moves,24,0,"emerald 4, floor 50, millcart 1, sculpture 16",3,1,895fb443507a7759,15,9
+173,173109,2,Out of moves,24,0,"emerald 5, floor 84, millcart 2, sculpture 23",4,1,6239d70afb7de559,15,9
+173,173173,0,Out of moves,24,0,"emerald 7, floor 84, millcart 2, sculpture 22",1,3,da706b43913018a8,15,9
+173,173173,1,Out of moves,24,0,"emerald 4, floor 84, millcart 2, sculpture 14",1,3,8b4b4ffb434253e8,15,9
+173,173173,2,Out of moves,24,0,"emerald 4, floor 84, millcart 2, sculpture 14",1,3,8b4b4ffb434253e8,15,9
+174,174037,0,Out of moves,19,0,"floor 18, sword 19",6,2,998d15e5caa5cb78,13,6
+174,174037,1,Out of moves,19,0,"floor 18, sword 19",6,1,c6754eb9c0880aa5,13,6
+174,174037,2,Out of moves,19,0,floor 1,5,1,849f97c03c981518,13,6
+174,174109,0,Out of moves,19,0,"floor 15, sword 10",6,1,b05431fa7de5d697,11,8
+174,174109,1,Out of moves,19,0,"floor 15, sword 3",6,0,ecd05ffd1999fdca,11,8
+174,174109,2,Out of moves,19,0,"floor 12, sword 6",6,0,60d5250dff252f85,11,8
+174,174173,0,Out of moves,19,0,"crate 1, floor 25, launcher 1, sword 32",5,2,234fa78fbff8cd41,13,6
+174,174173,1,Out of moves,19,0,"crate 1, floor 17, sword 21",7,1,ac94fd9a31ab8e00,13,6
+174,174173,2,Out of moves,19,0,"floor 20, sword 25",7,2,8afdcd73db4d883d,13,6
+175,175037,0,Out of moves,26,0,"camera 1, lockergem 14, violet 1, volt 21",10,2,7c355b0dc32900a9,15,11
+175,175037,1,Out of moves,26,0,"camera 1, lockergem 23, volt 17",7,3,c945dc0e92c21f88,15,11
+175,175037,2,Out of moves,26,0,"camera 3, lockergem 32, volt 30",7,5,8dab75d442e11186,15,11
+175,175109,0,Out of moves,26,0,"camera 3, lockergem 22, volt 27",5,1,a24cda763fd217f4,25,1
+175,175109,1,Out of moves,26,0,"camera 3, lockergem 7, volt 24",6,2,a9d1ffc096bce000,25,1
+175,175109,2,Out of moves,26,0,"camera 2, lockergem 30, volt 26",5,3,ea8a15ba8be3b26a,25,1
+175,175173,0,Out of moves,26,0,"camera 3, lockergem 22, volt 25",7,2,2f2ac9216c84f273,21,5
+175,175173,1,Out of moves,26,0,"camera 3, lockergem 12, violet 3, volt 24",7,1,67b8d4138f0c5a01,21,5
+175,175173,2,Out of moves,26,0,"camera 1, lockergem 19, volt 28",7,2,621ade48c5bc9794,21,5
+176,176037,0,Out of moves,23,0,"floor 85, frosttrellis 27, pumpkin 6, sculpture 12, syrupbottle 1",2,1,b1fbdb6f551d501e,19,4
+176,176037,1,Out of moves,23,0,"floor 85, frosttrellis 25, pumpkin 1, sculpture 13, syrupbottle 1",2,0,39b8ea5d4ddc72ff,19,4
+176,176037,2,Out of moves,23,0,"floor 85, frosttrellis 25, pumpkin 1, sculpture 13, syrupbottle 1",2,0,39b8ea5d4ddc72ff,19,4
+176,176109,0,Out of moves,23,0,"floor 85, frosttrellis 28, pumpkin 1, sculpture 14, syrupbottle 1",1,1,c06fa338160a53ed,16,7
+176,176109,1,Out of moves,23,0,"floor 85, frosttrellis 28, pumpkin 1, sculpture 14, syrupbottle 1",1,1,c06fa338160a53ed,16,7
+176,176109,2,Out of moves,23,0,"floor 85, frosttrellis 28, pumpkin 1, sculpture 14, syrupbottle 1",1,1,c06fa338160a53ed,16,7
+176,176173,0,Out of moves,23,0,"floor 85, frosttrellis 26, pumpkin 7, sculpture 12, syrupbottle 1",3,1,7d455aadf01071f6,20,3
+176,176173,1,Out of moves,23,0,"floor 85, frosttrellis 27, pumpkin 3, sculpture 12, syrupbottle 1",2,1,3cfc8c146cd3e7f1,20,3
+176,176173,2,Out of moves,23,0,"floor 83, frosttrellis 14, sculpture 12",3,1,7385786a39128dee,20,3
+177,177037,0,Out of moves,18,0,"crate 7, millcart 1, sword 43",10,2,58e0d16fadba4afa,8,10
+177,177037,1,Out of moves,18,0,"crate 12, millcart 1, sword 35",10,1,0c891002d6e52afa,8,10
+177,177037,2,Out of moves,18,0,"crate 17, ironseal 6, millcart 1, sword 50",5,2,9a11201716ec4adc,8,10
+177,177109,0,Out of moves,18,0,"crate 10, millcart 1, sword 29",5,1,c2429413e115b194,13,5
+177,177109,1,Out of moves,18,0,"crate 16, ironseal 3, millcart 1, sword 51",5,2,72ed834e0bf32309,13,5
+177,177109,2,Out of moves,18,0,"crate 17, ironseal 2, millcart 1, sword 54",5,1,06cee03065374652,13,5
+177,177173,0,Out of moves,18,0,"crate 6, ironseal 1, millcart 1, sword 31",13,0,83e1e67c2f3a549e,10,8
+177,177173,1,Out of moves,18,0,"crate 12, ironseal 1, millcart 1, sword 41",8,1,a148d09e8275a5e2,10,8
+177,177173,2,Out of moves,18,0,"crate 7, millcart 1, sword 21",13,0,c5b1970b943c4fcb,10,8
+178,178037,0,Out of moves,19,0,floor 2,3,0,deb607f63f0cf12d,12,7
+178,178037,1,Out of moves,19,0,"floor 12, frosttrellis 9",1,2,498f603522b82a86,12,7
+178,178037,2,Won,19,0,,3,0,a144fc2e70a26ce5,12,7
+178,178109,0,Out of moves,19,0,"floor 41, frosttrellis 41",2,1,4a59380b7f8413e7,13,6
+178,178109,1,Out of moves,19,0,"floor 31, frosttrellis 31",2,2,062fd2926bf8d9ca,13,6
+178,178109,2,Out of moves,19,0,"crate 4, floor 41, frosttrellis 41, launcher 1",2,0,362a3f1c5c35571c,13,6
+178,178173,0,Out of moves,19,0,"floor 34, frosttrellis 34",4,1,03f5a3f75cd76a6f,16,3
+178,178173,1,Out of moves,19,0,"floor 16, frosttrellis 9",3,4,339031389065338b,16,3
+178,178173,2,Out of moves,19,0,"floor 22, frosttrellis 19",4,1,f4babb6b4c5cf7b9,16,3
+179,179037,0,Out of moves,29,0,"egg 1, sculpture 6, volt 31",2,4,21af6d4d6fbed12f,15,14
+179,179037,1,Out of moves,29,0,"sculpture 2, volt 12",2,1,46be7004ab4b95d0,15,14
+179,179037,2,Out of moves,29,0,"sculpture 5, volt 28",2,2,5e31d1772d0d9465,15,14
+179,179109,0,Out of moves,29,0,"sculpture 4, volt 31",2,4,d9ead796b1f326ed,11,18
+179,179109,1,Out of moves,29,0,"sculpture 3, volt 33",2,3,4ba52449c9c04178,11,18
+179,179109,2,Out of moves,29,0,"sculpture 3, volt 28",2,2,26c0e4c5102154ed,11,18
+179,179173,0,Out of moves,29,0,volt 22,2,4,22a3ea2fd1bce866,17,12
+179,179173,1,Out of moves,29,0,"sculpture 4, volt 33",2,3,25c386cbbc0a2331,17,12
+179,179173,2,Out of moves,29,0,"sculpture 2, volt 5",2,2,16a41e3453869af4,17,12
+180,180037,0,Out of moves,27,0,"coin 4, frosttrellis 12, lockergem 72, volt 13",5,7,707de1019800f229,25,2
+180,180037,1,Out of moves,27,0,"frosttrellis 9, lockergem 54, volt 4",12,2,089a68c6278ebdae,25,2
+180,180037,2,Out of moves,27,0,"frosttrellis 12, lockergem 62, volt 6",12,2,b3ea9562de23adc5,25,2
+180,180109,0,Out of moves,27,0,"coin 2, frosttrellis 12, laser 1, lockergem 70, volt 13",5,2,317b012c21a85a96,18,9
+180,180109,1,Out of moves,27,0,"frosttrellis 9, laser 1, lockergem 72, volt 15",6,1,50bf1c566a971f1a,18,9
+180,180109,2,Out of moves,27,0,"coin 3, frosttrellis 18, lockergem 75, volt 13",4,3,c2b6299d9268e356,18,9
+180,180173,0,Out of moves,27,0,"frosttrellis 12, laser 1, lockergem 61, volt 11",10,2,457c349d898db7d0,20,7
+180,180173,1,Out of moves,27,0,"frosttrellis 15, lockergem 74, volt 12",10,2,344fc34bbad267ab,20,7
+180,180173,2,Out of moves,27,0,"coin 1, frosttrellis 15, lockergem 63, volt 11",10,1,c12f58f12f8ebd79,20,7
+181,181037,0,Won,15,10,,11,3,b80967f1149673f0,6,19
+181,181037,1,Won,18,7,,11,2,ec84fdf6facb80c8,6,19
+181,181037,2,Won,17,8,,11,2,6cc1df9aeadce864,6,19
+181,181109,0,Won,13,12,,6,1,887a80aece5945c6,6,19
+181,181109,1,Won,12,13,,11,0,a49425c5d81baaf0,6,19
+181,181109,2,Won,19,6,,6,1,e262843fe919e476,6,19
+181,181173,0,Won,18,7,,11,0,94c367a3e130f96c,8,17
+181,181173,1,Won,18,7,,11,0,bada5a15a15fe4f8,8,17
+181,181173,2,Won,16,9,,11,0,ff6d4aefa9efd592,8,17
+182,182037,0,Won,30,10,,1,1,e67a9d9cdaf02c31,8,32
+182,182037,1,Won,26,14,,1,4,36a540321a2633d9,8,32
+182,182037,2,Won,21,19,,1,1,bfda296f6573cf0b,8,32
+182,182109,0,Won,25,15,,1,0,429d51a442090eec,9,31
+182,182109,1,Won,14,26,,1,0,f54058844e0953c5,9,31
+182,182109,2,Won,20,20,,1,1,912e5ea4b70d47d8,9,31
+182,182173,0,Won,25,15,,1,3,d8ee34483b92e332,12,28
+182,182173,1,Won,19,21,,1,2,45af350a507c150b,12,28
+182,182173,2,Won,16,24,,1,0,2f310f3e8229d775,12,28
+183,183037,0,Out of moves,24,0,petal 5,14,2,ebc77b2c6361f62f,9,15
+183,183037,1,Won,15,9,,14,0,e29b78edde69bc32,9,15
+183,183037,2,Won,15,9,,14,0,7bb8ed17fda2673b,9,15
+183,183109,0,Out of moves,24,0,"ghost 23, petal 12",14,0,f11abe1404f82ff7,9,15
+183,183109,1,Out of moves,24,0,"ghost 30, ironseal 2, petal 14",14,2,9984fb5ca02698a5,9,15
+183,183109,2,Out of moves,24,0,petal 3,14,1,8689c2da18e5ac49,9,15
+183,183173,0,Out of moves,24,0,"ghost 30, ironseal 4, petal 13",14,0,c4fac09f66491651,11,13
+183,183173,1,Out of moves,24,0,petal 8,9,1,786a3d3b2d3f7874,11,13
+183,183173,2,Won,20,4,,9,1,608b06ecc86e859b,11,13
+184,184037,0,Won,9,8,,3,0,b49e4c66b5deb1ca,8,9
+184,184037,1,Won,9,8,,3,0,a32c2e672ec7f51f,8,9
+184,184037,2,Won,9,8,,3,0,b49e4c66b5deb1ca,8,9
+184,184109,0,Out of moves,17,0,"frosttrellis 8, petal 25",3,0,bffc0cd73f834e77,6,11
+184,184109,1,Out of moves,17,0,"frosttrellis 12, petal 18",3,0,49d321971d1ed0d5,6,11
+184,184109,2,Out of moves,17,0,"frosttrellis 12, petal 34",3,1,de98657d49274ff4,6,11
+184,184173,0,Won,16,1,,3,0,5dd8c35ac7ae5ae5,6,11
+184,184173,1,Won,8,9,,3,0,a51e99992ab3a619,6,11
+184,184173,2,Won,9,8,,3,0,900e29904b1000ad,6,11
+185,185037,0,Won,15,25,,15,3,5ac517b4317967d2,5,35
+185,185037,1,Won,13,27,,15,1,9f435af0a79382eb,5,35
+185,185037,2,Won,18,22,,15,4,0f157bbc6561efae,5,35
+185,185109,0,Won,8,32,,15,2,8d2341b2e0a34791,8,32
+185,185109,1,Won,21,19,,15,5,30817b7b7aa5b629,8,32
+185,185109,2,Won,10,30,,15,1,0a96a2f2f86116d1,8,32
+185,185173,0,Won,14,26,,15,3,01577362b6ce8add,10,30
+185,185173,1,Won,20,20,,15,6,0e5c89761712c9c1,10,30
+185,185173,2,Won,23,17,,15,6,d2d9782ac1a98d66,10,30
+186,186037,0,Out of moves,24,0,"emerald 2, launcher 1, sculpture 23, volt 118",1,3,a19fe880771dfb52,20,4
+186,186037,1,Out of moves,24,0,"emerald 2, sculpture 19, volt 111",6,3,cce7cdfac9b4ea50,20,4
+186,186037,2,Out of moves,24,0,"emerald 2, launcher 2, sculpture 21, volt 123",3,5,3d740c40a9c928f5,20,4
+186,186109,0,Out of moves,24,0,"emerald 2, launcher 1, sculpture 20, volt 120",4,2,1e627d2f5b356cc9,24,0
+186,186109,1,Out of moves,24,0,"emerald 2, sculpture 18, volt 112",4,3,0a21cb61176ee032,24,0
+186,186109,2,Out of moves,24,0,"emerald 2, launcher 1, sculpture 25, volt 105",2,2,d2ef3e3886a26142,24,0
+186,186173,0,Out of moves,24,0,"emerald 2, sculpture 19, volt 121",2,4,70776e4ad764047a,19,5
+186,186173,1,Out of moves,24,0,"emerald 2, sculpture 22, volt 115",1,3,4e774b73e2bf4ec8,19,5
+186,186173,2,Out of moves,24,0,"emerald 2, sculpture 16, volt 100",3,2,1452f07b6a7626ab,19,5
+187,187037,0,Out of moves,22,0,"floor 70, frosttrellis 12, sword 15",11,2,a8062a0d1d44fc9b,13,9
+187,187037,1,Out of moves,22,0,"floor 60, frosttrellis 12, sword 13",14,1,94084fc564a2a45b,13,9
+187,187037,2,Won,18,4,,14,1,09c8ce4688337d06,13,9
+187,187109,0,Won,21,1,,14,2,e8cb5b740c19e681,10,12
+187,187109,1,Out of moves,22,0,"floor 55, frosttrellis 12, sword 10",9,1,f460311fdb4e2b6b,10,12
+187,187109,2,Out of moves,22,0,floor 71,14,2,0c639900c94ba077,10,12
+187,187173,0,Out of moves,22,0,"floor 80, frosttrellis 12, sword 21",14,2,c6b85a61a8813f44,17,5
+187,187173,1,Out of moves,22,0,"floor 17, frosttrellis 12, sword 5",14,1,965070ca65606be1,17,5
+187,187173,2,Out of moves,22,0,"floor 80, frosttrellis 12, sword 11",14,2,428b9ed96276c56e,17,5
+188,188037,0,Out of moves,21,0,"floor 6, pumpkin 2, sculpture 1",11,4,37be4fba0af66d56,9,12
+188,188037,1,Out of moves,21,0,"floor 20, millcart 2, pumpkin 16, sculpture 6",8,1,cb0e5ee6a1ba61bc,9,12
+188,188037,2,Out of moves,21,0,"floor 14, millcart 2, pumpkin 5, sculpture 2",11,1,94fd4f23395291e4,9,12
+188,188109,0,Out of moves,21,0,"floor 8, millcart 1, pumpkin 6, sculpture 7",7,1,d820dfbf66494871,13,8
+188,188109,1,Out of moves,21,0,"floor 13, millcart 2, pumpkin 10, sculpture 4",9,2,b4912607d3775647,13,8
+188,188109,2,Out of moves,21,0,"floor 3, millcart 1, sculpture 2",8,1,c4286fd132b9b5c6,13,8
+188,188173,0,Out of moves,21,0,"floor 33, millcart 2, pumpkin 25, sculpture 9",10,2,1715076c818a049e,16,5
+188,188173,1,Out of moves,21,0,"floor 36, millcart 2, pumpkin 30, sculpture 8",6,1,54c460f2fd2237b0,16,5
+188,188173,2,Out of moves,21,0,"floor 15, millcart 2, pumpkin 12, sculpture 6",4,2,a8a36157aa13fc2c,16,5
+189,189037,0,Out of moves,29,0,volt 46,11,1,f8a8e84ca2731ccc,17,12
+189,189037,1,Won,26,3,,11,0,98b1f0b2c8da4c8b,17,12
+189,189037,2,Out of moves,29,0,"emerald 1, petal 4, volt 65",11,1,295181d64a91fadc,17,12
+189,189109,0,Out of moves,29,0,volt 30,5,1,36b3dd55fdd5add3,13,16
+189,189109,1,Out of moves,29,0,volt 26,5,1,d5bd549fbf7c91e9,13,16
+189,189109,2,Out of moves,29,0,volt 27,4,1,bfc268b144d0175e,13,16
+189,189173,0,Out of moves,29,0,"emerald 4, petal 25, volt 82",11,2,581c9e67ab1a5941,15,14
+189,189173,1,Out of moves,29,0,"emerald 4, petal 13, volt 81",6,1,a364428084996c9d,15,14
+189,189173,2,Out of moves,29,0,volt 9,10,0,8fd14c78f8c62011,15,14
+190,190037,0,Out of moves,21,0,"crate 9, lockergem 18, watchlantern 3",7,2,bac9a1962a0d215f,12,9
+190,190037,1,Won,18,3,,7,1,bd5176dbfbeb8935,12,9
+190,190037,2,Out of moves,21,0,"crate 17, lockergem 17, pumpkin 2, watchlantern 3",10,2,bbd0e6b31d5d6f2b,12,9
+190,190109,0,Out of moves,21,0,"crate 15, lockergem 21, pumpkin 1, watchlantern 3",9,1,a3d9b5996dcd1a72,12,9
+190,190109,1,Out of moves,21,0,"crate 14, lockergem 12, pumpkin 2, watchlantern 3",11,3,b4296a0ed58ebc2c,12,9
+190,190109,2,Out of moves,21,0,"crate 18, lockergem 8, pumpkin 15, watchlantern 3",8,1,aed3e303b50b6bee,12,9
+190,190173,0,Out of moves,21,0,"crate 11, lockergem 6, pumpkin 2, watchlantern 3",11,1,cba193c8108a2ca1,11,10
+190,190173,1,Won,20,1,,11,1,714fa95128581692,11,10
+190,190173,2,Out of moves,21,0,"crate 11, pumpkin 1, watchlantern 2",5,1,df35c92cf5ad8bd1,11,10
+191,191037,0,Out of moves,21,0,floor 2,1,2,4d7cd7dc07ca5903,9,12
+191,191037,1,Out of moves,21,0,"floor 80, sculpture 9, syrupbottle 2",1,3,ab0a9024fea8ee87,9,12
+191,191037,2,Out of moves,21,0,"floor 39, sculpture 4",1,1,89c1edb17fa03a18,9,12
+191,191109,0,Out of moves,21,0,"floor 20, sculpture 1",2,3,b0c40fd069aedc9b,11,10
+191,191109,1,Out of moves,21,0,floor 35,2,1,cd9641b56af12378,11,10
+191,191109,2,Out of moves,21,0,floor 1,2,4,e4ddd3d34aa1483b,11,10
+191,191173,0,Won,16,5,,2,0,9e016df3afdafed6,11,10
+191,191173,1,Out of moves,21,0,"floor 80, ghost 6, sculpture 12, syrupbottle 2",2,3,f2141546f21d1e70,11,10
+191,191173,2,Out of moves,21,0,"floor 80, sculpture 11, syrupbottle 2",2,2,49b77b5f08a86ef4,11,10
+192,192037,0,Out of moves,16,0,petal 10,6,1,f5f09087101b53be,7,9
+192,192037,1,Out of moves,16,0,"frosttrellis 12, petal 20",6,1,06eefaac55cf2ad2,7,9
+192,192037,2,Out of moves,16,0,millcart 1,6,1,6d15fe9b8b5869da,7,9
+192,192109,0,Out of moves,16,0,"frosttrellis 12, millcart 1, petal 14",6,1,9397675f6b3dbf5d,8,8
+192,192109,1,Out of moves,16,0,"frosttrellis 6, millcart 1, petal 11",6,0,83af23b612034624,8,8
+192,192109,2,Out of moves,16,0,"frosttrellis 6, millcart 1, petal 11",6,0,83af23b612034624,8,8
+192,192173,0,Won,9,7,,6,0,470b8bd0afb08a7c,4,12
+192,192173,1,Won,11,5,,6,1,35c2a0c720f41a9c,4,12
+192,192173,2,Won,9,7,,6,0,340d1430137cda9a,4,12
+193,193037,0,Out of moves,24,0,"floor 16, ironseal 3, rainlight 12, volt 12",1,2,4c751056dacea269,14,10
+193,193037,1,Out of moves,24,0,"floor 16, ironseal 12, rainlight 15, violet 1, volt 14",1,3,b4bee9ad74882f96,14,10
+193,193037,2,Out of moves,24,0,"floor 16, rainlight 10, volt 12",1,2,10c750ab8d64ce2d,14,10
+193,193109,0,Out of moves,24,0,"floor 10, volt 11",6,5,7f1890322295f618,15,9
+193,193109,1,Out of moves,24,0,"floor 6, volt 2",6,2,9d509e4fc0d37ae1,15,9
+193,193109,2,Out of moves,24,0,"floor 12, ironseal 4, rainlight 5, volt 12",6,2,c88ac6eea2e80e5f,15,9
+193,193173,0,Out of moves,24,0,"floor 9, volt 2",5,1,e883ab96cad19d35,10,14
+193,193173,1,Out of moves,24,0,"floor 12, ironseal 2, rainlight 8, volt 8",5,2,cf8dd10259b7bf9d,10,14
+193,193173,2,Out of moves,24,0,"floor 15, rainlight 6, volt 9",5,3,de0b5fbc63ca32b0,10,14
+194,194037,0,Out of moves,21,0,"launcher 1, pumpkin 19, sword 11",3,2,405265c22c55db33,13,8
+194,194037,1,Out of moves,21,0,"launcher 1, petal 15, pumpkin 14, sword 4",2,1,925606101d1e6617,13,8
+194,194037,2,Out of moves,21,0,"launcher 1, petal 9, pumpkin 20, sword 8",2,1,90fef350cd5ac098,13,8
+194,194109,0,Out of moves,21,0,"launcher 1, pumpkin 23, sword 21",1,2,59e0f4ef58f3b645,20,1
+194,194109,1,Out of moves,21,0,"launcher 1, petal 16, pumpkin 23, sword 19",2,2,51b011393feb910c,20,1
+194,194109,2,Out of moves,21,0,"launcher 1, pumpkin 24, sword 23",2,2,a4c965af3eb75e99,20,1
+194,194173,0,Out of moves,21,0,"petal 14, pumpkin 1, sword 6",3,1,60e13b3c67fef569,15,6
+194,194173,1,Out of moves,21,0,"petal 3, pumpkin 1, sword 1",4,0,72ee2cb798786aad,15,6
+194,194173,2,Out of moves,21,0,"petal 17, pumpkin 9",4,0,bb655a113e5edbd5,15,6
+195,195037,0,Out of moves,25,0,"crate 5, watchlantern 2",8,2,265909a5440508fc,18,7
+195,195037,1,Out of moves,25,0,"crate 14, watchlantern 3",5,1,1e6e369744024b0d,18,7
+195,195037,2,Out of moves,25,0,"crate 17, frosttrellis 4, laser 1, watchlantern 4",5,3,3a8d9686e5774e1d,18,7
+195,195109,0,Out of moves,25,0,"crate 18, laser 1, watchlantern 3",3,1,e860562bc3126005,13,12
+195,195109,1,Out of moves,25,0,"crate 13, frosttrellis 8, laser 1, watchlantern 3",6,0,0ccf33d072880f38,13,12
+195,195109,2,Out of moves,25,0,"crate 18, frosttrellis 8, laser 2, watchlantern 4",6,1,c5f3c67718342f7b,13,12
+195,195173,0,Out of moves,25,0,"crate 11, laser 2, watchlantern 4",5,3,66361476bb550268,22,3
+195,195173,1,Out of moves,25,0,"crate 14, watchlantern 4",5,3,4557dd92450cd651,22,3
+195,195173,2,Out of moves,25,0,"crate 22, frosttrellis 12, laser 2, watchlantern 4",3,0,1f266267788ee211,22,3
+196,196037,0,Won,21,4,,3,3,924e5443824a1ef1,9,16
+196,196037,1,Won,22,3,,3,3,4f8c3524f25620c2,9,16
+196,196037,2,Out of moves,25,0,petal 2,3,2,02cb09bc8d8f1731,9,16
+196,196109,0,Won,25,0,,2,1,0024f2dc3f86b9bd,12,13
+196,196109,1,Won,24,1,,2,3,92feebe60268284e,12,13
+196,196109,2,Out of moves,25,0,petal 1,2,1,73cc1507a1f33d2e,12,13
+196,196173,0,Won,23,2,,3,1,a389f4e1dbd7c464,10,15
+196,196173,1,Won,18,7,,3,1,be3ee17594cf5b0f,10,15
+196,196173,2,Won,18,7,,3,1,be3ee17594cf5b0f,10,15
+197,197037,0,Out of moves,26,0,"crate 7, floor 87, frosttrellis 24, ironseal 8, millcart 3",1,4,a1e50f5d3ec4a0ea,15,11
+197,197037,1,Out of moves,26,0,"floor 28, frosttrellis 20, millcart 3",1,4,e33a02d68bc118b4,15,11
+197,197037,2,Out of moves,26,0,"crate 4, floor 87, frosttrellis 22, ironseal 3, millcart 3",1,4,9fc23b5324637d58,15,11
+197,197109,0,Out of moves,26,0,"floor 87, frosttrellis 16, millcart 3",1,3,5210c5c42582e04b,22,4
+197,197109,1,Out of moves,26,0,"crate 6, floor 87, frosttrellis 24, ironseal 1, millcart 3",1,5,e1582470ee31dbfd,22,4
+197,197109,2,Out of moves,26,0,"crate 1, floor 87, frosttrellis 24, millcart 3",1,3,478efb3352916c73,22,4
+197,197173,0,Out of moves,26,0,"crate 2, floor 76, frosttrellis 24, millcart 3",1,2,a363b8eb64ae7754,23,3
+197,197173,1,Out of moves,26,0,"crate 2, floor 76, frosttrellis 24, millcart 3",1,2,a363b8eb64ae7754,23,3
+197,197173,2,Out of moves,26,0,"crate 2, floor 76, frosttrellis 24, millcart 3",1,2,a363b8eb64ae7754,23,3
+198,198037,0,Out of moves,24,0,"petal 2, volt 11",5,1,c4cba72c8a1c5f54,12,12
+198,198037,1,Out of moves,24,0,"petal 4, volt 18",5,1,5b5dae4f8c5d071e,12,12
+198,198037,2,Out of moves,24,0,"frosttrellis 6, petal 7, volt 4",5,0,16af610d6a0fb4a6,12,12
+198,198109,0,Out of moves,24,0,"frosttrellis 6, petal 8, volt 13",6,2,42ae96700cfa5752,15,9
+198,198109,1,Out of moves,24,0,"frosttrellis 6, petal 13, volt 19",7,2,31b6d74b30a85ce1,15,9
+198,198109,2,Out of moves,24,0,"egg 3, frosttrellis 6, petal 2, volt 19",7,2,89c888f178724d11,15,9
+198,198173,0,Out of moves,24,0,"frosttrellis 12, petal 2, volt 20",9,1,2e0e8ff2781c057f,14,10
+198,198173,1,Out of moves,24,0,"egg 2, frosttrellis 12, petal 5, volt 18",9,3,04ba8fe3697cac9c,14,10
+198,198173,2,Out of moves,24,0,"frosttrellis 6, petal 3, volt 17",9,1,20a8ab1012236b23,14,10
+199,199037,0,Out of moves,19,0,"emerald 1, floor 85, sword 15",15,4,df5c83be59166eb3,9,10
+199,199037,1,Out of moves,19,0,"floor 85, sword 10",15,4,00f84849218775e3,9,10
+199,199037,2,Out of moves,19,0,"floor 55, sword 7",15,4,caf86135460dee3c,9,10
+199,199109,0,Out of moves,19,0,"floor 49, sword 9",13,2,920010bc1132c561,10,9
+199,199109,1,Out of moves,19,0,floor 3,14,2,aaf9cfc6c47b23ef,10,9
+199,199109,2,Out of moves,19,0,"floor 87, launcher 1, sword 36, syrupbottle 1",12,2,69eccb4c8c30439c,10,9
+199,199173,0,Out of moves,19,0,"floor 85, sword 3",14,3,bc6956c77f7e3b12,9,10
+199,199173,1,Out of moves,19,0,"emerald 1, floor 85, sword 16",14,3,c4796596311440f9,9,10
+199,199173,2,Out of moves,19,0,"floor 85, sword 10",14,3,ab43560f1da88f3c,9,10
+200,200037,0,Out of moves,25,0,"lockergem 19, petal 2, watchlantern 3",1,2,b5afde7e67a7dd88,20,5
+200,200037,1,Out of moves,25,0,"lockergem 9, petal 12",1,1,b4ed0c0e14009f63,20,5
+200,200037,2,Out of moves,25,0,"camera 1, lockergem 10, petal 5, watchlantern 2",1,2,c75f646a0364ad26,20,5
+200,200109,0,Out of moves,25,0,"camera 3, lockergem 22, petal 5, watchlantern 4",4,1,f75e9458480af6d2,14,11
+200,200109,1,Out of moves,25,0,"camera 3, lockergem 27, watchlantern 6",1,3,07f9a1e469d9bc6a,14,11
+200,200109,2,Out of moves,25,0,"camera 1, lockergem 15, petal 2, watchlantern 2",1,3,b44b9c680feafa2d,14,11
+200,200173,0,Out of moves,25,0,"camera 2, lockergem 21, petal 4, watchlantern 4",1,2,8bf544f51fb28235,16,9
+200,200173,1,Out of moves,25,0,"camera 3, lockergem 28, watchlantern 6",1,3,5d26ebe352a5ca55,16,9
+200,200173,2,Out of moves,25,0,"camera 3, lockergem 29, petal 4, watchlantern 4",1,2,7cf72e34b825f83c,16,9
+201,201037,0,Won,29,1,,11,11,29f901678bed618b,9,21
+201,201037,1,Won,24,6,,11,2,560093301dfcab32,9,21
+201,201037,2,Won,15,15,,11,0,18e1d8021cb8dde2,9,21
+201,201109,0,Won,20,10,,11,2,eb89747f71852a67,10,20
+201,201109,1,Won,17,13,,6,1,12ca3547d9c69139,10,20
+201,201109,2,Won,15,15,,6,1,c274cebc9e98df77,10,20
+201,201173,0,Won,18,12,,12,1,39a0079d75f2422d,7,23
+201,201173,1,Won,24,6,,12,0,db94410fd001c1bf,7,23
+201,201173,2,Won,15,15,,9,0,bdf7c1ba1f7dbf8c,7,23
+202,202037,0,Out of moves,18,0,"riverfish 12, sculpture 9",7,1,3c6d74a839d6600f,13,5
+202,202037,1,Out of moves,18,0,"riverfish 11, sculpture 7",10,1,5c4a5fac99c75c8e,13,5
+202,202037,2,Out of moves,18,0,"riverfish 20, sculpture 8",5,1,243b398f0887dcc7,13,5
+202,202109,0,Out of moves,18,0,"riverfish 17, sculpture 8",9,1,f4032ec1b0c4715d,14,4
+202,202109,1,Out of moves,18,0,"riverfish 11, sculpture 8",12,0,56d5c5e3f7759acf,14,4
+202,202109,2,Out of moves,18,0,"riverfish 18, sculpture 8",10,2,c1cbce98c72ea6ce,14,4
+202,202173,0,Out of moves,18,0,"riverfish 13, sculpture 7",7,1,e03faea1e15fcbba,16,2
+202,202173,1,Out of moves,18,0,"riverfish 11, sculpture 6",12,1,f0ad437706868782,16,2
+202,202173,2,Out of moves,18,0,"riverfish 11, sculpture 7",12,1,dc41321333d78f74,16,2
+203,203037,0,Out of moves,18,0,"petal 10, riverfish 15",5,1,eabfc1fd8e9dc22f,13,5
+203,203037,1,Out of moves,18,0,"petal 15, riverfish 11",5,0,8611c8048a649dd6,13,5
+203,203037,2,Out of moves,18,0,"petal 6, riverfish 9",5,0,955d75db554ee668,13,5
+203,203109,0,Out of moves,18,0,"petal 2, riverfish 4",3,1,e42579ed05536faf,15,3
+203,203109,1,Out of moves,18,0,riverfish 3,3,1,789def5ee5785c7c,15,3
+203,203109,2,Out of moves,18,0,"petal 5, riverfish 14",3,1,695243fb05a0f9ea,15,3
+203,203173,0,Out of moves,18,0,petal 1,3,1,f7604e0a72c89332,10,8
+203,203173,1,Out of moves,18,0,"petal 3, riverfish 3",4,1,4bf7d0088f3f0661,10,8
+203,203173,2,Out of moves,18,0,"petal 11, riverfish 2",3,1,49ffb50a3b6dd77f,10,8
+204,204037,0,Out of moves,23,0,"crate 6, ghost 44, riverfish 12",5,3,0b342ae7edfd1c42,13,10
+204,204037,1,Out of moves,23,0,"crate 4, ghost 53, riverfish 16",10,1,218416635037e599,13,10
+204,204037,2,Out of moves,23,0,"crate 7, ghost 47, riverfish 16",4,2,1ba4ca20bd2d58c9,13,10
+204,204109,0,Out of moves,23,0,"crate 2, ghost 62, riverfish 14",11,3,ffabb5886da38c67,14,9
+204,204109,1,Out of moves,23,0,"crate 9, ghost 39, riverfish 16",11,2,32cf8852e3c6257d,14,9
+204,204109,2,Out of moves,23,0,"ghost 21, riverfish 6",11,0,8856c06bfd8e66d2,14,9
+204,204173,0,Out of moves,23,0,"crate 4, ghost 50, riverfish 15",7,1,5199302203b4e3ae,17,6
+204,204173,1,Out of moves,23,0,"crate 1, ghost 40, riverfish 7",11,1,e274312bfc26245d,17,6
+204,204173,2,Out of moves,23,0,"crate 5, ghost 46, riverfish 12",7,1,bbfe2853d3f5bdce,17,6
+205,205037,0,Out of moves,29,0,"riverfish 14, volt 24, watchlantern 2",6,1,c239290c25f56856,21,8
+205,205037,1,Out of moves,29,0,"coin 2, riverfish 14, volt 18, watchlantern 2",6,1,d295d3abaed482b0,21,8
+205,205037,2,Out of moves,29,0,"coin 6, riverfish 16, violet 3, volt 29, watchlantern 3",5,1,10777646c1d4c37c,21,8
+205,205109,0,Out of moves,29,0,"coin 1, riverfish 14, volt 16, watchlantern 3",6,2,a2c24ca67e4f8670,20,9
+205,205109,1,Out of moves,29,0,"coin 3, riverfish 15, volt 29, watchlantern 1",6,1,02aa16d1f4b51040,20,9
+205,205109,2,Out of moves,29,0,"coin 6, riverfish 14, volt 29, watchlantern 2",6,1,5009e7c678c14482,20,9
+205,205173,0,Out of moves,29,0,"coin 11, riverfish 16, volt 28, watchlantern 3",5,3,50818e9c6c03bb21,22,7
+205,205173,1,Out of moves,29,0,"riverfish 4, volt 5",6,1,09bf05c218cb69f0,22,7
+205,205173,2,Out of moves,29,0,"riverfish 3, volt 7",6,0,5651f5056037adfa,22,7
+206,206037,0,Out of moves,27,0,"petal 10, sculpture 27, sword 19",1,4,e3ac583209c4f44f,26,1
+206,206037,1,Out of moves,27,0,"sculpture 22, sword 20",1,4,1762d260563e8b12,26,1
+206,206037,2,Out of moves,27,0,"sculpture 21, sword 20",1,1,ea52717caff61f28,26,1
+206,206109,0,Out of moves,27,0,"sculpture 26, sword 20",3,1,37119cd5524019f5,27,0
+206,206109,1,Out of moves,27,0,"petal 5, sculpture 27, sword 20",3,5,d95ec32c879f854e,27,0
+206,206109,2,Out of moves,27,0,"petal 5, sculpture 27, sword 20",1,3,8d46a015454f1d9d,27,0
+206,206173,0,Out of moves,27,0,"petal 2, sculpture 25, sword 20",4,6,9d8b9fce265a21bd,27,0
+206,206173,1,Out of moves,27,0,"sculpture 26, sword 20",4,3,d9abb11a42a18a5d,27,0
+206,206173,2,Out of moves,27,0,"sculpture 25, sword 20",4,3,e061251bcb67c887,27,0
+207,207037,0,Out of moves,19,0,"floor 78, ironseal 2, rainlight 4",7,1,2e3955771ae8f8af,11,8
+207,207037,1,Out of moves,19,0,"floor 73, ironseal 1, rainlight 1",5,3,2c6995959262f9c2,11,8
+207,207037,2,Out of moves,19,0,"floor 78, ironseal 1, rainlight 4",8,2,cbf33ce32f1e38fe,11,8
+207,207109,0,Out of moves,19,0,floor 78,5,4,e90f65d72c5c67a6,9,10
+207,207109,1,Out of moves,19,0,"floor 78, ironseal 2, rainlight 2",10,3,01dbf6b28dba027f,9,10
+207,207109,2,Out of moves,19,0,"floor 78, ironseal 8, rainlight 4",3,1,7eb353effeac8478,9,10
+207,207173,0,Out of moves,19,0,"floor 78, ironseal 3, rainlight 2",10,3,6576c744a52107b3,15,4
+207,207173,1,Out of moves,19,0,"floor 76, ironseal 1",10,1,f2929abb11bcc896,15,4
+207,207173,2,Out of moves,19,0,floor 67,10,1,1ffb86e8549fe6c4,15,4
+208,208037,0,Out of moves,19,0,ghost 23,3,0,a814ac1435ab0335,10,9
+208,208037,1,Out of moves,19,0,"ghost 60, petal 1, pumpkin 2",3,0,d28c28ed540f9f39,10,9
+208,208037,2,Out of moves,19,0,ghost 23,3,2,bdd340c7cfe31459,10,9
+208,208109,0,Out of moves,19,0,"ghost 32, millcart 1",3,0,d568bac9cb9ae434,13,6
+208,208109,1,Out of moves,19,0,ghost 33,3,0,af4c2bf457cc34ab,13,6
+208,208109,2,Out of moves,19,0,ghost 31,3,0,90c2040445c88dce,13,6
+208,208173,0,Out of moves,19,0,"ghost 80, millcart 1, petal 2, pumpkin 18",3,1,d5c4a9c5d21bf11d,14,5
+208,208173,1,Out of moves,19,0,"ghost 68, petal 10, pumpkin 5",3,1,60772bb12f24e84a,14,5
+208,208173,2,Out of moves,19,0,"ghost 78, millcart 1, pumpkin 15",3,1,9680a3e26f364240,14,5
+209,209037,0,Out of moves,20,0,"frosttrellis 20, launcher 1, riverfish 8, sword 51",1,2,6a288dc3b2d463fa,18,2
+209,209037,1,Out of moves,20,0,"frosttrellis 15, launcher 1, riverfish 4, sword 40",6,1,4dfb46e9fd22fa63,18,2
+209,209037,2,Out of moves,20,0,"frosttrellis 15, launcher 1, riverfish 8, sword 52",5,1,d39154fde9807cbc,18,2
+209,209109,0,Out of moves,20,0,"frosttrellis 10, riverfish 5, sword 35",6,2,105c12aa6b6bd065,16,4
+209,209109,1,Out of moves,20,0,"frosttrellis 15, launcher 1, riverfish 6, sword 44",5,2,04eb2fc78deee52e,16,4
+209,209109,2,Out of moves,20,0,"frosttrellis 20, riverfish 4, sword 34",7,1,42eb55511aa0ccc8,16,4
+209,209173,0,Out of moves,20,0,"frosttrellis 20, launcher 1, riverfish 8, sword 46",6,1,f71b1f5df4f2624d,20,0
+209,209173,1,Out of moves,20,0,"frosttrellis 20, launcher 1, riverfish 8, sword 48",5,1,cdcd59d369b321ba,20,0
+209,209173,2,Out of moves,20,0,"frosttrellis 10, launcher 1, riverfish 5, sword 46",8,1,8c13921a618acf70,20,0
+210,210037,0,Out of moves,25,0,"floor 78, riverfish 3",8,1,caf03a819e7cef5a,19,6
+210,210037,1,Out of moves,25,0,"floor 80, laser 2, riverfish 21, watchlantern 2",4,3,f35e97cc1483d587,19,6
+210,210037,2,Out of moves,25,0,"crate 1, floor 80, laser 3, riverfish 17, watchlantern 2",3,3,5a023e15a98b3793,19,6
+210,210109,0,Out of moves,25,0,"floor 39, riverfish 10",6,2,014b2f927ed0f338,17,8
+210,210109,1,Out of moves,25,0,"crate 1, floor 80, laser 3, riverfish 18, watchlantern 2",6,2,567905fad9ab4341,17,8
+210,210109,2,Out of moves,25,0,"floor 80, laser 2, riverfish 12, watchlantern 1",5,2,cc1488442d40386a,17,8
+210,210173,0,Out of moves,25,0,"floor 80, laser 3, riverfish 16, watchlantern 2",9,4,efa47adbb8b14547,19,6
+210,210173,1,Out of moves,25,0,"floor 19, laser 1, riverfish 17, watchlantern 1",4,3,8d1595af9f4137fe,19,6
+210,210173,2,Out of moves,25,0,"floor 80, laser 3, riverfish 14, watchlantern 1",8,2,5d72bb90b5078528,19,6
+211,211037,0,Out of moves,20,0,rainlight 2,5,3,98e9d96f60223496,14,6
+211,211037,1,Out of moves,20,0,"petal 1, rainlight 5",2,1,9662c2614c19f7ce,14,6
+211,211037,2,Won,19,1,,4,1,60c749b6cb62002b,14,6
+211,211109,0,Out of moves,20,0,"petal 5, rainlight 18",1,1,afe3e86672e9731c,12,8
+211,211109,1,Out of moves,20,0,"petal 5, rainlight 16",1,2,7acdba52d6951520,12,8
+211,211109,2,Won,20,0,,1,2,d5577558f8f14c07,12,8
+211,211173,0,Out of moves,20,0,"petal 2, rainlight 12",2,1,9d37d5624269ad50,12,8
+211,211173,1,Out of moves,20,0,"petal 2, rainlight 12",2,1,9d37d5624269ad50,12,8
+211,211173,2,Out of moves,20,0,rainlight 8,3,1,0af8b81d9cd73bac,12,8
+212,212037,0,Out of moves,18,0,ghost 12,1,3,21ce90b5d00f04ef,11,7
+212,212037,1,Out of moves,18,0,ghost 21,1,3,6e4b90d0535e716b,11,7
+212,212037,2,Out of moves,18,0,ghost 23,1,5,6ebe534a003abe4d,11,7
+212,212109,0,Out of moves,18,0,"egg 1, frosttrellis 12, ghost 36, launcher 2",5,1,93a8fe2994c9e872,12,6
+212,212109,1,Out of moves,18,0,ghost 20,5,1,daa05c04eda499ec,12,6
+212,212109,2,Out of moves,18,0,ghost 20,5,1,daa05c04eda499ec,12,6
+212,212173,0,Won,18,0,,6,2,b63af9d7e3b25039,10,8
+212,212173,1,Won,18,0,,6,1,20f9b0fd8c7be69d,10,8
+212,212173,2,Won,17,1,,6,1,c36b6296b846e663,10,8
+213,213037,0,Out of moves,18,0,"ironseal 10, riverfish 6",1,1,a320831b0a8c3d33,11,7
+213,213037,1,Out of moves,18,0,"ironseal 7, riverfish 5",5,1,8fbc194e578b7b37,11,7
+213,213037,2,Out of moves,18,0,"ironseal 7, petal 2, riverfish 4",5,2,369d14c1478e9118,11,7
+213,213109,0,Out of moves,18,0,"petal 1, riverfish 4",6,0,b7659af3380920ab,14,4
+213,213109,1,Out of moves,18,0,"petal 7, riverfish 3",6,0,dfd0ee6fca6300bc,14,4
+213,213109,2,Out of moves,18,0,"ironseal 2, petal 1, riverfish 7",6,0,7f7e0cc50e274d31,14,4
+213,213173,0,Out of moves,18,0,"ironseal 8, petal 1, riverfish 7",11,1,8b21dcb87b8206ae,10,8
+213,213173,1,Out of moves,18,0,"ironseal 23, riverfish 8",6,2,c14b23206269deee,10,8
+213,213173,2,Out of moves,18,0,"ironseal 4, petal 9, riverfish 6",11,1,bd085dbaed18304e,10,8
+214,214037,0,Out of moves,26,0,volt 10,8,2,82c35a87499f324b,18,8
+214,214037,1,Out of moves,26,0,"sculpture 6, volt 17",8,2,43d7bfa2af23d7b1,18,8
+214,214037,2,Out of moves,26,0,"sculpture 1, volt 13",8,2,bcb9d7ddd2575ed1,18,8
+214,214109,0,Out of moves,26,0,"sculpture 7, volt 12",8,3,48cb1344f21cab49,18,8
+214,214109,1,Out of moves,26,0,"sculpture 6, volt 11",8,2,955cd6389655c111,18,8
+214,214109,2,Out of moves,26,0,"sculpture 6, volt 10",8,2,8ff4aba2934a2981,18,8
+214,214173,0,Out of moves,26,0,"sculpture 2, volt 14",8,2,39a2e714162dcd37,18,8
+214,214173,1,Out of moves,26,0,"sculpture 3, volt 12",8,2,c151461e47775bb2,18,8
+214,214173,2,Out of moves,26,0,"sculpture 2, volt 8",8,1,91ad31d0e8732266,18,8
+215,215037,0,Out of moves,24,0,"floor 83, sword 24, watchlantern 6",5,1,3db2ecfec04ad84f,22,2
+215,215037,1,Out of moves,24,0,"floor 86, lockergem 13, sword 35, watchlantern 6",5,2,406c50ea0d9e9954,22,2
+215,215037,2,Out of moves,24,0,"floor 86, lockergem 6, sword 40, watchlantern 6",5,2,348556b3361d1a35,22,2
+215,215109,0,Out of moves,24,0,"floor 83, sword 12, watchlantern 6",11,1,aa526bf900446b94,24,0
+215,215109,1,Out of moves,24,0,"floor 80, lockergem 7, sword 40, watchlantern 6",9,2,301885af9d29b8bb,24,0
+215,215109,2,Out of moves,24,0,"floor 77, lockergem 5, sword 35, watchlantern 6",11,3,7947c7269e992cce,24,0
+215,215173,0,Out of moves,24,0,"floor 83, lockergem 12, sword 39, watchlantern 6",10,2,06f2e88d816b1eaa,24,0
+215,215173,1,Out of moves,24,0,"floor 86, lockergem 17, sword 38, watchlantern 6",5,4,888c1e2699745991,24,0
+215,215173,2,Out of moves,24,0,"floor 83, sword 26, watchlantern 6",9,4,25e7588b37cfa8d9,24,0
+216,216037,0,Out of moves,19,0,"pumpkin 10, riverfish 13",5,1,354679978c9314e7,13,6
+216,216037,1,Out of moves,19,0,"pumpkin 5, riverfish 15",5,1,1300778c1058c95d,13,6
+216,216037,2,Out of moves,19,0,"pumpkin 9, riverfish 13",2,1,db99a2d689015be1,13,6
+216,216109,0,Out of moves,19,0,"pumpkin 6, riverfish 9",11,1,711402517bf3eac8,12,7
+216,216109,1,Out of moves,19,0,"pumpkin 6, riverfish 9",11,1,711402517bf3eac8,12,7
+216,216109,2,Out of moves,19,0,"pumpkin 6, riverfish 14",5,1,c9c5380b46a5328c,12,7
+216,216173,0,Out of moves,19,0,riverfish 2,4,0,a357776961bdf616,14,5
+216,216173,1,Out of moves,19,0,riverfish 4,4,0,1c7967d3e63fb397,14,5
+216,216173,2,Out of moves,19,0,"pumpkin 7, riverfish 9",9,1,6a6869b6defa887c,14,5
+217,217037,0,Out of moves,23,0,"millcart 1, petal 5, violet 4",9,1,118c9f397cd089ea,9,14
+217,217037,1,Out of moves,23,0,"millcart 3, violet 9",9,1,ad934cb10bddaa09,9,14
+217,217037,2,Won,21,2,,9,1,f5b2a095ac509c46,9,14
+217,217109,0,Out of moves,23,0,"frosttrellis 15, millcart 3, violet 11",8,1,c9dc1c4eff04955f,13,10
+217,217109,1,Out of moves,23,0,"frosttrellis 7, millcart 3, violet 11",5,1,29033a170d8c13a4,13,10
+217,217109,2,Out of moves,23,0,"frosttrellis 4, millcart 3, violet 12",5,1,5deb7b951ba97a5b,13,10
+217,217173,0,Out of moves,23,0,"frosttrellis 18, millcart 2, petal 2, violet 12",11,1,f4ec7dd14f92e3c4,11,12
+217,217173,1,Out of moves,23,0,"frosttrellis 19, millcart 3, violet 12",10,1,dd20ff7eab6e2b2e,11,12
+217,217173,2,Out of moves,23,0,"millcart 3, petal 1, violet 4",11,0,a5d7399d77da009d,11,12
+218,218037,0,Out of moves,18,0,"riverfish 3, volt 18",8,0,76a4548c53c645ce,18,0
+218,218037,1,Out of moves,18,0,"riverfish 12, volt 32",8,3,4d5c9d51f749f34b,18,0
+218,218037,2,Out of moves,18,0,"riverfish 6, volt 38",8,0,38b20dbcf9759b30,18,0
+218,218109,0,Out of moves,18,0,"riverfish 12, volt 42",7,1,569dac8f2f2f5d57,17,1
+218,218109,1,Out of moves,18,0,"emerald 1, riverfish 12, volt 43",7,1,5cef54b42e3d3f21,17,1
+218,218109,2,Out of moves,18,0,"emerald 2, riverfish 16, volt 45",4,1,66dd63a2ab045365,17,1
+218,218173,0,Out of moves,18,0,"emerald 3, riverfish 16, volt 45",9,2,122f32b3ddcb50ec,18,0
+218,218173,1,Out of moves,18,0,"riverfish 10, volt 42",9,2,acfdced912cf4930,18,0
+218,218173,2,Out of moves,18,0,"emerald 2, riverfish 16, volt 47",9,3,489d3578c7bfb8d4,18,0
+219,219037,0,Out of moves,24,0,"crate 1, petal 3, rainlight 2, sculpture 1",3,1,88b70635a838a22b,14,10
+219,219037,1,Won,22,2,,3,0,e977f9705695b195,14,10
+219,219037,2,Won,23,1,,3,0,9123c063cc4e4e58,14,10
+219,219109,0,Out of moves,24,0,petal 4,3,2,1c1c2dba92ec7395,12,12
+219,219109,1,Out of moves,24,0,petal 1,3,0,e2608b6430199425,12,12
+219,219109,2,Won,23,1,,3,1,77162f1152cdf736,12,12
+219,219173,0,Out of moves,24,0,"crate 9, petal 17, rainlight 5, sculpture 7",3,5,258a55575cc42b8f,17,7
+219,219173,1,Out of moves,24,0,"crate 1, petal 9",3,1,5ce8049d286b8caf,17,7
+219,219173,2,Out of moves,24,0,"petal 12, rainlight 3, sculpture 1",3,3,1663889f1566b7cb,17,7
+220,220037,0,Won,19,9,,7,1,32a994f4a4e30d4e,9,19
+220,220037,1,Won,23,5,,7,1,a5677d1f1a99ca8c,9,19
+220,220037,2,Out of moves,28,0,floor 9,6,2,4860f266edb5986a,9,19
+220,220109,0,Out of moves,28,0,"camera 3, floor 29, millcart 2, violet 2, watchlantern 4",2,3,56e5e80499242ae2,18,10
+220,220109,1,Out of moves,28,0,"camera 4, floor 29, millcart 2, watchlantern 2",3,2,2b70f4267afb56ef,18,10
+220,220109,2,Out of moves,28,0,"camera 3, floor 17, millcart 2, watchlantern 4",3,1,544c005db37b9989,18,10
+220,220173,0,Out of moves,28,0,"camera 5, floor 36, millcart 2, violet 10, watchlantern 4",2,2,64ce85362b152b00,13,15
+220,220173,1,Out of moves,28,0,"camera 3, floor 24, watchlantern 2",7,4,a9737ca4e414543d,13,15
+220,220173,2,Out of moves,28,0,"camera 4, floor 25, millcart 2, watchlantern 4",2,2,cbdaef1272c1057d,13,15
+221,221037,0,Out of moves,22,0,"petal 17, pumpkin 51",1,1,1b2ae3c8fed721e0,21,1
+221,221037,1,Out of moves,22,0,"petal 18, pumpkin 46",1,0,69d5f8609a19fc33,21,1
+221,221037,2,Out of moves,22,0,"petal 28, pumpkin 38",1,1,ab3290803efecab3,21,1
+221,221109,0,Out of moves,22,0,"petal 29, pumpkin 39",1,0,bbd4acc2dae99058,19,3
+221,221109,1,Out of moves,22,0,"petal 20, pumpkin 50",2,1,161664dd0f8adbbc,19,3
+221,221109,2,Out of moves,22,0,"petal 26, pumpkin 32",3,0,e365f7a3fd10a1e7,19,3
+221,221173,0,Out of moves,22,0,"petal 22, pumpkin 44",2,0,a002fd26a29ed725,22,0
+221,221173,1,Out of moves,22,0,"petal 15, pumpkin 52",2,1,c5c6793076819aca,22,0
+221,221173,2,Out of moves,22,0,"petal 38, pumpkin 58",1,0,264035b740e46691,22,0
+222,222037,0,Out of moves,19,0,"floor 87, riverfish 6",6,2,dd604d0f01d1d50d,9,10
+222,222037,1,Out of moves,19,0,"floor 87, riverfish 9",6,1,d981599ed9dd6e24,9,10
+222,222037,2,Out of moves,19,0,floor 18,6,1,bf0982a13bbf7bd0,9,10
+222,222109,0,Out of moves,19,0,"floor 87, riverfish 7",7,1,51f0bfa9d6855aaa,9,10
+222,222109,1,Out of moves,19,0,"egg 1, floor 69, riverfish 11",7,1,5486b9c9c65437e9,9,10
+222,222109,2,Out of moves,19,0,"floor 52, riverfish 10",7,1,0ee5aa68176311b5,9,10
+222,222173,0,Won,16,3,,7,2,bdb9a2beb18f34fd,9,10
+222,222173,1,Won,13,6,,7,0,104f8582fe444eae,9,10
+222,222173,2,Won,15,4,,7,2,c30fe6792f4e3582,9,10
+223,223037,0,Out of moves,21,0,"floor 40, millcart 1, rainlight 8, riverfish 14",5,1,16d62b1051ffb6b2,19,2
+223,223037,1,Out of moves,21,0,"floor 25, millcart 1, rainlight 6, riverfish 13",5,0,3ab701f6c0ea926e,19,2
+223,223037,2,Out of moves,21,0,"floor 40, millcart 1, rainlight 8, riverfish 14",5,1,16d62b1051ffb6b2,19,2
+223,223109,0,Out of moves,21,0,"floor 30, millcart 1, rainlight 11, riverfish 12",4,1,f8de986881b9d54e,20,1
+223,223109,1,Out of moves,21,0,"floor 36, millcart 1, rainlight 17, riverfish 14",4,1,81a8184e376d5140,20,1
+223,223109,2,Out of moves,21,0,"floor 42, millcart 1, rainlight 13, riverfish 14",3,1,455f718fa56416ee,20,1
+223,223173,0,Out of moves,21,0,"floor 16, rainlight 3, riverfish 8",4,1,2e3a1bd3fe16f56d,14,7
+223,223173,1,Out of moves,21,0,"floor 34, millcart 1, rainlight 8, riverfish 12",4,1,facb80dc67395529,14,7
+223,223173,2,Out of moves,21,0,"floor 12, riverfish 10",4,0,532e941e5c47f233,14,7
+224,224037,0,Out of moves,25,0,"ghost 35, sword 33",3,2,29ff0bf256717e21,16,9
+224,224037,1,Out of moves,25,0,"ghost 35, sword 24",2,1,f3b19f0667c6cc51,16,9
+224,224037,2,Out of moves,25,0,"ghost 37, sword 11",2,1,197ced37d866871f,16,9
+224,224109,0,Out of moves,25,0,"ghost 30, petal 1, sword 39",4,2,5ede3033546a5f6d,19,6
+224,224109,1,Out of moves,25,0,"ghost 28, petal 12, sword 26",4,1,3a36bd0b454378b7,19,6
+224,224109,2,Out of moves,25,0,"ghost 37, sword 22",4,2,5509751261ed06d1,19,6
+224,224173,0,Out of moves,25,0,"ghost 6, sword 24",5,2,477f363845f5e13a,17,8
+224,224173,1,Out of moves,25,0,"ghost 35, sword 26",4,1,324c005dce35cc5b,17,8
+224,224173,2,Out of moves,25,0,"ghost 23, sword 19",4,1,6357172672dbd9eb,17,8
+225,225037,0,Out of moves,20,0,"coin 12, floor 28, pumpkin 16, riverfish 12, watchlantern 6",6,1,62b7606c7ef5f122,12,8
+225,225037,1,Out of moves,20,0,"coin 12, floor 28, pumpkin 16, riverfish 12, watchlantern 6",6,1,62b7606c7ef5f122,12,8
+225,225037,2,Out of moves,20,0,"coin 11, floor 28, pumpkin 16, riverfish 1, watchlantern 6",8,2,a22fc935dc5d0a16,12,8
+225,225109,0,Out of moves,20,0,"coin 8, floor 27, pumpkin 15, riverfish 9, watchlantern 6",7,1,8dda526d1ad9ae22,14,6
+225,225109,1,Out of moves,20,0,"coin 7, floor 26, pumpkin 13, riverfish 8, watchlantern 6",7,1,43d5cc185b81920b,14,6
+225,225109,2,Out of moves,20,0,"coin 3, floor 21, pumpkin 8, riverfish 1, watchlantern 5",11,0,6d65efc653783618,14,6
+225,225173,0,Out of moves,20,0,"coin 7, floor 26, pumpkin 15, riverfish 5, watchlantern 5",4,0,21956ce89e04634d,16,4
+225,225173,1,Out of moves,20,0,"coin 12, floor 28, pumpkin 16, riverfish 8, watchlantern 6",4,0,9ae1a8ec9f46d3e5,16,4
+225,225173,2,Out of moves,20,0,"coin 8, floor 27, pumpkin 14, watchlantern 6",8,1,661636d6a318752c,16,4
+226,226037,0,Out of moves,24,0,petal 3,5,2,35a10dd66183e423,9,15
+226,226037,1,Out of moves,24,0,petal 9,5,2,9dc9de1bf487e6bc,9,15
+226,226037,2,Out of moves,24,0,petal 2,5,3,d5f8a97a5410d82e,9,15
+226,226109,0,Won,17,7,,5,3,f098c4dbbd1de5dc,13,11
+226,226109,1,Won,20,4,,5,2,8a8e92bdd6d53d77,13,11
+226,226109,2,Won,14,10,,5,0,a9c30b551a89bca4,13,11
+226,226173,0,Out of moves,24,0,petal 1,5,4,a5b71198ff180798,17,7
+226,226173,1,Out of moves,24,0,"millcart 1, petal 2",5,3,9140b8d5960e37e2,17,7
+226,226173,2,Out of moves,24,0,"millcart 1, petal 2",5,2,35655825b0988eca,17,7
+227,227037,0,Out of moves,20,0,riverfish 2,4,1,e91acc4a98ed9ae2,12,8
+227,227037,1,Out of moves,20,0,"emerald 7, launcher 1, riverfish 12",2,3,ae3b0e7bb7eee4aa,12,8
+227,227037,2,Out of moves,20,0,"emerald 7, launcher 1, riverfish 11",4,1,0cec28814ffda89e,12,8
+227,227109,0,Out of moves,20,0,"emerald 7, launcher 1, riverfish 12",5,1,f9ce61766899f8c7,11,9
+227,227109,1,Out of moves,20,0,"emerald 7, launcher 1, riverfish 12",5,1,c36c9c13bc28ce0b,11,9
+227,227109,2,Out of moves,20,0,"emerald 7, launcher 1, riverfish 12",5,1,f9ce61766899f8c7,11,9
+227,227173,0,Out of moves,20,0,"emerald 7, launcher 1, riverfish 12",5,1,f3c9d0fdd3644fa9,14,6
+227,227173,1,Out of moves,20,0,riverfish 9,5,0,8133b87b3951b0cd,14,6
+227,227173,2,Out of moves,20,0,"emerald 7, launcher 1, riverfish 12",5,2,e8892c2cc2e84105,14,6
+228,228037,0,Out of moves,19,0,"ironseal 4, pumpkin 2, riverfish 10, sword 19",1,2,d1330df86fa687ab,14,5
+228,228037,1,Out of moves,19,0,"ironseal 4, pumpkin 8, riverfish 12, sword 29",1,2,07a6003ff544d73f,14,5
+228,228037,2,Out of moves,19,0,"ironseal 13, pumpkin 10, riverfish 12, sword 28",1,2,da0be5972b377842,14,5
+228,228109,0,Out of moves,19,0,"ironseal 7, pumpkin 5, riverfish 10, sword 25",3,2,660ee332f1d12ce8,15,4
+228,228109,1,Out of moves,19,0,"ironseal 1, pumpkin 5, riverfish 9, sword 17",3,2,2123b87e2af28bfc,15,4
+228,228109,2,Out of moves,19,0,"ironseal 8, riverfish 12, sword 27",3,3,3885ef3be9a88ead,15,4
+228,228173,0,Out of moves,19,0,"ironseal 2, pumpkin 1, riverfish 10, sword 26",6,1,46fb3b5f89df0a68,14,5
+228,228173,1,Out of moves,19,0,"pumpkin 9, riverfish 12, sword 24",9,2,c920e9be984e5385,14,5
+228,228173,2,Out of moves,19,0,"ironseal 14, pumpkin 3, riverfish 12, sword 28",4,1,9701399b19ee4caf,14,5
+229,229037,0,Out of moves,20,0,"crate 11, petal 13, volt 15",6,1,a473915d2620755e,12,8
+229,229037,1,Out of moves,20,0,"crate 11, petal 17, volt 6",14,2,171c75527871c8dc,12,8
+229,229037,2,Out of moves,20,0,"crate 10, petal 9, volt 10",14,0,11d10eb80785e218,12,8
+229,229109,0,Won,20,0,,13,7,164f572589f5f10f,10,10
+229,229109,1,Out of moves,20,0,"crate 2, petal 1, volt 2",17,0,70850017e891adb0,10,10
+229,229109,2,Out of moves,20,0,"crate 8, volt 1",17,0,be9b244fd9643c8e,10,10
+229,229173,0,Out of moves,20,0,"crate 10, petal 9, volt 7",17,0,dd37e9bb092ccc83,7,13
+229,229173,1,Out of moves,20,0,crate 4,17,0,555308655b3a61c6,7,13
+229,229173,2,Won,20,0,,17,0,5f25e9a8c9a0c32a,7,13
+230,230037,0,Out of moves,22,0,"emerald 9, lockergem 23, riverfish 8, watchlantern 2",3,2,8065d5d12ccb098b,15,7
+230,230037,1,Out of moves,22,0,"emerald 5, lockergem 17, riverfish 8, watchlantern 2",3,3,0867f7add113860b,15,7
+230,230037,2,Out of moves,22,0,"camera 1, emerald 8, lockergem 15, riverfish 8, watchlantern 2",3,2,341ec694b14c7f9e,15,7
+230,230109,0,Out of moves,22,0,"emerald 5, lockergem 16, riverfish 6, watchlantern 2",3,2,7c8d943705e9b1af,12,10
+230,230109,1,Out of moves,22,0,lockergem 1,3,2,4a29b07e1c9ad8f2,12,10
+230,230109,2,Out of moves,22,0,"camera 1, emerald 9, lockergem 26, riverfish 8, watchlantern 2",1,2,11498c4ad4d440e1,12,10
+230,230173,0,Out of moves,22,0,"camera 1, emerald 5, lockergem 26, riverfish 7, watchlantern 1",3,2,4a8f63896cb34af6,18,4
+230,230173,1,Out of moves,22,0,lockergem 6,3,2,4536fdd1da4408e2,18,4
+230,230173,2,Out of moves,22,0,"emerald 6, lockergem 20, riverfish 8, watchlantern 2",3,2,dd9dcbeec21e4f8c,18,4
+231,231037,0,Won,12,11,,25,0,5d11a1dcb437fc08,12,11
+231,231037,1,Won,12,11,,25,0,5d11a1dcb437fc08,12,11
+231,231037,2,Won,18,5,,25,1,3d1f23bb0fb4fa3d,12,11
+231,231109,0,Out of moves,23,0,bloom 5,18,5,0b5576d0c34c4e82,10,13
+231,231109,1,Won,15,8,,18,0,b61e7542d0202697,10,13
+231,231109,2,Out of moves,23,0,bloom 3,12,3,730ead1369b45202,10,13
+231,231173,0,Won,15,8,,16,1,9bea0140444fed49,8,15
+231,231173,1,Out of moves,23,0,bloom 1,19,2,8510a71e4e07bf75,8,15
+231,231173,2,Won,16,7,,14,1,7efe18005371a3be,8,15
+232,232037,0,Won,17,3,,10,1,9d495d3b582abcb7,13,7
+232,232037,1,Out of moves,20,0,"bloom 3, crate 5",10,4,767f19e06988bd77,13,7
+232,232037,2,Won,13,7,,10,0,e40060f8027e6023,13,7
+232,232109,0,Out of moves,20,0,"bloom 1, crate 5",10,1,46f51f2474d6b17b,11,9
+232,232109,1,Out of moves,20,0,"bloom 1, crate 1",10,2,235d7fb2034f2985,11,9
+232,232109,2,Out of moves,20,0,"bloom 17, crate 15",10,3,930b8c61d39effb3,11,9
+232,232173,0,Won,19,1,,10,2,92ccc39fe9bf0399,11,9
+232,232173,1,Out of moves,20,0,crate 1,10,2,f1ede531ad34a576,11,9
+232,232173,2,Out of moves,20,0,"bloom 6, crate 2",10,1,4aa7e53c88762855,11,9
+233,233037,0,Out of moves,18,0,bloom 18,3,0,e06a1d3d7140a9b0,12,6
+233,233037,1,Out of moves,18,0,"bloom 16, egg 1",7,1,eb56102f8dd753ca,12,6
+233,233037,2,Out of moves,18,0,bloom 11,3,0,1c595cd142122feb,12,6
+233,233109,0,Out of moves,18,0,bloom 13,5,1,82234f4fbe6b1180,9,9
+233,233109,1,Out of moves,18,0,bloom 20,5,2,8c8bb76e87a6d5c4,9,9
+233,233109,2,Out of moves,18,0,bloom 13,5,1,82234f4fbe6b1180,9,9
+233,233173,0,Out of moves,18,0,"bloom 20, egg 1",3,4,1abbe45f8c198227,11,7
+233,233173,1,Out of moves,18,0,bloom 10,4,1,e2ec6e09dca593ce,11,7
+233,233173,2,Out of moves,18,0,"bloom 22, egg 6",3,8,830d998fe3370b81,11,7
+234,234037,0,Out of moves,26,0,floor 3,6,2,a26805ee6a8e56a9,16,10
+234,234037,1,Won,20,6,,6,5,1351ff4719a497b4,16,10
+234,234037,2,Won,23,3,,6,3,0f00cc2c139c2b64,16,10
+234,234109,0,Out of moves,26,0,"bloom 2, floor 65, sculpture 7",5,1,32cf00d2f97907f4,19,7
+234,234109,1,Won,25,1,,5,2,df8db2c43eec4dce,19,7
+234,234109,2,Out of moves,26,0,"floor 44, sculpture 6",5,1,a768024cf011e31e,19,7
+234,234173,0,Out of moves,26,0,floor 13,6,1,080c93d117024899,12,14
+234,234173,1,Out of moves,26,0,"floor 65, sculpture 8",6,3,20f45fa8418a2c7a,12,14
+234,234173,2,Won,25,1,,6,2,410638f4316eda66,12,14
+235,235037,0,Won,33,5,,18,8,6e4b05aaa2473f22,19,19
+235,235037,1,Won,29,9,,14,6,6bb2a4d833d03cab,19,19
+235,235037,2,Won,19,19,,21,4,916eea5f65e253c0,19,19
+235,235109,0,Won,26,12,,21,8,4b762bc227b06cde,10,28
+235,235109,1,Won,22,16,,18,4,10527bbc636de3c0,10,28
+235,235109,2,Won,31,7,,23,5,235bd0783b2de9da,10,28
+235,235173,0,Won,29,9,,13,6,0f3901e860b97f99,11,27
+235,235173,1,Won,31,7,,8,4,5d2898e286d1daea,11,27
+235,235173,2,Won,16,22,,25,5,3577c67eb8314d85,11,27
+236,236037,0,Out of moves,22,0,sword 25,5,2,875d11b70ceda3c9,12,10
+236,236037,1,Out of moves,22,0,"petal 1, sword 14",5,2,250b76654f2c32b7,12,10
+236,236037,2,Out of moves,22,0,"petal 1, sword 25",8,3,2094edb6e1ce74a7,12,10
+236,236109,0,Out of moves,22,0,"petal 5, sword 31",6,1,3e9fcdd19c400f42,11,11
+236,236109,1,Out of moves,22,0,"petal 6, sword 33",5,0,5f94a4032123ea4c,11,11
+236,236109,2,Out of moves,22,0,sword 23,6,1,9899524630f8e0cd,11,11
+236,236173,0,Out of moves,22,0,"petal 4, sword 34",11,1,2a43899c89dce939,17,5
+236,236173,1,Out of moves,22,0,"petal 4, sword 21",11,1,f31bfef1ea6f5183,17,5
+236,236173,2,Out of moves,22,0,sword 17,10,3,3ec65b4a14585900,17,5
+237,237037,0,Out of moves,20,0,"floor 59, riverfish 2",3,3,42f44cbe8a033fa8,13,7
+237,237037,1,Out of moves,20,0,"emerald 2, floor 64, millcart 1, riverfish 8",3,2,6980582b9e98d265,13,7
+237,237037,2,Out of moves,20,0,"floor 60, millcart 1, riverfish 5",3,1,6dfecf4dbbd17247,13,7
+237,237109,0,Out of moves,20,0,floor 64,3,3,adc2248c06345976,15,5
+237,237109,1,Out of moves,20,0,"floor 26, riverfish 1",3,3,e899b75a7a6e2c5d,15,5
+237,237109,2,Out of moves,20,0,"floor 18, riverfish 2",3,1,bd8c51f9a867db33,15,5
+237,237173,0,Out of moves,20,0,"floor 29, riverfish 1",7,2,2f5606dc9e49d54d,15,5
+237,237173,1,Out of moves,20,0,"floor 66, riverfish 2, syrupbottle 1",7,2,2b38f8850183f700,15,5
+237,237173,2,Out of moves,20,0,"floor 64, riverfish 4",7,2,df6f28450c940ea7,15,5
+238,238037,0,Out of moves,20,0,"rainlight 6, volt 42",4,0,91e88a04289afcb0,12,8
+238,238037,1,Out of moves,20,0,"rainlight 1, volt 28",4,0,cc8103f4d7a2ed5a,12,8
+238,238037,2,Out of moves,20,0,"rainlight 6, volt 35",4,0,1f085aa954cbd92b,12,8
+238,238109,0,Out of moves,20,0,"rainlight 6, volt 42",4,0,492ea8c54e63b1fe,10,10
+238,238109,1,Out of moves,20,0,"rainlight 6, volt 37",4,0,21fad2bb91a5a3a0,10,10
+238,238109,2,Out of moves,20,0,"rainlight 7, volt 35",4,0,69468a0d57db9b3e,10,10
+238,238173,0,Out of moves,20,0,"rainlight 6, volt 29",4,1,6dd5b9322e5e326c,12,8
+238,238173,1,Out of moves,20,0,"rainlight 4, volt 10",4,0,0a77f39b5c8ba554,12,8
+238,238173,2,Out of moves,20,0,"rainlight 3, volt 15",4,0,21aa3a13f6af3eb7,12,8
+239,239037,0,Won,21,5,,6,2,a973304a0ae536b2,16,10
+239,239037,1,Won,17,9,,6,2,2529b343b63a2afa,16,10
+239,239037,2,Out of moves,26,0,"bloom 10, floor 32, ironseal 8, riverfish 8",5,2,2a01754e3690a0ae,16,10
+239,239109,0,Out of moves,26,0,"bloom 6, floor 10, ironseal 4, riverfish 4",7,3,5961371951ff9a00,17,9
+239,239109,1,Out of moves,26,0,"bloom 7, floor 21, ironseal 6, riverfish 6",7,3,edf5d717bdb1aa69,17,9
+239,239109,2,Out of moves,26,0,"bloom 7, floor 22, ironseal 8, riverfish 8",7,2,86c82995aa3a0aad,17,9
+239,239173,0,Out of moves,26,0,"bloom 6, floor 14, ironseal 4, riverfish 7",6,6,957739c4671af101,14,12
+239,239173,1,Won,26,0,,5,2,e154d00872693be6,14,12
+239,239173,2,Out of moves,26,0,"bloom 2, floor 22, ironseal 3, riverfish 8",8,2,ccbc263609685c4a,14,12
+240,240037,0,Out of moves,25,0,"bloom 4, laser 1, petal 11, spiketrap 16, sword 32",13,2,38d02d4ef93aa615,16,9
+240,240037,1,Out of moves,25,0,"bloom 3, laser 2, petal 10, spiketrap 18, sword 34",13,2,90141061d9ab1db3,16,9
+240,240037,2,Out of moves,25,0,"petal 8, spiketrap 7, sword 25",13,2,3622804e2d69e6ea,16,9
+240,240109,0,Out of moves,25,0,"laser 2, petal 13, spiketrap 16, sword 56",6,1,ed3d6d8be564be62,19,6
+240,240109,1,Out of moves,25,0,"laser 2, petal 13, spiketrap 16, sword 56",6,1,ed3d6d8be564be62,19,6
+240,240109,2,Out of moves,25,0,"laser 2, petal 13, spiketrap 16, sword 56",6,1,ed3d6d8be564be62,19,6
+240,240173,0,Out of moves,25,0,"bloom 4, petal 8, spiketrap 13, sword 26",16,3,878b7825e8a15515,20,5
+240,240173,1,Out of moves,25,0,"bloom 1, petal 3, spiketrap 8, sword 13",16,1,8ba29b62f92da213,20,5
+240,240173,2,Out of moves,25,0,"petal 8, spiketrap 7, sword 22",13,1,9cd61f832c8c6132,20,5
+241,241037,0,Out of moves,19,0,"ghost 93, pumpkin 6, riverfish 28",1,1,774b72be8b075171,18,1
+241,241037,1,Out of moves,19,0,"ghost 92, pumpkin 6, riverfish 28",2,2,ba16c5b2a68292a0,18,1
+241,241037,2,Out of moves,19,0,"ghost 89, pumpkin 4, riverfish 28",2,1,f37e277b394431ed,18,1
+241,241109,0,Out of moves,19,0,"ghost 94, pumpkin 7, riverfish 28",2,2,0ff8a8ef20025fe6,19,0
+241,241109,1,Out of moves,19,0,"ghost 90, pumpkin 8, riverfish 28",1,1,88b5dafc2f8c85b7,19,0
+241,241109,2,Out of moves,19,0,"ghost 90, pumpkin 9, riverfish 28",1,1,51193d4141cbc550,19,0
+241,241173,0,Out of moves,19,0,"ghost 87, pumpkin 2, riverfish 28",2,3,043f8311ac8c9bdf,19,0
+241,241173,1,Out of moves,19,0,"ghost 90, pumpkin 8, riverfish 28",2,1,ae195c80d0fb0187,19,0
+241,241173,2,Out of moves,19,0,"ghost 90, pumpkin 9, riverfish 28",2,1,6f42d3ee8f24f50e,19,0
+242,242037,0,Out of moves,22,0,"bloom 9, violet 2, volt 36",6,1,54c4dcb67dd874e8,15,7
+242,242037,1,Out of moves,22,0,"bloom 10, volt 33",8,1,efd6bd1571b5262f,15,7
+242,242037,2,Out of moves,22,0,"bloom 10, volt 33",8,1,efd6bd1571b5262f,15,7
+242,242109,0,Out of moves,22,0,"bloom 8, violet 3, volt 32",9,2,2d6383d34335d50d,15,7
+242,242109,1,Out of moves,22,0,"bloom 9, violet 7, volt 30",5,2,5a9912241ef2c491,15,7
+242,242109,2,Out of moves,22,0,"bloom 11, volt 35",3,1,51c974d1a7f92849,15,7
+242,242173,0,Out of moves,22,0,"bloom 10, violet 5, volt 33",6,4,d007fc1654a33d6d,15,7
+242,242173,1,Out of moves,22,0,"bloom 1, volt 31",8,4,babdf4af25dbde46,15,7
+242,242173,2,Won,17,5,,8,0,f1cf775f0a15fa05,15,7
+243,243037,0,Out of moves,21,0,"millcart 2, sword 52",5,1,cd5829356cc2b0b9,18,3
+243,243037,1,Out of moves,21,0,"millcart 2, sword 50",5,1,e5065ef499ce4477,18,3
+243,243037,2,Out of moves,21,0,"millcart 2, pumpkin 2, sword 66",5,2,972925f7284fb69f,18,3
+243,243109,0,Out of moves,21,0,"millcart 2, sword 47",5,2,5b5e3580fac7b5c6,20,1
+243,243109,1,Out of moves,21,0,"millcart 2, sword 55",5,1,eb34f2c284ef97ff,20,1
+243,243109,2,Out of moves,21,0,"millcart 2, pumpkin 8, sword 76",5,1,e0e84b7af10f9285,20,1
+243,243173,0,Out of moves,21,0,"millcart 2, sword 35",5,1,1c1d807accbaf7eb,20,1
+243,243173,1,Out of moves,21,0,"millcart 2, sword 43",5,2,96462d6a3fb04ac3,20,1
+243,243173,2,Out of moves,21,0,"millcart 2, pumpkin 1, sword 57",5,2,34ec7fe308c3cc51,20,1
+244,244037,0,Out of moves,27,0,"bloom 15, ironseal 6, riverfish 8",5,2,02559fd69aab52de,13,14
+244,244037,1,Out of moves,27,0,"bloom 17, ironseal 6, riverfish 8",3,2,5ecb997ae0501088,13,14
+244,244037,2,Out of moves,27,0,"bloom 18, ironseal 6, riverfish 8",5,1,c3b595aa803242c2,13,14
+244,244109,0,Out of moves,27,0,"bloom 4, riverfish 7",6,2,e4e2ad4e4a3d8564,14,13
+244,244109,1,Out of moves,27,0,"bloom 15, ironseal 2, riverfish 4",2,1,19982a3fd5e5fb25,14,13
+244,244109,2,Out of moves,27,0,"bloom 18, ironseal 13, riverfish 7",2,1,0d4cad288df750d7,14,13
+244,244173,0,Out of moves,27,0,"bloom 18, ironseal 8, riverfish 7",3,1,26221001ddaf5b63,16,11
+244,244173,1,Out of moves,27,0,"bloom 2, riverfish 6",3,2,5518924f591cdbb2,16,11
+244,244173,2,Out of moves,27,0,"bloom 13, ironseal 5, riverfish 7",4,2,2ccebb425c5b03f0,16,11
+245,245037,0,Out of moves,19,0,"spiketrap 12, watchlantern 2",7,1,3167e4e50bbaa51f,15,4
+245,245037,1,Out of moves,19,0,"crate 4, ghost 18, spiketrap 23, watchlantern 3",3,1,f578677847b44ef7,15,4
+245,245037,2,Out of moves,19,0,"spiketrap 7, watchlantern 1",7,1,3b3b85e4a3a71b7e,15,4
+245,245109,0,Out of moves,19,0,"ghost 11, spiketrap 11, watchlantern 3",7,2,3c694d5a57b7fbb4,14,5
+245,245109,1,Won,19,0,,5,1,29f1ebb8dc183c9f,14,5
+245,245109,2,Out of moves,19,0,"crate 10, ghost 20, spiketrap 28, watchlantern 3",3,2,5c83499294ec78d9,14,5
+245,245173,0,Out of moves,19,0,"crate 6, ghost 18, spiketrap 28, watchlantern 3",8,2,3bf36017c303e510,13,6
+245,245173,1,Out of moves,19,0,"ghost 14, spiketrap 6, watchlantern 3",6,1,0bb4e53eebcb991c,13,6
+245,245173,2,Out of moves,19,0,"crate 2, spiketrap 9, watchlantern 2",6,1,2236c9feeda11144,13,6
+246,246037,0,Out of moves,25,0,"bloom 15, emerald 3, floor 67, syrupbottle 1",3,7,d0202157f5fd5d09,17,8
+246,246037,1,Out of moves,25,0,"bloom 4, emerald 1, floor 69, syrupbottle 2",8,2,ad2e6b522105bb15,17,8
+246,246037,2,Out of moves,25,0,"bloom 12, floor 67, syrupbottle 1",3,4,63d289e28eed7887,17,8
+246,246109,0,Out of moves,25,0,"bloom 2, floor 61",4,2,d238b25ac1f20cbb,11,14
+246,246109,1,Won,24,1,,4,2,3768a409b0b619d1,11,14
+246,246109,2,Out of moves,25,0,"bloom 1, floor 47, syrupbottle 1",4,3,a8305b936eb53c8f,11,14
+246,246173,0,Out of moves,25,0,"bloom 12, emerald 2, floor 69, syrupbottle 2",3,3,147027bbf0f86e81,16,9
+246,246173,1,Out of moves,25,0,floor 51,3,3,49a366ee3e1b3846,16,9
+246,246173,2,Out of moves,25,0,"bloom 18, emerald 2, floor 67, syrupbottle 1",3,3,d148a2d930a16824,16,9
+247,247037,0,Out of moves,24,0,"ironseal 2, petal 9, rainlight 3",2,1,c165afbbfd827d59,16,8
+247,247037,1,Out of moves,24,0,"ironseal 1, launcher 1, petal 8, rainlight 8",2,2,c7c5b60be374dd89,16,8
+247,247037,2,Out of moves,24,0,"launcher 1, petal 2, rainlight 5",2,2,c59518f994120873,16,8
+247,247109,0,Out of moves,24,0,"ironseal 5, launcher 1, rainlight 11",8,1,5f98749cc25460db,14,10
+247,247109,1,Out of moves,24,0,"petal 9, rainlight 1",9,3,21ae256829a2d2d1,14,10
+247,247109,2,Out of moves,24,0,"ironseal 5, rainlight 8",5,2,504c5477e8fdc508,14,10
+247,247173,0,Out of moves,24,0,"ironseal 2, petal 6, rainlight 5",7,2,e0866059664a2ef1,14,10
+247,247173,1,Out of moves,24,0,"ironseal 6, launcher 1, rainlight 11",6,2,f2c9efa46f5aa105,14,10
+247,247173,2,Out of moves,24,0,"ironseal 12, launcher 1, rainlight 15",2,2,9b239ce94b59f96f,14,10
+248,248037,0,Out of moves,18,0,"crate 12, floor 81, frosttrellis 16, syrupbottle 11",4,0,055bd616390d6bba,11,7
+248,248037,1,Out of moves,18,0,"crate 3, floor 83, frosttrellis 16, syrupbottle 12",4,0,d461fa3dc7a0785d,11,7
+248,248037,2,Out of moves,18,0,"crate 3, floor 77, frosttrellis 9, syrupbottle 9",3,1,0a97ca2f4d680b4e,11,7
+248,248109,0,Out of moves,18,0,"crate 13, floor 21",4,1,951c789c397b01a4,10,8
+248,248109,1,Out of moves,18,0,"crate 11, floor 64, frosttrellis 6, syrupbottle 6",3,0,9cd6c4bba9a83a09,10,8
+248,248109,2,Out of moves,18,0,"crate 11, floor 64, frosttrellis 6, syrupbottle 6",3,0,9cd6c4bba9a83a09,10,8
+248,248173,0,Out of moves,18,0,"crate 2, floor 13, frosttrellis 5",4,0,500f218184ab0870,16,2
+248,248173,1,Out of moves,18,0,floor 34,4,3,e575c2f9bf4ded70,16,2
+248,248173,2,Won,18,0,,3,0,256dbea311079d17,16,2
+249,249037,0,Out of moves,22,0,"millcart 3, riverfish 3, sculpture 2",15,1,681b89ea8ec87428,14,8
+249,249037,1,Out of moves,22,0,"bloom 7, millcart 7, riverfish 8, sculpture 5",12,1,e4c8496c61f296b2,14,8
+249,249037,2,Out of moves,22,0,"bloom 7, millcart 4, riverfish 6, sculpture 2",13,2,d0e518d297cfeb80,14,8
+249,249109,0,Out of moves,22,0,"bloom 10, millcart 4, riverfish 8, sculpture 5",11,1,91389ab39c84aee4,21,1
+249,249109,1,Out of moves,22,0,"bloom 10, millcart 4, riverfish 8, sculpture 5",11,1,91389ab39c84aee4,21,1
+249,249109,2,Out of moves,22,0,"bloom 7, millcart 7, riverfish 4, sculpture 5",14,6,5ac95ad3ffe12150,21,1
+249,249173,0,Out of moves,22,0,"bloom 2, millcart 3, riverfish 4, sculpture 2",13,1,d1cc731cd9877a52,9,13
+249,249173,1,Out of moves,22,0,"bloom 3, riverfish 4, sculpture 4",15,2,43f0c6c3563c8ad3,9,13
+249,249173,2,Out of moves,22,0,"bloom 1, millcart 2, sculpture 1",10,1,9738604cf4dc0f89,9,13
+250,250037,0,Out of moves,22,0,spiketrap 16,1,2,2e0d87b86f267ae7,15,7
+250,250037,1,Out of moves,22,0,"lockergem 6, spiketrap 16",1,2,ee7c9e2903244c67,15,7
+250,250037,2,Out of moves,22,0,spiketrap 19,1,1,dac8f4728c535d45,15,7
+250,250109,0,Out of moves,22,0,"coin 6, lockergem 17, spiketrap 24",1,1,dad7ba2e65bcbd32,11,11
+250,250109,1,Out of moves,22,0,spiketrap 23,1,1,ccfc45b18fee2f90,11,11
+250,250109,2,Out of moves,22,0,spiketrap 23,1,1,ccfc45b18fee2f90,11,11
+250,250173,0,Out of moves,22,0,"coin 1, spiketrap 15",1,4,0b164b485eed0008,9,13
+250,250173,1,Out of moves,22,0,spiketrap 16,1,3,61c5a4d2c2b7b2b1,9,13
+250,250173,2,Out of moves,22,0,"coin 1, spiketrap 16",2,2,5ed75e519d0ac77a,9,13

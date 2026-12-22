@@ -21,12 +21,15 @@ from bluestacks_target import BlueStacksTarget
 from native_receipts import read_receipt
 from native_health_probe import retry_read_only_probe
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from hotr_ldplayer import find_ldconsole
+
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Verification" / "Evidence" / "MatchVillains237"
 BASE_OUT = OUT
 ADB = Path("C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb.exe")
 ADB_SERVER_PORT = None
-CONSOLE = Path("E:/LDPlayer/LDPlayer14/ldconsole.exe")
+CONSOLE = find_ldconsole()
 SERIAL = None
 INDEX = None
 AVD = None
@@ -85,6 +88,20 @@ def adb_command(*args):
 
 
 def raw_run(*args, timeout=35, check=True):
+    if (BLUESTACKS is not None and SERIAL == "127.0.0.1:6610" and ADB_SERVER_PORT == 5047
+            and os.environ.get("MV237_LOCAL_METADATA") == "1"):
+        from research_adb_metadata import command, read
+        query = command(args)
+        if query is not None:
+            deadline = time.monotonic() + timeout
+            try:
+                # Leave time for the CLI if the private socket stalls on this metadata read.
+                return read(query, min(2.0, timeout / 2), check)
+            except (OSError, ValueError):
+                # Only a metadata read may fall back to the ordinary client.
+                timeout = deadline - time.monotonic()
+                if timeout <= 0:
+                    raise RuntimeError("Research ADB metadata timed out") from None
     try:
         result = subprocess.run(adb_command(*args), capture_output=True,
                                 timeout=timeout, creationflags=HIDDEN)
@@ -821,32 +838,70 @@ def video_recover():
     print(json.dumps(state))
 
 
-def capture(label, action_id=None):
+def complete_png(data):
+    return data.startswith(b"\x89PNG\r\n\x1a\n") and b"IEND" in data[-20:]
+
+
+def capture(label, action_id=None, *, direct_transfer=False):
     foreground(recording=True)
     OUT.mkdir(parents=True, exist_ok=True)
     safe = re.sub(r"[^A-Za-z0-9_-]", "_", public_value(label))[:65] or "capture"
     path = OUT / "Screens" / (unique() + "_" + safe + ".png")
     path.parent.mkdir(exist_ok=True)
     remote = None
+    raw = None
+    method = "exec_out_screencap"
+    native_source = {}
     if BLUESTACKS is not None:
-        remote = "/sdcard/Download/MV237_Capture_" + path.name
-        run("shell", "screencap", "-p", remote, timeout=5)
-        raw = raw_run("exec-out", "cat", remote, timeout=5)
+        if direct_transfer:
+            BLUESTACKS.verify(raw_run)
+            try:
+                if (SERIAL == "127.0.0.1:6610" and ADB_SERVER_PORT == 5047
+                        and os.environ.get("MV237_NATIVE_RGBA") == "1"):
+                    from native_rgba_capture import encode
+                    raw, native_source = encode(raw_run("exec-out", "screencap", timeout=3))
+                    method = "exec_out_screencap_rgba"
+                else:
+                    pixels = raw_run("exec-out", "screencap", "-p", timeout=3)
+                    if complete_png(pixels):
+                        raw = pixels
+            except (RuntimeError, ValueError, OSError) as error:
+                log({"phase":"read_only_capture_transfer_failed","action_id":action_id,"error":str(error)})
+            if raw is None:
+                foreground(recording=True)
+        if raw is None:
+            remote = "/sdcard/Download/MV237_Capture_" + path.name
+            run("shell", "screencap", "-p", remote, timeout=5)
+            raw = raw_run("exec-out", "cat", remote, timeout=5)
     else:
         raw = run("exec-out", "screencap", "-p", timeout=35)
     if BLUESTACKS is not None:
         foreground(recording=True)  # Discard pixels if focus/epoch/hold changed during capture.
-    if not raw.startswith(b"\x89PNG\r\n\x1a\n") or b"IEND" not in raw[-20:]:
+    if not complete_png(raw):
         raise RuntimeError("Native screenshot was not a complete PNG")
     path.write_bytes(raw)
+    digest = hashlib.sha256(raw).hexdigest()
+    retained, cleanup = remote, {}
+    # Delete the guest copy only after the host copy reads back identical, so the guest
+    # Download folder no longer grows by one PNG per capture (doc: BlueStacks storage, 12 Dec 2026).
+    if remote:
+        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            cleanup["remote_cleanup_error"] = "host copy did not read back identical; remote file retained"
+        else:
+            try:
+                run("shell", "rm", remote, timeout=5)
+                retained = None
+            except Exception as cleanup_error:
+                cleanup["remote_cleanup_error"] = str(cleanup_error)
     log({"phase": "capture", "action_id": action_id, "label": label,
-         "file": str(path.relative_to(OUT)), "sha256": hashlib.sha256(raw).hexdigest(),
-         "capture_method": "shell_file_then_exec_out_cat" if remote else "exec_out_screencap",
-         "retained_remote": remote})
+         "file": str(path.relative_to(OUT)), "sha256": digest,
+         "capture_method": "shell_file_then_exec_out_cat" if remote else method,
+         "retained_remote": retained, **({"deleted_remote": remote} if remote and retained is None else {}),
+         **cleanup, **native_source})
     return str(path)
 
 
-def main():
+def main(argv=None):
     global SERIAL, INDEX, AVD, DEVICE, BLUESTACKS, ADB, OUT, SCREEN_SIZE, ALLOW_STORE_CAPTURE, ADB_SERVER_PORT
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serial", required=True, help="explicit Android transport serial; no default/wildcard target")
@@ -859,7 +914,7 @@ def main():
     parser.add_argument("--host-image")
     parser.add_argument("--host-creation-filetime", type=int)
     parser.add_argument("--boot-id")
-    parser.add_argument("--adb", type=Path, help="ADB executable; AVD/device default is E:/AndroidDev/Sdk/platform-tools/adb.exe")
+    parser.add_argument("--adb", type=Path, help="ADB executable; AVD/device default is F:/AndroidDev/Sdk/platform-tools/adb.exe")
     parser.add_argument("--adb-server-port",type=int,help="explicit dedicated local server port for BlueStacks only")
     parser.add_argument("--allow-store-capture", action="store_true",
                         help="emulator capture/video only: permit three known Play Store activities; never store input")
@@ -870,7 +925,7 @@ def main():
     parser.add_argument("--wait", type=float, default=2.0)
     parser.add_argument("--before-snapshot-path", type=Path)
     parser.add_argument("--before-snapshot-sha256")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.adb_server_port is not None and (not args.bluestacks or not 1 <= args.adb_server_port <= 65535):
         parser.error("Explicit ADB server port requires BlueStacks and a port from1 through65535")
     ADB_SERVER_PORT = args.adb_server_port
@@ -901,7 +956,7 @@ def main():
     ALLOW_STORE_CAPTURE = args.allow_store_capture
     if ALLOW_STORE_CAPTURE and (DEVICE is not None or BLUESTACKS is not None):
         parser.error("store capture is restricted to explicit emulator targets")
-    sdk_adb = Path("E:/AndroidDev/Sdk/platform-tools/adb.exe")
+    sdk_adb = Path("F:/AndroidDev/Sdk/platform-tools/adb.exe")
     ADB = args.adb or (sdk_adb if (AVD is not None or DEVICE is not None) and sdk_adb.is_file() else ADB)
     if not ADB.is_file():
         parser.error("ADB executable is missing")
@@ -929,9 +984,12 @@ def main():
         log({"action_id": aid, "phase": "note", "label": args.label, "note": args.note})
         print(json.dumps({"action_id": aid, "logged": True}))
         return
+    direct = (BLUESTACKS is not None and SERIAL == "127.0.0.1:6610" and ADB_SERVER_PORT == 5047
+              and os.environ.get("MV237_DIRECT_NATIVE_PNG") == "1")
     if args.action == "capture":
-        foreground(recording=True)
-        print(json.dumps({"action_id": aid, "file": capture(args.label, aid)}))
+        if not direct:
+            foreground(recording=True)
+        print(json.dumps({"action_id": aid, "file": capture(args.label, aid, direct_transfer=direct)}))
         return
     if args.action != "launch":
         foreground()
@@ -958,7 +1016,7 @@ def main():
         before_snapshot = reviewed_before(OUT, BLUESTACKS.record(), ADB_SERVER_PORT,
                                           args.before_snapshot_path, args.before_snapshot_sha256)
     before = (before_snapshot["file"] if before_snapshot else
-              capture(args.label + "_before", aid) if args.action != "launch" else None)
+              capture(args.label + "_before", aid, direct_transfer=direct) if args.action != "launch" else None)
     log({"action_id": aid, "phase": "before", "action": args.action, "values": args.values,
          "label": args.label, "note": args.note, "before": before, "display_size": SCREEN_SIZE,
          "reviewed_before_snapshot": before_snapshot})
@@ -987,7 +1045,7 @@ def main():
         log({"action_id": aid, "phase": "dispatch_result", "action": args.action,
              "dispatch_status": dispatch_status, "adb_exit_code": 0, "adb_output": output[:1000]})
         time.sleep(args.wait)
-        after = capture(args.label + "_after", aid)
+        after = capture(args.label + "_after", aid, direct_transfer=direct)
         log({"action_id": aid, "phase": "after", "action": args.action, "after": after,
              "dispatch_status": dispatch_status})
         print(json.dumps({"action_id": aid, "file": after}))

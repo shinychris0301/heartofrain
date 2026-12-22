@@ -1,0 +1,27 @@
+{
+  "slot": 0,
+  "instances": 1,
+  "android": "14",
+  "version": "0.9.238",
+  "versionCode": 427,
+  "sha256": "79762b53e77a45c2a94cf834902b2d941014189fd07d6549182113eb281f7425",
+  "ephemeralGuest": true,
+  "ownerBefore": 426,
+  "profiles": 2,
+  "profileOne": {
+    "displayMs": 21102,
+    "command": "timeout",
+    "appCrashes": 0,
+    "appAnrs": 0,
+    "prologueVisible": true
+  },
+  "profileOneRestartMs": 798,
+  "profileTwoCommand": "ok",
+  "profileTwoLaunchMs": 2096,
+  "settlingWaitSeconds": 42,
+  "appAnrsAndCrashes": 0,
+  "firstGuestLauncherCrash": true,
+  "firstGuestLauncherRestartMs": 22958,
+  "ownerRestored": true,
+  "temporaryUsersRemoved": true
+}

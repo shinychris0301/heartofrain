@@ -1,0 +1,59 @@
+{
+  "renderer": "GameplayScreen",
+  "unity": "2022.3.62f3",
+  "width": 720,
+  "height": 1600,
+  "logSha256": "86d5d5ec3aab7c1e1a33603979e6a63f5b900d388978aa1fff642b7d33f33ec5",
+  "clips": [
+    {
+      "effect": "RainKey435",
+      "phase": "powerFall",
+      "moveFingerprint": "2591bdae4a6af9e6",
+      "level": 435,
+      "move": 2,
+      "seed": 435037,
+      "fps": 24,
+      "frames": 32,
+      "reduced": false,
+      "contactClock": 9.836188316345215,
+      "firstClock": 9.593110084533691,
+      "lastClock": 10.884786605834961,
+      "phaseSeconds": {
+        "snow": 0.05,
+        "lift": 0.05,
+        "unlock": 0.37
+      },
+      "routeSha256": "8e935fc999feb24c56feed65722c34f6555ae4e3aed9c688609a023a3019e355",
+      "levelSha256": "e83d0f4faabaab973661625a5f0e083777cc9d6f07694f90b3fd85b998a28fab",
+      "frameSequenceSha256": "0b211285f6e81d4a7a1629144a98192473e2465a3da0b5676ffffd17125c262f",
+      "videoSha256": "4b718cdfac8a58ae12dd5ea7388b94f5a5a78d00857676ca0cda4792db1a587c",
+      "file": "RainKey435.mp4",
+      "distinctBoardFrames": 32
+    },
+    {
+      "effect": "RainKey450",
+      "phase": "powerFall",
+      "moveFingerprint": "e735d5f197933b6d",
+      "level": 450,
+      "move": 13,
+      "seed": 450037,
+      "fps": 24,
+      "frames": 32,
+      "reduced": false,
+      "contactClock": 44.9062614440918,
+      "firstClock": 44.69294738769531,
+      "lastClock": 45.98465347290039,
+      "phaseSeconds": {
+        "snow": 1.7134,
+        "lift": 1.7134,
+        "unlock": 2.0334
+      },
+      "routeSha256": "f7305b13328bc87bcd138821ebac9b6ada17c9113be649423b2190af5f8c27ba",
+      "levelSha256": "ae9f20ba9b9604a3eb143f67ad5d160212c2c5229a6186c97e6e6e90ce1e1ae0",
+      "frameSequenceSha256": "004a5b9d018610df43772e44b0c7ae9b2ee5088d91e986aabaf73953c78d3606",
+      "videoSha256": "f1de44a0107cfe307f560543fdf746cb8a8f10fe437a6efe71a29ab53a88986a",
+      "file": "RainKey450.mp4",
+      "distinctBoardFrames": 32
+    }
+  ]
+}

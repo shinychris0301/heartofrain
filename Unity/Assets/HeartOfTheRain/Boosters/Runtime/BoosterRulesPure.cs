@@ -21,7 +21,7 @@ namespace HeartOfTheRain.M46 {
             foreach(int cell in b.Active){
                 int cx=cell%p.columns,cy=cell/p.columns;
                 if(k!=BoosterKind.Ram&&cx!=x||k!=BoosterKind.Axe&&cy!=y)continue;
-                if(!b.Pieces.ContainsKey(cell)&&!b.IsExposedBoosterSoil(cell))continue;
+                if(!b.Pieces.ContainsKey(cell)&&!b.IsExposedBoosterSoil(cell)&&!b.CanClearPetal(cx,cy)&&!b.CanClearSnow(cx,cy))continue;
                 contacts.Add(new Contact{x=cx,y=cy,time=HitTime(k,cx,cy,p.rows),activation="booster"});
             }
             p.contacts=contacts.OrderBy(c=>c.time).ToArray();
@@ -34,12 +34,14 @@ namespace HeartOfTheRain.M46 {
 
         bool CanAffectWithBooster(Contact contact){
             var piece=At(contact.x,contact.y);
+            if(UnderBlueprint(piece)||CanClearSnow(contact.x,contact.y)||CanClearPetal(contact.x,contact.y))return true;
             if(piece==null)return IsExposedBoosterSoil(Key(contact.x,contact.y));
             if(TurtleRollEnabled&&piece.family=="millcart")return true;
             // Same rule as power damage: a finished Locker or an emptied Coil cannot react,
             // so a tool aimed only at such pieces is refused instead of being spent.
-            if(Level.IsChapterThree&&!ChapterThreeTargetNeeded(piece))return false;
-            return !IgnoresObstacleHit(piece)&&(!CameraBindingEnabled||piece.family!="camera"&&!piece.CameraBound);
+            if(Level.UsesChapterThreeObstacles&&!ChapterThreeTargetNeeded(piece))return false;
+            if(WatchLanternLocksPower(piece)||piece.family=="watchlantern"&&piece.hp==1)return false;
+            return piece.family!="spiketrap"&&!IgnoresObstacleHit(piece)&&(!CameraBindingEnabled||piece.family!="camera"&&!piece.CameraBound);
         }
         // This tutorial action is part of the board state, not player stock.
         // A settled checkpoint records it so a resumed attempt cannot repeat it.
@@ -102,7 +104,7 @@ namespace HeartOfTheRain.M46 {
             if(kind!=BoosterKind.Atlas&&!plan.contacts.Any(CanAffectWithBooster)){result.reason="No affected pieces";return result;}
             var step=Start("booster",plan.duration,BoosterPlan.Name(kind));step.booster=plan;
             if(kind==BoosterKind.Atlas){
-                var originals=authorizeSpend==null?null:Pieces.Values.Where(p=>p.Swappable).Select(p=>new {piece=p,x=p.x,y=p.y}).ToArray();uint beforeRandom=random;
+                var originals=authorizeSpend==null?null:Pieces.Values.Where(p=>p.Swappable&&!WatchLanternLocksPower(p)).Select(p=>new {piece=p,x=p.x,y=p.y}).ToArray();uint beforeRandom=random;
                 if(!AtlasPermutation(step)){result.reason="No legal rearrangement found; booster retained";return result;}
                 if(!Authorize(authorizeSpend)){
                     foreach(var old in originals)Pieces.Remove(Key(old.piece.x,old.piece.y));foreach(var old in originals){old.piece.x=old.x;old.piece.y=old.y;Pieces.Add(Key(old.x,old.y),old.piece);}random=beforeRandom;
@@ -114,7 +116,7 @@ namespace HeartOfTheRain.M46 {
             activationSerial=0;ghostsReleasedThisTurn=0;cabinetHitsThisTurn=0;acceptedDamage.Clear();pending.Clear();pendingTurtleRolls.Clear();queued.Clear();mossHit=false;
             floorCarriers.Clear();ResetFloorWaves409();
             result.accepted=true;inventory.Spend(kind);string id=ActivationId("manual_"+kind);
-            foreach(var c in plan.contacts){Hit(At(c.x,c.y),step,c.time,id,true,-1);if(Level.soilClearVersion443>0)CoverFloor(new[]{Key(c.x,c.y)},step,c.time,id);}
+            foreach(var c in plan.contacts){BeginLayerContact(step,id);ClearSurfaceLayers(c.x,c.y,step,c.time,id);Hit(At(c.x,c.y),step,c.time,id,true,-1);if(Level.soilClearVersion443>0)CoverFloor(new[]{Key(c.x,c.y)},step,c.time,id);}
             // A tool does not advance the overgrowth clock, but moss it damaged
             // breaks the quiet streak exactly as a move would.
             Finish(step,result);Settle(result,new HashSet<int>(),false);if(mossHit)QuietMoves=0;return result;
@@ -123,7 +125,7 @@ namespace HeartOfTheRain.M46 {
         bool AtlasPermutation(BoardStep step){
             // The same piece IDs, colors and power-ups move; no recoloring.
             // Crates, jars, fixed obstacles and voids never enter the permutation.
-            var pieces=Pieces.Values.Where(p=>p.Swappable).OrderBy(p=>p.id).ToArray();
+            var pieces=Pieces.Values.Where(p=>p.Swappable&&!WatchLanternLocksPower(p)).OrderBy(p=>p.id).ToArray();
             if(pieces.Length<3)return false;
             uint priorRandom=random;var cells=pieces.Select(p=>new Cell(p.x,p.y)).ToArray();
             // A rejected paid shuffle retains the charge. The mandatory opening has

@@ -1,0 +1,1061 @@
+{
+  "engine": "2022.3.62f3",
+  "scope": "Rendered GameplayScreen wins in native Unity Editor, accelerated verification clock.",
+  "standardClears": 100,
+  "standardMoves": 1350,
+  "sequence": "Initial 100 standard wins and four extra first-visit wins, followed by four Briar board reruns after the first-strike correction and ten Bloom board reruns after the delivery correction. Level 240 appears in both sets.",
+  "chapter4Standard": {
+    "unityLog": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Play4\\Unity.log",
+    "nativeLogSHA256": "ea5fbeb79b1a7e5b051f78c2c6dd53b576ea24cbb99ad5ea965c38080a5a749a",
+    "graphics": "Direct3D 11",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti (ID=0x2d04)",
+    "clears": 50,
+    "moves": 626,
+    "levels": [
+      {
+        "level": 151,
+        "seed": 151037,
+        "used": 19,
+        "budget": 22,
+        "terminalFingerprint": "1a859ae58457c5e2",
+        "replaySHA256": "f0dbabe1d07a304c090eed85c7e39677f5bfe39922cf21c307dc4a8dc0696c32"
+      },
+      {
+        "level": 152,
+        "seed": 152037,
+        "used": 11,
+        "budget": 21,
+        "terminalFingerprint": "67f1084534e57f53",
+        "replaySHA256": "992d7bc4211638bf84e183d0268fa79544184027be94ac1d77be3390f85633ea"
+      },
+      {
+        "level": 153,
+        "seed": 153037,
+        "used": 11,
+        "budget": 26,
+        "terminalFingerprint": "75a675f35f537bf8",
+        "replaySHA256": "ade190d159d19343dec431f63ea2e86e75392e2de45f77938525b00dfee0c5c0"
+      },
+      {
+        "level": 154,
+        "seed": 154037,
+        "used": 12,
+        "budget": 25,
+        "terminalFingerprint": "2d5f21a528ee4e7e",
+        "replaySHA256": "255a8692646f1303dbb0cd5e5861ef057f99a6d6492d16d6c77da626e5b55036"
+      },
+      {
+        "level": 155,
+        "seed": 155037,
+        "used": 11,
+        "budget": 22,
+        "terminalFingerprint": "3ebeee3a6be70c7b",
+        "replaySHA256": "e985def86597b910370f50b3f20e90baecb4bed323c7f54f3add412a963056d0"
+      },
+      {
+        "level": 156,
+        "seed": 156037,
+        "used": 9,
+        "budget": 28,
+        "terminalFingerprint": "58ac302cc2f26bc3",
+        "replaySHA256": "2c4fa32ddbe09df639024e4b3af6e8d2956cf5c4f5404a3e7d8f263c74ff8f34"
+      },
+      {
+        "level": 157,
+        "seed": 157037,
+        "used": 13,
+        "budget": 20,
+        "terminalFingerprint": "6478133aa6b720b7",
+        "replaySHA256": "9eebb0dfe38a03864e4633bc833d12d148209d9a75ee61dcad0e54c4c2269397"
+      },
+      {
+        "level": 158,
+        "seed": 158037,
+        "used": 15,
+        "budget": 25,
+        "terminalFingerprint": "4b443712b85342e5",
+        "replaySHA256": "63b7db4cafd1589caca45dee2903e2dc1c3176db24e05f47628134c03bcb19a7"
+      },
+      {
+        "level": 159,
+        "seed": 159037,
+        "used": 13,
+        "budget": 24,
+        "terminalFingerprint": "12bea8d00c4199d6",
+        "replaySHA256": "0d767939c30dc3749cd3f0249e5de8cc58d79a79746cd0c7dfe74870d34491ba"
+      },
+      {
+        "level": 160,
+        "seed": 160037,
+        "used": 17,
+        "budget": 20,
+        "terminalFingerprint": "1285ec09609bb9a9",
+        "replaySHA256": "46163a7b8f2028f4984e8ae48c1f23d9465a260a085f5e2dc7f7cbe2e07b9410"
+      },
+      {
+        "level": 161,
+        "seed": 161037,
+        "used": 10,
+        "budget": 26,
+        "terminalFingerprint": "db504736cefa51bf",
+        "replaySHA256": "e33e018c76fa85a3b548982866d60e7ae6e252ff430f032f3fb2178bd2daf119"
+      },
+      {
+        "level": 162,
+        "seed": 162037,
+        "used": 7,
+        "budget": 20,
+        "terminalFingerprint": "657f10bd2aacc4c8",
+        "replaySHA256": "c3b7127753e471cfe9403d9b87af044eb5fc8aa107920fe4a94a3e8a50d81de5"
+      },
+      {
+        "level": 163,
+        "seed": 163037,
+        "used": 14,
+        "budget": 26,
+        "terminalFingerprint": "69dc48cb10869a47",
+        "replaySHA256": "b50654c04d3024c73dc727627c23d64bb651e0df887313d175b087a95308fc29"
+      },
+      {
+        "level": 164,
+        "seed": 164037,
+        "used": 9,
+        "budget": 21,
+        "terminalFingerprint": "499dbf7434abcdd6",
+        "replaySHA256": "8b912b98ab527593286c2296725f621bb5cfd0df5e574ef65e3b3b2574740cf7"
+      },
+      {
+        "level": 165,
+        "seed": 165037,
+        "used": 15,
+        "budget": 25,
+        "terminalFingerprint": "e84c8a0e6d694490",
+        "replaySHA256": "373b8c4bef9f7284703cb1fe2c35685f6f8bb035eedf7833b0284b4e4ef34b45"
+      },
+      {
+        "level": 166,
+        "seed": 166037,
+        "used": 11,
+        "budget": 24,
+        "terminalFingerprint": "451957a723fe1c9a",
+        "replaySHA256": "a9db8c49dcbe7a12640b4c7cb7843e362a4d96688b055fd268ff9d0495b71419"
+      },
+      {
+        "level": 167,
+        "seed": 167037,
+        "used": 12,
+        "budget": 25,
+        "terminalFingerprint": "625e75899d48e731",
+        "replaySHA256": "ecb4fecdd2cf481d2174f690bc63bbdd0bbc85071fc6326b7392c3a638d5b7ff"
+      },
+      {
+        "level": 168,
+        "seed": 168037,
+        "used": 12,
+        "budget": 18,
+        "terminalFingerprint": "a4ea45e9cdaf68d9",
+        "replaySHA256": "7997310baea8fab0867c35334c7bb9379fbe3882df79fdcd565054bab7f8df5d"
+      },
+      {
+        "level": 169,
+        "seed": 169037,
+        "used": 12,
+        "budget": 21,
+        "terminalFingerprint": "26fa8d0f047005fc",
+        "replaySHA256": "cceab5cc0d16facd511b49d90ad66938c875100b20dcb1388e7dede5d80c5dca"
+      },
+      {
+        "level": 170,
+        "seed": 170037,
+        "used": 13,
+        "budget": 23,
+        "terminalFingerprint": "1b9b5024f56fc91a",
+        "replaySHA256": "5e8c933a964f886045d8c2a66e8742248064935c2aac57158d84a6368150201f"
+      },
+      {
+        "level": 171,
+        "seed": 171037,
+        "used": 11,
+        "budget": 33,
+        "terminalFingerprint": "88514254bd87bf15",
+        "replaySHA256": "e6dd378d125bc036c81b1db5be3bd106229b09b4c7b09a8b48562ca6915f5607"
+      },
+      {
+        "level": 172,
+        "seed": 172037,
+        "used": 13,
+        "budget": 23,
+        "terminalFingerprint": "ce816eee13c75443",
+        "replaySHA256": "3766ee8f64ee4d1948b34587de8971d5ba8f1218c1959c95164a768be9318f1f"
+      },
+      {
+        "level": 173,
+        "seed": 173037,
+        "used": 16,
+        "budget": 24,
+        "terminalFingerprint": "0d1f6aea83ab2ace",
+        "replaySHA256": "d199c2493ddb4ea908777737fa3a4c5d61bd92cb01d1c6376fb3cff13f534da9"
+      },
+      {
+        "level": 174,
+        "seed": 174037,
+        "used": 13,
+        "budget": 19,
+        "terminalFingerprint": "89829f56559f2b6e",
+        "replaySHA256": "8651dbc09828a6f95c99abec7c3e5f618735657db1f496c4334054032ce275c8"
+      },
+      {
+        "level": 175,
+        "seed": 175037,
+        "used": 15,
+        "budget": 26,
+        "terminalFingerprint": "bb7ae6d663cd0034",
+        "replaySHA256": "33f32a3a8e70c604c9e698793e632c26ba44dc512fff73cc6375e606d43601ab"
+      },
+      {
+        "level": 176,
+        "seed": 176037,
+        "used": 19,
+        "budget": 23,
+        "terminalFingerprint": "3dfe4a1ed830d1fc",
+        "replaySHA256": "44ce67624bf15f2f296fa90f154e74920b5331fc0f955bf50ed09229636953df"
+      },
+      {
+        "level": 177,
+        "seed": 177037,
+        "used": 8,
+        "budget": 18,
+        "terminalFingerprint": "8cffbd6a579c407a",
+        "replaySHA256": "a024db606aa4b1aba28dcd9ee0c0773521c6e52a27188fe82cdeb8cb4f8dc2cd"
+      },
+      {
+        "level": 178,
+        "seed": 178037,
+        "used": 12,
+        "budget": 19,
+        "terminalFingerprint": "0143fb6f83fd2c86",
+        "replaySHA256": "3f0e2421fc91a995b76e96558148d5abf9f8b6ec89faaf8302e272d030c2a933"
+      },
+      {
+        "level": 179,
+        "seed": 179037,
+        "used": 15,
+        "budget": 29,
+        "terminalFingerprint": "59983d2d28c00d93",
+        "replaySHA256": "e99a4b9b39c519e0f9dcb575dd4c40fa851d848f1d62b105055f3e2d04843675"
+      },
+      {
+        "level": 180,
+        "seed": 180037,
+        "used": 25,
+        "budget": 27,
+        "terminalFingerprint": "ee529f1701b5c567",
+        "replaySHA256": "6cae7b06c1d802dc4281e621316c60b93b025e8fcd781845a785e7f58c1c5abe"
+      },
+      {
+        "level": 181,
+        "seed": 181037,
+        "used": 6,
+        "budget": 25,
+        "terminalFingerprint": "a86e1d7eead18514",
+        "replaySHA256": "c5a161d8bb8e81b1ac65f47889d3de2c598ddb555cd6f82f23fd49bfea6069d7"
+      },
+      {
+        "level": 182,
+        "seed": 182037,
+        "used": 8,
+        "budget": 40,
+        "terminalFingerprint": "f22358bb04d49e27",
+        "replaySHA256": "3c936e33bed72d1cf3d1370298ea916a205e92f768c9c43684bf29b035256fac"
+      },
+      {
+        "level": 183,
+        "seed": 183037,
+        "used": 9,
+        "budget": 24,
+        "terminalFingerprint": "8b2e3ba75cba9b22",
+        "replaySHA256": "d9ddb41346799f5364fb245e55ae76f9f4209f0f9e890e506f22746c7a22a3d3"
+      },
+      {
+        "level": 184,
+        "seed": 184037,
+        "used": 8,
+        "budget": 17,
+        "terminalFingerprint": "d22925f79aea2e11",
+        "replaySHA256": "5fbff3530831d724a92b98e2e3be996e41ad4dea652c5efb96737ffb3b0d63b5"
+      },
+      {
+        "level": 185,
+        "seed": 185037,
+        "used": 5,
+        "budget": 40,
+        "terminalFingerprint": "837a6431c08aad7b",
+        "replaySHA256": "560712cb0c3b3edb2a083555740da7292f5f7bc4022981339f1460b27e8fea01"
+      },
+      {
+        "level": 186,
+        "seed": 186037,
+        "used": 20,
+        "budget": 24,
+        "terminalFingerprint": "cd4a50179caf0608",
+        "replaySHA256": "5796a80bb49ec5da62ef27779ff0d6d13fb4fd38c8835e9a06e6036cbd73e7d2"
+      },
+      {
+        "level": 187,
+        "seed": 187037,
+        "used": 13,
+        "budget": 22,
+        "terminalFingerprint": "69fcf6f02ab8edc2",
+        "replaySHA256": "3f4f0f5d562c151022cc5bc57a9f39e47fef1080f715ed8368a8f3c5e606efc4"
+      },
+      {
+        "level": 188,
+        "seed": 188037,
+        "used": 9,
+        "budget": 21,
+        "terminalFingerprint": "06b475009c1d0877",
+        "replaySHA256": "af5c863c82bd679e7bb631a8032462bca1558a81edf0260a968923bd7746adf4"
+      },
+      {
+        "level": 189,
+        "seed": 189037,
+        "used": 17,
+        "budget": 29,
+        "terminalFingerprint": "0e081d541fc126dc",
+        "replaySHA256": "80970d644e0c54df97be47aeb4915b3ad0a4aeb4087e175290887f127ef089c4"
+      },
+      {
+        "level": 190,
+        "seed": 190037,
+        "used": 12,
+        "budget": 21,
+        "terminalFingerprint": "4fee7b6d3e1fd078",
+        "replaySHA256": "997701d5aa414f5f88626c65f8fb3c87509dbecef98811b93ca674713c9f4314"
+      },
+      {
+        "level": 191,
+        "seed": 191037,
+        "used": 9,
+        "budget": 21,
+        "terminalFingerprint": "06d442e9f3c2c7a9",
+        "replaySHA256": "b930e08739d872c58e40b0bfd1a190ea965838fdfc0316a3844e12f0410d79f1"
+      },
+      {
+        "level": 192,
+        "seed": 192037,
+        "used": 7,
+        "budget": 16,
+        "terminalFingerprint": "66e75daf70f63469",
+        "replaySHA256": "bd6f6bddc48c1dd0caafdfb8f422ce361664c8cc3021dbdd64bb0c72fdb0e59c"
+      },
+      {
+        "level": 193,
+        "seed": 193037,
+        "used": 14,
+        "budget": 24,
+        "terminalFingerprint": "5b30c1a513f3c646",
+        "replaySHA256": "9aa1d33571f5a0a13a82dd4c8fb14f722b96380595665153f4cfb1814e938425"
+      },
+      {
+        "level": 194,
+        "seed": 194037,
+        "used": 13,
+        "budget": 21,
+        "terminalFingerprint": "d7da5307d8092844",
+        "replaySHA256": "b9cdde1972ae4bda41d481a3cb12baf0ad370be891885bf12788afe7c98d7b47"
+      },
+      {
+        "level": 195,
+        "seed": 195037,
+        "used": 18,
+        "budget": 25,
+        "terminalFingerprint": "f86b09ce6e57a068",
+        "replaySHA256": "e9f1f7a30815f40ed485e662b110d2fbed721bd09a7f1d4df0f6c3e0d63750ac"
+      },
+      {
+        "level": 196,
+        "seed": 196037,
+        "used": 9,
+        "budget": 25,
+        "terminalFingerprint": "12f53c7ab183cfad",
+        "replaySHA256": "4a5f490f2f4fdb1584763b79407b671981202a72a2f2930a1219618c0c5ef788"
+      },
+      {
+        "level": 197,
+        "seed": 197037,
+        "used": 15,
+        "budget": 26,
+        "terminalFingerprint": "f0111c475f32a4fe",
+        "replaySHA256": "9f0c1af31bad884507731e770312b98c88976501d5240966037170f79f9e4896"
+      },
+      {
+        "level": 198,
+        "seed": 198037,
+        "used": 12,
+        "budget": 24,
+        "terminalFingerprint": "704c994692ffe95e",
+        "replaySHA256": "1f33a7b8717bd0fce7556264c700ccb1765aaa2c7bd6886cc2e2e567dda6565c"
+      },
+      {
+        "level": 199,
+        "seed": 199037,
+        "used": 9,
+        "budget": 19,
+        "terminalFingerprint": "660ed31cdd28a0dd",
+        "replaySHA256": "7880540892955b85456ae0fb1f95d667d10a2df43bb91c95616db8a512eacf80"
+      },
+      {
+        "level": 200,
+        "seed": 200037,
+        "used": 20,
+        "budget": 25,
+        "terminalFingerprint": "e541b7743cb51383",
+        "replaySHA256": "43a63a17545b835cf9671293bf637ee4300e68e567d829375c69593bb27ac32b"
+      }
+    ]
+  },
+  "chapter5Standard": {
+    "unityLog": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Play5\\Unity.log",
+    "nativeLogSHA256": "df541a0d2cc2409f050df284d0cdd41d4757a8533b582bffd2f17ec95ca9b231",
+    "graphics": "Direct3D 11",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti (ID=0x2d04)",
+    "clears": 50,
+    "moves": 724,
+    "levels": [
+      {
+        "level": 201,
+        "seed": 201037,
+        "used": 9,
+        "budget": 30,
+        "terminalFingerprint": "220c5ea8760fc571",
+        "replaySHA256": "7c18ec48981df0a0b09eff4ec2b36e3b8cfc8d7dc97cf77c3d9ad4da97203120"
+      },
+      {
+        "level": 202,
+        "seed": 202037,
+        "used": 13,
+        "budget": 18,
+        "terminalFingerprint": "2e70b126496993d4",
+        "replaySHA256": "df985b9facd802ec928ef2956f158cdaf9c13bd84ee8395a3ca2d13bd1bec08b"
+      },
+      {
+        "level": 203,
+        "seed": 203037,
+        "used": 13,
+        "budget": 18,
+        "terminalFingerprint": "05223fb4471e1505",
+        "replaySHA256": "bc40b64b82332ea66764c8deb37739403e892100f2affb13e2eb94b300edee63"
+      },
+      {
+        "level": 204,
+        "seed": 204037,
+        "used": 13,
+        "budget": 23,
+        "terminalFingerprint": "7be190f167bf533b",
+        "replaySHA256": "765b16364055c1111f8a1f89704648572df906ffe39ec8f0ba0fb4c1bbff4590"
+      },
+      {
+        "level": 205,
+        "seed": 205037,
+        "used": 21,
+        "budget": 29,
+        "terminalFingerprint": "034fe30eca095642",
+        "replaySHA256": "eb4a5c17bb51b472f323274846bd97297a37b9925b642492bb5ff88870bb4012"
+      },
+      {
+        "level": 206,
+        "seed": 206037,
+        "used": 26,
+        "budget": 27,
+        "terminalFingerprint": "03a4bfbb59e14e72",
+        "replaySHA256": "1a394d7e9b4787292b9099de654976f7e8dc336ab6d99e09567aa98b6559fc43"
+      },
+      {
+        "level": 207,
+        "seed": 207037,
+        "used": 11,
+        "budget": 19,
+        "terminalFingerprint": "53d5ebecf8807411",
+        "replaySHA256": "2c28edd5575a4741f61610d0197eeffb5fa91ee816cb431da23d30a9bf034da7"
+      },
+      {
+        "level": 208,
+        "seed": 208037,
+        "used": 10,
+        "budget": 19,
+        "terminalFingerprint": "395cc360bfab033d",
+        "replaySHA256": "678856739c402b69c384c37f0ae61a5fee497a65e81bcd6310a201de146c5495"
+      },
+      {
+        "level": 209,
+        "seed": 209037,
+        "used": 18,
+        "budget": 20,
+        "terminalFingerprint": "17a028cdd0a23159",
+        "replaySHA256": "e9c123be8d1a9468ce7b065c5f1398e19aeed94221e62310bcde9966fa88ca34"
+      },
+      {
+        "level": 210,
+        "seed": 210037,
+        "used": 19,
+        "budget": 25,
+        "terminalFingerprint": "e54f7b77a89b9d3e",
+        "replaySHA256": "a37c90d5dd9e5cd48777e22f51045f06e8a7b62faf7b3a631be0882839f04de6"
+      },
+      {
+        "level": 211,
+        "seed": 211037,
+        "used": 14,
+        "budget": 20,
+        "terminalFingerprint": "a5be599fb0b1ec74",
+        "replaySHA256": "6a66de5a7bc2bc60e46c49f4b06b52302422ae24ae75af300b1ea9118d20087f"
+      },
+      {
+        "level": 212,
+        "seed": 212037,
+        "used": 11,
+        "budget": 18,
+        "terminalFingerprint": "840887b33440a2b0",
+        "replaySHA256": "dacad61760d29e0a7f439dcb8837ffadd510e1743aeefa9ce0755ec1fd51ecde"
+      },
+      {
+        "level": 213,
+        "seed": 213037,
+        "used": 11,
+        "budget": 18,
+        "terminalFingerprint": "63bb77773b90bcc5",
+        "replaySHA256": "938abe7ad42278f5069a3e144d53ef9921788a4a3b7a0d0cd9cf993f93d6f44a"
+      },
+      {
+        "level": 214,
+        "seed": 214037,
+        "used": 18,
+        "budget": 26,
+        "terminalFingerprint": "89e19864e236dce1",
+        "replaySHA256": "7f30ce5505c0e918bd7630ae34fce79aab4b6afa59f52e15c6850ff2cdde3508"
+      },
+      {
+        "level": 215,
+        "seed": 215037,
+        "used": 22,
+        "budget": 24,
+        "terminalFingerprint": "613bb6fa25abc09f",
+        "replaySHA256": "c953e6ea723c6706f92d94f2a9d939d0318472b7bc1641ddc081e6f3303153d9"
+      },
+      {
+        "level": 216,
+        "seed": 216037,
+        "used": 13,
+        "budget": 19,
+        "terminalFingerprint": "192ae25fada42f84",
+        "replaySHA256": "da495a517f896b315a17371fe8aa09d876896a99b5b44a7431c1d16779397b80"
+      },
+      {
+        "level": 217,
+        "seed": 217037,
+        "used": 9,
+        "budget": 23,
+        "terminalFingerprint": "fa316c31cb4161ba",
+        "replaySHA256": "1024e6ee671da80f0c7ea1cd4426f4f797e3eddbb9f4072689e36b60f86c89df"
+      },
+      {
+        "level": 218,
+        "seed": 218037,
+        "used": 18,
+        "budget": 18,
+        "terminalFingerprint": "64b6e056491759e2",
+        "replaySHA256": "c5102c16e1847c76e5ea56fe97783f64ef7c50a2b84c1135f1373eac3c411975"
+      },
+      {
+        "level": 219,
+        "seed": 219037,
+        "used": 14,
+        "budget": 24,
+        "terminalFingerprint": "107f1fd427205028",
+        "replaySHA256": "703a165601dae6d76fdfa866776a7ee28b42b166d6133bd66a00d7db75fe8490"
+      },
+      {
+        "level": 220,
+        "seed": 220037,
+        "used": 9,
+        "budget": 28,
+        "terminalFingerprint": "88832889293d9b97",
+        "replaySHA256": "15252b68ffb2ea7a25550b0d25900153bb65af3be26851a1b9c9c7911d1f5008"
+      },
+      {
+        "level": 221,
+        "seed": 221037,
+        "used": 21,
+        "budget": 22,
+        "terminalFingerprint": "1e626d7f5b39906b",
+        "replaySHA256": "7efe6f003c8a2f2965698c7ec3c32ee195e4d3300f0a3ae9cbe79a8c60894e00"
+      },
+      {
+        "level": 222,
+        "seed": 222037,
+        "used": 9,
+        "budget": 19,
+        "terminalFingerprint": "405a95a35429ad0d",
+        "replaySHA256": "fdffbe193280b3b7308b09fd4ce5d79c01de192a6c6315d1988f70ae1d15dbbd"
+      },
+      {
+        "level": 223,
+        "seed": 223037,
+        "used": 19,
+        "budget": 21,
+        "terminalFingerprint": "ca69893f32e49df7",
+        "replaySHA256": "4e8bfba97f482ec54be0bf3ee1f69c7717ddc4cc0b7ba7f2745b78fa89808b97"
+      },
+      {
+        "level": 224,
+        "seed": 224037,
+        "used": 16,
+        "budget": 25,
+        "terminalFingerprint": "e6ddb74435af1b89",
+        "replaySHA256": "cccdba69a02cbbdfe61bd353356a2afb8e7d05324f1fa4bffb1ecf16bf4b4ad5"
+      },
+      {
+        "level": 225,
+        "seed": 225037,
+        "used": 12,
+        "budget": 20,
+        "terminalFingerprint": "87abea3e1fd6b1cc",
+        "replaySHA256": "5ea5d3a22192711d51501d672d908ba3d13195d13f4b8654e12abfc6b50989af"
+      },
+      {
+        "level": 226,
+        "seed": 226037,
+        "used": 9,
+        "budget": 24,
+        "terminalFingerprint": "79cb41d0aa0f0836",
+        "replaySHA256": "961b0eaa3e3de192cf61bc6cb262f0ee2e229ad15316865f220fec582ccd86d7"
+      },
+      {
+        "level": 227,
+        "seed": 227037,
+        "used": 12,
+        "budget": 20,
+        "terminalFingerprint": "581e0fde6db4c8e4",
+        "replaySHA256": "e78a40b4afb904d87b5bc942683e0a7281ccaa011c823544edd24f6cc2be0b87"
+      },
+      {
+        "level": 228,
+        "seed": 228037,
+        "used": 14,
+        "budget": 19,
+        "terminalFingerprint": "b807e56c4eaebea0",
+        "replaySHA256": "1cb82bb1099b54df649083124bfe8e24ba88874d23e3ba0b2c5ddf72ddedf2cc"
+      },
+      {
+        "level": 229,
+        "seed": 229037,
+        "used": 12,
+        "budget": 20,
+        "terminalFingerprint": "3b4fe4cf51bebe5f",
+        "replaySHA256": "2bc5250d5b80281744a9f3e4173b7db5e74e7428a08347dc16d9d14673ed3365"
+      },
+      {
+        "level": 230,
+        "seed": 230037,
+        "used": 15,
+        "budget": 22,
+        "terminalFingerprint": "cb171897e3ebddf6",
+        "replaySHA256": "dd762eb6e6ae8ccd4052a73842bc9f3ccd3ff5a6baddffe73dcb78fbc91cc509"
+      },
+      {
+        "level": 231,
+        "seed": 231037,
+        "used": 12,
+        "budget": 23,
+        "terminalFingerprint": "5d11a1dcb437fc08",
+        "replaySHA256": "8fe7a9f8feea5099a7c0d142130f67ddaf3cd306c999b9b9cc7c43418028cebe"
+      },
+      {
+        "level": 232,
+        "seed": 232037,
+        "used": 13,
+        "budget": 20,
+        "terminalFingerprint": "6463b2b82dab9e46",
+        "replaySHA256": "14f646261c87938f6e6ac8bf10e48a9a537dddce0317f7cc0e622941bd7aeca6"
+      },
+      {
+        "level": 233,
+        "seed": 233037,
+        "used": 12,
+        "budget": 18,
+        "terminalFingerprint": "5122918945493880",
+        "replaySHA256": "6b10a0bbcf36e6b74dab1236fcc4aea014f300f0e9949c59c6af3d0e9195d404"
+      },
+      {
+        "level": 234,
+        "seed": 234037,
+        "used": 16,
+        "budget": 26,
+        "terminalFingerprint": "6f9aea5fab2515ba",
+        "replaySHA256": "ee13fae79fda27df9c2fbf2a4d0e96f7883ffb425c8592ec1d467645691165ad"
+      },
+      {
+        "level": 235,
+        "seed": 235037,
+        "used": 19,
+        "budget": 38,
+        "terminalFingerprint": "916eea5f65e253c0",
+        "replaySHA256": "1a37f9f9d097447e5d67c4f22cd367ccf1cc4a6002a1effd42666071955c19bc"
+      },
+      {
+        "level": 236,
+        "seed": 236037,
+        "used": 12,
+        "budget": 22,
+        "terminalFingerprint": "efdd696857ec36a7",
+        "replaySHA256": "fa0b312564c9b701f5b624a605f09bc35b214d099d016910708b1860c7e556d7"
+      },
+      {
+        "level": 237,
+        "seed": 237037,
+        "used": 13,
+        "budget": 20,
+        "terminalFingerprint": "b6d2c1f8e0ddc111",
+        "replaySHA256": "16c16f800b55b5f5615df6d033594a5f0b27c48baf47e07166a604803c28ba7f"
+      },
+      {
+        "level": 238,
+        "seed": 238037,
+        "used": 12,
+        "budget": 20,
+        "terminalFingerprint": "52214e2511f8b020",
+        "replaySHA256": "e267699a3d9f4a277cf3ecf748637fa7165c3f4f93a60f93570b3fd0ac31761f"
+      },
+      {
+        "level": 239,
+        "seed": 239037,
+        "used": 16,
+        "budget": 26,
+        "terminalFingerprint": "d6a978fb6ac82164",
+        "replaySHA256": "e72f8510d2b65ab4b35e5c9752b3f781eb3fe3046e8aeef8b48028e63c84d0bd"
+      },
+      {
+        "level": 240,
+        "seed": 240037,
+        "used": 16,
+        "budget": 25,
+        "terminalFingerprint": "798041f08c84c30f",
+        "replaySHA256": "2f939a00a86980df1218f7252779b54f33837ddda237d5cd893480f5dba36df1"
+      },
+      {
+        "level": 241,
+        "seed": 241037,
+        "used": 18,
+        "budget": 19,
+        "terminalFingerprint": "4a6ae3112d6d074c",
+        "replaySHA256": "7463d74b9622d9d4700b09b1c6c477ef7195457546e93cfcfb9ceb05c8922a11"
+      },
+      {
+        "level": 242,
+        "seed": 242037,
+        "used": 15,
+        "budget": 22,
+        "terminalFingerprint": "c2d2b32752a14bae",
+        "replaySHA256": "97853ffdd6997e8379cab8c8c8758e7d060fcc4b915a23d8b807852199d34588"
+      },
+      {
+        "level": 243,
+        "seed": 243037,
+        "used": 18,
+        "budget": 21,
+        "terminalFingerprint": "0be7981ffcc44728",
+        "replaySHA256": "3e1b4516d8b9730a8e1e1cc7c731eec340dc08c798cfb96d7e8318ff675067b4"
+      },
+      {
+        "level": 244,
+        "seed": 244037,
+        "used": 13,
+        "budget": 27,
+        "terminalFingerprint": "482874331406c27c",
+        "replaySHA256": "9758f3b1d7009cbc425ec0fb8b652fde5806b7f8d2c29729c737d5fab7169b79"
+      },
+      {
+        "level": 245,
+        "seed": 245037,
+        "used": 15,
+        "budget": 19,
+        "terminalFingerprint": "8dc7974866376054",
+        "replaySHA256": "43244c732869acc0362f60390d4100d26c778ad2c7ce26954aa44c222e52d40c"
+      },
+      {
+        "level": 246,
+        "seed": 246037,
+        "used": 17,
+        "budget": 25,
+        "terminalFingerprint": "211380b10068c8b8",
+        "replaySHA256": "71d56ec51b35e60d3d4f5a6d8ed47e9a65599a19bc28d2a9897dec3c0fc91137"
+      },
+      {
+        "level": 247,
+        "seed": 247037,
+        "used": 16,
+        "budget": 24,
+        "terminalFingerprint": "91c78904b899627d",
+        "replaySHA256": "a4ba84216f277bdab05d6e92b6eaf2a7a01488ab5ba6bf53e2e36474f6ae198e"
+      },
+      {
+        "level": 248,
+        "seed": 248037,
+        "used": 11,
+        "budget": 18,
+        "terminalFingerprint": "836309991a5592af",
+        "replaySHA256": "2a1f454ebbef3ff1e8f0f605c38d9d5faaca27d052863081bf70d237656b77a1"
+      },
+      {
+        "level": 249,
+        "seed": 249037,
+        "used": 14,
+        "budget": 22,
+        "terminalFingerprint": "6071532b9a5b3c31",
+        "replaySHA256": "189e9158f569cf81f2fa9a87ceebf75ed82764069491d2b7dd69626776394071"
+      },
+      {
+        "level": 250,
+        "seed": 250037,
+        "used": 15,
+        "budget": 22,
+        "terminalFingerprint": "d34d3f9ef91eb8b4",
+        "replaySHA256": "a7299e51eb756bce760c2505b5ecdf75b19b5dfc36e123b48c2bf0b6c16a0215"
+      }
+    ]
+  },
+  "chapter4FirstVisit": {
+    "unityLog": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Play4-161_181_182_185\\Unity.log",
+    "nativeLogSHA256": "f7f007036494eac34089978c322f18b96107ea6dfb92226064091889acc5d57d",
+    "graphics": "Direct3D 11",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti (ID=0x2d04)",
+    "clears": 4,
+    "moves": 65,
+    "levels": [
+      {
+        "level": 161,
+        "seed": 161037,
+        "used": 16,
+        "budget": 26,
+        "terminalFingerprint": "f16c8d904a67d5d8",
+        "replaySHA256": "ae20d11cd0acc3bddc84d758f76eb587ab5d9bb631403385a0416b09a633a9b0"
+      },
+      {
+        "level": 181,
+        "seed": 181037,
+        "used": 15,
+        "budget": 25,
+        "terminalFingerprint": "b80967f1149673f0",
+        "replaySHA256": "fa29eeadf1a589a592c1eb068083ab0b5921dbcfe57e58db450900a7fb5cc598"
+      },
+      {
+        "level": 182,
+        "seed": 182037,
+        "used": 21,
+        "budget": 40,
+        "terminalFingerprint": "bfda296f6573cf0b",
+        "replaySHA256": "c7ff05a3285b4017bd5fe5fadf27e3d7b920ce1e71efe7a26628c72a0a3da894"
+      },
+      {
+        "level": 185,
+        "seed": 185037,
+        "used": 13,
+        "budget": 40,
+        "terminalFingerprint": "9f435af0a79382eb",
+        "replaySHA256": "07e35f5d03508fce760c8674c6613ee13e328c2dc10ec533b9ca3663872758b1"
+      }
+    ]
+  },
+  "postBriarFix": {
+    "unityLog": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Play5-235_240_245_250\\Unity.log",
+    "nativeLogSHA256": "768cdd620974c65c36b9d5ffcbafb3c63e9a679716b5a0054ed640df9984052c",
+    "graphics": "Direct3D 11",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti (ID=0x2d04)",
+    "clears": 4,
+    "moves": 65,
+    "levels": [
+      {
+        "level": 235,
+        "seed": 235037,
+        "used": 19,
+        "budget": 38,
+        "terminalFingerprint": "916eea5f65e253c0",
+        "replaySHA256": "1a37f9f9d097447e5d67c4f22cd367ccf1cc4a6002a1effd42666071955c19bc",
+        "screenWinMarker": "CHAPTER5_SCREEN_WIN 235 19/38",
+        "markerSHA256": "19c1ee29599bcfb3912cdc3f79f173fe25f1aa6e6ca8b74394d4ec8afd893660",
+        "levelDefinitionSHA256": "ce6b27cb6b136dd2f2e13add1e786de55a1dce7ef4ce4db886b737e7cce13093"
+      },
+      {
+        "level": 240,
+        "seed": 240037,
+        "used": 16,
+        "budget": 25,
+        "terminalFingerprint": "798041f08c84c30f",
+        "replaySHA256": "2f939a00a86980df1218f7252779b54f33837ddda237d5cd893480f5dba36df1",
+        "screenWinMarker": "CHAPTER5_SCREEN_WIN 240 16/25",
+        "markerSHA256": "4c47e5c6d74e3fad64e37f151bc15823ad08393db7e38f3b4e5088838f3e7d1b",
+        "levelDefinitionSHA256": "e21224cf4647270093e000e5914167fd831cc1680f2c4fef95f5e17194dfa199"
+      },
+      {
+        "level": 245,
+        "seed": 245037,
+        "used": 15,
+        "budget": 19,
+        "terminalFingerprint": "8dc7974866376054",
+        "replaySHA256": "43244c732869acc0362f60390d4100d26c778ad2c7ce26954aa44c222e52d40c",
+        "screenWinMarker": "CHAPTER5_SCREEN_WIN 245 15/19",
+        "markerSHA256": "b0adee4edbba2dedda8f1f10ac271a451714df48e38c31bf71b12274ffc06853",
+        "levelDefinitionSHA256": "79fd9feaf3899c620af61aca09f737e7656a399535e0d50a31af8162be32871f"
+      },
+      {
+        "level": 250,
+        "seed": 250037,
+        "used": 15,
+        "budget": 22,
+        "terminalFingerprint": "d34d3f9ef91eb8b4",
+        "replaySHA256": "a7299e51eb756bce760c2505b5ecdf75b19b5dfc36e123b48c2bf0b6c16a0215",
+        "screenWinMarker": "CHAPTER5_SCREEN_WIN 250 15/22",
+        "markerSHA256": "df99850a73846c8d48de2e6b765c11cfe7fa08276527e8898454a466129f7278",
+        "levelDefinitionSHA256": "69c44519efe108368994d8fd8b812af8af1b0cd7c0a11608c3d89749512d13b7"
+      }
+    ],
+    "change": "First-hit thorns stay hidden until contact and the origin lid debris appears on the first visible frame.",
+    "markerHashBasis": "UTF-8 bytes of the screen-win marker excluding its line terminator, with the full Unity log SHA-256 recorded above.",
+    "presentationSourceSnapshot": "Matching isolated routes project synchronized at the start of the Briar playback.",
+    "presentationSourceSHA256": {
+      "Unity/Assets/HeartOfTheRain/M46/Runtime/BoardPresentation.cs": "e71960be7ada001ab77f365ba1ad87cad42269b9dbb07b743ee0bee83b972995",
+      "Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterFivePresentation.cs": "99ac406494bb877f137773fb24ae124d7d5166ce4a98fe5db0f10da682ad9eca"
+    }
+  },
+  "postBloomFix": {
+    "unityLog": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Play5-231_232_233_234_239_240_242_244_246_249\\Unity.log",
+    "nativeLogSHA256": "7f4f61bf396fa0b1e2c5c148d0a9c372f7fa0739197f13a61833f92f1c52a0a3",
+    "graphics": "Direct3D 11",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti (ID=0x2d04)",
+    "clears": 10,
+    "moves": 144,
+    "levels": [
+      {
+        "level": 231,
+        "seed": 231037,
+        "used": 12,
+        "budget": 23,
+        "terminalFingerprint": "5d11a1dcb437fc08",
+        "replaySHA256": "8fe7a9f8feea5099a7c0d142130f67ddaf3cd306c999b9b9cc7c43418028cebe",
+        "screenWinMarker": "CHAPTER5_SCREEN_WIN 231 12/23",
+        "markerSHA256": "44a31f74ba4e09f0144e97f5bf82ef65dd46296e04a307f038c8cdbe7d7f2b8b",
+        "levelDefinitionSHA256": "b032ced4e2dd0da5e8617aa2e26d5aacc46d44b2813a4f23e74ba5613b15b096"
+      },
+      {
+        "level": 232,
+        "seed": 232037,
+        "used": 13,
+        "budget": 20,
+        "terminalFingerprint": "6463b2b82dab9e46",
+        "replaySHA256": "14f646261c87938f6e6ac8bf10e48a9a537dddce0317f7cc0e622941bd7aeca6",
+        "screenWinMarker": "CHAPTER5_SCREEN_WIN 232 13/20",
+        "markerSHA256": "f1c237ac58520d334daaa5cfa87a16f02a4d2035a716fde9623f4d845772d572",
+        "levelDefinitionSHA256": "4d9e54d118d7d3287eb307e2ca9a68c1454ea9764ba42aae3a936eee817389e3"
+      },
+      {
+        "level": 233,
+        "seed": 233037,
+        "used": 12,
+        "budget": 18,
+        "terminalFingerprint": "5122918945493880",
+        "replaySHA256": "6b10a0bbcf36e6b74dab1236fcc4aea014f300f0e9949c59c6af3d0e9195d404",
+        "screenWinMarker": "CHAPTER5_SCREEN_WIN 233 12/18",
+        "markerSHA256": "654f968877969124ca3b32eda0838a93e273448c553f1b0dd83ed59522c1d7f5",
+        "levelDefinitionSHA256": "b9f62b22cdc129a41348686caae36ee382f049cd4f3f1e76df81244ba458cf89"
+      },
+      {
+        "level": 234,
+        "seed": 234037,
+        "used": 16,
+        "budget": 26,
+        "terminalFingerprint": "6f9aea5fab2515ba",
+        "replaySHA256": "ee13fae79fda27df9c2fbf2a4d0e96f7883ffb425c8592ec1d467645691165ad",
+        "screenWinMarker": "CHAPTER5_SCREEN_WIN 234 16/26",
+        "markerSHA256": "45a621b3f67cc3f58a93c5ddd3e38e172b457807a5facff3ad889a8e35930d48",
+        "levelDefinitionSHA256": "61fa6230a29dc41e716cdd323b89bfc69593973ecc79357bdff083db3a276aa3"
+      },
+      {
+        "level": 239,
+        "seed": 239037,
+        "used": 16,
+        "budget": 26,
+        "terminalFingerprint": "d6a978fb6ac82164",
+        "replaySHA256": "e72f8510d2b65ab4b35e5c9752b3f781eb3fe3046e8aeef8b48028e63c84d0bd",
+        "screenWinMarker": "CHAPTER5_SCREEN_WIN 239 16/26",
+        "markerSHA256": "e2497db268736b1d627cdb8121096403d7691cb1c8a9b40de0f08139a99ff5e0",
+        "levelDefinitionSHA256": "f5a5f2af76fbf3a0f1ad4d749116888a47746e33267cd8d4b512a7f7bf9e4939"
+      },
+      {
+        "level": 240,
+        "seed": 240037,
+        "used": 16,
+        "budget": 25,
+        "terminalFingerprint": "798041f08c84c30f",
+        "replaySHA256": "2f939a00a86980df1218f7252779b54f33837ddda237d5cd893480f5dba36df1",
+        "screenWinMarker": "CHAPTER5_SCREEN_WIN 240 16/25",
+        "markerSHA256": "4c47e5c6d74e3fad64e37f151bc15823ad08393db7e38f3b4e5088838f3e7d1b",
+        "levelDefinitionSHA256": "e21224cf4647270093e000e5914167fd831cc1680f2c4fef95f5e17194dfa199"
+      },
+      {
+        "level": 242,
+        "seed": 242037,
+        "used": 15,
+        "budget": 22,
+        "terminalFingerprint": "c2d2b32752a14bae",
+        "replaySHA256": "97853ffdd6997e8379cab8c8c8758e7d060fcc4b915a23d8b807852199d34588",
+        "screenWinMarker": "CHAPTER5_SCREEN_WIN 242 15/22",
+        "markerSHA256": "1cdffbcad5632e2333b3914e7edc9b2fddf794d81d7737fe2a498bba184c5248",
+        "levelDefinitionSHA256": "2025ca9cf4b15ac3b3c0f0b64b061862b845d615fb915df8901f144c2814a0cb"
+      },
+      {
+        "level": 244,
+        "seed": 244037,
+        "used": 13,
+        "budget": 27,
+        "terminalFingerprint": "482874331406c27c",
+        "replaySHA256": "9758f3b1d7009cbc425ec0fb8b652fde5806b7f8d2c29729c737d5fab7169b79",
+        "screenWinMarker": "CHAPTER5_SCREEN_WIN 244 13/27",
+        "markerSHA256": "0019c53d7e9ef8fad9f9a44f6cf531dd50d6ee2a0ca30d98abbe0ca07ce40e3a",
+        "levelDefinitionSHA256": "418d24ccd38ace4593f78785c813251998a437af720eef1ba6a3b53c3fde4fd6"
+      },
+      {
+        "level": 246,
+        "seed": 246037,
+        "used": 17,
+        "budget": 25,
+        "terminalFingerprint": "211380b10068c8b8",
+        "replaySHA256": "71d56ec51b35e60d3d4f5a6d8ed47e9a65599a19bc28d2a9897dec3c0fc91137",
+        "screenWinMarker": "CHAPTER5_SCREEN_WIN 246 17/25",
+        "markerSHA256": "c8cd22f630736374240ee3e108f084a628123f5c621636484d9399a7fdaeaddb",
+        "levelDefinitionSHA256": "9a5e02b371732de15702fd7eae29246dc8d9d8ab5cbf09d628de95cf59d5ebfa"
+      },
+      {
+        "level": 249,
+        "seed": 249037,
+        "used": 14,
+        "budget": 22,
+        "terminalFingerprint": "6071532b9a5b3c31",
+        "replaySHA256": "189e9158f569cf81f2fa9a87ceebf75ed82764069491d2b7dd69626776394071",
+        "screenWinMarker": "CHAPTER5_SCREEN_WIN 249 14/22",
+        "markerSHA256": "9f1eb6c918ad6712772ca1475a2ad720cd53027267d03ea21a6e9da6cb7312a5",
+        "levelDefinitionSHA256": "3b82f6b207c3d572ea45c2626da60668bdb0542029dd0f071110c4f597e7b710"
+      }
+    ],
+    "change": "A Bloom power stays fully formed after its delivery animation reaches the destination cell.",
+    "markerHashBasis": "UTF-8 bytes of the screen-win marker excluding its line terminator, with the full Unity log SHA-256 recorded above.",
+    "presentationSourceSnapshot": "Canonical sources at the start of the Bloom playback.",
+    "presentationSourceSHA256": {
+      "Unity/Assets/HeartOfTheRain/M46/Runtime/BoardPresentation.cs": "6352ef484192e9a32bc0f7a534886b3478582e1eb251f1ab9cd4b76b1c66bb2f",
+      "Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterFivePresentation.cs": "99ac406494bb877f137773fb24ae124d7d5166ce4a98fe5db0f10da682ad9eca"
+    }
+  },
+  "chapter5FirstVisitWithinStandard": [
+    231,
+    235
+  ]
+}

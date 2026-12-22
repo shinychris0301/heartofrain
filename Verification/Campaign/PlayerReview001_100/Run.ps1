@@ -3,9 +3,9 @@ $ErrorActionPreference='Stop'
 $repo=(Resolve-Path "$PSScriptRoot/../../..").Path
 $project=Join-Path $repo 'Unity'
 $mode=if($NaturalLoss){'natural'}else{'retry'}
-$work="E:/HOTR_BuildTemp/PlayerReview001_100/$mode"
+$work="F:/HOTR_BuildTemp/PlayerReview001_100/$mode"
 if(!$Output){$Output=$work}
-if(!([IO.Path]::GetFullPath($Output).StartsWith('E:\',[StringComparison]::OrdinalIgnoreCase))){throw 'Capture output must be on E:'}
+if(!([IO.Path]::GetFullPath($Output).StartsWith('F:\',[StringComparison]::OrdinalIgnoreCase))){throw 'Capture output must be on F:'}
 New-Item -ItemType Directory -Force $Output,"$work/Temp","$work/GI" | Out-Null
 $source=Join-Path $PSScriptRoot 'PlayerCampaignReview.cs'
 $stage=Join-Path $project 'Assets/HeartOfTheRain/Verification/Editor/PlayerCampaignReview.cs'

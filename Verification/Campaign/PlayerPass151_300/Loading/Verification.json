@@ -1,0 +1,166 @@
+{
+  "unity": "2022.3.62f3",
+  "utc": "2026-12-06T19:24:56.9691275Z",
+  "checks": 4537,
+  "status": "PASS_NATIVE_LAUNCH_INTEGRATION",
+  "inputSHA256": "83bae44df79afa73e21257a6dd0f4a6161a0b28f4f1e298c87a80c95391f6f25",
+  "previousTextureSHA256": "e171aebd3eaf219cff358060d6dd1a6028d9a1d285b877acda6cbec689590280",
+  "productionTexture": "Unity/Assets/HeartOfTheRain/App/Launch/Art/GoldenHeart_Loading.png",
+  "productionSHA256": "83bae44df79afa73e21257a6dd0f4a6161a0b28f4f1e298c87a80c95391f6f25",
+  "textureMetaSHA256": "56d93830d0e50e3f8390d31fda1c1bc1cf69bd8872006336151dccca914a26e3",
+  "textureGUID": "515ce3fd3f0149a78167d51dcb6f2a5c",
+  "productionScene": "Unity/Assets/HeartOfTheRain/App/Launch/Scenes/Launch.unity",
+  "productionSceneSHA256": "71ea010f9df2a96adf6f81df7eaa011d6b73ba70502c55eece19a43e906d0749",
+  "nativeLog": "E:/HOTR_BuildTemp/PlayerPass151_300/Loading/Native/Unity.log",
+  "nativeLogSHA256": "f440860c1e3c26ec67fded3af3cc5384a7fb3a3d4bef4c4d5dad67eca63e28a4",
+  "nativeReport": "E:/HOTR_BuildTemp/PlayerPass151_300/Loading/Native/Native_Review.json",
+  "nativeReportSHA256": "3cefaa7fbbc2eaa17d397469185b187601920c8f9068d9c7073556effc94ebfe",
+  "routes": [
+    {
+      "name": "Fresh",
+      "stage": "Prologue",
+      "homeVisible": false,
+      "tutorialVisible": true,
+      "launchReleased": true,
+      "artUnloaded": true,
+      "logoUnloaded": true,
+      "loadingSkinsUnloaded": true,
+      "settingsUnchanged": true,
+      "walletUnchanged": true,
+      "offlineNoticeDismissed": true
+    },
+    {
+      "name": "ResumeRocket",
+      "stage": "Rocket",
+      "homeVisible": false,
+      "tutorialVisible": true,
+      "launchReleased": true,
+      "artUnloaded": true,
+      "logoUnloaded": true,
+      "loadingSkinsUnloaded": true,
+      "settingsUnchanged": true,
+      "walletUnchanged": true,
+      "offlineNoticeDismissed": false
+    },
+    {
+      "name": "ReturningProgress",
+      "stage": "Complete",
+      "homeVisible": true,
+      "tutorialVisible": false,
+      "launchReleased": true,
+      "artUnloaded": true,
+      "logoUnloaded": true,
+      "loadingSkinsUnloaded": true,
+      "settingsUnchanged": true,
+      "walletUnchanged": true,
+      "offlineNoticeDismissed": true
+    },
+    {
+      "name": "CompletedTutorial",
+      "stage": "Complete",
+      "homeVisible": true,
+      "tutorialVisible": false,
+      "launchReleased": true,
+      "artUnloaded": true,
+      "logoUnloaded": true,
+      "loadingSkinsUnloaded": true,
+      "settingsUnchanged": true,
+      "walletUnchanged": true,
+      "offlineNoticeDismissed": false
+    }
+  ],
+  "frames": [
+    {
+      "nativeFile": "Launch_en_393x852.png",
+      "width": 393,
+      "height": 852,
+      "sha256": "8321e129a8300fa4117054e7152338d083df7d84f2954cd199da6e74877cc6fb",
+      "retained": "Launch_en_393x852.webp",
+      "retainedSHA256": "bdfe666a3e38c925fed2e58cb1a6424ccc74880c61327c3d5271e29fbe1d6678"
+    },
+    {
+      "nativeFile": "Launch_ru_393x852.png",
+      "width": 393,
+      "height": 852,
+      "sha256": "aa63bb7f0c3c530871610d2e3ce4f2223bc204ec9d60cae08c506b2a5af5b342",
+      "retained": "Launch_ru_393x852.webp",
+      "retainedSHA256": "2a3047b1c23d4e6d4ec0dc9433f84de32c3dd4bd542bea4bd1ba260022a4e69b"
+    },
+    {
+      "nativeFile": "Launch_en_320x480.png",
+      "width": 320,
+      "height": 480,
+      "sha256": "564de709b79b07fc2cfa8c6e410863dac399b98eab47e03eb29e0c30e55360c5"
+    },
+    {
+      "nativeFile": "Launch_ru_320x480.png",
+      "width": 320,
+      "height": 480,
+      "sha256": "3db5c6124a4c6cae3ab2b103473bbccd2cd317bad5c9f72c1b5ff6a4eafe927c"
+    },
+    {
+      "nativeFile": "Launch_en_768x1024.png",
+      "width": 768,
+      "height": 1024,
+      "sha256": "40c05b74bae892c287d526cda589c166b0ed0a8cd2df6fdac700fc9fca5ad878",
+      "retained": "Launch_en_768x1024.webp",
+      "retainedSHA256": "e1c8ff6b36de4646df58d79b80ffa59b07dcdfbfc2db0d1cbce776301d35b76c"
+    },
+    {
+      "nativeFile": "Launch_ru_768x1024.png",
+      "width": 768,
+      "height": 1024,
+      "sha256": "e04f999b281ee4de82df048913522ae519a9bef27e574114ceb643cf0c76fc4d"
+    },
+    {
+      "nativeFile": "Launch_en_900x2000.png",
+      "width": 900,
+      "height": 2000,
+      "sha256": "2a96f0b730521cdf0c862f6c13274b306b5c289d54e473eaf935a12469659b59"
+    },
+    {
+      "nativeFile": "Launch_ru_900x2000.png",
+      "width": 900,
+      "height": 2000,
+      "sha256": "5ff6c372bdcb4618107cb4a53f15c33a958aefdf14c54e63ff128ff6f134888f"
+    },
+    {
+      "nativeFile": "Launch_en_320x568.png",
+      "width": 320,
+      "height": 568,
+      "sha256": "16f7a1347473e19aa057bbfbe2954c2560ba72ba4dd837e047c05989535ec8a6"
+    },
+    {
+      "nativeFile": "Launch_ru_320x568.png",
+      "width": 320,
+      "height": 568,
+      "sha256": "e0a813197552c9588f9872370842beb03c97a64363ffadc0fabcc1db8fdc4bd2"
+    },
+    {
+      "nativeFile": "Route_Fresh.png",
+      "width": 393,
+      "height": 852,
+      "sha256": "dd8355e4daf2e102f937ba327c401d063d48b7b8ed3597eccadef03cebd10b4a"
+    },
+    {
+      "nativeFile": "Route_ResumeRocket.png",
+      "width": 393,
+      "height": 852,
+      "sha256": "52c1d67b92785afde79c0793ccc1757705e9cd23e9f8e5946c44e035003baf9d"
+    },
+    {
+      "nativeFile": "Route_ReturningProgress.png",
+      "width": 393,
+      "height": 852,
+      "sha256": "6b75ac8f0d2e91a8f8087894e6659ffe87b64e9069c70cf069821ee01886d593"
+    },
+    {
+      "nativeFile": "Route_CompletedTutorial.png",
+      "width": 393,
+      "height": 852,
+      "sha256": "bd32674a4f480933c23e082d60ff3e678a8a40ce48752beb7c74f34781bf75b8"
+    }
+  ],
+  "selectedSource": "E:/HOTR_Design_Review/LunarNewYearLoading20261205/03_FestivalWardrobe_ModernSpruce.png",
+  "selectionReason": "Latest supplied revision, explicitly derived from the December 5 festival wardrobe artwork."
+}

@@ -1,0 +1,1540 @@
+{
+  "unity": "2022.3.62f3",
+  "graphics": "Windows Unity Editor, live GameplayScreen",
+  "levelRange": [
+    151,
+    250
+  ],
+  "rawEvidenceDirectory": "E:\\HOTR_BuildTemp\\Levels151_250Playtest",
+  "chapters": {
+    "4": {
+      "levels": 50,
+      "playableCells": 4311,
+      "openingSeedsChecked": 150,
+      "sourceAudit": "../Chapter4/ReferenceAudit.json",
+      "openings": "OpeningChecks4.json",
+      "authoredOpeningTileColorsWithinApprovedIDs": true,
+      "screenWins": 50,
+      "screenWinMoves": 626
+    },
+    "5": {
+      "levels": 50,
+      "playableCells": 4162,
+      "openingSeedsChecked": 150,
+      "sourceAudit": "../Chapter5/ReferenceAudit.json",
+      "openings": "OpeningChecks5.json",
+      "authoredOpeningTileColorsWithinApprovedIDs": true,
+      "screenWins": 50,
+      "screenWinMoves": 724
+    }
+  },
+  "runs": {
+    "chapter4Model": {
+      "log": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Model4\\Unity.log",
+      "sha256": "e536843044088280b5b772d091ff51e0121878801df115bc8af8f3f138d3dc47",
+      "acceptedMarker": "CHAPTER4_VERIFIED 50 levels"
+    },
+    "chapter4FullRenderedClears": {
+      "log": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Play4\\Unity.log",
+      "sha256": "ea5fbeb79b1a7e5b051f78c2c6dd53b576ea24cbb99ad5ea965c38080a5a749a",
+      "acceptedMarker": "Input System polling thread exited.",
+      "clears": [
+        {
+          "level": 151,
+          "moves": 19,
+          "budget": 22
+        },
+        {
+          "level": 152,
+          "moves": 11,
+          "budget": 21
+        },
+        {
+          "level": 153,
+          "moves": 11,
+          "budget": 26
+        },
+        {
+          "level": 154,
+          "moves": 12,
+          "budget": 25
+        },
+        {
+          "level": 155,
+          "moves": 11,
+          "budget": 22
+        },
+        {
+          "level": 156,
+          "moves": 9,
+          "budget": 28
+        },
+        {
+          "level": 157,
+          "moves": 13,
+          "budget": 20
+        },
+        {
+          "level": 158,
+          "moves": 15,
+          "budget": 25
+        },
+        {
+          "level": 159,
+          "moves": 13,
+          "budget": 24
+        },
+        {
+          "level": 160,
+          "moves": 17,
+          "budget": 20
+        },
+        {
+          "level": 161,
+          "moves": 10,
+          "budget": 26
+        },
+        {
+          "level": 162,
+          "moves": 7,
+          "budget": 20
+        },
+        {
+          "level": 163,
+          "moves": 14,
+          "budget": 26
+        },
+        {
+          "level": 164,
+          "moves": 9,
+          "budget": 21
+        },
+        {
+          "level": 165,
+          "moves": 15,
+          "budget": 25
+        },
+        {
+          "level": 166,
+          "moves": 11,
+          "budget": 24
+        },
+        {
+          "level": 167,
+          "moves": 12,
+          "budget": 25
+        },
+        {
+          "level": 168,
+          "moves": 12,
+          "budget": 18
+        },
+        {
+          "level": 169,
+          "moves": 12,
+          "budget": 21
+        },
+        {
+          "level": 170,
+          "moves": 13,
+          "budget": 23
+        },
+        {
+          "level": 171,
+          "moves": 11,
+          "budget": 33
+        },
+        {
+          "level": 172,
+          "moves": 13,
+          "budget": 23
+        },
+        {
+          "level": 173,
+          "moves": 16,
+          "budget": 24
+        },
+        {
+          "level": 174,
+          "moves": 13,
+          "budget": 19
+        },
+        {
+          "level": 175,
+          "moves": 15,
+          "budget": 26
+        },
+        {
+          "level": 176,
+          "moves": 19,
+          "budget": 23
+        },
+        {
+          "level": 177,
+          "moves": 8,
+          "budget": 18
+        },
+        {
+          "level": 178,
+          "moves": 12,
+          "budget": 19
+        },
+        {
+          "level": 179,
+          "moves": 15,
+          "budget": 29
+        },
+        {
+          "level": 180,
+          "moves": 25,
+          "budget": 27
+        },
+        {
+          "level": 181,
+          "moves": 6,
+          "budget": 25
+        },
+        {
+          "level": 182,
+          "moves": 8,
+          "budget": 40
+        },
+        {
+          "level": 183,
+          "moves": 9,
+          "budget": 24
+        },
+        {
+          "level": 184,
+          "moves": 8,
+          "budget": 17
+        },
+        {
+          "level": 185,
+          "moves": 5,
+          "budget": 40
+        },
+        {
+          "level": 186,
+          "moves": 20,
+          "budget": 24
+        },
+        {
+          "level": 187,
+          "moves": 13,
+          "budget": 22
+        },
+        {
+          "level": 188,
+          "moves": 9,
+          "budget": 21
+        },
+        {
+          "level": 189,
+          "moves": 17,
+          "budget": 29
+        },
+        {
+          "level": 190,
+          "moves": 12,
+          "budget": 21
+        },
+        {
+          "level": 191,
+          "moves": 9,
+          "budget": 21
+        },
+        {
+          "level": 192,
+          "moves": 7,
+          "budget": 16
+        },
+        {
+          "level": 193,
+          "moves": 14,
+          "budget": 24
+        },
+        {
+          "level": 194,
+          "moves": 13,
+          "budget": 21
+        },
+        {
+          "level": 195,
+          "moves": 18,
+          "budget": 25
+        },
+        {
+          "level": 196,
+          "moves": 9,
+          "budget": 25
+        },
+        {
+          "level": 197,
+          "moves": 15,
+          "budget": 26
+        },
+        {
+          "level": 198,
+          "moves": 12,
+          "budget": 24
+        },
+        {
+          "level": 199,
+          "moves": 9,
+          "budget": 19
+        },
+        {
+          "level": 200,
+          "moves": 20,
+          "budget": 25
+        }
+      ],
+      "totalMoves": 626,
+      "playbackScale": 48
+    },
+    "chapter5Model": {
+      "log": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Model5\\Unity.log",
+      "sha256": "a65fd8c849df73c73210a1e3859104e4031671b85238c5e6be897b049bd66fff",
+      "acceptedMarker": "CHAPTER5_VERIFIED 50 levels"
+    },
+    "chapter5FullRenderedClears": {
+      "log": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Play5\\Unity.log",
+      "sha256": "df541a0d2cc2409f050df284d0cdd41d4757a8533b582bffd2f17ec95ca9b231",
+      "acceptedMarker": "Input System polling thread exited.",
+      "clears": [
+        {
+          "level": 201,
+          "moves": 9,
+          "budget": 30
+        },
+        {
+          "level": 202,
+          "moves": 13,
+          "budget": 18
+        },
+        {
+          "level": 203,
+          "moves": 13,
+          "budget": 18
+        },
+        {
+          "level": 204,
+          "moves": 13,
+          "budget": 23
+        },
+        {
+          "level": 205,
+          "moves": 21,
+          "budget": 29
+        },
+        {
+          "level": 206,
+          "moves": 26,
+          "budget": 27
+        },
+        {
+          "level": 207,
+          "moves": 11,
+          "budget": 19
+        },
+        {
+          "level": 208,
+          "moves": 10,
+          "budget": 19
+        },
+        {
+          "level": 209,
+          "moves": 18,
+          "budget": 20
+        },
+        {
+          "level": 210,
+          "moves": 19,
+          "budget": 25
+        },
+        {
+          "level": 211,
+          "moves": 14,
+          "budget": 20
+        },
+        {
+          "level": 212,
+          "moves": 11,
+          "budget": 18
+        },
+        {
+          "level": 213,
+          "moves": 11,
+          "budget": 18
+        },
+        {
+          "level": 214,
+          "moves": 18,
+          "budget": 26
+        },
+        {
+          "level": 215,
+          "moves": 22,
+          "budget": 24
+        },
+        {
+          "level": 216,
+          "moves": 13,
+          "budget": 19
+        },
+        {
+          "level": 217,
+          "moves": 9,
+          "budget": 23
+        },
+        {
+          "level": 218,
+          "moves": 18,
+          "budget": 18
+        },
+        {
+          "level": 219,
+          "moves": 14,
+          "budget": 24
+        },
+        {
+          "level": 220,
+          "moves": 9,
+          "budget": 28
+        },
+        {
+          "level": 221,
+          "moves": 21,
+          "budget": 22
+        },
+        {
+          "level": 222,
+          "moves": 9,
+          "budget": 19
+        },
+        {
+          "level": 223,
+          "moves": 19,
+          "budget": 21
+        },
+        {
+          "level": 224,
+          "moves": 16,
+          "budget": 25
+        },
+        {
+          "level": 225,
+          "moves": 12,
+          "budget": 20
+        },
+        {
+          "level": 226,
+          "moves": 9,
+          "budget": 24
+        },
+        {
+          "level": 227,
+          "moves": 12,
+          "budget": 20
+        },
+        {
+          "level": 228,
+          "moves": 14,
+          "budget": 19
+        },
+        {
+          "level": 229,
+          "moves": 12,
+          "budget": 20
+        },
+        {
+          "level": 230,
+          "moves": 15,
+          "budget": 22
+        },
+        {
+          "level": 231,
+          "moves": 12,
+          "budget": 23
+        },
+        {
+          "level": 232,
+          "moves": 13,
+          "budget": 20
+        },
+        {
+          "level": 233,
+          "moves": 12,
+          "budget": 18
+        },
+        {
+          "level": 234,
+          "moves": 16,
+          "budget": 26
+        },
+        {
+          "level": 235,
+          "moves": 19,
+          "budget": 38
+        },
+        {
+          "level": 236,
+          "moves": 12,
+          "budget": 22
+        },
+        {
+          "level": 237,
+          "moves": 13,
+          "budget": 20
+        },
+        {
+          "level": 238,
+          "moves": 12,
+          "budget": 20
+        },
+        {
+          "level": 239,
+          "moves": 16,
+          "budget": 26
+        },
+        {
+          "level": 240,
+          "moves": 16,
+          "budget": 25
+        },
+        {
+          "level": 241,
+          "moves": 18,
+          "budget": 19
+        },
+        {
+          "level": 242,
+          "moves": 15,
+          "budget": 22
+        },
+        {
+          "level": 243,
+          "moves": 18,
+          "budget": 21
+        },
+        {
+          "level": 244,
+          "moves": 13,
+          "budget": 27
+        },
+        {
+          "level": 245,
+          "moves": 15,
+          "budget": 19
+        },
+        {
+          "level": 246,
+          "moves": 17,
+          "budget": 25
+        },
+        {
+          "level": 247,
+          "moves": 16,
+          "budget": 24
+        },
+        {
+          "level": 248,
+          "moves": 11,
+          "budget": 18
+        },
+        {
+          "level": 249,
+          "moves": 14,
+          "budget": 22
+        },
+        {
+          "level": 250,
+          "moves": 15,
+          "budget": 22
+        }
+      ],
+      "totalMoves": 724,
+      "playbackScale": 48
+    },
+    "chapter4GuidedClears": {
+      "log": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Play4-161_181_182_185\\Unity.log",
+      "sha256": "f7f007036494eac34089978c322f18b96107ea6dfb92226064091889acc5d57d",
+      "acceptedMarker": "CHAPTER4_SCREEN_WIN 185 13/40",
+      "wins": [
+        {
+          "level": 161,
+          "moves": 16,
+          "budget": 26
+        },
+        {
+          "level": 181,
+          "moves": 15,
+          "budget": 25
+        },
+        {
+          "level": 182,
+          "moves": 21,
+          "budget": 40
+        },
+        {
+          "level": 185,
+          "moves": 13,
+          "budget": 40
+        }
+      ]
+    },
+    "Chapter4Effects": {
+      "log": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Chapter4Effects\\Unity.log",
+      "sha256": "887e2bab8f1a43b7db61967f782b3e92feb03e8e0fc5f4401a92741a82e422d4",
+      "acceptedMarker": "PASS_CHAPTER4_EFFECT_CAPTURE frames=45",
+      "checks": [],
+      "frames": [
+        {
+          "level": 182,
+          "file": "Reel-FullSpindle.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "ecc7c56ab1bd5fa6765f8e64d7b491a684f8f3606febebf66ad4e5fc26cf1415"
+        },
+        {
+          "level": 182,
+          "file": "Reel-Winding.png",
+          "phase": "powerFall",
+          "phaseTime": 0.875,
+          "sha256": "6e3c6286a49e53c820db82d2ba3340f169e9c53829183c8e3ea100b85b4b2de7"
+        },
+        {
+          "level": 182,
+          "file": "Reel-TipRetracts.png",
+          "phase": "powerFall",
+          "phaseTime": 1.0,
+          "sha256": "8b6b7f6077343007ebae893cdbbfa1d6e4b7ba270389218d52f054b47fa19076"
+        },
+        {
+          "level": 182,
+          "file": "Reel-PetalsInFlight.png",
+          "phase": "powerFall",
+          "phaseTime": 0.9750000238418579,
+          "sha256": "78b8f1ffcec125f7d9782e7e1899be541de6a2afc0deca5cf9687b5ea5dbddc1"
+        },
+        {
+          "level": 182,
+          "file": "Reel-LaneImpact.png",
+          "phase": "powerFall",
+          "phaseTime": 1.2799999713897705,
+          "sha256": "58a9db25f929cc78d92d0eb2b20207c7a5b87ea9865570ddb43c147c722d857c"
+        },
+        {
+          "level": 182,
+          "file": "Reel-PetalBeds.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "c2c24315c7b16b2870d92ae3512a405b6a934e3a6ec928b5c4fb95c8359da05e"
+        },
+        {
+          "level": 182,
+          "file": "Reel-LessonWave.png",
+          "phase": "powerFall",
+          "phaseTime": 0.48000001907348633,
+          "sha256": "348d78042f894979aa566a6da7797ac71d2a0963c1590520d8b092ba0e8270b5"
+        },
+        {
+          "level": 182,
+          "file": "Reel-LessonSettled.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "752c29bb119b236a2c86345d2c3345fb6d6b4d8c1ad0027240c68a28701ed1ee"
+        },
+        {
+          "level": 182,
+          "file": "Reel-PetalBedExposed.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "3807bfd269994edd1d97e3de9e5a22a233a8ecf02c1f2b19b31fdb6a8dcc90f6"
+        },
+        {
+          "level": 181,
+          "file": "Reel-VerticalWinding.png",
+          "phase": "powerFall",
+          "phaseTime": 0.125,
+          "sha256": "83c7510485a27656264c12923d3b9a3d987452d107b83d3ca1a020106e4911ba"
+        },
+        {
+          "level": 181,
+          "file": "Reel-VerticalRetracted.png",
+          "phase": "powerFall",
+          "phaseTime": 0.25,
+          "sha256": "3a82d25033b55796a51f7131b719282382eefe1ace960623c0e8bc2dcd26dd1c"
+        },
+        {
+          "level": 183,
+          "file": "Reel-DownwardWinding.png",
+          "phase": "powerFall",
+          "phaseTime": 0.875,
+          "sha256": "f768814c6b28c3605c7f5a0599ce8e229869db3179c79c36f156750730d2023a"
+        },
+        {
+          "level": 185,
+          "file": "Lantern-Ready.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "45f613d960c90c570f767825265a8abb50876c1c5384c80124b207e84559fc2e"
+        },
+        {
+          "level": 185,
+          "file": "Lantern-Falling.png",
+          "phase": "powerFall",
+          "phaseTime": 0.12778174877166748,
+          "sha256": "d8b23bedd1f699d5bab180db6fa3d154a1d6cdca2dfd50f04ef2a63f27ff3328"
+        },
+        {
+          "level": 185,
+          "file": "Lantern-CatchFlash.png",
+          "phase": "powerFall",
+          "phaseTime": 0.19678175449371338,
+          "sha256": "e756d92ae2343babe4fc0183fd176ceb5c421217dc9d4e1381affaf4d2c4deb0"
+        },
+        {
+          "level": 185,
+          "file": "Lantern-HeldInLight.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "f1c589968171abf02c5b0f77d6720430139de1067947f04daf99b03ebd373285"
+        },
+        {
+          "level": 185,
+          "file": "Lantern-Discharging.png",
+          "phase": "powerFall",
+          "phaseTime": 0.5278571844100952,
+          "sha256": "b05f1c307370e57d22c77376a46821e1c045050e61be2e7adad50c3bd21486ac"
+        },
+        {
+          "level": 185,
+          "file": "Lantern-Stunned.png",
+          "phase": "powerFall",
+          "phaseTime": 0.7728571891784668,
+          "sha256": "121c732a8addc6d47c0c3dee1266a61fb5109bb3b4e5c62973bf496cc6a924df"
+        },
+        {
+          "level": 185,
+          "file": "Lantern-Relit.png",
+          "phase": "lanternRelight",
+          "phaseTime": 0.11999999731779099,
+          "sha256": "229380bc4f43ed37b41618dc03989d789c865c6f687ee9ac5728b520b8e84767"
+        },
+        {
+          "level": 185,
+          "file": "Lantern-Delivered.png",
+          "phase": "deliver",
+          "phaseTime": 0.8500000238418579,
+          "sha256": "668c94153b82370248c0818b7426a35a7f5c208087e62dc054a0d142f4657953"
+        },
+        {
+          "level": 161,
+          "file": "Trellis-Intact.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "b7e59f665bf6cf2f831b6d8235fa253e354399df52e37d7caed1b9879f6632a8"
+        },
+        {
+          "level": 161,
+          "file": "Trellis-AdjacentMatch.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "4385ed57ac060d00e1e93bdc70878bb4c04b34f079412bd4469831870db1d504"
+        },
+        {
+          "level": 161,
+          "file": "Trellis-AwayMatch.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "9e50ca1701613fbee36964490e84e5e3cc18ce8fef6a677ca1dfa6693353ec8e"
+        },
+        {
+          "level": 161,
+          "file": "Trellis-FirstHit.png",
+          "phase": "powerFall",
+          "phaseTime": 1.0299999713897705,
+          "sha256": "a348f449c9c3974f2044b427d793084e02e0f189a588ee2809950741cab8b6aa"
+        },
+        {
+          "level": 161,
+          "file": "Trellis-Mending.png",
+          "phase": "trellisMend",
+          "phaseTime": 0.11999999731779099,
+          "sha256": "a403a147a07863634afc90f72852bc0e3f792d33173b22878c7d29e32605e297"
+        },
+        {
+          "level": 161,
+          "file": "Trellis-Layer3.png",
+          "phase": "powerFall",
+          "phaseTime": 1.0199999809265137,
+          "sha256": "9208c7b4f68fbcaffb71f8d800a9488e25734375b8dffb4bc12994edcf08d48f"
+        },
+        {
+          "level": 161,
+          "file": "Trellis-SettledLayer3.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "f3e9f24b103330122b5965a52f02b17fe3d1bed1695059f32e08471a39f0822f"
+        },
+        {
+          "level": 161,
+          "file": "Trellis-Layer2.png",
+          "phase": "powerFall",
+          "phaseTime": 1.0199999809265137,
+          "sha256": "52833c2fad1865595ca6f62cc29c994880ab3077fe26df82ab4dfebd5ec4352b"
+        },
+        {
+          "level": 161,
+          "file": "Trellis-SettledLayer2.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "559bc1f870856bef96db42abeb33a84944009678ef79e06f835ea7e72dcf1b60"
+        },
+        {
+          "level": 161,
+          "file": "Trellis-Layer1.png",
+          "phase": "powerFall",
+          "phaseTime": 1.0199999809265137,
+          "sha256": "d4cbe44740e210a71863c7389435d6510db8b49048da34056ef0884918134b83"
+        },
+        {
+          "level": 161,
+          "file": "Trellis-SettledLayer1.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "104d7bfd7fa671710f970d1514eee85f5ca1eb99b65e5ab46478c8169b8d5fa5"
+        },
+        {
+          "level": 161,
+          "file": "Trellis-Shattered.png",
+          "phase": "powerFall",
+          "phaseTime": 0.8799999952316284,
+          "sha256": "39789d9735bcfabbdf59836e4951013eedc9fc7b51ab937121ed8216fbf6c640"
+        },
+        {
+          "level": 161,
+          "file": "Trellis-ShardsInFlight.png",
+          "phase": "powerFall",
+          "phaseTime": 1.0099999904632568,
+          "sha256": "199b50211470cf02289a9673157a001a93a5708361a88fd96115825c4fbe5b0f"
+        },
+        {
+          "level": 198,
+          "file": "Trellis-StepJoins.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "ed519b8b031d5a1247b4e6423b6d05d7a286ea1a4c005ddebee44c1bcb22c32c"
+        },
+        {
+          "level": 198,
+          "file": "Trellis-StepShatter.png",
+          "phase": "powerFall",
+          "phaseTime": 0.8080000281333923,
+          "sha256": "8dc330a3ffc59bbfe6b5731fd7cf13b0a1a70850c76d0ddff6d703894a415150"
+        },
+        {
+          "level": 198,
+          "file": "Trellis-StepWave.png",
+          "phase": "powerFall",
+          "phaseTime": 0.9330000281333923,
+          "sha256": "1d3c1c130f547359c644949faa9bf23cbf624d407f60806e124dbd26121297dd"
+        },
+        {
+          "level": 198,
+          "file": "Trellis-StepWallClear.png",
+          "phase": "powerFall",
+          "phaseTime": 1.1100000143051147,
+          "sha256": "416997ea267fc2484c74141f507f0dc0310cad903ee28802eceb580fc6d43d94"
+        },
+        {
+          "level": 198,
+          "file": "Trellis-StepDebrisTail.png",
+          "phase": "powerFall",
+          "phaseTime": 1.3299999237060547,
+          "sha256": "76ccd0bdbd7ae4d8ac18320034fb6e9a789203829cadb3b42731504a1e63afa5"
+        },
+        {
+          "level": 198,
+          "file": "Trellis-StepSurvivor.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "d15efbf503ded9b776d09d403b5329917aa3c4a5e1b636f53fc1ebd9d7105ed9"
+        },
+        {
+          "level": 169,
+          "file": "FrostPayload-StillCovered.png",
+          "phase": "frostRelease",
+          "phaseTime": 0.3457692563533783,
+          "sha256": "69e97d653f136c70269e171ff95f5537b8488401830abd951cb50177a9f9606f"
+        },
+        {
+          "level": 169,
+          "file": "FrostPayload-Emerges.png",
+          "phase": "frostRelease",
+          "phaseTime": 0.545769214630127,
+          "sha256": "da6114fa6ec783fb769345c83f3187b00d31300873d50b183eab0bcf24c9bc71"
+        },
+        {
+          "level": 169,
+          "file": "FrostPayload-GoalCounting.png",
+          "phase": "frostRelease",
+          "phaseTime": 0.33500000834465027,
+          "sha256": "fda433e66077498210cc6e423611d99bc99e5fa6c11e8b13cd86ce2e5847624f"
+        },
+        {
+          "level": 169,
+          "file": "FrostPayload-GoalSettled.png",
+          "phase": "frostRelease",
+          "phaseTime": 0.690000057220459,
+          "sha256": "0bd9affff27a5b714b81f57538421b70b361cb709c1ba37beac7153ea6260aa1"
+        },
+        {
+          "level": 190,
+          "file": "Locker-BeforeLastJewel.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "43639825bef87b67562716f7a51d4a7e1110ac8b29151a7d8e7fdcd9c8bc398c"
+        },
+        {
+          "level": 190,
+          "file": "Locker-BankBreaks.png",
+          "phase": "powerFall",
+          "phaseTime": 0.9900000095367432,
+          "sha256": "245cf65773f625510cd38a077b4a189c93941f8b388bcb4e22433cbabbad87a5"
+        }
+      ]
+    },
+    "Chapter4Tutorials": {
+      "log": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Chapter4Tutorials\\Unity.log",
+      "sha256": "ce4959d8c643f1503557afa72ea62d4577280e8a899be840dc971cad900a1c87",
+      "acceptedMarker": "PASS_CHAPTER4_TUTORIAL_CAPTURE",
+      "checks": [
+        "PASS_CHAPTER4_TUTORIAL_CAPTURE 50 scanned levels, 6 player gestures and 4 retries"
+      ]
+    },
+    "Interactions": {
+      "log": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Interactions\\Unity.log",
+      "sha256": "7eb8a7827981088389739db16d4a276cf2b0f8ac951186e953b7a164a287389f",
+      "acceptedMarker": "CHAPTER5_PLATE_CONTACTS_OK",
+      "checks": [
+        "CHAPTER5_OLD_BLOOM_OK two unmodified v13 boards restored, held Seeker released once, pending grants conserved",
+        "CHAPTER5_AUDIT_BLOOM seed=231037 delivered=3 besideOpenFlower=3 stillOnBoard=0 flowerGoal=23 release=4,4->6,3",
+        "CHAPTER5_AUDIT_BLOOM seed=231109 delivered=3 besideOpenFlower=3 stillOnBoard=0 flowerGoal=27 release=4,4->6,3",
+        "CHAPTER5_AUDIT_BLOOM seed=231173 delivered=3 besideOpenFlower=3 stillOnBoard=0 flowerGoal=26 release=4,4->6,3",
+        "CHAPTER5_AUDIT_PLATE two direct Bomb hits, first raised the plate, second collected once",
+        "CHAPTER5_PLATE_CONTACTS_OK six standalone power types raised their origin plate, conserved the objective and restored."
+      ]
+    },
+    "Effects": {
+      "log": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Effects\\Unity.log",
+      "sha256": "1be393bd2be257efa8dbe19856ecb45829fb278a25753e7fbc0e6a50bcbcb1ac",
+      "acceptedMarker": "CHAPTER5_GARDEN_EFFECTS_OK",
+      "checks": [
+        "CHAPTER5_AUDIT CapsuleBefore id=77 xy=2,8 horizontal=False pixel=247,520 hp=2 goal=20",
+        "CHAPTER5_AUDIT CapsuleAfter id=77 xy=2,8 horizontal=False pixel=247,520 hp=1 goal=20",
+        "CHAPTER5_AUDIT FishBefore id=84 xy=1,4 horizontal=False pixel=172,858 hp=2 goal=20",
+        "CHAPTER5_AUDIT FishAfter id=84 xy=1,4 horizontal=False pixel=172,858 hp=1 goal=20",
+        "CHAPTER5_AUDIT collected id=84 goal=19 hudDuringFlight=20 hudAfterArrival=19",
+        "CHAPTER5_CAPSULE_SCREEN_FALL id=79 horizontal=False from=0,3 to=0,2",
+        "CHAPTER5_GARDEN_EFFECTS_OK 78 GameplayScreen event frames"
+      ],
+      "frames": [
+        {
+          "level": 201,
+          "file": "Reservoir-Capsules.png",
+          "phase": "powerFall",
+          "phaseTime": 1.1400001049041748,
+          "sha256": "4c1532e83338469169ab2d6aa0639621856c785433a4fbadd683790ab850a336"
+        },
+        {
+          "level": 201,
+          "file": "Capsules-00.png",
+          "phase": "powerFall",
+          "phaseTime": 0.9500000476837158,
+          "sha256": "bb2c86e17a2468d972fa6856ea06b8383841ef9f52083e981c14fbbc7447aca9"
+        },
+        {
+          "level": 201,
+          "file": "Capsules-01.png",
+          "phase": "powerFall",
+          "phaseTime": 0.9890909790992737,
+          "sha256": "a49098236e1e4f7423c53d1db77e1c0e671c9b9b03584494a29972c1f011a09b"
+        },
+        {
+          "level": 201,
+          "file": "Capsules-02.png",
+          "phase": "powerFall",
+          "phaseTime": 1.0281819105148315,
+          "sha256": "0035bad9707e8151e7919ba56bb94639c36ff88423aa0352a6944974ebec5184"
+        },
+        {
+          "level": 201,
+          "file": "Capsules-03.png",
+          "phase": "powerFall",
+          "phaseTime": 1.0672727823257446,
+          "sha256": "7bc7fbbfe6e367981a0415342f6eeac9da98035a809125425dedcd09402df0b0"
+        },
+        {
+          "level": 201,
+          "file": "Capsules-04.png",
+          "phase": "powerFall",
+          "phaseTime": 1.1063636541366577,
+          "sha256": "7cedf44f0781a9fffa7ff591edd0b82d284b0410d79a42d76b8c64eefaff1dbe"
+        },
+        {
+          "level": 201,
+          "file": "Capsules-05.png",
+          "phase": "powerFall",
+          "phaseTime": 1.1454546451568604,
+          "sha256": "9695038db220a1396b3613ca2b84fa69414f9eb52782e2141b1f582480b6f4a1"
+        },
+        {
+          "level": 201,
+          "file": "Capsules-06.png",
+          "phase": "powerFall",
+          "phaseTime": 1.1845455169677734,
+          "sha256": "da13da30d392fdf8f1da34ab38cb093064ce4b8e47d1d12c40a2ab1aafaf9084"
+        },
+        {
+          "level": 201,
+          "file": "Capsules-07.png",
+          "phase": "powerFall",
+          "phaseTime": 1.2236363887786865,
+          "sha256": "22bcd36f1280dfdaad2261509e83eb9e6bc69dd50339436934ebca685c7663ef"
+        },
+        {
+          "level": 201,
+          "file": "Capsules-08.png",
+          "phase": "powerFall",
+          "phaseTime": 1.2627272605895996,
+          "sha256": "e71caa10aec62093ba4d9c30ca200cc9c95c5a1a4d18526ba983a3a21c196b10"
+        },
+        {
+          "level": 201,
+          "file": "Capsules-09.png",
+          "phase": "powerFall",
+          "phaseTime": 1.3018182516098022,
+          "sha256": "95d67398d2736c9fbbc5d0f004b5fc5114da088b96db7ad6493930f9398a1869"
+        },
+        {
+          "level": 201,
+          "file": "Capsules-10.png",
+          "phase": "powerFall",
+          "phaseTime": 1.3409091234207153,
+          "sha256": "25fe68ba78506147600ab01f4be53f126ed3131f3ff04ff40367419a570d6890"
+        },
+        {
+          "level": 201,
+          "file": "Capsules-11.png",
+          "phase": "powerFall",
+          "phaseTime": 1.380000114440918,
+          "sha256": "45a1e8141b9e9ed65df42deea3b9d044e75f720a33fc27ba35ad3dd5c8662a1a"
+        },
+        {
+          "level": 201,
+          "file": "CapsuleBefore.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "43874c7a6863e98bb05c89852a0d21186cbd1d3f94ae2d5a6a401350bbdfc3e9"
+        },
+        {
+          "level": 201,
+          "file": "CapsuleLid.png",
+          "phase": "powerFall",
+          "phaseTime": 0.9900000095367432,
+          "sha256": "7c8941120181b58da237c5f9022808c5095384d4aeb5cba292fe9cc999c1f1eb"
+        },
+        {
+          "level": 201,
+          "file": "CapsuleAfter.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "a6ded1f84e4477b9faa7b9797f6d96bf22c9a6d17f6193bdfb906a64444d394c"
+        },
+        {
+          "level": 201,
+          "file": "FishLaunch.png",
+          "phase": "powerFall",
+          "phaseTime": 1.1100000143051147,
+          "sha256": "6ec68494b39badf8b98a26232f377da7bb33156d5b95c34448a681fd83c285d8"
+        },
+        {
+          "level": 201,
+          "file": "FishBefore.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "6bf92a4c5fe48cee1b8b67b02a3fa9add96089ba4f575711f8ba44445a66cfea"
+        },
+        {
+          "level": 201,
+          "file": "FishAfter.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "b6ff6b6e51e8dcc248ec4b7dc128d458e915065b544bc441c9a0aa797a71a57b"
+        },
+        {
+          "level": 201,
+          "file": "FishCollection.png",
+          "phase": "powerFall",
+          "phaseTime": 1.1800000667572021,
+          "sha256": "cc541db66107750bfb1b0db614ae9815e097a075401b8e9cca3d70baf7e76dcc"
+        },
+        {
+          "level": 201,
+          "file": "FishFlight.png",
+          "phase": "idle",
+          "phaseTime": 0.36559200286865234,
+          "sha256": "571fd157b69e086e25a1ecc26ddc4341ef8cfc91b33f838b7807948a25db8fc1"
+        },
+        {
+          "level": 201,
+          "file": "FishCounted.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "bb25f41e78a3fe9017ee18648192c3d771f0f30ace255aec4c9e85ae5d53309b"
+        },
+        {
+          "level": 201,
+          "file": "FallingCapsule.png",
+          "phase": "powerFall",
+          "phaseTime": 0.446823388338089,
+          "sha256": "6f7bd81f16d4fe2a3eec77ebdd996bc4fdee0d36ba9817203ba29143c9bb1228"
+        },
+        {
+          "level": 231,
+          "file": "Bloom-Capture.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.17999999225139618,
+          "sha256": "531af7d21952a22e7376e247715902b7c4f095a2f421a90914b92749cf4642e3"
+        },
+        {
+          "level": 231,
+          "file": "Capture-00.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.0,
+          "sha256": "be8cb8d0558fa1ea40557ce31b5daddfc807034aa3788dd3404541407aca91aa"
+        },
+        {
+          "level": 231,
+          "file": "Capture-01.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.04545454680919647,
+          "sha256": "2ac3d708356fb003fb336bb79c0b2ea2eea28dd3dd8b92957eb83f5a0c894adc"
+        },
+        {
+          "level": 231,
+          "file": "Capture-02.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.09090909361839294,
+          "sha256": "a7d06d154ac98534bb069bf7c767b82cd7579396623701ef7e9d40e90c56ca80"
+        },
+        {
+          "level": 231,
+          "file": "Capture-03.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.13636364042758942,
+          "sha256": "3ac5a9e04cc0170c2fe46b1186ece28c3e047193ed1b89c8af7f092155e279dc"
+        },
+        {
+          "level": 231,
+          "file": "Capture-04.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.1818181872367859,
+          "sha256": "62119993b515d1dd36e160c39e463cfc2571a8262f2d40f849f4970fdb311030"
+        },
+        {
+          "level": 231,
+          "file": "Capture-05.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.22727273404598236,
+          "sha256": "7ef5353334a1b96a5bc80e03563010f5c8bd53a35cc2468f8fa5beab7e0ec592"
+        },
+        {
+          "level": 231,
+          "file": "Capture-06.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.27272728085517883,
+          "sha256": "1c737f5970c8e94b9aaa49d7c11f814544cae4ea6990843c279464f811c3b08c"
+        },
+        {
+          "level": 231,
+          "file": "Capture-07.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.3181818127632141,
+          "sha256": "bdf8fe2e1718f05cacd3075a3510c7221b52dc9dc298e3182a20c50fe3200eb1"
+        },
+        {
+          "level": 231,
+          "file": "Capture-08.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.3636363744735718,
+          "sha256": "a4ed6cea912b01677aede5865f5593dd386155b11b408e0c8064d3a752df710e"
+        },
+        {
+          "level": 231,
+          "file": "Capture-09.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.40909090638160706,
+          "sha256": "fa972ad7e6fddb92195b93b0ba5dacb244e0b68d5a40991cbfb99d998a40c000"
+        },
+        {
+          "level": 231,
+          "file": "Capture-10.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.4545454680919647,
+          "sha256": "48f6c975d47821c690199337d91054b4bdd8def87b98069e863ccadc50eaf96d"
+        },
+        {
+          "level": 231,
+          "file": "Capture-11.png",
+          "phase": "bloomCapture",
+          "phaseTime": 0.49900001287460327,
+          "sha256": "aed0b5dd623d822a0c0db20b0f35c9f7f22714841c9df9da34775c085e24f461"
+        },
+        {
+          "level": 231,
+          "file": "Bloom-Release.png",
+          "phase": "powerFall",
+          "phaseTime": 0.25999999046325684,
+          "sha256": "943743ce27eb1f5703d170de37949c823cf89296ee981addfa878c7a64d3871d"
+        },
+        {
+          "level": 231,
+          "file": "Release-00.png",
+          "phase": "powerFall",
+          "phaseTime": 0.020000001415610313,
+          "sha256": "52634951f145c733b31260237cb0056086f16043f82474996151f341483b965c"
+        },
+        {
+          "level": 231,
+          "file": "Release-01.png",
+          "phase": "powerFall",
+          "phaseTime": 0.06090909242630005,
+          "sha256": "9c1ab3334a0049608b58cbdb2b947336bf9af7c9866737152c0f2e370b6b8dfb"
+        },
+        {
+          "level": 231,
+          "file": "Release-02.png",
+          "phase": "powerFall",
+          "phaseTime": 0.10181818157434464,
+          "sha256": "4ebbca7200ccd2499ebf7612adb5e534acb6221795d01362d194bfb899d2d232"
+        },
+        {
+          "level": 231,
+          "file": "Release-03.png",
+          "phase": "powerFall",
+          "phaseTime": 0.14272727072238922,
+          "sha256": "356c30b08e054b273fc0cec52ad3a9ec2c9dd75d99f1de0fcab5e8e0360bc89c"
+        },
+        {
+          "level": 231,
+          "file": "Release-04.png",
+          "phase": "powerFall",
+          "phaseTime": 0.1836363673210144,
+          "sha256": "e68f579cd6db77ce887dc921e5a202b822347b2ebf967648d4a81a19f8b399a4"
+        },
+        {
+          "level": 231,
+          "file": "Release-05.png",
+          "phase": "powerFall",
+          "phaseTime": 0.2245454490184784,
+          "sha256": "d1c550e66725f401a3f483cdf61dc6471280fec948fc498efc016f124ec15388"
+        },
+        {
+          "level": 231,
+          "file": "Release-06.png",
+          "phase": "powerFall",
+          "phaseTime": 0.26545456051826477,
+          "sha256": "4e29526ef182376e1d0d22dbacd5837cd7dd402af78a435550759251ef59c622"
+        },
+        {
+          "level": 231,
+          "file": "Release-07.png",
+          "phase": "powerFall",
+          "phaseTime": 0.30636364221572876,
+          "sha256": "bbb3c0660e3519c1a4bae2060bda5d3e9eb1231fe0af95b11c42d61fa56b724f"
+        },
+        {
+          "level": 231,
+          "file": "Release-08.png",
+          "phase": "powerFall",
+          "phaseTime": 0.34727275371551514,
+          "sha256": "65c454d023a56aa19a87c633d2a49338afddfb8ccc0746cbcd0b8d60c7f94fc9"
+        },
+        {
+          "level": 231,
+          "file": "Release-09.png",
+          "phase": "powerFall",
+          "phaseTime": 0.38818180561065674,
+          "sha256": "bdb8f11bff2c1506a0ba12f20640c3b0e613370f092a8db1cabaf11346fffc22"
+        },
+        {
+          "level": 231,
+          "file": "Release-10.png",
+          "phase": "powerFall",
+          "phaseTime": 0.4290909171104431,
+          "sha256": "7cd2b5359f1c03246e63a3cde3dba4ee21a3898b7b044cd6c78773f345ddf7b8"
+        },
+        {
+          "level": 231,
+          "file": "Release-11.png",
+          "phase": "powerFall",
+          "phaseTime": 0.4699999988079071,
+          "sha256": "5b9e02e79afe11a2cb37d946400ef7bf5ea188fc020cca99ac3a2c18719b3961"
+        },
+        {
+          "level": 231,
+          "file": "Bloom-Landed.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "14219c9559e49f2b8c38ac101214e8208392ad143599ee2a3b6c72c17fd7ee26"
+        },
+        {
+          "level": 235,
+          "file": "Briar-Flat.png",
+          "phase": "idle",
+          "phaseTime": 0.0,
+          "sha256": "6aa4aed71d6bdcecacd7f8d278aaf1e314da5ae527773b57e3c35069e9d4f510"
+        },
+        {
+          "level": 235,
+          "file": "Briar-Rise.png",
+          "phase": "powerFall",
+          "phaseTime": 0.12999999523162842,
+          "sha256": "7222b586b7f44f34326f6749b4ebc338e4e4cf51126f82b77d9d0c6f7debb681"
+        },
+        {
+          "level": 235,
+          "file": "Rise-00.png",
+          "phase": "powerFall",
+          "phaseTime": 0.0,
+          "sha256": "d55a80e8ae0cceafe01118a9497c6de18e64c154cdeb1b1109d3c55d04333469"
+        },
+        {
+          "level": 235,
+          "file": "Rise-01.png",
+          "phase": "powerFall",
+          "phaseTime": 0.0,
+          "sha256": "d55a80e8ae0cceafe01118a9497c6de18e64c154cdeb1b1109d3c55d04333469"
+        },
+        {
+          "level": 235,
+          "file": "Rise-02.png",
+          "phase": "powerFall",
+          "phaseTime": 0.0427272766828537,
+          "sha256": "e3b9bb0c580c71ae0e75e10462590305919859ae9d116f0bb9ce02efadab06b8"
+        },
+        {
+          "level": 235,
+          "file": "Rise-03.png",
+          "phase": "powerFall",
+          "phaseTime": 0.08909091353416443,
+          "sha256": "c15e722f2490e84161f62274bb3d2729e9979bdefc25e1493f6b0c55439da35d"
+        },
+        {
+          "level": 235,
+          "file": "Rise-04.png",
+          "phase": "powerFall",
+          "phaseTime": 0.13545455038547516,
+          "sha256": "56b426e8532937196b0e63a6a6222ced215a7ee1b2f715b1e32a850158b4be9d"
+        },
+        {
+          "level": 235,
+          "file": "Rise-05.png",
+          "phase": "powerFall",
+          "phaseTime": 0.1818181872367859,
+          "sha256": "b7912a0aed956aaa8f46c6b23c6e697a77d0f4de2b71fcfd51c11f786c6f5e23"
+        },
+        {
+          "level": 235,
+          "file": "Rise-06.png",
+          "phase": "powerFall",
+          "phaseTime": 0.22818182408809662,
+          "sha256": "856c58084abb2459b84fc9396b9521322530c4a91b330084277bb2ac6daa32ad"
+        },
+        {
+          "level": 235,
+          "file": "Rise-07.png",
+          "phase": "powerFall",
+          "phaseTime": 0.27454546093940735,
+          "sha256": "bfeebb3d693822b331d4588f2896e0cca6c2564d017bef09e6c2d13ee5965d5a"
+        },
+        {
+          "level": 235,
+          "file": "Rise-08.png",
+          "phase": "powerFall",
+          "phaseTime": 0.3209091126918793,
+          "sha256": "2d21a466b7bed111a329ed5b2f6d08249fd837aebe839b8ae6c680a3851afbf8"
+        },
+        {
+          "level": 235,
+          "file": "Rise-09.png",
+          "phase": "powerFall",
+          "phaseTime": 0.3672727346420288,
+          "sha256": "ebce76da575a2feabded62fbd6b6771edeacbce090c512c9a026422b7a6a272a"
+        },
+        {
+          "level": 235,
+          "file": "Rise-10.png",
+          "phase": "powerFall",
+          "phaseTime": 0.41363638639450073,
+          "sha256": "7e30b69f9bbb05f5074ebaff259d1bda2d900eff8efaa602f4919aab51283e9e"
+        },
+        {
+          "level": 235,
+          "file": "Rise-11.png",
+          "phase": "powerFall",
+          "phaseTime": 0.46000000834465027,
+          "sha256": "227879ad790f2f783e2ef39ca4bb8dfa766a652864f8452252063690ef8b5ba8"
+        },
+        {
+          "level": 235,
+          "file": "Briar-LidFlight.png",
+          "phase": "powerFall",
+          "phaseTime": 0.3199999928474426,
+          "sha256": "80d133a7a9a94904a81647440207a89c43bea23115ea0a994642afbe5fc4b8bc"
+        },
+        {
+          "level": 235,
+          "file": "Briar-Clear.png",
+          "phase": "powerFall",
+          "phaseTime": 0.5714285373687744,
+          "sha256": "03a5f88797fac992a7cbcca9f7c35203b7168c909d3e37fbabceb65965827032"
+        },
+        {
+          "level": 235,
+          "file": "Clear-00.png",
+          "phase": "powerFall",
+          "phaseTime": 0.3514285385608673,
+          "sha256": "42886bee288e31862b7b4e86bfcff00f9a9715c6a453a248371e3ca3ed62c6e1"
+        },
+        {
+          "level": 235,
+          "file": "Clear-01.png",
+          "phase": "powerFall",
+          "phaseTime": 0.3968830704689026,
+          "sha256": "31ff0a0bcbabbbaaa35038948050ea341d0efc614402a37e077ff71a2c9d3828"
+        },
+        {
+          "level": 235,
+          "file": "Clear-02.png",
+          "phase": "powerFall",
+          "phaseTime": 0.44233763217926025,
+          "sha256": "0fafe618867ab2b1f8a8a05a7d347c96fc58d9e0ac0f24c835f38e7b9b214dfe"
+        },
+        {
+          "level": 235,
+          "file": "Clear-03.png",
+          "phase": "powerFall",
+          "phaseTime": 0.48779216408729553,
+          "sha256": "c7cffab35fa0a9cbecb3922fa8d4fbc7311945c792309b07e0fba23ea5d8ec8b"
+        },
+        {
+          "level": 235,
+          "file": "Clear-04.png",
+          "phase": "powerFall",
+          "phaseTime": 0.5332467555999756,
+          "sha256": "03b41cd7ed42ace914049b921f9bfedce0e5f34fb51bd5b753b8e17d2104f40f"
+        },
+        {
+          "level": 235,
+          "file": "Clear-05.png",
+          "phase": "powerFall",
+          "phaseTime": 0.5787012577056885,
+          "sha256": "1e07178ca244907d53a07dd3833ec76d72a00dbe2a5b58bae666d49972f7702d"
+        },
+        {
+          "level": 235,
+          "file": "Clear-06.png",
+          "phase": "powerFall",
+          "phaseTime": 0.6241558194160461,
+          "sha256": "9f381bc4e71ccc823793187b6fcab36c47aa5dd04609233bc27057b019ad6291"
+        },
+        {
+          "level": 235,
+          "file": "Clear-07.png",
+          "phase": "powerFall",
+          "phaseTime": 0.6696103811264038,
+          "sha256": "b825099ed4e322473c1b8960c1a4c93307fa07e7988a0495d018131cb1659486"
+        },
+        {
+          "level": 235,
+          "file": "Clear-08.png",
+          "phase": "powerFall",
+          "phaseTime": 0.7150648832321167,
+          "sha256": "d4906c9ed4b3b18026c45fed49dafcc5c9d113f433b16bf43689521be28682ea"
+        },
+        {
+          "level": 235,
+          "file": "Clear-09.png",
+          "phase": "powerFall",
+          "phaseTime": 0.7605194449424744,
+          "sha256": "c5ae49190df17cb5930acf148da5f5950bac539e658b30bf6d73b5ee29bbb435"
+        },
+        {
+          "level": 235,
+          "file": "Clear-10.png",
+          "phase": "powerFall",
+          "phaseTime": 0.805974006652832,
+          "sha256": "76821c8254e2c574ef14598bd4cd0065b981578722c8715efa91c825fc14b9a8"
+        },
+        {
+          "level": 235,
+          "file": "Clear-11.png",
+          "phase": "powerFall",
+          "phaseTime": 0.8514285087585449,
+          "sha256": "48111453cdb7144e373f7cac586c32a26e429adb4d18cd0749dca8554cdc963c"
+        }
+      ]
+    },
+    "attemptDerivedSettlement": {
+      "log": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Settlement-20261204T150953.log",
+      "sha256": "cdf111909c26a2ecd862af98fc9b33c941a16ff847b17986308ac38da2016fda",
+      "acceptedMarker": "CAMPAIGN_SETTLEMENT_PASS 100 profiles, 15 wins",
+      "file": "AttemptSettlement.json",
+      "sha256Results": "bf9864cb972d2ad1963fe511bcc0790c13597d6733f1efcb7276ae025e01f1a2",
+      "profiles": 100,
+      "wins": 15,
+      "exhausted": 85,
+      "turns": 2219
+    }
+  },
+  "difficulty": {
+    "levels": 100,
+    "configuredSeeds": 300,
+    "forwardAttempts": 900,
+    "forwardClears": 136,
+    "forwardCheckpointRestores": 19724,
+    "routeClears": 300,
+    "routeCheckpointRestores": 4179,
+    "receipt": "DifficultyEvidence.json"
+  },
+  "renderedRoutes": "RenderedRoutes.json",
+  "openingRecapture": "OpeningRecapture.json",
+  "affectedLevels": {
+    "plateFirstHit": [
+      235,
+      240,
+      245,
+      250
+    ],
+    "flowerLanding": [
+      231,
+      232,
+      233,
+      234,
+      239,
+      240,
+      242,
+      244,
+      246,
+      249
+    ]
+  },
+  "presentationChanges": "All 100 baseline routes cleared. The post-fix screen runs for the four plate boards and ten flower boards are identified separately in RenderedRoutes.json.",
+  "androidReceipt": "Android/README.md",
+  "finalAndroidReceipt": "Android/GardenCorrection/README.md"
+}

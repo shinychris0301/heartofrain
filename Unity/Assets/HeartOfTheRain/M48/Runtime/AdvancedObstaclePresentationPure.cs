@@ -8,6 +8,8 @@ namespace HeartOfTheRain.M46 {
         static readonly string[] CrystalDamagedKeys={"crystalBaseDamaged","crystalMiddleDamaged","crystalTopDamaged"};
         public readonly Dictionary<string,Vector2> goalTargets=new Dictionary<string,Vector2>();
         bool AdvancedBody(List<DrawSprite> list,Piece p,BoardStep step,float age,float time){
+            if(p.family==StormBellArtwork.Family){DrawStormBell(list,p,step,age,time);return true;}
+            if(p.family==ChapterSevenArtwork.Case){DrawDiamondCase(list,p,age,time);return true;}
             if(ReferenceObstacleBody(list,p,step,age,time))return true;
             if(p.family!="crystal"&&p.family!="emerald"&&p.family!="cabinet"&&p.family!="pod"&&p.family!="safe"&&p.family!="laser")return false;
             var hit=ActiveDamage(step,p.id,age);
@@ -93,7 +95,7 @@ namespace HeartOfTheRain.M46 {
             }
             if(p.family=="laser"){
                 if(GuardianSeal442)return GuardianBody442(list,p,hit,t,time);
-                if(laserPowerBarriers&&(hit==null||hit.afterHP>0||t<0)){
+                if(laserPowerBarriers&&!ConcealedByBlueprint(p,true)&&(hit==null||hit.afterHP>0||t<0)){
                     float width=p.x;if(width>0){
                         var ray=Draw(list,"primitive","laserBeam401",time,(p.x-1)*.5f,p.y+.5f,8);ray.sx=width;ray.sy=.055f;ray.red=1;ray.green=.06f;ray.blue=.04f;ray.alpha=.85f;ray.masked=true;
                         var core=Draw(list,"primitive","laserBeam401",time,(p.x-1)*.5f,p.y+.5f,9);core.sx=width;core.sy=.017f;core.red=1;core.green=.76f;core.blue=.60f;core.masked=true;
@@ -126,6 +128,14 @@ namespace HeartOfTheRain.M46 {
         static Vector2 FlightPoint(GoalCollection c,float t,Vector2 target){
             var origin=new Vector2(c.x+c.offsetX,c.y+c.offsetY);
             float duration=c.arrival-c.launch,side=target.x<origin.x?-1:1;
+            if(c.family==ChapterFiveArtwork.Fish){
+                // The bottle breaks at contact. Its freed fish puffs and holds at the
+                // impact cell before starting the visible trip to its objective.
+                float hold=duration*.5f;
+                if(t<=hold)return origin;
+                t-=hold;
+                duration-=hold;
+            }
             bool ghost=c.family=="ghost",jewel=c.family=="lockergem",spirit=c.family=="pod"||ghost||jewel;
             float riseTime=jewel?.19f:ghost?.34f:.28f,riseHeight=jewel?.68f:ghost?1.05f:.7f;
             if(spirit&&t<riseTime)return new Vector2(origin.x,origin.y+riseHeight*Ease(t/riseTime));
@@ -138,10 +148,17 @@ namespace HeartOfTheRain.M46 {
         void CollectionEffects(List<DrawSprite> list,BoardStep step,float time){
             foreach(var c in step.collections){
                 float age=time-c.launch,duration=c.arrival-c.launch;if(age<0||age>duration+.25f)continue;
+                bool frost=c.family=="frosttrellis";
                 Vector2 target;if(!goalTargets.TryGetValue(c.family,out target))target=new Vector2((columns-1)*.5f,rows+1.6f);
+                if(c.family=="goldenegg"){
+                    GoldenEggFlight(list,c,target,age,duration,step.collections.Count>=6);
+                    continue;
+                }
                 if(age>=duration){
                     var d=c.family=="rainlight"?Draw(list,"animation","Obstacle_Rainlight_Collect",age-duration,target.x,target.y,72,.8f):Draw(list,"body","collectionGlint",0,target.x,target.y,72,.55f+.4f*Ease((age-duration)/.25f));
-                    d.visualDuration=.25f;d.alpha=1-(age-duration)/.25f;d.uiOverlay=true;continue;
+                    d.visualDuration=.25f;d.alpha=1-(age-duration)/.25f;
+                    if(frost)ColorEffect(d,frostLight,d.alpha*.72f);
+                    d.uiOverlay=true;continue;
                 }
                 var pos=FlightPoint(c,age,target);float u=Mathf.Clamp01(age/duration);
                 bool ghost=c.family=="ghost",spirit=c.family=="pod"||ghost;
@@ -150,15 +167,59 @@ namespace HeartOfTheRain.M46 {
                     (c.family=="sword"?SwordShelfScale:.55f)*(1+.28f*Mathf.Sin(Mathf.PI*u))*(1-.48f*Mathf.Pow(u,5));
                 string bodyKey = c.family == "sword" ? "sword_1" : c.family == "camera" || c.family == "syrupbottle" || c.family == "pumpkin" || c.family == "cistern" || c.family == "millcart" || c.family == "ironseal" ? c.family + "_1" : ghost ? "ghostSpirit325" :
                     spirit ? "waterSpirit" : CabinetColors431 ? "cabinetLight431" : "rainlight";
-                if(c.family=="sculpture")bodyKey="sculpture_1";
+                if(c.family==StormBellArtwork.Family){
+                    bodyKey=StormBellArtwork.Bell;
+                    scale=Mathf.Lerp(.84f,.47f,Ease(u));
+                }
+                else if(c.family==ChapterSevenArtwork.Guardian || c.family==ChapterSevenArtwork.Case){
+                    bodyKey=c.family==ChapterSevenArtwork.Guardian ? ChapterSevenArtwork.Exposed : ChapterSevenArtwork.Jewel;
+                    scale=Mathf.Lerp(c.family==ChapterSevenArtwork.Case ? 1.65f : 1f,.48f,Ease(u));
+                }
+                else if(c.family=="sculpture")bodyKey="sculpture_1";
+                else if(c.family==LinenSproutArtwork.Family){
+                    bodyKey=LinenSproutArtwork.Free;
+                    scale=Mathf.Lerp(.95f,.48f,Ease(u));
+                }
                 else if(c.family=="lockergem"||c.family=="volt"||c.family=="launcher")bodyKey=c.family;
+                else if(frost){bodyKey="frostShard_3";scale*=.46f;}
+                else if(c.family=="watchlantern")bodyKey="watchlantern_1";
+                else if(c.family=="snow")bodyKey="snow";
+                else if(c.family==BoardModel.RewardCoin){
+                    bodyKey="coin_1";
+                    scale=Mathf.Lerp(.88f,.40f,Ease(u));
+                }
+                else if(c.family=="blossomreel"||c.family=="petal")bodyKey=c.family;
+                else if(c.family==ChapterFiveArtwork.Fish){
+                    bodyKey=ChapterFiveArtwork.FreeFish;
+                    float fullSize=ChapterFourReducedMotion?1.03f:1.55f;
+                    scale=u<.5f ? Mathf.Lerp(.83f,fullSize,Ease(u/.19f)) :
+                        Mathf.Lerp(fullSize,.49f,Ease((u-.5f)/.5f));
+                }
                 if(c.family=="lockergem")scale=age<.19f?.27f+.68f*Ease(age/.19f):.95f-.54f*Ease((age-.19f)/(duration-.19f));
                 if(c.family=="sculpture")scale=1-.55f*Ease(u);
                 if(c.family=="launcher")scale*=.65f;
                 var body=Draw(list,"body",bodyKey,0,pos.x,pos.y,70,scale);
                 if(CabinetColors431&&c.family=="rainlight"){var tint=CabinetTint431(c.color);body.red=tint.r;body.green=tint.g;body.blue=tint.b;}
                 body.uiOverlay=true;body.angle=10*Mathf.Sin(age*10)*Mathf.Sin(Mathf.PI*u);
-                for(int i=1;i<=3;i++){float past=age-.07f*i;if(past<0)continue;var pt=FlightPoint(c,past,target);var glint=Draw(list,"body","collectionGlint",0,pt.x,pt.y,69,.18f-.025f*i);glint.alpha=.7f-.13f*i;glint.uiOverlay=true;}
+                if(c.family==ChapterFiveArtwork.Fish && (u<=.5f || ChapterFourReducedMotion))body.angle=0;
+                if(ChapterFourReducedMotion && (c.family=="snow" || c.family==LinenSproutArtwork.Family || c.family==ChapterSevenArtwork.Guardian || c.family==ChapterSevenArtwork.Case || c.family==StormBellArtwork.Family))body.angle=0;
+                bool coin=c.family==BoardModel.RewardCoin;
+                if(coin){
+                    body.angle=0;
+                    if(!ChapterFourReducedMotion)body.sx*=.16f+.84f*Mathf.Abs(Mathf.Cos(2*Mathf.PI*u));
+                }
+                int trailCount = coin ? (ChapterFourReducedMotion ? 0 : 1) : frost ? 2 : 3;
+                for(int i=1;i<=trailCount;i++){
+                    float past=age-.07f*i;
+                    if(past<0)continue;
+                    if(c.family==ChapterFiveArtwork.Fish && past<=duration*.5f)continue;
+                    var pt=FlightPoint(c,past,target);
+                    float trailScale=(.18f-.025f*i)*(frost ? .65f : 1);
+                    var glint=Draw(list,"body","collectionGlint",0,pt.x,pt.y,69,trailScale);
+                    glint.alpha=.7f-.13f*i;
+                    if(frost)ColorEffect(glint,frostLight,glint.alpha*.72f);
+                    glint.uiOverlay=true;
+                }
             }
         }
     }

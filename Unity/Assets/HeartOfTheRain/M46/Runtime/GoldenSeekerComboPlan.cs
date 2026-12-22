@@ -8,13 +8,13 @@ using Layout = HeartOfTheRain.M46.LiveBoardInput;
 namespace HeartOfTheRain.M46
 {
     /// <summary>Deterministic Golden Seeker combinations for the existing 2D board player.
-    /// One Golden source creates exactly two; created seekers never duplicate again.</summary>
+    /// Generated seekers fly once without duplicating again.</summary>
     public static class GoldenSeekerComboPlan
     {
         public static ReviewPlan Build(int columns,int rows,int kind,Vector2Int origin,bool blockers,
             int targetColor=5,Vector2Int? requestedTarget=null,bool rocketVertical=false,LiveBoardInput live=null)
         {
-            if(kind<17||kind>20)throw new ArgumentOutOfRangeException(nameof(kind));
+            if((kind<17||kind>20)&&kind!=BoardModel.DoubleGoldenSeekerCombo)throw new ArgumentOutOfRangeException(nameof(kind));
             return new Builder(columns,rows,kind,origin,blockers,targetColor,requestedTarget,rocketVertical,live).Build();
         }
 
@@ -96,7 +96,7 @@ namespace HeartOfTheRain.M46
                 }
             }
             HashSet<int> Available(HashSet<int> excluded)
-            {var result=new HashSet<int>();for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(!source.Contains(Key(x,y))&&!excluded.Contains(Key(x,y)))if(live==null||live.CanTarget(x,y))result.Add(Key(x,y));return result;}
+            {var result=new HashSet<int>();for(int y=0;y<r;y++)for(int x=0;x<c;x++)if(!source.Contains(Key(x,y))&&!excluded.Contains(Key(x,y)))if(live==null||live.CanAim(x,y))result.Add(Key(x,y));return result;}
             void ExcludeCross(HashSet<int> cells,int x,int y)
             {foreach(var d in CrossOffsets)if(Inside(x+d.x,y+d.y))cells.Add(Key(x+d.x,y+d.y));}
 
@@ -104,33 +104,42 @@ namespace HeartOfTheRain.M46
             List<Vector2Int> Select(HashSet<int> available,int count,float fromX,float fromY,bool differentLines=false,bool honorOverride=false)
             {
                 var result=new List<Vector2Int>();
-                if(honorOverride&&Inside(requested.x,requested.y)&&available.Remove(Key(requested.x,requested.y)))result.Add(requested);
+                if(honorOverride&&Inside(requested.x,requested.y)&&available.Remove(Key(requested.x,requested.y))){result.Add(requested);live?.Seekers?.Land(requested.x,requested.y);}
                 while(result.Count<count)
                 {
-                    int best=-1,bestPriority=0;float bestSpread=-1,bestDistance=-1;
+                    int best=-1,bestPriority=0;bool bestSame=false;float bestSpread=-1,bestDistance=-1;
                     for(int y=0;y<r;y++)for(int x=0;x<c;x++)
                     {
                         int key=Key(x,y);if(!available.Contains(key))continue;
-                        bool same=false;foreach(var q in result)if(differentLines&&(vertical?q.x==x:q.y==y))same=true;if(same)continue;
+                        bool same=false;foreach(var q in result)if(differentLines&&(vertical?q.x==x:q.y==y))same=true;
+                        // Prefer separate lanes, but a second pass can still remove
+                        // another layer. Never pick a decoy just for lane variety.
+                        if(same&&live?.Seekers==null)continue;
                         int priority=live?.SeekerTargetPriority(x,y,combo==3?color:-1)??(covered.Contains(key)?3:1);
-                        if(priority==0||priority<bestPriority)continue;
+                        if(priority==0||priority<bestPriority||same&&priority<=2)continue;
+                        if(priority==bestPriority&&same&&!bestSame)continue;
                         float spread=result.Count==0?0:float.MaxValue;
                         foreach(var q in result)spread=Mathf.Min(spread,(x-q.x)*(x-q.x)+(y-q.y)*(y-q.y));
                         float distance=(x-fromX)*(x-fromX)+(y-fromY)*(y-fromY);
-                        if(priority>bestPriority||spread>bestSpread||spread==bestSpread&&distance>bestDistance)
-                        {best=key;bestPriority=priority;bestSpread=spread;bestDistance=distance;}
+                        if(priority>bestPriority||bestSame&&!same||spread>bestSpread||spread==bestSpread&&distance>bestDistance)
+                        {best=key;bestPriority=priority;bestSame=same;bestSpread=spread;bestDistance=distance;}
                     }
-                    if(best<0)break;available.Remove(best);result.Add(new Vector2Int(best%c,best/c));
+                    if(best<0)break;available.Remove(best);result.Add(new Vector2Int(best%c,best/c));live?.Seekers?.Land(best%c,best/c);
                 }
                 return result;
+            }
+            void ChargeAndLift(int x,int y,float charge,float lift)
+            {
+                Emit(40,"GS_Charge",charge,8f/30,x,y,22,1.4f);
+                Emit(30,"RS_Focus",charge,8f/30,x,y,19,1.4f);
+                Emit(40,"GS_Lift",lift,10f/60,x,y,50,1.4f);
             }
             ReviewGoldenGroup GoldenPair(int x,int y,float charge,float form=-1,int payload=-1)
             {
                 float lift=charge+8f/30,split=lift+10f/60,departure=split+.4f,idle=0;
                 if(form>=0){Emit(40,"GS_Create",form,.3f,x,y,22,1.4f);idle=form+.3f;}
                 if(charge>idle)Emit(40,"GS_Idle",idle,charge-idle,x,y,22,1.4f);
-                Emit(40,"GS_Charge",charge,8f/30,x,y,22,1.4f);Emit(30,"RS_Focus",charge,8f/30,x,y,19,1.4f);
-                Emit(40,"GS_Lift",lift,10f/60,x,y,50,1.4f);Emit(41,"GS_Duplicate",split,.4f,x,y,50,1.4f);
+                ChargeAndLift(x,y,charge,lift);Emit(41,"GS_Duplicate",split,.4f,x,y,50,1.4f);
                 Emit(41,"GS_TwinFlash",split,20f/60,x,y,49);Emit(30,"RS_Takeoff",lift,.2f,x,y,26);Emit(40,"GS_Shadow",lift,10f/60+.4f,x,y,16,1.05f);
                 if(payload>=0)
                 {
@@ -194,6 +203,37 @@ namespace HeartOfTheRain.M46
                 }
                 activation=group.departure;launchTime=lift;
             }
+            void BuildDoubleGolden()
+            {
+                const int childCount=5;
+                const float merge=.45f,charge=.8f,lift=charge+8f/30,split=lift+10f/60,spread=.36f;
+                float departure=split+spread;
+                Emit(40,"GS_Idle",0,charge,ox,oy,22,1.4f);
+                Emit(40,"GS_Idle",0,merge,partner,partnerY,22,1.4f);
+                Tween(Emit(40,"GS_Idle",merge,charge-merge,partner,partnerY,23,1.4f),ox,oy,.35f);
+                ChargeAndLift(ox,oy,charge,lift);
+                Emit(30,"RS_Takeoff",lift,.2f,ox,oy,26);
+                Emit(40,"GS_Shadow",lift,departure-lift,ox,oy,16,1.05f);
+                Emit(41,"GS_TwinFlash",split,20f/60,ox,oy,49);
+
+                var excluded=new HashSet<int>();
+                ExcludeCross(excluded,ox,oy);
+                var targets=Select(Available(excluded),childCount,ox,oy,honorOverride:true);
+                targets.Sort((a,b)=>a.x!=b.x?a.x.CompareTo(b.x):a.y.CompareTo(b.y));
+                groups.Add(new ReviewGoldenGroup{x=ox,y=oy,departure=departure,goldenCreated=childCount,flightCount=targets.Count});
+                created=childCount;
+                for(int i=0;i<childCount;i++)
+                {
+                    int slot=i-childCount/2;
+                    float x=ox+.52f*slot,y=oy+.16f*Mathf.Abs(slot);
+                    var child=Emit(40,"GS_Flight",split,spread,ox,oy+.49f,50,1.1f);
+                    Tween(child,x,y+.49f,1.61f);child.fadeIn=.06f;
+                    if(i<targets.Count)Flight(x,y,targets[i],departure,true);
+                    else Dissolve(x,y,departure,true);
+                }
+                Cross(ox,oy,lift);
+                activation=departure;launchTime=lift;
+            }
             void BuildOrb()
             {
                 activation=.85f+8f/30;var eligible=new List<Vector2Int>();var counts=new int[6];
@@ -217,6 +257,7 @@ namespace HeartOfTheRain.M46
                 Emit(19,"OR_Channel",activation,firstDeparture-activation,ox,oy,22);Emit(19,"OR_Release",firstDeparture,8f/60,ox,oy,22);
                 Emit(21,"OR_Orbit",activation,firstDeparture-activation,ox,oy,19).ramp=.045f;Emit(21,"OR_SpinStars",activation,firstDeparture-activation,ox,oy,24).ramp=.045f;
                 Emit(20,"OR_Flash",firstDeparture,10f/60,ox,oy,26);
+                if(live?.Seekers!=null)foreach(var q in targets)live.Seekers.Launch(q.x,q.y);
                 var excluded=new HashSet<int>();foreach(var q in targets)ExcludeCross(excluded,q.x,q.y);var available=Available(excluded);
                 for(int i=0;i<targets.Count;i++)
                 {
@@ -230,7 +271,9 @@ namespace HeartOfTheRain.M46
             }
             public ReviewPlan Build()
             {
-                if(combo==3)BuildOrb();else BuildDirect();
+                if(kind==BoardModel.DoubleGoldenSeekerCombo)BuildDoubleGolden();
+                else if(combo==3)BuildOrb();
+                else BuildDirect();
                 float primary=0,lastDeparture=0;foreach(var h in hits.Values)primary=Mathf.Max(primary,h.time);foreach(var g in groups)lastDeparture=Mathf.Max(lastDeparture,g.departure);
                 // Overlapping bombs may clear the second destination early; the second carrier must still arrive and release.
                 foreach(var f in flights)primary=Mathf.Max(primary,f.start+f.travel);

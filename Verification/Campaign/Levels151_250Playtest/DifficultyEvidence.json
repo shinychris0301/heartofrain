@@ -1,0 +1,128 @@
+{
+  "unity": "2022.3.62f3",
+  "levels": 100,
+  "configuredSeeds": 300,
+  "forwardAttempts": 900,
+  "forwardClears": 136,
+  "forwardCheckpointRestores": 19724,
+  "routeClears": 300,
+  "routeCheckpointRestores": 4179,
+  "source": {
+    "checkedFiles": 196,
+    "sortedPathAndSHA256Digest": "e070f31c3c0c6bd252699601a171cde4edb75cfde6dd65b53bf98e8a05ca8812",
+    "scope": "All M46, M47 and M48 Runtime C# sources and the 100 authored level JSON files"
+  },
+  "nativeRuns": {
+    "Routes4": {
+      "log": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Routes4-20261204T150738.log",
+      "sha256": "f6a13d842e80a2d479e45b97c3f6643f7fac96cfc263bc101e512ed123122411",
+      "marker": "CHAPTER4_ROUTES 50/50"
+    },
+    "Routes5": {
+      "log": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Routes5-20261204T150703.log",
+      "sha256": "2759032dea93b094e9fd0e98a32660c90af90c13b236cdee34403dbb8af1ebee",
+      "marker": "CHAPTER5_ROUTES 50/50"
+    },
+    "Forward": {
+      "log": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Forward-20261204T150704.log",
+      "sha256": "65be20ba65110ad94b2b76f24e0b72580408701d044b41818999eb443f05efef",
+      "marker": "FORWARD_RANGE levels=100 trials=900 faults=0"
+    },
+    "Guided": {
+      "log": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Guided-20261204T150858.log",
+      "sha256": "3897458e6e1419ac9d7ced003e0fa510275a3458ae11057712403b2e8d5b3e69",
+      "marker": "GUIDED_FIRST_VISIT_WIN 185 "
+    },
+    "Capsules": {
+      "log": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\Capsules-20261204T150924.log",
+      "sha256": "6ff3b0063487fc5bb04b404bee31fb446e4a163905a950ee683dd98762d4af8a",
+      "marker": "CAPSULE_SWEEP levels=21 "
+    },
+    "L241Search": {
+      "log": "E:\\HOTR_BuildTemp\\Levels151_250Playtest\\FishSearch.log",
+      "sha256": "ea40b226990da255099e4bf00b450c6af3dc05718352c83f48dbda9e9442745f",
+      "witnesses": [
+        {
+          "seed": 241109,
+          "moves": 19,
+          "successfulSweepExpansions": 7344
+        },
+        {
+          "seed": 241037,
+          "moves": 18,
+          "successfulSweepExpansions": 11654
+        }
+      ]
+    }
+  },
+  "independentCapsuleObstructionAudit": {
+    "levels": 21,
+    "turns": 3957,
+    "horizontalFalls": 353,
+    "verticalFalls": 353,
+    "hits": 5860
+  },
+  "firstVisitWins": [
+    {
+      "level": 161,
+      "moves": 16,
+      "budget": 26,
+      "seed": 161037,
+      "sha256": "ae20d11cd0acc3bddc84d758f76eb587ab5d9bb631403385a0416b09a633a9b0"
+    },
+    {
+      "level": 181,
+      "moves": 15,
+      "budget": 25,
+      "seed": 181037,
+      "sha256": "fa29eeadf1a589a592c1eb068083ab0b5921dbcfe57e58db450900a7fb5cc598"
+    },
+    {
+      "level": 182,
+      "moves": 21,
+      "budget": 40,
+      "seed": 182037,
+      "sha256": "c7ff05a3285b4017bd5fe5fadf27e3d7b920ce1e71efe7a26628c72a0a3da894"
+    },
+    {
+      "level": 185,
+      "moves": 13,
+      "budget": 40,
+      "seed": 185037,
+      "sha256": "07e35f5d03508fce760c8674c6613ee13e328c2dc10ec533b9ca3663872758b1"
+    },
+    {
+      "level": 231,
+      "moves": 12,
+      "budget": 23,
+      "seed": 231037,
+      "sha256": "186abb02bf168cc164a204a7f6aae9fc4973d59d801708db933c1c8bc2311892"
+    },
+    {
+      "level": 235,
+      "moves": 19,
+      "budget": 38,
+      "seed": 235037,
+      "sha256": "ae182ed5660a9daf0a6b69b5a9e1e18ce8b9eb5d192c879f32a2b06e087b93b9"
+    }
+  ],
+  "firstVisitArchiveSHA256": "74253f5123ccaf570b3c3db7bf99618ba62882524f842e9c1869f04d3e6226fa",
+  "forwardArchiveSHA256": "65c0afcee9b8dd9fd8c61f5102353c413d059003d26f4bc41989156f373b446a",
+  "chapter5RetryArchiveSHA256": "4d2b0d7c1b4d97614d4627336561dc8d9897992683b5d3dc4b0c7565b56c963f",
+  "preFixStandardArchiveSHA256": "106f6790a157667b30eafe120945ae124d74574934fb1d32026dbd1aa6e0c0ca",
+  "postPresentationCorrections": {
+    "changes": [
+      "First-hit Briar thorn visibility and lid debris",
+      "Fully formed Bloom power after delivery"
+    ],
+    "previousRuntimeDigest": "65b46dc6c492b0557e0ae834132021e91cb34cd731656ad3cd3f30602b78d84d",
+    "replayedOnCurrentInputs": true,
+    "archiveMembersIdenticalToPreviousRun": {
+      "ForwardInputs.zip": 100,
+      "Chapter5RetryReplays.zip": 100,
+      "FirstVisitReplays.zip": 6
+    },
+    "forwardOutcomeAndSequenceCount": 900,
+    "completeSeedWinsRechecked": 300
+  }
+}

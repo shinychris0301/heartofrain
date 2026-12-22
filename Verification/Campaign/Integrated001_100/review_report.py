@@ -11,7 +11,7 @@ from PIL import Image,ImageDraw,ImageFont
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
-WORK=Path("E:/HOTR_BuildTemp/IntegratedCampaign361")
+WORK=Path("F:/HOTR_BuildTemp/IntegratedCampaign361")
 
 
 def digest(path):

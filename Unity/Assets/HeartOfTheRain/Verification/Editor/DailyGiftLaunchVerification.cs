@@ -24,8 +24,6 @@ namespace HeartOfTheRain.Verification
     {
         const string Key = "HOTR.DailyGiftLaunchVerification";
         const string HomeName = "Isolated Daily Gift Home";
-        const int ChestColumns = 6, ChestRows = 5, ChestFrameSize = 256;
-        const int LastChestFrame = ChestColumns * ChestRows - 1;
         const BindingFlags Instance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         static Vector2Int Size => Environment.GetEnvironmentVariable("HOTR_DAILY_GIFT_LAUNCH_NARROW") == "1"
             ? new Vector2Int(360, 800) : new Vector2Int(393, 852);
@@ -210,6 +208,28 @@ namespace HeartOfTheRain.Verification
             yield return null;
             Check(!page.IsVisible && launch.isActiveAndEnabled && home.PresentationInteractable,
                 "The normal Home update defers while the launch shield is active.");
+            step = "defer eligible gifts while restoring a saved board";
+            var idle = repository.Read();
+            var attemptId = Guid.NewGuid().ToString("N");
+            host.Service.Reserve(attemptId, 1, "gift-restore", new int[4], 0, 0);
+            host.Service.CommitStart(attemptId);
+            foreach (var phase in new[] { "Awaiting", "Purchased" })
+            {
+                var restoring = repository.Read();
+                var attempt = restoring.attempts.Single(a => a.id == attemptId);
+                attempt.continuation = new ContinueJournal { phase = phase, checkpoint = "{}" };
+                repository.Commit(restoring.revision, restoring);
+                Set(page, "nextAutoCheck", 0f);
+                var restoreOffer = (IEnumerator)typeof(DailyGiftPage).GetMethod("PrepareStartupOffer", Instance).Invoke(page, null);
+                bool finished = false;
+                page.StartCoroutine(Prepare(restoreOffer, () => finished = true));
+                while (!finished) yield return null;
+                Check(!page.IsVisible && home.PresentationInteractable && host.Service.Read().giftClaims == idle.giftClaims,
+                    "Daily Gift leaves the " + phase + " checkpoint in front and remains unclaimed.");
+            }
+            repository.Commit(repository.Read().revision, idle);
+            Set(page, "nextAutoCheck", 0f);
+            step = "presenting the deferred gift on idle Home";
             var startupOffer = (IEnumerator)typeof(DailyGiftPage).GetMethod("PrepareStartupOffer", Instance).Invoke(page, null);
             bool prepared = false;
             page.StartCoroutine(Prepare(startupOffer, () => prepared = true));
@@ -220,7 +240,7 @@ namespace HeartOfTheRain.Verification
             UnityEngine.Object.Destroy(launchOwner);
             yield return null;
 
-            step = "automatic offer with the closed gift box";
+            step = "automatic offer with the wheel chest";
             double offerDeadline = EditorApplication.timeSinceStartup + 8;
             while (WaitingForOffer(home, flow, page, service, offerDeadline)) yield return null;
             var tap = TapButton(home);
@@ -231,7 +251,8 @@ namespace HeartOfTheRain.Verification
                 "The real Daily Gift offer opens automatically with an enabled screen tap.");
             Check(!home.PresentationInteractable && host.Service.Read().giftClaims == 0 && host.Service.Read().coins == before.coins,
                 "The offer blocks Home touches and leaves the wallet untouched until the first tap.");
-            var chest = GiftNode<RawImage>(canvas, "Gift chest");
+            var design = DailyGiftDesignAssets.Load();
+            var chest = GiftNode<Image>(canvas, "Gift chest");
             var prompt = GiftNode<TMP_Text>(canvas, "Gift prompt");
             var shade = GiftNode<Image>(canvas, "Modal shade");
             Check(shade.color.r < .01f && shade.color.g < .01f && shade.color.b < .01f && shade.color.a > .5f && shade.color.a < 1f,
@@ -240,14 +261,20 @@ namespace HeartOfTheRain.Verification
             var center = RectTransformUtility.WorldToScreenPoint(null, chest.rectTransform.TransformPoint(chest.rectTransform.rect.center));
             Check(chest.isActiveAndEnabled && Mathf.Abs(center.x - Screen.width / 2f) < Screen.width * .05f &&
                 Mathf.Abs(center.y - Screen.height / 2f) < Screen.height * .15f && !string.IsNullOrWhiteSpace(prompt.text),
-                "The closed chest is centered with a readable claim prompt.");
-            Check(chest.texture && chest.texture.name == "LaunchChest" &&
-                chest.texture.width == ChestColumns * ChestFrameSize && chest.texture.height == ChestRows * ChestFrameSize,
-                "The Daily Gift chest loads its dedicated thirty-pose artwork.");
-            Check(ChestFrame(chest) == 0, "The first frame shows the fitted closed lid.");
-            string closedPrompt = prompt.text;
-            var closedCapture = Capture("DailyGift_Closed.png");
-            while (closedCapture.MoveNext()) yield return null;
+                "The wheel chest is centered over Home with a readable claim prompt.");
+            Check(chest.sprite == design.chest && chest.preserveAspect && Mathf.Approximately(chest.color.a, 1f) &&
+                !canvas.GetComponentsInChildren<RawImage>().Any(image => image.name == "Gift chest"),
+                "The visible offer uses the Prize Wheel's painted chest at full opacity.");
+            Check(Mathf.Approximately(GiftNode<Graphic>(canvas, "Warm light").color.a, .58f) &&
+                Mathf.Approximately(GiftNode<Graphic>(canvas, "Golden burst").color.a, .30f) &&
+                Mathf.Approximately(GiftNode<Graphic>(canvas, "Chest flash").color.a, 0f),
+                "The waiting chest holds the wheel's fully visible .20-second pose before its flash.");
+            Check(!canvas.GetComponentsInChildren<Image>().Any(image => image.name == "Gift prize" && image.color.a > 0) &&
+                !canvas.GetComponentsInChildren<Text>().Any(label => label.name == "Gift quantity" && label.color.a > 0),
+                "The waiting chest keeps every prize and quantity hidden until a successful claim.");
+            string waitingPrompt = prompt.text;
+            var waitingCapture = Capture("DailyGift_Waiting.png");
+            while (waitingCapture.MoveNext()) yield return null;
 
             step = "first screen tap and opening lock";
             TapScreen(tap, new Vector2(18, Screen.height - 18));
@@ -258,14 +285,18 @@ namespace HeartOfTheRain.Verification
                 "The profile receives the gift before the opening finishes.");
             page.Request("tap");
             Check(page.IsVisible && !home.PresentationInteractable, "A rapid extra tap cannot skip the opening.");
-            float openingSample = Time.unscaledTime + .40f;
-            while (Time.unscaledTime < openingSample) yield return null;
-            float rewardAlpha = GiftNode<CanvasGroup>(canvas, "Gift rewards").alpha;
-            Check(!TapButton(home).interactable && rewardAlpha > 0 && rewardAlpha < 1,
-                "The opening includes a visible intermediate reward pose while taps are locked.");
-            int openingFrame = ChestFrame(chest);
-            Check(openingFrame > 0 && openingFrame < LastChestFrame,
-                "The chest displays an intermediate hinged pose during the reveal.");
+            var openingIcon = GiftNode<Image>(canvas, "Gift prize");
+            var flash = GiftNode<Graphic>(canvas, "Chest flash");
+            var rays = GiftNode<Graphic>(canvas, "Golden burst");
+            double flashDeadline = EditorApplication.timeSinceStartup + 4;
+            while ((!openingIcon.isActiveAndEnabled || flash.color.a < .15f) &&
+                EditorApplication.timeSinceStartup < flashDeadline) yield return null;
+            Check(!TapButton(home).interactable && openingIcon.isActiveAndEnabled && openingIcon.color.a > 0 &&
+                chest.isActiveAndEnabled && chest.color.a > 0 && flash.color.a >= .15f && rays.color.a > 0,
+                "The wheel's chest, its gold rays, the flash and the rising prize overlap while taps stay locked.");
+            var sparks = GiftNode<Transform>(canvas, "Gift sparks");
+            Check(sparks.childCount == 24 && sparks.GetComponentsInChildren<Image>().All(glint => glint.sprite == design.star),
+                "The reveal uses the wheel's twenty-four gold glints.");
             var openingCapture = Capture("DailyGift_Opening.png");
             while (openingCapture.MoveNext()) yield return null;
             double openingDeadline = EditorApplication.timeSinceStartup + 5;
@@ -274,11 +305,9 @@ namespace HeartOfTheRain.Verification
             Check(tap.interactable && page.IsVisible && !home.PresentationInteractable,
                 "The completed opening waits for a new tap while Home interactions stay locked.");
             canvas = tap.GetComponentInParent<Canvas>();
-            Check(GiftNode<CanvasGroup>(canvas, "Gift rewards").alpha > .99f &&
-                GiftNode<Image>(canvas, "Gift reward DG_Coin").isActiveAndEnabled &&
-                GiftNode<TMP_Text>(canvas, "Gift prompt").text != closedPrompt,
-                "The open box displays the coin reward and a different continuation prompt.");
-            Check(ChestFrame(chest) == LastChestFrame, "The reveal settles on the fully open artwork.");
+            CheckGrantContents(canvas, offer.grant, design, preLevel);
+            Check(!chest.gameObject.activeInHierarchy && GiftNode<TMP_Text>(canvas, "Gift prompt").text != waitingPrompt,
+                "The settled reveal shows the awarded amount and a different continuation prompt.");
             var revealCapture = Capture("DailyGift_Revealed.png");
             while (revealCapture.MoveNext()) yield return null;
 
@@ -314,15 +343,13 @@ namespace HeartOfTheRain.Verification
                 tap = TapButton(home);
                 Check(page.IsVisible && tap.interactable && !home.PresentationInteractable,
                     "Reduced motion makes the revealed gift ready immediately and still requires a second tap.");
+                canvas = tap.GetComponentInParent<Canvas>();
+                CheckGrantContents(canvas, next.grant, design, preLevel);
                 if (rewardStep == 6)
                 {
-                    canvas = tap.GetComponentInParent<Canvas>();
-                    var rewards = GiftNode<CanvasGroup>(canvas, "Gift rewards");
-                    Check(rewards.alpha > .99f && rewards.GetComponentsInChildren<Image>().Count(image =>
-                        image.name.StartsWith("Gift reward ", StringComparison.Ordinal) && image.sprite) == 2,
-                        "Day seven reveals both of its configured rewards together.");
-                    Check(ChestFrame(GiftNode<RawImage>(canvas, "Gift chest")) == LastChestFrame,
-                        "Reduced motion shows the fully open artwork immediately.");
+                    Check(canvas.GetComponentsInChildren<Image>().Count(image => image.name == "Gift prize") == 2 &&
+                        !GiftNode<Image>(canvas, "Gift chest").gameObject.activeInHierarchy,
+                        "Day seven immediately presents both configured items in the settled wheel pose.");
                     var bonusCapture = Capture("DailyGift_Day7_ReducedMotion.png");
                     while (bonusCapture.MoveNext()) yield return null;
                 }
@@ -339,12 +366,26 @@ namespace HeartOfTheRain.Verification
             finished();
         }
 
-        static int ChestFrame(RawImage chest)
+        static void CheckGrantContents(Canvas canvas, RewardGrant grant, DailyGiftDesignAssets design, PreLevelAssets assets)
         {
-            var center = chest.uvRect.center;
-            int column = Mathf.FloorToInt(center.x * ChestColumns);
-            int row = Mathf.FloorToInt((1 - center.y) * ChestRows);
-            return row * ChestColumns + column;
+            var expected = new List<(Sprite sprite, int amount)>();
+            void Expect(Sprite sprite, int amount)
+            {
+                if (amount > 0) expected.Add((sprite, amount));
+            }
+            Expect(design.coin, grant.coins);
+            Expect(assets.Find("RewardStar_R2") ?? design.star, grant.stars);
+            var starters = new[] {"Rocket", "Bomb", "RainbowOrb", "GoldenSeeker"};
+            var tools = new[] {"boosterHammer", "boosterAxe", "boosterRam", "boosterAtlas"};
+            for (int i = 0; i < starters.Length; i++) Expect(assets.Find(starters[i]), grant.starting[i]);
+            for (int i = 0; i < tools.Length; i++) Expect(assets.gameplay.Get(tools[i]), grant.tools[i]);
+            var icons = canvas.GetComponentsInChildren<Image>().Where(i => i.name == "Gift prize").ToArray();
+            var quantities = canvas.GetComponentsInChildren<Text>().Where(t => t.name == "Gift quantity").ToArray();
+            Check(icons.Length == expected.Count && quantities.Length == expected.Count &&
+                expected.Select((item, i) => item.sprite && icons[i].sprite == item.sprite && icons[i].color.a > .99f &&
+                    quantities[i].color.a > .99f && int.TryParse(quantities[i].text, out int shown) &&
+                    shown == item.amount).All(matches => matches),
+                "Every item and quantity rendered by the chest matches the settled daily grant.");
         }
 
         static void Resume(HomePage home)

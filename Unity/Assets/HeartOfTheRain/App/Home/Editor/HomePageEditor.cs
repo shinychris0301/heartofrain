@@ -31,6 +31,13 @@ namespace HeartOfTheRain.App.Home.Editor
             asset.chapterTwoBackground = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/App/Journey/Art/Chapter02_GoldenHeart.png");
             asset.chapterThreeBackground = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter003.jpg");
             asset.chapterFourBackground = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter004.jpg");
+            asset.chapterSixBackground = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter006.jpg");
+            asset.chapterSevenBackground = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter007.jpg");
+            asset.chapterEightBackground = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter008.jpg");
+            asset.chapterNineBackground = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter009.jpg");
+            asset.chapterTenBackground = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter010.jpg");
+            asset.chapterElevenBackground = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter011.png");
+            asset.chapterFiveBackground = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter005.jpg");
             EditorUtility.SetDirty(asset); AssetDatabase.SaveAssets();
             Selection.activeObject = asset;
         }

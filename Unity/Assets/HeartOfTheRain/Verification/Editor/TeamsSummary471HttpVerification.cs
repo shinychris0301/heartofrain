@@ -158,7 +158,7 @@ namespace HeartOfTheRain.Verification {
             Check(uri.Scheme=="http"&&uri.Host=="127.0.0.1"&&uri.Port>0&&connection.actualBackend&&!connection.replayEnabled&&!connection.providersEnabled&&!connection.productionEnabled,"Only disposable actual loopback backend accepted");
             Check(Regex.IsMatch(connection.runId??"","\\A[a-f0-9]{32}\\z"),"Fresh owned fixture identifier required");
             vaultRoot=Path.GetFullPath("../.verification-cache/Launch82/TeamsSummary471/"+connection.runId);
-            if(!vaultRoot.StartsWith("E:\\",StringComparison.OrdinalIgnoreCase)||Directory.Exists(vaultRoot))throw new InvalidOperationException("Fresh E drive vault required");
+            if(!vaultRoot.StartsWith("F:\\",StringComparison.OrdinalIgnoreCase)||Directory.Exists(vaultRoot))throw new InvalidOperationException("Fresh E drive vault required");
             Directory.CreateDirectory(vaultRoot); profiles=Digest(Path.Combine(Application.persistentDataPath,"Profiles")); server=Digest(Path.Combine(Application.persistentDataPath,"ServerReview")); settings=Digest("ProjectSettings");
             hadLanguage=PlayerPrefs.HasKey(GameLocale.PreferenceKey); language=PlayerPrefs.GetInt(GameLocale.PreferenceKey,-1);
             deadline=EditorApplication.timeSinceStartup+180; stack.Push(Flow()); EditorApplication.update+=Tick;

@@ -1,0 +1,32 @@
+# Chapter 4 player review
+
+The later obstacle redesign has the current artwork and motion captures. The player attempts, difficulty ratings and earlier obstacle comparisons below document this gameplay review. [Current obstacle redesign](../ObstacleRedesign/README.md)
+
+The follow-up review covers levels 151–200 and the obstacles the chapter introduces. The original source frames and videos establish the timing of selected contacts, blocks, and releases. Golden Heart keeps its own carved wood, brass, frost, rose quartz, and floral artwork. The stage-by-stage report records the move budget, sampled clear rate, and the objective or passage that shaped the attempt. [Difficulty by level](Difficulty.md) · [All source opening records](../ReferenceAudit.json)
+
+| Obstacle | Interaction revised |
+| --- | --- |
+| Frost Trellis | A hit damages the pane it reaches. Different contacts in a cascade can deepen the same crack. On a missed move, that pane heals one stage. Breaking a pane fully shatters its connected wall. The contents emerge behind the local shards. [Frost analysis and captures](FrostTrellis.md) |
+| Blossom Reel | A qualifying hit retracts the head by one cell. The final compression releases a moving front that deals one hit along its lane and lays collectible petals on eligible cells. The wave can pass over a permanent Coil, charge it, and continue without putting a petal underneath it. The fixed brass winding block, moving flower, and spring each have a distinct shape. [Reel analysis and captures](BlossomReel/README.md) |
+| Watch Lantern | A lit lantern holds an immediately adjacent power in its row. A directly struck lantern frees the power, remains dim until the next paid move, and can relight. The lateral catch effect, glass fragments, and light in the lantern show the stage of that interaction. [Lantern analysis and captures](WatchLantern/README.md) |
+
+Rain Coil Volts and Launcher pods now have individual trajectories and arrival effects. Spirit Chests conceal the Knights until the chest retires. Kingfisher Sculptures, Cameras, and Lockers scatter fragments appropriate to their materials. The Launcher’s collar mesh no longer emits a Unity geometry error, and the Volt goal remains visible after idle texture eviction. [Source interactions and captures](SourceEffects/README.md)
+
+The first-visit guides now use the live board on levels 161, 181, 182, and 185. The tests cover the guided input, one move per accepted gesture, deferred starting boosters, and ordinary controls on retry. Tools also recognize an exposed petal bed on an empty cell. The stage scan found no Hammer, Ram, Axe, or Atlas unlock tutorials in this range. [Tutorial screenshots and checks](Tutorials/README.md)
+
+## Reading the results
+
+The difficulty sample scores the visible board and commits each move before seeing refill results. All 150 attempts reached a result, with 21 clears and 129 normal move-limit losses. A separate set of 150 winning replays verified that every standard and retry seed can be cleared within its move budget. [Player-attempt records](UnityAttempts.json) · [Difficulty by level](Difficulty.md) · [Route results](../RouteResults.json)
+
+The opening gallery includes a fresh Unity GameplayScreen capture and a verified standard-seed replay clear for each of the 50 stages. The reference audit checks the definition and source hashes for every published pair. [Opening gallery](../Gallery.html) · [Capture manifest](../CaptureManifest.json)
+
+One LDPlayer guest ran 11 full Android attempts through Home, board input and win or loss settlement. It covered levels 151, 152, 153, 160, 161, 169, 181, 182, 185, 190 and 200 with accelerated board playback. Levels 181, 182 and 185 cleared. Each win awarded 50 coins and one star. Each loss consumed one life. The focused Windows captures show the effects at their normal playback speed. [LDPlayer results](LDPlayerReview.json) · [Level 182 guide on Android](LDPlayer/L182-Opening.webp) · [Level 185 guide on Android](LDPlayer/L185-Opening.webp)
+
+Golden Heart holds eligible powers on both sides of a Lantern and leaves powers below it available. The reference establishes lateral capture and availability above the Lantern. It leaves the two-side and lower-side cases unresolved, along with target preference when several Cameras can bind a power. [Lantern source qualifications](WatchLantern/README.md) · [Camera and other source checks](SourceEffects/README.md)
+
+## Runtime changes
+
+- Pane damage, recovery and release, Reel contacts, and Lantern state. [ChapterFourFrostWalls.cs](../../../../Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterFourFrostWalls.cs) · [BoardModel.cs](../../../../Unity/Assets/HeartOfTheRain/M46/Runtime/BoardModel.cs) · [ChapterFourObstacles.cs](../../../../Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterFourObstacles.cs) · [TurtlePowerPlayback51.cs](../../../../Unity/Assets/HeartOfTheRain/M46/Runtime/TurtlePowerPlayback51.cs)
+- Obstacle artwork and impact cues. [ChapterFourArtwork.cs](../../../../Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterFourArtwork.cs) · [ChapterFourEffects.cs](../../../../Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterFourEffects.cs) · [ChapterThreeEffects.cs](../../../../Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterThreeEffects.cs) · [RainCoilArtwork.cs](../../../../Unity/Assets/HeartOfTheRain/M48/Runtime/RainCoilArtwork.cs) · [AdvancedObstaclePresentationPure.cs](../../../../Unity/Assets/HeartOfTheRain/M48/Runtime/AdvancedObstaclePresentationPure.cs)
+- Reveal timing, animation and goal sprites. [BoardPlayback.cs](../../../../Unity/Assets/HeartOfTheRain/M46/Runtime/BoardPlayback.cs) · [BoardPresentation.cs](../../../../Unity/Assets/HeartOfTheRain/M46/Runtime/BoardPresentation.cs) · [M46AtlasBank.cs](../../../../Unity/Assets/HeartOfTheRain/M46/Runtime/M46AtlasBank.cs) · [GameplayScreen.cs](../../../../Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayScreen.cs) · [GameplayHUD.cs](../../../../Unity/Assets/HeartOfTheRain/M47/Runtime/GameplayHUD.cs)
+- First-visit guidance and the petal tool fix. [ChapterFourMatchLesson.cs](../../../../Unity/Assets/HeartOfTheRain/M47/Runtime/ChapterFourMatchLesson.cs) · [OpeningMatchLesson.cs](../../../../Unity/Assets/HeartOfTheRain/M47/Runtime/OpeningMatchLesson.cs) · [ObstacleIntroductionRules.cs](../../../../Unity/Assets/HeartOfTheRain/App/PreLevel/Runtime/ObstacleIntroductionRules.cs) · [BoosterRulesPure.cs](../../../../Unity/Assets/HeartOfTheRain/Boosters/Runtime/BoosterRulesPure.cs)

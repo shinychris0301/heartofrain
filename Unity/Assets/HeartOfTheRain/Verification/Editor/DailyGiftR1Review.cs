@@ -11,6 +11,7 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
 using HeartOfTheRain.App.Home;
+using HeartOfTheRain.App.PreLevel;
 using HeartOfTheRain.App.Profile;
 using HeartOfTheRain.App.FirstStart;
 using HeartOfTheRain.App.AppSettings;
@@ -55,9 +56,9 @@ namespace HeartOfTheRain.Verification {
         static Dictionary<string,RectTransform> Nodes=>Field<Dictionary<string,RectTransform>>(page,"nodes");
         static RectTransform Visible(string name)=>Field<Canvas>(page,"canvas").GetComponentsInChildren<RectTransform>()
             .FirstOrDefault(node=>node.name==name&&node.gameObject.activeInHierarchy);
-        static Text CoinAmount=>Visible("Claim coin reward")?.GetComponent<Text>();
-        static bool CoinEffectVisible(string name){var node=Visible(name);var graphic=node?node.GetComponent<Graphic>():null;return graphic&&graphic.color.a>.01f;}
-        static bool CoinsInFlight()=>Enumerable.Range(1,7).Any(i=>CoinEffectVisible("Reward transfer coin "+i));
+        static Text GiftAmount=>Visible("Gift quantity")?.GetComponent<Text>();
+        static Image GiftIcon=>Visible("Gift prize")?.GetComponent<Image>();
+        static Button GiftTap=>Visible("Tap Daily Gift")?.GetComponent<Button>();
         static void Render(DailyGiftView v){typeof(DailyGiftPage).GetField("view",Private).SetValue(page,v);typeof(DailyGiftPage).GetMethod("Render",Private).Invoke(page,null);}
         static DailyGiftView Fixture(int step=0,bool claimed=false)=>new DailyGiftView{schedule=host.Schedule,development=true,claims=step+(claimed?1:0),offer=new GiftOffer{step=step,claimed=claimed,grant=host.Schedule.days[step].Copy()}};
         static void Capture(string file){Directory.CreateDirectory(Output);typeof(HomeLevelButtonReview).GetMethod("Capture",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{home,Path.Combine(Output,file)});report.frames.Add(file);}
@@ -71,12 +72,19 @@ namespace HeartOfTheRain.Verification {
                 page.Show();
                 Check(!Nodes.ContainsKey("preview")&&Nodes["claim"].GetComponent<Button>().interactable,"Direct local gifts show a claimable reward without preview copy");
             }finally{economy.SetValue(host,previousMode);}
-            var before=host.Service.Read();page.Show();page.Request("claim");var amount=CoinAmount;page.Request("claim");var after=host.Service.Read();
+            var before=host.Service.Read();page.Show();page.Request("claim");var amount=GiftAmount;page.Request("claim");var after=host.Service.Read();
             Check(after.coins==before.coins+50&&after.giftClaims==1,"Double claim credits exactly 50 coins once");
-            Check(amount&&amount==CoinAmount&&amount.text=="+50"&&!CoinsInFlight()&&!CoinEffectVisible("Reward hero coin"),"Reduced motion keeps one static +50 across the duplicate claim");
-            Check(Visible("Reward wallet balance")?.GetComponent<Text>().text==HomeLayoutEngine.CompactNumber(after.coins),"Reduced motion shows the saved wallet total immediately");
-            Check(Nodes["claim"].GetComponent<Button>().interactable&&Nodes["claim-label"].GetComponent<Text>().text==DailyGiftDesignText.T("done"),"Confirmed gift offers Done");Check(!Nodes["hero"].Find("Collection effects"),"Reduced motion has no transient effects");Nodes["claim"].GetComponent<Button>().onClick.Invoke();Check(!page.IsVisible&&!CoinAmount,"Done returns to Home and clears the claim receipt");
-            day++;authority.Offline=true;page.Show();Check(!Nodes["claim"].GetComponent<Button>().interactable,"Unavailable offer cannot claim");page.Request("claim");Check(host.Service.Read().giftClaims==1&&host.Service.Read().pendingGift==null&&!CoinAmount,"Failed confirmation cannot grant a reward or show coin feedback");authority.Offline=false;page.Request("claim");Check(host.Service.Read().giftClaims==2&&host.Service.Read().starting[0]==before.starting[0]+1&&!CoinAmount,"Retry grants the Rocket-only reward without coin feedback");
+            Check(amount&&amount==GiftAmount&&amount.text=="50"&&GiftIcon&&GiftIcon.sprite==DailyGiftDesignAssets.Load().coin&&
+                GiftTap.interactable,"Reduced motion keeps the settled 50-coin prize across the duplicate claim");
+            Check(home.State.coins==after.coins,"Home projects the confirmed wallet total");
+            GiftTap.onClick.Invoke();
+            Check(page.IsVisible&&!GiftAmount&&Nodes["claim"].GetComponent<Button>().interactable&&
+                Nodes["claim-label"].GetComponent<Text>().text==DailyGiftDesignText.T("done"),"Acknowledging the prize restores the claimed calendar and its Done control");
+            Nodes["claim"].GetComponent<Button>().onClick.Invoke();
+            Check(!page.IsVisible&&home.PresentationInteractable,"Done returns to interactive Home");
+            day++;authority.Offline=true;page.Show();Check(!Nodes["claim"].GetComponent<Button>().interactable,"Unavailable offer cannot claim");page.Request("claim");Check(host.Service.Read().giftClaims==1&&host.Service.Read().pendingGift==null&&!GiftAmount,"Failed confirmation cannot grant a reward or show a chest");
+            authority.Offline=false;page.Request("claim");Check(host.Service.Read().giftClaims==2&&host.Service.Read().starting[0]==before.starting[0]+1&&
+                GiftIcon&&GiftIcon.sprite==home.GetComponent<HomeLevelFlow>().assets.Find("Rocket")&&GiftAmount.text=="1","Retry shows the one Rocket actually credited");
             page.Hide();for(int i=2;i<7;i++){day++;page.Show();page.Request("claim");page.Hide();}
             after=host.Service.Read();Check(after.giftClaims==7&&after.coins==before.coins+375&&after.starting[2]==before.starting[2]+1,"Seven-day sequence includes both Day 7 rewards");
             day++;page.Show();Check(Nodes["hero-day"].GetComponent<Text>().text==DailyGiftDesignText.Day(1),"Existing cycle restarts only on next authoritative day");page.Hide();
@@ -122,38 +130,41 @@ namespace HeartOfTheRain.Verification {
                 index++;next=EditorApplication.timeSinceStartup+.18;coinDeadline=next+5;return;
             }
             if(index==34){
-                Check(Nodes["hero"].Find("Collection effects").GetComponentsInChildren<Image>().Length==14,"Confirmed success uses fourteen bounded glints");
-                var layer=Visible("Claim coin reward reveal");
-                Check(layer&&CoinAmount&&CoinAmount.text=="+50"&&CoinEffectVisible("Reward hero coin")&&Visible("Reward coin wallet"),
-                    "Confirmed coins use the illuminated reward and a visible wallet");
-                Check(layer.GetComponentsInChildren<Graphic>(true).All(graphic=>!graphic.raycastTarget),"Coin feedback does not intercept taps");
+                var layer=Visible("Reward chest reveal");
+                var chest=Visible("Gift chest")?.GetComponent<Image>();
+                Check(layer&&chest&&chest.sprite==DailyGiftDesignAssets.Load().chest&&Visible("Gift sparks").childCount==24,
+                    "Confirmed coins are presented with the wheel chest and twenty-four stars");
+                Check(layer.GetComponentsInChildren<Graphic>(true).All(graphic=>!graphic.raycastTarget),"Reward decoration does not intercept taps");
                 Capture("Collection_Confirmed_Day1.png");index++;return;
             }
             if(index==35){
-                if(!CoinsInFlight()){
-                    if(EditorApplication.timeSinceStartup>coinDeadline)throw new TimeoutException("Daily Gift coin flight was not sampled");
+                if(!GiftAmount||GiftAmount.color.a<.85f){
+                    if(EditorApplication.timeSinceStartup>coinDeadline)throw new TimeoutException("Daily Gift prize was not sampled");
                     return;
                 }
-                Capture("Collection_Day1_Coin_Transfer.png");
-                var amount=CoinAmount;
+                Check(GiftIcon.sprite==DailyGiftDesignAssets.Load().coin&&GiftAmount.text=="50"&&!GiftTap.interactable,
+                    "The wheel reveal presents the confirmed amount while waiting for the motion to settle");
+                Capture("Collection_Day1_Award.png");
+                var amount=GiftAmount;
                 var before=host.Service.Read();
                 page.Request("claim");
                 var after=host.Service.Read();
-                Check(after.coins==before.coins&&after.giftClaims==before.giftClaims&&amount==CoinAmount&&CoinsInFlight(),
-                    "Duplicate claim during flight preserves the wallet and does not restart the coin animation");
+                Check(after.coins==before.coins&&after.giftClaims==before.giftClaims&&amount==GiftAmount&&!GiftTap.interactable,
+                    "Duplicate claim during the reveal preserves the wallet and the visible prize");
                 index++;return;
             }
             if(index==36){
-                if(!CoinEffectVisible("Wallet arrival glow")){
-                    if(EditorApplication.timeSinceStartup>coinDeadline)throw new TimeoutException("Daily Gift wallet impact was not sampled");
+                if(!GiftTap.interactable){
+                    if(EditorApplication.timeSinceStartup>coinDeadline)throw new TimeoutException("Daily Gift acknowledgement did not unlock");
                     return;
                 }
-                Capture("Collection_Day1_Wallet_Arrival.png");page.Hide();
-                var glints=Nodes["hero"].Find("Collection effects");
-                Check((!glints||!glints.gameObject.activeSelf)&&!CoinAmount&&!CoinsInFlight(),"Dismissal clears collection and coin effects synchronously");
+                Capture("Collection_Day1_Settled.png");GiftTap.onClick.Invoke();
+                Check(page.IsVisible&&!GiftAmount&&!Visible("Reward chest reveal")&&Nodes["claim"].gameObject.activeInHierarchy,
+                    "Acknowledging the chest clears the reveal and restores the calendar");
+                page.Hide();
                 page.Show();index++;next=EditorApplication.timeSinceStartup+1;return;
             }
-            Check(!Nodes["hero"].Find("Collection effects")&&!CoinAmount,"Reopened page has no stale reward effects");Capture("Reopened.png");page.Hide();Finish(0);
+            Check(!Visible("Reward chest reveal")&&!GiftAmount,"Reopened page has no stale reward effects");Capture("Reopened.png");page.Hide();Finish(0);
         }catch(Exception e){report.error=e.ToString();try{if(home&&page&&page.IsVisible)Capture("Failure.png");}catch(Exception){}Finish(1);}}
         static void Finish(int code){report.status=code==0?"PASS_NATIVE_DAILY_GIFT_R1":"FAIL_NATIVE_DAILY_GIFT_R1";Directory.CreateDirectory(Output);File.WriteAllText(Path.Combine(Output,"Native_Review.json"),JsonUtility.ToJson(report,true));EditorApplication.update-=Tick;Application.logMessageReceived-=Log;SceneManager.sceneLoaded-=Isolate;GameLocale.Select(originalLocale);SessionState.EraseBool(Key);View().GetType().GetProperty("selectedSizeIndex",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance).SetValue(View(),previous);var group=Group();for(int i=Sizes.Length-1;i>=0;i--)group.GetType().GetMethod("RemoveCustomSize").Invoke(group,new object[]{first+i});EditorApplication.Exit(code);}
     }

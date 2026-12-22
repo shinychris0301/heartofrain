@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -36,13 +37,18 @@ namespace HeartOfTheRain.Verification {
             public string status="RUNNING",utc,unity,activeSizeGroup,waitingFor,progressUtc;public int phase,staleOwnSizesRemoved;
             public string scope="Native pinned-Unity Editor Play Mode, actual M65 FirstStartPage/PracticeBoardView, UGUI ExecuteEvents pointer callbacks and live model/animation. Actual queued fall timings and finite start/mid/end poses are checked with a separate BoardPresentation, preserving the live presenter and authoritative board. All tutorial/campaign/settings storage is memory-only. Explicit pointer dispatch tests recognizer behavior including release without an intermediate Drag event; it is not physical touch, Android input-delivery, performance or visual certification.";
             public bool isolatedProfile,ordinaryPreferencesPreserved;public int checks,width,height;
-            public List<Case> cases=new List<Case>();public List<string> errors=new List<string>();
+            public List<Case> cases=new List<Case>();public List<string> errors=new List<string>(),captures=new List<string>();
         }
         static readonly string[] Names={"match_standard_drag","rocket_standard_drag","match_release_without_moved","rocket_release_without_moved","ten_pixel_drag_is_not_swap","below_cell_threshold_is_not_swap","wrong_owner_cannot_release","focus_cancels_then_valid_drag","disable_cancels_then_valid_drag","multitouch_drains_then_valid_drag","two_taps_still_match"};
         static Report report;static Case current;static FirstStartPage first;static FirstStartSession session;static PlayerProfileHost host;static string profileId;
         static int phase,index;static double began,next,actionAt,playBegan,lastProgress;static bool finished;
+        static IEnumerator artReview;
+        static bool ArtMode=>SessionState.GetBool(Key+".art",false);
         static TutorialGesture88Verification(){if(SessionState.GetBool(Key,false))Attach();}
-        public static void Run(){
+        public static void Run()=>Begin(false);
+        public static void RunArt()=>Begin(true);
+        static void Begin(bool art){
+            SessionState.SetBool(Key+".art",art);
             SessionState.SetBool(Key,true);SessionState.SetInt(Key+".locale",GameLocale.Current);
             for(int i=0;i<PreferenceKeys.Length;i++){SessionState.SetBool(Key+".pref."+i,PlayerPrefs.HasKey(PreferenceKeys[i]));SessionState.SetInt(Key+".value."+i,PlayerPrefs.GetInt(PreferenceKeys[i],int.MinValue));}
             EditorSceneManager.OpenScene("Assets/HeartOfTheRain/App/FirstStart/Scenes/M65_First_Start.unity");
@@ -60,7 +66,7 @@ namespace HeartOfTheRain.Verification {
             }}selected.SetValue(view,previous);SessionState.SetInt(Key+".staleRemoved",removed);
         }
         static void SetSize(){SessionState.SetString(Key+".group",ActiveGroup);CleanupStaleSizes();var group=Group();var view=View();var p=view.GetType().GetProperty("selectedSizeIndex",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance);int count=(int)group.GetType().GetMethod("GetTotalCount").Invoke(group,null);SessionState.SetInt(Key+".previous",(int)p.GetValue(view));SessionState.SetInt(Key+".custom",count);var a=typeof(Editor).Assembly;var size=Activator.CreateInstance(a.GetType("UnityEditor.GameViewSize"),BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,new object[]{Enum.Parse(a.GetType("UnityEditor.GameViewSizeType"),"FixedResolution"),720,1600,"HOTR Tutorial88"},null);group.GetType().GetMethod("AddCustomSize").Invoke(group,new[]{size});p.SetValue(view,count);}
-        static void Attach(){report=new Report{utc=DateTime.UtcNow.ToString("o"),unity=Application.unityVersion,activeSizeGroup=SessionState.GetString(Key+".group",ActiveGroup),staleOwnSizesRemoved=SessionState.GetInt(Key+".staleRemoved",0),waitingFor="Enter Play Mode"};began=EditorApplication.timeSinceStartup;Save();SceneManager.sceneLoaded+=Loaded;EditorApplication.update+=Tick;Application.logMessageReceived+=Log;}
+        static void Attach(){report=new Report{utc=DateTime.UtcNow.ToString("o"),unity=Application.unityVersion,activeSizeGroup=SessionState.GetString(Key+".group",ActiveGroup),staleOwnSizesRemoved=SessionState.GetInt(Key+".staleRemoved",0),waitingFor="Enter Play Mode"};if(ArtMode)report.scope="Native Unity Editor Play Mode of the actual first-start page at 720x1600, an isolated memory profile, and programmatically dispatched UGUI input. Captures demonstrate rendered practice art in the Editor.";began=EditorApplication.timeSinceStartup;Save();SceneManager.sceneLoaded+=Loaded;EditorApplication.update+=Tick;Application.logMessageReceived+=Log;}
         static void Loaded(Scene scene,LoadSceneMode mode){
             var page=UnityEngine.Object.FindFirstObjectByType<FirstStartPage>();if(!page)return;page.reviewAlways=true;page.VerificationStore=new Store();
             host=page.home.GetComponent<PlayerProfileHost>();if(!host)host=page.home.gameObject.AddComponent<PlayerProfileHost>();var profile=PlayerProfile.New(new[]{5,5,3,2});profileId=profile.playerId;host.VerificationRepository=new MemoryProfileRepository(profile);host.VerificationAuthorityFactory=_=>new UnavailableGiftAuthority();host.VerificationLivesClock=()=>1000;
@@ -133,6 +139,91 @@ namespace HeartOfTheRain.Verification {
             Check(current.timedFallMotions>0,"Accepted tutorial match includes positively timed refill motion");
             Check(JsonUtility.ToJson(session.Board.Checkpoint())==modelBefore,"Independent queued-pose sampling preserves the authoritative board checkpoint");
         }
+        static SpriteRenderer[] PracticeArt(){
+            var practice=first.GetComponent<PracticeBoardView>();
+            var stage=Field<Transform>(practice,"world");
+            return stage.GetComponentsInChildren<SpriteRenderer>().Where(item=>item.enabled&&item.sprite).ToArray();
+        }
+        static Func<bool> OriginalPowerClipVisible(int atlas,string clipName){
+            var boards=first.assets.Gameplay.boards;
+            var manifest=JsonUtility.FromJson<HeartOfTheRain.M05.SpriteManifest>(boards.powerManifests[atlas].text);
+            var clip=manifest.clips.Single(entry=>entry.name==clipName);
+            var frames=new HashSet<string>(Enumerable.Range(clip.start,clip.count).Select(frame=>$"p/{atlas}/{frame}"));
+            string pathSuffix="/"+boards.powerResources[atlas]+".png";
+            return ()=>PracticeArt().Any(item=>frames.Contains(item.sprite.name)&&
+                AssetDatabase.GetAssetPath(item.sprite.texture).EndsWith(pathSuffix,StringComparison.Ordinal));
+        }
+        static void CheckOpeningArt(){
+            var art=PracticeArt();
+            Check(art.Any(item=>item.name=="Practice board surface"&&item.sprite.name=="Active board tray"),"The practice surface uses the live campaign tray");
+            var practice=first.GetComponent<PracticeBoardView>();
+            var mask=Field<Transform>(practice,"world").GetComponentInChildren<SpriteMask>();
+            Check(mask&&mask.sprite&&mask.sprite.name=="Playable cell mask","The practice sprite mask uses the live campaign cell geometry");
+            var expected=new[]{"Tile_Leaf","Tile_Heart","Tile_Sun","Tile_WaterDrop"};
+            var tiles=art.Select(item=>AssetDatabase.GetAssetPath(item.sprite.texture))
+                .Where(path=>Path.GetFileName(path).StartsWith("Tile_",StringComparison.Ordinal)).ToArray();
+            Check(tiles.All(path=>path.Contains("/HOTR_GameplayR2/Tiles/"))&&expected.All(name=>tiles.Any(path=>Path.GetFileNameWithoutExtension(path)==name)),"The rendered practice sprites use the four restored gameplay tiles");
+            var selection=first.assets.Gameplay.Get("Board_SelectionArt");
+            var hints=Nodes["practice-board"].GetComponentsInChildren<Image>().Where(item=>item.name=="Suggested move").ToArray();
+            Check(selection&&hints.Length==session.Hint.Length&&hints.All(item=>item.sprite==selection&&!item.raycastTarget)&&AssetDatabase.GetAssetPath(selection).EndsWith("/HOTR_GameplayRefresh403/Board/Board_CellSelection.png",StringComparison.Ordinal),"Practice hints use the same selection artwork as the campaign");
+        }
+        static IEnumerator CaptureArt(string name){
+            var visibility=Field<CanvasGroup>(first,"fade");
+            int stageFrame=Time.frameCount;
+            // The page updates the new stage's opacity on the next player frame.
+            do{yield return null;}while(Time.frameCount<=stageFrame+1||visibility.alpha<.999f);
+            Canvas.ForceUpdateCanvases();
+            yield return null;
+            string path=Path.Combine(Output,name+".png");
+            var previous=File.GetLastWriteTimeUtc(path);
+            ScreenCapture.CaptureScreenshot(path);
+            do{yield return null;}while(!File.Exists(path)||File.GetLastWriteTimeUtc(path)<=previous||new FileInfo(path).Length==0);
+            report.captures.Add(Path.GetFileName(path));
+        }
+        static IEnumerator VerifyArt(){
+            Check(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null,"The Play Mode editor has a graphics device");
+            Application.runInBackground=true;
+            Call("OnApplicationFocus",true);
+            first.Request("skip");
+            foreach(var lesson in new[]{FirstStartStage.Match,FirstStartStage.Rocket,FirstStartStage.Clear}){
+                Check(first.Stage==lesson,"The actual first-run page reached "+lesson);
+                session=Field<FirstStartSession>(first,"session");
+                CheckOpeningArt();
+                if(lesson==FirstStartStage.Clear){
+                    Check(session.Board.At(2,2)?.power==4,"The Clear lesson keeps its horizontal Rocket pickup");
+                    Check(OriginalPowerClipVisible(9,BoardPresentation.Idle(9))(),"The Clear lesson renders the original horizontal Rocket idle clip");
+                }
+                var opening=CaptureArt(lesson+"Opening");while(opening.MoveNext())yield return null;
+                if(lesson==FirstStartStage.Clear){
+                    var target=session.Hint.Single();var at=Centre(target);var click=Data(103,at,target);
+                    Down(click);Up(click,at);ExecuteEvents.Execute(click.pointerPress,click,ExecuteEvents.pointerClickHandler);
+                }else Standard();
+                Check(session.Busy&&session.Board.Turn==1,"Exactly one guided "+lesson+" input reached the practice board");
+                bool sawRocketCreation=false;
+                var rocketCreating=lesson==FirstStartStage.Rocket?OriginalPowerClipVisible(10,BoardPresentation.CreationClip(10)):null;
+                while(session.Busy){
+                    if(rocketCreating!=null&&!sawRocketCreation)sawRocketCreation=rocketCreating();
+                    yield return null;
+                }
+                Check(session.Solved,"The live practice animation completed "+lesson);
+                if(lesson==FirstStartStage.Rocket){
+                    Check(session.Board.Pieces.Values.Any(piece=>piece.family=="power"&&piece.power==5),"The guided vertical swap creates a vertical Rocket");
+                    float deadline=Time.unscaledTime+2f;
+                    var rocketResting=OriginalPowerClipVisible(10,BoardPresentation.Idle(10));
+                    bool restingRocket=false;
+                    do{
+                        yield return null;
+                        sawRocketCreation|=rocketCreating();
+                        restingRocket=rocketResting();
+                    }while(!restingRocket&&Time.unscaledTime<deadline);
+                    Check(sawRocketCreation,"The created Rocket plays the original appearance frames");
+                    Check(restingRocket,"The created Rocket settles on the original vertical Rocket idle clip");
+                    var created=CaptureArt("RocketCreated");while(created.MoveNext())yield return null;
+                }
+                first.Request("next");
+            }
+            Check(first.Stage==FirstStartStage.Ready,"All three practice lessons advance to the Ready page");
+        }
         static void Tick(){
             if(finished)return;
             try{
@@ -142,8 +233,9 @@ namespace HeartOfTheRain.Verification {
                 if(phase==0){first=UnityEngine.Object.FindFirstObjectByType<FirstStartPage>();report.waitingFor=!first?"M65 FirstStartPage":!first.Initialized?"FirstStart initialization":!first.IsVisible?"Visible isolated tutorial":Screen.width!=720||Screen.height!=1600?"Exact720x1600 GameView":"Memory-profile isolation";
                     if(EditorApplication.timeSinceStartup-lastProgress>=2)Save();
                     if(EditorApplication.timeSinceStartup-playBegan>45)throw new TimeoutException("Phase0 readiness exceeded45seconds: "+report.waitingFor+"; observed="+Screen.width+"x"+Screen.height+"; group="+report.activeSizeGroup);
-                    if(!first||!first.Initialized||!first.IsVisible||Screen.width!=720||Screen.height!=1600)return;host=first.home.GetComponent<PlayerProfileHost>();report.isolatedProfile=host&&host.Ready&&!host.ServerSession&&host.VerificationRepository is MemoryProfileRepository&&host.Service.Read().playerId==profileId;Check(report.isolatedProfile,"Campaign explicitly uses own memory profile with no backend session");report.waitingFor="Recognizer cases";GameLocale.Select(4);phase=1;}
+                    if(!first||!first.Initialized||!first.IsVisible||Screen.width!=720||Screen.height!=1600)return;host=first.home.GetComponent<PlayerProfileHost>();report.isolatedProfile=host&&host.Ready&&!host.ServerSession&&host.VerificationRepository is MemoryProfileRepository&&host.Service.Read().playerId==profileId;Check(report.isolatedProfile,"Campaign explicitly uses own memory profile with no backend session");report.waitingFor=ArtMode?"Practice art capture":"Recognizer cases";GameLocale.Select(4);phase=ArtMode?4:1;}
                 if(EditorApplication.timeSinceStartup-lastProgress>=2)Save();
+                if(phase==4){artReview??=VerifyArt();if(!artReview.MoveNext())Finish();return;}
                 if(phase==1){if(index>=Names.Length){Finish();return;}ResetLesson(Names[index]);phase=2;next=EditorApplication.timeSinceStartup+.25;return;}
                 if(phase==2){try{ExecuteCase();phase=3;}catch(Exception error){current.error=error.ToString();current.passed=false;index++;phase=1;}next=EditorApplication.timeSinceStartup+.1;return;}
                 if(phase==3){if(session.Busy){if(EditorApplication.timeSinceStartup-actionAt>40){current.error="Live practice animation did not settle within40seconds";index++;phase=1;}return;}try{Check(session.Solved,"Live PracticeBoardView finishes animation and solves intended lesson");Check(Field<int>(first,"dragOwner")==int.MinValue&&Field<HashSet<int>>(first,"pointers").Count==0,"Accepted gesture leaves no owning pointer");current.animationCompleted=true;current.passed=true;}catch(Exception error){current.error=error.ToString();current.passed=false;}index++;phase=1;}
@@ -152,8 +244,11 @@ namespace HeartOfTheRain.Verification {
         static void Finish(){
             if(finished)return;finished=true;report.ordinaryPreferencesPreserved=Enumerable.Range(0,PreferenceKeys.Length).All(i=>PlayerPrefs.HasKey(PreferenceKeys[i])==SessionState.GetBool(Key+".pref."+i,false)&&PlayerPrefs.GetInt(PreferenceKeys[i],int.MinValue)==SessionState.GetInt(Key+".value."+i,int.MinValue));
             if(!report.ordinaryPreferencesPreserved)report.errors.Add("Ordinary tutorial/locale preferences changed");GameLocale.Select(SessionState.GetInt(Key+".locale",4));
-            bool ok=report.errors.Count==0&&report.cases.Count==Names.Length&&report.cases.All(c=>c.passed)&&report.ordinaryPreferencesPreserved;report.status=ok?"PASS_NATIVE_TUTORIAL_GESTURE88":"FAIL_NATIVE_TUTORIAL_GESTURE88";report.waitingFor="";Save();
+            bool art=ArtMode;bool coverage=art?report.captures.Count==4:report.cases.Count==Names.Length&&report.cases.All(c=>c.passed);
+            bool ok=report.errors.Count==0&&coverage&&report.ordinaryPreferencesPreserved;
+            report.status=(ok?"PASS_":"FAIL_")+(art?"NATIVE_FIRST_START_ART":"NATIVE_TUTORIAL_GESTURE88");report.waitingFor="";Save();
             EditorApplication.update-=Tick;SceneManager.sceneLoaded-=Loaded;Application.logMessageReceived-=Log;SessionState.EraseBool(Key);
+            SessionState.EraseBool(Key+".art");
             try{var view=View();view.GetType().GetProperty("selectedSizeIndex",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance).SetValue(view,SessionState.GetInt(Key+".previous",0));var group=Group();group.GetType().GetMethod("RemoveCustomSize").Invoke(group,new object[]{SessionState.GetInt(Key+".custom",0)});}catch(Exception error){Debug.LogWarning(error.Message);}
             EditorApplication.Exit(ok?0:1);
         }

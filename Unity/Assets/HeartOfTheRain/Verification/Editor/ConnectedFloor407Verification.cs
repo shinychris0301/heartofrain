@@ -44,7 +44,7 @@ namespace HeartOfTheRain.Verification {
         }
         public static void Run(){
             r=new Report{gpu=SystemInfo.graphicsDeviceName};output=Environment.GetEnvironmentVariable("HOTR_REVIEW407_OUTPUT");
-            if(string.IsNullOrEmpty(output)||!Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("E: GPU output required");Directory.CreateDirectory(output);
+            if(string.IsNullOrEmpty(output)||!Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("F: GPU output required");Directory.CreateDirectory(output);
             int exit=1;ConnectedFloorSurface407 floor=null;
             try{
                 Need(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null,"Real graphics device required");EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);

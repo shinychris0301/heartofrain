@@ -4,8 +4,8 @@ namespace HeartOfTheRain.App.Profile {
         public Sprite chrome,close,primary,check,coin,chest,hero,star;
         public Sprite upcoming,today,collected,bonus,rocket,bomb,hammer,orb;
         public Font titleFont,bodyFont;
-        // Only art no other page uses: chrome, close, primary, check and star are shared with Home's dialogs.
-        public Sprite[] OwnedArt=>new[]{chest,hero,upcoming,today,collected,bonus,rocket,bomb,hammer,orb};
+        // Gameplay and other reward screens share the reward portraits.
+        public Sprite[] OwnedArt=>new[]{chest,hero,upcoming,today,collected,bonus};
         // Unity reloads an unloaded texture when the page next draws it.
         public void ReleaseArt(){if(!Application.isPlaying)return;foreach(var s in OwnedArt)if(s&&s.texture)Resources.UnloadAsset(s.texture);}
         public static DailyGiftDesignAssets Load()=>Resources.Load<DailyGiftDesignAssets>("HOTR_DailyGift/Design");

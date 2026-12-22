@@ -1,0 +1,54 @@
+{
+  "Before": [
+    {
+      "trial": 78,
+      "event": "emerald",
+      "roll": 0.605714,
+      "hit": 0.595953,
+      "delta": -0.009761,
+      "lastPaperSample": 34,
+      "firstDraw": 15,
+      "key": "emeraldSleeveChip419",
+      "firstDrawAge": 0.027618,
+      "framesWithEffectAndAnyPaper": 20
+    },
+    {
+      "trial": 33,
+      "event": "camera",
+      "roll": 2.3,
+      "hit": 2.361666,
+      "delta": 0.061666,
+      "lastPaperSample": 34,
+      "firstDraw": 20,
+      "key": "cameraBindingHalo",
+      "firstDrawAge": 0.066682,
+      "framesWithEffectAndAnyPaper": 15
+    }
+  ],
+  "After": [
+    {
+      "trial": 78,
+      "event": "emerald",
+      "roll": 0.605714,
+      "hit": 0.795714,
+      "delta": 0.19,
+      "lastPaperSample": 34,
+      "firstDraw": 39,
+      "key": "emeraldSleeveChip419",
+      "firstDrawAge": 0.227618,
+      "framesWithEffectAndAnyPaper": 0
+    },
+    {
+      "trial": 33,
+      "event": "camera",
+      "roll": 2.3,
+      "hit": 2.49,
+      "delta": 0.19,
+      "lastPaperSample": 34,
+      "firstDraw": 35,
+      "key": "cameraBindingHalo",
+      "firstDrawAge": 0.191692,
+      "framesWithEffectAndAnyPaper": 0
+    }
+  ]
+}

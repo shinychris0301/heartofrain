@@ -51,8 +51,8 @@ namespace HeartOfTheRain.Verification
         public static void CaptureOpenings()
         {
             Require(Application.isBatchMode, "Use an isolated Unity batch editor with graphics enabled.");
-            Require(Path.GetPathRoot(ScreenshotFolder).Equals(@"E:\", StringComparison.OrdinalIgnoreCase),
-                "Draft screenshots must be saved on E:.");
+            Require(Path.GetPathRoot(ScreenshotFolder).Equals(@"F:\", StringComparison.OrdinalIgnoreCase),
+                "Draft screenshots must be saved on F:.");
             Directory.CreateDirectory(ScreenshotFolder);
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
@@ -104,6 +104,11 @@ namespace HeartOfTheRain.Verification
                 Path.GetFullPath(Path.Combine(Root, candidate.id + ".json")), Path.GetFullPath(file), StringComparison.OrdinalIgnoreCase));
             Require(level != null, "Choose one of the authored Chapter 2 draft definitions.");
             Opening(level);
+            BeginDraftPlaytest(level.globalLevel);
+        }
+
+        static void BeginDraftPlaytest(int levelNumber)
+        {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             var scenes = EditorSceneManager.GetSceneManagerSetup().Where(scene => !string.IsNullOrEmpty(scene.path)).ToArray();
             var setup = new SavedScenes
@@ -115,7 +120,7 @@ namespace HeartOfTheRain.Verification
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             playtest = null;
             SessionState.SetString(PlaytestScenesKey, JsonUtility.ToJson(setup));
-            SessionState.SetInt(PlaytestKey, level.globalLevel);
+            SessionState.SetInt(PlaytestKey, levelNumber);
             EditorApplication.update -= StartDraftPlaytest;
             EditorApplication.update += StartDraftPlaytest;
             EditorApplication.isPlaying = true;
@@ -144,7 +149,8 @@ namespace HeartOfTheRain.Verification
             if (!EditorApplication.isPlaying) return;
             try
             {
-                if (!playtest) playtest = CreateDraftScreen(ReadDrafts(), SessionState.GetInt(PlaytestKey, 0));
+                int number = SessionState.GetInt(PlaytestKey, 0);
+                if (!playtest) playtest = number == ChapterFiveDraftLevel ? CreateChapterFiveDraftScreen() : CreateDraftScreen(ReadDrafts(), number);
                 if (!playtest.Ready) return;
                 var hud = playtest.GetComponent<GameplayHUD>();
                 hud.ContinuePressed = () => AdvanceDraft(playtest, true);
@@ -217,7 +223,7 @@ namespace HeartOfTheRain.Verification
         {
             while (game && (!game.InitializationComplete || game.Busy || game.CurrentLevel != level)) yield return null;
             if (!game) yield break;
-            var card = DraftIntroduction(game.Model.Level);
+            var card = level == ChapterFiveDraftLevel ? ChapterFiveDraftIntroduction(game.Model.Level) : DraftIntroduction(game.Model.Level);
             if (card != null)
                 game.GetComponent<GameplayHUD>().ShowObstacleIntroduction(card, () => game.SetPause(false),
                     game.ObstacleIntroductionSprite(card.ArtKey));

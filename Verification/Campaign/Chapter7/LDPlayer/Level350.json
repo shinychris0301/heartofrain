@@ -1,0 +1,69 @@
+{
+  "level": 350,
+  "opening": "Level350-opening.webp",
+  "completedBefore": 349,
+  "activeCells": 88,
+  "goals": [
+    {
+      "family": "diamondcase",
+      "count": 2
+    },
+    {
+      "family": "laser",
+      "count": 2
+    },
+    {
+      "family": "lockergem",
+      "count": 65
+    },
+    {
+      "family": "petal",
+      "count": 0
+    },
+    {
+      "family": "rainlight",
+      "count": 16
+    }
+  ],
+  "moves": 16,
+  "refillSeed": 1567166664,
+  "inputs": [
+    {
+      "gesture": {
+        "kind": "swap",
+        "ax": 5,
+        "ay": 8,
+        "bx": 6,
+        "by": 8,
+        "sx": 543.888916015625,
+        "sy": 496.388916015625,
+        "ex": 637.77783203125,
+        "ey": 496.388916015625
+      },
+      "movesLeft": 15,
+      "goals": [
+        {
+          "family": "diamondcase",
+          "count": 2
+        },
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "lockergem",
+          "count": 61
+        },
+        {
+          "family": "petal",
+          "count": 10
+        },
+        {
+          "family": "rainlight",
+          "count": 15
+        }
+      ],
+      "fingerprint": "5e237fef6a5402aa"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "test": "Unity 2022.3.62f3 in Play Mode, isolated in-memory player, saved board data only, unclaimed Daily Gift eligible",
+  "summary": "PASS. 7 Unity Play Mode checks.",
+  "tests": [
+    "First installs wait for the next UTC day. Existing saves have no new-install delay.",
+    "The real Home, pre-level, and campaign assets are available.",
+    "Eligible daily gift at launch.",
+    "No gift opened behind the load screen.",
+    "Continue is visible with Daily Gift deferred.",
+    "The Level 176 board, offer and wallet remain intact.",
+    "Captured the rendered 360 by 800 GameView in Restored176.png."
+  ],
+  "screen": "Restored176.png",
+  "screenshotHash": "fe87742b215b3b63fa0d1c11d2289e2b849654ee6b376148c5da51b128764b78"
+}

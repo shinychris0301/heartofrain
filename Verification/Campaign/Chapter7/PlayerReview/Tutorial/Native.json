@@ -1,0 +1,38 @@
+{
+  "unity": "2022.3.62f3",
+  "renderer": "GameplayScreen",
+  "size": [
+    720,
+    1600
+  ],
+  "dial": [
+    12,
+    12,
+    11
+  ],
+  "soil": [
+    70,
+    67,
+    65
+  ],
+  "moves": [
+    32,
+    31,
+    30
+  ],
+  "captionObscuresDial": false,
+  "frames": [
+    {
+      "file": "RainKey-Step1.webp",
+      "sha256": "043603a99d25d4520a454d4c786ea59f3bb4e2f0587dbed4cc71949b5a6f4222"
+    },
+    {
+      "file": "RainKey-Step2.webp",
+      "sha256": "1780391ac4947aae53d8c6291d9f40729f700e0e1043a4e451ab17d123ed62a0"
+    },
+    {
+      "file": "RainKey-Collected.webp",
+      "sha256": "e040d50996cb2c06486d428f9193a5b3794d98766df5d86c2602ec0f451f03f7"
+    }
+  ]
+}

@@ -45,13 +45,29 @@ namespace HeartOfTheRain.Verification {
             var page=UnityEngine.Object.FindFirstObjectByType<AppSettingsPage>();page.VerificationStore=new SettingsStore();
             typeof(ProfileM71Verification).GetMethod("SetupSizes",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,null);var group=Group();var asm=typeof(Editor).Assembly;var extra=Activator.CreateInstance(asm.GetType("UnityEditor.GameViewSize"),BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,new object[]{Enum.Parse(asm.GetType("UnityEditor.GameViewSizeType"),"FixedResolution"),844,390,"HOTR Account landscape layout"},null);group.GetType().GetMethod("AddCustomSize").Invoke(group,new[]{extra});EditorApplication.isPlaying=true;
         }
+        static void CheckAccountArtwork(AccountDesignAssets art)
+        {
+            var close = (TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(art.close));
+            var chrome = (TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(art.chrome));
+            close.GetSourceTextureWidthAndHeight(out int closeWidth, out int closeHeight);
+            chrome.GetSourceTextureWidthAndHeight(out int chromeWidth, out int chromeHeight);
+            Check(art.close.border == Vector4.zero && closeWidth == 1254 && closeHeight == 1254 &&
+                chromeWidth == 1392 && chromeHeight == 1130, "Original close and chrome artwork retained");
+            if (EditorUserBuildSettings.activeBuildTarget == BuildTarget.Android)
+            {
+                var android = close.GetPlatformTextureSettings("Android");
+                int limit = android.overridden ? android.maxTextureSize : close.maxTextureSize;
+                Check(art.close.texture.width == Math.Min(closeWidth, limit) && art.close.texture.width == art.close.texture.height,
+                    "Android close texture respects its configured size and aspect ratio");
+            }
+        }
         static void Check(bool ok,string message){report.checks++;if(!ok)throw new Exception(message);}
         static void Log(string message,string stack,LogType type){if(type==LogType.Error||type==LogType.Exception||type==LogType.Assert)report.error=message+"\n"+stack;}
         static void Click(string name){Field<Canvas>(settings.AccountView,"canvas").GetComponentsInChildren<Button>().Single(b=>b.name==name).onClick.Invoke();}
         static T Field<T>(object o,string key)=>(T)o.GetType().GetField(key,Private).GetValue(o);
         static void Rules(){
             for(int lang=0;lang<5;lang++){GameLocale.Select(lang);foreach(var key in new[]{"linkUnavailable","syncPending","syncFailed","localUnverified","saveUnavailable","syncFailedBadge"})Check(!AccountText.T(key).Contains("?"),"Localized availability copy retains Unicode "+lang+"/"+key);}GameLocale.Select(0);
-            Check(settings.VerificationStore is SettingsStore,"Native preference store isolated before Start");preferences=(SettingsStore)settings.VerificationStore;var art=AccountDesignAssets.Load();Check(art.chrome.border==new Vector4(186,170,186,288)&&art.primary.border==new Vector4(300,240,300,240),"Authored slice borders retained");Check(art.close.border==Vector4.zero&&art.close.texture.width==1254&&art.chrome.texture.width==1392,"Original close/chrome dimensions retained");source=new AccountFixture();settings.AccountService=source;home.NavigationRequested.Invoke("settings");Check(settings.IsVisible,"Gear opens Settings");
+            Check(settings.VerificationStore is SettingsStore,"Native preference store isolated before Start");preferences=(SettingsStore)settings.VerificationStore;var art=AccountDesignAssets.Load();Check(art.chrome.border==new Vector4(186,170,186,288)&&art.primary.border==new Vector4(300,240,300,240),"Authored slice borders retained");CheckAccountArtwork(art);source=new AccountFixture();settings.AccountService=source;home.NavigationRequested.Invoke("settings");Check(settings.IsVisible,"Gear opens Settings");
             string appearanceError;Check(Field<ProfileStore>(home.GetComponent<ProfilePage>(),"store").Select(0,"Dariya",out appearanceError),"Select isolated appearance before account review");var before=home.GetComponent<PlayerProfileHost>().Service.Read();string campaign=JsonUtility.ToJson(before);var look=JsonUtility.ToJson(home.GetComponent<ProfilePage>().Snapshot);
             settings.Request("toggle:music");settings.Request("toggle:sound");settings.Request("toggle:hints");Check(!settings.ReviewSession.Preferences.Music&&!settings.ReviewSession.Preferences.Sound&&!settings.ReviewSession.Preferences.Hints,"Existing toggles respond");
             var scroll=Field<ScrollRect>(settings,"scroll");scroll.verticalNormalizedPosition=.86f;float pos=scroll.verticalNormalizedPosition;settings.Request("save-progress");Check(settings.AccountView.IsVisible&&settings.AccountView.ScreenKey=="save","Guest opens save modal");Check(!Field<CanvasGroup>(settings,"fade").blocksRaycasts,"Settings input suspended");

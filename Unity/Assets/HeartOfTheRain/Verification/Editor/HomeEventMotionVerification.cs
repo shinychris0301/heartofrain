@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using HeartOfTheRain.App.Home;
+using HeartOfTheRain.App.Localization;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -281,6 +282,14 @@ namespace HeartOfTheRain.Verification
                 "The Wheel fills the former Wellworks slot on Home, level with Rain Cup.");
             var compactFrame = HomeLayoutEngine.Build(600, 320, state, drawer: true);
             var drawer = compactFrame.elements.ToDictionary(element => element.id);
+            Check(!portrait.ContainsKey("team-status-art") && !portrait.ContainsKey("team-status") &&
+                !drawer.ContainsKey("drawer-team-status-art") && !drawer.ContainsKey("drawer-team-status") &&
+                portrait["team"].label == GameLocale.T("Team Quest") && drawer["drawer-team"].label == portrait["team"].label,
+                "A Team Quest without a status has only its title on Home and in the drawer.");
+            state.teamStatus = "Ready";
+            var readyTeam = HomeLayoutEngine.Build(size.x, size.y, state).elements.ToDictionary(element => element.id);
+            Check(readyTeam.ContainsKey("team-status-art") && readyTeam["team-status"].text == GameLocale.T("Ready"),
+                "A Team Quest with a status keeps its localized text and backing.");
             Check(compactFrame.compact && !drawer.ContainsKey("drawer-daily") && !drawer.ContainsKey("drawer-wellworks") &&
                 drawer["drawer-cup"].y < drawer["drawer-team"].y && drawer["drawer-prize-wheel"].y == drawer["drawer-cup"].y &&
                 drawer["drawer-prize-wheel"].x < drawer["drawer-cup"].x,

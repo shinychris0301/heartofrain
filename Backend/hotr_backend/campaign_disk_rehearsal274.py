@@ -1,4 +1,4 @@
-"""Stopped SDK125 migration rehearsal on fresh E: copies, never the authority.
+"""Stopped SDK125 migration rehearsal on fresh F: copies, never the authority.
 
 This module is deliberately absent from API and service startup. Its source,
 backup and working database must all be disposable files below the project's
@@ -26,8 +26,8 @@ _CACHE = (_ROOT / '.verification-cache').resolve()
 
 def _check_path(path):
     path = Path(path).resolve()
-    need(path.drive.upper() == 'E:' and path.is_relative_to(_CACHE),
-         'e_drive_disposable_copy_required')
+    need(path.drive.upper() == 'F:' and path.is_relative_to(_CACHE),
+         'f_drive_disposable_copy_required')
     return path
 
 
@@ -96,7 +96,7 @@ class DiskRehearsal:
 @contextmanager
 def open_stopped_disk_rehearsal(source_path, backup_path, working_path,
                                 approval_sha256, pins_sha256, pins):
-    """Backup, migrate and validate a *copy* under E:; hold a nonce lock.
+    """Backup, migrate and validate a *copy* under F:; hold a nonce lock.
 
     All three paths must be distinct. Backup and working paths must be absent.
     The source is a stopped local fixture, never a live authority or VPS file.

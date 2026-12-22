@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-03",
+  "unity": "2022.3.62f3",
+  "source": "Built-in ImageGen",
+  "sourceSHA256": {
+    "PetalBed-Generated.png": "402f5247b1f5b6cbd38a50e32ede82eda762fd15c6466bd42d574b792a4abd11",
+    "PetalGoal-Generated.png": "7a4f33a3fc02d53988c1a5ea874e3a4806609e2cc0927cab581878287f0ff9f9"
+  },
+  "runtimeInputsSHA256": {
+    "Assets/HeartOfTheRain/M48/Runtime/ChapterFourArtwork.cs": "e027aee80bccdf5127dae196d1b7e5667c321c37473cca27e5f5370c9c914126",
+    "Assets/HeartOfTheRain/M48/Runtime/ChapterFourEffects.cs": "2f881e514e2343f3256a72117dcee2c313e2a6080744809ec57dc022c242bb08",
+    "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterFourPaint/petal.png": "b71523f5cc9509b23c3f0b7002dd27daed5950d314548744a0dda2769143e73b",
+    "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterFourPaint/petal.png.meta": "1f732b9750dd5474b60b8fe8eab757d49776591852e48df3368c71ac359c64b9",
+    "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterFourPaint/petalBed.png": "f551014065d3474162f111a5694984c3720bb879a00d86115d19e66bf933033a",
+    "Assets/HeartOfTheRain/M46/Resources/HOTR_ChapterFourPaint/petalBed.png.meta": "57179201ae1de917975be33f55530b9ad6054066961ad2c1c9b2a2f959dfb02b"
+  },
+  "native": {
+    "renderer": "GameplayScreen",
+    "checks": [
+      "PASS_CHAPTER4_PAINTED_ASSETS sprites=9 frostPanels=16 frostCracks=3 frostPixelsPerUnit=224",
+      "CHAPTER4_PETAL_GOAL_ART liveHud=petal preLevel=petal count=24",
+      "CHAPTER4_RENDERED_PETAL_BEDS 24 visible in Reel-LessonSettled.png",
+      "CHAPTER4_RENDERED_PETAL_RELIEF bed=(3,8) petalPixels=30 shadowPixels=40 contrast=174 controlPetals=0",
+      "CHAPTER4_RENDERED_PETAL_BEDS 24 visible in Reel-PetalBedExposed.png",
+      "PASS_CHAPTER4_EFFECT_CAPTURE frames=12 width=720 height=1600"
+    ],
+    "logSHA256": "2907f40b13099e892f0253ab360cb61b1d706822c84c289c66e17c9fa1f954bf",
+    "combined": {
+      "checkedFrames": 44,
+      "logSHA256": "5db06756714276cce8aed4a55c7925ff08da37b225c36c0fbbc166740ff02f06"
+    },
+    "campaignModel": {
+      "levels": 50,
+      "logSHA256": "35de272115455cfba78646f973df0c1ec72e2a0cf85b8d1db783f5adf622fe74"
+    }
+  },
+  "android": {
+    "versionCode": 15,
+    "fixture": {
+      "level": 182,
+      "seed": 3588570455,
+      "move": {
+        "kind": "swap",
+        "ax": 8,
+        "ay": 8,
+        "bx": 8,
+        "by": 9,
+        "sx": 825.5556030273438,
+        "sy": 496.388916015625,
+        "ex": 825.5556030273438,
+        "ey": 402.5
+      },
+      "moves": [
+        40,
+        39
+      ],
+      "openingGoals": {
+        "crate": 36,
+        "petal": 0
+      },
+      "goals": {
+        "crate": 24,
+        "petal": 24
+      },
+      "anchorsBefore": [
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          4,
+          4
+        ],
+        [
+          0,
+          5,
+          4
+        ],
+        [
+          7,
+          0,
+          4
+        ],
+        [
+          7,
+          1,
+          4
+        ],
+        [
+          7,
+          2,
+          4
+        ],
+        [
+          7,
+          6,
+          4
+        ],
+        [
+          7,
+          7,
+          4
+        ],
+        [
+          7,
+          8,
+          4
+        ]
+      ],
+      "anchorsAfter": [
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          4,
+          4
+        ],
+        [
+          0,
+          5,
+          4
+        ],
+        [
+          7,
+          0,
+          4
+        ],
+        [
+          7,
+          1,
+          4
+        ],
+        [
+          7,
+          2,
+          4
+        ]
+      ],
+      "retracted": [],
+      "released": [
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "opening": "L182-Opening.webp",
+      "settled": "L182-Settled.webp",
+      "recording": {
+        "name": "L182-Reel.mp4",
+        "duration": 7.981656,
+        "width": 540,
+        "height": 960,
+        "averageFrameRate": "40410000/718349",
+        "source": "Android screenrecord",
+        "secondsFromLaunchToTouchRequest": 1.047
+      },
+      "filesSHA256": {
+        "L182-Opening.webp": "72b12cc238812bb5a97ec8a2c1d3c0af05d5ec8c9a21dcd30e68c3370699c254",
+        "L182-Settled.webp": "97584c22879a8d7be0b1ccad6b1474ae41c1d1855d0f76920fd43594cafc37e9",
+        "L182-Reel.mp4": "5306ad0bd474b7fde835d15a090faed5d69f03a3cc46ef89ff241e5b54783f38"
+      }
+    },
+    "package": "com.heartoftherain.chapter4review",
+    "instances": 1,
+    "playbackSpeed": 1,
+    "guest": "HeartRainChapter3Text376",
+    "apk": "E:/HOTR_BuildTemp/BlossomReelReview/AndroidQA15/GoldenHeart-Chapter4-Review.apk",
+    "apkSHA256": "b1edda4850cf4cd604fb0fa07e9b1f0ba6ca117ac4819bd9bb81810fc4fdfa3e",
+    "previewSHA256": "4a06c1a8fc07d3ae1f78ecf31074fca75f7c63f21726565f5345e574408e8703"
+  },
+  "publishedSHA256": {
+    "Android-Level182-Preview.webp": "4a06c1a8fc07d3ae1f78ecf31074fca75f7c63f21726565f5345e574408e8703",
+    "Android-Level182-Settled.webp": "97584c22879a8d7be0b1ccad6b1474ae41c1d1855d0f76920fd43594cafc37e9",
+    "Comparison.webp": "e4f375b3837ec076181e9cde815e3cef086a69c7e7c7eac00df0f608e3082f3f",
+    "Unity-Level182-Exposed.webp": "e67902c4062ec4d19ba8f62f121d2522ab98e4cb9309139d9918a1955f3ff0e2",
+    "Unity-Level182-Sweep.webp": "ea4c60797e20165adcf136cba655f99fcc1d57733c3beee8f85b83c219219c1e"
+  }
+}

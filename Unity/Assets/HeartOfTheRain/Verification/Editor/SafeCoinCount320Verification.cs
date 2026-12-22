@@ -31,7 +31,7 @@ namespace HeartOfTheRain.Verification {
         public static void Run(){
             var report=new Report();string path=Environment.GetEnvironmentVariable("HOTR_REVIEW320_OUTPUT");
             try{
-                Need(!string.IsNullOrWhiteSpace(path)&&Path.GetFullPath(path).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: report path required");
+                Need(!string.IsNullOrWhiteSpace(path)&&Path.GetFullPath(path).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: report path required");
                 var source=File.ReadAllText("Assets/HeartOfTheRain/M47/Data/Levels/C01_L010.json");
                 var legacy=JsonUtility.FromJson<LevelData>(source);
                 var oldBoard=new BoardModel(legacy);oldBoard.ValidateCampaignOpening();

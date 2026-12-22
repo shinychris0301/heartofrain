@@ -1,0 +1,146 @@
+{
+  "apkSHA256": "d292828e44922868b3bab93b555a9fc5320fca0de89098a83b233839673cf7bd",
+  "instanceCount": 1,
+  "slot": 0,
+  "system": "Android 14",
+  "frameSize": "900x1600",
+  "temporaryProfiles": 2,
+  "temporaryProfilesRemovedByAndroid": true,
+  "ownerRestored": true,
+  "launchTimesMs": [
+    2017,
+    42978,
+    4131,
+    792,
+    804,
+    3113,
+    736,
+    1004
+  ],
+  "launchMetric": "Android wm_activity_launch_time for the Unity activity, excluding later gameplay loading",
+  "launchOrder": [
+    "owner",
+    "first fresh guest during Android startup",
+    "Rocket lesson restart",
+    "Level 2 restart",
+    "settings restart",
+    "second fresh guest after launcher settled",
+    "interruption restart",
+    "repeat restart"
+  ],
+  "applicationNotResponding": 1,
+  "reason": "Timed out while trying to bind",
+  "recoveredByWait": true,
+  "laterLaunchesWithoutTimeout": 6,
+  "observedAppCrashEvents": 0,
+  "otherAnrsDuringGuestStartup": 3,
+  "onboarding": [
+    "languages",
+    "music toggle",
+    "invalid gesture blocked",
+    "match",
+    "rocket creation",
+    "rocket tap",
+    "resume after relaunch",
+    "skip"
+  ],
+  "win": {
+    "level": 1,
+    "crates": 45,
+    "moves": 13,
+    "remaining": 17,
+    "combinations": [
+      "Rain Seeker + Rocket",
+      "Rainbow Orb + Rocket",
+      "Rocket + Rocket"
+    ],
+    "openingCoins": 1250,
+    "endingCoins": 1300,
+    "endingLives": 5,
+    "nextLevelAfterRestart": 2
+  },
+  "other": [
+    "Chapter book and shop navigation",
+    "settings persisted after restart",
+    "background pause and resume",
+    "starting Rocket and Rainbow Orb"
+  ],
+  "interruption": {
+    "policy": "Unfinished ordinary attempts cost one life on force-stop",
+    "livesOnRestart": 4,
+    "livesOnNextRestart": 4,
+    "startingBefore": [
+      5,
+      5,
+      3,
+      2
+    ],
+    "startingAfter": [
+      4,
+      5,
+      2,
+      2
+    ],
+    "toolsBefore": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "toolsAfter": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "toolOrder": [
+      "Hammer",
+      "Axe",
+      "Ram",
+      "Atlas"
+    ]
+  },
+  "screenMeanAbsoluteError": {
+    "StoryReturn": 0.0,
+    "AfterWin": 0.673,
+    "Cold3": 1.008,
+    "HintsOff": 0.0,
+    "FreshOpened": 0.63,
+    "Skip": 0.011,
+    "PreFresh": 0.0,
+    "ResumedGame": 0.015
+  },
+  "frameSHA256": {
+    "GuestBootCheck": "bc17bf401e5cca10d34cd991a7a8b6bf2398075c2105cf3a2656afa97b5197ab",
+    "GuestMenu": "65e2bf75e499a428d9348b6a882ab284f512f4fd66d891eb86e6c8e76e024a9d",
+    "InvalidBlocked": "8d4defe23e1fdd5bc4f42312c7709b88007afddb1cf7215caa9f58a93e657434",
+    "RocketResumed": "cb1687aa43fd4eb85f6f1da513e2c857caf75d8393aef86bcbe95dce2ea978f3",
+    "L1Rocket": "7f68c5c48663bfba8b38052071807220d842c4414f378061a41134aa353daa4a",
+    "L1SeekerRocket": "c3e686fe7b6a940a0d04a8ddc88d9380ba1851d4ed918864a6e7495fe83d764c",
+    "L1OrbRocket": "91676292a746406b53dbd5e2997b38677f04b19a4fe0abc4ce9aa22b8c586e50",
+    "L1Victory": "d80087851df1aab2267db705e7f1b14c4136e692549584b0a5acaba0e6610aa4",
+    "Cold2": "a0fdb98f951b309e8c21b02678d0e4192e4550a83785034bebb3af2630f110a5",
+    "Settings": "c9b01441764c54c41f80b9171e75fa87ebd7c238307a8f9c51ccb09dd44bbba4",
+    "Story": "c787b9fc94dfe7630fc99a4ede61ae986bb122e7657c96c5dd62fe0826e9d3cd",
+    "Store": "864896cf3bf99e31c265372f5abfd078a0b6a7c1ed5ecc4ee2a7ed70bb67a039",
+    "HintsResume": "aafbc7f4894bd9426a6ac12d207fe1d2e09c2f2d5e7ac413d491750c6c46ccbc",
+    "FreshOpened": "17732d9a1bc65105b3378f683bd1b1208bfdc99d4bf1765d466c08576d79bcdc",
+    "FreshBoosts": "e1484e70a15fa9207292f41c15f274d5d362118ad69aad1c455630dac051dfe2",
+    "AppReturn": "a0780b5a2e708d312bca173ab82a032d3758f07c0b6019ae17a1d0815c740912",
+    "ResumedGame": "52a8bedb3b4f2bf2e1eb1286af774c229998e57986aa93a29fb98f2d90139689",
+    "HammerHit": "a59a6269d5e5270664dd31329a050a3cdfee3c239d871bdae5f71b255ad4bd09",
+    "AxeHit": "3b44b7ea1dbccf053da6096f917708750e09e6ef9cda11e933412f6ca4e01846",
+    "RamHit": "ecabe633d9b0e8c23f342af015713f11ad0280c8a980b890b7987408926daa64",
+    "AtlasHit": "faf44654ccb3acdd5f4628d8137e6253904a1a5d9680a4006703b52c1351a4fe",
+    "MidContinue": "41cce03b80612e3d69e6954c8d01a89efb22b215b2cd6216b57835137358f34f",
+    "SecondHome": "4c533cba0732fbbe662897b1ec98a8d2597d742a3fac52d9c94e642bf2f081b8",
+    "Inventory": "a752500ed94b21a06f5132902c0d4a5949d07824b2b73bbe370209d9a7ddbf4c"
+  },
+  "evidenceFolder": "file:///F:/HOTR_BuildTemp/Release426QA/Device",
+  "exclusions": [
+    "real device",
+    "live payments",
+    "ad payout",
+    "online service reliability"
+  ]
+}

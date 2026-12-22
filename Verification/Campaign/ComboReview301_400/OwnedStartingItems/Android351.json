@@ -1,0 +1,1513 @@
+{
+  "attempt": "a684147c5d70d17dae46d061ff3a961e",
+  "level": 351,
+  "seed": 2567628694,
+  "playback": 1,
+  "selected": [
+    1,
+    1,
+    0,
+    0
+  ],
+  "apkSHA256": "ad64d834860670c58216f848838889acb57e165121ab107f02be12ebe2c99c13",
+  "routeSHA256": "89f5079bc38bdc705d01048729c0f4888dfff86387352ffb0cc63c43a0ec10b7",
+  "navigation": [
+    "prelevel",
+    "toggle:0",
+    "toggle:1",
+    "play"
+  ],
+  "inputs": [
+    {
+      "move": {
+        "kind": "swap",
+        "ax": 3,
+        "ay": 5,
+        "bx": 2,
+        "by": 5,
+        "sx": 403,
+        "sy": 825,
+        "ex": 310,
+        "ey": 825
+      },
+      "before": "7fbfd490d80eaeca",
+      "witness": {
+        "level": 351,
+        "turn": 1,
+        "moves": 34,
+        "status": "Playing",
+        "fingerprint": "235226e5acba3f33",
+        "goals": [
+          {
+            "family": "stormbell",
+            "count": 5
+          }
+        ],
+        "steps": [
+          {
+            "kind": "swap",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "power",
+            "plan": 2,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [
+              "stormbell"
+            ],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "settled",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          }
+        ]
+      }
+    },
+    {
+      "move": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 6,
+        "bx": 5,
+        "by": 6,
+        "sx": 497,
+        "sy": 732,
+        "ex": 590,
+        "ey": 732
+      },
+      "before": "235226e5acba3f33",
+      "witness": {
+        "level": 351,
+        "turn": 2,
+        "moves": 33,
+        "status": "Playing",
+        "fingerprint": "018e35b1595743ec",
+        "goals": [
+          {
+            "family": "stormbell",
+            "count": 5
+          }
+        ],
+        "steps": [
+          {
+            "kind": "swap",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "power",
+            "plan": 12,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [
+              "stormbell"
+            ],
+            "emitted": []
+          },
+          {
+            "kind": "power",
+            "plan": 7,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "settled",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          }
+        ]
+      }
+    },
+    {
+      "move": {
+        "kind": "tap",
+        "ax": 4,
+        "ay": 1,
+        "bx": 4,
+        "by": 1,
+        "sx": 497,
+        "sy": 1198,
+        "ex": 497,
+        "ey": 1198
+      },
+      "before": "018e35b1595743ec",
+      "witness": {
+        "level": 351,
+        "turn": 3,
+        "moves": 32,
+        "status": "Playing",
+        "fingerprint": "31ac48c492f81a7d",
+        "goals": [
+          {
+            "family": "stormbell",
+            "count": 5
+          }
+        ],
+        "steps": [
+          {
+            "kind": "power",
+            "plan": 7,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "settled",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          }
+        ]
+      }
+    },
+    {
+      "move": {
+        "kind": "swap",
+        "ax": 3,
+        "ay": 5,
+        "bx": 4,
+        "by": 5,
+        "sx": 403,
+        "sy": 825,
+        "ex": 497,
+        "ey": 825
+      },
+      "before": "31ac48c492f81a7d",
+      "witness": {
+        "level": 351,
+        "turn": 4,
+        "moves": 31,
+        "status": "Playing",
+        "fingerprint": "05575db2c29d7fb5",
+        "goals": [
+          {
+            "family": "stormbell",
+            "count": 5
+          }
+        ],
+        "steps": [
+          {
+            "kind": "swap",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "power",
+            "plan": 13,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [
+              "stormbell"
+            ],
+            "emitted": []
+          },
+          {
+            "kind": "power",
+            "plan": 4,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [
+              "stormbell"
+            ],
+            "emitted": []
+          },
+          {
+            "kind": "power",
+            "plan": 5,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [
+              "stormbell"
+            ],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "settled",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          }
+        ]
+      }
+    },
+    {
+      "move": {
+        "kind": "swap",
+        "ax": 3,
+        "ay": 5,
+        "bx": 3,
+        "by": 6,
+        "sx": 403,
+        "sy": 825,
+        "ex": 403,
+        "ey": 732
+      },
+      "before": "05575db2c29d7fb5",
+      "witness": {
+        "level": 351,
+        "turn": 5,
+        "moves": 30,
+        "status": "Playing",
+        "fingerprint": "842e4ba831e4523e",
+        "goals": [
+          {
+            "family": "stormbell",
+            "count": 5
+          }
+        ],
+        "steps": [
+          {
+            "kind": "swap",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "power",
+            "plan": 18,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [
+              "stormbell"
+            ],
+            "emitted": []
+          },
+          {
+            "kind": "power",
+            "plan": 16,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [
+              "stormbell"
+            ],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "settled",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          }
+        ]
+      }
+    },
+    {
+      "move": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 5,
+        "bx": 5,
+        "by": 5,
+        "sx": 497,
+        "sy": 825,
+        "ex": 590,
+        "ey": 825
+      },
+      "before": "842e4ba831e4523e",
+      "witness": {
+        "level": 351,
+        "turn": 6,
+        "moves": 29,
+        "status": "Playing",
+        "fingerprint": "f2c628b4f93cbfae",
+        "goals": [
+          {
+            "family": "stormbell",
+            "count": 5
+          }
+        ],
+        "steps": [
+          {
+            "kind": "swap",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "settled",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          }
+        ]
+      }
+    },
+    {
+      "move": {
+        "kind": "swap",
+        "ax": 5,
+        "ay": 4,
+        "bx": 6,
+        "by": 4,
+        "sx": 590,
+        "sy": 918,
+        "ex": 683,
+        "ey": 918
+      },
+      "before": "f2c628b4f93cbfae",
+      "witness": {
+        "level": 351,
+        "turn": 7,
+        "moves": 28,
+        "status": "Playing",
+        "fingerprint": "bdcad7338bb32dc8",
+        "goals": [
+          {
+            "family": "stormbell",
+            "count": 5
+          }
+        ],
+        "steps": [
+          {
+            "kind": "swap",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "settled",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          }
+        ]
+      }
+    },
+    {
+      "move": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 7,
+        "bx": 4,
+        "by": 8,
+        "sx": 497,
+        "sy": 639,
+        "ex": 497,
+        "ey": 545
+      },
+      "before": "bdcad7338bb32dc8",
+      "witness": {
+        "level": 351,
+        "turn": 8,
+        "moves": 27,
+        "status": "Playing",
+        "fingerprint": "02635c7f63956f05",
+        "goals": [
+          {
+            "family": "stormbell",
+            "count": 1
+          }
+        ],
+        "steps": [
+          {
+            "kind": "swap",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "power",
+            "plan": 12,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [
+              "stormbell"
+            ],
+            "emitted": [
+              "StormBellStrike"
+            ]
+          },
+          {
+            "kind": "power",
+            "plan": 4,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "power",
+            "plan": 4,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "power",
+            "plan": 7,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "settled",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          }
+        ]
+      }
+    },
+    {
+      "move": {
+        "kind": "swap",
+        "ax": 2,
+        "ay": 0,
+        "bx": 2,
+        "by": 1,
+        "sx": 310,
+        "sy": 1291,
+        "ex": 310,
+        "ey": 1198
+      },
+      "before": "02635c7f63956f05",
+      "witness": {
+        "level": 351,
+        "turn": 9,
+        "moves": 26,
+        "status": "Won",
+        "fingerprint": "11e2c4e1369d8e32",
+        "goals": [
+          {
+            "family": "stormbell",
+            "count": 0
+          }
+        ],
+        "steps": [
+          {
+            "kind": "swap",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "power",
+            "plan": 16,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [
+              "stormbell"
+            ],
+            "emitted": [
+              "StormBellStrike"
+            ]
+          },
+          {
+            "kind": "power",
+            "plan": 11,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "power",
+            "plan": 4,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          },
+          {
+            "kind": "settled",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": []
+          }
+        ]
+      }
+    }
+  ],
+  "before": {
+    "currentLevel": 351,
+    "completed": 350,
+    "coins": 2500,
+    "lives": 5,
+    "stars": 350,
+    "tools": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "starting": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "pendingChapterOpening": 0
+  },
+  "togglePixelChanges": [
+    [
+      1856,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1870,
+      0,
+      0
+    ]
+  ],
+  "started": {
+    "currentLevel": 351,
+    "completed": 350,
+    "coins": 2500,
+    "lives": 5,
+    "stars": 350,
+    "tools": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "starting": [
+      1,
+      1,
+      2,
+      2
+    ],
+    "pendingChapterOpening": 0
+  },
+  "granted": [
+    {
+      "id": 26,
+      "x": 3,
+      "y": 5,
+      "power": 4
+    },
+    {
+      "id": 17,
+      "x": 2,
+      "y": 5,
+      "power": 21
+    }
+  ],
+  "settlement": {
+    "currentLevel": 352,
+    "completed": 351,
+    "coins": 2550,
+    "lives": 5,
+    "stars": 351,
+    "tools": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "starting": [
+      1,
+      1,
+      2,
+      2
+    ],
+    "pendingChapterOpening": 0
+  },
+  "screensSHA256": {
+    "Opening.webp": "94771d9b4b815335181e907ac2e3382bd0a9fdc8798e44cf5635db776bce2876",
+    "PairSelected.webp": "1072086073aae570f103a230321f3f65a0334e72510010240e6214cd7c6620d4",
+    "Preview.webp": "ccfaa6f0d897c980e6407ecdca0940383e2326430be4aaec2e9ddde78610b66a",
+    "Result.webp": "b7546c44067093cd54b45b4e3eb8ac4642079c0cd3dc99e80e4d4fd7ac1111f8",
+    "RocketBomb.webp": "12713c6c915fbf0c93ad1286476c127099a1d17953a9ba374c4911f3cc84fdb6",
+    "RocketSelected.webp": "c3a60f17e3902b8363fdf1aff53dd975acdb6d5d8be50ec9816b9d5b44d7efa2"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "host": "Managed .NET 10 presentation timeline probe",
+  "baseline": false,
+  "routeArchiveSHA256": "63df6f424942911775023ac799a3c40fa9baae02c5b33f4b11ee9cf76fe97587",
+  "assemblySHA256": "b4a18afbfae227ad51c110cfdebda869e95e4e3ccbcf6579f1c068fd75aa980f",
+  "probeSHA256": "c4b4641a8b73592c351866057177d71d2fede8b2812d93f9f1f483c6b19e8fe6",
+  "passes": 150,
+  "moves": 2165,
+  "samples": 225141,
+  "hz": 24,
+  "invalid": 0,
+  "placements": 840,
+  "inChain": 78,
+  "early": 0,
+  "flightErrors": 0,
+  "order453": [
+    "crate",
+    "goldenegg",
+    "rainlight"
+  ],
+  "witnesses": [
+    {
+      "seed": 454173,
+      "turn": 10,
+      "x": 8,
+      "y": 3,
+      "placed": 2.8446317,
+      "cleared": 3.0046318,
+      "launch": 3.0846317,
+      "arrival": 3.5646317
+    }
+  ],
+  "faults": []
+}

@@ -11,6 +11,7 @@ using HeartOfTheRain.App.Leaderboard;
 using HeartOfTheRain.App.Localization;
 using HeartOfTheRain.App.OnlineIdentity;
 using HeartOfTheRain.App.OnlineSocial;
+using HeartOfTheRain.App.PreLevel;
 using HeartOfTheRain.App.Profile;
 using HeartOfTheRain.App.ServerGameplay;
 using HeartOfTheRain.App.ServerRewards;
@@ -190,8 +191,16 @@ namespace HeartOfTheRain.Verification {
         }
         static void Art(){
             var daily=DailyGiftDesignAssets.Load();Need(daily,"Daily art loads");var owned=daily.OwnedArt;
-            foreach(var shared in new[]{daily.chrome,daily.close,daily.primary,daily.check,daily.star,daily.coin})Need(!owned.Contains(shared),"Art other pages use is not released: "+(shared?shared.name:"none"));
-            Need(owned.All(s=>s)&&owned.Length==10,"Owned art is bound");
+            Need(owned.All(s=>s)&&owned.Length==6,"Owned calendar art is bound");
+            foreach(var shared in new[]{daily.chrome,daily.close,daily.primary,daily.check,daily.star,daily.coin,daily.rocket,daily.bomb,daily.hammer,daily.orb})
+                Need(shared&&!owned.Any(sprite=>sprite.texture==shared.texture),"Shared reward art survives page close");
+            var preLevel=AssetDatabase.LoadAssetAtPath<PreLevelAssets>("Assets/HeartOfTheRain/App/PreLevel/PreLevelAssets.asset");
+            Need(preLevel&&preLevel.gameplay,"Campaign icon registry loads");
+            Need(daily.Find("DG_Rocket")==preLevel.Find("Rocket")&&daily.Find("DG_Bomb")==preLevel.Find("Bomb")&&
+                daily.Find("DG_Orb")==preLevel.Find("RainbowOrb")&&daily.Find("DG_Hammer")==preLevel.gameplay.Get("boosterHammer"),"Calendar, launch gifts and Prize Wheel share live power and tool artwork");
+            var wellworks=WellworksDesignAssets.Load();var rainCup=RainCupDesignAssets.Load();var seeker=preLevel.Find("GoldenSeeker");
+            Need(seeker&&wellworks&&rainCup&&wellworks.Find("WW_Golden")==seeker&&rainCup.Find("WW_Golden")==seeker,
+                "Milestone and rank rewards use the live Golden Seeker");
             var leaderboard=AssetDatabase.LoadAssetAtPath<LeaderboardAssets>("Assets/HeartOfTheRain/App/Leaderboard/LeaderboardAssets.asset");
             Need(leaderboard&&!leaderboard.sprites.Any(s=>s.id.StartsWith("Portrait_",StringComparison.Ordinal)),"Review portraits have no serialized player-build edge");
             Need(leaderboard.Find("Portrait_Ivan_R2"),"Editor review still resolves its portraits");

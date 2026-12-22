@@ -1,0 +1,1830 @@
+{
+  "251": {
+    "goals": {
+      "riverfish": 8,
+      "frosttrellis": 20,
+      "petal": 0
+    },
+    "notes": "Two 10-pane trellises are single connected ice pieces. The tank and pufferfish HUD match level 201. The coincident Rocket and Bomb are visible on only this entry and have no confirmed fixed-placement source."
+  },
+  "252": {
+    "goals": {
+      "sword": 90,
+      "launcher": 2,
+      "crate": 16,
+      "floor": 40
+    },
+    "notes": "Soil remains under the nine two-cell-square Sword Racks and the lower Launcher. The upper Launcher reveals ordinary floor. The sixteen crates have one reinforcement band.",
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_12d99f98-4a48-4dbb-a32e-6da81ee2b58d/Screens/20261204T013033_081646900_Continuous_L252_A1_G1_4_after.png",
+        "sha256": "028c461901338776eae2f73a499a8743e1a609a1b3a54c0436c6b838d3797107"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_12d99f98-4a48-4dbb-a32e-6da81ee2b58d/Screens/20261204T013054_564163700_Continuous_L252_A1_G1_6_after_1.png",
+        "sha256": "8459f0507115ad1241332d629f618c6f0ecbc51639ccc69edf43e4c5de5b7c41"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_12d99f98-4a48-4dbb-a32e-6da81ee2b58d/Screens/20261204T013117_805458300_Continuous_L252_A1_G1_8_after_0.png",
+        "sha256": "70f181ce96c39df893056f3f03ac22e9a27a4c03f95637d15f714369e708c549"
+      }
+    ]
+  },
+  "253": {
+    "goals": {
+      "bloom": 27,
+      "rainlight": 24,
+      "petal": 0
+    },
+    "notes": "Two bent side beds and a separate bottom bed surround the six four-color curtains. Later reveals show the four different balloon slots.",
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_bc88fcda-c156-4f01-b059-80e927f5100f/Screens/20261204T014033_770774500_Continuous_L253_A1_G0_1_after_0.png",
+        "sha256": "acc47ee72f9407cb86de9524719cac605e27cbbb9a74f628e005bdc6a851970c"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_bc88fcda-c156-4f01-b059-80e927f5100f/Screens/20261204T014122_727074700_Continuous_L253_A1_G1_2_after_0.png",
+        "sha256": "79ed6ef3ffb45f415fbba42415d84a9fcc6752094ccaee9eedbff2f4ef699257"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_bc88fcda-c156-4f01-b059-80e927f5100f/Screens/20261204T014134_070038000_Continuous_L253_A1_G1_3_after_0.png",
+        "sha256": "e211860d8a3984d5099f06e00489a718b47043e64d9841c5bbe5caaece500975"
+      }
+    ],
+    "bloomBeds": [
+      {
+        "cells": [
+          {
+            "x": 0,
+            "y": 7
+          },
+          {
+            "x": 1,
+            "y": 7
+          },
+          {
+            "x": 2,
+            "y": 7
+          },
+          {
+            "x": 0,
+            "y": 6
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 7,
+            "y": 7
+          },
+          {
+            "x": 8,
+            "y": 7
+          },
+          {
+            "x": 8,
+            "y": 6
+          },
+          {
+            "x": 8,
+            "y": 5
+          },
+          {
+            "x": 8,
+            "y": 4
+          },
+          {
+            "x": 8,
+            "y": 3
+          },
+          {
+            "x": 8,
+            "y": 2
+          },
+          {
+            "x": 8,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 7,
+            "y": 0
+          },
+          {
+            "x": 8,
+            "y": 0
+          }
+        ]
+      }
+    ]
+  },
+  "254": {
+    "goals": {
+      "ghost": 35,
+      "launcher": 2,
+      "bloom": 15,
+      "violet": 30
+    },
+    "notes": "Each five-flower column has its own continuous gold border. The Violets show the white flower tops on both banks.",
+    "bloomBeds": [
+      {
+        "cells": [
+          {
+            "x": 0,
+            "y": 7
+          },
+          {
+            "x": 0,
+            "y": 6
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 8,
+            "y": 7
+          },
+          {
+            "x": 8,
+            "y": 6
+          },
+          {
+            "x": 8,
+            "y": 5
+          },
+          {
+            "x": 8,
+            "y": 4
+          },
+          {
+            "x": 8,
+            "y": 3
+          }
+        ]
+      }
+    ]
+  },
+  "255": {
+    "goals": {
+      "riverfish": 16,
+      "egg": 16,
+      "laser": 1,
+      "watchlantern": 2,
+      "spiketrap": 32
+    },
+    "notes": "The upper two rows of Briar Plates are beneath the four tanks. Later captures show raised spikes at those positions. The two bottom rows begin vacant over flat plates.",
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e2f51689-4726-4920-a3ee-3a4e2fbfb468/Screens/20261204T023608_588108200_Continuous_L255_A1_G4_1_after.png",
+        "sha256": "7fceb6174933d8c3b8202a3875f0fd9cb1f38f5ce7c09608709f79e0cd10ae5e"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e2f51689-4726-4920-a3ee-3a4e2fbfb468/Screens/20261204T023729_040246900_Continuous_L255_A1_G4_9_after_2.png",
+        "sha256": "fcd2b99fb6f5911e645f15ea9c052050a79143b78edd89e5f40ef6632fc680ac"
+      }
+    ]
+  },
+  "256": {
+    "goals": {
+      "bloom": 22,
+      "petal": 0,
+      "pumpkin": 10,
+      "volt": 24
+    },
+    "notes": "The two horizontal flower rows split into 2+3 and 3+2 beds. Each side column has separate three-flower beds above and below.",
+    "bloomBeds": [
+      {
+        "cells": [
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 5,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 7,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 4
+          },
+          {
+            "x": 7,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 7,
+            "y": 2
+          },
+          {
+            "x": 7,
+            "y": 1
+          },
+          {
+            "x": 7,
+            "y": 0
+          }
+        ]
+      }
+    ]
+  },
+  "257": {
+    "goals": {
+      "bloom": 22,
+      "crate": 26,
+      "millcart": 1,
+      "floor": 38
+    },
+    "notes": "The lower five rows account for all 38 soil cells, including the bottom flower beds. The two horizontal riveted planks identify the crate stage.",
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_7bcf9337-a61f-479d-ac5b-d61affcece71/Screens/20261204T024843_091824100_Continuous_L257_A1_G1_2_after_0.png",
+        "sha256": "8b61a139f442d7ed8608bafb599a0ce1ef1e83eb144718d2cfece0f0de4af1d1"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_7bcf9337-a61f-479d-ac5b-d61affcece71/Screens/20261204T025115_918405200_Continuous_L257_A1_G3_2_after_1.png",
+        "sha256": "dcdcd0fd7a72b9a9860d304d34bac8a0df263ad77cde9dcf547430d397f9ddaf"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_7bcf9337-a61f-479d-ac5b-d61affcece71/Screens/20261204T025318_727230700_Continuous_L257_A1_G4_5_after_1.png",
+        "sha256": "bbc80594b06236fa18ee653848b568b80e625333cb1c73e63affef7637e41621"
+      }
+    ],
+    "bloomBeds": [
+      {
+        "cells": [
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 6,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 5,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 8
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 7
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 0,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 8,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 1,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 7,
+            "y": 1
+          }
+        ]
+      }
+    ]
+  },
+  "258": {
+    "goals": {
+      "riverfish": 16,
+      "rainlight": 24,
+      "floor": 66
+    },
+    "notes": "Four painted cells are visible in the opening. The upper-right and lower-right curtains conceal four more each. When both cabinets have cleared, the settled board shows both complete painted footprints with the floor HUD still at its original 66. The 78-cell board therefore starts with twelve painted cells.",
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e06e7bae-09d6-4ed9-9642-8a230436f4dd/Screens/20261204T025926_532410500_Continuous_L258_A1_G1_2_after_0.png",
+        "sha256": "6024f8d0a3e8dfcca1ac2f6873677a63d540088ede702cf68244b8ccc07a68f9"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e06e7bae-09d6-4ed9-9642-8a230436f4dd/Screens/20261204T030150_491911500_Continuous_L258_A1_G4_1_after_0.png",
+        "sha256": "5d9f3439f46c0d8375641e439e07a8fac1a4f80476fca32190ccd8c05d0ab698"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e06e7bae-09d6-4ed9-9642-8a230436f4dd/Screens/20261204T030127_406418700_Continuous_L258_A1_G3_3_after_0.png",
+        "sha256": "75a045067b91b10a300f004255f07d2ee92b47b66b74f3fdfec6eec19bd40bf8"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_e06e7bae-09d6-4ed9-9642-8a230436f4dd/Screens/20261204T030212_908578300_Continuous_L258_A1_G4_2_after_4.png",
+        "sha256": "3f80ba092a4c1c99d18ca3dd94a2107ee1aa002b7573f390ec63961fe8bc580d"
+      }
+    ]
+  },
+  "259": {
+    "goals": {
+      "sword": 70,
+      "emerald": 8,
+      "millcart": 4,
+      "volt": 12
+    },
+    "notes": "Eight unsleeved green pillars all have their bases on the left. Four short fixtures span three cells, and four long fixtures span six cells."
+  },
+  "260": {
+    "goals": {
+      "bloom": 19,
+      "coin": 19,
+      "riverfish": 8,
+      "watchlantern": 2,
+      "spiketrap": 15
+    },
+    "notes": "The settled left-panel reveal shows 19 coins, two tanks and a separate nine-flower vertical bed. Across two attempts the dial shows red 8, then yellow 6, then green 9. Rows 6 and 10 on the right each form their own horizontal flower bed.",
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_03383af6-b07e-45ee-a193-870c1368837f/Screens/20261204T035435_896482900_Continuous_L260_A2_G0_3_after_0.png",
+        "sha256": "671f58b509bd7ba6ef82827b1951a685b5eadf9343fbaffde2de51cc75d7fe02"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_03383af6-b07e-45ee-a193-870c1368837f/Screens/20261204T035456_533476600_Continuous_L260_A2_G0_5_after_0.png",
+        "sha256": "71c8d2788050b5e0f6008f15d8fce0dbd20ffcc5cab8fc1f1e472ca0227d49da"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6f885a21-740e-4a11-aa82-599bb68ed872/Screens/20261204T034548_880955900_Continuous_L260_A1_G1_8_after_1.png",
+        "sha256": "844797d9a95535d97cd5691d5411d4d2bf27d8790c4596c973bbe8a105a03b5a"
+      }
+    ],
+    "bloomBeds": [
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 4
+          },
+          {
+            "x": 6,
+            "y": 4
+          },
+          {
+            "x": 7,
+            "y": 4
+          },
+          {
+            "x": 8,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 7,
+            "y": 0
+          },
+          {
+            "x": 8,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 3,
+            "y": 9
+          },
+          {
+            "x": 3,
+            "y": 8
+          },
+          {
+            "x": 3,
+            "y": 7
+          },
+          {
+            "x": 3,
+            "y": 6
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 1
+          }
+        ]
+      }
+    ],
+    "vaultPayload": [
+      {
+        "x": 0,
+        "y": 6,
+        "family": "springreservoir",
+        "hp": 4
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "family": "springreservoir",
+        "hp": 4
+      },
+      {
+        "x": 3,
+        "y": 9,
+        "family": "bloom",
+        "hp": 2
+      },
+      {
+        "x": 3,
+        "y": 8,
+        "family": "bloom",
+        "hp": 2
+      },
+      {
+        "x": 3,
+        "y": 7,
+        "family": "bloom",
+        "hp": 2
+      },
+      {
+        "x": 3,
+        "y": 6,
+        "family": "bloom",
+        "hp": 2
+      },
+      {
+        "x": 3,
+        "y": 5,
+        "family": "bloom",
+        "hp": 2
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "family": "bloom",
+        "hp": 2
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "family": "bloom",
+        "hp": 2
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "family": "bloom",
+        "hp": 2
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "family": "bloom",
+        "hp": 2
+      },
+      {
+        "x": 0,
+        "y": 9,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 1,
+        "y": 9,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 9,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 0,
+        "y": 8,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 1,
+        "y": 8,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 8,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 7,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 6,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 0,
+        "y": 5,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "family": "coin",
+        "hp": 1
+      }
+    ]
+  },
+  "261": {
+    "goals": {
+      "mummy": 40
+    },
+    "notes": "The untouched tutorial shows 40 three-stage cases on the lower wedge. Rocket, Bomb, and Orb were inventory selections."
+  },
+  "262": {
+    "goals": {
+      "mummy": 28,
+      "violet": 28
+    },
+    "notes": "The two end strips contain 28 cases and 28 white-flowered Violet beds."
+  },
+  "263": {
+    "goals": {
+      "mummy": 28,
+      "crate": 11,
+      "ghost": 20
+    },
+    "notes": "The first pre-input photograph removes the temporary entry chest. Sixteen Ghost boxes sit between two opposed groups of fourteen cases.",
+    "source": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_8474c740-7433-4544-b349-1d76314f3c13/Screens/20261204T043336_143087200_Continuous_L263_A1_G0_1_before_0.png",
+    "sha256": "654c4617a4777004d4e01cad13b02fca39f28678fc726b9178608dacd172e9ae"
+  },
+  "264": {
+    "goals": {
+      "emerald": 2,
+      "mummy": 28,
+      "syrupbottle": 1,
+      "sword": 50,
+      "floor": 79
+    },
+    "notes": "The two grey sleeved pillars have eleven cells each. The horizontal green casing releases a floor bottle. Twenty visible cases leave eight more to enter. The long case columns at 2 and 6 replenish during the third attempt. The eight additional cases are split equally between those two entrances.",
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_005e276e-f232-416b-a55e-1a4cbf1829d8/Screens/20261204T052841_149862200_Continuous_L264_A3_G0_2_after_1.png",
+        "sha256": "104a926f2abe5785c0f8b7befa41db5af021d1d58956779f82c3b2a6ae693b38"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_005e276e-f232-416b-a55e-1a4cbf1829d8/Screens/20261204T052907_718841200_Continuous_L264_A3_G0_5_after_1.png",
+        "sha256": "50b8ab501c320062bd00ce4059221571f28d00f13d2832d8215e198f35e0cb6b"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_005e276e-f232-416b-a55e-1a4cbf1829d8/Screens/20261204T052916_557881200_Continuous_L264_A3_G0_6_after_1.png",
+        "sha256": "ac9ba8e3b2eae486b80c817760427c75f8c35cfb594f2a4f5ed07870dae6c132"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_005e276e-f232-416b-a55e-1a4cbf1829d8/Screens/20261204T052959_785694600_Continuous_L264_A3_G0_10_after_1.png",
+        "sha256": "20b89b14c4712e4a567a047e865a12d2fdc25e460fde6702eb0cc27083deb392"
+      }
+    ],
+    "mummyReserveByColumn": [
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0
+    ],
+    "clips": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_005e276e-f232-416b-a55e-1a4cbf1829d8/Video/MV237_20261204T052746_944294600_0001.mp4",
+        "sha256": "5da819a879bb4a565dfeebc49c758a14f0760849c0f8234c127d12d0480b8845",
+        "startSeconds": 74.5,
+        "endSeconds": 75.9,
+        "observed": "A fresh closed case enters column 2 above the damaged cases."
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_005e276e-f232-416b-a55e-1a4cbf1829d8/Video/MV237_20261204T052746_944294600_0001.mp4",
+        "sha256": "5da819a879bb4a565dfeebc49c758a14f0760849c0f8234c127d12d0480b8845",
+        "startSeconds": 83.2,
+        "endSeconds": 85.8,
+        "observed": "More closed cases enter column 2 during the cascade. Ordinary tiles follow them at the inlet."
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_005e276e-f232-416b-a55e-1a4cbf1829d8/Video/MV237_20261204T052920_482816400_0001.mp4",
+        "sha256": "34a3a02d7deddf1d0bba681fb8a339465d8550b5ecb6a3e4be0b61f92ee6c4db",
+        "startSeconds": 4.1,
+        "endSeconds": 4.9,
+        "observed": "The two intact cases at the head of column 6 are joined by a third."
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_005e276e-f232-416b-a55e-1a4cbf1829d8/Video/MV237_20261204T052920_482816400_0001.mp4",
+        "sha256": "34a3a02d7deddf1d0bba681fb8a339465d8550b5ecb6a3e4be0b61f92ee6c4db",
+        "startSeconds": 16.8,
+        "endSeconds": 18.1,
+        "observed": "Three further intact cases join the first three in column 6."
+      }
+    ]
+  },
+  "265": {
+    "goals": {
+      "mummy": 17,
+      "camera": 4,
+      "bloom": 12,
+      "volt": 6
+    },
+    "notes": "The four purple single-lens devices use the Camera HUD icon. The twelve source coils are distinct from the six-Volt quota. Each of the twelve flowers has its own border.",
+    "bloomBeds": [
+      {
+        "cells": [
+          {
+            "x": 0,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 1,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 2,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 6,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 7,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 8,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 2,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 6,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 2,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 6,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 0
+          }
+        ]
+      }
+    ]
+  },
+  "266": {
+    "goals": {
+      "launcher": 2,
+      "rainlight": 28,
+      "floor": 28
+    },
+    "notes": "The seven curtains each reveal four balloons of a single color. Red appears in both left curtains, green in the two center-left curtains, yellow in the two center-right curtains and blue in the lower right curtain. The 28 soil cells share the seven footprints. Later reveals show soil after the curtains clear.",
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_21491b0d-5896-463a-85f3-a8e843688eec/Screens/20261204T055530_097044000_Continuous_L266_A1_G1_1_after_0.png",
+        "sha256": "c88560e1153061215aca3a9014cfc715096c0bd4af914602f03590bb48b056fb"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_21491b0d-5896-463a-85f3-a8e843688eec/Screens/20261204T055539_753491200_Continuous_L266_A1_G1_2_after_0.png",
+        "sha256": "2b8500e5dc3ce645353ea9d20ac9684c8852304c4f2bfc33c6441ef19383340e"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_21491b0d-5896-463a-85f3-a8e843688eec/Screens/20261204T055455_088157500_Continuous_L266_A1_G0_1_after_0.png",
+        "sha256": "a6d249e3b28952b3ca63ab5a871b781c963cd8273fff5a0d31ae8825daa55e14"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_21491b0d-5896-463a-85f3-a8e843688eec/Screens/20261204T055614_687807700_Continuous_L266_A1_G2_1_after_0.png",
+        "sha256": "d28cefa5e181bc1426d0f83716a26571c01bbc91a24e9b1e03ca86e2ca12aa18"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_21491b0d-5896-463a-85f3-a8e843688eec/Screens/20261204T055625_954706000_Continuous_L266_A1_G2_2_after_0.png",
+        "sha256": "2ad83c1d5825c7b827472d29aa3229825bf4289bc775889d1c18cf1508b61cce"
+      }
+    ],
+    "cabinetLamps": [
+      {
+        "x": 0,
+        "y": 9,
+        "lampColors": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "x": 4,
+        "y": 9,
+        "lampColors": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "x": 2,
+        "y": 7,
+        "lampColors": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "x": 0,
+        "y": 5,
+        "lampColors": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "x": 4,
+        "y": 5,
+        "lampColors": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "lampColors": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "lampColors": [
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    ],
+    "clips": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_21491b0d-5896-463a-85f3-a8e843688eec/Video/MV237_20261204T055409_245512200_0001.mp4",
+        "sha256": "9597d2e0d27b10c0185734ecd669fc27752c25cd634df6c434e6a5fa02d916b1",
+        "startSeconds": 42.4,
+        "endSeconds": 43.3,
+        "observed": "During the opening swipe, ordinary tiles drop diagonally across the corners of touching curtains in the two left-hand passages."
+      }
+    ]
+  },
+  "267": {
+    "goals": {
+      "petal": 0,
+      "bloom": 18,
+      "ironseal": 12,
+      "egg": 21
+    },
+    "notes": "The lower bank of eighteen flowers shares a continuous border. Six short reels face inward toward the center. Confetti begins at zero.",
+    "bloomBeds": [
+      {
+        "cells": [
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": 7,
+            "y": 2
+          },
+          {
+            "x": 8,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 6,
+            "y": 1
+          },
+          {
+            "x": 7,
+            "y": 1
+          },
+          {
+            "x": 8,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 7,
+            "y": 0
+          },
+          {
+            "x": 8,
+            "y": 0
+          }
+        ]
+      }
+    ]
+  },
+  "268": {
+    "goals": {
+      "pumpkin": 44,
+      "millcart": 1,
+      "floor": 86
+    },
+    "notes": "The one painted tile lies beneath the starting Turtle. The 44 pumpkins fill both side fans, the central neck and the middle rows."
+  },
+  "269": {
+    "goals": {
+      "mummy": 25,
+      "sculpture": 12,
+      "riverfish": 24,
+      "volt": 12
+    },
+    "notes": "Six tanks hold the River Fish. The twelve beige stone blocks are Sculptures. The coils stand on the right edge."
+  },
+  "270": {
+    "goals": {
+      "mummy": 18,
+      "coin": 9,
+      "frosttrellis": 40,
+      "laser": 6
+    },
+    "notes": "The HUD and vertical magenta housings identify six Guardians facing inward. Six independently bordered ice sections contain 40 cells. After the yellow 10 and blue 10 phases the bottom vault reveals 18 cases and nine coins.",
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_87841528-8ace-45eb-8c28-02e479493014/Screens/20261205T030759_652231700_Continuous_L270_A1_G0_2_after_0.png",
+        "sha256": "bfe68e1b3c6a109b8b1970029440fa51531811e386fb23bb3a4c6e5eb28d16a1"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_87841528-8ace-45eb-8c28-02e479493014/Screens/20261205T030813_085993100_Continuous_L270_A1_G0_3_after_0.png",
+        "sha256": "24c09455e5261ac0c326df236d702f1edb7bcf8f715221fba4f890aa1a4bc620"
+      }
+    ],
+    "leftFacingGuardians": [
+      {
+        "x": 8,
+        "y": 8
+      },
+      {
+        "x": 8,
+        "y": 6
+      },
+      {
+        "x": 8,
+        "y": 4
+      }
+    ],
+    "vaultPayload": [
+      {
+        "x": 0,
+        "y": 2,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 7,
+        "y": 2,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 8,
+        "y": 2,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 7,
+        "y": 1,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 8,
+        "y": 1,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "family": "coin",
+        "hp": 1
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 7,
+        "y": 0,
+        "family": "mummy",
+        "hp": 3
+      },
+      {
+        "x": 8,
+        "y": 0,
+        "family": "mummy",
+        "hp": 3
+      }
+    ]
+  },
+  "271": {
+    "goals": {
+      "ironseal": 20,
+      "mummy": 24,
+      "volt": 150
+    },
+    "notes": "Twenty Knights occupy the lower left and right stairs. The six coils share a 150-Volt objective."
+  },
+  "272": {
+    "goals": {
+      "mummy": 36,
+      "sculpture": 12,
+      "crate": 7,
+      "millcart": 4
+    },
+    "notes": "The two reinforced planks mark the seven crates. The three beige four-cell banks are twelve individual stone Sculptures."
+  },
+  "273": {
+    "goals": {
+      "petal": 0,
+      "rainlight": 24,
+      "pumpkin": 36
+    },
+    "notes": "Five short reels point up from the bottom. The two side stacks contain six curtains. The retained reveal shows the standard green, blue, red and yellow balloon palette.",
+    "witnesses": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_78a9e92b-aa6d-4ebc-8ec7-b91fb2c2c9be/Screens/20261205T044921_445752400_Continuous_L273_A1_G2_3_after_1.png",
+        "sha256": "9baf44e31e9638825c43ec376417ffc003e1010687b220c0a314af684dd9bff8"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_78a9e92b-aa6d-4ebc-8ec7-b91fb2c2c9be/Screens/20261205T044953_671651900_Continuous_L273_A1_G3_1_after_1.png",
+        "sha256": "bc320926faa4330eba085815e6fea0ad1b9a6c1ad56af6d83850b13749b3d75e"
+      }
+    ]
+  },
+  "274": {
+    "goals": {
+      "ironseal": 10,
+      "bloom": 30,
+      "riverfish": 12,
+      "egg": 10
+    },
+    "notes": "The pre-input photograph reveals each of the 30 individually bordered flowers between the two ten-cell triangles.",
+    "source": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_ca5eff24-169e-4877-8bc5-707ee48bcba8/Screens/20261205T050838_752126100_Continuous_L274_A1_G0_1_before_0.png",
+    "sha256": "f4a7382d4aaebfe938f6792e5b98fef4b0534be13b03dec22f2174407c8842f4",
+    "bloomBeds": [
+      {
+        "cells": [
+          {
+            "x": 6,
+            "y": 9
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 5,
+            "y": 8
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 6,
+            "y": 8
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 7
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 5,
+            "y": 7
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 6,
+            "y": 7
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 3,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 5,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 6,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 2,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 3,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 5,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 6,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 2,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 3,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 5,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 6,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 3,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 5,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 6,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 4,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 5,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 6,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 5,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 6,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "x": 6,
+            "y": 0
+          }
+        ]
+      }
+    ]
+  },
+  "275": {
+    "goals": {
+      "lockergem": 32,
+      "frosttrellis": 18,
+      "crate": 20,
+      "watchlantern": 3,
+      "spiketrap": 18
+    },
+    "notes": "The V chest crosses the board only during entry. The first pre-input photograph exposes the ice, crate and plate layout with no vault. Four independent ice pieces span 6, 3, 3 and 6 cells. The five gold lockers supply the 32-jewel goal.",
+    "source": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_f0b00559-d378-4b7b-930d-2e578a9ae691/Screens/20261205T052245_878264700_Continuous_L275_A1_G0_1_before_0.png",
+    "sha256": "0e5f3d0dfaf28bc6d9b14eef9497156675631457280bab09a48d729bf97e6bfc"
+  }
+}

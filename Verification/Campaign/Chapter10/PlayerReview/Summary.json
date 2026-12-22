@@ -1,0 +1,101 @@
+{
+  "host": "Stand-alone .NET 10 using Assembly-CSharp.dll",
+  "levels": 50,
+  "samplesPerStrategy": 90,
+  "attempts": 9000,
+  "inputs": 176719,
+  "faults": 0,
+  "wins": 1001,
+  "goalFirstWins": 529,
+  "comboFirstWins": 472,
+  "goalFirstPairs": 9753,
+  "comboFirstPairs": 14245,
+  "pairCountsByPowerID": {
+    "4+7": 1599,
+    "4+11": 2389,
+    "21+21": 2246,
+    "4+21": 4122,
+    "4+16": 2089,
+    "11+16": 2720,
+    "4+4": 2796,
+    "7+11": 937,
+    "7+16": 676,
+    "16+16": 213,
+    "7+21": 974,
+    "7+7": 604,
+    "11+21": 1191,
+    "16+21": 1062,
+    "11+11": 380
+  },
+  "pairedOutcomes": {
+    "Both": 268,
+    "Neither": 3767,
+    "Pairs only": 204,
+    "Goals only": 261
+  },
+  "syrupCells": 25104,
+  "winterEvents": {
+    "pin": 13219,
+    "unroll": 1929,
+    "snowman": 70291,
+    "grow": 55152,
+    "snow": 31169
+  },
+  "bands": {
+    "Forgiving": 1,
+    "Very hard": 13,
+    "Severe": 14,
+    "Hard": 7,
+    "No sample clear": 12,
+    "Mixed": 2,
+    "Reward round": 1
+  },
+  "noSampleClear": [
+    458,
+    461,
+    462,
+    463,
+    467,
+    468,
+    470,
+    471,
+    473,
+    481,
+    491,
+    494
+  ],
+  "goldenEggs": 84911,
+  "henShifts": 61705,
+  "challengeGoalsWins": 439,
+  "challengePairsWins": 382,
+  "challengeSeedsPerStrategy": 4410,
+  "rewardCoins": {
+    "goals": {
+      "min": 361,
+      "median": 575.0,
+      "max": 777,
+      "total": 52066
+    },
+    "pairs": {
+      "min": 377,
+      "median": 541.0,
+      "max": 746,
+      "total": 48890
+    }
+  },
+  "initialSampleWins": [
+    6,
+    2
+  ],
+  "referenceLosses": 66,
+  "referenceWinPairs": 247,
+  "primaryReplayTurns": 724,
+  "primaryReplayPairs": 175,
+  "archiveSHA256": "82ed94f9e9934f8fc99f541c325cb39438b6792185a1ca1a71def91da7616b5c",
+  "assemblySHA256": "5db8f200048d8053dfe4b28ff47e5a094662f558a58d4f1ee10abd0b1d6e5119",
+  "reviewSHA256": "9f745155ff3a7dc2e8add5867ebf40b504f4abb35d94597892cca6b0e694dd9b",
+  "policySHA256": "74c100579b2224735a63ba273e9527b212c1f15e4b767b8d1fe35886b3e6cdba",
+  "witnessSHA256": "62272ed393c26d883e6c1a2ac04554ae730d0ffc0cf28f78f0d490011293f737",
+  "referenceSHA256": "887eb389e0457565e3f6d485a7708024e32dd7c7eae0171abaa9c07f96dbe2ab",
+  "primarySHA256": "63df6f424942911775023ac799a3c40fa9baae02c5b33f4b11ee9cf76fe97587"
+}

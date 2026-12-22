@@ -16,7 +16,8 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / "Release" / "Signing"))
 import manage_release_signing as signing  # noqa: E402
 
-JDK = Path(r"E:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK")
+JDK = Path(r"F:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK")
+TEMP_ROOT = Path(r"F:\HOTR_BuildTemp\Release")
 ROOT = Path(os.environ["LOCALAPPDATA"]) / "HeartOfTheRain" / "ReleaseSigning" / "RuStore"
 BUILD = HERE / "BuildDirectLive297.ps1"
 
@@ -24,6 +25,9 @@ BUILD = HERE / "BuildDirectLive297.ps1"
 def main() -> int:
     if os.name != "nt":
         raise RuntimeError("Windows signing custody required")
+    TEMP_ROOT.mkdir(parents=True, exist_ok=True)
+    for name in ("TEMP", "TMP", "TMPDIR"):
+        os.environ[name] = str(TEMP_ROOT)
     password = signing.local_password(ROOT)
     certificate = signing.verify(ROOT, JDK, password)
     if certificate["sha256"] != "7257537a5b329cc5b018d93299d748404432c1b49f1b2388444ab843a4ba170d":

@@ -1,0 +1,234 @@
+﻿suite,check,result
+Extras-hammer,Separate player staged under protected session,Passed
+Extras-hammer,Recognized hammerStart,Passed
+Extras-hammer,Initial staged wallet present,Passed
+Extras-hammer,Funded fixture with zero tools,Passed
+Extras-hammer,Recognized HammerPreview,Passed
+Extras-hammer,Recognized HammerBoard,Passed
+Extras-hammer,Out-of-stock Hammer plus badge,Passed
+Extras-hammer,Recognized HammerOffer,Passed
+Extras-hammer,Recognized HammerCancelled,Passed
+Extras-hammer,Closing the coin offer leaves the same attempt and journal,Passed
+Extras-hammer,Cancelling has no debit or grant,Passed
+Extras-hammer,Cancel returns to the same moves and playfield,Passed
+Extras-hammer,Recognized HammerReopened,Passed
+Extras-hammer,Same Hammer offer reopened on active attempt,Passed
+Extras-hammer,One new tool receipt on the open attempt,Passed
+Extras-hammer,Hammer receipt belongs to this gameplay attempt and costs 300 coins,Passed
+Extras-hammer,Exactly one Hammer granted with one debit,Passed
+Extras-hammer,Recognized HammerOwned,Passed
+Extras-hammer,Tool badge changed on purchase,Passed
+Extras-hammer,Recognized HammerGear,Passed
+Extras-hammer,Recognized HammerExit,Passed
+Extras-hammer,Recognized HammerRetry,Passed
+Extras-hammer,Unspent Hammer still present after leaving with one life lost,Passed
+Extras-hammer,No second Hammer purchase after exit,Passed
+Extras-hammer,Recognized HammerHome,Passed
+Extras-hammer,Recognized HammerRestart,Passed
+Extras-hammer,Wallet and stock survive application restart,Passed
+Extras-hammer,Transaction journal unchanged after restart,Passed
+Extras-refill,Separate player staged under protected session,Passed
+Extras-refill,Recognized refillStart,Passed
+Extras-refill,Initial staged wallet present,Passed
+Extras-refill,Zero-life fixture funded,Passed
+Extras-refill,Recognized LivesRefill,Passed
+Extras-refill,Single new refill receipt,Passed
+Extras-refill,900 coins refilled 0/5 to 5/5 and cleared the countdown,Passed
+Extras-refill,Refill debited the wallet once,Passed
+Extras-refill,Recognized LivesReplenished,Passed
+Extras-refill,Recognized RefillHome,Passed
+Extras-refill,Recognized RefillRestart,Passed
+Extras-refill,Wallet and stock survive application restart,Passed
+Extras-refill,Transaction journal unchanged after restart,Passed
+Extras-wheel,Separate player staged under protected session,Passed
+Extras-wheel,Recognized wheelStart,Passed
+Extras-wheel,Initial staged wallet present,Passed
+Extras-wheel,Full-life funded fixture with no prior spin,Passed
+Extras-wheel,Wheel medallion present on Home,Passed
+Extras-wheel,Recognized WheelFree,Passed
+Extras-wheel,Exactly one new prize receipt,Passed
+Extras-wheel,Prize sector is in the full-lives catalog,Passed
+Extras-wheel,"Current catalog, life eligibility and spin price agree with the receipt",Passed
+Extras-wheel,Spin price and single reward reproduced in wallet,Passed
+Extras-wheel,Recognized WheelFreeComplete,Passed
+Extras-wheel,Wheel changed during spin,Passed
+Extras-wheel,No duplicate reward at animation end,Passed
+Extras-wheel,100-coin spin offered after free receipt,Passed
+Extras-wheel,Exactly one new prize receipt,Passed
+Extras-wheel,Prize sector is in the full-lives catalog,Passed
+Extras-wheel,"Current catalog, life eligibility and spin price agree with the receipt",Passed
+Extras-wheel,Spin price and single reward reproduced in wallet,Passed
+Extras-wheel,Recognized WheelCoinsComplete,Passed
+Extras-wheel,Wheel changed during spin,Passed
+Extras-wheel,No duplicate reward at animation end,Passed
+Extras-wheel,Recognized WheelHome,Passed
+Extras-wheel,Recognized WheelRestart,Passed
+Extras-wheel,Wallet and stock survive application restart,Passed
+Extras-wheel,Transaction journal unchanged after restart,Passed
+Tour-community,Recognized Home-local-community,Passed
+Tour-community,Recognized TeamQuest,Passed
+Tour-community,Recognized TeamQuestClose,Passed
+Tour-community,Recognized Leaderboard,Passed
+Tour-community,Recognized RankFriendsTab,Passed
+Tour-community,Recognized RankTeamsTab,Passed
+Tour-community,Recognized Teams,Passed
+Tour-community,Recognized TeamCreateTab,Passed
+Tour-community,Recognized TeamSearch,Passed
+Tour-community,Recognized TeamRankingRoute,Passed
+Tour-community,Recognized TeamRankingRetry,Passed
+Tour-community,Recognized HomeAfterDock,Passed
+Tour-community,Same isolated profile throughout section,Passed
+Tour-community,No change to wallet or campaign,Passed
+Tour-community,Menu travel did not start or settle any attempts,Passed
+Tour-cup,Recognized Start-cup,Passed
+Tour-cup,Recognized CupPreJoin,Passed
+Tour-cup,Local practice label matches prior Russian Rain Cup,Passed
+Tour-cup,Practice Join button visible,Passed
+Tour-cup,Recognized CupEntered,Passed
+Tour-cup,One local practice session created,Passed
+Tour-cup,Recognized CupRewards,Passed
+Tour-cup,Recognized CupStandings,Passed
+Tour-cup,Practice standings survive tab change,Passed
+Tour-cup,Recognized PracticeClose,Passed
+Tour-cup,Same isolated profile throughout section,Passed
+Tour-cup,No change to wallet or campaign,Passed
+Tour-cup,Menu travel did not start or settle any attempts,Passed
+Tour-empty,Recognized Home-zero-empty,Passed
+Tour-empty,No lives and insufficient refill balance,Passed
+Tour-empty,Recognized LivesEmpty,Passed
+Tour-empty,Recognized EmptyLifeClosed,Passed
+Tour-empty,Dismissing depleted-lives prompt preserves balance,Passed
+Tour-empty,Same isolated profile throughout section,Passed
+Tour-empty,No change to wallet or campaign,Passed
+Tour-empty,Menu travel did not start or settle any attempts,Passed
+Tour-gift,Recognized DailyOffer,Passed
+Tour-gift,Second daily gift is pending collection,Passed
+Tour-gift,Recognized DailyClaim,Passed
+Tour-gift,Gift receipt replaced chest preview,Passed
+Tour-gift,Daily Gift credited one Rocket exactly once,Passed
+Tour-gift,Recognized DailyClosed,Passed
+Tour-gift,Dismissing the gift does not grant another reward,Passed
+Tour-gift,Recognized DailyRelaunch,Passed
+Tour-gift,Restart preserves daily claim and does not present it twice,Passed
+Tour-gift,Same isolated profile throughout section,Passed
+Tour-gift,Menu travel did not start or settle any attempts,Passed
+Tour-journey,Recognized Home-local-journey,Passed
+Tour-journey,Recognized Journey,Passed
+Tour-journey,Recognized JourneyOpening,Passed
+Tour-journey,Recognized JourneyEnding,Passed
+Tour-journey,Story text changed on Next,Passed
+Tour-journey,Recognized JourneyPrevious,Passed
+Tour-journey,Previous returns to opening text,Passed
+Tour-journey,Recognized JourneyNextAgain,Passed
+Tour-journey,Recognized JourneyDone,Passed
+Tour-journey,Recognized JourneyScroll,Passed
+Tour-journey,Archive scroll reveals later chapters,Passed
+Tour-journey,Recognized JourneyClose,Passed
+Tour-journey,Same isolated profile throughout section,Passed
+Tour-journey,No change to wallet or campaign,Passed
+Tour-journey,Menu travel did not start or settle any attempts,Passed
+Tour-languages,Recognized Start-languages,Passed
+Tour-languages,Recognized SettingsForLanguage,Passed
+Tour-languages,Recognized Languages,Passed
+Tour-languages,Recognized LanguageEnglish,Passed
+Tour-languages,Only intended language checked,Passed
+Tour-languages,Recognized LanguageSpanish,Passed
+Tour-languages,Only intended language checked,Passed
+Tour-languages,Recognized LanguageFrench,Passed
+Tour-languages,Only intended language checked,Passed
+Tour-languages,Recognized LanguageGerman,Passed
+Tour-languages,Only intended language checked,Passed
+Tour-languages,Recognized RussianRestored,Passed
+Tour-languages,Only intended language checked,Passed
+Tour-languages,Recognized RussianSettings,Passed
+Tour-languages,Recognized LanguageClose,Passed
+Tour-languages,Same isolated profile throughout section,Passed
+Tour-languages,No change to wallet or campaign,Passed
+Tour-languages,Menu travel did not start or settle any attempts,Passed
+Tour-lives,Recognized Start-lives,Passed
+Tour-lives,Recognized LivesFull,Passed
+Tour-lives,Recognized FullLivesClose,Passed
+Tour-lives,Same isolated profile throughout section,Passed
+Tour-lives,No change to wallet or campaign,Passed
+Tour-lives,Menu travel did not start or settle any attempts,Passed
+Tour-profile,Recognized Home-local-profile,Passed
+Tour-profile,Recognized Profile,Passed
+Tour-profile,Recognized ProfileBanners,Passed
+Tour-profile,Recognized ProfileFrames,Passed
+Tour-profile,Recognized ProfileStats,Passed
+Tour-profile,Four populated local Profile statistics,Passed
+Tour-profile,Recognized ProfileAvatarsReturn,Passed
+Tour-profile,Recognized ProfileClose,Passed
+Tour-profile,Same isolated profile throughout section,Passed
+Tour-profile,No change to wallet or campaign,Passed
+Tour-profile,Menu travel did not start or settle any attempts,Passed
+Tour-settings,Recognized Start-settings,Passed
+Tour-settings,Recognized Settings,Passed
+Tour-settings,Recognized SettingsTogglesOff,Passed
+Tour-settings,Visible setting changed at x=194,Passed
+Tour-settings,Visible setting changed at x=451,Passed
+Tour-settings,Visible setting changed at x=695,Passed
+Tour-settings,Recognized HomeSettingsOff,Passed
+Tour-settings,Recognized SettingsOffReopened,Passed
+Tour-settings,Recognized SettingsRestored,Passed
+Tour-settings,"Music, sound and hints restored",Passed
+Tour-settings,Recognized Inventory,Passed
+Tour-settings,Recognized SettingsAfterInventory,Passed
+Tour-settings,Recognized SaveProgress,Passed
+Tour-settings,Recognized SettingsAfterSave,Passed
+Tour-settings,Recognized Help,Passed
+Tour-settings,Recognized HelpBoosters,Passed
+Tour-settings,Recognized HelpExit,Passed
+Tour-settings,Recognized SettingsAfterHelp,Passed
+Tour-settings,Recognized SettingsScrolled,Passed
+Tour-settings,Settings exposes links row after scroll,Passed
+Tour-settings,Recognized FollowUs,Passed
+Tour-settings,Recognized SettingsAfterFollow,Passed
+Tour-settings,Recognized SettingsClose,Passed
+Tour-settings,Same isolated profile throughout section,Passed
+Tour-settings,No change to wallet or campaign,Passed
+Tour-settings,Menu travel did not start or settle any attempts,Passed
+Tour-shop,Recognized Start-shop,Passed
+Tour-shop,Recognized ShopFromCoins,Passed
+Tour-shop,Recognized CoinShopClose,Passed
+Tour-shop,Recognized HomeVideo,Passed
+Tour-shop,Recognized VideoCardClose,Passed
+Tour-shop,Recognized Shop,Passed
+Tour-shop,Recognized ShopOffer,Passed
+Tour-shop,Recognized ShopOfferClosed,Passed
+Tour-shop,Recognized ShopCarousel,Passed
+Tour-shop,Horizontal gesture changed featured bundle,Passed
+Tour-shop,Recognized ShopCoinOffers,Passed
+Tour-shop,Vertical scroll reached additional offers,Passed
+Tour-shop,Recognized ShopCoinGrid,Passed
+Tour-shop,Store reached coin bundles,Passed
+Tour-shop,Recognized ShopHome,Passed
+Tour-shop,Same isolated profile throughout section,Passed
+Tour-shop,No change to wallet or campaign,Passed
+Tour-shop,Menu travel did not start or settle any attempts,Passed
+Tour-stocked,Recognized Home-tool-stocked,Passed
+Tour-stocked,Recognized StockSettings,Passed
+Tour-stocked,Recognized StockInventory,Passed
+Tour-stocked,All eight items in stock,Passed
+Tour-stocked,All eight inventory counters differ from zero-count screen,Passed
+Tour-stocked,Recognized ShopFromInventory,Passed
+Tour-stocked,Recognized StockHome,Passed
+Tour-stocked,Same isolated profile throughout section,Passed
+Tour-stocked,No change to wallet or campaign,Passed
+Tour-stocked,Menu travel did not start or settle any attempts,Passed
+Tour-wheel,Recognized Start-wheel,Passed
+Tour-wheel,Unspent free spin on a full-lives profile,Passed
+Tour-wheel,Recognized BeforeWheel,Passed
+Tour-wheel,Wheel badge detected on Home,Passed
+Tour-wheel,Recognized WheelFree,Passed
+Tour-wheel,Free-spin button matches the free offer,Passed
+Tour-wheel,Recognized WheelSettled,Passed
+Tour-wheel,Wheel art changed during spin,Passed
+Tour-wheel,Coin-cost option replaced the free-spin action,Passed
+Tour-wheel,Single spin receipt,Passed
+Tour-wheel,Free spin matches full-lives reward table,Passed
+Tour-wheel,Free spin credited exactly the displayed reward type and quantity,Passed
+Tour-wheel,Recognized AfterWheel,Passed
+Tour-wheel,Closing Wheel cannot award a second spin,Passed
+Tour-wheel,Same isolated profile throughout section,Passed
+Tour-wheel,Menu travel did not start or settle any attempts,Passed

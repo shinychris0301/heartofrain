@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Heart · Campaign review · 426</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#1b332f;background:#f8f6f1;font:15px/1.45 "Segoe UI",sans-serif;--line:#d7ded8;--accent:#155e54}
+body{margin:0 auto;padding:24px clamp(14px,4vw,70px) 36px;max-width:1640px}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.7px}h2{font-size:23px}
+.kicker{font-size:11px;letter-spacing:1.8px;font-weight:700;color:#53716b;text-transform:uppercase}
+a{color:var(--accent);text-underline-offset:3px}nav{gap:20px;font-weight:600}
+header{margin-bottom:20px}header h1{margin-top:5px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);padding:17px 6px;background:#133e39;color:#fff;border-radius:13px;margin:10px 0 16px}
+.summary div{border-right:1px solid #41635c;padding:0 18px;font-size:13px;color:#c7e0d9}
+.summary div:last-child{border:0}.summary strong{display:block;color:white;font-size:24px;line-height:1.3}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,37%);align-items:start;gap:20px}
+section,aside{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}
+button,input,select{font:inherit;color:inherit;background:#fff;border-radius:7px;border:1px solid #c5d3cc;padding:5px 9px;min-height:32px}
+button,select{cursor:pointer}button:hover,select:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #176a99;outline-offset:2px}
+button:disabled{opacity:.35}#level{width:72px}#map{display:grid;gap:15px;margin-top:14px}
+.chapter{display:grid;gap:4px;grid-template-columns:repeat(25,minmax(0,1fr))}
+.chapter p{grid-column:1/-1;font-size:12px;font-weight:600;color:#47635d;margin-bottom:1px}
+.tile{border:0;border-radius:4px;min-height:23px;padding:0;line-height:1;font-size:clamp(10px,.83vw,13px);font-variant-numeric:tabular-nums}
+.tile:hover{outline:2px solid #487981}.tile[aria-current="true"]{outline:2px solid #152f30;outline-offset:1px;font-weight:bold}
+.hidden{display:none}.muted{color:#56706b;font-size:13px}
+.legend{display:flex;gap:11px;flex-wrap:wrap;align-items:center;font-size:12px;margin:10px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.a{background:#9e3e39;color:white}.b{background:#f2b68f;color:#5a260a}.c{background:#f9e6b6;color:#4a3104}
+.d{background:#e2eee8;color:#25483f}.e{background:#9ad5bf;color:#103930}.f{background:#227064;color:white}
+.g{background:#d7d2f3;color:#452f86}
+aside{position:sticky;top:10px}#detail p{margin-bottom:8px}#detail strong{font-weight:650}
+.pair{display:grid;grid-template-columns:minmax(130px,1fr) minmax(110px,44%);gap:14px;align-items:start;margin-top:14px}
+#shot{display:block;width:100%;height:auto;border-radius:9px}
+#notice{background:#f5f2eb;border-radius:9px;padding:9px 11px;font-size:13px;overflow-wrap:anywhere}
+#rating{display:inline-block;padding:3px 8px;border-radius:4px;font-size:13px;font-weight:650}
+#detail{font-size:14px;overflow-wrap:anywhere}
+#goals{font-size:13px}#drawer{display:flex;flex-direction:column;gap:8px;font-size:13px}
+footer{margin-top:20px;color:#485e5b;font-size:13px;max-width:970px}footer p{margin-bottom:7px}
+@media(max-width:1250px){.chapter{grid-template-columns:repeat(10,1fr)}.tile{font-size:13px;min-height:26px}.pair{grid-template-columns:1fr 40%}}
+@media(max-width:880px){main{grid-template-columns:1fr}aside{grid-row:1;position:static}.pair{grid-template-columns:1fr minmax(120px,28%)}.summary{grid-template-columns:1fr 1fr;gap:16px 0}.summary div:nth-child(even){border:0}#detail{font-size:15px}.summary strong{font-size:21px}}
+</style>
+<header><div><div class="kicker">Golden Heart &nbsp; / &nbsp; Android 0.9.237 · 426</div><h1>Campaign review</h1></div>
+<nav><a href="Levels.csv">500 levels ⤓</a><a href="Priorities.csv">Balance review ⤓</a><a href="Families.csv">Obstacles ⤓</a></nav></header>
+<div id="summary" class="summary"></div>
+<main><section>
+<div class="row"><h2>Wins in 60 attempts</h2>
+<select id="filter" aria-label="Filter levels"><option value="all">All levels</option><option value="priority">No win in 260 attempts</option><option value="retry">Won on extra attempts</option><option value="rare">1–5 wins in 60</option><option value="guide">Guided inputs</option><option value="blueprint">Blueprint stages</option></select></div>
+<div class="legend" id="legend"></div>
+<p class="muted">Each cell opens a level. Two strategies played the same 30 seeds. Colors show the first 60 attempts. The separate winning run used a longer search when necessary.</p>
+<div id="map"></div>
+</section>
+<aside><div class="row"><h2 id="heading"></h2>
+<div><button id="prev" aria-label="Previous level">‹</button> <input aria-label="Go to level" type="number" id="level" min="1" max="500" step="1"> <button id="next" aria-label="Next level">›</button></div></div>
+<div class="pair"><div id="detail" aria-live="polite"></div><div id="drawer"><a id="zoom"><img id="shot" alt=""></a><a id="guide" hidden>Booster lesson</a></div></div>
+</aside></main>
+<footer><p>Each selected win was replayed on the Unity gameplay screen and checked against the Android build code. The run used normal move limits without paid continues. Playback was accelerated for most moves. The opening screenshots are stored locally on F.</p>
+<p>The difficulty estimates describe these two automated strategies. Human success rates can differ. The 83 stages with no initial wins received another 200 attempts each. The 42 that still had no wins are the first candidates for human review.</p></footer>
+<script src="review-data.js"></script>
+<script>
+const $=id=>document.getElementById(id)
+const pretty=s=>s.replace(/crownlion|diamondcase|frosttrellis|goldenegg|ironseal|lockergem|millcart|rainlight|riverfish|spiketrap|stormbell|syrupbottle|watchlantern/g,k=>({crownlion:'crown lion',diamondcase:'diamond case',frosttrellis:'frost trellis',goldenegg:'golden egg',ironseal:'iron seal',lockergem:'locker gem',millcart:'mill cart',rainlight:'rain light',riverfish:'river fish',spiketrap:'spike trap',stormbell:'storm bell',syrupbottle:'syrup bottle',watchlantern:'watch lantern'})[k])
+const data=campaign.levels, fmt=x=>x.toLocaleString('en-US')
+const base=campaign.screens+'/'
+const stats=campaign.summary
+$('summary').innerHTML=[[stats.screenWins+' / 500','Unity wins'],[fmt(stats.pairs),'Power-up pairs in wins'],[fmt(stats.strategyTrials+stats.additionalTrials),'Difficulty attempts'],[stats.zeroIn260.length,'Priority stages']].map(([n,s])=>'<div><strong>'+n+'</strong>'+s+'</div>').join('')
+const bands=['0','1–5','6–14','15–29','30–44','45–60','Reward']
+const band=x=>x.level===500?'g':'abcdef'[[0,5,14,29,44,60].findIndex(n=>x.winsOf60<=n)]
+$('legend').innerHTML=bands.map((v,i)=>'<span><i class="'+'abcdefg'[i]+'"></i>'+v+'</span>').join('')
+let chosen=0
+let visible=[]
+function show(n){
+  const r=data[n-1]
+  if(!r)return
+  chosen=n
+  document.querySelectorAll('.tile[aria-current]').forEach(t=>t.removeAttribute('aria-current'))
+  const active=$('l'+n)
+  if(active)active.setAttribute('aria-current','true')
+  $('heading').textContent='Level '+n
+  $('level').value=n
+  $('prev').disabled=visible.indexOf(n)<=0
+  $('next').disabled=visible.indexOf(n)>=visible.length-1
+  const p=String(n).padStart(3,'0')
+  const pic=base+'Openings/L'+p+'.png'
+  $('zoom').href=pic
+  $('shot').src=pic
+  $('shot').alt='Start of Level '+n+' in Unity'
+  $('guide').hidden=!stats.guides.includes(n)
+  $('guide').href=base+'Guide'+p+'.png'
+  let html='<p><span id="rating" class="'+band(r)+'">'+r.rating+'</span></p>'
+  html+='<p><strong>'+r.winsOf60+' / 60 wins</strong><br>Objectives first '+r.objectiveWins+' / 30<br>Pairs first '+r.comboWins+' / 30</p>'
+  if(r.extraTrials)html+='<p>Extra runs &nbsp; <strong>'+r.extraWins+' / '+r.extraTrials+'</strong></p>'
+  if(r.commonUnfinished)html+='<p id="notice">The <strong>'+pretty(r.commonUnfinished)+'</strong> goal remained in '+r.lossesWithGoal+' of '+r.allLosses+' losses.</p>'
+  html+='<p><strong>Unity win</strong><br>'+r.charged+' of '+r.budget+' moves used<br>'+r.combos+' power-up pairs<br>'+(r.route==='search'?'Look-ahead search':'Visible board only')+'</p>'
+  html+='<p id="goals"><strong>Starting goals</strong><br>'+(n===500?'Collect reward coins':pretty(r.goals))+'</p>'
+  if(r.guided)html+='<p>'+r.guided+' guided inputs</p>'
+  html+='<p class="muted">'+r.screenSettled+' inputs settled<br>'+r.screenSteps+' playback phases</p>'
+  $('detail').innerHTML=html
+  history.replaceState(null,'','#level-'+n)
+}
+function render(){
+  const f=$('filter').value
+  visible=[]
+  $('map').replaceChildren()
+  for(let i=1;i<=10;i++){
+    const chapter=document.createElement('div')
+    chapter.className='chapter'
+    const list=data.filter(r=>r.chapter===i&&({all:true,priority:r.extraTrials>0&&r.extraWins===0,retry:r.extraWins>0,rare:r.winsOf60>0&&r.winsOf60<6,guide:r.guided>0,blueprint:r.obstacles.includes('blueprint')}[f]))
+    if(!list.length)continue
+    chapter.innerHTML='<p>Chapter '+i+' &nbsp; · &nbsp; '+list.length+(list.length===1?' level':' levels')+'</p>'
+    for(const r of list){
+      const el=document.createElement('button')
+      el.className='tile '+band(r)
+      el.id='l'+r.level
+      el.textContent=r.level
+      el.title='Level '+r.level+' · '+r.winsOf60+' of 60 wins · '+r.rating
+      el.setAttribute('aria-label',el.title)
+      el.onclick=()=>show(r.level)
+      visible.push(r.level)
+      chapter.append(el)
+    }
+    $('map').append(chapter)
+  }
+  show(visible.includes(chosen)?chosen:visible[0])
+}
+$('filter').onchange=render
+$('prev').onclick=()=>show(visible[visible.indexOf(chosen)-1])
+$('next').onclick=()=>show(visible[visible.indexOf(chosen)+1])
+$('level').onchange=()=>{
+  const n=Number($('level').value)
+  if(!Number.isInteger(n)||n<1||n>500){$('level').value=chosen;return}
+  if(!visible.includes(n)){$('filter').value='all';render()}
+  show(n)
+}
+chosen=Number(location.hash.replace('#level-',''))||455
+render()
+</script></html>

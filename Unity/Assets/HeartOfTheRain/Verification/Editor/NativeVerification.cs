@@ -44,7 +44,7 @@ namespace HeartOfTheRain.Verification
         {
             var assets=AssetDatabase.LoadAssetAtPath<FirstStartAssets>("Assets/HeartOfTheRain/App/FirstStart/FirstStartAssets.asset");
             Require(assets!=null&&assets.Gameplay!=null&&assets.Gameplay.boards!=null&&assets.lessons.Length==3&&
-                assets.Find("FS_CellLight")!=null&&assets.Find("FS_CellSlate")!=null,"Opening practice assets are missing.");
+                assets.Gameplay.Get("Board_SelectionArt")!=null,"Opening practice assets are missing.");
             var levels=assets.lessons.Select(a=>JsonUtility.FromJson<LevelData>(a.text)).ToArray();
             using(var bank=new M46AtlasBank(assets.Gameplay.boards))
             foreach(bool reverse in new[]{false,true})
@@ -432,12 +432,12 @@ namespace HeartOfTheRain.Verification
                     });
                 }
             }
-            RunCase(report, "Golden + Golden remains undefined", () => Require(BoardModel.Combo(16, 16) == -1, "Unsupported pair acquired a rule."));
+            RunCase(report, "Golden + Golden recipe", () => Require(BoardModel.Combo(16, 16) == BoardModel.DoubleGoldenSeekerCombo, "Golden pair recipe is missing."));
             if (levels.Count > 0)
             {
                 int[][] pairs = {
                     new[] {4,4},new[] {4,21},new[] {21,21},new[] {7,4},new[] {7,21},new[] {7,7},
-                    new[] {11,4},new[] {11,21},new[] {11,11},new[] {7,11},new[] {16,4},new[] {16,21},new[] {16,11},new[] {7,16}
+                    new[] {11,4},new[] {11,21},new[] {11,11},new[] {7,11},new[] {16,4},new[] {16,21},new[] {16,11},new[] {7,16},new[] {16,16}
                 };
                 foreach (var pair in pairs)
                     foreach (bool vertical in new[] {false,true})

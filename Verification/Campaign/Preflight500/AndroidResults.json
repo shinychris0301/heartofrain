@@ -1,0 +1,94 @@
+{
+  "apkSHA256": "eef28fe0047069242023f16d6ebe504d0de6753d04390a4c2ef30064bbb04142",
+  "versionCode": 425,
+  "android": 14,
+  "guestSlot": 1,
+  "screen": "900 x 1600",
+  "captures": 247,
+  "firstInstallTimePreserved": true,
+  "checkedProfiles": 88,
+  "restored": true,
+  "menusAndLocalCurrencyChecks": 233,
+  "menuSections": 15,
+  "systemEvents": {
+    "am_anr": 0,
+    "am_crash": 0,
+    "am_proc_start": 27
+  },
+  "loadingFaceError": 0.597,
+  "previousFaceError": 46.284,
+  "practice": [
+    "Match",
+    "Rocket",
+    "Clear"
+  ],
+  "isolatedAndroidSamples": [
+    {
+      "level": 12,
+      "commandCountAfterGuidance": 1,
+      "powerPairCounts": {},
+      "freeLesson": "Hammer",
+      "counterAfterLesson": 30,
+      "counterAfterSwap": 29
+    },
+    {
+      "level": 17,
+      "commandCountAfterGuidance": 1,
+      "powerPairCounts": {},
+      "freeLesson": "Ram",
+      "counterAfterLesson": 30,
+      "counterAfterSwap": 29
+    },
+    {
+      "level": 22,
+      "commandCountAfterGuidance": 1,
+      "powerPairCounts": {},
+      "freeLesson": "Axe",
+      "counterAfterLesson": 27,
+      "counterAfterSwap": 26
+    },
+    {
+      "level": 29,
+      "commandCountAfterGuidance": 1,
+      "powerPairCounts": {},
+      "freeLesson": "Atlas",
+      "counterAfterLesson": 35,
+      "counterAfterSwap": 34
+    },
+    {
+      "level": 31,
+      "commandCountAfterGuidance": 4,
+      "powerPairCounts": {
+        "Bomb + Golden Seeker": 1
+      },
+      "result": "Won",
+      "movesRemaining": 13
+    },
+    {
+      "level": 251,
+      "commandCountAfterGuidance": 5,
+      "powerPairCounts": {
+        "Bomb + Rocket": 1
+      },
+      "result": "Intentional quit after resume and cancelled exit"
+    },
+    {
+      "level": 500,
+      "commandCountAfterGuidance": 18,
+      "powerPairCounts": {
+        "Bomb + Rocket": 2,
+        "Bomb + Rainbow Orb": 5,
+        "Bomb + Rain Seeker": 2,
+        "Bomb + Golden Seeker": 1,
+        "Bomb + Bomb": 2,
+        "Rainbow Orb + Rocket": 1,
+        "Rainbow Orb + Rainbow Orb": 1
+      },
+      "result": "Won",
+      "boardCoins": 585,
+      "chest": 1000,
+      "firstClear": 50,
+      "attemptsAfterNotice": 1
+    }
+  ]
+}

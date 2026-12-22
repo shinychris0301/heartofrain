@@ -184,7 +184,7 @@ namespace HeartOfTheRain.App.RuStore.Editor
                 string id=$"C{chapter:D2}_L{number:D3}";
                 if(level==null||level.globalLevel!=number||level.id!=id||AssetDatabase.GetAssetPath(text)!=$"Assets/HeartOfTheRain/M47/Data/Levels/{id}.json"){errors.Add("campaign_level_binding_invalid_"+number);continue;}
                 bool approvedLevel45=level.globalLevel==45&&level.columns==8&&level.rows==11&&level.activeCells?.Length==83;
-                bool referenceEightColumns=(chapter==2 || level.IsChapterThree) && level.columns==8;
+                bool referenceEightColumns=(chapter==2 || level.IsChapterThree || level.UsesChapterFourReferenceRules) && level.columns==8;
                 if((level.columns!=9&&!approvedLevel45&&!referenceEightColumns)||level.rows<9||level.rows>11)
                     errors.Add("campaign_dimensions_invalid_"+(i+1));
             }

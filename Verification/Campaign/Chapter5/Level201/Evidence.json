@@ -1,0 +1,122 @@
+{
+  "level": 201,
+  "budget": 28,
+  "routes": [
+    {
+      "seed": 201039,
+      "activeCells": 69,
+      "openingLegalSwaps": 20,
+      "movesUsed": 4,
+      "movesLeft": 24,
+      "restoredCheckpoints": 4,
+      "reservoirsOpened": 2,
+      "capsulesOpened": 4,
+      "fishCollected": 8,
+      "openingFingerprint": "3b25da3339f2fae8",
+      "terminalFingerprint": "e43d1940f0acad09"
+    },
+    {
+      "seed": 201109,
+      "activeCells": 69,
+      "openingLegalSwaps": 20,
+      "movesUsed": 6,
+      "movesLeft": 22,
+      "restoredCheckpoints": 6,
+      "reservoirsOpened": 2,
+      "capsulesOpened": 4,
+      "fishCollected": 8,
+      "openingFingerprint": "3b25da3339f2fae8",
+      "terminalFingerprint": "3497b4138f9e2ef0"
+    },
+    {
+      "seed": 201173,
+      "activeCells": 69,
+      "openingLegalSwaps": 20,
+      "movesUsed": 5,
+      "movesLeft": 23,
+      "restoredCheckpoints": 5,
+      "reservoirsOpened": 2,
+      "capsulesOpened": 4,
+      "fishCollected": 8,
+      "openingFingerprint": "3b25da3339f2fae8",
+      "terminalFingerprint": "7ecbc966b533c103"
+    }
+  ],
+  "engine": "2022.3.62f3",
+  "definitionSHA256": "7caaa720b77f421c6d738c02e254969da2facbb599ae0b83752a6f048e7dc51b",
+  "renderedMoves": 4,
+  "renderer": "Native Unity GameplayScreen",
+  "effectChecks": [
+    "ReservoirImpact",
+    "ReservoirBreak",
+    "CapsuleRelease",
+    "FishCollection"
+  ],
+  "screenshots": {
+    "Opening": {
+      "path": "Opening.png",
+      "sha256": "c78294f2b4bbb7c34cb4fdf68a3c9e40719b9e508afd57e8515b22f7511fa0cb"
+    },
+    "Introduction": {
+      "path": "Introduction.png",
+      "sha256": "9f98508c6c8290d89f7cf8cc6df1b78c312e48342e326807dfd2ad81ab7b76f2"
+    },
+    "ReservoirImpact": {
+      "path": "ReservoirImpact.png",
+      "sha256": "eadb9ed60f50958d4e0e698e00d3d864d1c67132d120ccdde1b037a144088b39"
+    },
+    "ReservoirBreak": {
+      "path": "ReservoirBreak.png",
+      "sha256": "dbdd76498218ef88e314daa2bdd8e4c4c93b953c32e5b9258d96e228925dd550"
+    },
+    "CapsuleRelease": {
+      "path": "CapsuleRelease.png",
+      "sha256": "dfc781d43d58262af7577d334894cb503ae67d8463c7dd53d1a9110be1faa277"
+    },
+    "FishCollection": {
+      "path": "FishCollection.png",
+      "sha256": "4ee21a8254a44bd8a80c7f7ea38c1667b3500a725f557ff66805d2345e60f488"
+    },
+    "Cleared": {
+      "path": "Cleared.png",
+      "sha256": "63883aee08cc02956eda6297ec53eb38d6711f5d17da9b19b4c6fa3293803cea"
+    }
+  },
+  "motion": {
+    "path": "SpringReservoir-Motion.mp4",
+    "sha256": "c8c3c8b4aa2cb37ca6f73451ca1b3bf865e4a3fbbc4ce938406f4b3b4b69f96a",
+    "frameRate": 30,
+    "nativeFrames": {
+      "ReservoirBreak": 22,
+      "CapsuleRelease": 22
+    },
+    "heldFramesAtCuts": true
+  },
+  "chapterFourRegression": {
+    "levels": 50,
+    "replayedRoutes": 150,
+    "restoredCheckpoints": 1986
+  },
+  "nativeLogs": {
+    "draft": {
+      "path": "E:\\HOTR_BuildTemp\\Chapter5Preparation\\Level201\\draft-Unity.log",
+      "sha256": "44e9d60f609bc7a6234948640ad535116384b3b77e98234c2ec781486defd563"
+    },
+    "capture": {
+      "path": "E:\\HOTR_BuildTemp\\Chapter5Preparation\\Level201\\capture-Unity.log",
+      "sha256": "b20e5cc5bd796294db8de2301e9937a391690e649b82759b9451dccf520d22c6"
+    },
+    "reservoir": {
+      "path": "E:\\HOTR_BuildTemp\\Chapter5Preparation\\Level201\\reservoir-Unity.log",
+      "sha256": "a11e799d5a7a3094638ab0d15dc2bf23925794be612ebc0f9ee4e8c3d49daaba"
+    },
+    "regression": {
+      "path": "E:\\HOTR_BuildTemp\\Chapter5Preparation\\Level201\\regression-Unity.log",
+      "sha256": "be4ebbc73f6bf5828521273a79a85dd079c49a612045d204c416475d8efb71a3"
+    },
+    "routes": {
+      "path": "E:\\HOTR_BuildTemp\\Chapter5Preparation\\Level201\\routes-Unity.log",
+      "sha256": "08ffd201a80e829135d7d54abafd6ba0760468eaa72c0850297eba540d71c1e1"
+    }
+  }
+}

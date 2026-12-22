@@ -39,6 +39,11 @@ POWER_SOURCES = (
 
 
 def patch_feature(picture,x,y,cell_size=52,offset=(0,0)):
+    cache=getattr(picture,"_mv237_feature_cache",None)
+    if cache is not None:
+        key=(x,y,cell_size,tuple(offset))
+        if key in cache:
+            return cache[key]
     radius=cell_size*.45
     x,y=x+offset[0],y+offset[1]
     patch=picture.crop((round(x-radius),round(y-radius),round(x+radius+1),round(y+radius+1)))
@@ -47,7 +52,10 @@ def patch_feature(picture,x,y,cell_size=52,offset=(0,0)):
     hsv=np.asarray(patch.convert("HSV"),dtype=np.float32)/255
     angle=hsv[...,0]*2*np.pi
     circular=np.stack((hsv[...,1]*np.cos(angle),hsv[...,1]*np.sin(angle),hsv[...,2]),axis=-1)
-    return rgb,circular
+    result=rgb,circular
+    if cache is not None:
+        cache[key]=result
+    return result
 
 
 def feature_distance(a,b):
@@ -94,16 +102,21 @@ class KnownPowers:
 
     def classify(self,picture,x,y,cell_size=52):
         queries=[patch_feature(picture,x,y,cell_size,(ox,oy)) for ox,oy in ((0,0),(-1,0),(1,0),(0,-1),(0,1))]
+        batched = getattr(self, "fixed_distances", None)
+        if batched is not None and (len(self.templates),len(self.negatives)) == (batched.positive_count,batched.negative_count):
+            distances,negative = batched.read(queries)
+        else:
+            distances = [min(feature_distance(q,t["feature"]) for q in queries) for t in self.templates]
+            negative = min(feature_distance(q,n["feature"]) for q in queries for n in self.negatives)
         best_by_kind={}
         for index,template in enumerate(self.templates):
-            score=(min(feature_distance(q,template["feature"]) for q in queries),index)
+            score=(float(distances[index]),index)
             if template["kind"] not in best_by_kind or score<best_by_kind[template["kind"]]:
                 best_by_kind[template["kind"]]=score
         # Positive variants of the same known type do not compete with each
         # other; margin is still measured against other types and negatives.
         ranked=sorted(best_by_kind.values())
         distance,index=ranked[0]
-        negative=min(feature_distance(q,n["feature"]) for q in queries for n in self.negatives)
         alternative=min(ranked[1][0],negative)
         margin=alternative-distance
         strict=distance<=.075 and margin>=.025
@@ -456,19 +469,31 @@ def board_actions(board,confidence,geometry,power_cells):
             if neighbors:
                 # Orb color choice uses only visible ordinary counts among
                 # valid adjacent gems, without target/cascade/RNG simulation.
-                nr,nc=min(neighbors,key=lambda cell:(-color_counts[board[cell[0]][cell[1]]]
+                ordered=sorted(neighbors,key=lambda cell:(-color_counts[board[cell[0]][cell[1]]]
                                                      if power["type"]=="Orb" else 0,
                                                      -confidence[cell[0]][cell[1]],cell))
-                moves.append(dict(action="known_power_gem_swap",activation_policy=policy,
-                                  from_cell=[nr,nc],to_cell=[r,c],from_pixel=pixel(nr,nc),to_pixel=pixel(r,c),
-                                  from_gem_color=board[nr][nc],power_types=[power["type"]],
-                                  confidence=min(confidence[nr][nc],power["confidence"]),confidence_label="high",
-                                  heuristic_score=300+near,visible_color_counts=color_counts if power["type"]=="Orb" else None,
-                                  activation_source_proof=dict(gem_symbol=board[nr][nc],gem_confidence=confidence[nr][nc],
-                                      power_type=power["type"],power_confidence=power["confidence"],
-                                      power_tier=power.get("accepted_tier"),power_distance=power.get("template_distance"),
-                                      power_margin=power.get("best_margin"),template_evidence=power.get("evidence")),
-                                  rationale="Adjacent known ordinary gem into exact-known power; deterministic visible-color count only for Orb, no target/RNG optimization"))
+                choices=ordered[:1]
+                if power["type"]=="Orb":
+                    wanted=set(geometry.get("additional_orb_colors",())) & set(analyzer.GEMS)
+                    if geometry.get("include_volt_orb_swaps"):
+                        wanted.add("V")
+                    wanted.discard(board[ordered[0][0]][ordered[0][1]])
+                    for point in ordered[1:]:
+                        color=board[point[0]][point[1]]
+                        if color in wanted:
+                            choices.append(point)
+                            wanted.remove(color)
+                for nr,nc in choices:
+                    moves.append(dict(action="known_power_gem_swap",activation_policy=policy,
+                                      from_cell=[nr,nc],to_cell=[r,c],from_pixel=pixel(nr,nc),to_pixel=pixel(r,c),
+                                      from_gem_color=board[nr][nc],power_types=[power["type"]],
+                                      confidence=min(confidence[nr][nc],power["confidence"]),confidence_label="high",
+                                      heuristic_score=300+near,visible_color_counts=color_counts if power["type"]=="Orb" else None,
+                                      activation_source_proof=dict(gem_symbol=board[nr][nc],gem_confidence=confidence[nr][nc],
+                                          power_type=power["type"],power_confidence=power["confidence"],
+                                          power_tier=power.get("accepted_tier"),power_distance=power.get("template_distance"),
+                                          power_margin=power.get("best_margin"),template_evidence=power.get("evidence")),
+                                      rationale="Adjacent known ordinary gem into exact-known power; deterministic visible-color count only for Orb, no target/RNG optimization"))
         for nr,nc in ((r,c+1),(r+1,c)):
             if (nr,nc) not in power_cells:
                 continue

@@ -163,7 +163,7 @@ namespace HeartOfTheRain.Verification
         public static void Run(){
             report=new Report{unity=Application.unityVersion};Directory.CreateDirectory(Output);
             try{
-                Need(Path.GetPathRoot(Output).Equals(@"E:\",StringComparison.OrdinalIgnoreCase),"Evidence must remain on E:.");
+                Need(Path.GetPathRoot(Output).Equals(@"F:\",StringComparison.OrdinalIgnoreCase),"Evidence must remain on F:.");
                 Need(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null,"Real graphics are required for this native contact regression.");
                 report.inputSHA256=FileHash(Input);report.productionSHA256=FileHash(Path.Combine(Application.dataPath,"HeartOfTheRain/M46/Runtime/TurtlePresentation51.cs"));
                 var bundle=JsonUtility.FromJson<Bundle>(File.ReadAllText(Input));Need(bundle.version==1&&bundle.level==51,"Frozen item bundle is missing.");

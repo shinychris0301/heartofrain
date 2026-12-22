@@ -21,8 +21,9 @@ namespace HeartOfTheRain.App.PreLevel
         public HomePage home;public PreLevelAssets assets;public GameplaySettingsAssets settingsAssets;public EndLevelAssets endLevelAssets;
         PreLevelSession session;PreLevelModal modal;CampaignFrontierNotice frontierNotice;GameplayScreen gameplay;readonly LevelCompleteSession completion=new LevelCompleteSession();
         ChapterChestView chapterChest;FirstStartPage firstStart;HeartOfTheRain.App.Launch.LaunchPage launchPage;
-        bool chapterHomeQueued;
-        bool ChapterBlocksStart=>chapterHomeQueued||chapterChest||(profile&&profile.PendingChapterChest>0);
+        bool chapterHomeQueued,chapterOpeningActive;
+        bool ChapterBlocksStart=>chapterHomeQueued||chapterOpeningActive||chapterChest||
+            (profile&&(profile.PendingChapterOpening>0||profile.PendingChapterChest>0));
         readonly BoosterInventory tools=new BoosterInventory();bool failureSettled;int completionSerial;
         PlayerProfileHost profile;string attemptId;readonly ToolSpendReconciliation toolSpend=new ToolSpendReconciliation();bool finishingLaunch;
         string refillKey;float nextLifeTick;
@@ -35,7 +36,7 @@ namespace HeartOfTheRain.App.PreLevel
         public int[] ToolStockSnapshot(){int[] stock=null;try{if(profile&&profile.Ready)stock=(int[])profile.Service.Read().tools.Clone();}catch(Exception){}return stock??new[]{tools.hammer,tools.axe,tools.ram,tools.atlas};}
         public PreLevelViewData Preview {get{return session==null?null:session.View;}}
         public bool Playing {get{return gameplay&&gameplay.Ready;}}
-        public bool CanOpenAppSettings {get{return session!=null&&!session.IsOpen&&!gameplay&&!savingExit&&!session.View.busy&&!completion.IsOpen&&!chapterHomeQueued&&!chapterChest&&(!loading||!loading.IsVisible);}}
+        public bool CanOpenAppSettings {get{return session!=null&&!session.IsOpen&&!gameplay&&!savingExit&&!session.View.busy&&!completion.IsOpen&&!chapterHomeQueued&&!chapterOpeningActive&&!chapterChest&&(!loading||!loading.IsVisible);}}
         internal bool CanOpenDailyGift => CanOpenDailyGiftDuringStartup && (!launchPage || !launchPage.isActiveAndEnabled);
         internal bool CanOpenDailyGiftDuringStartup => CanOpenAppSettings && !openQueued && !ChapterBlocksStart &&
             (!firstStart || (firstStart.Initialized && !firstStart.IsVisible)) &&
@@ -50,7 +51,7 @@ namespace HeartOfTheRain.App.PreLevel
             frontierNotice=gameObject.AddComponent<CampaignFrontierNotice>();frontierNotice.home=home;frontierNotice.assets=assets;
             firstStart=home.GetComponent<FirstStartPage>();
             launchPage=FindFirstObjectByType<HeartOfTheRain.App.Launch.LaunchPage>();
-            loading=gameObject.AddComponent<GameplayLoadingPage>();loading.home=home;loading.font=assets.home.boldFont;loading.fontRoles=assets.home.fontRoles;loading.RetryRequested=RetryLoading;loading.BackRequested=BackFromLoading;loading.Prepare();
+            loading=gameObject.AddComponent<GameplayLoadingPage>();loading.home=home;loading.levelAssets=assets;loading.font=assets.home.boldFont;loading.fontRoles=assets.home.fontRoles;loading.RetryRequested=RetryLoading;loading.BackRequested=BackFromLoading;loading.Prepare();
             if(settingsAssets&&settingsAssets.menuMusic){
                 var music=home.gameObject.GetComponent<HomeMusicPlayer>();
                 if(!music)music=home.gameObject.AddComponent<HomeMusicPlayer>();
@@ -127,8 +128,8 @@ namespace HeartOfTheRain.App.PreLevel
             SyncLifeTimer();home.SetPresentation(true,false);modal.Show(session.View);EnsureLoadingArt();
         }
         int CompletedLevels()=>Math.Max(home.State.currentLevel-1,(home.State.chapterNumber-1)*50+home.State.completedLevelsInChapter);
-        // The loading screen's uncompressed art (≈38 MB) is resident only while a pre-level is open or a
-        // launch is in flight; it loads asynchronously behind the modal and is released at the board handoff.
+        // Loading-only decoration preloads behind the modal and releases at handoff.
+        // Tip icons are shared with gameplay and stay available to the board.
         void EnsureLoadingArt(){if(!loading||loading.art||artRequest!=null)return;artRequest=GameplayLoadingAssets.LoadAsync();StartCoroutine(AwaitLoadingArt(artRequest));}
         IEnumerator AwaitLoadingArt(ResourceRequest request){
             yield return request;var art=request.asset as GameplayLoadingAssets;
@@ -136,7 +137,11 @@ namespace HeartOfTheRain.App.PreLevel
             artRequest=null;if(!art)yield break;loading.art=art;loading.Rebuild();
         }
         void ReleaseLoadingArt(){artRequest=null;if(!loading||!loading.art)return;var art=loading.art;loading.art=null;loading.Rebuild();art.Release();}
-        void OnApplicationPause(bool paused){if(paused)pausedAt=Time.realtimeSinceStartup;else if(pausedAt>=0){launchDeadline+=Time.realtimeSinceStartup-pausedAt;pausedAt=-1;}}
+        void OnApplicationPause(bool paused){
+            float now=Time.realtimeSinceStartup;
+            if(paused){if(pausedAt<0)pausedAt=now;}
+            else if(pausedAt>=0){launchDeadline+=now-pausedAt;pausedAt=-1;}
+        }
         void SyncLifeTimer(){if(session==null||!session.IsOpen)return;long seconds=profile.NextLifeIn;session.RefreshLifeTimer(seconds<0?-1:(int)Math.Min(int.MaxValue,seconds),session.View.lives<=0&&home.State.coins>=LifeRules.RefillCoins,LifeRules.RefillCoins);}
         void Update()
         {
@@ -253,9 +258,19 @@ namespace HeartOfTheRain.App.PreLevel
             var source=gameplay;gameplay.ModelTurnAccepted+=turn=>CommitWonModel(source);
             gameplay.CommitToolSpend=CommitTool;ObserveServerActions(source);
             gameplay.ToolPurchaseRequested=kind=>OfferTool(source,kind);
-            // Time spent in the background does not count against the preparation budget.
-            launchDeadline=Time.realtimeSinceStartup+15;
-            while(CurrentLaunch(ticket,generation)&&gameplay&&!gameplay.InitializationComplete&&Time.realtimeSinceStartup<launchDeadline)yield return null;
+            const float launchStallSeconds=15;
+            int progress=gameplay.InitializationProgress;
+            launchDeadline=(pausedAt>=0?pausedAt:Time.realtimeSinceStartup)+launchStallSeconds;
+            while(CurrentLaunch(ticket,generation)&&gameplay&&!gameplay.InitializationComplete){
+                if(pausedAt<0){
+                    int current=gameplay.InitializationProgress;
+                    if(current!=progress){
+                        progress=current;
+                        launchDeadline=Time.realtimeSinceStartup+launchStallSeconds;
+                    }else if(Time.realtimeSinceStartup>=launchDeadline)break;
+                }
+                yield return null;
+            }
             if(!CurrentLaunch(ticket,generation))yield break;
             // Readiness includes all resources and the one-shot model grant, not hidden creation playback.
             if(!gameplay||!gameplay.InitializationComplete||!gameplay.HasStartedWithPowers||!string.IsNullOrEmpty(gameplay.StartingPowerError))
@@ -334,7 +349,7 @@ namespace HeartOfTheRain.App.PreLevel
             // Immediate handoff: no dwell, progress simulation or exit fade. Creation begins on the visible board.
             modal.Hide();home.SetPresentation(false,false);loading.Hide();ReleaseLoadingArt();launchTicket=null;gameplay.ReviewInputBlocked=false;
             // Begin loading a milestone ad only after the board is actually live.
-            // Showing remains exclusively in FinishCompletion after celebration.
+            // Showing remains exclusively in FinishCompletion after the full-screen presentation.
             var ads=HeartOfTheRain.App.Advertising.InterstitialAds129.Ensure();if(ads)ads.Prepare(ticket.level,CompletedLevels());
             finishingLaunch=false;profile.Refresh();
         }
@@ -399,9 +414,9 @@ namespace HeartOfTheRain.App.PreLevel
         void CommitWonModel(GameplayScreen source){
             if(!source||source!=gameplay||source.Model.Status!="Won")return;
             if(Server){VerifyServerBoard(source);return;}
-            try{profile.Service.Win(attemptId,CupWinTimestamp());}
+            try{profile.Service.WinFromBoard(attemptId,source.Model,CupWinTimestamp());}
             catch(Exception){source.ReviewInputBlocked=true;source.SetPause(true);profile.ShowSaveError(()=>{
-                try{profile.Service.Win(attemptId,CupWinTimestamp());source.SetPause(false);source.ReviewInputBlocked=false;}catch(Exception){CommitWonModel(source);}
+                try{profile.Service.WinFromBoard(attemptId,source.Model,CupWinTimestamp());source.SetPause(false);source.ReviewInputBlocked=false;}catch(Exception){CommitWonModel(source);}
             });}
         }
         long? CupWinTimestamp(){if(!cupWinTimeCaptured){cupWinTime=profile.Cup?.CaptureWinTime();cupWinTimeCaptured=true;}return cupWinTime;}
@@ -448,27 +463,56 @@ namespace HeartOfTheRain.App.PreLevel
             if(source.Model.Status!="Won"||source.Busy)return false;
             AttemptRecord receipt;
             if(Server){receipt=Server.CompletionReceipt();if(receipt==null||receipt.state!="Won"){ServerVerifyWin(source,number);return true;}}
-            else try{receipt=profile.Service.Read().attempts.First(a=>a.id==attemptId);if(receipt.state!="Won")receipt=profile.Service.Win(attemptId,CupWinTimestamp());}
+            else try{receipt=profile.Service.Read().attempts.First(a=>a.id==attemptId);if(receipt.state!="Won")receipt=profile.Service.WinFromBoard(attemptId,source.Model,CupWinTimestamp());}
             catch(Exception){source.SetPause(true);profile.ShowSaveError(()=>{source.SetPause(false);TryShowCompletion(source,true,number);});return true;}
             if(!completion.PresentReceipt(number,receipt,assets.gameplay.boards.levels.Length))return false;
             profile.Refresh();
             source.ReviewInputBlocked=true;source.SetPause(true);source.GetComponent<GameplayHUD>().Close(false);
             var settings=source.GetComponent<GameplaySettingsController>();if(settings)settings.StopMusic();
+            var result=completion.View;
+            if(IsFirstChapterClear(result)){
+                ReleaseCompletedBoard();
+                PresentChapterOpening(result.chapter+1,result.completedAfter,()=>FinishCompletion("home"));
+                return true;
+            }
             var journey=home.GetComponent<JourneyPage>();if(journey)journey.UseHomeProgress();
-            // Keep the settled board under a chapter finale and its optional ad.
-            // The chapter's first foreground Home frame belongs to the chest.
-            Action revealUnderlay=null;
-            if(!ReturnsWithChapterChest(completion.View))revealUnderlay=()=>ShowHomeUnderCelebration(source);
-            if(CelebrationMotion.ShouldPlayFinale(number,completion.View.firstClear,completion.View.completedAfter)&&ChapterCelebrationPlayer.TryPlay(home,completion.View.chapter,()=>FinishCompletion("home"))){revealUnderlay?.Invoke();return true;}
+            Action revealUnderlay=()=>ShowHomeUnderCelebration(source);
             if(!VictoryCelebrationPlayer.TryPlay(home,number,()=>FinishCompletion("home"),revealUnderlay))FinishCompletion("home");
             return true;
+        }
+        static bool IsFirstChapterClear(LevelCompleteViewData result)=>result.firstClear&&result.chapterComplete;
+        void PresentChapterOpening(int chapter,int completed,Action after)
+        {
+            chapterOpeningActive=true;
+            var journey=home.GetComponent<JourneyPage>();
+            if(journey){
+                journey.ApplyCampaignProgress(completed);
+                if(journey.TryShowChapterOpening(chapter,()=>CompleteChapterOpening(chapter,after)))return;
+            }
+            CompleteChapterOpening(chapter,after);
+        }
+        void CompleteChapterOpening(int chapter,Action after)
+        {
+            if(!this||!chapterOpeningActive)return;
+            if(!Server){
+                try{
+                    profile.Service.AcknowledgeChapterOpening(chapter);
+                    if(!profile.Refresh())throw new InvalidOperationException("Chapter progress unavailable");
+                }catch(Exception){
+                    profile.ShowSaveError(()=>CompleteChapterOpening(chapter,after));
+                    return;
+                }
+            }
+            chapterOpeningActive=false;
+            var journey=home.GetComponent<JourneyPage>();if(journey)journey.UseHomeProgress();
+            after();
         }
         void ShowHomeUnderCelebration(GameplayScreen source){
             // The regular celebration invokes this once its opening scrim covers
             // the settled board. Home remains underneath its transparent ending.
             source.gameObject.SetActive(false);home.ApplyState(home.State);home.SetPresentation(true,false);
         }
-        bool ReturnsWithChapterChest(LevelCompleteViewData result)=>!Server&&result.firstClear&&result.chapterComplete;
+        bool ReturnsWithChapterChest(LevelCompleteViewData result)=>!Server&&IsFirstChapterClear(result);
         void ReleaseCompletedBoard()
         {
             if(gameplay){gameplay.gameObject.SetActive(false);Destroy(gameplay.gameObject);gameplay=null;}
@@ -516,10 +560,18 @@ namespace HeartOfTheRain.App.PreLevel
                 ShowChapterChest();
                 return;
             }
-            // Resume an earned or already paid chest from an older/interrupted save.
-            if(profile.PendingChapterChest>0&&profile.Ready&&CanOpenAppSettings&&home.PresentationInteractable&&
-                !home.EventsOpen&&!home.RewardRevealPlaying&&!launchPage&&(!firstStart||firstStart.Initialized&&!firstStart.IsVisible)&&
-                (!frontierNotice||!frontierNotice.IsVisible))ShowChapterChest();
+            if(!profile.Ready||!CanOpenAppSettings||!home.PresentationInteractable||home.EventsOpen||home.RewardRevealPlaying||
+                launchPage||(firstStart&&(!firstStart.Initialized||firstStart.IsVisible))||(frontierNotice&&frontierNotice.IsVisible))return;
+            // An interrupted chapter handoff returns to its story before resuming the chest.
+            int chapter=profile.PendingChapterOpening;
+            if(chapter>0){
+                int completed=(chapter-1)*CampaignProgression.LevelsPerChapter;
+                PresentChapterOpening(chapter,completed,()=>{
+                    chapterHomeQueued=profile.PendingChapterChest>0;
+                    home.SetPresentation(true,!chapterHomeQueued);
+                    if(completed==assets.gameplay.boards.levels.Length)StartCoroutine(ShowFrontierAfterReward());
+                });
+            }else if(profile.PendingChapterChest>0)ShowChapterChest();
         }
         void ShowChapterChest()
         {

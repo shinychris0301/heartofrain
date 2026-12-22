@@ -1,0 +1,151 @@
+{
+  "status": "PASS",
+  "renderer": "GameplayScreen",
+  "width": 720,
+  "height": 1600,
+  "frames": [
+    {
+      "file": "Guardian-Crown.webp",
+      "phase": "powerFall",
+      "level": 301,
+      "fragments": 10,
+      "visibleDraws": 111,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.9100000262260437,
+      "pngSha256": "fb8eee6b3d2b63d131411126f5ab1e8aefadbf7c53312a3a8bb4698c85894913",
+      "webpSha256": "ec1a301b2a8c0817a05655695184838acdd1cbdcc72fd92468cf7f107c7eae3a"
+    },
+    {
+      "file": "Guardian-Release.webp",
+      "phase": "powerFall",
+      "level": 301,
+      "fragments": 13,
+      "visibleDraws": 113,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.9000000357627869,
+      "pngSha256": "d3abc54f330f6d8fca684f72363ebea129fa05732b7402b84235892b20ab141e",
+      "webpSha256": "af3f9948a4a10bee151587f01c9f2167c6feb51ce67c96f93db04859bcb0598c"
+    },
+    {
+      "file": "Case-LastKey.webp",
+      "phase": "idle",
+      "level": 305,
+      "fragments": 0,
+      "visibleDraws": 84,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "pngSha256": "506f07bd6b40da67c723b2e18da04ec7b27d77d8562d79c2175b06169d1e48d8",
+      "webpSha256": "a04f1db8dd6adaa046411bf89a61002924c61dec90181d12d41df7f48154cd4d"
+    },
+    {
+      "file": "Key-Flight.webp",
+      "phase": "powerFall",
+      "level": 305,
+      "fragments": 0,
+      "visibleDraws": 101,
+      "eventTime": 1.1200000047683716,
+      "phaseTime": 0.9700000286102295,
+      "pngSha256": "4fa73c537579c14a6758d4067b13c06a16a8db4bf68d96c19da9652b01620233",
+      "webpSha256": "a730955a7535e90e09800d6fe505ef08df0517694452045dc7fda4d711944ccb"
+    },
+    {
+      "file": "Case-Shatter.webp",
+      "phase": "powerFall",
+      "level": 305,
+      "fragments": 32,
+      "visibleDraws": 124,
+      "eventTime": 1.1200000047683716,
+      "phaseTime": 1.2599999904632568,
+      "pngSha256": "883bd561fcb70a0bd1afe49b84fd10701fe7225f57a8723a4f7864693953bc8d",
+      "webpSha256": "2b0563a29ee25d96a8042f2ee70c833b62aa5b3b067927583d95cc271aa74847"
+    },
+    {
+      "file": "Guardian-Crown-ReducedMotion.webp",
+      "phase": "powerFall",
+      "level": 301,
+      "fragments": 4,
+      "visibleDraws": 105,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.9100000262260437,
+      "pngSha256": "15d9926638872111453031185b8796b08f455798f3ab87d86df9e71c15b19c9c",
+      "webpSha256": "7db74d0f7b6f3a72c4db6f639384442fa5031242f763a99b77bb351b9393351a"
+    },
+    {
+      "file": "Guardian-Release-ReducedMotion.webp",
+      "phase": "powerFall",
+      "level": 301,
+      "fragments": 5,
+      "visibleDraws": 105,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.9000000357627869,
+      "pngSha256": "dbb96b51c2453ee2ab73995b7a5248376acfe9603ddcf74332f97573405ce061",
+      "webpSha256": "21f64d334d17dc3419a71a27da28a4332f0586a53f5b8cd76be4f0bb415486d0"
+    },
+    {
+      "file": "Case-LastKey-ReducedMotion.webp",
+      "phase": "idle",
+      "level": 305,
+      "fragments": 0,
+      "visibleDraws": 84,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "pngSha256": "589d007c0e8dc357030dbdfabf7705ed11f2b37b1efa495af1ecfbff7defa3d0",
+      "webpSha256": "8300830d0f825b3d3196c9b2e3f40f1d879632dd3cefff6a8f07992b8a8b8a53"
+    },
+    {
+      "file": "Key-Flight-ReducedMotion.webp",
+      "phase": "powerFall",
+      "level": 305,
+      "fragments": 0,
+      "visibleDraws": 101,
+      "eventTime": 1.1200000047683716,
+      "phaseTime": 0.9700000286102295,
+      "pngSha256": "5c8bd98174855e3037b436880a72337e885b4a926e0931a0efb3030f0a31a545",
+      "webpSha256": "7087b6d84be56125c4fd51e7ac67c6f9e3999606329f981338c20393e2a4850b"
+    },
+    {
+      "file": "Case-Shatter-ReducedMotion.webp",
+      "phase": "powerFall",
+      "level": 305,
+      "fragments": 14,
+      "visibleDraws": 106,
+      "eventTime": 1.1200000047683716,
+      "phaseTime": 1.2599999904632568,
+      "pngSha256": "fe38756ceedb06c66c8225994cdc5ec02ff854a5eb0bcb7de730f73b6b58385e",
+      "webpSha256": "e4935dcf84ece7d3dc68fba9dc205bf984cc95f0f03ff7ff229b0eb7182b6741"
+    },
+    {
+      "file": "Guardian-Crown-Scattered.webp",
+      "phase": "idle",
+      "level": 301,
+      "fragments": 10,
+      "visibleDraws": 98,
+      "eventTime": 0.0,
+      "phaseTime": 0.24160051345825195,
+      "pngSha256": "e5b24f8392b816c939163dea46aee4fb0ca7c9ed417dbb418f43c6df91f18d4b",
+      "webpSha256": "c13d00e10b79a62947fb3e6d85370b5b08138495deded0f2e4e115a9751c4fd2"
+    },
+    {
+      "file": "Guardian-Release-Scattered.webp",
+      "phase": "powerFall",
+      "level": 301,
+      "fragments": 13,
+      "visibleDraws": 103,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 1.190000057220459,
+      "pngSha256": "7f358e83ebf5e6d683d2c292051dd1be1247f4caaed02f6351d7ce0b5fb68892",
+      "webpSha256": "d2c65909d834118e99df5a7f0ddb2ef040e42202348123c38511eeaf6f084d8d"
+    },
+    {
+      "file": "Case-Shatter-Scattered.webp",
+      "phase": "powerFall",
+      "level": 305,
+      "fragments": 30,
+      "visibleDraws": 122,
+      "eventTime": 1.1200000047683716,
+      "phaseTime": 1.5499999523162842,
+      "pngSha256": "63b9a81fb0ef89298c1a905e210e766b15534a0c14bb5baaef8d4149c8d6839b",
+      "webpSha256": "66828a75ce1f49663b73d4bf69c93c303aa977196ba1145b7d2304b79cc06198"
+    }
+  ]
+}

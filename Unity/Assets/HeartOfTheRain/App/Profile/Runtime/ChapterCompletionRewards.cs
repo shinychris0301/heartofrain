@@ -10,6 +10,17 @@ namespace HeartOfTheRain.App.Profile
         static string ChapterRewardKey(int chapter) =>
             ChapterRewardSource + "/" + chapter.ToString(CultureInfo.InvariantCulture);
 
+        public void AcknowledgeChapterOpening(int chapter)
+        {
+            if (chapter < 2) throw new ArgumentOutOfRangeException(nameof(chapter));
+            if (Read().pendingChapterOpening != chapter) return;
+            Change(p =>
+            {
+                if (p.pendingChapterOpening == chapter) p.pendingChapterOpening = 0;
+                return true;
+            });
+        }
+
         public static int NextChapterChest(PlayerProfile player)
         {
             int finished = player.completed / CampaignProgression.LevelsPerChapter;
@@ -26,7 +37,7 @@ namespace HeartOfTheRain.App.Profile
         }
 
         // Only the foreground Home flow calls this. A settled win or a migrated
-        // frontier establishes eligibility even if the app closed during the finale.
+        // frontier establishes eligibility even if the app closed during the story.
         public RewardGrant OpenChapterChest(int chapter)
         {
             string key = ChapterRewardKey(chapter);

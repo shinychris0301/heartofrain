@@ -58,7 +58,17 @@ namespace HeartOfTheRain.M48 {
             if(ui.regular==null||ui.bold==null)throw new Exception("Missing font");
             var catalog=JsonUtility.FromJson<Catalog>(File.ReadAllText(Root+"Data/Resource_Catalog.json"));
             foreach(var r in catalog.textures){var texture=AssetDatabase.LoadAssetAtPath<Texture2D>(r.path);if(texture==null||texture.width!=r.width||texture.height!=r.height)throw new Exception("Missing or resized texture: "+r.path);var importer=AssetImporter.GetAtPath(r.path) as TextureImporter;if(importer==null||importer.mipmapEnabled||importer.isReadable||!importer.sRGBTexture)throw new Exception("Unexpected texture import settings: "+r.path);}
-            if(a.powerAtlases.Any(t=>t!=null)||a.surfaces.Any(t=>t!=null)||a.masks.Any(t=>t!=null)||a.bodies.Any(b=>b.texture!=null)||a.obstacleClips.Any(c=>c.pages.Any(t=>t!=null)))throw new Exception("Main binding unexpectedly holds texture references");
+            if(a.powerAtlases.Any(t=>t!=null)||a.surfaces.Any(t=>t!=null)||a.masks.Any(t=>t!=null)||a.obstacleClips.Any(c=>c.pages.Any(t=>t!=null)))
+                throw new Exception("Main binding unexpectedly holds texture references instead of resource paths");
+            var directBodies=new Dictionary<string,string>{
+                {"boosterRam","e0d1655f7f4c57448f9fdec274867a0a"},
+                {"boosterAtlas","0dcacbe2fc475380a4766bd1153863b5"},
+            };
+            foreach(var body in a.bodies.Where(b=>b.texture!=null)){
+                string path=AssetDatabase.GetAssetPath(body.texture);
+                if(!directBodies.TryGetValue(body.key,out string expected)||AssetDatabase.AssetPathToGUID(path)!=expected)
+                    throw new Exception("Main binding has an unexpected direct body texture: "+body.key);
+            }
             if(a.effectsMaterial==null||a.tileGlowMaterial==null||!a.effectsMaterial.shader.isSupported||!a.tileGlowMaterial.shader.isSupported)throw new Exception("Required sprite shader is unsupported");
             report.levels=definitions.Length;report.resources=catalog.textures.Length;report.uiSprites=ui.sprites.Length;report.audio=ui.sounds.Length;report.status="PASS_UNITY_IMPORT_VALIDATION";
             } catch(Exception ex){report.errors.Add(ex.ToString());}

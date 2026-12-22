@@ -36,7 +36,9 @@ namespace HeartOfTheRain.M46
 
         void InitializeObstacleLayers()
         {
-            hasObstacleLayers = Level.soilMode || Level.concealedPumpkinCells?.Length > 0 ||
+            hasObstacleLayers = Level.snowCells?.Length > 0 || Level.diamondKeys?.Length > 0 || Level.concealedGuardianCells?.Length > 0 || Level.soilMode || Level.concealedPumpkinCells?.Length > 0 || Level.concealedMummyCells?.Length > 0 || Level.frostWalls?.Length > 0 ||
+                Level.UsesChapterFiveObstacles && (Goals.ContainsKey("riverfish") || Goals.ContainsKey("spiketrap")) ||
+                Level.UsesChapterFourObstacles && Goals.ContainsKey("petal") ||
                 Level.obstacles.Any(p => p.family == "safe" || p.family == "referencevault");
         }
     }

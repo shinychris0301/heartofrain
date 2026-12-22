@@ -21,7 +21,7 @@ namespace HeartOfTheRain.Verification {
         public static void Run(){
             var report=new Report();string output=Environment.GetEnvironmentVariable("HOTR_REVIEW329_OUTPUT");
             try{
-                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: output required",report);
+                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: output required",report);
                 var asset=AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HeartOfTheRain/Verification/Candidates/Level20_ThreePhaseSafe329.json");
                 Need(asset!=null,"Level 20 candidate missing",report);
                 var active=AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HeartOfTheRain/M47/Data/Levels/C01_L020.json");
@@ -104,7 +104,7 @@ namespace HeartOfTheRain.Verification {
                 Need(report.playedSafeOpened&&report.playedVacancies==0&&report.playedStatus!="Engine fault"&&report.playedStatus!="Resolution limit","Real gameplay did not open a stable Safe",report);
                 report.status="PASS_LEVEL20_LOCAL_INTEGRATED";
             }catch(Exception e){report.error=e.ToString();}
-            var full=Path.GetFullPath(output??"E:\\HOTR_BuildTemp\\Review329\\MissingOutput.json");Directory.CreateDirectory(Path.GetDirectoryName(full));
+            var full=Path.GetFullPath(output??"F:\\HOTR_BuildTemp\\Review329\\MissingOutput.json");Directory.CreateDirectory(Path.GetDirectoryName(full));
             File.WriteAllText(full,JsonUtility.ToJson(report,true));
             EditorApplication.Exit(report.status=="PASS_LEVEL20_LOCAL_INTEGRATED"?0:1);
         }

@@ -1,0 +1,674 @@
+{
+  "apkSHA256": "516b1c5a6797dd9f1bf76d9e118afe706c0307e7c2ce9d9ec6259419697461a1",
+  "routeSHA256": "24da36375b1a56a2168048362312f41332d1d8baed3de5fdaae1348da7041c46",
+  "seed": 455037,
+  "level": 455,
+  "budget": 23,
+  "sourceFileSHA256": "e087879c5488960be0f50ffc5e2ae144c55aba0e64cc22b241f1ce71e3fc4269",
+  "inputs": [
+    {
+      "turn": 1,
+      "move": {
+        "kind": "swap",
+        "ax": 1,
+        "ay": 8,
+        "bx": 2,
+        "by": 8,
+        "sx": 168,
+        "sy": 496,
+        "ex": 262,
+        "ey": 496
+      },
+      "before": "0bf30beb21619cb6",
+      "guided": false,
+      "witness": {
+        "level": 455,
+        "turn": 1,
+        "moves": 22,
+        "status": "Playing",
+        "fingerprint": "27cf58dee94f0b69",
+        "goals": [
+          {
+            "family": "goldenegg",
+            "count": 12
+          },
+          {
+            "family": "emerald",
+            "count": 10
+          },
+          {
+            "family": "camera",
+            "count": 3
+          },
+          {
+            "family": "syrupbottle",
+            "count": 2
+          },
+          {
+            "family": "floor",
+            "count": 90
+          }
+        ],
+        "steps": [
+          {
+            "kind": "swap",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "coopShift",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "settled",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "move": {
+        "kind": "swap",
+        "ax": 1,
+        "ay": 2,
+        "bx": 2,
+        "by": 2,
+        "sx": 168,
+        "sy": 1060,
+        "ex": 262,
+        "ey": 1060
+      },
+      "before": "27cf58dee94f0b69",
+      "guided": false,
+      "witness": {
+        "level": 455,
+        "turn": 2,
+        "moves": 21,
+        "status": "Playing",
+        "fingerprint": "9fcdf70636676c19",
+        "goals": [
+          {
+            "family": "goldenegg",
+            "count": 6
+          },
+          {
+            "family": "emerald",
+            "count": 10
+          },
+          {
+            "family": "camera",
+            "count": 3
+          },
+          {
+            "family": "syrupbottle",
+            "count": 2
+          },
+          {
+            "family": "floor",
+            "count": 90
+          }
+        ],
+        "steps": [
+          {
+            "kind": "swap",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "coopShift",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "settled",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          }
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "move": {
+        "kind": "swap",
+        "ax": 1,
+        "ay": 0,
+        "bx": 2,
+        "by": 0,
+        "sx": 168,
+        "sy": 1248,
+        "ex": 262,
+        "ey": 1248
+      },
+      "before": "9fcdf70636676c19",
+      "guided": false,
+      "witness": {
+        "level": 455,
+        "turn": 3,
+        "moves": 20,
+        "status": "Playing",
+        "fingerprint": "ad48a4dd8e607ec4",
+        "goals": [
+          {
+            "family": "goldenegg",
+            "count": 0
+          },
+          {
+            "family": "emerald",
+            "count": 10
+          },
+          {
+            "family": "camera",
+            "count": 3
+          },
+          {
+            "family": "syrupbottle",
+            "count": 2
+          },
+          {
+            "family": "floor",
+            "count": 90
+          }
+        ],
+        "steps": [
+          {
+            "kind": "swap",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "power",
+            "plan": 4,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": [
+              "pin"
+            ]
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": [
+              "pin",
+              "pin"
+            ]
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": [
+              "pin"
+            ]
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "settled",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          }
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "move": {
+        "kind": "swap",
+        "ax": 1,
+        "ay": 0,
+        "bx": 1,
+        "by": 1,
+        "sx": 168,
+        "sy": 1248,
+        "ex": 168,
+        "ey": 1154
+      },
+      "before": "ad48a4dd8e607ec4",
+      "guided": false,
+      "witness": {
+        "level": 455,
+        "turn": 4,
+        "moves": 19,
+        "status": "Playing",
+        "fingerprint": "26cdaad5fab2be0a",
+        "goals": [
+          {
+            "family": "goldenegg",
+            "count": 0
+          },
+          {
+            "family": "emerald",
+            "count": 10
+          },
+          {
+            "family": "camera",
+            "count": 3
+          },
+          {
+            "family": "syrupbottle",
+            "count": 2
+          },
+          {
+            "family": "floor",
+            "count": 90
+          }
+        ],
+        "steps": [
+          {
+            "kind": "swap",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": [
+              "pin"
+            ]
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": [
+              "pin",
+              "pin",
+              "pin"
+            ]
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "settled",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          }
+        ]
+      }
+    },
+    {
+      "turn": 5,
+      "move": {
+        "kind": "swap",
+        "ax": 2,
+        "ay": 4,
+        "bx": 3,
+        "by": 4,
+        "sx": 262,
+        "sy": 872,
+        "ex": 356,
+        "ey": 872
+      },
+      "before": "26cdaad5fab2be0a",
+      "guided": false,
+      "witness": {
+        "level": 455,
+        "turn": 5,
+        "moves": 18,
+        "status": "Playing",
+        "fingerprint": "922ddd87b4aeb649",
+        "goals": [
+          {
+            "family": "goldenegg",
+            "count": 0
+          },
+          {
+            "family": "emerald",
+            "count": 10
+          },
+          {
+            "family": "camera",
+            "count": 3
+          },
+          {
+            "family": "syrupbottle",
+            "count": 2
+          },
+          {
+            "family": "floor",
+            "count": 90
+          }
+        ],
+        "steps": [
+          {
+            "kind": "swap",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": [
+              "pin",
+              "pin",
+              "pin"
+            ]
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": [
+              "pin",
+              "unroll"
+            ]
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "match",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [
+              "emerald"
+            ],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "gravity",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "cameraBinding",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [
+              "cameraBinding"
+            ],
+            "emitted": [],
+            "winter": []
+          },
+          {
+            "kind": "settled",
+            "plan": -1,
+            "floorChanges": 0,
+            "petalChanges": 0,
+            "damaged": [],
+            "emitted": [],
+            "winter": []
+          }
+        ]
+      }
+    }
+  ]
+}

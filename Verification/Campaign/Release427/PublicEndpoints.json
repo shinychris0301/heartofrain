@@ -1,0 +1,36 @@
+{
+  "utc": "2026-12-21T14:53:29.186862+00:00",
+  "method": "Windows curl, unauthenticated HTTPS GET with default certificate validation, no redirects and response body discarded.",
+  "results": [
+    {
+      "url": "https://api.novamind-it.ru/healthz",
+      "exit": 28,
+      "http": "000",
+      "dnsSeconds": 0.178859,
+      "tcpSeconds": 0.0,
+      "tlsSeconds": 0.0,
+      "elapsedSeconds": 8.011659,
+      "error": "curl: (28) Connection timed out after 8011 milliseconds"
+    },
+    {
+      "url": "https://api.novamind-it.ru/readyz",
+      "exit": 28,
+      "http": "000",
+      "dnsSeconds": 0.206577,
+      "tcpSeconds": 0.0,
+      "tlsSeconds": 0.0,
+      "elapsedSeconds": 8.008464,
+      "error": "curl: (28) Connection timed out after 8008 milliseconds"
+    },
+    {
+      "url": "https://www.rustore.ru/",
+      "exit": 0,
+      "http": "200",
+      "dnsSeconds": 0.177799,
+      "tcpSeconds": 0.286147,
+      "tlsSeconds": 1.642389,
+      "elapsedSeconds": 3.678532,
+      "error": ""
+    }
+  ]
+}

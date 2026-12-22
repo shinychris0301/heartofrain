@@ -1,0 +1,95 @@
+{
+  "referenceFilmWindows": [
+    {
+      "event": "201 capsule flight",
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_45f93634-b7af-4dd5-ad2b-85c68b46d9a0/Video/MV237_20261202T003957_444272600_0001.mp4",
+      "sha256": "b01353323e1756be3f54a896e0f12dfb6dd142879fadd0c733f8ea1362485183",
+      "startSeconds": 19.5,
+      "endSeconds": 20.28
+    },
+    {
+      "event": "201 capsule lid",
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_45f93634-b7af-4dd5-ad2b-85c68b46d9a0/Video/MV237_20261202T003957_444272600_0001.mp4",
+      "sha256": "b01353323e1756be3f54a896e0f12dfb6dd142879fadd0c733f8ea1362485183",
+      "startSeconds": 65.5,
+      "endSeconds": 66.75
+    },
+    {
+      "event": "201 capsule release",
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_45f93634-b7af-4dd5-ad2b-85c68b46d9a0/Video/MV237_20261202T003957_444272600_0001.mp4",
+      "sha256": "b01353323e1756be3f54a896e0f12dfb6dd142879fadd0c733f8ea1362485183",
+      "startSeconds": 76.4,
+      "endSeconds": 77.1
+    },
+    {
+      "event": "210 bagged fish",
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_5e4cf534-8f78-43db-8d25-42a22d5b2701/Video/MV237_20261202T021428_906536700_0001.mp4",
+      "sha256": "52c909d53dbc6bd49f6cf74ddf76eab49f4d1ec7ea1d951992375e5b0aa39dbb",
+      "startSeconds": 67.75,
+      "endSeconds": 69.0
+    },
+    {
+      "event": "202 fish collection",
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_f6c525b8-cc15-4d89-aaf1-3c17df8a51ef/Video/MV237_20261202T004449_787244800_0001.mp4",
+      "sha256": "6d4eaa83815fbf41dd3113c3bb058e9c704bd38500439b5aad9fda788210f656",
+      "startSeconds": 68.8,
+      "endSeconds": 70.5
+    },
+    {
+      "event": "231 flower capture",
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6e2235de-1805-4599-9542-83c0f5c7f9f4/Video/MV237_20261203T013906_906140700_0001.mp4",
+      "sha256": "5b3d7bdcf7bb3efa966e31ea45f4c1dc905127eb1ae1e772af6cd2f2ba2db8cc",
+      "startSeconds": 62.67,
+      "endSeconds": 63.18
+    },
+    {
+      "event": "231 flower release",
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6e2235de-1805-4599-9542-83c0f5c7f9f4/Video/MV237_20261203T014055_748286800_0001.mp4",
+      "sha256": "f3b91fa43a235080010a4e7558682b0c2ccb22109f73995a1580ae258ad055f6",
+      "startSeconds": 4.55,
+      "endSeconds": 5.05
+    },
+    {
+      "event": "231 starter-power catches",
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6e2235de-1805-4599-9542-83c0f5c7f9f4/Video/MV237_20261203T014055_748286800_0001.mp4",
+      "sha256": "f3b91fa43a235080010a4e7558682b0c2ccb22109f73995a1580ae258ad055f6",
+      "startSeconds": 6.375,
+      "endSeconds": 7.0
+    },
+    {
+      "event": "235 trap rise",
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_be4bf141-b031-46b5-8654-09be729b2577/Video/MV237_20261203T023035_693964200_0001.mp4",
+      "sha256": "48304efceab1a46a053f4db4f521c0b049650c35ea1784c372c968acc539cc3e",
+      "startSeconds": 4.32,
+      "endSeconds": 5.56
+    },
+    {
+      "event": "235 trap clear",
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_be4bf141-b031-46b5-8654-09be729b2577/Video/MV237_20261203T023035_693964200_0002.mp4",
+      "sha256": "d45e8f961054d70950848b0cefaa0600b4747570b580b018b02301260c226f85",
+      "startSeconds": 66.75,
+      "endSeconds": 68.25
+    }
+  ],
+  "unityVersion": "2022.3.62f3",
+  "modelMethod": "ChapterFiveGardenVerification.AuditChapterFiveInteractions",
+  "modelLogSHA256": "4257dc35a5462f0fee9478c90b6d444da8ece929a00e41cd227337327ce3b203",
+  "modelObservations": [
+    "CHAPTER5_AUDIT_BLOOM seed=231037 delivered=3 besideOpenFlower=2 stillOnBoard=3 flowerGoal=28 release=4,4->3,4",
+    "CHAPTER5_AUDIT_BLOOM seed=231109 delivered=3 besideOpenFlower=2 stillOnBoard=3 flowerGoal=28 release=4,4->3,4",
+    "CHAPTER5_AUDIT_BLOOM seed=231173 delivered=3 besideOpenFlower=2 stillOnBoard=3 flowerGoal=28 release=4,4->3,4",
+    "CHAPTER5_AUDIT_PLATE two direct Bomb hits, first raised the plate, second collected once"
+  ],
+  "unityArtComparisonSHA256": "c7162961b92c09e1519ca85c3152736c382a5cd83cc32bad7aa8a791cf3f4462",
+  "gardenComparisonSHA256": "2db32568321e4d4059597f90ebd3bea4219954a69d44c23d7612ff9a58d37cac",
+  "motionComparison": {
+    "file": "MotionComparison.mp4",
+    "sha256": "f3a2c5d1694267637c4847d7a54f256f43cdf3ab28ba8beacd96fba6f895573b",
+    "frames": 297,
+    "fps": 30,
+    "durationSeconds": 9.9,
+    "width": 936,
+    "height": 492,
+    "playbackRate": 0.25
+  }
+}

@@ -111,7 +111,6 @@ namespace HeartOfTheRain.Verification {
                 if(Screen.width!=900||Screen.height!=1600)return;
                 if(game&&game.Ready){var camera=Field<Camera>(game,"view");if(camera)camera.Render();}
                 if(phase==11||phase==30){var victory=home.GetComponent<VictoryCelebrationPlayer>();if(victory&&victory.IsVisible){report.naturalVictoryObserved=true;if(!victoryCaptured&&Field<VictoryPlaybackSession>(victory,"clock").Elapsed>=.45f){Capture("VerifiedWin_M67");victoryCaptured=true;}}if(home.RewardRevealPlaying)report.naturalHomeRevealObserved=true;}
-                if(phase==32||phase==33||phase==39||phase==43)report.dailyRevealObserved|=home.RewardRevealPlaying;
                 switch(phase){
                     case 0:
                         host=home.GetComponent<PlayerProfileHost>();if(!host||!host.Ready||!flow.Loading)return;server=host.ServerSession;if(!server||server.Busy)return;
@@ -248,12 +247,24 @@ namespace HeartOfTheRain.Verification {
                         var claimed=Field<DailyGiftView>(daily,"view");Check(claimed.offer!=null&&claimed.offer.claimed&&claimed.received&&!claimed.loading&&!claimed.networkError&&!rewards.HasPending,"Ordinary Daily Gift confirmation reconciles server offer and clears exact durable intent");
                         Check(server.Wallet.coins==450&&server.Wallet.stars==1&&server.Wallet.lives==4&&server.Wallet.completed==8&&home.State.coins==450,"Actual page claim adds exactly50 in authoritative wallet and displayed projection");report.dailyClaimCoins=50;rewardRevision=server.Wallet.revision;pageAt=EditorApplication.timeSinceStartup+.2;phase=33;return;
                     case 33:
-                        if(EditorApplication.timeSinceStartup<pageAt)return;PageText(daily);Capture("DailyGift_Collected");var deferred116=RewardPresentationJournal.ForPlayer(server.Origin,server.PlayerId).Peek();Check(!home.PresentationInteractable&&!home.RewardRevealPlaying&&deferred116!=null&&deferred116.channel=="reward"&&deferred116.grant.coins==50&&server.Wallet.revision==rewardRevision,"Confirmed gift is durably deferred while actual modal blocks Home, with unchanged credited wallet");
+                        if(EditorApplication.timeSinceStartup<pageAt)return;
+                        var giftCanvas=Field<Canvas>(daily,"canvas");
+                        var prize=giftCanvas.GetComponentsInChildren<Image>().SingleOrDefault(i=>i.name=="Gift prize"&&i.color.a>.98f);
+                        var quantity=giftCanvas.GetComponentsInChildren<Text>().SingleOrDefault(t=>t.name=="Gift quantity"&&t.color.a>.98f);
+                        if(!prize||!quantity)return;
+                        Check(prize.sprite==DailyGiftDesignAssets.Load().coin&&quantity.text=="50","The chest displays the authenticated 50-coin grant");
+                        report.dailyRevealObserved=true;Capture("DailyGift_Collected");
+                        var deferred116=RewardPresentationJournal.ForPlayer(server.Origin,server.PlayerId).Peek();
+                        Check(!home.PresentationInteractable&&!home.RewardRevealPlaying&&deferred116!=null&&deferred116.channel=="reward"&&deferred116.grant.coins==50&&server.Wallet.revision==rewardRevision,"Confirmed reward stays in the presentation journal until the player acknowledges the chest");
                         phase=34;return;
                     case 34:
                         if(server.Busy||daily.IsNetworkBusy||rewards.Busy||home.RewardRevealPlaying)return;
-                        // Let the ordinary cosmetic sequence finish before a
-                        // negative repeated public action refreshes the view.
+                        var acknowledge=Field<Canvas>(daily,"canvas").GetComponentsInChildren<Button>().Single(b=>b.name=="Tap Daily Gift");
+                        if(!acknowledge.interactable)return;
+                        acknowledge.onClick.Invoke();
+                        Check(daily.IsVisible&&!home.PresentationInteractable&&RewardPresentationJournal.ForPlayer(server.Origin,server.PlayerId).Peek()==null,
+                            "Acknowledging the chest returns to the collected calendar and clears the displayed receipt");
+                        PageText(daily);
                         daily.Request("claim");phase=39;return;
                     case 39:
                         if(server.Busy||daily.IsNetworkBusy||rewards.Busy)return;
@@ -263,8 +274,8 @@ namespace HeartOfTheRain.Verification {
                         Call(home,"OnApplicationFocus",true);Call(home,"OnApplicationPause",false);report.controlledForegroundLifecycle116=true;pageAt=EditorApplication.timeSinceStartup+12;phase=43;return;
                     case 43:
                         var pendingReveal116=RewardPresentationJournal.ForPlayer(server.Origin,server.PlayerId).Peek();
-                        if(home.RewardRevealPlaying||!report.dailyRevealObserved||pendingReveal116!=null){if(EditorApplication.timeSinceStartup>pageAt)throw new InvalidOperationException("Bounded idle-Home reveal/ack did not complete: "+home.GetComponent<RewardReceiptPresenter>()?.LastError);return;}
-                        Check(report.dailyRevealObserved&&home.PresentationInteractable&&server.Wallet.coins==450&&server.Wallet.revision==rewardRevision&&!rewards.HasPending,"Actual foreground idle Home reveals and acknowledges one deferred receipt without another grant");phase=42;return;
+                        Check(!home.RewardRevealPlaying&&pendingReveal116==null&&report.dailyRevealObserved&&home.PresentationInteractable&&server.Wallet.coins==450&&server.Wallet.revision==rewardRevision&&!rewards.HasPending,
+                            "Foreground Home retains the confirmed wallet and the acknowledged chest stays dismissed");phase=42;return;
                     case 42:
                         if(server.Busy||home.State.dailyStatus!=DailyGiftText.T("Tomorrow"))return;
                         HomeRewards(DailyGiftText.T("Tomorrow"),"8/10");Check(server.Wallet.coins==450&&server.Wallet.revision==rewardRevision,"Collected Home rewards reuse successful page metadata without another credit");Capture("Home_AfterDailyGift");

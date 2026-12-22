@@ -34,7 +34,7 @@ namespace HeartOfTheRain.Verification {
             report.cases.Add(new Case{name=name,covered=power.after.coveredFloorCells.Length,powerPhases=turn.steps.Count(s=>s.kind=="power"),timedChanges=power.floorChanges.Count});
         }
         public static void Run(){
-            string output=Environment.GetEnvironmentVariable("HOTR_REVIEW409_OUTPUT");if(string.IsNullOrEmpty(output))throw new InvalidOperationException("E: output required");Directory.CreateDirectory(output);report=new Report();int exit=1;
+            string output=Environment.GetEnvironmentVariable("HOTR_REVIEW409_OUTPUT");if(string.IsNullOrEmpty(output))throw new InvalidOperationException("F: output required");Directory.CreateDirectory(output);report=new Report();int exit=1;
             try{
                 original=JsonUtility.FromJson<LevelData>(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HeartOfTheRain/M47/Data/Levels/C01_L004.json").text);
                 Need(original.floorTransportVersion==1,"Active Level 4 opts into transported coverage");

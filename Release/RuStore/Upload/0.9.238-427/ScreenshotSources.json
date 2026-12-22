@@ -1,0 +1,71 @@
+{
+  "targetVersionName": "0.9.238",
+  "targetVersionCode": 427,
+  "renderer": "Unity 2022.3.62f3 native editor, GameplayScreen in Play Mode",
+  "entryPoint": "HeartOfTheRain.Verification.ChapterTwoDraftVerification.Run500",
+  "language": "ru",
+  "source": "Unmodified Russian Play Mode PNGs from the build 426 campaign. Build 427 only changes when the daily gift is shown. Staged artwork and level data are identical.",
+  "releaseDeviceCapture": false,
+  "screens": [
+    {
+      "level": 401,
+      "screen": "Level401",
+      "sourceFile": "L401.png",
+      "file": "PhoneScreenshots/01-Level401.png",
+      "bytes": 1850275,
+      "sha256": "767b8d4c14806a2ed925b2cdbdc504b875f1d680699c5fc9ad83740539eb2b14",
+      "sourceDimensions": [
+        720,
+        1600
+      ]
+    },
+    {
+      "level": 431,
+      "screen": "Level431",
+      "sourceFile": "L431.png",
+      "file": "PhoneScreenshots/02-Level431.png",
+      "bytes": 1881039,
+      "sha256": "6ef32d4bed7bd9e06a2e1cba64fcaba3f78fadb47ccdc4cabf00bb1d12098912",
+      "sourceDimensions": [
+        720,
+        1600
+      ]
+    },
+    {
+      "level": 451,
+      "screen": "Level451",
+      "sourceFile": "L451.png",
+      "file": "PhoneScreenshots/03-Level451.png",
+      "bytes": 1775578,
+      "sha256": "b8cedb79e11c242ad7d0c16267f820134af2bf0fe6efa75c973a51d8650594b3",
+      "sourceDimensions": [
+        720,
+        1600
+      ]
+    },
+    {
+      "level": 455,
+      "screen": "Level455",
+      "sourceFile": "L455.png",
+      "file": "PhoneScreenshots/04-Level455.png",
+      "bytes": 1822230,
+      "sha256": "6458093e98ce6fc6ecf478854cd77aa9e4eb62e094e9f79197b4329be9ce3412",
+      "sourceDimensions": [
+        720,
+        1600
+      ]
+    },
+    {
+      "level": 500,
+      "screen": "Level500",
+      "sourceFile": "L500.png",
+      "file": "PhoneScreenshots/05-Level500.png",
+      "bytes": 1739680,
+      "sha256": "ad85c08f2c5f70a5721daea88fa890732b23a7807c399648174e14518fb44075",
+      "sourceDimensions": [
+        720,
+        1600
+      ]
+    }
+  ]
+}

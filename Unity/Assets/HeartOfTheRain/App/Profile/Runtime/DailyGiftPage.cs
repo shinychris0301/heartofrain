@@ -9,18 +9,17 @@ using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.PreLevel;
 using HeartOfTheRain.App.Localization;
 using HeartOfTheRain.App.ServerRewards;
-using HeartOfTheRain.App.Shop;
 using HeartOfTheRain.Branding.Fonts;
 namespace HeartOfTheRain.App.Profile {
     [DisallowMultipleComponent] public sealed class DailyGiftPage:MonoBehaviour {
-        HomePage home;PreLevelAssets assets;PlayerProfileHost profile;Canvas canvas;CanvasScaler scaler;RectTransform safe,content,panel,viewport;ScrollRect scroll;CanvasGroup fade;DailyGiftDesignAssets design;RawImage backdrop;Image shade;RenderTexture blurred;Sprite backdropSource;Coroutine motion,opening;int presentationEpoch;
+        HomePage home;PreLevelAssets assets;PlayerProfileHost profile;Canvas canvas;CanvasScaler scaler;RectTransform safe,content,panel,viewport;ScrollRect scroll;CanvasGroup fade;DailyGiftDesignAssets design;RawImage backdrop;Image shade;RenderTexture blurred;Sprite backdropSource;Coroutine opening;int presentationEpoch;
         readonly Dictionary<string,RectTransform> nodes=new Dictionary<string,RectTransform>();DailyGiftView view;Action retry;bool busy;int revision;Vector2Int dimensions;Rect lastSafe;float scale;
         bool remoteBusy,remoteClaim,remoteError,remoteRetryClaim,remoteReceived;
         bool autoEnabled,autoOpenPending=true,applicationPaused;
         long firstGiftDay,autoHandledDay=-1;
         float nextAutoCheck;
-        ClaimCoinRewardPresentation coinRewards;
         DailyGiftLaunchView launchGift;
+        bool returnToCalendar;
         Action acknowledgeLaunchReward;
         ServerRewardsSession serverRewards;bool ServerMode=>profile&&profile.ServerSession&&!profile.LocalEconomyMode;
         public bool IsVisible=>canvas&&canvas.gameObject.activeSelf;
@@ -88,6 +87,7 @@ namespace HeartOfTheRain.App.Profile {
 
             nextAutoCheck=Time.unscaledTime+2;
             if(ServerMode){
+                if(!profile.ServerSession.Ready||profile.ServerSession.HasRestorableContinue)return false;
                 var rewards=ServerRewardsSession.Select(profile.ServerSession);
                 var coordinator=rewards.Coordinator;
                 var offer=rewards.DailyOfferForHome(day);
@@ -96,6 +96,9 @@ namespace HeartOfTheRain.App.Profile {
             }else{
                 try{
                     var player=profile.Service.Read();
+                    // Home becomes visible under the launch cover before the saved board is restored.
+                    // Keep the offer pending until the player returns to idle Home.
+                    if(player.attempts.Exists(a=>a.state=="Started"&&ContinueJournal.Restorable(a)))return false;
                     if(player.pendingGift==null){
                         if(player.lastGiftDay>=day){HandleAutomaticDay(day);return false;}
                         var offer=profile.BackendGifts!=null?profile.BackendGifts.Offer:profile.Gifts.Offer();
@@ -114,16 +117,23 @@ namespace HeartOfTheRain.App.Profile {
             if(view.error)return;
             HandleAutomaticDay(day);
             presentationEpoch++;
+            ShowGiftReveal(false);
+            if(ServerMode)BeginServer(false);
+        }
+
+        void ShowGiftReveal(bool manual)
+        {
             Build();
+            CancelMotion();
             content.gameObject.SetActive(false);
             backdrop.gameObject.SetActive(false);
             shade.color=new Color(0,0,0,.76f);
             home.SetPresentation(true,false);
             canvas.gameObject.SetActive(true);
+            returnToCalendar=manual;
             launchGift=new DailyGiftLaunchView((RectTransform)canvas.transform,design,assets,
-                ()=>Request("tap"),()=>Request("close"));
+                ()=>Request("tap"),()=>Request("close"),showChestBeforeClaim:!manual);
             LayoutLaunchGift();
-            if(ServerMode)BeginServer(false);
         }
 
         void LayoutLaunchGift()
@@ -143,14 +153,23 @@ namespace HeartOfTheRain.App.Profile {
         {
             if(applicationPaused||!home.RewardPresentationForeground)return;
             if(action=="close"){
-                if(launchGift.CanDismiss)Hide();
+                if(launchGift.CanDismiss)DismissGiftReveal();
                 return;
             }
             if(action!="tap"||!launchGift.CanTap)return;
-            if(launchGift.Revealed){Hide();return;}
+            if(launchGift.Revealed){DismissGiftReveal();return;}
             if(ServerMode){BeginServer(!remoteError||remoteRetryClaim);return;}
             if(profile.BackendGifts!=null){BeginRemote(!remoteError||remoteRetryClaim);return;}
             ClaimLocalGift();
+        }
+
+        void DismissGiftReveal()
+        {
+            if(!returnToCalendar){Hide();return;}
+            CloseLaunchGift(true);
+            LoadView();
+            Render();
+            Focus("close");
         }
 
         void CompleteLaunchGift(RewardGrant grant)
@@ -169,6 +188,7 @@ namespace HeartOfTheRain.App.Profile {
             acknowledgeLaunchReward=null;
             launchGift.Close();
             launchGift=null;
+            returnToCalendar=false;
             content.gameObject.SetActive(true);
         }
         void LoadView(){
@@ -177,7 +197,7 @@ namespace HeartOfTheRain.App.Profile {
             try{if(!profile.Ready&&!profile.Refresh())throw new InvalidOperationException("Save unavailable");view.schedule=profile.Schedule;view.development=!profile.LocalEconomyMode&&(profile.Gifts.IsDevelopment||profile.BackendGifts!=null);var p=profile.Service.Read();view.claims=p.giftClaims;view.pending=p.pendingGift!=null;view.offer=profile.BackendGifts!=null?profile.BackendGifts.Offer:profile.Gifts.Offer();if(p.pendingGift!=null){var pending=p.pendingGift;view.offer=new GiftOffer{id=pending.offerId,schedule=pending.schedule,day=pending.day,step=pending.step,grant=pending.expectedGrant.Copy()};}if(profile.BackendGifts!=null){view.loading=remoteBusy;view.claiming=remoteClaim;view.networkError=remoteError;view.received=remoteReceived;}}catch(Exception){view.error=true;retry=()=>{profile.Refresh();Show();};}
         }
         Action dismissError;Func<bool> errorSettled;bool errorOverHome;
-        public void ShowError(Action retry,Action dismiss=null,Func<bool> settled=null,bool connection=false){coinRewards?.Cancel();bool overLaunchGift=launchGift!=null;if(overLaunchGift){presentationEpoch++;CloseLaunchGift(false);}this.retry=retry;dismissError=dismiss;errorSettled=settled;errorOverHome=overLaunchGift||home.PresentationInteractable;view=new DailyGiftView{schedule=profile.Schedule,error=true,errorDismissible=dismiss!=null,errorConnection=connection};Open();}
+        public void ShowError(Action retry,Action dismiss=null,Func<bool> settled=null,bool connection=false){bool overLaunchGift=launchGift!=null;if(overLaunchGift){presentationEpoch++;CloseLaunchGift(false);}this.retry=retry;dismissError=dismiss;errorSettled=settled;errorOverHome=overLaunchGift||home.PresentationInteractable;view=new DailyGiftView{schedule=profile.Schedule,error=true,errorDismissible=dismiss!=null,errorConnection=connection};Open();}
         void Open(){Build();canvas.gameObject.SetActive(true);home.SetPresentation(!view.error||home.PresentationVisible,false);Render();Focus(view.error?"claim":"close");if(!home.State.reduceMotion)opening=StartCoroutine(OpenMotion());}
         void Build(){if(canvas)return;var root=Rect("Daily Gift Canvas",transform);canvas=root.gameObject.AddComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=310;
 #if UNITY_2022_3_OR_NEWER
@@ -189,7 +209,7 @@ namespace HeartOfTheRain.App.Profile {
             var dim=Rect("Modal shade",root);Stretch(dim);shade=dim.gameObject.AddComponent<Image>();shade.color=new Color(7/255f,18/255f,40/255f,.439f);
             safe=Rect("Safe area",root);content=Rect("Gift content",safe);
         }
-        public void Hide(bool restore=true){if(!IsVisible||busy)return;if(view.error&&retry!=null&&launchGift==null){if(!restore||dismissError==null)return;var leave=dismissError;retry=null;dismissError=null;errorSettled=null;errorOverHome=false;canvas.gameObject.SetActive(false);leave();return;}presentationEpoch++;CloseLaunchGift(restore);coinRewards?.Cancel();CancelMotion();canvas.gameObject.SetActive(false);if(design)design.ReleaseArt();if(restore)home.SetPresentation(true,true);}
+        public void Hide(bool restore=true){if(!IsVisible||busy)return;if(view.error&&retry!=null&&launchGift==null){if(!restore||dismissError==null)return;var leave=dismissError;retry=null;dismissError=null;errorSettled=null;errorOverHome=false;canvas.gameObject.SetActive(false);leave();return;}presentationEpoch++;CloseLaunchGift(restore);CancelMotion();canvas.gameObject.SetActive(false);if(design)design.ReleaseArt();if(restore)home.SetPresentation(true,true);}
         public void Request(string action){
             if(!IsVisible||busy||string.IsNullOrEmpty(action)||action=="disabled")return;
             if(launchGift!=null){RequestLaunchGift(action);return;}
@@ -204,29 +224,29 @@ namespace HeartOfTheRain.App.Profile {
             ClaimLocalGift();
         }
         void ClaimLocalGift(){
-            var source=launchGift==null?CoinSource():null;bool alreadyClaimed=false;busy=true;
+            bool alreadyClaimed=false;busy=true;
             try{
                 var grant=profile.Gifts.Claim();profile.Refresh();LoadView();view.received=grant!=null;
                 if(launchGift!=null){
                     alreadyClaimed=grant==null&&view.offer?.claimed==true;
                     if(!alreadyClaimed)CompleteLaunchGift(grant);
-                }else{
-                    Render();
-                    // Inventory/wallet are already committed; this is cosmetic.
-                    if(grant!=null&&!view.error){if(grant.stars>0)home.PlayRewardReveal(0,grant.stars,home.State.completedLevelsInChapter);PlayCollection(grant,source);}
-                }
+                }else if(grant!=null&&!view.error){
+                    ShowGiftReveal(true);
+                    CompleteLaunchGift(grant);
+                }else Render();
             }catch(Exception){LoadView();view.pending=true;if(launchGift!=null)launchGift.SetStatus(false,true);else Render();}
             finally{busy=false;}
             if(alreadyClaimed)Hide();
         }
         void ShowRemoteLoading(){if(!IsVisible)return;if(launchGift!=null)launchGift.SetStatus(true,false);else{Render();Focus("close");}}
-        void BeginServer(bool claim){var source=launchGift==null?CoinSource():null;remoteBusy=true;remoteClaim=claim;remoteError=false;remoteRetryClaim=claim;remoteReceived=false;LoadView();ShowRemoteLoading();StartCoroutine(ServerRemote(claim,presentationEpoch,source));}
-        IEnumerator ServerRemote(bool claim,int epoch,Vector2? source){
+        void BeginServer(bool claim){remoteBusy=true;remoteClaim=claim;remoteError=false;remoteRetryClaim=claim;remoteReceived=false;LoadView();ShowRemoteLoading();StartCoroutine(ServerRemote(claim,presentationEpoch));}
+        IEnumerator ServerRemote(bool claim,int epoch){
             var session=profile.ServerSession;var coordinator=ServerRewardsSession.Select(session).Coordinator;RewardCompletion completion=null;
             try{yield return claim?coordinator.ClaimDaily(value=>completion=value):coordinator.Refresh("Daily",value=>completion=value);}finally{remoteBusy=false;}
             if(!this||profile.ServerSession!=session)yield break;remoteError=completion==null||!completion.ok;remoteReceived=!remoteError&&completion.kind=="Daily"&&completion.grant!=null;
             if(!IsVisible||(view.error&&retry!=null))yield break;
             LoadView();
+            if(remoteReceived&&epoch==presentationEpoch&&launchGift==null)ShowGiftReveal(true);
             if(launchGift!=null){
                 if(epoch!=presentationEpoch)yield break;
                 if(remoteReceived){
@@ -238,10 +258,10 @@ namespace HeartOfTheRain.App.Profile {
                     };
                 }
                 CompleteLaunchGift(remoteReceived?completion.grant:null);
-            }else{Render();Focus("close");if(remoteReceived&&epoch==presentationEpoch)PlayCollection(completion.grant,source);}
+            }else{Render();Focus("close");}
         }
-        void BeginRemote(bool claim){var source=launchGift==null?CoinSource():null;remoteBusy=true;remoteClaim=claim;remoteError=false;remoteRetryClaim=claim;LoadView();ShowRemoteLoading();StartCoroutine(Remote(claim,presentationEpoch,source));}
-        IEnumerator Remote(bool claim,int epoch,Vector2? source){
+        void BeginRemote(bool claim){remoteBusy=true;remoteClaim=claim;remoteError=false;remoteRetryClaim=claim;LoadView();ShowRemoteLoading();StartCoroutine(Remote(claim,presentationEpoch));}
+        IEnumerator Remote(bool claim,int epoch){
             RewardGrant grant=null;string error=null;
             try{
                 if(claim)yield return profile.BackendGifts.Claim((value,why)=>{grant=value;error=why;});
@@ -253,53 +273,22 @@ namespace HeartOfTheRain.App.Profile {
             // retain their own retry callback and cannot be replaced here.
             if(IsVisible&&!(view.error&&retry!=null)){
                 LoadView();
+                if(grant!=null&&epoch==presentationEpoch&&launchGift==null)ShowGiftReveal(true);
                 if(launchGift!=null){if(epoch==presentationEpoch)CompleteLaunchGift(grant);yield break;}
                 Render();Focus("close");
             }
-            if(grant!=null&&home.PresentationVisible){
-                bool showClaim=IsVisible&&epoch==presentationEpoch&&!view.error;
-                if(!showClaim||grant.stars>0)home.PlayRewardReveal(showClaim?0:grant.coins,grant.stars,home.State.completedLevelsInChapter);
-                if(showClaim)PlayCollection(grant,source);
-            }
+            if(grant!=null&&home.PresentationVisible)
+                home.PlayRewardReveal(grant.coins,grant.stars,home.State.completedLevelsInChapter);
         }
-        Vector2? CoinSource(){if(!nodes.TryGetValue("hero-coins-icon",out var icon))nodes.TryGetValue("hero-icon",out icon);return ShopCoinRewardReveal.VisibleSource(safe,icon,viewport);}
-        void PlayCollection(RewardGrant grant,Vector2? source){
-            CancelMotion();if(!IsVisible)return;
-            if(grant.coins>0){
-                if(coinRewards==null)coinRewards=new ClaimCoinRewardPresentation(home,safe,assets.home.boldFont,design);
-                coinRewards.Play(grant.coins,home.State.coins,source);
-            }
-            if(!home.State.reduceMotion)motion=StartCoroutine(Collection());
-        }
-        void CancelMotion(){if(motion!=null)StopCoroutine(motion);if(opening!=null)StopCoroutine(opening);motion=opening=null;if(fade)fade.alpha=1;if(panel)panel.localScale=Vector3.one;foreach(string id in new[]{"chest","reward"})if(nodes.TryGetValue(id,out var n)&&n){n.localScale=Vector3.one;n.localRotation=Quaternion.Euler(0,0,id=="chest"?-4:0);}if(nodes.TryGetValue("hero",out var hero)&&hero){var fx=hero.Find("Collection effects");if(fx){fx.gameObject.SetActive(false);Destroy(fx.gameObject);}}}
+        void CancelMotion(){if(opening!=null)StopCoroutine(opening);opening=null;if(fade)fade.alpha=1;if(panel)panel.localScale=Vector3.one;}
         IEnumerator OpenMotion(){var start=panel.anchoredPosition;for(float t=0;t<.25f;t+=Time.unscaledDeltaTime){float u=1-Mathf.Pow(1-t/.25f,3);fade.alpha=u;panel.localScale=Vector3.one*Mathf.Lerp(.98f,1,u);panel.anchoredPosition=start+Vector2.down*10*(1-u);yield return null;}fade.alpha=1;panel.localScale=Vector3.one;panel.anchoredPosition=start;opening=null;}
-        IEnumerator Collection(){
-            if(!nodes.TryGetValue("hero",out var hero)||!nodes.TryGetValue("chest",out var chest)||!nodes.TryGetValue("reward",out var reward))yield break;
-            var fx=Rect("Collection effects",hero);Stretch(fx);var light=Rect("Warm light",fx);Place(light,0,0,hero.rect.width,hero.rect.height);light.pivot=new Vector2(.5f,.5f);light.anchoredPosition=new Vector2(hero.rect.width*.5f,-hero.rect.height*.5f);var glow=light.gameObject.AddComponent<DailyGiftGlow>();glow.raycastTarget=false;
-            var stars=new Image[14];var origin=new Vector2(hero.rect.width*.5f,-hero.rect.height*.3f);
-            for(int i=0;i<stars.Length;i++){var r=Rect("Gold glint "+i,fx);r.anchorMin=r.anchorMax=r.pivot=new Vector2(.5f,.5f);r.anchorMin=r.anchorMax=new Vector2(0,1);r.sizeDelta=Vector2.one*22;r.anchoredPosition=origin;stars[i]=r.gameObject.AddComponent<Image>();stars[i].sprite=design.star;stars[i].raycastTarget=false;stars[i].color=new Color(1,1,1,0);}
-            for(float t=0;t<.925f;t+=Time.unscaledDeltaTime){
-                if(!IsVisible||home.State.reduceMotion)break;
-                float u=Mathf.Clamp01(t/.65f),angle=u<.3f?Mathf.Lerp(-4,3,u/.3f):u<.65f?Mathf.Lerp(3,-6,(u-.3f)/.35f):Mathf.Lerp(-6,-4,(u-.65f)/.35f);
-                float cs=u<.3f?Mathf.Lerp(1,1.12f,u/.3f):u<.65f?Mathf.Lerp(1.12f,.99f,(u-.3f)/.35f):Mathf.Lerp(.99f,1,(u-.65f)/.35f);
-                chest.localRotation=Quaternion.Euler(0,0,angle);chest.localScale=Vector3.one*cs;
-                float v=Mathf.Clamp01(t/.6f);reward.localScale=Vector3.one*(v<.4f?Mathf.Lerp(.85f,1.15f,v/.4f):Mathf.Lerp(1.15f,1,(v-.4f)/.6f));
-                glow.color=new Color(1,.86f,.5f,.4f*(1-Mathf.Clamp01(t/.7f)));light.localScale=Vector3.one*Mathf.Lerp(.7f,1.2f,Mathf.Clamp01(t/.7f));
-                for(int i=0;i<stars.Length;i++){float k=Mathf.Clamp01((t-i%4*.025f)/.85f),a=i/14f*Mathf.PI*2;var r=stars[i].rectTransform;r.anchoredPosition=origin+new Vector2(Mathf.Cos(a)*(90+i%3*18),-Mathf.Sin(a)*75+25)*k;r.localRotation=Quaternion.Euler(0,0,i*39*k);r.localScale=Vector3.one*Mathf.Lerp(.2f,.5f,k);stars[i].color=new Color(1,1,1,k<.18f?k/.18f:1-(k-.18f)/.82f);}
-                yield return null;
-            }
-            chest.localScale=reward.localScale=Vector3.one;chest.localRotation=Quaternion.Euler(0,0,-4);fx.gameObject.SetActive(false);Destroy(fx.gameObject);motion=null;
-        }
         float DesiredScale(Rect area)=>Mathf.Max(.25f,Mathf.Min(home.CurrentUIScale,Mathf.Min((area.width>0?area.width:Screen.width)/320,(area.height>0?area.height:Screen.height)/300)));
         void Update(){if(!IsVisible){TryAutomaticOffer();return;}if(view.error&&retry!=null&&errorSettled!=null&&errorSettled()){Request("claim");return;}
             bool layoutChanged=dimensions.x!=Screen.width||dimensions.y!=Screen.height||lastSafe!=Screen.safeArea||revision!=GameLocale.Revision||Mathf.Abs(scale-DesiredScale(Screen.safeArea))>.01f;
             if(launchGift!=null){
                 if(layoutChanged)LayoutLaunchGift();
-                if(!applicationPaused&&home.RewardPresentationForeground)launchGift.Tick(Time.unscaledDeltaTime,home.State.reduceMotion);
-            }else{
-                if(layoutChanged)Render();
-                coinRewards?.Tick(Time.unscaledDeltaTime);
-            }
+                if(!applicationPaused&&home.RewardPresentationForeground)launchGift.Tick(Mathf.Min(Time.unscaledDeltaTime,.10f),home.State.reduceMotion);
+            }else if(layoutChanged)Render();
 #if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
             bool back=UnityEngine.InputSystem.Keyboard.current!=null&&UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame;
 #else

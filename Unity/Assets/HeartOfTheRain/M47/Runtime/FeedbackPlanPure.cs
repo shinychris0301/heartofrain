@@ -8,12 +8,14 @@ namespace HeartOfTheRain.M47 {
     var combined=new List<FeedbackCue>();
     foreach(var track in s.playbackTracks){
      bool struck=track.turtleChain&&track.leadIn>0;
+     var plan=track.step.powerPlan;
      var launch=BoardPlayback.HeldPowerLaunch(track.Shown,track.holdAt,track.holdFor,track.simultaneousRelease);
      foreach(var cue in Build(track.Shown,track.turtlePayload)){
       if(struck&&cue.time<track.leadIn&&(cue.id=="bomb_charge"||cue.id=="orb_spin"))continue;
-      float time=track.holdFor>0?BoardPlayback.TrackTime(track,cue.time):track.start+Math.Max(0,cue.time-track.leadIn);
+      float time=BoardPlayback.TrackTime(track,cue.time);
       if(launch!=null&&(cue.id=="rocket_launch"||cue.id=="bomb_blast")&&Math.Abs(cue.time-launch.start)<.0001f)
-       time=track.start+BoardPlayback.ClockTime(cue.time,track.leadIn,0,0,track.windup);
+       time=track.start+BoardPlayback.ClockTime(cue.time,track.leadIn,0,0,track.windup,
+        BoardPlayback.PowerDurationScale(plan),BoardPlayback.ComboWindupScale(plan));
       combined.Add(new FeedbackCue{id=cue.id,haptic=cue.haptic,time=time,gain=cue.gain});
      }
     }
@@ -30,7 +32,7 @@ namespace HeartOfTheRain.M47 {
    if(s.kind=="deliver")Add("jar_collect",.7f,1,"success");
    if(s.kind=="grow")Add("foliage_clear",.18f,.4f);
    if(s.kind=="shuffle")Add("atlas_shuffle",0,.6f);
-   if(s.created.Any(p=>p.family=="power"))Add("power_create",.18f,.8f);
+   if(s.created.Any(p=>p.family=="power"))Add("power_create",s.kind=="match"?BoardPlayback.MatchContact(s):.18f,.8f);
    if(s.booster!=null){var b=s.booster;
     if(b.kind==BoosterKind.Hammer){Add("hammer_swing",.58f,.8f);Add("hammer_hit",.8f,1,"impact");}
     if(b.kind==BoosterKind.Axe){Add("axe_sweep",.46f,.9f);Add("seeker_hit",.64f,.55f,"impact");}
@@ -39,11 +41,32 @@ namespace HeartOfTheRain.M47 {
    }
    var p=s.powerPlan;if(p!=null){int k=p.kind;float t=p.primary;
     bool orb=k==7||k==8||k==9||k==10||k==15||k==20;
-    if(orb){Add("orb_spin",Math.Max(0,t-.9f),.8f);foreach(var b in p.beams??new ReviewBeam[0])Add("orb_beam",b.start,.32f);Add("orb_starlight",t,.75f,"impact");}
+    if(k==7){
+     Add("orb_spin",p.activation-.34f,.8f);
+     var beams=p.beams??Array.Empty<ReviewBeam>();
+     float Impact(ReviewBeam beam){
+      var hit=p.TileAt(beam.targetX,beam.targetY).hit;
+      return timing?.ContactTime(beam.targetX,beam.targetY,hit)??hit;
+     }
+     float lastImpact=beams.Length==0?t:beams.Max(Impact);
+     foreach(var beam in beams){
+      Add("orb_beam",beam.start,.32f);
+      float impact=Impact(beam);
+      if(lastImpact-impact>.03f)Add("orb_starlight",impact,.25f);
+     }
+     Add("orb_starlight",lastImpact,.75f,"impact");
+    }
+    else if(orb){Add("orb_spin",Math.Max(0,t-.9f),.8f);foreach(var b in p.beams??new ReviewBeam[0])Add("orb_beam",b.start,.32f);Add("orb_starlight",t,.75f,"impact");}
     else if(k==4||k==5||k==6)Add("rocket_launch",t,.9f,"impact");
     else if(k==21){Add("bomb_charge",Math.Max(0,t-.5f),.7f);Add("bomb_blast",t,1,"impact");}
-    else if(k==2||k==3){Add("combo_merge",Math.Max(0,t-.8f),.7f);Add("combo_blast",t,1,"combo");}
+    else if(k==2||k==3){Add("combo_merge",.5f,.7f);Add("combo_blast",t,1,"combo");}
     if(k==16||k>=17&&k<=20)Add("golden_split",Math.Max(0,p.launchTime-.25f),.7f);
+    if(k==BoardModel.DoubleGoldenSeekerCombo){
+     foreach(var effect in p.effects){
+      if(effect.clip=="GS_Idle"&&effect.tween)Add("combo_merge",effect.start,.7f);
+      if(effect.clip=="GS_TwinFlash")Add("golden_split",effect.start,.7f);
+     }
+    }
     var flights=new List<ReviewFlight>(p.flights??new ReviewFlight[0]);if(p.flight!=null&&!flights.Contains(p.flight))flights.Add(p.flight);
     foreach(var f in flights){
      Add("seeker_launch",f.start,.5f);

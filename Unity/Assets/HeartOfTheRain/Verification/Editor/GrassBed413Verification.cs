@@ -80,7 +80,7 @@ namespace HeartOfTheRain.Verification {
         }
         public static void RunMeshReuse(){
             output=Environment.GetEnvironmentVariable("HOTR_REVIEW413_OUTPUT");
-            if(string.IsNullOrWhiteSpace(output))throw new InvalidOperationException("E: output required");
+            if(string.IsNullOrWhiteSpace(output))throw new InvalidOperationException("F: output required");
             Directory.CreateDirectory(output);
             r=new Report{gpu=SystemInfo.graphicsDeviceName,scope="Native Unity mesh upload and vertex data checks, no art import changes or frame timing claim."};
             var owner=new GameObject("Grass pose mesh verification");
@@ -96,7 +96,7 @@ namespace HeartOfTheRain.Verification {
         }
         static void Joins(Texture2D t,HashSet<int> cells){foreach(int k in cells){int x=k%9,y=k/9;foreach(bool vertical in new[]{false,true}){int next=vertical?k+9:k+1;if(!cells.Contains(next)||!vertical&&x==8)continue;for(int d=-20;d<=20;d++)for(int side=-2;side<=1;side++){float a=(side+.5f)/64,b=(d+.5f)/64;var c=Pixel(t,x+(vertical?b:.5f+a),y+(vertical?.5f+a:b));Need(c.a>.995f,"Gap on a shared grass-bed edge");Need(c.g>c.b*1.15f,"Shared edge is not grass green");r.joinPixels++;}}if(x<8&&cells.Contains(k+1)&&cells.Contains(k+9)&&cells.Contains(k+10))for(int a=-2;a<=1;a++)for(int b=-2;b<=1;b++){Need(Pixel(t,x+.5f+(a+.5f)/64,y+.5f+(b+.5f)/64).a>.995f,"Four-cell junction hole");r.joinPixels++;}}}
         public static void Run(){
-            output=Environment.GetEnvironmentVariable("HOTR_REVIEW413_OUTPUT");if(string.IsNullOrEmpty(output)||!Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("E: output required");Directory.CreateDirectory(output);r=new Report{gpu=SystemInfo.graphicsDeviceName};int exit=1;ConnectedGrassBed413 bed=null;GameObject root=null;
+            output=Environment.GetEnvironmentVariable("HOTR_REVIEW413_OUTPUT");if(string.IsNullOrEmpty(output)||!Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("F: output required");Directory.CreateDirectory(output);r=new Report{gpu=SystemInfo.graphicsDeviceName};int exit=1;ConnectedGrassBed413 bed=null;GameObject root=null;
             try{
                 Need(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null,"Native graphics device required");PrepareArt();EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
                 var level=JsonUtility.FromJson<LevelData>(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HeartOfTheRain/M47/Data/Levels/C01_L007.json").text);string before=JsonUtility.ToJson(level);Need(ConnectedGrassBed413.EnabledFor(level),"Level 7 binding");var other=JsonUtility.FromJson<LevelData>(before);other.globalLevel=10;Need(!ConnectedGrassBed413.EnabledFor(other),"Other levels preserve their artwork");

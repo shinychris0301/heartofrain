@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "Integrated001_100"))
 import play_device as game
 
-WORK = Path("E:/HOTR_BuildTemp/ChapterRewardTiming367")
+WORK = Path("F:/HOTR_BuildTemp/ChapterRewardTiming367")
 game.ADB[2] = "127.0.0.1:5579"
 game.IDENTITIES[game.ADB[2]] = b"ChapterTiming"
 game.QUEUE = WORK / "Routes"

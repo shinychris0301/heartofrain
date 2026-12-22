@@ -1,0 +1,235 @@
+{
+  "waterTank": {
+    "tutorial": {
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_45f93634-b7af-4dd5-ad2b-85c68b46d9a0/Screens/20261202T003908_618737500_L201_A1_AcknowledgePufferFishIntro_before.png",
+      "sha256": "5e9069e79cd6392ba184a465c8eea631d85cf52eb9dc8d02bee701f993645e50"
+    },
+    "breakFilm": {
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_45f93634-b7af-4dd5-ad2b-85c68b46d9a0/Video/MV237_20261202T003957_444272600_0001.mp4",
+      "sha256": "b01353323e1756be3f54a896e0f12dfb6dd142879fadd0c733f8ea1362485183"
+    },
+    "filmSeconds": [
+      19,
+      25
+    ],
+    "settledShowsBothOrientations": {
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_45f93634-b7af-4dd5-ad2b-85c68b46d9a0/Screens/20261202T004024_666351300_Continuous_L201_A1_G0_3_after_0.png",
+      "sha256": "bdd160451351ca04fa9acff6267f689b0f5ce5238d757aae1cd853de87f36331"
+    },
+    "releaseStages": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_f6c525b8-cc15-4d89-aaf1-3c17df8a51ef/Screens/20261202T004529_277269500_Continuous_L202_A1_G1_6_after_0.png",
+        "sha256": "5186e542a058dfc730812ceb04e3881c00fdd27305dab5781c7b252e91834914"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_f6c525b8-cc15-4d89-aaf1-3c17df8a51ef/Screens/20261202T004547_280053900_Continuous_L202_A1_G1_8_after_0.png",
+        "sha256": "3252308ef4fc39f4d2492123c7038b339299692595b89caacfaf300abccaff88"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_f6c525b8-cc15-4d89-aaf1-3c17df8a51ef/Screens/20261202T004556_326244200_Continuous_L202_A1_G1_9_after_0.png",
+        "sha256": "14c395101095cd59da499b204a33eb5d31866c50525174152eb0d20949b9387f"
+      }
+    ],
+    "observed": "Four adjacent contacts are taught. The reservoir throws two long cases beyond its footprint. Cases can be vertical or horizontal. Gold closed cases, windows showing a pair of fish, individual tied bags and exposed puffers are visible. Subsequent contacts collect fish.",
+    "unisolated": "Exact landing selection; acceptance and deduplication for untested attack types, overlapping events and simultaneous cascades.",
+    "contactWitnesses": {
+      "coordinates": "Zero-based [row, column] from the top left. Times are approximate seconds from the start of each named MP4.",
+      "sameCapsuleTwoDirectHits": {
+        "level": 201,
+        "film": {
+          "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_45f93634-b7af-4dd5-ad2b-85c68b46d9a0/Video/MV237_20261202T003957_444272600_0001.mp4",
+          "sha256": "b01353323e1756be3f54a896e0f12dfb6dd142879fadd0c733f8ea1362485183"
+        },
+        "journal": {
+          "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_45f93634-b7af-4dd5-ad2b-85c68b46d9a0/Fullscreen201Decisions.jsonl",
+          "sha256": "acc60184742147ad3f756a40256da18867042950699c64b470986610234d7487"
+        },
+        "cells": [
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ]
+        ],
+        "beforeClosed": {
+          "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_45f93634-b7af-4dd5-ad2b-85c68b46d9a0/Screens/20261202T004053_979464000_Continuous_L201_A1_G1_2_after_0.png",
+          "sha256": "154c64b287d6dfaba0a1a1790293f16ccc941a70d612728a908bfdefaa55eef3"
+        },
+        "afterRocketWindow": {
+          "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_45f93634-b7af-4dd5-ad2b-85c68b46d9a0/Screens/20261202T004107_051914200_Continuous_L201_A1_G1_3_after_0.png",
+          "sha256": "aa2e0393999f3979f6a6685d19252f2f34a16f5fea5df6ee30ec44b89aba3763"
+        },
+        "afterRelease": {
+          "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_45f93634-b7af-4dd5-ad2b-85c68b46d9a0/Screens/20261202T004114_767084800_Continuous_L201_A1_G1_4_after_0.png",
+          "sha256": "dd7f6f90023494f872028bc44c0f707f4bb06ce8905473313713b6b7e4c79d30"
+        },
+        "firstContact": {
+          "filmSeconds": [
+            65.5,
+            66.75
+          ],
+          "action": "G1_3. The horizontal Rocket relocates from [8,0] to [7,0]. Its single line crosses both occupied cells of the closed capsule. The gold lid breaks; the two-cell window remains and shows two fish."
+        },
+        "secondContact": {
+          "filmSeconds": [
+            76.4,
+            77.1
+          ],
+          "action": "During G1_4 one flying power descends onto that same open window. The glass breaks and two separate tied fish bags launch. Earlier cascades in this action leave the window visibly intact up to this impact."
+        }
+      },
+      "oneHitExposesTiedFish": {
+        "level": 210,
+        "film": {
+          "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_5e4cf534-8f78-43db-8d25-42a22d5b2701/Video/MV237_20261202T021428_906536700_0001.mp4",
+          "sha256": "52c909d53dbc6bd49f6cf74ddf76eab49f4d1ec7ea1d951992375e5b0aa39dbb"
+        },
+        "filmSeconds": [
+          67.75,
+          69.0
+        ],
+        "journal": {
+          "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_5e4cf534-8f78-43db-8d25-42a22d5b2701/Fullscreen210Decisions.jsonl",
+          "sha256": "b12c2f7b9dc43117d2d1f4f87b43952eab09b42b291ca4fbed8207e1daa67307"
+        },
+        "before": {
+          "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_5e4cf534-8f78-43db-8d25-42a22d5b2701/Screens/20261202T021531_166489400_Continuous_L210_A1_G1_16_after_0.png",
+          "sha256": "10cb8d0e52978a33096fa4501af2b11b1c577ea6b74b8f14582c3874d9654d94"
+        },
+        "after": {
+          "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_5e4cf534-8f78-43db-8d25-42a22d5b2701/Screens/20261202T021543_051203600_Continuous_L210_A1_G1_17_after_0.png",
+          "sha256": "4e4fdfff09dfb38204ae484dadfd05e8a82a82477d651486f8935d78c30573b9"
+        },
+        "openedTiedBags": [
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        "untouchedTiedBag": [
+          9,
+          2
+        ],
+        "fishGoalBefore": 5,
+        "fishGoalAfter": 5,
+        "action": "G1_17. TNT relocates from [5,1] to [6,1]. One blast touches the three marked tied fish and exposes them in place. The fourth remains tied beyond its radius. A chained horizontal Rocket travels above these four cells."
+      },
+      "oneHitCollectsExposedFish": {
+        "level": 202,
+        "film": {
+          "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_f6c525b8-cc15-4d89-aaf1-3c17df8a51ef/Video/MV237_20261202T004449_787244800_0001.mp4",
+          "sha256": "6d4eaa83815fbf41dd3113c3bb058e9c704bd38500439b5aad9fda788210f656"
+        },
+        "filmSeconds": [
+          68.8,
+          70.5
+        ],
+        "journal": {
+          "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_f6c525b8-cc15-4d89-aaf1-3c17df8a51ef/Fullscreen202Decisions.jsonl",
+          "sha256": "3d94fa432dea8946c2f4f9f28ec55fb28e982a81c4b8e656809377079c79332d"
+        },
+        "before": {
+          "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_f6c525b8-cc15-4d89-aaf1-3c17df8a51ef/Screens/20261202T004556_326244200_Continuous_L202_A1_G1_9_after_0.png",
+          "sha256": "14c395101095cd59da499b204a33eb5d31866c50525174152eb0d20949b9387f"
+        },
+        "afterWholeAction": {
+          "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_f6c525b8-cc15-4d89-aaf1-3c17df8a51ef/Screens/20261202T004602_541005900_Continuous_L202_A1_G1_10_after_0.png",
+          "sha256": "03591bb7dda99f8bd3742e86795e5b0b9490a9ef2ae672738cb3fbf51b1002be"
+        },
+        "fish": [
+          7,
+          5
+        ],
+        "fishGoalBefore": 14,
+        "fishGoalAfterFirstFlight": 13,
+        "action": "G1_10. The player taps the horizontal Rocket at [7,2]. The exposed puffer at [7,5] inflates as the line crosses it and leaves the board. The HUD decrements from 14 to 13 at about 70.25 s before later cascades count another fish."
+      }
+    }
+  },
+  "hungryFlower": {
+    "guidedObservations": {
+      "file": "Verification/Evidence/MatchVillains237/Setup/HungryFlower231/Observation.json",
+      "sha256": "e8f762f8bc7c2532f85f665becc32576747575eaa527a33c3ba5514349cd689f"
+    },
+    "frames": [
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6e2235de-1805-4599-9542-83c0f5c7f9f4/Screens/20261203T013913_270584400_L231HungryFlowerIntroAcknowledge_after.png",
+        "sha256": "cebb316a86332a46a3ff8f624c7d5b173f4e09d55c7c08066d377846ea5feae5"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6e2235de-1805-4599-9542-83c0f5c7f9f4/Screens/20261203T014012_081676900_L231HungryFlowerGuidedPowerCreation_after.png",
+        "sha256": "f7f1239c66abff1f3d3a8b9bd866d02feddfa8b1c89bfbd48c4e402fa87e1b1d"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6e2235de-1805-4599-9542-83c0f5c7f9f4/Screens/20261203T014103_204859200_L231HungryFlowerGuidedRelease_after.png",
+        "sha256": "e0e3a9b2fc1a7de72114d48fbd03c9a3494868c60b95337742ca87f63474973e"
+      },
+      {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_6e2235de-1805-4599-9542-83c0f5c7f9f4/Screens/20261203T014312_006758300_L231AfterHungryFlowerTutorialSettled.png",
+        "sha256": "93605277400995474c0c385c6861ef06c60bec687eb0241001702178ad4d7aad"
+      }
+    ],
+    "observed": "The first 2x2 square removes foliage and its lower neighboring flower closes. The next horizontal match clears that flower and releases the power. The soil sockets stay in the bed while other flowers remain.",
+    "unisolated": "Priority for competing blooms outside the tutorial, all possible capture ranges, and the precise landing selection when freeing a stored power."
+  },
+  "spikeTrap": {
+    "guidedObservations": {
+      "file": "Verification/Evidence/MatchVillains237/Setup/SpikeTrap235/Observation.json",
+      "sha256": "2c8bef3de4c08db46a36edb10f3f81319e8bec60b656362fde714f2765cc1210"
+    },
+    "laterRocket": {
+      "precedingFrame": {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_be4bf141-b031-46b5-8654-09be729b2577/Screens/20261203T023429_165146800_Continuous_L235_A1_G0_8_after_0.png",
+        "sha256": "9922fc63c12c25b9a574495bc9b56f147ca4172b83826244e2e97851e274b7ec"
+      },
+      "afterRocket": {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_be4bf141-b031-46b5-8654-09be729b2577/Screens/20261203T023438_811135500_Continuous_L235_A1_G0_9_after_0.png",
+        "sha256": "96cd91d6b96113de13f49091bccff1340c538b99c50ad342a15e38004876c664"
+      },
+      "afterOrdinarySwap": {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_be4bf141-b031-46b5-8654-09be729b2577/Screens/20261203T023445_396897800_Continuous_L235_A1_G0_10_after_0.png",
+        "sha256": "611038581b0ce93ec1d2419edf12a4b4fc0f1391964d0ae4062a99c91c684ec5"
+      },
+      "decisionJournal": {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_be4bf141-b031-46b5-8654-09be729b2577/Fullscreen235Decisions.jsonl",
+        "sha256": "83373d3aac0f1377404879a621cd0afce901bb78ae06e07f9f39b9df054448c4"
+      },
+      "rocketGesture": "paid horizontal Rocket at native row 5, column 6",
+      "initialMoves": 29,
+      "remainingMoves": 28,
+      "initialGoal": 36,
+      "remainingGoal": 35,
+      "clearedRaisedCell": [
+        5,
+        1
+      ],
+      "newlyRaisedCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ]
+      ]
+    },
+    "observed": "Ordinary neighboring matches leave raised thorns intact. A later horizontal Rocket clears the raised cell it crosses, raises three flat plates, and deducts one from the objective.",
+    "unisolated": "Non-Rocket power and tool edge cases, repeat activations of a single cell during compound power chains."
+  }
+}

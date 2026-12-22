@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using HeartOfTheRain.M46;
+using HeartOfTheRain.M47;
 namespace HeartOfTheRain.Verification
 {
     public static class MixedPowerSwapVerification
@@ -33,7 +34,7 @@ namespace HeartOfTheRain.Verification
                     (4,21,47f/30),(21,21,47f/30),(4,5,1.3f),(7,4,1.25f+8f/30),
                     (7,21,1.25f+8f/30),(7,7,1.05f+8f/30+.8f),(11,4,1.05f),
                     (11,21,1.05f),(11,11,1.05f),(7,11,.85f+8f/30),(16,4,32f/30),
-                    (16,21,32f/30),(16,11,32f/30),(16,7,.85f+8f/30)};
+                    (16,21,32f/30),(16,11,32f/30),(16,7,.85f+8f/30),(16,16,32f/30)};
                 foreach(var recipe in recipes){
                     var level=MixedPowerSwapFixtures.Match(4);
                     var board=new BoardModel(level);
@@ -53,9 +54,14 @@ namespace HeartOfTheRain.Verification
                         var track=composite.playbackTracks.Single(child=>ReferenceEquals(child.step,raw));
                         string label=kind+"/"+(turtle?"turtle":"ordinary");
                         float release=BoardPlayback.TrackTime(track,recipe.release);
-                        Check(Near(release-track.start,recipe.release/2),label+": release halves its authored windup");
-                        Check(Near(BoardPlayback.TrackAge(track,track.start+recipe.release/4),recipe.release/2),label+": windup poses play twice as fast");
+                        float scale=kind==2?.64f:kind==6?.2f:.5f;
+                        Check(Near(release-track.start,recipe.release*scale),label+": release uses the recipe's windup duration");
+                        Check(Near(BoardPlayback.TrackAge(track,track.start+recipe.release*scale*.5f),recipe.release*.5f),label+": renderer advances through the windup on the same clock");
                         Check(Near(BoardPlayback.TrackAge(track,release+.12f),recipe.release+.12f),label+": post-release poses retain authored speed");
+                        if(kind==2||kind==6){
+                            string cueId=kind==2?"combo_blast":"rocket_launch";
+                            Check(FeedbackPlan.Build(composite).Any(cue=>cue.id==cueId&&Near(cue.time,release)),label+": release sound and haptic coincide with the visible launch");
+                        }
                         foreach(var effect in raw.powerPlan.effects.Where(effect=>effect.start>=recipe.release))
                             Check(Near(BoardPlayback.TrackTime(track,effect.start+effect.duration)-BoardPlayback.TrackTime(track,effect.start),effect.duration),label+": release effect duration "+effect.clip);
                         foreach(var contact in raw.damage){
@@ -80,7 +86,7 @@ namespace HeartOfTheRain.Verification
                 var soloTurn=solo.Tap(4,4);
                 var soloTrack=BoardPlayback.Build(soloTurn.steps,solo.Level,false).Where(step=>step.playbackTracks!=null)
                     .SelectMany(step=>step.playbackTracks).First(track=>track.step.powerPlan?.kind==4);
-                Check(soloTrack.windup==0&&Near(BoardPlayback.TrackTime(soloTrack,1)-soloTrack.start,.32f),"Standalone Rocket keeps the existing shortened lead-in");
+                Check(soloTrack.windup==0&&Near(BoardPlayback.TrackTime(soloTrack,1)-soloTrack.start,.12f),"Standalone Rocket keeps a short visible charge before the lane hit");
             }catch(Exception error){report.failures.Add(error.ToString());}
             report.status=report.failures.Count==0?"PASS_NATIVE_COMBO_TIMING":"FAIL_NATIVE_COMBO_TIMING";
             string folder=Path.GetFullPath(Environment.GetEnvironmentVariable("HOTR_REVIEW93_OUT")??"../Verification/Campaign/ObstacleLayers");
@@ -112,8 +118,14 @@ namespace HeartOfTheRain.Verification
                     Check(turn.steps.Any(s=>s.kind=="power"&&s.removed.Any(p=>p.piece.id==sourceId&&p.cause=="source")),"Original power still activates "+sourcePower+"/"+threeMatch);
                     Check(board.Moves==19&&board.Turn==1&&board.Status!="Resolution limit","Single move settlement for mixed control "+sourcePower+"/"+threeMatch);board.Validate();
                 }
-                var unsupported=new BoardModel(MixedPowerSwapFixtures.Match(4));unsupported.InjectReviewPower(3,4,16);unsupported.InjectReviewPower(4,4,16);string before=JsonUtility.ToJson(unsupported.Snapshot());var rejected=unsupported.Swap(3,4,4,4);
-                Check(!rejected.accepted&&JsonUtility.ToJson(unsupported.Snapshot())==before,"Golden + Golden remains undefined and mutation-free");
+                var paired=new BoardModel(MixedPowerSwapFixtures.Match(4));
+                Check(paired.InjectReviewPower(3,4,16)&&paired.InjectReviewPower(4,4,16),"Install two Golden Seekers");
+                int[] sources={paired.At(3,4).id,paired.At(4,4).id};
+                var combined=paired.Swap(3,4,4,4);
+                var merge=combined.steps.Single(s=>s.powerPlan?.kind==BoardModel.DoubleGoldenSeekerCombo);
+                Check(combined.accepted&&paired.Moves==19&&paired.Turn==1&&
+                    sources.All(id=>merge.removed.Count(r=>r.piece.id==id&&r.cause=="source")==1)&&
+                    !combined.steps.Any(s=>s.powerPlan?.kind==16),"Both Golden sources are spent in one combination");
             }
             catch(Exception error){report.failures.Add(error.ToString());}
             report.status=report.failures.Count==0?"PASS_NATIVE_MIXED_POWER_SWAP":"FAIL_NATIVE_MIXED_POWER_SWAP";string folder=Path.GetFullPath(System.Environment.GetEnvironmentVariable("HOTR_REVIEW93_OUT")??"../Verification/Evidence/GameplayAudit");Directory.CreateDirectory(folder);File.WriteAllText(Path.Combine(folder,"Mixed_Swap_Checks.json"),JsonUtility.ToJson(report,true));EditorApplication.Exit(report.failures.Count==0?0:1);

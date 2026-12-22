@@ -1,0 +1,44 @@
+{
+  "editor": "Unity 2022.3.62f3",
+  "level": 455,
+  "seed": 455037,
+  "source": "Reconstructed 19-move left chamber, two pins, tap x1 y5, refill stream 233",
+  "editorScriptSHA256": "e23b510d907fa996389c7e14e03fa68af66f92441bee5b34d983d3268c1b57b0",
+  "editorLog": [
+    "ROW455_OK frames=54 stream=233 before=b49dd26b71f918de after=a18516b0c6b47fa4 pins=0 left=40/40"
+  ],
+  "fps": 24,
+  "width": 720,
+  "height": 1600,
+  "stills": {
+    "Row5-Before.png": {
+      "frame": "0",
+      "seconds": "0.000000",
+      "clock": "0.865337",
+      "sha256": "87bfb0726b821487946fb36616a883bab369801589fd50739588b37dce4dc0b2"
+    },
+    "Row5-After.png": {
+      "frame": "53",
+      "seconds": "2.125001",
+      "clock": "3.032004",
+      "sha256": "5e45dbba3bc7600f48c04a47cb7c02a1403e3d269d33ce88149900bfd6e5ecbe"
+    },
+    "Row5-Hit.png": {
+      "frame": "15",
+      "seconds": "0.541666",
+      "clock": "1.448670",
+      "sha256": "a66fa7b036bbf148882b256634dd914ca45f6ae1853cd930274e77c5a8fd5646"
+    },
+    "Row5-Release.png": {
+      "frame": "25",
+      "seconds": "0.958333",
+      "clock": "1.865336",
+      "sha256": "b30e376ba103d95859dde724112b3785e726bc6c1c2b4aa2beab79e9906d7c6e"
+    }
+  },
+  "clip": {
+    "name": "Row5.mp4",
+    "frames": 54,
+    "sha256": "2b400373c531b814c7968069b157a3ec0ae73be7d6ab4e577241f4e744dda617"
+  }
+}

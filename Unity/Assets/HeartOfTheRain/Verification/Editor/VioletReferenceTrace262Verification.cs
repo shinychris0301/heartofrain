@@ -112,7 +112,7 @@ namespace HeartOfTheRain.Verification {
                 report.status="TRACE_RECORDED";
             }catch(Exception error){report.status="TRACE_FAILED";report.error=error.ToString();}
             var output=Environment.GetEnvironmentVariable("HOTR_VIOLET262_OUT");
-            if(string.IsNullOrEmpty(output))throw new InvalidOperationException("Explicit E: output required");
+            if(string.IsNullOrEmpty(output))throw new InvalidOperationException("Explicit F: output required");
             Directory.CreateDirectory(output);
             File.WriteAllText(Path.Combine(output,"VioletReferenceTrace_Checks.json"),JsonUtility.ToJson(report,true));
             EditorApplication.Exit(report.error==""?0:1);

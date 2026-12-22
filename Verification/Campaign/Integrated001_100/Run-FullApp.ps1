@@ -1,9 +1,9 @@
-param([string]$Output='E:/HOTR_BuildTemp/IntegratedCampaign361/UnityFull',[string]$LegacyChapterProfile,[string]$PreviousRun,[switch]$LoadingProbe,[switch]$CleanOpenings,[switch]$ChapterRewards)
+param([string]$Output='F:/HOTR_BuildTemp/IntegratedCampaign361/UnityFull',[string]$LegacyChapterProfile,[string]$PreviousRun,[switch]$LoadingProbe,[switch]$CleanOpenings,[switch]$ChapterRewards)
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path "$PSScriptRoot/../../..").Path
 $project = Join-Path $repo 'Unity'
 $output = [IO.Path]::GetFullPath($Output)
-if(!$output.StartsWith('E:\',[StringComparison]::OrdinalIgnoreCase)){throw 'Use E: for Unity verification outputs'}
+if(!$output.StartsWith('F:\',[StringComparison]::OrdinalIgnoreCase)){throw 'Use F: for Unity verification outputs'}
 $editorFolder = Join-Path $project 'Assets/HeartOfTheRain/Verification/Editor'
 $sources = @("$PSScriptRoot/FullAppPlay.cs","$PSScriptRoot/../PlayerReview001_100/PlayerCampaignReview.cs")
 $entry = 'RunIntegratedCampaign'

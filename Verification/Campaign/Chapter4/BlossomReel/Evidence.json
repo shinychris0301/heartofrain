@@ -1,0 +1,160 @@
+{
+  "unity": "2022.3.62f3",
+  "renderer": "GameplayScreen",
+  "level": 182,
+  "captureSize": [
+    720,
+    1600
+  ],
+  "combinedCaptureLogSHA256": "10cc53e82067a8e44a80faac16a96945cdf47831c8ca4a0b6c1c234d46985377",
+  "frames": [
+    {
+      "file": "Frames/Reel-FullSpindle.webp",
+      "phase": "idle",
+      "level": 182,
+      "fragments": 0,
+      "visibleDraws": 94,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "101b47f3d8e7a46a7fd910c333d4ad56cca1b660232fa408cda30963e0fb0556",
+      "sha256": "664489e211aba91ec7b4fea9223936b321d385d7e9b0deadd09e7713f84aad8b"
+    },
+    {
+      "file": "Frames/Reel-Winding.webp",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 12,
+      "visibleDraws": 117,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.875,
+      "originalSHA256": "8e101b9f6b72a8a0d0939787963aeed04be345fba685db56eea440373717cab2",
+      "sha256": "17a72a5044eabb4577dd01503731bc4cf9710178904c5d0c59281a01264af4fa"
+    },
+    {
+      "file": "Frames/Reel-TipRetracts.webp",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 12,
+      "visibleDraws": 114,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 1.0,
+      "originalSHA256": "11c69fe3edc67eb6af0e666c56d3fd0f673b599e1627df133a85b830a4bd9d7b",
+      "sha256": "ed92315b95efd4fc6c6001f0463b0ef3c4424689523efe269b8d2417e39c4588"
+    },
+    {
+      "file": "Frames/Reel-PetalsInFlight.webp",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 28,
+      "visibleDraws": 128,
+      "eventTime": 1.0,
+      "phaseTime": 0.9750000238418579,
+      "originalSHA256": "a40a6444cd16982710ccdc2fc1bf42922acd5d2337c29887b04006b0372a2c6d",
+      "sha256": "cf4e5c295c0ef94a1e305d17fa78fe17b55bcc5c4bc6f17707b9119d604295d2"
+    },
+    {
+      "file": "Frames/Reel-LaneImpact.webp",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 79,
+      "visibleDraws": 232,
+      "eventTime": 1.0,
+      "phaseTime": 1.2799999713897705,
+      "originalSHA256": "7c8e634d43d9fca2aa099de19b24e1f59c6719daac44dce2228844c07703cd3c",
+      "sha256": "2ce5d58a9d46aed30fca5406125c256a5fb94b6f2b88d995742fff1920f58a4b"
+    },
+    {
+      "file": "Frames/Reel-PetalBeds.webp",
+      "phase": "idle",
+      "level": 182,
+      "fragments": 0,
+      "visibleDraws": 139,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "2a6d5dc0637bfd522afea6181742a5159ff1a543ca9f8c00957b820412210ba2",
+      "sha256": "543f5044d1206807c3277e236f6fa1482b33a64b4ca6363f8e668792ef89f40c"
+    },
+    {
+      "file": "Frames/Reel-LessonWave.webp",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 213,
+      "visibleDraws": 421,
+      "eventTime": 0.25,
+      "phaseTime": 0.48000001907348633,
+      "originalSHA256": "c8b236ef3bbd639a5234e75c4b0b2c5fe51a66840271759f255e7692caf8fb82",
+      "sha256": "6afb47641e422179ec1666a83a525b83d0f03126c66f970325d9aa8e8f985aa8"
+    },
+    {
+      "file": "Frames/Reel-LessonSettled.webp",
+      "phase": "idle",
+      "level": 182,
+      "fragments": 0,
+      "visibleDraws": 148,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "383414631585616ce138d12d2814fb2f9d2f40d33cd84e5cf3d00cf803f49541",
+      "sha256": "f1bb821453eed95f29066c333f0fb529a9d2d1450434411481b8d5da5213d69f"
+    }
+  ],
+  "motion": {
+    "file": "Motion.mp4",
+    "sha256": "63eac6e59677e8796e38a8efb71b4b67bacbb8b36cf2c6d3bebb472cdc276552",
+    "clips": [
+      {
+        "clip": "Reel-Winding",
+        "frames": 17,
+        "sampledPhase": [
+          0.71,
+          1.459
+        ],
+        "frameSHA256": [
+          "6ec737b9d3d3ee4235f67d1cdf94c188f45e51c0283dd5beb8b6aad2174cf034",
+          "fc4c35610ba92a7cc93afe43f843044513e3ed34ca393763fa876270d83638a6",
+          "f0846da2e3e4b69669027fb4b7e48f9816ad8fb023f4d7ac9c80439af0df532f",
+          "d93cb659f78430500a7be6d9b3c5ef11949c0b201cb5c8dfd47203c1c0e88f3e",
+          "ab9d891a940de16b4e7646ed85016a59c31bd2eb7f891b72a325cc8e00b6c8be",
+          "57c1368c3ae653e94ef0e55d3be72ebdf5f74ee25436959c80b87d7b7ca7573a",
+          "acb280ae9244692700229b0feecabc873c1655a9986c634130402b4aed1af331",
+          "78744de3dd305f49779cf8c6a8a35b3ea948efa063481fb51313b750c470938d",
+          "cf9d60431c1a3905c3fb0f626a1d259d581ecee0fb7daf59cbc88b175c11d0d4",
+          "a75b84b295108784ea3e9e3b6aaa08bfd13d1a7e6b92ec1552e863b253943ae9",
+          "f814a47459999514c6ebac62b9f0f9d5633c49475bffdb13be5312f7066b6ca5",
+          "5fcfbfb8f3c4465e5bcb2221869b96ff34d3d20cff88416c27e991a91d349128",
+          "296f9b098e2456c38c91ec4344c5ca01cf6f231e6843903ee87c691bdb8a6fd6",
+          "ac95633b4f3e62e6ca2f1b565e41e6687cb185d3cc21cc60d7f103942a6ea365",
+          "35c739e73a65542d984210d4ed0ea64bf87f2250ba7ea221beac477220b9c177",
+          "4b15b6e09a6695b86b07a7905dfbfd24e8b8cc65ee78a41bd16987553a08c551",
+          "565081f096c56fa7d75eb27e1e28e21571dfb6ba508bc593a907c952af1d2b16"
+        ]
+      },
+      {
+        "clip": "Reel-LessonWave",
+        "frames": 17,
+        "sampledPhase": [
+          0.16,
+          0.92
+        ],
+        "frameSHA256": [
+          "6a2b00d2cb5b92b88a2168b45826bd51f5c8701a078ffd6666b4e2f347766e6e",
+          "55e0c17bcf936af42cbb8972ea91c2cf9ca73b77bdd8e967210231062ceb199a",
+          "6cee18aaaf43f2156079d20547a83151bf7117c825ccf240ceedfaab6408c6f6",
+          "d712e576e8a5ce581e93902b09b8415c7cf18042def91cf602cab3117075bf95",
+          "da1b4c839670b3e9c8e48802b04630a2231f65b2253b82ef73e32d2175304f95",
+          "fd1c73e66246b9c2dca95695acf1ca5484c5d67fe37fbe379cd2ef6f57397c91",
+          "6d5a6d18867185a8273b7f0b74930a6a91c9487e705d82029c88395ddba263e6",
+          "2ecc936b1ee8f8bc0549aedd2829d9ee36b2fc15f2a9b86a3e6630875cdf8a84",
+          "24cf9adb92e6ebeb640ea0c556a904359c64f4e75b0337f297945d5243baef06",
+          "f0da722677fcf418c398dc24d1a8968b06896ab290dae4480e3315b74661ca83",
+          "261129400a8d8e693f7f5b065e1078e5ae063c6c1b1ad27d39d03423af5108ff",
+          "00ebe63a911d3bd6e1f3e885a0f7d42964a957741564ef4c297f3cec0736072e",
+          "e26649a6325a8e8eaf659c070704b45188a151ff0493ce5c6b99abef82ae1815",
+          "8f8f5cb406cfe31f7a532f28015bd046f9f20916b4035fe87c86d1dd91226b0a",
+          "58a5111d0a4b535ca658b01244307a73c11f6599452b3384c025f033a5d065e6",
+          "f0ae58c187f6408c7362237b0b85ac9032fdb010d066ff1f1ab1fc47e457edc3",
+          "26a82c16a4829da03a627bd4ee4381df34ea5a477d4b197c33f2a474d4ad6552"
+        ]
+      }
+    ]
+  }
+}

@@ -92,17 +92,15 @@ namespace HeartOfTheRain.M47
             priceLabel.name = "Booster purchase price";
             priceLabel.alignment = TextAnchor.MiddleLeft;
 
-            var cancel = Click(panel, null, null, 418, 78, 100, 100, null);
+            var cancel = Click(panel, null, null, ToolOfferWidth - 120, 54, 100, 100, null, slice: false);
             cancel.name = "Cancel booster purchase";
             cancel.image.color = Color.clear;
-            var closeDisc = Picture(cancel.transform, null, 25, 25, 50, 50, true);
-            closeDisc.sprite = toolOfferPill;
-            var close = Picture(cancel.transform, "Icon_Close", 34, 34, 32, 32);
-            close.color = ToolOfferInk;
-            cancel.targetGraphic = closeDisc;
+            var close = Picture(cancel.transform, "ToolOffer_Close", 14, 14, 72, 72);
+            close.material = assets.toolOfferCloseMaterial;
+            cancel.targetGraphic = close;
             var cancelAccessibility = cancel.gameObject.AddComponent<HomeControlLabel>();
             cancelAccessibility.action = "cancel-booster";
-            cancelAccessibility.label = GameLocale.T("Cancel");
+            cancelAccessibility.label = GameLocale.T("Close");
             cancel.onClick.AddListener(() => { if (cancel.interactable && modal == owner) Close(true); });
 
             var accessibility = buy.gameObject.AddComponent<HomeControlLabel>();

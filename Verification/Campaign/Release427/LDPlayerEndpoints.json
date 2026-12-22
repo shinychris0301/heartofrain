@@ -1,0 +1,33 @@
+{
+  "utc": "2026-12-21T15:00:46.489246+00:00",
+  "method": "LDPlayer Android 14 system curl HTTPS GET with default validation. No credentials, response body discarded.",
+  "results": [
+    {
+      "url": "https://api.novamind-it.ru/healthz",
+      "exit": 28,
+      "http": "000",
+      "dnsSeconds": 0.198749,
+      "tcpSeconds": 0.0,
+      "tlsSeconds": 0.0,
+      "elapsedSeconds": 8.000936
+    },
+    {
+      "url": "https://api.novamind-it.ru/readyz",
+      "exit": 28,
+      "http": "000",
+      "dnsSeconds": 0.233495,
+      "tcpSeconds": 0.0,
+      "tlsSeconds": 0.0,
+      "elapsedSeconds": 8.000765
+    },
+    {
+      "url": "https://www.rustore.ru/",
+      "exit": 0,
+      "http": "200",
+      "dnsSeconds": 0.183799,
+      "tcpSeconds": 0.302606,
+      "tlsSeconds": 0.428933,
+      "elapsedSeconds": 2.911658
+    }
+  ]
+}

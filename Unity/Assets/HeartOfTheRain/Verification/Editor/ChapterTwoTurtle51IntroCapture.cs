@@ -43,7 +43,7 @@ namespace HeartOfTheRain.Verification
         static ChapterTwoTurtle51IntroCapture(){if(SessionState.GetBool(Key,false)){report=new Report{unity=Application.unityVersion};deadline=EditorApplication.timeSinceStartup+200;EditorApplication.update+=Tick;}}
         public static void Run(){
             if(!Application.isBatchMode)throw new InvalidOperationException("Use native batch mode with graphics enabled.");
-            if(!Output.StartsWith("E:",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Capture output must remain on E:.");
+            if(!Output.StartsWith("F:",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Capture output must remain on F:.");
             Directory.CreateDirectory(Output);EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
             var group=Group();var editor=typeof(Editor).Assembly;int first=(int)group.GetType().GetMethod("GetTotalCount").Invoke(group,null);
             SessionState.SetInt(Key+".first",first);SessionState.SetInt(Key+".previous",(int)Size.GetValue(View));SessionState.SetInt(Key+".locale",GameLocale.Current);

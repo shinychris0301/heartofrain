@@ -8,6 +8,7 @@ using HeartOfTheRain.M46;
 using HeartOfTheRain.M47;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.PreLevel;
+using HeartOfTheRain.App.PreLevel.Editor;
 using UnityEditor;
 using UnityEngine;
 
@@ -38,9 +39,8 @@ namespace HeartOfTheRain.Verification {
                 var pre=AssetDatabase.LoadAssetAtPath<PreLevelAssets>("Assets/HeartOfTheRain/App/PreLevel/PreLevelAssets.asset");
                 Check(pre!=null,"Starting-power icon asset");
                 string[] startingNames={"Rocket","Bomb","RainbowOrb","GoldenSeeker"};
+                PreLevelReview.ValidateStartingBoosterArt(assets,i=>pre.Find(startingNames[i]));
                 for(int i=0;i<startingNames.Length;i++){
-                    var icon=pre.Find(startingNames[i]);
-                    Check(icon!=null&&AssetDatabase.GetAssetPath(icon).EndsWith("/PreLevel/Art/"+startingNames[i]+".png",StringComparison.Ordinal),"Original starting-power icon: "+startingNames[i]);
                     var frame=new HomeFrame();RewardIconLayout.StartingBooster(frame,"power",i,0,0,48);
                     Check(frame.elements.Single().asset==startingNames[i],"Shared Shop/inventory/pre-level icon key: "+startingNames[i]);
                 }

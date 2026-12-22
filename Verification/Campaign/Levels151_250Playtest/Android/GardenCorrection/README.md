@@ -1,0 +1,11 @@
+# Final Android presentation checks
+
+The corrected QA3 package was tested on levels 231, 235 and 250 on LDPlayer guest 17, running Android 14 at 900 × 1600. Each case entered through Home and the level preview, then used normal-speed Android gestures. A QA-only observer recorded the live renderer’s draw commands after each frame. The earlier eleven-level QA1 pass is preserved separately. [Frame and wallet receipt](DeviceReceipt.json) · [Touch inputs and draw traces](Traces.zip) · [Earlier eleven-level run](../README.md)
+
+| Level | Result | Android evidence |
+|---|---|---|
+| 231 | The released Seeker landed at (6,3) with the same piece ID, atlas and idle sprite as the last airborne frame. Its landing scale divided by its last airborne scale was 1.002 without starters and 1.002 with the three selected starters. The three newly delivered powers were caught. | [Unboosted flight and landing](L231-Release.mp4) · [With chest](L231-ChestCatches.webp) |
+| 235 | At the first impact, only the origin plate at (1,5) showed thorns. The other 35 remained flat. Bronze, enamel and trim all scattered there. Subsequent hits raised the remaining plates along the Rocket’s path. The settled state had nine raised, 27 flat and 36 still required. | [Rocket progression](L235-Rocket.mp4) · [After the Rocket](L235-Raised.webp) |
+| 250 | Both vaults opened. Their 24 plate cells were hidden on the opening frame, and the renderer first showed plates after the right vault opened. The guest cleared all goals in 12/22 moves. The finale awarded 50 coins and a star, the chest added 1,000 coins and three of each tool and starting booster, and three cold launches preserved the resulting wallet at visible Home. | [Vault opened](L250-Vault.webp) · [Finale](L250-Finale.webp) · [Chest](L250-Chest.webp) · [Cold Home](L250-Home.webp) |
+
+The SHA-256 of both the installed QA3 APK and the packaged file was `c4a991c8ceefcf955554caff5fc9743af91a310fb145a48f46fac326cfe0728f`. All 537 recorded runtime inputs matched the final workspace. Since QA1, the runtime changes were confined to `M46/Runtime/BoardPresentation.cs` and `M48/Runtime/ChapterFivePresentation.cs`. QA2 was an intermediate build. Its APK and logs were archived without an emulator pass. [Final input hashes](RuntimeInputs.json)

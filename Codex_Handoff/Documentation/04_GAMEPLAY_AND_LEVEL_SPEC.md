@@ -1,5 +1,21 @@
 # Gameplay and level specification
 
+## Chapter 10 player review, 16 December 2026
+
+[Obstacle and counter review](../../Verification/Campaign/Chapter10/PlayerReview/Obstacles.md). The Chapter 10 HUD retains the authored goal order. Petals painted during an overlapping chain finish the 0.16-second reveal before collection. The background swap job preserves the chapter marker, Blueprint shape and Turtle count. When a sheet opens, a later child hit on a covered occupant waits for 0.19 seconds of winding on the playback clock. This leaves model damage and target selection intact. [Before and after](../../Verification/Campaign/Chapter10/PlayerReview/Level455/Gallery.html#fix).
+
+**Blueprint contacts, 16 December 2026.** [The Seeker correction](../../Verification/Campaign/SeekerReview/README.md) applies to takeoff, landing and delivered payloads. A bare sheet cell has no target. Each separate activation can remove one head at each contacted pin coordinate. An arrival and its own blast share an activation. The sheet shields all contents until the wave ends. [Other attack types](../../Verification/Campaign/Chapter10/PlayerReview/Level455/README.md) retain the earlier sheet rules, including the outstanding difference in ordinary Rocket sweeps.
+
+## Chapter 10 update, 15 December 2026
+
+[Levels 451–500](../../Verification/Campaign/Chapter10/README.md) use `chapterTenVersion` 1 and checkpoint version 18. Existing chapter markers remain valid. The model tracks coop occupancy by turn. Occupied coops produce a Golden Egg per distinct hit and change groups after a spent move. Tools do not advance the cycle. The final egg frees every coop position. [Unity clips](../../Verification/Campaign/Chapter10/Motion/Gallery.html) show the contact, shift and release at both motion settings.
+
+Blueprints can follow an irregular mask. Pinned sheets protect only the cells they cover. See the [placement notes](../../Verification/Campaign/Chapter10/Layouts.md) for hidden vault contents and the five refill lanes beneath sculptures on 498, documented in the [chapter review](../../Verification/Campaign/Chapter10/README.md). [Level 500](../../Verification/Campaign/Chapter10/Reward/README.md) has 18 moves and a rising coin balance. The profile service pays that balance plus the first-clear award once. The Chapter 10 chest is separate. The playable cap is 500.
+
+## Chapter 9 update, 15 December 2026
+
+Levels 401–450 use the [recorded masks and dimensions](../../Verification/Campaign/Chapter9/BoardGeometry.csv), including the eight-column boards at 407 and 421. The live M46 model and M48 partials read `chapterNineVersion` 1. Snow is a ground layer. A raised snowman occupies the cell above it. A pinned Blueprint protects its full rectangle, including any underlying obstacles and powers they could otherwise affect. Sheets, pin identities and snow are restored through checkpoint version 17. Progression stops at 450. See the [rules](../../Verification/Campaign/Chapter9/Mechanics.md), [specific placements and uncertainties](../../Verification/Campaign/Chapter9/ObstacleStudy.md) and [opening screens](../../Verification/Campaign/Chapter9/Gallery.html).
+
 ## Board contract
 The owner clarified on 7 November 2026 that the target is **exactly nine columns across and nine to eleven rows down**, with varied active-cell masks and obstacle placements by level. The current 11-column levels are legacy layouts awaiting a versioned campaign cutover; see `225_NINE_COLUMN_CAMPAIGN_AND_FULL_TEST_REVIEW.md`. Here dimensions are written columns × rows.
 Current Chapter 1 contains ten 9×9, twenty 9×11 and twenty 11×11 configurations. The active-cell mask defines each layout. Coordinates are bottom-left origin, x right, y up; `key = y * columns + x`. UI layout coordinates can point down, so conversion belongs in the renderer. Do not transpose board JSON to match UI coordinates.
@@ -23,7 +39,9 @@ Only match groups involving moved/refilled/swapped piece IDs are newly resolved;
 | 16 | Golden Seeker | Creates two Golden Seeker children, each with its own destination/hit |
 | 21 | Bomb | Local area explosion; direct-contact helper uses a five-by-five footprint |
 
-Live Rain and Golden Seeker flights prioritize obstacles the impact can damage, then exposed soil the impact can clear. They then seek a power-up they can trigger, followed by an eligible regular tile. The same order applies to combination flights, using the existing deterministic ties. Takeoff hits still cover their own cells, and each flight reserves a distinct eligible landing cell. Delivery jars and obstacles immune to the incoming hit are ineligible. Excess seekers dissolve when the candidate pool runs out. `ReviewPlan` retains the authored timing and footprints.
+Rain and Golden Seeker flights prioritize damageable obstacles and live Blueprint pins, then exposed layers such as Soil, Snow, Petals and flat spike traps. Indirect progress such as freeing a camera-bound power, triggering a movable Turtle or spreading floor coverage comes before an available power and finally a regular tile. A delivery jar, an immune body, a queued power and a protected new power are ineligible. A tile with an exposed layer can be a valid target even if no gem occupies it.
+
+The same order applies to combinations. Flights reserve distinct landing cells outside the takeoff area. They account for shared hit points, applicable collection limits and prior payloads. Golden Seeker with Rocket prefers separate lanes among equally useful targets. A second Rocket can revisit a lane if another layer remains at a distinct site. A newly released capsule or fish avoids a pending landing when space permits. Excess Seekers dissolve when the candidate pool runs out.
 
 ## Combination registry
 | Pair | ID | Intent |
@@ -42,8 +60,11 @@ Live Rain and Golden Seeker flights prioritize obstacles the impact can damage, 
 | Golden + Bomb | 18 | Golden children carry bomb attacks |
 | Golden + Rain | 19 | Approved Golden/Rain combination plan |
 | Orb + Golden | 20 | Color conversion into Golden Seeker groups |
+| Golden + Golden | 22 | Launch five Golden Seekers from the swipe destination |
 
-Golden + Golden is intentionally unsupported. Do not invent a rule. Exact child counts/timing for compound Golden plans are encoded in `GoldenSeekerComboPlan.cs` and `ReviewPlan.cs`; preserve those plans and use their tests when editing. Vertical pair presentation can normalize to horizontally authored merge sheets while logic reserves the actual cells. Damage is deduplicated by activation ID; independent children/conversions use separate IDs.
+Swapping two adjacent Golden Seekers consumes both pieces and spends one move. The swipe destination emits one normal Seeker takeoff pulse. The five Golden Seekers each reserve a distinct eligible target using the usual priority. Each delivers one hit without splitting again. When fewer than five targets are available, the remaining seekers dissolve at takeoff.
+
+`GoldenSeekerComboPlan.cs` and `ReviewPlan.cs` define the timing of Golden Seeker combinations. Vertical pair presentation can normalize to horizontally authored merge sheets while logic reserves the actual cells. Damage is deduplicated by activation ID; independent children/conversions use separate IDs.
 
 ## Starting items versus in-level tools
 | Context | Items | Current stock behavior |

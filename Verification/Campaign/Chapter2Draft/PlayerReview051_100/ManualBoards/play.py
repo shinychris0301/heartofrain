@@ -8,7 +8,7 @@ import time
 import uuid
 from pathlib import Path
 
-DEFAULT = Path("E:/HOTR_BuildTemp/PlayerBoardReview051_100/ManualBoards")
+DEFAULT = Path("F:/HOTR_BuildTemp/PlayerBoardReview051_100/ManualBoards")
 
 
 def load(directory, n):

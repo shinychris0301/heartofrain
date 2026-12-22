@@ -60,6 +60,24 @@ namespace HeartOfTheRain.M47
                 icon.sprite = sprite;
                 introductionArtwork = icon.rectTransform;
                 introductionArtwork.pivot = new Vector2(.5f, 0f);
+                if (card.Family == "coop")
+                {
+                    float d = size.x;
+                    Picture(introductionArtwork, "hen", d*.11f, d*.085f, d*.78f, d*.78f);
+                    Picture(introductionArtwork, "goldenegg", d*.64f, d*.54f, d*.42f, d*.42f);
+                }
+                if (card.Family == "blueprint")
+                {
+                    // The instruction names the pins. Keep them attached to the
+                    // sheet during its entrance, using the same artwork as the board.
+                    float diameter = size.x * .16f;
+                    for (int corner = 0; corner < 4; corner++)
+                    {
+                        float x = (corner & 1) == 0 ? 0 : size.x - diameter;
+                        float y = (corner & 2) == 0 ? 0 : size.y - diameter;
+                        Picture(introductionArtwork, "blueprint_pin", x, y, diameter, diameter);
+                    }
+                }
             }
 
             var title = IntroductionText(panel, "title", card.Title(GameLocale.Current),

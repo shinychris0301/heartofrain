@@ -1,0 +1,3794 @@
+{
+  "chamber": [
+    "BYYB",
+    "YGGR",
+    "RQYR",
+    "BYYG",
+    "GBGH",
+    "YBYQ",
+    "YYGG",
+    "BGGB",
+    "BYRB",
+    "YRRY"
+  ],
+  "contrasts": [
+    {
+      "mode": "Rocket",
+      "stock": 1,
+      "firstWavePins": 1,
+      "remaining": 0,
+      "movesLeft": 16,
+      "hpBefore": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "hpAfter": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "sleeveBefore": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sleeveAfter": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "contacts": [
+        {
+          "kind": "power",
+          "plan": 4,
+          "pinBefore": 1,
+          "pinAfter": 0,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 10,
+              "x": 4,
+              "y": 1,
+              "time": 1.0714285
+            },
+            {
+              "kind": "unroll",
+              "index": -1,
+              "x": 4,
+              "y": 0,
+              "time": 1.1514286
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        },
+        {
+          "kind": "match",
+          "plan": null,
+          "pinBefore": 0,
+          "pinAfter": 0,
+          "events": null,
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": [
+            {
+              "family": "emerald",
+              "x": 6,
+              "y": 9,
+              "beforeHP": 3,
+              "afterHP": 3,
+              "beforeCoverHP": 2,
+              "afterCoverHP": 1,
+              "time": 0.05
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Rocket\u002BBomb",
+      "stock": 1,
+      "firstWavePins": 1,
+      "remaining": 0,
+      "movesLeft": 16,
+      "hpBefore": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "hpAfter": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "sleeveBefore": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sleeveAfter": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "contacts": [
+        {
+          "kind": "power",
+          "plan": 2,
+          "pinBefore": 1,
+          "pinAfter": 0,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 10,
+              "x": 4,
+              "y": 1,
+              "time": 1.6866667
+            },
+            {
+              "kind": "unroll",
+              "index": -1,
+              "x": 4,
+              "y": 0,
+              "time": 1.7666668
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Rocket",
+      "stock": 3,
+      "firstWavePins": 1,
+      "remaining": 1,
+      "movesLeft": 16,
+      "hpBefore": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "hpAfter": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "sleeveBefore": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sleeveAfter": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "contacts": [
+        {
+          "kind": "power",
+          "plan": 4,
+          "pinBefore": 3,
+          "pinAfter": 2,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 4,
+              "x": 4,
+              "y": 1,
+              "time": 1.0714285
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        },
+        {
+          "kind": "match",
+          "plan": null,
+          "pinBefore": 2,
+          "pinAfter": 1,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 10,
+              "x": 4,
+              "y": 1,
+              "time": 0.05
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Rocket\u002BBomb",
+      "stock": 3,
+      "firstWavePins": 3,
+      "remaining": 0,
+      "movesLeft": 16,
+      "hpBefore": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "hpAfter": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "sleeveBefore": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sleeveAfter": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "contacts": [
+        {
+          "kind": "power",
+          "plan": 2,
+          "pinBefore": 3,
+          "pinAfter": 0,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 4,
+              "x": 4,
+              "y": 1,
+              "time": 1.6866667
+            },
+            {
+              "kind": "pin",
+              "index": 10,
+              "x": 4,
+              "y": 1,
+              "time": 1.7375759
+            },
+            {
+              "kind": "pin",
+              "index": 11,
+              "x": 4,
+              "y": 0,
+              "time": 1.7775759
+            },
+            {
+              "kind": "unroll",
+              "index": -1,
+              "x": 4,
+              "y": 0,
+              "time": 1.8575759
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Rocket",
+      "stock": 12,
+      "firstWavePins": 1,
+      "remaining": 10,
+      "movesLeft": 16,
+      "hpBefore": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "hpAfter": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "sleeveBefore": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sleeveAfter": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "contacts": [
+        {
+          "kind": "power",
+          "plan": 4,
+          "pinBefore": 12,
+          "pinAfter": 11,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 2,
+              "x": 4,
+              "y": 7,
+              "time": 1.0714285
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        },
+        {
+          "kind": "match",
+          "plan": null,
+          "pinBefore": 11,
+          "pinAfter": 10,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 0,
+              "x": 4,
+              "y": 9,
+              "time": 0.05
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Rocket\u002BBomb",
+      "stock": 12,
+      "firstWavePins": 4,
+      "remaining": 8,
+      "movesLeft": 16,
+      "hpBefore": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "hpAfter": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "sleeveBefore": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sleeveAfter": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "contacts": [
+        {
+          "kind": "power",
+          "plan": 2,
+          "pinBefore": 12,
+          "pinAfter": 8,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 2,
+              "x": 4,
+              "y": 7,
+              "time": 1.6866667
+            },
+            {
+              "kind": "pin",
+              "index": 8,
+              "x": 4,
+              "y": 7,
+              "time": 1.7375759
+            },
+            {
+              "kind": "pin",
+              "index": 3,
+              "x": 4,
+              "y": 2,
+              "time": 1.7775759
+            },
+            {
+              "kind": "pin",
+              "index": 1,
+              "x": 4,
+              "y": 8,
+              "time": 1.7775759
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    }
+  ],
+  "host": "Managed .NET 10 using Assembly-CSharp.dll",
+  "seed": 455037,
+  "blocked": 50,
+  "primary": [
+    {
+      "turn": 1,
+      "move": {
+        "kind": "swap",
+        "before": "0bf30beb21619cb6",
+        "after": "27cf58dee94f0b69",
+        "ax": 1,
+        "ay": 8,
+        "bx": 2,
+        "by": 8
+      },
+      "pinsBefore": [
+        {
+          "index": 0,
+          "x": 4,
+          "y": 9
+        },
+        {
+          "index": 1,
+          "x": 4,
+          "y": 8
+        },
+        {
+          "index": 2,
+          "x": 4,
+          "y": 7
+        },
+        {
+          "index": 3,
+          "x": 4,
+          "y": 2
+        },
+        {
+          "index": 4,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "index": 5,
+          "x": 4,
+          "y": 0
+        },
+        {
+          "index": 6,
+          "x": 4,
+          "y": 9
+        },
+        {
+          "index": 7,
+          "x": 4,
+          "y": 8
+        },
+        {
+          "index": 8,
+          "x": 4,
+          "y": 7
+        },
+        {
+          "index": 9,
+          "x": 4,
+          "y": 2
+        },
+        {
+          "index": 10,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "index": 11,
+          "x": 4,
+          "y": 0
+        }
+      ],
+      "before": 12,
+      "after": 12,
+      "hpBefore": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "hpAfter": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "contacts": []
+    },
+    {
+      "turn": 2,
+      "move": {
+        "kind": "swap",
+        "before": "27cf58dee94f0b69",
+        "after": "9fcdf70636676c19",
+        "ax": 1,
+        "ay": 2,
+        "bx": 2,
+        "by": 2
+      },
+      "pinsBefore": [
+        {
+          "index": 0,
+          "x": 4,
+          "y": 9
+        },
+        {
+          "index": 1,
+          "x": 4,
+          "y": 8
+        },
+        {
+          "index": 2,
+          "x": 4,
+          "y": 7
+        },
+        {
+          "index": 3,
+          "x": 4,
+          "y": 2
+        },
+        {
+          "index": 4,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "index": 5,
+          "x": 4,
+          "y": 0
+        },
+        {
+          "index": 6,
+          "x": 4,
+          "y": 9
+        },
+        {
+          "index": 7,
+          "x": 4,
+          "y": 8
+        },
+        {
+          "index": 8,
+          "x": 4,
+          "y": 7
+        },
+        {
+          "index": 9,
+          "x": 4,
+          "y": 2
+        },
+        {
+          "index": 10,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "index": 11,
+          "x": 4,
+          "y": 0
+        }
+      ],
+      "before": 12,
+      "after": 12,
+      "hpBefore": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "hpAfter": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "contacts": []
+    },
+    {
+      "turn": 3,
+      "move": {
+        "kind": "swap",
+        "before": "9fcdf70636676c19",
+        "after": "ad48a4dd8e607ec4",
+        "ax": 1,
+        "ay": 0,
+        "bx": 2,
+        "by": 0
+      },
+      "pinsBefore": [
+        {
+          "index": 0,
+          "x": 4,
+          "y": 9
+        },
+        {
+          "index": 1,
+          "x": 4,
+          "y": 8
+        },
+        {
+          "index": 2,
+          "x": 4,
+          "y": 7
+        },
+        {
+          "index": 3,
+          "x": 4,
+          "y": 2
+        },
+        {
+          "index": 4,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "index": 5,
+          "x": 4,
+          "y": 0
+        },
+        {
+          "index": 6,
+          "x": 4,
+          "y": 9
+        },
+        {
+          "index": 7,
+          "x": 4,
+          "y": 8
+        },
+        {
+          "index": 8,
+          "x": 4,
+          "y": 7
+        },
+        {
+          "index": 9,
+          "x": 4,
+          "y": 2
+        },
+        {
+          "index": 10,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "index": 11,
+          "x": 4,
+          "y": 0
+        }
+      ],
+      "before": 12,
+      "after": 8,
+      "hpBefore": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "hpAfter": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "contacts": [
+        {
+          "kind": "power",
+          "plan": 4,
+          "pinBefore": 12,
+          "pinAfter": 11,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 5,
+              "x": 4,
+              "y": 0,
+              "time": 1.2142857
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        },
+        {
+          "kind": "match",
+          "plan": null,
+          "pinBefore": 11,
+          "pinAfter": 9,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 2,
+              "x": 4,
+              "y": 7,
+              "time": 0.05
+            },
+            {
+              "kind": "pin",
+              "index": 8,
+              "x": 4,
+              "y": 7,
+              "time": 0.05
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        },
+        {
+          "kind": "match",
+          "plan": null,
+          "pinBefore": 9,
+          "pinAfter": 8,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 1,
+              "x": 4,
+              "y": 8,
+              "time": 0.05
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "move": {
+        "kind": "swap",
+        "before": "ad48a4dd8e607ec4",
+        "after": "26cdaad5fab2be0a",
+        "ax": 1,
+        "ay": 0,
+        "bx": 1,
+        "by": 1
+      },
+      "pinsBefore": [
+        {
+          "index": 0,
+          "x": 4,
+          "y": 9
+        },
+        {
+          "index": 3,
+          "x": 4,
+          "y": 2
+        },
+        {
+          "index": 4,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "index": 6,
+          "x": 4,
+          "y": 9
+        },
+        {
+          "index": 7,
+          "x": 4,
+          "y": 8
+        },
+        {
+          "index": 9,
+          "x": 4,
+          "y": 2
+        },
+        {
+          "index": 10,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "index": 11,
+          "x": 4,
+          "y": 0
+        }
+      ],
+      "before": 8,
+      "after": 4,
+      "hpBefore": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "hpAfter": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "contacts": [
+        {
+          "kind": "match",
+          "plan": null,
+          "pinBefore": 8,
+          "pinAfter": 7,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 4,
+              "x": 4,
+              "y": 1,
+              "time": 0.05
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        },
+        {
+          "kind": "match",
+          "plan": null,
+          "pinBefore": 7,
+          "pinAfter": 4,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 3,
+              "x": 4,
+              "y": 2,
+              "time": 0.05
+            },
+            {
+              "kind": "pin",
+              "index": 7,
+              "x": 4,
+              "y": 8,
+              "time": 0.05
+            },
+            {
+              "kind": "pin",
+              "index": 0,
+              "x": 4,
+              "y": 9,
+              "time": 0.05
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "move": {
+        "kind": "swap",
+        "before": "26cdaad5fab2be0a",
+        "after": "922ddd87b4aeb649",
+        "ax": 2,
+        "ay": 4,
+        "bx": 3,
+        "by": 4
+      },
+      "pinsBefore": [
+        {
+          "index": 6,
+          "x": 4,
+          "y": 9
+        },
+        {
+          "index": 9,
+          "x": 4,
+          "y": 2
+        },
+        {
+          "index": 10,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "index": 11,
+          "x": 4,
+          "y": 0
+        }
+      ],
+      "before": 4,
+      "after": 0,
+      "hpBefore": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "hpAfter": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "contacts": [
+        {
+          "kind": "match",
+          "plan": null,
+          "pinBefore": 4,
+          "pinAfter": 1,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 9,
+              "x": 4,
+              "y": 2,
+              "time": 0.05
+            },
+            {
+              "kind": "pin",
+              "index": 10,
+              "x": 4,
+              "y": 1,
+              "time": 0.05
+            },
+            {
+              "kind": "pin",
+              "index": 6,
+              "x": 4,
+              "y": 9,
+              "time": 0.05
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        },
+        {
+          "kind": "match",
+          "plan": null,
+          "pinBefore": 1,
+          "pinAfter": 0,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 11,
+              "x": 4,
+              "y": 0,
+              "time": 0.05
+            },
+            {
+              "kind": "unroll",
+              "index": -1,
+              "x": 4,
+              "y": 0,
+              "time": 0.13
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        },
+        {
+          "kind": "match",
+          "plan": null,
+          "pinBefore": 0,
+          "pinAfter": 0,
+          "events": null,
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": [
+            {
+              "family": "emerald",
+              "x": 6,
+              "y": 8,
+              "beforeHP": 3,
+              "afterHP": 3,
+              "beforeCoverHP": 2,
+              "afterCoverHP": 1,
+              "time": 0.05
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "mode": "Rocket",
+      "stock": 12,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 1,
+      "pinsInTurn": 1,
+      "remaining": 11,
+      "firstDamagePhase": null,
+      "movesLeft": 22,
+      "contacts": [
+        {
+          "kind": "power",
+          "plan": 4,
+          "pinBefore": 12,
+          "pinAfter": 11,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 2,
+              "x": 4,
+              "y": 7,
+              "time": 1.0714285
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Rocket\u002BBomb",
+      "stock": 12,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 4,
+      "pinsInTurn": 4,
+      "remaining": 8,
+      "firstDamagePhase": null,
+      "movesLeft": 22,
+      "contacts": [
+        {
+          "kind": "power",
+          "plan": 2,
+          "pinBefore": 12,
+          "pinAfter": 8,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 2,
+              "x": 4,
+              "y": 7,
+              "time": 1.6866667
+            },
+            {
+              "kind": "pin",
+              "index": 8,
+              "x": 4,
+              "y": 7,
+              "time": 1.7375759
+            },
+            {
+              "kind": "pin",
+              "index": 3,
+              "x": 4,
+              "y": 2,
+              "time": 1.7775759
+            },
+            {
+              "kind": "pin",
+              "index": 1,
+              "x": 4,
+              "y": 8,
+              "time": 1.7775759
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Bomb",
+      "stock": 12,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 10,
+      "pinsInTurn": 12,
+      "remaining": 0,
+      "firstDamagePhase": null,
+      "movesLeft": 22,
+      "contacts": [
+        {
+          "kind": "power",
+          "plan": 21,
+          "pinBefore": 12,
+          "pinAfter": 2,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 3,
+              "x": 4,
+              "y": 2,
+              "time": 1.025
+            },
+            {
+              "kind": "pin",
+              "index": 2,
+              "x": 4,
+              "y": 7,
+              "time": 1.025
+            },
+            {
+              "kind": "pin",
+              "index": 8,
+              "x": 4,
+              "y": 7,
+              "time": 1.025
+            },
+            {
+              "kind": "pin",
+              "index": 9,
+              "x": 4,
+              "y": 2,
+              "time": 1.05
+            },
+            {
+              "kind": "pin",
+              "index": 4,
+              "x": 4,
+              "y": 1,
+              "time": 1.05
+            },
+            {
+              "kind": "pin",
+              "index": 10,
+              "x": 4,
+              "y": 1,
+              "time": 1.05
+            },
+            {
+              "kind": "pin",
+              "index": 1,
+              "x": 4,
+              "y": 8,
+              "time": 1.05
+            },
+            {
+              "kind": "pin",
+              "index": 7,
+              "x": 4,
+              "y": 8,
+              "time": 1.05
+            },
+            {
+              "kind": "pin",
+              "index": 0,
+              "x": 4,
+              "y": 9,
+              "time": 1.05
+            },
+            {
+              "kind": "pin",
+              "index": 6,
+              "x": 4,
+              "y": 9,
+              "time": 1.05
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        },
+        {
+          "kind": "match",
+          "plan": null,
+          "pinBefore": 2,
+          "pinAfter": 0,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 5,
+              "x": 4,
+              "y": 0,
+              "time": 0.05
+            },
+            {
+              "kind": "pin",
+              "index": 11,
+              "x": 4,
+              "y": 0,
+              "time": 0.05
+            },
+            {
+              "kind": "unroll",
+              "index": -1,
+              "x": 4,
+              "y": 0,
+              "time": 0.13
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Hammer",
+      "stock": 12,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 1,
+      "pinsInTurn": 1,
+      "remaining": 11,
+      "firstDamagePhase": null,
+      "movesLeft": 23,
+      "contacts": [
+        {
+          "kind": "booster",
+          "plan": null,
+          "pinBefore": 12,
+          "pinAfter": 11,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 3,
+              "x": 4,
+              "y": 2,
+              "time": 0.8
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Ram",
+      "stock": 12,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 1,
+      "pinsInTurn": 1,
+      "remaining": 11,
+      "firstDamagePhase": null,
+      "movesLeft": 23,
+      "contacts": [
+        {
+          "kind": "booster",
+          "plan": null,
+          "pinBefore": 12,
+          "pinAfter": 11,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 3,
+              "x": 4,
+              "y": 2,
+              "time": 0.9
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Axe",
+      "stock": 12,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 1,
+      "pinsInTurn": 1,
+      "remaining": 11,
+      "firstDamagePhase": null,
+      "movesLeft": 23,
+      "contacts": [
+        {
+          "kind": "booster",
+          "plan": null,
+          "pinBefore": 12,
+          "pinAfter": 11,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 0,
+              "x": 4,
+              "y": 9,
+              "time": 0.64
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Rocket",
+      "stock": 3,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 1,
+      "pinsInTurn": 1,
+      "remaining": 2,
+      "firstDamagePhase": null,
+      "movesLeft": 22,
+      "contacts": [
+        {
+          "kind": "power",
+          "plan": 4,
+          "pinBefore": 3,
+          "pinAfter": 2,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 4,
+              "x": 4,
+              "y": 1,
+              "time": 1.0714285
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Rocket\u002BBomb",
+      "stock": 3,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 3,
+      "pinsInTurn": 3,
+      "remaining": 0,
+      "firstDamagePhase": null,
+      "movesLeft": 22,
+      "contacts": [
+        {
+          "kind": "power",
+          "plan": 2,
+          "pinBefore": 3,
+          "pinAfter": 0,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 4,
+              "x": 4,
+              "y": 1,
+              "time": 1.6866667
+            },
+            {
+              "kind": "pin",
+              "index": 10,
+              "x": 4,
+              "y": 1,
+              "time": 1.7375759
+            },
+            {
+              "kind": "pin",
+              "index": 11,
+              "x": 4,
+              "y": 0,
+              "time": 1.7775759
+            },
+            {
+              "kind": "unroll",
+              "index": -1,
+              "x": 4,
+              "y": 0,
+              "time": 1.8575759
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Bomb",
+      "stock": 3,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 3,
+      "pinsInTurn": 3,
+      "remaining": 0,
+      "firstDamagePhase": "match",
+      "movesLeft": 22,
+      "contacts": [
+        {
+          "kind": "power",
+          "plan": 21,
+          "pinBefore": 3,
+          "pinAfter": 0,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 4,
+              "x": 4,
+              "y": 1,
+              "time": 1.025
+            },
+            {
+              "kind": "pin",
+              "index": 10,
+              "x": 4,
+              "y": 1,
+              "time": 1.025
+            },
+            {
+              "kind": "pin",
+              "index": 11,
+              "x": 4,
+              "y": 0,
+              "time": 1.025
+            },
+            {
+              "kind": "unroll",
+              "index": -1,
+              "x": 4,
+              "y": 0,
+              "time": 1.105
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        },
+        {
+          "kind": "match",
+          "plan": null,
+          "pinBefore": 0,
+          "pinAfter": 0,
+          "events": null,
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": [
+            {
+              "family": "emerald",
+              "x": 6,
+              "y": 5,
+              "beforeHP": 3,
+              "afterHP": 3,
+              "beforeCoverHP": 2,
+              "afterCoverHP": 1,
+              "time": 0.05
+            },
+            {
+              "family": "emerald",
+              "x": 7,
+              "y": 6,
+              "beforeHP": 4,
+              "afterHP": 4,
+              "beforeCoverHP": 2,
+              "afterCoverHP": 1,
+              "time": 0.05
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Hammer",
+      "stock": 3,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 1,
+      "pinsInTurn": 1,
+      "remaining": 2,
+      "firstDamagePhase": null,
+      "movesLeft": 23,
+      "contacts": [
+        {
+          "kind": "booster",
+          "plan": null,
+          "pinBefore": 3,
+          "pinAfter": 2,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 4,
+              "x": 4,
+              "y": 1,
+              "time": 0.8
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Ram",
+      "stock": 3,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 1,
+      "pinsInTurn": 1,
+      "remaining": 2,
+      "firstDamagePhase": null,
+      "movesLeft": 23,
+      "contacts": [
+        {
+          "kind": "booster",
+          "plan": null,
+          "pinBefore": 3,
+          "pinAfter": 2,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 4,
+              "x": 4,
+              "y": 1,
+              "time": 0.9
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Axe",
+      "stock": 3,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 1,
+      "pinsInTurn": 1,
+      "remaining": 2,
+      "firstDamagePhase": null,
+      "movesLeft": 23,
+      "contacts": [
+        {
+          "kind": "booster",
+          "plan": null,
+          "pinBefore": 3,
+          "pinAfter": 2,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 4,
+              "x": 4,
+              "y": 1,
+              "time": 0.64
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Rocket",
+      "stock": 1,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 1,
+      "pinsInTurn": 1,
+      "remaining": 0,
+      "firstDamagePhase": null,
+      "movesLeft": 22,
+      "contacts": [
+        {
+          "kind": "power",
+          "plan": 4,
+          "pinBefore": 1,
+          "pinAfter": 0,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 10,
+              "x": 4,
+              "y": 1,
+              "time": 1.0714285
+            },
+            {
+              "kind": "unroll",
+              "index": -1,
+              "x": 4,
+              "y": 0,
+              "time": 1.1514286
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Rocket\u002BBomb",
+      "stock": 1,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 1,
+      "pinsInTurn": 1,
+      "remaining": 0,
+      "firstDamagePhase": null,
+      "movesLeft": 22,
+      "contacts": [
+        {
+          "kind": "power",
+          "plan": 2,
+          "pinBefore": 1,
+          "pinAfter": 0,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 10,
+              "x": 4,
+              "y": 1,
+              "time": 1.6866667
+            },
+            {
+              "kind": "unroll",
+              "index": -1,
+              "x": 4,
+              "y": 0,
+              "time": 1.7666668
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Bomb",
+      "stock": 1,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 1,
+      "pinsInTurn": 1,
+      "remaining": 0,
+      "firstDamagePhase": "match",
+      "movesLeft": 22,
+      "contacts": [
+        {
+          "kind": "power",
+          "plan": 21,
+          "pinBefore": 1,
+          "pinAfter": 0,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 10,
+              "x": 4,
+              "y": 1,
+              "time": 1.025
+            },
+            {
+              "kind": "unroll",
+              "index": -1,
+              "x": 4,
+              "y": 0,
+              "time": 1.105
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        },
+        {
+          "kind": "match",
+          "plan": null,
+          "pinBefore": 0,
+          "pinAfter": 0,
+          "events": null,
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": [
+            {
+              "family": "emerald",
+              "x": 6,
+              "y": 5,
+              "beforeHP": 3,
+              "afterHP": 3,
+              "beforeCoverHP": 2,
+              "afterCoverHP": 1,
+              "time": 0.05
+            },
+            {
+              "family": "emerald",
+              "x": 7,
+              "y": 6,
+              "beforeHP": 4,
+              "afterHP": 4,
+              "beforeCoverHP": 2,
+              "afterCoverHP": 1,
+              "time": 0.05
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Hammer",
+      "stock": 1,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 1,
+      "pinsInTurn": 1,
+      "remaining": 0,
+      "firstDamagePhase": null,
+      "movesLeft": 23,
+      "contacts": [
+        {
+          "kind": "booster",
+          "plan": null,
+          "pinBefore": 1,
+          "pinAfter": 0,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 10,
+              "x": 4,
+              "y": 1,
+              "time": 0.8
+            },
+            {
+              "kind": "unroll",
+              "index": -1,
+              "x": 4,
+              "y": 0,
+              "time": 0.88
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Ram",
+      "stock": 1,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 1,
+      "pinsInTurn": 1,
+      "remaining": 0,
+      "firstDamagePhase": null,
+      "movesLeft": 23,
+      "contacts": [
+        {
+          "kind": "booster",
+          "plan": null,
+          "pinBefore": 1,
+          "pinAfter": 0,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 10,
+              "x": 4,
+              "y": 1,
+              "time": 0.9
+            },
+            {
+              "kind": "unroll",
+              "index": -1,
+              "x": 4,
+              "y": 0,
+              "time": 0.97999996
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    },
+    {
+      "mode": "Axe",
+      "stock": 1,
+      "accepted": true,
+      "reason": null,
+      "firstWavePins": 1,
+      "pinsInTurn": 1,
+      "remaining": 0,
+      "firstDamagePhase": null,
+      "movesLeft": 23,
+      "contacts": [
+        {
+          "kind": "booster",
+          "plan": null,
+          "pinBefore": 1,
+          "pinAfter": 0,
+          "events": [
+            {
+              "kind": "pin",
+              "index": 10,
+              "x": 4,
+              "y": 1,
+              "time": 0.64
+            },
+            {
+              "kind": "unroll",
+              "index": -1,
+              "x": 4,
+              "y": 0,
+              "time": 0.71999997
+            }
+          ],
+          "hpBefore": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "hpAfter": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "sleeveBefore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "sleeveAfter": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "damage": []
+        }
+      ]
+    }
+  ],
+  "assemblySha256": "5db8f200048d8053dfe4b28ff47e5a094662f558a58d4f1ee10abd0b1d6e5119",
+  "levelSha256": "8d01db8d9c1e267bd1016a1fb8b24646ac409756dddac6e9b9f5f20a313ccab8",
+  "probeSha256": "4aa7fd7651a2248b0bbc05ba41dc046842dafefa132df4bc93d2ca416869e9f3"
+}

@@ -18,7 +18,7 @@ namespace HeartOfTheRain.Verification {
         static void Reject(LevelData l,BoardCheckpoint state,string label){bool rejected=false;try{BoardModel.FromCheckpoint(l,state);}catch{rejected=true;}Need(rejected,label);report.checkpointRejections++;}
         static Row RowAt(int action,BoardModel m,TurnResult r)=>new Row{action=action,accepted=r.accepted,reason=r.reason,moves=m.Moves,unpainted=m.Goals["floor"],covered=m.CoveredFloor.Count};
         public static void Run(){
-            string output=Environment.GetEnvironmentVariable("HOTR_REVIEW406_NATIVE_OUTPUT");if(string.IsNullOrEmpty(output))throw new InvalidOperationException("Explicit E: output required");report=new Report();int exit=1;
+            string output=Environment.GetEnvironmentVariable("HOTR_REVIEW406_NATIVE_OUTPUT");if(string.IsNullOrEmpty(output))throw new InvalidOperationException("Explicit F: output required");report=new Report();int exit=1;
             try{
                 var assets=AssetDatabase.LoadAssetAtPath<M46Assets>("Assets/HeartOfTheRain/M48/M48Chapter01Boards.asset");var campaign=assets.levels.Select(a=>JsonUtility.FromJson<LevelData>(a.text)).ToArray();var level=campaign.Single(l=>l.globalLevel==4);
                 Need(level.columns==9&&level.rows==9&&level.activeCells.Length==77,"9x9 board with 77 active cells");

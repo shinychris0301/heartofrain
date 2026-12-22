@@ -111,7 +111,7 @@ namespace HeartOfTheRain.Verification {
                 }
                 report.status="PASS_BOUNDED_SEED_SWEEP";
             }catch(Exception error){report.status="FAIL_SEED_SWEEP";report.error=error.ToString();}
-            var output=Environment.GetEnvironmentVariable("HOTR_VIOLET263_OUT");if(string.IsNullOrEmpty(output))throw new InvalidOperationException("Explicit E: output required");
+            var output=Environment.GetEnvironmentVariable("HOTR_VIOLET263_OUT");if(string.IsNullOrEmpty(output))throw new InvalidOperationException("Explicit F: output required");
             Directory.CreateDirectory(output);File.WriteAllText(Path.Combine(output,"VioletSeedSweep_Checks.json"),JsonUtility.ToJson(report,true));
             EditorApplication.Exit(report.error==""?0:1);
         }

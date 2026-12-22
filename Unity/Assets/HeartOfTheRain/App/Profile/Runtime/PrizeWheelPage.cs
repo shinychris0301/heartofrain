@@ -33,7 +33,7 @@ namespace HeartOfTheRain.App.Profile
         PreLevelAssets assets;
         PlayerProfileHost profile;
         DailyGiftDesignAssets shared;
-        Sprite wheelSprite, axeSprite, ramSprite, orbSprite, paidSprite, pouchSprite, lifeSprite;
+        Sprite wheelSprite, paidSprite, pouchSprite, lifeSprite;
         Canvas canvas;
         CanvasScaler scaler;
         RectTransform safe, panel, wheel, rotor, pointer, closeRect, statusGroup, spinRect;
@@ -301,13 +301,10 @@ namespace HeartOfTheRain.App.Profile
             if (canvas) return;
             shared = DailyGiftDesignAssets.Load();
             wheelSprite = Resources.Load<Sprite>("GoldenHeart/PrizeWheel/MuromDialDaylight");
-            axeSprite = Resources.Load<Sprite>("HOTR_GameplayR2/Boosters/Booster_WoodcuttersAxe");
-            ramSprite = Resources.Load<Sprite>("HOTR_GameplayR2/Boosters/Booster_ChannelRam");
-            orbSprite = assets.Find("RainbowOrb");
             paidSprite = assets.home.Find("PrizeWheelPaidButton");
             pouchSprite = assets.home.Find("PrizeWheelCoinPouch");
             lifeSprite = assets.home.Find("PrizeWheelLife");
-            if (!shared || !wheelSprite || !axeSprite || !ramSprite || !orbSprite || !paidSprite || !pouchSprite || !lifeSprite)
+            if (!shared || !wheelSprite || !assets.gameplay || !paidSprite || !pouchSprite || !lifeSprite)
                 throw new InvalidOperationException("Prize Wheel art bindings are missing");
 
             var root = RectNode("Prize Wheel Canvas", transform);
@@ -406,13 +403,14 @@ namespace HeartOfTheRain.App.Profile
             switch (kind)
             {
                 case PrizeWheelKind.Coins: return amount >= 500 ? pouchSprite : shared.coin;
-                case PrizeWheelKind.Hammer: return shared.hammer;
-                case PrizeWheelKind.Rocket: return shared.rocket;
                 case PrizeWheelKind.Life: return lifeSprite;
-                case PrizeWheelKind.Axe: return axeSprite;
-                case PrizeWheelKind.Ram: return ramSprite;
-                case PrizeWheelKind.Bomb: return shared.bomb;
-                case PrizeWheelKind.RainbowOrb: return orbSprite;
+                // Tools share the gameplay HUD's sprite IDs. Powers use the board's registered idle portraits.
+                case PrizeWheelKind.Hammer: return assets.gameplay.Get("boosterHammer");
+                case PrizeWheelKind.Axe: return assets.gameplay.Get("boosterAxe");
+                case PrizeWheelKind.Ram: return assets.gameplay.Get("boosterRam");
+                case PrizeWheelKind.Rocket: return assets.Find("Rocket");
+                case PrizeWheelKind.Bomb: return assets.Find("Bomb");
+                case PrizeWheelKind.RainbowOrb: return assets.Find("RainbowOrb");
                 case PrizeWheelKind.GoldenSeeker: return assets.Find("GoldenSeeker");
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
@@ -425,7 +423,7 @@ namespace HeartOfTheRain.App.Profile
             bool retry = command != null;
             bool needsCoins = !IsSpinning && NeedsCoins;
             if (!needsCoins) acknowledgingCoins = false;
-            header.text = GameLocale.T(giftReveal.gameObject.activeSelf ? "You won" : "Prize Wheel");
+            header.text = GameLocale.T(giftReveal.IsVisible ? "You won" : "Prize Wheel");
             bool free = !retry && offer != null && offer.IsFree;
             bool paid = !acknowledgingCoins && !free && !retry && (offer != null || needsCoins);
             spin.interactable = !IsSpinning && (retry || offer != null || needsCoins);

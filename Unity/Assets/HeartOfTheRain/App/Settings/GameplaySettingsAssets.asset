@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   approvedUI: {fileID: 11400000, guid: 84c5dbb2a9485613b5887742448dbe32, type: 2}
   exitButtonMaterial: {fileID: 2100000, guid: f27a159079ad4dc09ca7d88e8caf3915, type: 2}
+  quickControlActive: {fileID: 2100000, guid: 424278585196443eb25467330932544a, type: 2}
+  quickControlMuted: {fileID: 2100000, guid: ab6af4a5e6ae4af9aac6a0857b8d389b, type: 2}
+  quickControlExit: {fileID: 2100000, guid: 0f9148b81c3f4bea82df2c72fd0d9474, type: 2}
   reviewMusic: {fileID: 8300000, guid: 41dc62a78e8d44d389813c5ea3027c18, type: 3}
   menuMusic: {fileID: 8300000, guid: 375c95f3410f4cb58946124be26dd178, type: 3}
   sprites:
@@ -31,9 +34,5 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: dcbe5cfdf4d85976a5245f799f0fe5d5, type: 3}
   - id: ToggleOn
     sprite: {fileID: 21300000, guid: 98174fdf0f9d5e84bdcb997b1beeb889, type: 3}
-  - id: QuickControlOn
-    sprite: {fileID: 21300000, guid: a745c7180a3c4a61a6cedc85242b197f, type: 3}
-  - id: QuickControlMuted
-    sprite: {fileID: 21300000, guid: 41c95abae540476387813bd7c42b7e51, type: 3}
-  - id: QuickControlExit
-    sprite: {fileID: 21300000, guid: fbb43efda884467888508fa0613212e8, type: 3}
+  - id: QuickControl
+    sprite: {fileID: 21300000, guid: 83ffcf5506fd4b0087a5906d35ca01b8, type: 3}

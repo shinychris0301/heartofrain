@@ -158,8 +158,8 @@ namespace HeartOfTheRain.Verification
             }
             catch (Exception error) { report.error = error.ToString(); }
             var output = Environment.GetEnvironmentVariable("HOTR_REVIEW284_FRONTIER_OUTPUT");
-            if (string.IsNullOrEmpty(output) || !Path.GetFullPath(output).StartsWith("E:\\", StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("E: output is required");
+            if (string.IsNullOrEmpty(output) || !Path.GetFullPath(output).StartsWith("F:\\", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("F: output is required");
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             File.WriteAllText(output, JsonUtility.ToJson(report, true));
             EditorApplication.Exit(report.error.Length == 0 ? 0 : 1);

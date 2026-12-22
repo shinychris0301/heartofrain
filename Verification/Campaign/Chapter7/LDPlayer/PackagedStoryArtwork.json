@@ -1,0 +1,161 @@
+{
+  "apkSHA256": "c8290650d4cf8d0decf553c49bab7a2f06ac1348a4c4f4d73d890e0ae61783e0",
+  "homeAssetMemberSHA256": "18896ed0894c4da4c17bb59208e79904f4a617e3d1438eecd432846909405622",
+  "inputsSHA256": null,
+  "chapters": [
+    {
+      "chapter": 1,
+      "field": "chapterBackground",
+      "guid": "f7df6d697f5244d9b93353f59a1484d2",
+      "sourceImage": "HeartOfTheRain/App/Home/Art/HomeChapter01_Portrait.png",
+      "sourceImageSHA256": "2553798c17159e397530a944159fbe52d8f84dd8a5f0bb04aaf15074dc8dcc2d",
+      "sourceImporterSHA256": "e61d8216154e8160e841c4995f26dc2802179e4cebd8e5be939c425921a21941",
+      "externalFileID": 2,
+      "spritePathID": 2,
+      "resolvedGuid": "f7df6d697f5244d9b93353f59a1484d2",
+      "assetMemberSHA256": "17472070faf856af2abede709c5be0df81671c814ed9466ad1b6be511a00f23c",
+      "objectClasses": {
+        "1": 28,
+        "2": 213
+      },
+      "spriteName": "HomeChapter01_Portrait",
+      "textureName": "HomeChapter01_Portrait",
+      "texturePathID": 1
+    },
+    {
+      "chapter": 2,
+      "field": "chapterTwoBackground",
+      "guid": "9f44d1169fff47b89d6cc307f1dd7700",
+      "sourceImage": "HeartOfTheRain/App/Journey/Art/Chapter02_GoldenHeart.png",
+      "sourceImageSHA256": "5288fe2418af055a40091ed211f2403746578cebdd0cb397f33c205a6cb88ab3",
+      "sourceImporterSHA256": "b01c9e8911ee83426c1f5fdf0d6b537b276b7def3438d215eab3950e8ac59e24",
+      "externalFileID": 3,
+      "spritePathID": 2,
+      "resolvedGuid": "9f44d1169fff47b89d6cc307f1dd7700",
+      "assetMemberSHA256": "a4b75edd42b41726a2d8eef258dd1391b93f022b6d909dfe82cd25ea59ec0d6c",
+      "objectClasses": {
+        "1": 28,
+        "2": 213
+      },
+      "spriteName": "Chapter02_GoldenHeart",
+      "textureName": "Chapter02_GoldenHeart",
+      "texturePathID": 1
+    },
+    {
+      "chapter": 3,
+      "field": "chapterThreeBackground",
+      "guid": "2019e78c97524b208a82040366e82d04",
+      "sourceImage": "HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter003.jpg",
+      "sourceImageSHA256": "c518a3d281eedd63d384fa63e1e27c9fe4c6a2b0072bf35f49979c525c273f60",
+      "sourceImporterSHA256": "8baa441760f715d4094173fca5ec244a8970be0a44fc31a60ce21c1dc624859a",
+      "externalFileID": 4,
+      "spritePathID": 2,
+      "resolvedGuid": "2019e78c97524b208a82040366e82d04",
+      "assetMemberSHA256": "abb50c41f008fabae583a6cbbb4c27e46a9c6b74f00e0bb9ef39a000ee863e3e",
+      "objectClasses": {
+        "1": 28,
+        "2": 213
+      },
+      "spriteName": "Chapter003",
+      "textureName": "Chapter003",
+      "texturePathID": 1
+    },
+    {
+      "chapter": 4,
+      "field": "chapterFourBackground",
+      "guid": "7f0a6c91310444e5b3979b9a447d0edb",
+      "sourceImage": "HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter004.jpg",
+      "sourceImageSHA256": "4c0fc6c38f6daf2647dfc8826e84102fb8bc21c63eb6265b1241489575f8bcd0",
+      "sourceImporterSHA256": "1960c1c3918d5837fd3f0e88f58137bb4be34ef6ff919a7d8cea706f3c3e3b97",
+      "externalFileID": 5,
+      "spritePathID": 2,
+      "resolvedGuid": "7f0a6c91310444e5b3979b9a447d0edb",
+      "assetMemberSHA256": "a0d1e10c2e22e43d04cf64cb9bbcb706fdef19d73a64a69befc9ab2c1867eaf2",
+      "objectClasses": {
+        "1": 28,
+        "2": 213
+      },
+      "spriteName": "Chapter004",
+      "textureName": "Chapter004",
+      "texturePathID": 1
+    },
+    {
+      "chapter": 5,
+      "field": "chapterFiveBackground",
+      "guid": "7c06b212f25e491fa96ab2bb680839c3",
+      "sourceImage": "HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter005.jpg",
+      "sourceImageSHA256": "6d7c2071e912abef67c99a0e3ad080ca7a99aefb08ca6806533390a2766a3ba3",
+      "sourceImporterSHA256": "fdb69ddae1eb4761450446622063c015b5570c6f41d9107a182f6fa2fa6b0f56",
+      "externalFileID": 6,
+      "spritePathID": 2,
+      "resolvedGuid": "7c06b212f25e491fa96ab2bb680839c3",
+      "assetMemberSHA256": "79cb4fe889d8befc9085233ac0bdf8beb6397daf832c9fb2a7eb3e648933f0b2",
+      "objectClasses": {
+        "1": 28,
+        "2": 213
+      },
+      "spriteName": "Chapter005",
+      "textureName": "Chapter005",
+      "texturePathID": 1
+    },
+    {
+      "chapter": 6,
+      "field": "chapterSixBackground",
+      "guid": "17ecefeb962a462683897bf396b5c247",
+      "sourceImage": "HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter006.jpg",
+      "sourceImageSHA256": "9f373d1bebf94d904b9a0a3110c7945cbe2c3ce9c257c87a00883ce0ae9d88f2",
+      "sourceImporterSHA256": "f5b6375081bdca1d7e8461676f770342348a267c4a6039085e9a49d84942c9ae",
+      "externalFileID": 7,
+      "spritePathID": 2,
+      "resolvedGuid": "17ecefeb962a462683897bf396b5c247",
+      "assetMemberSHA256": "03e9a0367ad0d5742a7395c80e8342f44ffb6759abd870d243e575faf8e177b9",
+      "objectClasses": {
+        "1": 28,
+        "2": 213
+      },
+      "spriteName": "Chapter006",
+      "textureName": "Chapter006",
+      "texturePathID": 1
+    },
+    {
+      "chapter": 7,
+      "field": "chapterSevenBackground",
+      "guid": "49d6e4ece2284be1bb14c2c920671726",
+      "sourceImage": "HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter007.jpg",
+      "sourceImageSHA256": "f6345d715422214c3d1d44dede06e7e15b4e0407c9453e14b939748b9a6b2e3f",
+      "sourceImporterSHA256": "b5736c867cc76f6d71c6f2684fbac3db3a351d8aa9d404c112f671fe5de05c7d",
+      "externalFileID": 8,
+      "spritePathID": 2,
+      "resolvedGuid": "49d6e4ece2284be1bb14c2c920671726",
+      "assetMemberSHA256": "83fe90d23be536d02a3c07e42ab6d0f4514b6f339e48f278fa33c6598da062ca",
+      "objectClasses": {
+        "1": 28,
+        "2": 213
+      },
+      "spriteName": "Chapter007",
+      "textureName": "Chapter007",
+      "texturePathID": 1
+    },
+    {
+      "chapter": 8,
+      "field": "chapterEightBackground",
+      "guid": "19dab6f24b1b4bdfa4c6d4df791a120c",
+      "sourceImage": "HeartOfTheRain/Resources/GoldenHeart/ChapterIllustrations/Chapter008.jpg",
+      "sourceImageSHA256": "9d0f16c2f33c5daedc9c4800fe187d9d7c8b8411f55a900c91eb3ec97011318c",
+      "sourceImporterSHA256": "307a8a110dbf0de8696e4102537f9f3811ecefef6fa91b8f1ec4d224622244bd",
+      "externalFileID": 9,
+      "spritePathID": 2,
+      "resolvedGuid": "19dab6f24b1b4bdfa4c6d4df791a120c",
+      "assetMemberSHA256": "6999795511731e3737c8603ccbeeaddb54a451d12e81c913b0c89e11f4f41ee4",
+      "objectClasses": {
+        "1": 28,
+        "2": 213
+      },
+      "spriteName": "Chapter008",
+      "textureName": "Chapter008",
+      "texturePathID": 1
+    }
+  ],
+  "issues": [],
+  "passed": true
+}

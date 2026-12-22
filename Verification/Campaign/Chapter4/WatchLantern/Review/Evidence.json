@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-03",
+  "unity": "2022.3.62f3",
+  "runtimeInputsSHA256": {
+    "Assets/HeartOfTheRain/M48/Runtime/ChapterFourArtwork.cs": "5aa412098dad2bd431e15ddd193b4c7bd4cb7b10077497f4e4174aeaf2557ace",
+    "Assets/HeartOfTheRain/M48/Runtime/ChapterFourEffects.cs": "739db157bc31a47dc5bc9fe9d1260ae6440c712eb944256c51cda914006d6cc3",
+    "Assets/HeartOfTheRain/M46/Runtime/BoardPresentation.cs": "f8f3ce38576d5f9a1e770495977da55ae2334089de5e92f7d46f86f586bd66ba",
+    "Assets/HeartOfTheRain/M47/Runtime/LaserOpeningGuide442.cs": "65e769b8b876c12a5f4aef4db4408110160f2637397e31b0ea02d25259f0d4c4"
+  },
+  "native": {
+    "status": "PASS",
+    "renderer": "GameplayScreen",
+    "width": 720,
+    "height": 1600,
+    "frames": [
+      {
+        "file": "Lantern-Ready.png",
+        "phase": "idle",
+        "level": 185,
+        "fragments": 0,
+        "visibleDraws": 79,
+        "eventTime": 0.0,
+        "phaseTime": 0.0,
+        "sourceSHA256": "51eff2206da105a3e559c4cb67366e70ff7011ad6566421bd02b0adffd22fd3f"
+      },
+      {
+        "file": "Lantern-Falling.png",
+        "phase": "powerFall",
+        "level": 185,
+        "fragments": 0,
+        "visibleDraws": 85,
+        "eventTime": 0.12778174877166748,
+        "phaseTime": 0.12778174877166748,
+        "sourceSHA256": "59ea2bb909271f7a77657aa8e10a3b33da944fef772ee6de16b0ea59fa3d24fe"
+      },
+      {
+        "file": "Lantern-CatchFlash.png",
+        "phase": "powerFall",
+        "level": 185,
+        "fragments": 0,
+        "visibleDraws": 94,
+        "eventTime": 0.12778174877166748,
+        "phaseTime": 0.19678175449371338,
+        "sourceSHA256": "05dc021b965c79a939f547ae6dae1226a58eca183fd5dd8e248253ce758422e8"
+      },
+      {
+        "file": "Lantern-ActiveLock.png",
+        "phase": "idle",
+        "level": 185,
+        "fragments": 0,
+        "visibleDraws": 87,
+        "eventTime": 0.0,
+        "phaseTime": 0.0,
+        "sourceSHA256": "81302618712948faf0b5b8f5b0367f67f2eaaa0a83d72955eb3867a807b5b8e9"
+      },
+      {
+        "file": "Lantern-Discharging.png",
+        "phase": "powerFall",
+        "level": 185,
+        "fragments": 0,
+        "visibleDraws": 107,
+        "eventTime": 0.462857186794281,
+        "phaseTime": 0.5278571844100952,
+        "sourceSHA256": "42c52b92902a1bf26c85463d6ba83dfe3f489c4a28d300a37174ec6468eec4ef"
+      },
+      {
+        "file": "Lantern-Stunned.png",
+        "phase": "powerFall",
+        "level": 185,
+        "fragments": 0,
+        "visibleDraws": 106,
+        "eventTime": 0.462857186794281,
+        "phaseTime": 0.7728571891784668,
+        "sourceSHA256": "5380a8ec3f3aeb79a51b0fe8b930ad012a0706260332f6b777ffdc643df55ee8"
+      },
+      {
+        "file": "Lantern-Relit.png",
+        "phase": "lanternRelight",
+        "level": 185,
+        "fragments": 0,
+        "visibleDraws": 107,
+        "eventTime": 0.0,
+        "phaseTime": 0.11999999731779099,
+        "sourceSHA256": "cdb381cadeca2cc6c1ebe3d4aadd5cb66212307081ecd6eb67733bfd09694340"
+      },
+      {
+        "file": "Lantern-Delivered.png",
+        "phase": "deliver",
+        "level": 185,
+        "fragments": 12,
+        "visibleDraws": 100,
+        "eventTime": 0.699999988079071,
+        "phaseTime": 0.8500000238418579,
+        "sourceSHA256": "5cbdac096fac37e101191706e48d2528527067ff99a415c72d26485995335f8d"
+      }
+    ],
+    "logSHA256": "c0efb1e5a272a01cb76b5a027d568b81fb502bde3babb51d79f3ca7244481643",
+    "tutorialLogSHA256": "47a9c058f0110384c84377c1589cc862b78b6c56146752d4dea25df4714e8673",
+    "combinedLogSHA256": "755a2c524311755f19e9896351ed0f433bdd3ca938fccd870e3fc8c04cf0c152",
+    "routeLogSHA256": "71c2184ba799f240f11d536d502a9fcc1c2c2cdd0963059dfae818904cfe7ce2",
+    "modelLogSHA256": "6549f5e524801991b1b3ffe977e8bb1d2951aa2d8fc0cab5ab607a8c1456b522",
+    "routes": [
+      {
+        "level": 185,
+        "used": 5,
+        "budget": 40,
+        "opening": "../../Gallery.html#level185",
+        "captureSHA256": "4502a6dcc4ed1f991dc96dd34333392ae856e84e001fb13d2a33f3c94d856ddc"
+      },
+      {
+        "level": 190,
+        "used": 12,
+        "budget": 21,
+        "opening": "../../Gallery.html#level190",
+        "captureSHA256": "18093932e364d8aa62d8f32d1933bca6bc87a85f3b7a26aada78184db23ea6a6"
+      },
+      {
+        "level": 195,
+        "used": 18,
+        "budget": 25,
+        "opening": "../../Gallery.html#level195",
+        "captureSHA256": "d5c0c7a35c2db7e07e6b8600d7f4609f41a296eabca108d683963adffc6ac737"
+      },
+      {
+        "level": 200,
+        "used": 20,
+        "budget": 25,
+        "opening": "../../Gallery.html#level200",
+        "captureSHA256": "e0f666bed481bbe658febcaf50bb706df31f366eac41b17e37e5adcefaf1fb1a"
+      }
+    ],
+    "modelLevels": 50,
+    "combinedFrames": 45,
+    "beforeAfterStun": {
+      "phaseTime": 0.7728571891784668,
+      "previousFragments": 30,
+      "updatedFragments": 0
+    }
+  },
+  "android": {
+    "engine": "2022.3.62f3",
+    "guest": "HeartRainChapter3Text376",
+    "instances": 1,
+    "package": "com.heartoftherain.chapter4review",
+    "versionCode": 16,
+    "playbackSpeed": 1,
+    "apkSHA256": "b17cfa1be0f9529e4821a303e4717c64ad4e21cd6386505941ec416697f0f777",
+    "fixture": {
+      "level": 185,
+      "seed": 2624483666,
+      "gestures": [
+        {
+          "kind": "swap",
+          "ax": 5,
+          "ay": 7,
+          "bx": 5,
+          "by": 8,
+          "sx": 543.888916015625,
+          "sy": 590.2777709960938,
+          "ex": 543.888916015625,
+          "ey": 496.388916015625
+        },
+        {
+          "kind": "swap",
+          "ax": 2,
+          "ay": 7,
+          "bx": 2,
+          "by": 8,
+          "sx": 262.2221984863281,
+          "sy": 590.2777709960938,
+          "ex": 262.2221984863281,
+          "ey": 496.388916015625
+        },
+        {
+          "kind": "swap",
+          "ax": 2,
+          "ay": 6,
+          "bx": 3,
+          "by": 6,
+          "sx": 262.22235107421875,
+          "sy": 684.1666259765625,
+          "ex": 356.1112060546875,
+          "ey": 684.1666259765625
+        }
+      ],
+      "rejectedDuringGuide": [
+        {
+          "kind": "tap",
+          "ax": 5,
+          "ay": 8,
+          "bx": 5,
+          "by": 8,
+          "sx": 543.888916015625,
+          "sy": 496.388916015625,
+          "ex": 543.888916015625,
+          "ey": 496.388916015625
+        },
+        {
+          "kind": "swap",
+          "ax": 5,
+          "ay": 8,
+          "bx": 5,
+          "by": 7,
+          "sx": 543.888916015625,
+          "sy": 496.388916015625,
+          "ex": 543.888916015625,
+          "ey": 590.2777709960938
+        }
+      ],
+      "rejectedAfterGuide": [
+        {
+          "kind": "tap",
+          "ax": 5,
+          "ay": 8,
+          "bx": 5,
+          "by": 8,
+          "sx": 543.888916015625,
+          "sy": 496.388916015625,
+          "ex": 543.888916015625,
+          "ey": 496.388916015625
+        },
+        {
+          "kind": "swap",
+          "ax": 5,
+          "ay": 8,
+          "bx": 5,
+          "by": 7,
+          "sx": 543.888916015625,
+          "sy": 496.388916015625,
+          "ex": 543.888916015625,
+          "ey": 590.2777709960938
+        }
+      ],
+      "sameRocketRecaptured": true,
+      "moves": [
+        40,
+        39,
+        38,
+        37
+      ],
+      "lanternHealth": [
+        2,
+        2,
+        1,
+        2
+      ],
+      "sameRocketPreserved": true,
+      "retry": true,
+      "states": "L185-States.json",
+      "recordings": [
+        {
+          "secondsFromLaunchToTouchRequest": 1.062,
+          "name": "L185-Catch.mp4",
+          "duration": 7.652089,
+          "width": 540,
+          "height": 960,
+          "averageFrameRate": "1912500/43043",
+          "source": "Android screenrecord"
+        },
+        {
+          "secondsFromLaunchToTouchRequest": 1.062,
+          "name": "L185-Release.mp4",
+          "duration": 7.642611,
+          "width": 540,
+          "height": 960,
+          "averageFrameRate": "7092000/137567",
+          "source": "Android screenrecord"
+        },
+        {
+          "secondsFromLaunchToTouchRequest": 1.063,
+          "name": "L185-Relight.mp4",
+          "duration": 7.606689,
+          "width": 540,
+          "height": 960,
+          "averageFrameRate": "16245000/342301",
+          "source": "Android screenrecord"
+        }
+      ],
+      "frames": [
+        "L185-Ready.webp",
+        "L185-Held.webp",
+        "L185-Released.webp",
+        "L185-Relit.webp",
+        "L185-RetryPreview.webp",
+        "L185-RetryReady.webp"
+      ],
+      "openingPreview": "L185-Preview.webp"
+    },
+    "filesSHA256": {
+      "L185-States.json": "ed8decdbeae5113c7954e1b908e4bd774e562196a7e16417fbd769b3b3f15780",
+      "L185-Ready.webp": "a43f1294986e66a76b4885c7ae21135a46d514ce78e4a16eb414c09a828faba9",
+      "L185-Held.webp": "41ef266885f77f7e6915e6c6fd33f6066f85d0e6228fffeb96aa4a0ee1e3cca1",
+      "L185-Released.webp": "5f0ec6fec09586fd23d0894e86a1ad0ad575f516d752d8031607b444994c480e",
+      "L185-Relit.webp": "f0363cb0f123a848c79475af663db32d2f582e255d28c2452cd623036f1312ef",
+      "L185-RetryPreview.webp": "fbf4f899622a08457e05800ed311d73a8fb788e6304a45ce9a58ce2a2c5b2d36",
+      "L185-RetryReady.webp": "3878f309dc7b17581c725bf4cbc20a091aba061fd961060a3c7d87b1120cd832",
+      "L185-Catch.mp4": "b4687fc71fca281b8e29b34e55b10651e937b9f90e4ef597b68cf807b351850d",
+      "L185-Release.mp4": "94927de8a0afbdc684cadde7cde4a144bf656d885d78c39647d6e17523042a19",
+      "L185-Relight.mp4": "cd01aa29754722ae1f756f8269917b3c552006a11eb4f8be17f275c19e594670",
+      "L185-Preview.webp": "392203848fce04e9719f4fbe9ee65408be0970db595147b7315c0b32159bcec2"
+    },
+    "apk": "E:/HOTR_BuildTemp/WatchLanternReview/AndroidQA16/GoldenHeart-Chapter4-Review.apk",
+    "releaseClip": "Level185-Release.mp4"
+  },
+  "evidenceSHA256": {
+    "BeforeAfter.webp": "d98f02c6483e4098f4f0c824067b4f88ba5f35da21f881b4d6444919c845174c",
+    "L185-Held.webp": "41ef266885f77f7e6915e6c6fd33f6066f85d0e6228fffeb96aa4a0ee1e3cca1",
+    "L185-Released.webp": "5f0ec6fec09586fd23d0894e86a1ad0ad575f516d752d8031607b444994c480e",
+    "Lantern-CatchFlash.webp": "1d1de648a03a41f944f80347e2c9f68f40f9ad54e82d455c3d47180a19aef6eb",
+    "Lantern-Delivered.webp": "66ec3f64789fbc05aabbfe2f378295e298dda65b78eec4d3eb34e6db380d6159",
+    "Lantern-Discharging.webp": "01b7c19739ed69885ebe3b960e3b4421a12c681d0a83bcd8105d6c15fe4d2488",
+    "Lantern-Falling.webp": "84374e3e22326a030ecddfb38a47e0294d6207f98dff0081e495e2d7a4ec609f",
+    "Lantern-Ready.webp": "e3a58d043f57c238f0d8a5514f92ad273920b6d036f31775df0c28baeee6ad5e",
+    "Lantern-Relit.webp": "a12b4b368a673830b3d068a8dc6d9f2e8fd7da259d9e49698fad448ed1472050",
+    "Level185-Release.mp4": "c866bff841a11916c8083681d96bb295fb2f14b8302b93150273f70279b24489",
+    "Level185-Tutorial.webp": "e5258af7b3547b0f90bec024d8051852cc199fb1a2217eab2373641502b0e02b"
+  }
+}

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using HeartOfTheRain.M46;
 using UnityEngine;
 
@@ -15,9 +16,45 @@ namespace HeartOfTheRain.M47 {
         long startupGeneration79;
         bool startupHolding79;
         int startupSubmitted79=-1;
+        BoardStep acceptedSwap79;
+        float acceptedSwapEnds79;
+        long acceptedSwapBegan79,acceptedSwapEnded79,acceptedTailReady79;
+        double acceptedWorkerMs79,acceptedWorkerQueueMs79,acceptedBuildMs79,acceptedResourcesMs79;
+        bool acceptedPrefetchStarted79,acceptedPhaseBegan79;
+#if UNITY_ANDROID && !UNITY_EDITOR
+        enum WarmupState79 { NotStarted, Running, Complete, Cancelled, Failed }
+        static volatile WarmupState79 startupWarmupState79;
+        static volatile bool startupWarmupCancelled79;
+        static double startupWarmupMs79;
+        static bool startupHandoffLogged79;
+#endif
         bool StartupPending79=>startupRequest79!=null;
         static long StartupStamp79()=>System.Diagnostics.Stopwatch.GetTimestamp();
         static double StartupMs79(long ticks)=>ticks*1000.0/System.Diagnostics.Stopwatch.Frequency;
+        void BeginStartupWarmup79(){
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if(startupWarmupState79!=WarmupState79.NotStarted||board.Level.globalLevel<151||board.Status!="Playing")return;
+            var context=commandResourcePreparation.Detach();
+            startupWarmupState79=WarmupState79.Running;
+            try{
+                if(!ThreadPool.QueueUserWorkItem(_=>{
+                    long startedAt=StartupStamp79();
+                    bool Cancelled()=>startupWarmupCancelled79||StartupMs79(StartupStamp79()-startedAt)>2200;
+                    WarmupState79 state;
+                    try{state=PlaybackPreparationJob79.WarmPlanner(context,Cancelled)==2?WarmupState79.Complete:WarmupState79.Cancelled;}
+                    catch(OperationCanceledException){state=WarmupState79.Cancelled;}
+                    catch(Exception){state=WarmupState79.Failed;}
+                    startupWarmupMs79=StartupMs79(StartupStamp79()-startedAt);
+                    startupWarmupState79=state;
+                }))startupWarmupState79=WarmupState79.Failed;
+            }catch(Exception){startupWarmupState79=WarmupState79.Failed;}
+#endif
+        }
+        void YieldStartupWarmupToTurn79(){
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if(startupWarmupState79==WarmupState79.Running)startupWarmupCancelled79=true;
+#endif
+        }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         [NonSerialized] public bool VerificationUseCheckpoint78Startup;
         [NonSerialized] public Action<PlaybackPreparationJob79.WorkStage> VerificationStartupWorkHook;
@@ -45,7 +82,7 @@ namespace HeartOfTheRain.M47 {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if(StartupPending79){startupTrace79.cancelled=true;startupTrace79.pending=!discard;}
 #endif
-            if(discard){startupRequest79=null;startupHolding79=false;}
+            if(discard){startupRequest79=null;startupHolding79=false;ClearAcceptedSwap79();}
         }
         void SuspendStartup79(){if(StartupPending79)CancelStartup79(false);}
         void ResumeStartup79(){
@@ -86,6 +123,8 @@ namespace HeartOfTheRain.M47 {
             try {
                 CreateStartupJob79();queue.Add(head);PrepareCommandResources();
                 awaitingPlaybackPose=true;playbackPoseAnchor=false;selected=pressed=null;
+                acceptedSwap79=head;acceptedSwapEnds79=clock+head.duration;acceptedSwapBegan79=began;
+                presentation.SetPendingSwapCue(raw[1]);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
                 startupTrace79=new StartupTrace79{generation=startupGeneration79,eligible=true,pending=true,acceptedFrame=Time.frameCount,acceptedTicks=began,acceptedWall=acceptedWall,headDuration=head.duration,reason="pure leading swap"};
 #endif
@@ -129,15 +168,54 @@ namespace HeartOfTheRain.M47 {
 #endif
             return true;
         }
+        void ClearAcceptedSwap79(){
+            acceptedSwap79=null;acceptedPrefetchStarted79=acceptedPhaseBegan79=false;
+            acceptedSwapBegan79=acceptedSwapEnded79=acceptedTailReady79=0;
+            acceptedWorkerMs79=acceptedWorkerQueueMs79=acceptedBuildMs79=acceptedResourcesMs79=0;
+            presentation?.SetPendingSwapCue(null);
+        }
+        void PrefetchAcceptedSwap79(){
+            if(acceptedPrefetchStarted79||!StartupPending79||startupJob79==null||!startupJob79.Started)return;
+            acceptedPrefetchStarted79=true;
+            // Use this accepted command's early effects while the worker stitches
+            // later tracks. Bound the raw scan and continue to gate on the final plan.
+            int end=2;
+            while(end<startupRequest79.raw.Length&&end<5&&startupRequest79.raw[end].kind=="power")end++;
+            var opening=new ArraySegment<BoardStep>(startupRequest79.raw,1,end-1);
+            StartCoroutine(bank.PrewarmAcceptedOpening(opening));
+        }
+        void RecordAcceptedSwapTransition79(BoardStep completed){
+            if(acceptedSwap79!=null&&ReferenceEquals(completed,acceptedSwap79)&&acceptedSwapEnded79==0)
+                acceptedSwapEnded79=StartupStamp79();
+        }
+        void FinishAcceptedSwap79(){
+            if(!acceptedPhaseBegan79||current==null||acceptedSwap79==null)return;
+            double elapsed=StartupMs79(StartupStamp79()-acceptedSwapBegan79);
+            double handoff=StartupMs79(StartupStamp79()-acceptedSwapEnded79);
+            bool report=handoff>180;
+            string warmup="";
+#if UNITY_ANDROID && !UNITY_EDITOR
+            var state=startupWarmupState79;
+            if(state!=WarmupState79.NotStarted&&!startupHandoffLogged79){startupHandoffLogged79=true;report=true;}
+            if(state!=WarmupState79.NotStarted)warmup=$" warmup-state={state} warmup-ms={startupWarmupMs79:F0}";
+#endif
+            if(acceptedSwapEnded79!=0&&report){
+                double workerHold=Math.Max(0,StartupMs79(acceptedTailReady79-acceptedSwapEnded79));
+                Debug.Log($"HOTR gameplay handoff L{CurrentLevel} {current.kind}: accepted-to-render={elapsed:F0}ms handoff={handoff:F0}ms worker-hold={workerHold:F0}ms job={acceptedWorkerMs79:F0}ms dispatch={acceptedWorkerQueueMs79:F0}ms build={acceptedBuildMs79:F0}ms resolve={acceptedResourcesMs79:F0}ms{warmup}");
+            }
+            ClearAcceptedSwap79();
+        }
         void PollStartup79(){
             if(!StartupPending79||startupJob79==null)return;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if(startupHolding79)startupTrace79.holdFrames++;
 #endif
-            // A missing camera callback must not strand a completed swap.
-            // Give normal rendering the entire swap to witness the submitted pose.
-            if(startupHolding79&&startupSubmitted79>=0&&!startupJob79.Started)StartStartupJob79(false);
-            PlaybackPreparationJob79.Result result;Exception error;if(!startupJob79.TryTake(out result,out error))return;
+            // Some render paths do not send a camera callback. The next frame
+            // can start the worker after the renderer has submitted the first pose.
+            if(startupSubmitted79>=0&&Time.frameCount>startupSubmitted79&&!startupJob79.Started)
+                StartStartupJob79(false);
+            PlaybackPreparationJob79.Result result;Exception error;
+            if(!startupJob79.TryTake(out result,out error)){PrefetchAcceptedSwap79();return;}
             if(startupRequest79.board!=board||startupRequest79.bank!=bank||startupJob79.Generation!=startupGeneration79){CancelStartup79(true);return;}
             if(error!=null){FailStartup79(error);return;}
             long began=StartupStamp79();var ownedBoard=startupRequest79.board;long ownedGeneration=startupGeneration79;
@@ -152,6 +230,9 @@ namespace HeartOfTheRain.M47 {
 #endif
                 for(int i=1;i<result.Queue.Count;i++)queue.Add(result.Queue[i]);
                 commandResourcePlan=result.Resources;commandResourceOwner=bank;
+                acceptedTailReady79=StartupStamp79();
+                acceptedWorkerMs79=result.Timing.TotalMs;acceptedWorkerQueueMs79=result.Timing.QueueWaitMs;
+                acceptedBuildMs79=result.Timing.BuildMs;acceptedResourcesMs79=result.Timing.ResourceMs;
                 bool held=startupHolding79;startupRequest79=null;startupHolding79=false;startupJob79.Dispose();startupJob79=null;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
                 startupTrace79.pending=false;startupTrace79.tailInstalledFrame=Time.frameCount;startupTrace79.tailInstalledTicks=StartupStamp79();startupTrace79.tailInstalledWall=Time.realtimeSinceStartupAsDouble;

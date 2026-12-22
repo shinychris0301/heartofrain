@@ -1,0 +1,5910 @@
+{
+  "engine": "2022.3.62f3",
+  "device": {
+    "package": "com.heartoftherain.chapter4review",
+    "serial": "127.0.0.1:5589",
+    "guest": "HeartRainChapter3Text376",
+    "instances": 1,
+    "apk": "E:\\HOTR_BuildTemp\\WatchLanternReview\\AndroidQA20\\GoldenHeart-Chapter4-Review.apk",
+    "apkSHA256": "f9ae52391f9e7288eb418abd327efb460b8ed548aa0d884fc693fc119d028ab8",
+    "verifiedAt": "2026-12-03T20:57:40+00:00",
+    "playbackSpeed": 1,
+    "action": "Verified existing installation",
+    "backupReceipt": "ProfileBackup.json",
+    "backedUpProfileFiles": [
+      "profile.backup.json",
+      "profile.json"
+    ]
+  },
+  "startedAt": "2026-12-03T20:36:25+00:00",
+  "endedAt": "2026-12-03T22:12:40+00:00",
+  "selector": "Guided action or forward-only score on the current board. No starting boosts or in-game tools.",
+  "settled": 50,
+  "outcomes": {
+    "Out of moves": 43,
+    "Won": 7
+  },
+  "gestures": 1134,
+  "openingAndGuideAudit": {
+    "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\OpeningComparison.json",
+    "sha256": "8976f019e9a905784fb904a5a0bdefad74d97132e30777ade4377d729d4fcb2f",
+    "matchedOpenings": 50,
+    "matchedGuideGestures": 6
+  },
+  "earlyWinPresentation": {
+    "observedDuringSetup": [
+      155,
+      157
+    ],
+    "note": "These receipts verify the committed win and wallet. The terminal and settlement screenshots were taken during the final cascade, before the completed victory-to-Home transition. Later wins include a separate Home receipt."
+  },
+  "logs": {
+    "Progress.log": {
+      "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Progress.log",
+      "sha256": "56ab2a2b00641374b86b0efcbd509abbb65d144fa3bb3953391f3bebaf3629f8",
+      "bytes": 7413
+    },
+    "RuntimeErrors.log": {
+      "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\RuntimeErrors.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "RuntimeLogcatStderr.log": {
+      "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\RuntimeLogcatStderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "recoveredRuns": [
+    {
+      "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level153\\Run01\\Failure.json",
+      "sha256": "3aaed060b6b15a2369323ad385d48f637fb82ddb11203dba840733dbec66e078",
+      "level": 153,
+      "run": "Run01",
+      "error": "Command '['E:\\\\AndroidDev\\\\Sdk\\\\platform-tools\\\\adb.exe', '-P', '5049', '-s', '127.0.0.1:5589', 'exec-out', 'screencap']' timed out after 10 seconds",
+      "type": "TimeoutExpired",
+      "at": "2026-12-03T20:41:52+00:00",
+      "state": "Attempts/Level153/Run01/FailureState.json",
+      "partial": "Attempts/Level153/Run01/L153.json",
+      "captureError": "Command '['E:\\\\AndroidDev\\\\Sdk\\\\platform-tools\\\\adb.exe', '-P', '5049', '-s', '127.0.0.1:5589', 'exec-out', 'screencap']' timed out after 10 seconds"
+    },
+    {
+      "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level153\\Run02\\Failure.json",
+      "sha256": "0baa03c488c660dc1ef67542cd109a9fec5c37c28ef185cf0b5c61b5f5f59495",
+      "level": 153,
+      "run": "Run02",
+      "error": "Command '['E:\\\\AndroidDev\\\\Sdk\\\\platform-tools\\\\adb.exe', '-P', '5049', '-s', '127.0.0.1:5589', 'exec-out', 'screencap']' timed out after 10 seconds",
+      "type": "TimeoutExpired",
+      "at": "2026-12-03T20:43:41+00:00",
+      "state": "Attempts/Level153/Run02/FailureState.json",
+      "partial": null,
+      "screenshot": "Attempts/Level153/Run02/L153-Failure.webp"
+    },
+    {
+      "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level154\\Run01\\Failure.json",
+      "sha256": "cc61bb5b672f640b8b0e3dda53bdec72319592d8f2b047eb36d22fd2451191f8",
+      "level": 154,
+      "run": "Run01",
+      "error": "Supervisor restarted the runner to use bounded PNG screenshot retries during level setup. No player moves or wallet settlement were observed.",
+      "type": "RunnerUpgrade",
+      "at": "2026-12-03T20:44:55.5223702Z",
+      "partial": null
+    },
+    {
+      "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level159\\Run01\\Failure.json",
+      "sha256": "149213ca4f6508545e4ddf0ac02ca79ece4bafd493227b5cb5ca2cc63870a435",
+      "level": 159,
+      "run": "Run01",
+      "error": "The previous level had settled. Supervisor restarted the runner during the next stage setup to check the post-win UI. No player moves or wallet settlement were observed for this partial run.",
+      "type": "RunnerUpgrade",
+      "at": "2026-12-03T20:57:25.1691942Z",
+      "partial": null
+    }
+  ],
+  "levels": [
+    {
+      "level": 151,
+      "seed": 465100746,
+      "outcome": "Out of moves",
+      "budget": 22,
+      "movesUsed": 22,
+      "movesLeft": 0,
+      "openingLegalChoices": 5,
+      "activeCells": 73,
+      "openingGoals": [
+        {
+          "family": "emerald",
+          "count": 12
+        },
+        {
+          "family": "ironseal",
+          "count": 71
+        },
+        {
+          "family": "volt",
+          "count": 24
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "emerald",
+          "count": 0
+        },
+        {
+          "family": "ironseal",
+          "count": 53
+        },
+        {
+          "family": "volt",
+          "count": 24
+        }
+      ],
+      "observedEffects": [
+        "Volt",
+        "coil",
+        "emerald",
+        "ironseal"
+      ],
+      "walletBefore": {
+        "completed": 150,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 150,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 150,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 150,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L151.webp",
+        "sha256": "6f05ad84487054a36b57b6ae0793b64358387678dec9c80a00f2b16e8d448aaf"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level151\\Run01\\L151-Preview.webp",
+          "sha256": "3493bf711b2d8716aefed4250fb62ed27760842ea2be34c67953be6f273ccc38"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level151\\Run01\\L151-Opening.webp",
+          "sha256": "6f05ad84487054a36b57b6ae0793b64358387678dec9c80a00f2b16e8d448aaf"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level151\\Run01\\L151-Terminal.webp",
+          "sha256": "96124f721251e6d765a69d58cb449672a9c176cd721e02f03446759da8d0565e"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level151\\Run01\\L151-Settlement.webp",
+          "sha256": "d2e3232355d4400427e104400246b73fd23b878890fe8c721cf31e27b1b182a0"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level151\\Run01\\L151.json",
+        "sha256": "c94f56f23b2ce6e8d43cad521d6456260e4ec19dc5ba627503d654c2e3af329d"
+      }
+    },
+    {
+      "level": 152,
+      "seed": 1970360473,
+      "outcome": "Out of moves",
+      "budget": 21,
+      "movesUsed": 21,
+      "movesLeft": 0,
+      "openingLegalChoices": 11,
+      "activeCells": 88,
+      "openingGoals": [
+        {
+          "family": "floor",
+          "count": 88
+        },
+        {
+          "family": "launcher",
+          "count": 1
+        },
+        {
+          "family": "pumpkin",
+          "count": 27
+        },
+        {
+          "family": "sculpture",
+          "count": 27
+        },
+        {
+          "family": "syrupbottle",
+          "count": 3
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "floor",
+          "count": 86
+        },
+        {
+          "family": "launcher",
+          "count": 0
+        },
+        {
+          "family": "pumpkin",
+          "count": 0
+        },
+        {
+          "family": "sculpture",
+          "count": 27
+        },
+        {
+          "family": "syrupbottle",
+          "count": 2
+        }
+      ],
+      "observedEffects": [
+        "Pod",
+        "launcher",
+        "pumpkin",
+        "sculpture",
+        "syrupbottle"
+      ],
+      "walletBefore": {
+        "completed": 151,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 151,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 151,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 151,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L152.webp",
+        "sha256": "1bd56a1fd7e98710e3879bee9b80a200ae6e9a44d5b2d787af42b7738d5a4cf3"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level152\\Run01\\L152-Preview.webp",
+          "sha256": "a88cbe9dfbca85bf344aff9b36c081a6d6e7c9efa45088820f71822bc8ae1540"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level152\\Run01\\L152-Opening.webp",
+          "sha256": "1bd56a1fd7e98710e3879bee9b80a200ae6e9a44d5b2d787af42b7738d5a4cf3"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level152\\Run01\\L152-Terminal.webp",
+          "sha256": "f8b8586463ceda4cb5b2436a426a0fec602fc0526678a301f180cfd3ef43a66f"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level152\\Run01\\L152-Settlement.webp",
+          "sha256": "a7e7185ee153c37728f98b419b5922d84d770ede4f9a2f515558b54962dcaeb0"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level152\\Run01\\L152.json",
+        "sha256": "6ae92a7480e547d12e04d292f921c9e14ac08a903d3b30447c3c6f05c1bc899b"
+      }
+    },
+    {
+      "level": 153,
+      "seed": 656560104,
+      "outcome": "Out of moves",
+      "budget": 26,
+      "movesUsed": 26,
+      "movesLeft": 0,
+      "openingLegalChoices": 3,
+      "activeCells": 88,
+      "openingGoals": [
+        {
+          "family": "crate",
+          "count": 15
+        },
+        {
+          "family": "ghost",
+          "count": 70
+        },
+        {
+          "family": "ironseal",
+          "count": 22
+        },
+        {
+          "family": "rainlight",
+          "count": 12
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 0
+        },
+        {
+          "family": "ghost",
+          "count": 0
+        },
+        {
+          "family": "ironseal",
+          "count": 2
+        },
+        {
+          "family": "rainlight",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "cabinet",
+        "crate",
+        "ghostbox",
+        "ironseal"
+      ],
+      "walletBefore": {
+        "completed": 152,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 152,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 152,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 152,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L153.webp",
+        "sha256": "adeeac7fbef05a1eb8b89b14dfcd3d2147db169e45c06d16cb846b44a9dc42e1"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level153\\Run03\\L153-Preview.webp",
+          "sha256": "1731cc20a2149894c52fe52a998e3a620f9a6cc88c64393077fc01de44af2041"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level153\\Run03\\L153-Opening.webp",
+          "sha256": "adeeac7fbef05a1eb8b89b14dfcd3d2147db169e45c06d16cb846b44a9dc42e1"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level153\\Run03\\L153-Terminal.webp",
+          "sha256": "d49402cb70699f637f2a2b8d44afd6d3d4e4ee04a05ed3e116e8ff5e80cd134e"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level153\\Run03\\L153-Settlement.webp",
+          "sha256": "4436c1b9fbaf87c1b0396c84df44383dbc8206527de6aae6437d9f2b53271085"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level153\\Run03\\L153.json",
+        "sha256": "46f36a9efba02052efe03859dcac00d7bdefa01ab6182e1ca61fe0234a36602f"
+      }
+    },
+    {
+      "level": 154,
+      "seed": 3916985398,
+      "outcome": "Out of moves",
+      "budget": 25,
+      "movesUsed": 25,
+      "movesLeft": 0,
+      "openingLegalChoices": 12,
+      "activeCells": 82,
+      "openingGoals": [
+        {
+          "family": "floor",
+          "count": 28
+        },
+        {
+          "family": "launcher",
+          "count": 2
+        },
+        {
+          "family": "sculpture",
+          "count": 28
+        },
+        {
+          "family": "sword",
+          "count": 60
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "floor",
+          "count": 12
+        },
+        {
+          "family": "launcher",
+          "count": 0
+        },
+        {
+          "family": "sculpture",
+          "count": 7
+        },
+        {
+          "family": "sword",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "Pod",
+        "launcher",
+        "sculpture",
+        "swordrack"
+      ],
+      "walletBefore": {
+        "completed": 153,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 153,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 153,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 153,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L154.webp",
+        "sha256": "15efb02116ef7fcfd176ae82d4d91f9f2225774b2a07f09768e29a1f137dbb92"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level154\\Run02\\L154-Preview.webp",
+          "sha256": "9f6240895fed5b3309f1875fa32029a79a5a519f874695b1b67ce6c58d33512d"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level154\\Run02\\L154-Opening.webp",
+          "sha256": "15efb02116ef7fcfd176ae82d4d91f9f2225774b2a07f09768e29a1f137dbb92"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level154\\Run02\\L154-Terminal.webp",
+          "sha256": "99344e7d233ce1906e112a836a13a900c349e991a2cfb2d5bdb0223df45fa077"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level154\\Run02\\L154-Settlement.webp",
+          "sha256": "163907c11b7a48c3e3390be54474d28af325444bcb98bb38316efa1b662c62db"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level154\\Run02\\L154.json",
+        "sha256": "b1d2879035ca482cb5b5ec5752fb0c054a34d6fd8c0f513327a3360aada2ef3a"
+      }
+    },
+    {
+      "level": 155,
+      "seed": 2459628544,
+      "outcome": "Won",
+      "budget": 22,
+      "movesUsed": 22,
+      "movesLeft": 0,
+      "openingLegalChoices": 6,
+      "activeCells": 83,
+      "openingGoals": [
+        {
+          "family": "coin",
+          "count": 10
+        },
+        {
+          "family": "lockergem",
+          "count": 15
+        },
+        {
+          "family": "violet",
+          "count": 29
+        }
+      ],
+      "remainingGoals": [],
+      "observedEffects": [
+        "Volt",
+        "coil",
+        "coin",
+        "locker",
+        "referencevault",
+        "violet"
+      ],
+      "walletBefore": {
+        "completed": 154,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 154,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 155,
+        "lives": 5,
+        "coins": 2550,
+        "stars": 155,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Won",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L155.webp",
+        "sha256": "1edd84e81a3a1a365f15c5422fe45eca501690031dc8208aca36ae6e4646e0f7"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level155\\Run01\\L155-Preview.webp",
+          "sha256": "19f85d756a99258362070cd3d4d9e3f2712be6c173f0dd0cccd520088a0e096a"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level155\\Run01\\L155-Opening.webp",
+          "sha256": "1edd84e81a3a1a365f15c5422fe45eca501690031dc8208aca36ae6e4646e0f7"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level155\\Run01\\L155-Terminal.webp",
+          "sha256": "6f1d16c54800c5c46797b94d0e3763af03b07585d127153b1fcd8322a891b58a"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level155\\Run01\\L155-Settlement.webp",
+          "sha256": "30c447f70730cbe44ca1471684dd093153723f6e07e924476290066b01839103"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level155\\Run01\\L155.json",
+        "sha256": "b219768a5cb69018df69c667fcdab8692da3348057fe30ab0f810e079847a04e"
+      }
+    },
+    {
+      "level": 156,
+      "seed": 1178526069,
+      "outcome": "Out of moves",
+      "budget": 28,
+      "movesUsed": 28,
+      "movesLeft": 0,
+      "openingLegalChoices": 9,
+      "activeCells": 83,
+      "openingGoals": [
+        {
+          "family": "egg",
+          "count": 21
+        },
+        {
+          "family": "floor",
+          "count": 79
+        },
+        {
+          "family": "pumpkin",
+          "count": 21
+        },
+        {
+          "family": "sculpture",
+          "count": 16
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "egg",
+          "count": 0
+        },
+        {
+          "family": "floor",
+          "count": 1
+        },
+        {
+          "family": "pumpkin",
+          "count": 0
+        },
+        {
+          "family": "sculpture",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "egg",
+        "pumpkin",
+        "sculpture"
+      ],
+      "walletBefore": {
+        "completed": 155,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 155,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 155,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 155,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L156.webp",
+        "sha256": "f0d0c38225ff428d67954e46a8e035fd7c5fa953e6142de71b2835432f93e015"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level156\\Run01\\L156-Preview.webp",
+          "sha256": "733186cdde26a71bb0569b889f08885545965b97a77d1895b3f5799e2038bbb4"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level156\\Run01\\L156-Opening.webp",
+          "sha256": "f0d0c38225ff428d67954e46a8e035fd7c5fa953e6142de71b2835432f93e015"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level156\\Run01\\L156-Terminal.webp",
+          "sha256": "320471f392494a938cf9371f6d17a47beccf0074b9787f2851fcf3c0508c6290"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level156\\Run01\\L156-Settlement.webp",
+          "sha256": "9233da3bca5546c4fa7144feee1145ac5d88ca47c3700be0ec02b01f11087a5d"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level156\\Run01\\L156.json",
+        "sha256": "919be42625515444d15e5aac27be79f10a50a46ca2c22d43c37558b737f1e145"
+      }
+    },
+    {
+      "level": 157,
+      "seed": 4172361675,
+      "outcome": "Won",
+      "budget": 20,
+      "movesUsed": 17,
+      "movesLeft": 3,
+      "openingLegalChoices": 9,
+      "activeCells": 84,
+      "openingGoals": [
+        {
+          "family": "crate",
+          "count": 42
+        },
+        {
+          "family": "launcher",
+          "count": 2
+        },
+        {
+          "family": "millcart",
+          "count": 2
+        },
+        {
+          "family": "sword",
+          "count": 50
+        }
+      ],
+      "remainingGoals": [],
+      "observedEffects": [
+        "Pod",
+        "crate",
+        "launcher",
+        "swordrack"
+      ],
+      "walletBefore": {
+        "completed": 156,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 156,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 157,
+        "lives": 5,
+        "coins": 2550,
+        "stars": 157,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Won",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L157.webp",
+        "sha256": "d64d45442cabfebf6a23c5dbaa06b3c6f5d5a7cb65d06b3b51d83d418e198383"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level157\\Run01\\L157-Preview.webp",
+          "sha256": "19dff4f0dae58ab0ba7003626a90ffda44e441095fd88dc1a629456a36531803"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level157\\Run01\\L157-Opening.webp",
+          "sha256": "d64d45442cabfebf6a23c5dbaa06b3c6f5d5a7cb65d06b3b51d83d418e198383"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level157\\Run01\\L157-Terminal.webp",
+          "sha256": "08064f7a3e42d0009ee968a5cc3fbff919ef9c1bdca17a4d63f8f7192882acea"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level157\\Run01\\L157-Settlement.webp",
+          "sha256": "b848e1de5f337b328697e4e6d8ab1cede9296549f08ea50fa729b926637e3948"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level157\\Run01\\L157.json",
+        "sha256": "f88f62957ed667afbf5cf3a288e1ab75155b11799e69c3801530e1e17775fdec"
+      }
+    },
+    {
+      "level": 158,
+      "seed": 2178335814,
+      "outcome": "Out of moves",
+      "budget": 25,
+      "movesUsed": 25,
+      "movesLeft": 0,
+      "openingLegalChoices": 6,
+      "activeCells": 90,
+      "openingGoals": [
+        {
+          "family": "emerald",
+          "count": 4
+        },
+        {
+          "family": "floor",
+          "count": 24
+        },
+        {
+          "family": "ghost",
+          "count": 50
+        },
+        {
+          "family": "sculpture",
+          "count": 11
+        },
+        {
+          "family": "violet",
+          "count": 20
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "emerald",
+          "count": 0
+        },
+        {
+          "family": "floor",
+          "count": 24
+        },
+        {
+          "family": "ghost",
+          "count": 32
+        },
+        {
+          "family": "sculpture",
+          "count": 8
+        },
+        {
+          "family": "violet",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "emerald",
+        "ghostbox",
+        "sculpture",
+        "violet"
+      ],
+      "walletBefore": {
+        "completed": 157,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 157,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 157,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 157,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L158.webp",
+        "sha256": "9ca9bf9b5de0af380e45cc24efd06b1824067312962c09993aa8a329f8ae719b"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level158\\Run01\\L158-Preview.webp",
+          "sha256": "0ca86d3dc07d6963a1cd9ab13e53a84e9b96a7497bf4d55b7eaf9dfd3906eda9"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level158\\Run01\\L158-Opening.webp",
+          "sha256": "9ca9bf9b5de0af380e45cc24efd06b1824067312962c09993aa8a329f8ae719b"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level158\\Run01\\L158-Terminal.webp",
+          "sha256": "40e070678546aa8f86772a131377d88673685da33eefccb4faefb7a540a6ad0b"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level158\\Run01\\L158-Settlement.webp",
+          "sha256": "836591b3c015e1a83cc6ee0cf6dc671939fa4dbe1497a63516e2735c80c91210"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level158\\Run01\\L158.json",
+        "sha256": "2163db9b5a06635ad0c0006b30aa20b39be9a7c0fe8a695efadb502f8ad9e6e0"
+      }
+    },
+    {
+      "level": 159,
+      "seed": 2933906147,
+      "outcome": "Out of moves",
+      "budget": 24,
+      "movesUsed": 24,
+      "movesLeft": 0,
+      "openingLegalChoices": 7,
+      "activeCells": 85,
+      "openingGoals": [
+        {
+          "family": "crate",
+          "count": 24
+        },
+        {
+          "family": "floor",
+          "count": 85
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        },
+        {
+          "family": "sword",
+          "count": 40
+        },
+        {
+          "family": "syrupbottle",
+          "count": 4
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 9
+        },
+        {
+          "family": "floor",
+          "count": 83
+        },
+        {
+          "family": "rainlight",
+          "count": 0
+        },
+        {
+          "family": "sword",
+          "count": 24
+        },
+        {
+          "family": "syrupbottle",
+          "count": 3
+        }
+      ],
+      "observedEffects": [
+        "cabinet",
+        "crate",
+        "swordrack",
+        "syrupbottle"
+      ],
+      "walletBefore": {
+        "completed": 158,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 158,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 158,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 158,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L159.webp",
+        "sha256": "d0f3ccfdfe69cf814b35f898690f460c6f4b48d87a9bd0f48499e32116114be3"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level159\\Run02\\L159-Preview.webp",
+          "sha256": "0cf680b09cc4d74e63bea19c4e9fbd861db4519f8d909f4163aaba1bf56c0b2a"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level159\\Run02\\L159-Opening.webp",
+          "sha256": "d0f3ccfdfe69cf814b35f898690f460c6f4b48d87a9bd0f48499e32116114be3"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level159\\Run02\\L159-Terminal.webp",
+          "sha256": "f008920bc858996dc9876d7870f749ba05612e0d342c67589877fa2548d8d22b"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level159\\Run02\\L159-Settlement.webp",
+          "sha256": "f1745167a1767717f862b36129d314f0cba2ab3536b72cc08f428e38ef488c4e"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level159\\Run02\\L159.json",
+        "sha256": "001e8abadfd0f833457e8c813a4d800546a1882abe2e5b3946edc7b95754ad8f"
+      }
+    },
+    {
+      "level": 160,
+      "seed": 2896252847,
+      "outcome": "Out of moves",
+      "budget": 20,
+      "movesUsed": 20,
+      "movesLeft": 0,
+      "openingLegalChoices": 3,
+      "activeCells": 84,
+      "openingGoals": [
+        {
+          "family": "camera",
+          "count": 2
+        },
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "lockergem",
+          "count": 55
+        },
+        {
+          "family": "pumpkin",
+          "count": 25
+        },
+        {
+          "family": "sculpture",
+          "count": 14
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "camera",
+          "count": 1
+        },
+        {
+          "family": "laser",
+          "count": 1
+        },
+        {
+          "family": "lockergem",
+          "count": 34
+        },
+        {
+          "family": "pumpkin",
+          "count": 0
+        },
+        {
+          "family": "sculpture",
+          "count": 12
+        }
+      ],
+      "observedEffects": [
+        "camera",
+        "cameraBinding",
+        "laser",
+        "locker",
+        "pumpkin",
+        "sculpture"
+      ],
+      "walletBefore": {
+        "completed": 159,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 159,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 159,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 159,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L160.webp",
+        "sha256": "4600481f6c7b05d836b73a39801a402dcaf680755538738052ad5ae6b0afa06c"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level160\\Run01\\L160-Preview.webp",
+          "sha256": "c7f6bdbc5de46638b9601d069f9f51b47896b872db5f95433b8501d3119e110e"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level160\\Run01\\L160-Opening.webp",
+          "sha256": "4600481f6c7b05d836b73a39801a402dcaf680755538738052ad5ae6b0afa06c"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level160\\Run01\\L160-Terminal.webp",
+          "sha256": "482a98ded382cc62e6ee80a6bf10b95860f5873e79f0a0e078905177cd857fac"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level160\\Run01\\L160-Settlement.webp",
+          "sha256": "375230a7dc3e09d5c65cfd577c827afddb96ba54e82c50aa2b73a42a6806bd2c"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level160\\Run01\\L160.json",
+        "sha256": "1ffcb2b25c559961d274a799f33f59750c2effaae4749dd84a8f30a35ec496f5"
+      }
+    },
+    {
+      "level": 161,
+      "seed": 1593331977,
+      "outcome": "Out of moves",
+      "budget": 26,
+      "movesUsed": 26,
+      "movesLeft": 0,
+      "openingLegalChoices": 7,
+      "activeCells": 99,
+      "openingGoals": [
+        {
+          "family": "frosttrellis",
+          "count": 36
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "frosttrellis",
+          "count": 18
+        }
+      ],
+      "observedEffects": [
+        "frosttrellis"
+      ],
+      "walletBefore": {
+        "completed": 160,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 160,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 160,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 160,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L161.webp",
+        "sha256": "b2f4bcf641d3260f68c2a62f794866ea3c7ec620a2d0584886cc1f6c54136c62"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level161\\Run01\\L161-Preview.webp",
+          "sha256": "e8e5ea66c8b249425f7ddedbdfe3f42c47c4025558a551ff7bd81da0191ab0e6"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level161\\Run01\\L161-Opening.webp",
+          "sha256": "b2f4bcf641d3260f68c2a62f794866ea3c7ec620a2d0584886cc1f6c54136c62"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level161\\Run01\\L161-Terminal.webp",
+          "sha256": "3b751a6d86a8f80e20f580b1207a8c1c2749921699a59b0c2075dfa910be8057"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level161\\Run01\\L161-Settlement.webp",
+          "sha256": "e15bf5283295589f62c4645178a6743bc6c45f3be0101096e197305f10750cb2"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level161\\Run01\\L161.json",
+        "sha256": "392675866c9991d3d075e9b301a72a86542b070c87c1f27779e85b40a981b90a"
+      }
+    },
+    {
+      "level": 162,
+      "seed": 1147201231,
+      "outcome": "Out of moves",
+      "budget": 20,
+      "movesUsed": 20,
+      "movesLeft": 0,
+      "openingLegalChoices": 14,
+      "activeCells": 90,
+      "openingGoals": [
+        {
+          "family": "frosttrellis",
+          "count": 50
+        },
+        {
+          "family": "pumpkin",
+          "count": 38
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "frosttrellis",
+          "count": 0
+        },
+        {
+          "family": "pumpkin",
+          "count": 1
+        }
+      ],
+      "observedEffects": [
+        "frosttrellis",
+        "pumpkin"
+      ],
+      "walletBefore": {
+        "completed": 161,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 161,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 161,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 161,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L162.webp",
+        "sha256": "8e4ba7517aec16637d9592839928dc3913ccb6473e313edcc4eaa38b3ff424a8"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level162\\Run01\\L162-Preview.webp",
+          "sha256": "fb49959a3704a2d7ab6868d250042fbf0827d6cee71682ccfd6e381c73a80c0b"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level162\\Run01\\L162-Opening.webp",
+          "sha256": "8e4ba7517aec16637d9592839928dc3913ccb6473e313edcc4eaa38b3ff424a8"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level162\\Run01\\L162-Terminal.webp",
+          "sha256": "e74a68c4c1de66623c0562dec78af8072474999b92e843cb2d5aed32691d6ec0"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level162\\Run01\\L162-Settlement.webp",
+          "sha256": "dbea35525549b85a242968b730021a25d3c38cfd77466b7ef4a06ebbfd80b222"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level162\\Run01\\L162.json",
+        "sha256": "f3cde237d82f370952a2ca77420371f319f183cfc4c2508a6e7e8b1fe26e5425"
+      }
+    },
+    {
+      "level": 163,
+      "seed": 702349947,
+      "outcome": "Out of moves",
+      "budget": 26,
+      "movesUsed": 26,
+      "movesLeft": 0,
+      "openingLegalChoices": 13,
+      "activeCells": 84,
+      "openingGoals": [
+        {
+          "family": "floor",
+          "count": 80
+        },
+        {
+          "family": "frosttrellis",
+          "count": 24
+        },
+        {
+          "family": "rainlight",
+          "count": 32
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "floor",
+          "count": 7
+        },
+        {
+          "family": "frosttrellis",
+          "count": 0
+        },
+        {
+          "family": "rainlight",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "cabinet",
+        "frosttrellis"
+      ],
+      "walletBefore": {
+        "completed": 162,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 162,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 162,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 162,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L163.webp",
+        "sha256": "9779447add0894981000cfbe5b60cf2c33435debda4d553f1e88ecd40558cd07"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level163\\Run01\\L163-Preview.webp",
+          "sha256": "8adfe5086a457acc4f8a2b7cf8e18da665613655b90505c7c85c0ef4d713e608"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level163\\Run01\\L163-Opening.webp",
+          "sha256": "9779447add0894981000cfbe5b60cf2c33435debda4d553f1e88ecd40558cd07"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level163\\Run01\\L163-Terminal.webp",
+          "sha256": "b5f427db00d039e46a86bbda265cd172e63efae9c9edcaf120b929730ab56f1e"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level163\\Run01\\L163-Settlement.webp",
+          "sha256": "62e074a2154ed606c2e7c6fc05ce19095bd8a364baf645be50aeff9ce0716204"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level163\\Run01\\L163.json",
+        "sha256": "1315489a03df323910dd809cccc6513c7b3fc1f071229297875bee6552b280b4"
+      }
+    },
+    {
+      "level": 164,
+      "seed": 337685219,
+      "outcome": "Out of moves",
+      "budget": 21,
+      "movesUsed": 21,
+      "movesLeft": 0,
+      "openingLegalChoices": 5,
+      "activeCells": 91,
+      "openingGoals": [
+        {
+          "family": "emerald",
+          "count": 4
+        },
+        {
+          "family": "frosttrellis",
+          "count": 20
+        },
+        {
+          "family": "ghost",
+          "count": 100
+        },
+        {
+          "family": "launcher",
+          "count": 2
+        },
+        {
+          "family": "sculpture",
+          "count": 10
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "emerald",
+          "count": 0
+        },
+        {
+          "family": "frosttrellis",
+          "count": 0
+        },
+        {
+          "family": "ghost",
+          "count": 34
+        },
+        {
+          "family": "launcher",
+          "count": 0
+        },
+        {
+          "family": "sculpture",
+          "count": 2
+        }
+      ],
+      "observedEffects": [
+        "Pod",
+        "emerald",
+        "frosttrellis",
+        "ghostbox",
+        "launcher",
+        "sculpture"
+      ],
+      "walletBefore": {
+        "completed": 163,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 163,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 163,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 163,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L164.webp",
+        "sha256": "cebd4500d01ba9127599a31271229c014a1aefd55e4a49deaedcc71fedf79ff4"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level164\\Run01\\L164-Preview.webp",
+          "sha256": "626cc435e9d8004ba595c4d1b49fedae7d4a534cf0ab1fd44d168bb0631dd0e7"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level164\\Run01\\L164-Opening.webp",
+          "sha256": "cebd4500d01ba9127599a31271229c014a1aefd55e4a49deaedcc71fedf79ff4"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level164\\Run01\\L164-Terminal.webp",
+          "sha256": "3bfc11bd143bd6d7e3425b540d5215afe2e1724667caf979fa32006ede7e968f"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level164\\Run01\\L164-Settlement.webp",
+          "sha256": "a627c505fd4b869735ae95ba0d6b760100583231ff949c319535497fecdbe838"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level164\\Run01\\L164.json",
+        "sha256": "2d9c069e1157fcd5125cfe41f3ffa375d22da3cb7fc9295aff872ce13bfe9385"
+      }
+    },
+    {
+      "level": 165,
+      "seed": 3321005643,
+      "outcome": "Out of moves",
+      "budget": 25,
+      "movesUsed": 25,
+      "movesLeft": 0,
+      "openingLegalChoices": 16,
+      "activeCells": 93,
+      "openingGoals": [
+        {
+          "family": "coin",
+          "count": 22
+        },
+        {
+          "family": "frosttrellis",
+          "count": 23
+        },
+        {
+          "family": "lockergem",
+          "count": 50
+        },
+        {
+          "family": "volt",
+          "count": 36
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "coin",
+          "count": 0
+        },
+        {
+          "family": "frosttrellis",
+          "count": 16
+        },
+        {
+          "family": "lockergem",
+          "count": 32
+        },
+        {
+          "family": "volt",
+          "count": 12
+        }
+      ],
+      "observedEffects": [
+        "Volt",
+        "coil",
+        "coin",
+        "frosttrellis",
+        "locker",
+        "referencevault"
+      ],
+      "walletBefore": {
+        "completed": 164,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 164,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 164,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 164,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L165.webp",
+        "sha256": "c298abfbe1acaa0e6015c02c357c97c39d37243cd919b75e8f7ffd9cf6328729"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level165\\Run01\\L165-Preview.webp",
+          "sha256": "44f956547623ff2da6bcd21f50880fa5ef493eff2b9b672d869fd8b6e7030391"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level165\\Run01\\L165-Opening.webp",
+          "sha256": "c298abfbe1acaa0e6015c02c357c97c39d37243cd919b75e8f7ffd9cf6328729"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level165\\Run01\\L165-Terminal.webp",
+          "sha256": "2bb99f18f4e9a18eb46e44606928093e755e32bcd08c8625619da3d7e1210d00"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level165\\Run01\\L165-Settlement.webp",
+          "sha256": "68999303ee19ddef12e78d4045c913ee70f5c081fad2a10c0deb7eb3e1fefec3"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level165\\Run01\\L165.json",
+        "sha256": "0d4b388e0445198812de18b3951fe96190b6f6d99e0047e9bc83b578bc699e9e"
+      }
+    },
+    {
+      "level": 166,
+      "seed": 3879300005,
+      "outcome": "Out of moves",
+      "budget": 24,
+      "movesUsed": 24,
+      "movesLeft": 0,
+      "openingLegalChoices": 9,
+      "activeCells": 92,
+      "openingGoals": [
+        {
+          "family": "crate",
+          "count": 30
+        },
+        {
+          "family": "floor",
+          "count": 92
+        },
+        {
+          "family": "millcart",
+          "count": 2
+        },
+        {
+          "family": "syrupbottle",
+          "count": 2
+        },
+        {
+          "family": "violet",
+          "count": 28
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 9
+        },
+        {
+          "family": "floor",
+          "count": 90
+        },
+        {
+          "family": "millcart",
+          "count": 2
+        },
+        {
+          "family": "syrupbottle",
+          "count": 1
+        },
+        {
+          "family": "violet",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "crate",
+        "syrupbottle",
+        "violet"
+      ],
+      "walletBefore": {
+        "completed": 165,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 165,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 165,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 165,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L166.webp",
+        "sha256": "9d71b3c61a2cbb72f27fe22006ff79fc29538dc0dbf5cebe2876ce6e3b18adad"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level166\\Run01\\L166-Preview.webp",
+          "sha256": "8467697ffd38f68a61fbbc40f5614807048152b3a59b7e54fddad280dc37f038"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level166\\Run01\\L166-Opening.webp",
+          "sha256": "9d71b3c61a2cbb72f27fe22006ff79fc29538dc0dbf5cebe2876ce6e3b18adad"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level166\\Run01\\L166-Terminal.webp",
+          "sha256": "ade653c476e3c8b5d3c222d96557c2e50bbaae1902407510f5be6e8c7d9f1611"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level166\\Run01\\L166-Settlement.webp",
+          "sha256": "8934d5915c344b6ccfbce478f7f91e0a3f6177b0905e32e843da8983f1e4f003"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level166\\Run01\\L166.json",
+        "sha256": "43da2f6106fe8f3bc1cd7e3ddf58bdb5999bbfd9ae7d9c85f7aea5aa6d65e948"
+      }
+    },
+    {
+      "level": 167,
+      "seed": 1745223221,
+      "outcome": "Won",
+      "budget": 25,
+      "movesUsed": 21,
+      "movesLeft": 4,
+      "openingLegalChoices": 7,
+      "activeCells": 91,
+      "openingGoals": [
+        {
+          "family": "floor",
+          "count": 41
+        },
+        {
+          "family": "rainlight",
+          "count": 24
+        },
+        {
+          "family": "sculpture",
+          "count": 23
+        }
+      ],
+      "remainingGoals": [],
+      "observedEffects": [
+        "cabinet",
+        "sculpture"
+      ],
+      "walletBefore": {
+        "completed": 166,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 166,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 167,
+        "lives": 5,
+        "coins": 2550,
+        "stars": 167,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Won",
+        "chapterChest": 0
+      },
+      "winFlow": {
+        "status": "returned to Home",
+        "celebrationObserved": true,
+        "screenshot": "Attempts/Level167/Run01/L167-HomeAfterWin.webp",
+        "coins": 2550,
+        "stars": 167
+      },
+      "openingScreenshot": {
+        "path": "Openings/L167.webp",
+        "sha256": "232d4a0ad24fadebcdee0a0d78cba6953ac5e4b0e7a70578ea32791ce5c4dff1"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level167\\Run01\\L167-Preview.webp",
+          "sha256": "8f933e27a8db287b1ddd2d0b0a512e83e49fcdffbfd162072862d1e9050158ad"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level167\\Run01\\L167-Opening.webp",
+          "sha256": "232d4a0ad24fadebcdee0a0d78cba6953ac5e4b0e7a70578ea32791ce5c4dff1"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level167\\Run01\\L167-Terminal.webp",
+          "sha256": "b77af299ec34a87cd616551c308b7b59cb95cb4bbb523eb6b8d98aeafeafcd2d"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level167\\Run01\\L167-Settlement.webp",
+          "sha256": "346574cf9e3e46c3ee16706c3c9459bb0069aadf1a95adac50bc303fe26c4f42"
+        },
+        "winFlow": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level167\\Run01\\L167-HomeAfterWin.webp",
+          "sha256": "14ad3cf5b8983e3e2d114337be27045d2b8437d17d5a7dafbd6dde7535043ed0"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level167\\Run01\\L167.json",
+        "sha256": "22b6649c6814d4981b5df465aebc43499663c65cb368f0afa5e458f11f5bce83"
+      }
+    },
+    {
+      "level": 168,
+      "seed": 3509756806,
+      "outcome": "Out of moves",
+      "budget": 18,
+      "movesUsed": 18,
+      "movesLeft": 0,
+      "openingLegalChoices": 17,
+      "activeCells": 84,
+      "openingGoals": [
+        {
+          "family": "emerald",
+          "count": 8
+        },
+        {
+          "family": "floor",
+          "count": 80
+        },
+        {
+          "family": "launcher",
+          "count": 1
+        },
+        {
+          "family": "sword",
+          "count": 40
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "emerald",
+          "count": 0
+        },
+        {
+          "family": "floor",
+          "count": 80
+        },
+        {
+          "family": "launcher",
+          "count": 0
+        },
+        {
+          "family": "sword",
+          "count": 16
+        }
+      ],
+      "observedEffects": [
+        "Pod",
+        "emerald",
+        "launcher",
+        "swordrack"
+      ],
+      "walletBefore": {
+        "completed": 167,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 167,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 167,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 167,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L168.webp",
+        "sha256": "6d7f0b42248a1d05be2759b94ec441c230a61ac780ccc3a3a982854d4a1a02d6"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level168\\Run01\\L168-Preview.webp",
+          "sha256": "be871d50b2f0a1c0a2eaabed16022be2f9801dd8f5701c746496ac5b14f81004"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level168\\Run01\\L168-Opening.webp",
+          "sha256": "6d7f0b42248a1d05be2759b94ec441c230a61ac780ccc3a3a982854d4a1a02d6"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level168\\Run01\\L168-Terminal.webp",
+          "sha256": "c39245dd1e34f8370ae5644342383400993674f7894f75576b98b1980187bca3"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level168\\Run01\\L168-Settlement.webp",
+          "sha256": "29b98d50ed2e7333b9cd788311bfa96477c88045f3fcb58fb659bb6dc2a2d864"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level168\\Run01\\L168.json",
+        "sha256": "bd6c49613875c5e8d6a6071867a7c07a98bbb36697c98c6bccce5909252de227"
+      }
+    },
+    {
+      "level": 169,
+      "seed": 3098252481,
+      "outcome": "Out of moves",
+      "budget": 21,
+      "movesUsed": 21,
+      "movesLeft": 0,
+      "openingLegalChoices": 4,
+      "activeCells": 89,
+      "openingGoals": [
+        {
+          "family": "egg",
+          "count": 15
+        },
+        {
+          "family": "floor",
+          "count": 44
+        },
+        {
+          "family": "frosttrellis",
+          "count": 85
+        },
+        {
+          "family": "ironseal",
+          "count": 44
+        },
+        {
+          "family": "pumpkin",
+          "count": 15
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "egg",
+          "count": 0
+        },
+        {
+          "family": "floor",
+          "count": 8
+        },
+        {
+          "family": "frosttrellis",
+          "count": 0
+        },
+        {
+          "family": "ironseal",
+          "count": 0
+        },
+        {
+          "family": "pumpkin",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "egg",
+        "frosttrellis",
+        "ironseal",
+        "pumpkin"
+      ],
+      "walletBefore": {
+        "completed": 168,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 168,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 168,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 168,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L169.webp",
+        "sha256": "45553caae7e4c76d544fca0004fd85a776beafe2f37a228f43bf0c503024789e"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level169\\Run01\\L169-Preview.webp",
+          "sha256": "339754db27642af98a268a4995fbe023af4350dd2f09e1c2ba1ca856760db090"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level169\\Run01\\L169-Opening.webp",
+          "sha256": "45553caae7e4c76d544fca0004fd85a776beafe2f37a228f43bf0c503024789e"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level169\\Run01\\L169-Terminal.webp",
+          "sha256": "557344472acc7f515e3b46b3e6f25e5e99a98640ca96200055c250130838a109"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level169\\Run01\\L169-Settlement.webp",
+          "sha256": "98337161641d488a3f2f054298ad77ad3946cce66b218f46a2cea9d550109d03"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level169\\Run01\\L169.json",
+        "sha256": "a0a66228fcde453cfb6d9ff1b13ceef4df4120563176f5633a9d9958430278d8"
+      }
+    },
+    {
+      "level": 170,
+      "seed": 2542031135,
+      "outcome": "Out of moves",
+      "budget": 23,
+      "movesUsed": 23,
+      "movesLeft": 0,
+      "openingLegalChoices": 6,
+      "activeCells": 95,
+      "openingGoals": [
+        {
+          "family": "crate",
+          "count": 21
+        },
+        {
+          "family": "floor",
+          "count": 95
+        },
+        {
+          "family": "frosttrellis",
+          "count": 31
+        },
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "lockergem",
+          "count": 50
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 0
+        },
+        {
+          "family": "floor",
+          "count": 7
+        },
+        {
+          "family": "frosttrellis",
+          "count": 0
+        },
+        {
+          "family": "laser",
+          "count": 0
+        },
+        {
+          "family": "lockergem",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "Seeker",
+        "crate",
+        "frosttrellis",
+        "laser",
+        "locker",
+        "syrupbottle"
+      ],
+      "walletBefore": {
+        "completed": 169,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 169,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 169,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 169,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L170.webp",
+        "sha256": "66debd07587bc8ff0d4881e7c897611e92aa81f9c975689a83b7b59d051721f1"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level170\\Run01\\L170-Preview.webp",
+          "sha256": "f0c9fce75d34d1d9e15aa8b3675d6fc87711fb0b7762559068bb83c8c9be3bbe"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level170\\Run01\\L170-Opening.webp",
+          "sha256": "66debd07587bc8ff0d4881e7c897611e92aa81f9c975689a83b7b59d051721f1"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level170\\Run01\\L170-Terminal.webp",
+          "sha256": "4c088ee065682de3e922efd90e56bac575a838edaf8ba88351bc5ee6c70cbc21"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level170\\Run01\\L170-Settlement.webp",
+          "sha256": "347e0353f6ae6149a11aceefb40b7267ecaf68eca5c2cf4ab651ff3767c40cbc"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level170\\Run01\\L170.json",
+        "sha256": "7d2cf9f79f7489f5acab1749258bd3ce362d37c312af5511ffad593a2131a913"
+      }
+    },
+    {
+      "level": 171,
+      "seed": 4011197288,
+      "outcome": "Out of moves",
+      "budget": 33,
+      "movesUsed": 33,
+      "movesLeft": 0,
+      "openingLegalChoices": 11,
+      "activeCells": 75,
+      "openingGoals": [
+        {
+          "family": "rainlight",
+          "count": 8
+        },
+        {
+          "family": "sculpture",
+          "count": 4
+        },
+        {
+          "family": "violet",
+          "count": 30
+        },
+        {
+          "family": "volt",
+          "count": 21
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "rainlight",
+          "count": 2
+        },
+        {
+          "family": "sculpture",
+          "count": 0
+        },
+        {
+          "family": "violet",
+          "count": 0
+        },
+        {
+          "family": "volt",
+          "count": 7
+        }
+      ],
+      "observedEffects": [
+        "Volt",
+        "cabinet",
+        "coil",
+        "sculpture",
+        "violet"
+      ],
+      "walletBefore": {
+        "completed": 170,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 170,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 170,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 170,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L171.webp",
+        "sha256": "7fda3f09871a4b90a4e477ce3071d0c31db05f75ffd626f9c20a55a62a014073"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level171\\Run01\\L171-Preview.webp",
+          "sha256": "d34693394d103203ca8f4d327e6d4d6efa0b80dee4b71745c944d8b45a31e5d7"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level171\\Run01\\L171-Opening.webp",
+          "sha256": "7fda3f09871a4b90a4e477ce3071d0c31db05f75ffd626f9c20a55a62a014073"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level171\\Run01\\L171-Terminal.webp",
+          "sha256": "109b9004cacfd3c4fe827ea9c6fb91b6fd45b3f123ed17ec95729f45d60478b8"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level171\\Run01\\L171-Settlement.webp",
+          "sha256": "4c66ebd189821368c4e6c280ac3fd0d4248208c0e702bad172da166a1089f035"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level171\\Run01\\L171.json",
+        "sha256": "685698e6b444b50d054d293c0f29acbfd8b0b1ac56161fdfbe8a4ad0d27ed4fb"
+      }
+    },
+    {
+      "level": 172,
+      "seed": 4255583497,
+      "outcome": "Out of moves",
+      "budget": 23,
+      "movesUsed": 23,
+      "movesLeft": 0,
+      "openingLegalChoices": 9,
+      "activeCells": 94,
+      "openingGoals": [
+        {
+          "family": "frosttrellis",
+          "count": 44
+        },
+        {
+          "family": "ghost",
+          "count": 88
+        },
+        {
+          "family": "ironseal",
+          "count": 34
+        },
+        {
+          "family": "launcher",
+          "count": 1
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "frosttrellis",
+          "count": 22
+        },
+        {
+          "family": "ghost",
+          "count": 69
+        },
+        {
+          "family": "ironseal",
+          "count": 32
+        },
+        {
+          "family": "launcher",
+          "count": 1
+        }
+      ],
+      "observedEffects": [
+        "frosttrellis",
+        "ghostbox",
+        "ironseal",
+        "launcher"
+      ],
+      "walletBefore": {
+        "completed": 171,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 171,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 171,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 171,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L172.webp",
+        "sha256": "78f9ba993969be7269258e58913b215428d61aa3ac82d734dc5702822d8f94cb"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level172\\Run01\\L172-Preview.webp",
+          "sha256": "dd8eedf6f8958670d5d567e97bd870c9188b5186357404eecfea8f2acbd3ee07"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level172\\Run01\\L172-Opening.webp",
+          "sha256": "78f9ba993969be7269258e58913b215428d61aa3ac82d734dc5702822d8f94cb"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level172\\Run01\\L172-Terminal.webp",
+          "sha256": "f7be2ec4f398fe0a02b14e4678d10fb0c2d0c3c586367fb96b1c94f7e19d625c"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level172\\Run01\\L172-Settlement.webp",
+          "sha256": "53c6df7f86ee391a74cf7e3afcc62a10e53b73ea49586637d37395314607338f"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level172\\Run01\\L172.json",
+        "sha256": "8792dc387397bd97c264a8a8dbce03ef39c510eb0ad90135defd76fc9b4932d4"
+      }
+    },
+    {
+      "level": 173,
+      "seed": 538570131,
+      "outcome": "Out of moves",
+      "budget": 24,
+      "movesUsed": 24,
+      "movesLeft": 0,
+      "openingLegalChoices": 10,
+      "activeCells": 90,
+      "openingGoals": [
+        {
+          "family": "emerald",
+          "count": 8
+        },
+        {
+          "family": "floor",
+          "count": 84
+        },
+        {
+          "family": "millcart",
+          "count": 2
+        },
+        {
+          "family": "sculpture",
+          "count": 24
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "emerald",
+          "count": 4
+        },
+        {
+          "family": "floor",
+          "count": 19
+        },
+        {
+          "family": "millcart",
+          "count": 1
+        },
+        {
+          "family": "sculpture",
+          "count": 10
+        }
+      ],
+      "observedEffects": [
+        "emerald",
+        "sculpture"
+      ],
+      "walletBefore": {
+        "completed": 172,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 172,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 172,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 172,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L173.webp",
+        "sha256": "6013498cfafcfca4e1f05007af3c2e3ca3a3806a3f9cf00a0de4200eadc07394"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level173\\Run01\\L173-Preview.webp",
+          "sha256": "758123aae4147a1670ceb0917cdafab92cbd86d5f2e9650b4ac3a3b01699b8e5"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level173\\Run01\\L173-Opening.webp",
+          "sha256": "6013498cfafcfca4e1f05007af3c2e3ca3a3806a3f9cf00a0de4200eadc07394"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level173\\Run01\\L173-Terminal.webp",
+          "sha256": "32bd57a3aada44c57156dcc4c4c34b9b715cd45ce2c5bb774f1837ac9785cc2c"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level173\\Run01\\L173-Settlement.webp",
+          "sha256": "ea369e10f29ce574ad407ec7a8a2d368648c07c580c78b049a5c13189f6df033"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level173\\Run01\\L173.json",
+        "sha256": "af459ea04140f33f4165f04bbacaa231bb2c3537c2b0ad35b20130686f97cd56"
+      }
+    },
+    {
+      "level": 174,
+      "seed": 1692275772,
+      "outcome": "Out of moves",
+      "budget": 19,
+      "movesUsed": 19,
+      "movesLeft": 0,
+      "openingLegalChoices": 10,
+      "activeCells": 76,
+      "openingGoals": [
+        {
+          "family": "crate",
+          "count": 16
+        },
+        {
+          "family": "floor",
+          "count": 32
+        },
+        {
+          "family": "frosttrellis",
+          "count": 12
+        },
+        {
+          "family": "launcher",
+          "count": 2
+        },
+        {
+          "family": "sword",
+          "count": 40
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 0
+        },
+        {
+          "family": "floor",
+          "count": 16
+        },
+        {
+          "family": "frosttrellis",
+          "count": 0
+        },
+        {
+          "family": "launcher",
+          "count": 0
+        },
+        {
+          "family": "sword",
+          "count": 3
+        }
+      ],
+      "observedEffects": [
+        "Pod",
+        "crate",
+        "frosttrellis",
+        "launcher",
+        "swordrack"
+      ],
+      "walletBefore": {
+        "completed": 173,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 173,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 173,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 173,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L174.webp",
+        "sha256": "aabd9644c9c2beb2c9e2cd4c1da91f567a45ff9f7c4a410e456d3d31beac882f"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level174\\Run01\\L174-Preview.webp",
+          "sha256": "a59911cb61776bdc754238aea468aea2cee18569b204ed2e3abbf9976e3d2271"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level174\\Run01\\L174-Opening.webp",
+          "sha256": "aabd9644c9c2beb2c9e2cd4c1da91f567a45ff9f7c4a410e456d3d31beac882f"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level174\\Run01\\L174-Terminal.webp",
+          "sha256": "f89227d37c9ab7f1eb55ed6e8e4388535ee5356690405b8c55c0d199cdc39477"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level174\\Run01\\L174-Settlement.webp",
+          "sha256": "ca8e96126e841e1d406e451e2794cec8171f93bac06c7f06609bc7ff9accc891"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level174\\Run01\\L174.json",
+        "sha256": "7bb0f165d9fa0bd1566c6897c95a15dbe4c80420125aa0d82d888c04be8e6a51"
+      }
+    },
+    {
+      "level": 175,
+      "seed": 4195731050,
+      "outcome": "Out of moves",
+      "budget": 26,
+      "movesUsed": 26,
+      "movesLeft": 0,
+      "openingLegalChoices": 14,
+      "activeCells": 77,
+      "openingGoals": [
+        {
+          "family": "camera",
+          "count": 3
+        },
+        {
+          "family": "lockergem",
+          "count": 40
+        },
+        {
+          "family": "violet",
+          "count": 24
+        },
+        {
+          "family": "volt",
+          "count": 30
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "camera",
+          "count": 3
+        },
+        {
+          "family": "lockergem",
+          "count": 21
+        },
+        {
+          "family": "violet",
+          "count": 0
+        },
+        {
+          "family": "volt",
+          "count": 29
+        }
+      ],
+      "observedEffects": [
+        "Seeker",
+        "Volt",
+        "camera",
+        "cameraBinding",
+        "coil",
+        "locker",
+        "violet"
+      ],
+      "walletBefore": {
+        "completed": 174,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 174,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 174,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 174,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L175.webp",
+        "sha256": "4a7dfc784b1ac2b6f59792cf9ca38443a60d0a968776d56b11b99afab3488d6a"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level175\\Run01\\L175-Preview.webp",
+          "sha256": "429269e4f811f1b2a522850482a8874a72692a86f853972949ec8618d4d02853"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level175\\Run01\\L175-Opening.webp",
+          "sha256": "4a7dfc784b1ac2b6f59792cf9ca38443a60d0a968776d56b11b99afab3488d6a"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level175\\Run01\\L175-Terminal.webp",
+          "sha256": "86f02d230e162c8cefaea00381d81653d0936390d3dbfba113466e48011736ae"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level175\\Run01\\L175-Settlement.webp",
+          "sha256": "dfb3fe5cd8a3c3e3dc53e18dbc13dc96dbdc9635517298bb7388a64e832ac0dd"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level175\\Run01\\L175.json",
+        "sha256": "a239e95aae6a6abbae7825cb43b94d32335d3b220ba788b7ff5cb0e46abc7af6"
+      }
+    },
+    {
+      "level": 176,
+      "seed": 91444782,
+      "outcome": "Out of moves",
+      "budget": 23,
+      "movesUsed": 23,
+      "movesLeft": 0,
+      "openingLegalChoices": 5,
+      "activeCells": 87,
+      "openingGoals": [
+        {
+          "family": "floor",
+          "count": 87
+        },
+        {
+          "family": "frosttrellis",
+          "count": 28
+        },
+        {
+          "family": "pumpkin",
+          "count": 29
+        },
+        {
+          "family": "sculpture",
+          "count": 14
+        },
+        {
+          "family": "syrupbottle",
+          "count": 2
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "floor",
+          "count": 85
+        },
+        {
+          "family": "frosttrellis",
+          "count": 28
+        },
+        {
+          "family": "pumpkin",
+          "count": 3
+        },
+        {
+          "family": "sculpture",
+          "count": 14
+        },
+        {
+          "family": "syrupbottle",
+          "count": 1
+        }
+      ],
+      "observedEffects": [
+        "frosttrellis",
+        "pumpkin",
+        "sculpture",
+        "syrupbottle"
+      ],
+      "walletBefore": {
+        "completed": 175,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 175,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 175,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 175,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L176.webp",
+        "sha256": "c37173578bfc4dbd4204deca98fcb843143c6c0f2d60bc1dbdcec16b3a8a27ae"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level176\\Run01\\L176-Preview.webp",
+          "sha256": "d294bd30eef93d6695ed063c2bec0a7023ae6593e45f92d3cdff3fb799ddaa84"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level176\\Run01\\L176-Opening.webp",
+          "sha256": "c37173578bfc4dbd4204deca98fcb843143c6c0f2d60bc1dbdcec16b3a8a27ae"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level176\\Run01\\L176-Terminal.webp",
+          "sha256": "6adfae470d4305683a7e5167e375184a290846230dff124a8e12a064aeabc1ab"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level176\\Run01\\L176-Settlement.webp",
+          "sha256": "0941532f827df61b3297bf1fa69251c873e827d7d606636200467c02a064cb74"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level176\\Run01\\L176.json",
+        "sha256": "e78861ed4a5c3ebfe9e5f37ccdf98296cc4d72cc844635dd1f0b9a08a96c4c27"
+      }
+    },
+    {
+      "level": 177,
+      "seed": 2955542483,
+      "outcome": "Out of moves",
+      "budget": 18,
+      "movesUsed": 18,
+      "movesLeft": 0,
+      "openingLegalChoices": 14,
+      "activeCells": 97,
+      "openingGoals": [
+        {
+          "family": "crate",
+          "count": 33
+        },
+        {
+          "family": "ironseal",
+          "count": 20
+        },
+        {
+          "family": "launcher",
+          "count": 1
+        },
+        {
+          "family": "millcart",
+          "count": 1
+        },
+        {
+          "family": "sword",
+          "count": 60
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 3
+        },
+        {
+          "family": "ironseal",
+          "count": 0
+        },
+        {
+          "family": "launcher",
+          "count": 0
+        },
+        {
+          "family": "millcart",
+          "count": 1
+        },
+        {
+          "family": "sword",
+          "count": 22
+        }
+      ],
+      "observedEffects": [
+        "Pod",
+        "crate",
+        "ironseal",
+        "launcher",
+        "swordrack"
+      ],
+      "walletBefore": {
+        "completed": 176,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 176,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 176,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 176,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L177.webp",
+        "sha256": "8a410366e3d9afd129bd6bb0a3b73e2b6df491f73eef6f2759552c053f97c969"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level177\\Run01\\L177-Preview.webp",
+          "sha256": "43815db50db55eebc1e6006ecef447d9a6a414245a0e169c8cc6799f03c0190b"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level177\\Run01\\L177-Opening.webp",
+          "sha256": "8a410366e3d9afd129bd6bb0a3b73e2b6df491f73eef6f2759552c053f97c969"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level177\\Run01\\L177-Terminal.webp",
+          "sha256": "6e3c90bb3c42724c4f9559a6623e2c029f1d0af6397a142e7b3ee806205c804b"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level177\\Run01\\L177-Settlement.webp",
+          "sha256": "c14fa9e77afa2d6cba6d37eddef53d221ef4e6dac468d4e4d3dea61b38e99ab8"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level177\\Run01\\L177.json",
+        "sha256": "80c63e30258ab7732e1868686b7e2f7ad5f49afdd5077de13ff0e8193758e4e0"
+      }
+    },
+    {
+      "level": 178,
+      "seed": 1352942150,
+      "outcome": "Out of moves",
+      "budget": 19,
+      "movesUsed": 19,
+      "movesLeft": 0,
+      "openingLegalChoices": 6,
+      "activeCells": 93,
+      "openingGoals": [
+        {
+          "family": "crate",
+          "count": 12
+        },
+        {
+          "family": "floor",
+          "count": 41
+        },
+        {
+          "family": "frosttrellis",
+          "count": 41
+        },
+        {
+          "family": "launcher",
+          "count": 2
+        },
+        {
+          "family": "violet",
+          "count": 15
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 0
+        },
+        {
+          "family": "floor",
+          "count": 34
+        },
+        {
+          "family": "frosttrellis",
+          "count": 34
+        },
+        {
+          "family": "launcher",
+          "count": 0
+        },
+        {
+          "family": "violet",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "Pod",
+        "crate",
+        "frosttrellis",
+        "launcher",
+        "violet"
+      ],
+      "walletBefore": {
+        "completed": 177,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 177,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 177,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 177,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L178.webp",
+        "sha256": "a3be5b68dd95fb11c9b58c7e01eedca44618c0094819d4c8ab9eb74494815ece"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level178\\Run01\\L178-Preview.webp",
+          "sha256": "f6f168a332542f0cc10a3d4773b6ec9ee9ca711fc275a3c4b53b75077c5472e5"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level178\\Run01\\L178-Opening.webp",
+          "sha256": "a3be5b68dd95fb11c9b58c7e01eedca44618c0094819d4c8ab9eb74494815ece"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level178\\Run01\\L178-Terminal.webp",
+          "sha256": "5f49ecaecdd4d5f9387ecd3b4a5ed758d54fd5e1d414dcbe01017123fe15c157"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level178\\Run01\\L178-Settlement.webp",
+          "sha256": "4feac09a848f069f3367f05a27538bd58bbe6b119b9f4c700a77c85c6d2e0e90"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level178\\Run01\\L178.json",
+        "sha256": "5f1102058b3aa03fdf8918366cb5ed089ddcdb8fe452a4a71f745036ba98083d"
+      }
+    },
+    {
+      "level": 179,
+      "seed": 1189756443,
+      "outcome": "Out of moves",
+      "budget": 29,
+      "movesUsed": 29,
+      "movesLeft": 0,
+      "openingLegalChoices": 2,
+      "activeCells": 78,
+      "openingGoals": [
+        {
+          "family": "egg",
+          "count": 45
+        },
+        {
+          "family": "sculpture",
+          "count": 9
+        },
+        {
+          "family": "volt",
+          "count": 33
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "egg",
+          "count": 0
+        },
+        {
+          "family": "sculpture",
+          "count": 0
+        },
+        {
+          "family": "volt",
+          "count": 7
+        }
+      ],
+      "observedEffects": [
+        "Volt",
+        "coil",
+        "egg",
+        "sculpture"
+      ],
+      "walletBefore": {
+        "completed": 178,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 178,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 178,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 178,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L179.webp",
+        "sha256": "413d5e485bb446e3ac51fa8482cda0ee2c629b0918e1a04a03ff8088f7b090fb"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level179\\Run01\\L179-Preview.webp",
+          "sha256": "167416e93177521549817c5995e9c8f4e73f8c66e22b79bed9c94110c810e1e3"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level179\\Run01\\L179-Opening.webp",
+          "sha256": "413d5e485bb446e3ac51fa8482cda0ee2c629b0918e1a04a03ff8088f7b090fb"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level179\\Run01\\L179-Terminal.webp",
+          "sha256": "8dc8af71b593198f70f9dac597f4311dace7c30f1c1cfc5b0c4bc95e559a9537"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level179\\Run01\\L179-Settlement.webp",
+          "sha256": "384a3c292737a781613667ea325c33d7b41e0e9732cd1f7a66ddb71bde5c6da2"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level179\\Run01\\L179.json",
+        "sha256": "5f2af624bf048c72c2fbee07c5614b6f457fccbeff1cb362da196565e3eb1b55"
+      }
+    },
+    {
+      "level": 180,
+      "seed": 1031016341,
+      "outcome": "Out of moves",
+      "budget": 27,
+      "movesUsed": 27,
+      "movesLeft": 0,
+      "openingLegalChoices": 15,
+      "activeCells": 96,
+      "openingGoals": [
+        {
+          "family": "coin",
+          "count": 15
+        },
+        {
+          "family": "frosttrellis",
+          "count": 18
+        },
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "lockergem",
+          "count": 75
+        },
+        {
+          "family": "volt",
+          "count": 15
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "coin",
+          "count": 0
+        },
+        {
+          "family": "frosttrellis",
+          "count": 6
+        },
+        {
+          "family": "laser",
+          "count": 0
+        },
+        {
+          "family": "lockergem",
+          "count": 68
+        },
+        {
+          "family": "volt",
+          "count": 13
+        }
+      ],
+      "observedEffects": [
+        "Seeker",
+        "Volt",
+        "coil",
+        "coin",
+        "frosttrellis",
+        "laser",
+        "locker",
+        "referencevault"
+      ],
+      "walletBefore": {
+        "completed": 179,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 179,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 179,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 179,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L180.webp",
+        "sha256": "53b7e89117c2812a3ff4d9548912203385af229aa068aef298a3de92f04f05ec"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level180\\Run01\\L180-Preview.webp",
+          "sha256": "b46c05bd3dd076137f45acc97b5c83f839ec27db4a209d94f4cc364cdfdfba8b"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level180\\Run01\\L180-Opening.webp",
+          "sha256": "53b7e89117c2812a3ff4d9548912203385af229aa068aef298a3de92f04f05ec"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level180\\Run01\\L180-Terminal.webp",
+          "sha256": "08a2f1eee10710785f5e12cc60d0a16cb41d1d4f5b39020f23744c0d11db1baf"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level180\\Run01\\L180-Settlement.webp",
+          "sha256": "5a573475bb70c337534456cee5955d868e5db1b67672709e7d7d6e78324dac86"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level180\\Run01\\L180.json",
+        "sha256": "c4cbed559eacd49d10c3f207025c594adb170b3921d9bbc48748ac01a82d2d9e"
+      }
+    },
+    {
+      "level": 181,
+      "seed": 3674993599,
+      "outcome": "Won",
+      "budget": 25,
+      "movesUsed": 20,
+      "movesLeft": 5,
+      "openingLegalChoices": 11,
+      "activeCells": 69,
+      "openingGoals": [
+        {
+          "family": "petal",
+          "count": 0
+        }
+      ],
+      "remainingGoals": [],
+      "observedEffects": [
+        "blossomreel",
+        "petal"
+      ],
+      "walletBefore": {
+        "completed": 180,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 180,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 181,
+        "lives": 5,
+        "coins": 2550,
+        "stars": 181,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Won",
+        "chapterChest": 0
+      },
+      "winFlow": {
+        "status": "returned to Home",
+        "celebrationObserved": true,
+        "screenshot": "Attempts/Level181/Run01/L181-HomeAfterWin.webp",
+        "coins": 2550,
+        "stars": 181
+      },
+      "openingScreenshot": {
+        "path": "Openings/L181.webp",
+        "sha256": "191fb7107a0357cbf32314f4edd74ae3952649bfe8a88f3d533d4b1b487b5db0"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level181\\Run01\\L181-Preview.webp",
+          "sha256": "820ac3e0174fd9de9323aafaf493048027d85a5b382ade1a280b44a58b966006"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level181\\Run01\\L181-Opening.webp",
+          "sha256": "191fb7107a0357cbf32314f4edd74ae3952649bfe8a88f3d533d4b1b487b5db0"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level181\\Run01\\L181-Terminal.webp",
+          "sha256": "04f43c053a33a7e3e14693976ac073327cc77130dfb3868e96b0fa1c1250823c"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level181\\Run01\\L181-Settlement.webp",
+          "sha256": "dc2ff774ac71f9b738e9f61db9cce7dba61668b8302e1a820f2766d0030d6320"
+        },
+        "winFlow": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level181\\Run01\\L181-HomeAfterWin.webp",
+          "sha256": "330cc6631ad354ff1e4c8ec9ec9747d87a24fc035a0ab8cdfdc3a8df6d05e983"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level181\\Run01\\L181.json",
+        "sha256": "9110f932d77f4515236eebffd2d89e3be9eeeac933cb5dd104e6223700b9f57b"
+      }
+    },
+    {
+      "level": 182,
+      "seed": 1335775223,
+      "outcome": "Won",
+      "budget": 40,
+      "movesUsed": 20,
+      "movesLeft": 20,
+      "openingLegalChoices": 1,
+      "activeCells": 76,
+      "openingGoals": [
+        {
+          "family": "crate",
+          "count": 36
+        },
+        {
+          "family": "petal",
+          "count": 0
+        }
+      ],
+      "remainingGoals": [],
+      "observedEffects": [
+        "blossomreel",
+        "crate",
+        "petal"
+      ],
+      "walletBefore": {
+        "completed": 181,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 181,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 182,
+        "lives": 5,
+        "coins": 2550,
+        "stars": 182,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Won",
+        "chapterChest": 0
+      },
+      "winFlow": {
+        "status": "returned to Home",
+        "celebrationObserved": true,
+        "screenshot": "Attempts/Level182/Run01/L182-HomeAfterWin.webp",
+        "coins": 2550,
+        "stars": 182
+      },
+      "openingScreenshot": {
+        "path": "Openings/L182.webp",
+        "sha256": "395da1e554cef8edf7a0b0140eda735b32ac5d52c15af8d5c6f2062ec31fb12d"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level182\\Run01\\L182-Preview.webp",
+          "sha256": "4a06c1a8fc07d3ae1f78ecf31074fca75f7c63f21726565f5345e574408e8703"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level182\\Run01\\L182-Opening.webp",
+          "sha256": "395da1e554cef8edf7a0b0140eda735b32ac5d52c15af8d5c6f2062ec31fb12d"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level182\\Run01\\L182-Terminal.webp",
+          "sha256": "ce3e80b93c839e0ecd2c5f588ef118ede7088506287c0d39fb508b7df0220992"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level182\\Run01\\L182-Settlement.webp",
+          "sha256": "1223fba6c3361b6220277d9ffc39bdd33be2cfb2d66455d7d5c5ed515f32438b"
+        },
+        "winFlow": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level182\\Run01\\L182-HomeAfterWin.webp",
+          "sha256": "479c2744dc2d97dd8ed482f855221ca4850062603426309b9548f975137eb834"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level182\\Run01\\L182.json",
+        "sha256": "25bb1a6ff9d8bc7ca1d5afbf875987289f88a61116e4393d9a9b2bd30bc0e79c"
+      }
+    },
+    {
+      "level": 183,
+      "seed": 285252829,
+      "outcome": "Out of moves",
+      "budget": 24,
+      "movesUsed": 24,
+      "movesLeft": 0,
+      "openingLegalChoices": 14,
+      "activeCells": 84,
+      "openingGoals": [
+        {
+          "family": "ghost",
+          "count": 100
+        },
+        {
+          "family": "ironseal",
+          "count": 24
+        },
+        {
+          "family": "petal",
+          "count": 0
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "ghost",
+          "count": 36
+        },
+        {
+          "family": "ironseal",
+          "count": 1
+        },
+        {
+          "family": "petal",
+          "count": 14
+        }
+      ],
+      "observedEffects": [
+        "blossomreel",
+        "ghostbox",
+        "ironseal",
+        "petal"
+      ],
+      "walletBefore": {
+        "completed": 182,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 182,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 182,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 182,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L183.webp",
+        "sha256": "2f85ce0814b58a3ef63b5b7489635597869a948f3547d87703952f0774cf6bb7"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level183\\Run01\\L183-Preview.webp",
+          "sha256": "0889008567095170a2d117b385aafeedf67c418f182c36176cf25f227d3b7b6d"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level183\\Run01\\L183-Opening.webp",
+          "sha256": "2f85ce0814b58a3ef63b5b7489635597869a948f3547d87703952f0774cf6bb7"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level183\\Run01\\L183-Terminal.webp",
+          "sha256": "e842252704a1765b4b13b34787e32b087489988e27a025d9ecc3d6942a785b33"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level183\\Run01\\L183-Settlement.webp",
+          "sha256": "97894f84b6b79ed4037500cab7372c64ea7c44263241b959d2f91e137a696fb5"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level183\\Run01\\L183.json",
+        "sha256": "9b0c6d2a8895969b577ea165cf4d5a350099f4be79eb43e016845e12475422d8"
+      }
+    },
+    {
+      "level": 184,
+      "seed": 1348832767,
+      "outcome": "Out of moves",
+      "budget": 17,
+      "movesUsed": 17,
+      "movesLeft": 0,
+      "openingLegalChoices": 3,
+      "activeCells": 93,
+      "openingGoals": [
+        {
+          "family": "frosttrellis",
+          "count": 16
+        },
+        {
+          "family": "petal",
+          "count": 0
+        },
+        {
+          "family": "rainlight",
+          "count": 20
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "frosttrellis",
+          "count": 0
+        },
+        {
+          "family": "petal",
+          "count": 13
+        },
+        {
+          "family": "rainlight",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "blossomreel",
+        "cabinet",
+        "frosttrellis",
+        "petal"
+      ],
+      "walletBefore": {
+        "completed": 183,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 183,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 183,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 183,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L184.webp",
+        "sha256": "55209510957634fe158a7d62c91314535be3212197928387adf29238b7b97fb7"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level184\\Run01\\L184-Preview.webp",
+          "sha256": "b9f4e29b9523ebc9fb6f0dbf0a753f4c3d8e3ed04928f7ac711eb1f1dcd5a9b8"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level184\\Run01\\L184-Opening.webp",
+          "sha256": "55209510957634fe158a7d62c91314535be3212197928387adf29238b7b97fb7"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level184\\Run01\\L184-Terminal.webp",
+          "sha256": "52741cd708a40a2f6cd379a6cf550aeddf76a8015da9630d231655db00e84ffe"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level184\\Run01\\L184-Settlement.webp",
+          "sha256": "56b429bc2b1300476a4e99d4bfa72caf6136aa5c42a925d17cdb2939387ff6ba"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level184\\Run01\\L184.json",
+        "sha256": "6465aedb6ada10ab0ddeb6cafeed8d99d4f1ec3183373088223e831e7516674e"
+      }
+    },
+    {
+      "level": 185,
+      "seed": 3028828612,
+      "outcome": "Won",
+      "budget": 40,
+      "movesUsed": 21,
+      "movesLeft": 19,
+      "openingLegalChoices": 15,
+      "activeCells": 76,
+      "openingGoals": [
+        {
+          "family": "crate",
+          "count": 15
+        },
+        {
+          "family": "watchlantern",
+          "count": 3
+        }
+      ],
+      "remainingGoals": [],
+      "observedEffects": [
+        "crate",
+        "watchlantern"
+      ],
+      "walletBefore": {
+        "completed": 184,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 184,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 185,
+        "lives": 5,
+        "coins": 2550,
+        "stars": 185,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Won",
+        "chapterChest": 0
+      },
+      "winFlow": {
+        "status": "returned to Home",
+        "celebrationObserved": true,
+        "screenshot": "Attempts/Level185/Run01/L185-HomeAfterWin.webp",
+        "coins": 2550,
+        "stars": 185
+      },
+      "openingScreenshot": {
+        "path": "Openings/L185.webp",
+        "sha256": "784121ca6921f7c75d2a264da4ecf71173fd9fd4a59ebf89cd3dd1e3c9510f4d"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level185\\Run01\\L185-Preview.webp",
+          "sha256": "392203848fce04e9719f4fbe9ee65408be0970db595147b7315c0b32159bcec2"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level185\\Run01\\L185-Opening.webp",
+          "sha256": "784121ca6921f7c75d2a264da4ecf71173fd9fd4a59ebf89cd3dd1e3c9510f4d"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level185\\Run01\\L185-Terminal.webp",
+          "sha256": "09899f31b85b99c8a0dc9bbc28a299edae92ff7dec49e2898fd1824fa290aeed"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level185\\Run01\\L185-Settlement.webp",
+          "sha256": "9601ad6d8a4ab1624f71273e125598c244d04ca4288a3a3aafa75e4d05a72493"
+        },
+        "winFlow": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level185\\Run01\\L185-HomeAfterWin.webp",
+          "sha256": "59bc1ff9ce2641848a0e753e16d1dba85d0b1fc5b170e11977e1fa15a040fdcd"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level185\\Run01\\L185.json",
+        "sha256": "d83a91fecbe9009bda73ef97c51684fc71a7904222ca899161d72ba7ad75e5d7"
+      }
+    },
+    {
+      "level": 186,
+      "seed": 305903622,
+      "outcome": "Out of moves",
+      "budget": 24,
+      "movesUsed": 24,
+      "movesLeft": 0,
+      "openingLegalChoices": 12,
+      "activeCells": 87,
+      "openingGoals": [
+        {
+          "family": "emerald",
+          "count": 2
+        },
+        {
+          "family": "launcher",
+          "count": 2
+        },
+        {
+          "family": "sculpture",
+          "count": 27
+        },
+        {
+          "family": "volt",
+          "count": 123
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "emerald",
+          "count": 2
+        },
+        {
+          "family": "launcher",
+          "count": 0
+        },
+        {
+          "family": "sculpture",
+          "count": 15
+        },
+        {
+          "family": "volt",
+          "count": 118
+        }
+      ],
+      "observedEffects": [
+        "Pod",
+        "Volt",
+        "coil",
+        "emerald",
+        "launcher",
+        "sculpture"
+      ],
+      "walletBefore": {
+        "completed": 185,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 185,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 185,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 185,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L186.webp",
+        "sha256": "d3e6cc46e0590e7b8a7a3b938451ed754b052792113eb649099807ea61cdb80b"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level186\\Run01\\L186-Preview.webp",
+          "sha256": "22f1b16885bc8b300b48adda07897f7701b8a84212942b07c97a921635dbc3b2"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level186\\Run01\\L186-Opening.webp",
+          "sha256": "d3e6cc46e0590e7b8a7a3b938451ed754b052792113eb649099807ea61cdb80b"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level186\\Run01\\L186-Terminal.webp",
+          "sha256": "af4d93881c6b98b22d550c6ac5651af0e6f4962ff99bec698e1df8ccc13b6c74"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level186\\Run01\\L186-Settlement.webp",
+          "sha256": "0e342c049befed68d15aa9c08a27899d44326540b7ec6f3a2be003344dbfb2cd"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level186\\Run01\\L186.json",
+        "sha256": "9971a123a6b221e21b880c6f92fd4008f5fb86566d59a938831f1a5f9a9bed67"
+      }
+    },
+    {
+      "level": 187,
+      "seed": 841449922,
+      "outcome": "Out of moves",
+      "budget": 22,
+      "movesUsed": 22,
+      "movesLeft": 0,
+      "openingLegalChoices": 14,
+      "activeCells": 84,
+      "openingGoals": [
+        {
+          "family": "floor",
+          "count": 80
+        },
+        {
+          "family": "frosttrellis",
+          "count": 12
+        },
+        {
+          "family": "sword",
+          "count": 50
+        },
+        {
+          "family": "violet",
+          "count": 24
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "floor",
+          "count": 70
+        },
+        {
+          "family": "frosttrellis",
+          "count": 12
+        },
+        {
+          "family": "sword",
+          "count": 12
+        },
+        {
+          "family": "violet",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "frosttrellis",
+        "swordrack",
+        "violet"
+      ],
+      "walletBefore": {
+        "completed": 186,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 186,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 186,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 186,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L187.webp",
+        "sha256": "0084d6c7cf22608b74d97380648f4112b2d42ecf5edd2faf236b57fce0e97d47"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level187\\Run01\\L187-Preview.webp",
+          "sha256": "62477a69c4e4455322524df1f35fdd4a4eb6ae485eaf5d4b17e5931f04a99a0b"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level187\\Run01\\L187-Opening.webp",
+          "sha256": "0084d6c7cf22608b74d97380648f4112b2d42ecf5edd2faf236b57fce0e97d47"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level187\\Run01\\L187-Terminal.webp",
+          "sha256": "69ed30c73121df6bb0bcf7106328ed66aa4e0d4f8533a3174b57e383cc9ca846"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level187\\Run01\\L187-Settlement.webp",
+          "sha256": "494c39f16adf9f89853e2f73f7aa0b6d656fb13fcfaa61e6302f72d9acb48db1"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level187\\Run01\\L187.json",
+        "sha256": "baafa843fbd15203bef1df1a7d164042c9f7ea63f78707a07c3ef60e3df9d4cd"
+      }
+    },
+    {
+      "level": 188,
+      "seed": 2755175660,
+      "outcome": "Out of moves",
+      "budget": 21,
+      "movesUsed": 21,
+      "movesLeft": 0,
+      "openingLegalChoices": 18,
+      "activeCells": 91,
+      "openingGoals": [
+        {
+          "family": "floor",
+          "count": 42
+        },
+        {
+          "family": "millcart",
+          "count": 2
+        },
+        {
+          "family": "pumpkin",
+          "count": 42
+        },
+        {
+          "family": "sculpture",
+          "count": 14
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "floor",
+          "count": 31
+        },
+        {
+          "family": "millcart",
+          "count": 2
+        },
+        {
+          "family": "pumpkin",
+          "count": 27
+        },
+        {
+          "family": "sculpture",
+          "count": 9
+        }
+      ],
+      "observedEffects": [
+        "pumpkin",
+        "sculpture"
+      ],
+      "walletBefore": {
+        "completed": 187,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 187,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 187,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 187,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L188.webp",
+        "sha256": "a2a4215ba91948af087d2691e531ed4ae37fd9144796e73eddf00ee5a619fd07"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level188\\Run01\\L188-Preview.webp",
+          "sha256": "9c23471eaf690899832bbaefc1de90103b684abab0e898f5c8874f5d2cffe39a"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level188\\Run01\\L188-Opening.webp",
+          "sha256": "a2a4215ba91948af087d2691e531ed4ae37fd9144796e73eddf00ee5a619fd07"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level188\\Run01\\L188-Terminal.webp",
+          "sha256": "b33e2f4819c6ac588ff138335ae8e6a2b0e9f759d078c82f23bff4be99eaa610"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level188\\Run01\\L188-Settlement.webp",
+          "sha256": "9bd7e250ea1935a60a5d606b50ba5651ff2c8986210a1081578c9bf747926552"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level188\\Run01\\L188.json",
+        "sha256": "bcd6d475c1679859f997f3b0f80b9c39c16bc1f50a450d451eb597a8db2c616e"
+      }
+    },
+    {
+      "level": 189,
+      "seed": 878683026,
+      "outcome": "Out of moves",
+      "budget": 29,
+      "movesUsed": 29,
+      "movesLeft": 0,
+      "openingLegalChoices": 17,
+      "activeCells": 95,
+      "openingGoals": [
+        {
+          "family": "emerald",
+          "count": 4
+        },
+        {
+          "family": "frosttrellis",
+          "count": 17
+        },
+        {
+          "family": "petal",
+          "count": 0
+        },
+        {
+          "family": "volt",
+          "count": 99
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "emerald",
+          "count": 0
+        },
+        {
+          "family": "frosttrellis",
+          "count": 0
+        },
+        {
+          "family": "petal",
+          "count": 3
+        },
+        {
+          "family": "volt",
+          "count": 47
+        }
+      ],
+      "observedEffects": [
+        "Volt",
+        "blossomreel",
+        "coil",
+        "emerald",
+        "frosttrellis",
+        "petal"
+      ],
+      "walletBefore": {
+        "completed": 188,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 188,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 188,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 188,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L189.webp",
+        "sha256": "f9fc3f73640efb8698342cdb4b39af0c8671bddefb4695f661cc2df5a60deb50"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level189\\Run01\\L189-Preview.webp",
+          "sha256": "977982d8acd4226008c2a47baf160e4c501f89d88c033c89d0ba2a71512a74a9"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level189\\Run01\\L189-Opening.webp",
+          "sha256": "f9fc3f73640efb8698342cdb4b39af0c8671bddefb4695f661cc2df5a60deb50"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level189\\Run01\\L189-Terminal.webp",
+          "sha256": "feffa0e656285f2a25f93583e0938d7e16e80429ea2a177934512d46d90f20a3"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level189\\Run01\\L189-Settlement.webp",
+          "sha256": "15e18db06dbc98e01feaa56b5242b00070b3caaa935a718dcc8527caca01ad67"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level189\\Run01\\L189.json",
+        "sha256": "9ff66363475f2bc79aabd3e5fa1174e2f4d6077a6c4e32d6471a710ab3691f60"
+      }
+    },
+    {
+      "level": 190,
+      "seed": 3022584193,
+      "outcome": "Out of moves",
+      "budget": 21,
+      "movesUsed": 21,
+      "movesLeft": 0,
+      "openingLegalChoices": 11,
+      "activeCells": 90,
+      "openingGoals": [
+        {
+          "family": "crate",
+          "count": 30
+        },
+        {
+          "family": "lockergem",
+          "count": 30
+        },
+        {
+          "family": "pumpkin",
+          "count": 20
+        },
+        {
+          "family": "watchlantern",
+          "count": 3
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 5
+        },
+        {
+          "family": "lockergem",
+          "count": 0
+        },
+        {
+          "family": "pumpkin",
+          "count": 0
+        },
+        {
+          "family": "watchlantern",
+          "count": 1
+        }
+      ],
+      "observedEffects": [
+        "Seeker",
+        "crate",
+        "locker",
+        "pumpkin",
+        "watchlantern"
+      ],
+      "walletBefore": {
+        "completed": 189,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 189,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 189,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 189,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L190.webp",
+        "sha256": "cf20753eb5846552d4161020caad575f2c6fd50b1c05347a77e42a2b4b520531"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level190\\Run01\\L190-Preview.webp",
+          "sha256": "3076f273d91122b8e415a7792957af9b0c18679c077ca17f4505030bd9e7d256"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level190\\Run01\\L190-Opening.webp",
+          "sha256": "cf20753eb5846552d4161020caad575f2c6fd50b1c05347a77e42a2b4b520531"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level190\\Run01\\L190-Terminal.webp",
+          "sha256": "c2abdeb51ea1fc96d30367952268f9d9d7b146927dc25d1fdd38d6b7b5bc2f77"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level190\\Run01\\L190-Settlement.webp",
+          "sha256": "8122c458c70f186d8940bf881ac0ec91c1ba843673057bdf31cf7b1a48ecdc53"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level190\\Run01\\L190.json",
+        "sha256": "bbe740fdf0816e7d874c42fab8a0ffdc5c69768ff6eb15579d5ba503a40ffa6d"
+      }
+    },
+    {
+      "level": 191,
+      "seed": 932246526,
+      "outcome": "Out of moves",
+      "budget": 21,
+      "movesUsed": 21,
+      "movesLeft": 0,
+      "openingLegalChoices": 2,
+      "activeCells": 80,
+      "openingGoals": [
+        {
+          "family": "crate",
+          "count": 28
+        },
+        {
+          "family": "floor",
+          "count": 80
+        },
+        {
+          "family": "ghost",
+          "count": 16
+        },
+        {
+          "family": "sculpture",
+          "count": 12
+        },
+        {
+          "family": "syrupbottle",
+          "count": 2
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 0
+        },
+        {
+          "family": "floor",
+          "count": 18
+        },
+        {
+          "family": "ghost",
+          "count": 0
+        },
+        {
+          "family": "sculpture",
+          "count": 0
+        },
+        {
+          "family": "syrupbottle",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "crate",
+        "ghostbox",
+        "sculpture",
+        "syrupbottle"
+      ],
+      "walletBefore": {
+        "completed": 190,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 190,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 190,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 190,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L191.webp",
+        "sha256": "f9900c92c2646b56039c847fd6cf4e9911c731d4a4c63827a76fe11b628d755f"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level191\\Run01\\L191-Preview.webp",
+          "sha256": "0422e1f7a9b01f488b3e25b629ca5367b5cc0ca56c92761c77039dbaba88cbce"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level191\\Run01\\L191-Opening.webp",
+          "sha256": "f9900c92c2646b56039c847fd6cf4e9911c731d4a4c63827a76fe11b628d755f"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level191\\Run01\\L191-Terminal.webp",
+          "sha256": "20110857f493bedb3a862e37016e388993ef294568391018faed247892b0466a"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level191\\Run01\\L191-Settlement.webp",
+          "sha256": "d9e4302945a16ce9678f57af378f391cd8796d21033c6598b39a040ddd50344f"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level191\\Run01\\L191.json",
+        "sha256": "2929564d5210cb1d702e539cb3c0468613d9b2aa8dd241b31214d493d58dd450"
+      }
+    },
+    {
+      "level": 192,
+      "seed": 2954933438,
+      "outcome": "Out of moves",
+      "budget": 16,
+      "movesUsed": 16,
+      "movesLeft": 0,
+      "openingLegalChoices": 6,
+      "activeCells": 84,
+      "openingGoals": [
+        {
+          "family": "frosttrellis",
+          "count": 30
+        },
+        {
+          "family": "launcher",
+          "count": 1
+        },
+        {
+          "family": "millcart",
+          "count": 2
+        },
+        {
+          "family": "petal",
+          "count": 0
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "frosttrellis",
+          "count": 0
+        },
+        {
+          "family": "launcher",
+          "count": 0
+        },
+        {
+          "family": "millcart",
+          "count": 0
+        },
+        {
+          "family": "petal",
+          "count": 1
+        }
+      ],
+      "observedEffects": [
+        "Pod",
+        "blossomreel",
+        "frosttrellis",
+        "launcher",
+        "petal"
+      ],
+      "walletBefore": {
+        "completed": 191,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 191,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 191,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 191,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L192.webp",
+        "sha256": "442e75c1143e41554f4d0dbaef669f4efcfecdcf9503e77a1c4d2e41d696d248"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level192\\Run01\\L192-Preview.webp",
+          "sha256": "6397de4b0ead29f8ae6d3fdea0c517843851dd93ff33fda33018efad576507a9"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level192\\Run01\\L192-Opening.webp",
+          "sha256": "442e75c1143e41554f4d0dbaef669f4efcfecdcf9503e77a1c4d2e41d696d248"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level192\\Run01\\L192-Terminal.webp",
+          "sha256": "0f2040bbf0b4ee2b1590bf908b65b079d4f9f683d8d10e0bb68b43dad3db209f"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level192\\Run01\\L192-Settlement.webp",
+          "sha256": "87d45d596dcfb99811f45655f468a81d1edbbf4a85bcbb2270f2c7ef7f52bb1d"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level192\\Run01\\L192.json",
+        "sha256": "dd8dc26bb52dd604d3e0294020cdc8564627c91b89d5f312cf592a381cc623a0"
+      }
+    },
+    {
+      "level": 193,
+      "seed": 2483438033,
+      "outcome": "Won",
+      "budget": 24,
+      "movesUsed": 17,
+      "movesLeft": 7,
+      "openingLegalChoices": 6,
+      "activeCells": 72,
+      "openingGoals": [
+        {
+          "family": "floor",
+          "count": 16
+        },
+        {
+          "family": "ironseal",
+          "count": 20
+        },
+        {
+          "family": "rainlight",
+          "count": 16
+        },
+        {
+          "family": "violet",
+          "count": 14
+        },
+        {
+          "family": "volt",
+          "count": 15
+        }
+      ],
+      "remainingGoals": [],
+      "observedEffects": [
+        "Volt",
+        "cabinet",
+        "coil",
+        "ironseal",
+        "violet"
+      ],
+      "walletBefore": {
+        "completed": 192,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 192,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 193,
+        "lives": 5,
+        "coins": 2550,
+        "stars": 193,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Won",
+        "chapterChest": 0
+      },
+      "winFlow": {
+        "status": "returned to Home",
+        "celebrationObserved": true,
+        "screenshot": "Attempts/Level193/Run01/L193-HomeAfterWin.webp",
+        "coins": 2550,
+        "stars": 193
+      },
+      "openingScreenshot": {
+        "path": "Openings/L193.webp",
+        "sha256": "b07931ff548333a88db8818a774062facc6c223f625d0224972a6528a22b254d"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level193\\Run01\\L193-Preview.webp",
+          "sha256": "c7c892e2851d9fdadc4d3975c55703da8040f719a159e6df9b1fe04edc8a5d55"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level193\\Run01\\L193-Opening.webp",
+          "sha256": "b07931ff548333a88db8818a774062facc6c223f625d0224972a6528a22b254d"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level193\\Run01\\L193-Terminal.webp",
+          "sha256": "a8ce2680b3c1d657d7bccc2eefaab789532f95b216a1816faf7853b778637cac"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level193\\Run01\\L193-Settlement.webp",
+          "sha256": "884318c577cfd1914bf1aac7f9bc7d074bd7626216a426e8c77c4e357bae357a"
+        },
+        "winFlow": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level193\\Run01\\L193-HomeAfterWin.webp",
+          "sha256": "178a46b1d07c36a228cf91890d40e03c85c1aa6d6e9d314659e0a3ac821b0f75"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level193\\Run01\\L193.json",
+        "sha256": "db17ef1b5f6414e03a666f965353c48ac969890c38efd7aeef9b9b3370145e5b"
+      }
+    },
+    {
+      "level": 194,
+      "seed": 1031659167,
+      "outcome": "Out of moves",
+      "budget": 21,
+      "movesUsed": 21,
+      "movesLeft": 0,
+      "openingLegalChoices": 9,
+      "activeCells": 90,
+      "openingGoals": [
+        {
+          "family": "launcher",
+          "count": 1
+        },
+        {
+          "family": "petal",
+          "count": 0
+        },
+        {
+          "family": "pumpkin",
+          "count": 28
+        },
+        {
+          "family": "sword",
+          "count": 50
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "launcher",
+          "count": 0
+        },
+        {
+          "family": "petal",
+          "count": 14
+        },
+        {
+          "family": "pumpkin",
+          "count": 0
+        },
+        {
+          "family": "sword",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "Pod",
+        "blossomreel",
+        "launcher",
+        "petal",
+        "pumpkin",
+        "swordrack"
+      ],
+      "walletBefore": {
+        "completed": 193,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 193,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 193,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 193,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L194.webp",
+        "sha256": "8944eedb09b7b1f9cdded74feaecd457b5494b8c6aed7c6a220afdd6d2f18854"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level194\\Run01\\L194-Preview.webp",
+          "sha256": "11c9a4dbfa465d92c75c120f090d4508b96d48231c1a41a2a747b51886bc4c15"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level194\\Run01\\L194-Opening.webp",
+          "sha256": "8944eedb09b7b1f9cdded74feaecd457b5494b8c6aed7c6a220afdd6d2f18854"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level194\\Run01\\L194-Terminal.webp",
+          "sha256": "45f145f1aa05133e1f901c70310df715b020e27c0e55e0446551d3a2893f050e"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level194\\Run01\\L194-Settlement.webp",
+          "sha256": "c480309d1aa22791f2500b0deba2737ef71d4cd992e11d5e40c78be95187ad44"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level194\\Run01\\L194.json",
+        "sha256": "8193ffe2322ffc372e8349d647bf88838d9df889759cd82a38b2d227aef44b22"
+      }
+    },
+    {
+      "level": 195,
+      "seed": 975201254,
+      "outcome": "Out of moves",
+      "budget": 25,
+      "movesUsed": 25,
+      "movesLeft": 0,
+      "openingLegalChoices": 8,
+      "activeCells": 86,
+      "openingGoals": [
+        {
+          "family": "crate",
+          "count": 24
+        },
+        {
+          "family": "frosttrellis",
+          "count": 16
+        },
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "watchlantern",
+          "count": 4
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 6
+        },
+        {
+          "family": "frosttrellis",
+          "count": 4
+        },
+        {
+          "family": "laser",
+          "count": 2
+        },
+        {
+          "family": "watchlantern",
+          "count": 3
+        }
+      ],
+      "observedEffects": [
+        "crate",
+        "frosttrellis",
+        "laser",
+        "watchlantern"
+      ],
+      "walletBefore": {
+        "completed": 194,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 194,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 194,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 194,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L195.webp",
+        "sha256": "be9392bb73faafd479ad803a7d7e0d5266c7e7ab4311ad02648d9c559f11c8ab"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level195\\Run01\\L195-Preview.webp",
+          "sha256": "b59e766239be0ff55d1653646ba3dbf997140604e42dfdd341edce6f599db359"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level195\\Run01\\L195-Opening.webp",
+          "sha256": "be9392bb73faafd479ad803a7d7e0d5266c7e7ab4311ad02648d9c559f11c8ab"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level195\\Run01\\L195-Terminal.webp",
+          "sha256": "c584b9816d5aecbd80c870a6bc37ec1249c76504a492a2dc0a941e9f2a71d0d4"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level195\\Run01\\L195-Settlement.webp",
+          "sha256": "261e2a9baa0344e5907d6423d7d7093497c915f7d0a065d35df8f23f79f1944d"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level195\\Run01\\L195.json",
+        "sha256": "284f78646c75b7972e0c0a66b52de41fe7db4253f880e93218637d9722a31b30"
+      }
+    },
+    {
+      "level": 196,
+      "seed": 3584101047,
+      "outcome": "Out of moves",
+      "budget": 25,
+      "movesUsed": 25,
+      "movesLeft": 0,
+      "openingLegalChoices": 6,
+      "activeCells": 86,
+      "openingGoals": [
+        {
+          "family": "petal",
+          "count": 0
+        },
+        {
+          "family": "sculpture",
+          "count": 10
+        },
+        {
+          "family": "violet",
+          "count": 30
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "petal",
+          "count": 7
+        },
+        {
+          "family": "sculpture",
+          "count": 6
+        },
+        {
+          "family": "violet",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "blossomreel",
+        "petal",
+        "sculpture",
+        "violet"
+      ],
+      "walletBefore": {
+        "completed": 195,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 195,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 195,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 195,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L196.webp",
+        "sha256": "70279eb45f92edc1e6e948692a620044ff97a815dd0bf48b9fd8c95aa14d067e"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level196\\Run01\\L196-Preview.webp",
+          "sha256": "0f973496c2afd1bbb758248221266e7f5fcac4dca05bf69a5fb049d25fd72863"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level196\\Run01\\L196-Opening.webp",
+          "sha256": "70279eb45f92edc1e6e948692a620044ff97a815dd0bf48b9fd8c95aa14d067e"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level196\\Run01\\L196-Terminal.webp",
+          "sha256": "9353d3c70014bf805434e1aab90d1c171a9584e16d3050435111a018716ab143"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level196\\Run01\\L196-Settlement.webp",
+          "sha256": "af731e431b37085acdd18473c62cd48fc23945d9130f0a675b64a8fd2fce6316"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level196\\Run01\\L196.json",
+        "sha256": "a6c546e1f8e0c98a06bbc979ee9ad06b8f544b0599d2f761ec8d44d94e91e803"
+      }
+    },
+    {
+      "level": 197,
+      "seed": 3210455218,
+      "outcome": "Out of moves",
+      "budget": 26,
+      "movesUsed": 26,
+      "movesLeft": 0,
+      "openingLegalChoices": 10,
+      "activeCells": 93,
+      "openingGoals": [
+        {
+          "family": "crate",
+          "count": 20
+        },
+        {
+          "family": "floor",
+          "count": 87
+        },
+        {
+          "family": "frosttrellis",
+          "count": 24
+        },
+        {
+          "family": "ironseal",
+          "count": 24
+        },
+        {
+          "family": "millcart",
+          "count": 3
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "crate",
+          "count": 2
+        },
+        {
+          "family": "floor",
+          "count": 87
+        },
+        {
+          "family": "frosttrellis",
+          "count": 24
+        },
+        {
+          "family": "ironseal",
+          "count": 0
+        },
+        {
+          "family": "millcart",
+          "count": 3
+        }
+      ],
+      "observedEffects": [
+        "crate",
+        "frosttrellis",
+        "ironseal"
+      ],
+      "walletBefore": {
+        "completed": 196,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 196,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 196,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 196,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L197.webp",
+        "sha256": "b2212e1a3245eddb205a4c5bf249b7dd8d0b891fd0edd5d6323cc076329f35f5"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level197\\Run01\\L197-Preview.webp",
+          "sha256": "41f81fec77dbeef152d9f700b2cf82f75635ba26542f03b1395bf926613a3087"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level197\\Run01\\L197-Opening.webp",
+          "sha256": "b2212e1a3245eddb205a4c5bf249b7dd8d0b891fd0edd5d6323cc076329f35f5"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level197\\Run01\\L197-Terminal.webp",
+          "sha256": "88ff9c1cd05364c4958450c2d79789b90bc0b427bf4670e97a9d6e8676d7493a"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level197\\Run01\\L197-Settlement.webp",
+          "sha256": "a102ff4c4fa09761909856c71f6ab6bed4307cb9f2cd0b78a05752161bc445e1"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level197\\Run01\\L197.json",
+        "sha256": "37bf62f3b9b6e6f622f8f1e3bdb979d827541703a1ad430efda13ba50e84d9fe"
+      }
+    },
+    {
+      "level": 198,
+      "seed": 2967429018,
+      "outcome": "Out of moves",
+      "budget": 24,
+      "movesUsed": 24,
+      "movesLeft": 0,
+      "openingLegalChoices": 9,
+      "activeCells": 93,
+      "openingGoals": [
+        {
+          "family": "egg",
+          "count": 25
+        },
+        {
+          "family": "frosttrellis",
+          "count": 12
+        },
+        {
+          "family": "petal",
+          "count": 0
+        },
+        {
+          "family": "volt",
+          "count": 21
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "egg",
+          "count": 0
+        },
+        {
+          "family": "frosttrellis",
+          "count": 12
+        },
+        {
+          "family": "petal",
+          "count": 5
+        },
+        {
+          "family": "volt",
+          "count": 11
+        }
+      ],
+      "observedEffects": [
+        "Volt",
+        "blossomreel",
+        "coil",
+        "egg",
+        "frosttrellis",
+        "petal"
+      ],
+      "walletBefore": {
+        "completed": 197,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 197,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 197,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 197,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L198.webp",
+        "sha256": "3b6fd3e9019fc394ad2f32540dec3d27c53c6272a9381799aa59bcdbbbf46fa6"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level198\\Run01\\L198-Preview.webp",
+          "sha256": "126e4c80f97b5a16e3fb374b049fbd711f40e2c8524639a8b9f951378b3e27af"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level198\\Run01\\L198-Opening.webp",
+          "sha256": "3b6fd3e9019fc394ad2f32540dec3d27c53c6272a9381799aa59bcdbbbf46fa6"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level198\\Run01\\L198-Terminal.webp",
+          "sha256": "f938dd2b3de3fe3020c36a6d277462329eddbb98455df828446f18d3ad4c823b"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level198\\Run01\\L198-Settlement.webp",
+          "sha256": "b6bf13c202fba4df596e783224786ae6f2d3139f40a2d80582fce849a31a4aad"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level198\\Run01\\L198.json",
+        "sha256": "cceeaa3e967d1fadef742a3e225e317ad905ed74845a8289fc5f29cdc642029e"
+      }
+    },
+    {
+      "level": 199,
+      "seed": 3477114751,
+      "outcome": "Out of moves",
+      "budget": 19,
+      "movesUsed": 19,
+      "movesLeft": 0,
+      "openingLegalChoices": 15,
+      "activeCells": 89,
+      "openingGoals": [
+        {
+          "family": "emerald",
+          "count": 2
+        },
+        {
+          "family": "floor",
+          "count": 89
+        },
+        {
+          "family": "launcher",
+          "count": 2
+        },
+        {
+          "family": "sword",
+          "count": 60
+        },
+        {
+          "family": "syrupbottle",
+          "count": 2
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "emerald",
+          "count": 0
+        },
+        {
+          "family": "floor",
+          "count": 85
+        },
+        {
+          "family": "launcher",
+          "count": 0
+        },
+        {
+          "family": "sword",
+          "count": 12
+        },
+        {
+          "family": "syrupbottle",
+          "count": 0
+        }
+      ],
+      "observedEffects": [
+        "Pod",
+        "emerald",
+        "launcher",
+        "swordrack",
+        "syrupbottle"
+      ],
+      "walletBefore": {
+        "completed": 198,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 198,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 198,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 198,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L199.webp",
+        "sha256": "8b9476d1977eeac1c77bd0b358eeb2bb5e7609e8c254101b190e22450eb33d92"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level199\\Run01\\L199-Preview.webp",
+          "sha256": "306e54564ac5bfd9bad89a25c749b2ff45eb1e8a657aa40a52efc07194df4db6"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level199\\Run01\\L199-Opening.webp",
+          "sha256": "8b9476d1977eeac1c77bd0b358eeb2bb5e7609e8c254101b190e22450eb33d92"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level199\\Run01\\L199-Terminal.webp",
+          "sha256": "97ae03ea3d9ee028fa1319e662766b19a7f55dd69181b0cf47ed0743bf48ceda"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level199\\Run01\\L199-Settlement.webp",
+          "sha256": "7f31dab906d084a2e2a70263c23af52981e445c530e15a3a1c6728a4d22f8dcd"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level199\\Run01\\L199.json",
+        "sha256": "ca5085fa9ce4a0920cad71554f1ae9851de4a70671ea18b1dc7b2e5eb8ffa2af"
+      }
+    },
+    {
+      "level": 200,
+      "seed": 3175808783,
+      "outcome": "Out of moves",
+      "budget": 25,
+      "movesUsed": 25,
+      "movesLeft": 0,
+      "openingLegalChoices": 6,
+      "activeCells": 82,
+      "openingGoals": [
+        {
+          "family": "camera",
+          "count": 3
+        },
+        {
+          "family": "lockergem",
+          "count": 30
+        },
+        {
+          "family": "petal",
+          "count": 0
+        },
+        {
+          "family": "watchlantern",
+          "count": 6
+        }
+      ],
+      "remainingGoals": [
+        {
+          "family": "camera",
+          "count": 3
+        },
+        {
+          "family": "lockergem",
+          "count": 18
+        },
+        {
+          "family": "petal",
+          "count": 1
+        },
+        {
+          "family": "watchlantern",
+          "count": 4
+        }
+      ],
+      "observedEffects": [
+        "Seeker",
+        "blossomreel",
+        "camera",
+        "cameraBinding",
+        "locker",
+        "petal",
+        "watchlantern"
+      ],
+      "walletBefore": {
+        "completed": 199,
+        "lives": 5,
+        "coins": 2500,
+        "stars": 199,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walletAfter": {
+        "completed": 199,
+        "lives": 4,
+        "coins": 2500,
+        "stars": 199,
+        "tools": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "attemptState": "Lost",
+        "chapterChest": 0
+      },
+      "winFlow": null,
+      "openingScreenshot": {
+        "path": "Openings/L200.webp",
+        "sha256": "002a7a90e9ce056fc266739e8d60df068b855a0fddc1d73274f01b6a15dabde7"
+      },
+      "originalScreenshots": {
+        "preview": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level200\\Run01\\L200-Preview.webp",
+          "sha256": "f0038a5ecc57d0b54eccdfb190549d41842197769c6b3c29d0552b38b20ef508"
+        },
+        "opening": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level200\\Run01\\L200-Opening.webp",
+          "sha256": "002a7a90e9ce056fc266739e8d60df068b855a0fddc1d73274f01b6a15dabde7"
+        },
+        "terminal": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level200\\Run01\\L200-Terminal.webp",
+          "sha256": "1a55f3adb83b55e4507e432432fdd2f2ab246a48c14713cec7876e016d511b49"
+        },
+        "settlementScreen": {
+          "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level200\\Run01\\L200-Settlement.webp",
+          "sha256": "13a8dd76e114c23a731b695a39b274ba4931b0379a68bb40555d3c49d7defd54"
+        }
+      },
+      "fullAttempt": {
+        "path": "E:\\HOTR_BuildTemp\\Chapter4FullReview\\Android\\Attempts\\Level200\\Run01\\L200.json",
+        "sha256": "93a5f7255a0b2e6fa18b90a8e0b753abbc2e3f5564ff40df82a631733efd6943"
+      }
+    }
+  ]
+}

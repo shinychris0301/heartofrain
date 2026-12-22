@@ -29,7 +29,8 @@ namespace HeartOfTheRain.M46
                 definition.width < 1 || definition.height < 1 ||
                 definition.phases == null || definition.phases.Length < 1 ||
                 definition.phases.Any(phase => phase == null || phase.count < 1 || phase.count > 999 ||
-                    !(Level.activeColors ?? Array.Empty<int>()).Contains(phase.color)) ||
+                    !(Level.activeColors ?? Array.Empty<int>()).Contains(phase.color) &&
+                    !(Level.UsesChapterFourObstacles && phase.color==VoltColor)) ||
                 definition.phases.Select(phase => phase.color).Distinct().Count() != definition.phases.Length ||
                 definition.payload == null || !ValidVaultPayload(definition) ||
                 Level.obstacles.Count(piece => piece.family=="referencevault" && piece.x==x && piece.y==y)!=1)
@@ -43,14 +44,41 @@ namespace HeartOfTheRain.M46
             foreach (var piece in definition.payload)
             {
                 if (piece == null || piece.hp < 1 || UnsupportedReferenceVaultPayload(piece)) return false;
-                bool chapterThreeSource = Level.IsChapterThree && (piece.family=="coil" || piece.family=="syrupbottle");
-                if (!chapterThreeSource && (piece.family!="coin" && piece.family!="crate" && piece.family!="millcart" ||
+                bool chapterThreeSource = Level.UsesChapterThreeObstacles && (piece.family=="coil" || piece.family=="syrupbottle") ||
+                    Level.UsesChapterFourObstacles && (piece.family=="locker" || piece.family=="frosttrellis");
+                bool chapterFiveItem = Level.UsesChapterFiveObstacles && (piece.family switch {
+                    "coop" => Level.IsChapterTen && piece.hp == 1 && Goals.ContainsKey("goldenegg"),
+                    "ghostbox" => Level.IsChapterTen && piece.hp == 1 && Goals.ContainsKey("ghost"),
+                    "laser" => Level.IsChapterTen && piece.hp == 3 && Goals.ContainsKey("laser"),
+                    "springreservoir" => piece.hp == 4 && Goals.ContainsKey("riverfish"),
+                    "sculpture" => Level.UsesChapterNineObstacles && piece.hp == 3 && Goals.ContainsKey("sculpture"),
+                    "launcher" => piece.hp == 4 && Goals.ContainsKey("launcher"),
+                    "watchlantern" => piece.hp == 2 && Goals.ContainsKey("watchlantern"),
+                    "pumpkin" => piece.hp == 2 && Goals.ContainsKey("pumpkin"),
+                    "gem" => piece.hp == 1 && Level.activeColors.Contains(piece.color),
+                    "crownlion" => Level.UsesChapterSevenObstacles && piece.hp >= 1 && piece.hp <= 2 && Goals.ContainsKey("crownlion"),
+                    "diamondcase" => Level.UsesChapterSevenObstacles && piece.hp <= 99 && Goals.ContainsKey("diamondcase"),
+                    "mummy" => Level.UsesChapterSixObstacles && piece.hp == MummyStages && Goals.ContainsKey("mummy"),
+                    "bloom" => Level.UsesChapterSixObstacles && piece.hp >= 1 && piece.hp <= 2 && Goals.ContainsKey("bloom"),
+                    "camera" => Level.UsesChapterSixObstacles && piece.hp == 4 && Goals.ContainsKey("camera"),
+                    "stormbell" => Level.UsesChapterEightObstacles && piece.hp == StormBellStages && piece.color == -1 && Goals.ContainsKey("stormbell"),
+                    "ironseal" => Level.UsesChapterEightObstacles && piece.hp == 1 && piece.color == -1 && Goals.ContainsKey("ironseal"),
+                    _ => false
+                });
+                if (!chapterThreeSource && !chapterFiveItem && (piece.family!="coin" && piece.family!="crate" && piece.family!="millcart" ||
                     !Goals.ContainsKey(piece.family)) || piece.family=="millcart" && IsBottomOfActiveColumn(piece.x,piece.y)) return false;
-                for (int offset=0; offset<(piece.family=="syrupbottle"?2:1); offset++)
+                int width = piece.family switch {
+                    "diamondcase" => 3,
+                    "springreservoir" or "launcher" or "camera" or "stormbell" => 2,
+                    _ => 1
+                };
+                int height = piece.family == "syrupbottle" || piece.family == "laser" ? 2 : width;
+                for (int dy=0; dy<height; dy++)
+                for (int dx=0; dx<width; dx++)
                 {
-                    int y=piece.y+offset;
-                    if (piece.x<definition.x || piece.x>=definition.x+definition.width || y<definition.y ||
-                        y>=definition.y+definition.height || !Inside(piece.x,y) || !covered.Add(Key(piece.x,y))) return false;
+                    int x=piece.x+dx, y=piece.y+dy;
+                    if (x<definition.x || x>=definition.x+definition.width || y<definition.y ||
+                        y>=definition.y+definition.height || !Inside(x,y) || !covered.Add(Key(x,y))) return false;
                 }
             }
             return covered.Count==definition.width*definition.height;
@@ -119,6 +147,14 @@ namespace HeartOfTheRain.M46
         {
             if (Level.chapterTwoReferenceVersion != 1 || Level.referenceVault == null || !Goals.ContainsKey("coin")) return false;
             var roots = Pieces.Values.Where(p=>p.family=="referencevault" && p.IsAnchor).ToArray();
+            if (Level.IsChapterSeven && Level.globalLevel == 330)
+            {
+                // The three lower green counters open from right to left, then
+                // the tall door opens. Each collected Leaf pays one dial point.
+                var next = roots.Where(p => p.color == color).OrderBy(p => p.y).ThenByDescending(p => p.x).FirstOrDefault();
+                if (next != null) AdvanceReferenceVault(next,color,step,time);
+                return roots.Length > 0;
+            }
             foreach (var root in roots)
                 if(root.color==color) AdvanceReferenceVault(root,color,step,time);
             return roots.Length>0;
@@ -150,7 +186,14 @@ namespace HeartOfTheRain.M46
             var retired = root.Copy(); retired.hp = 1;
             step.removed.Add(new Removed { piece = retired, time = time, cause = "safe_open" });
             int firstId = nextId;
-            foreach (var payload in definition.payload) AddObstacle(payload);
+            foreach (var payload in definition.payload)
+            {
+                if (Level.UsesChapterFourReferenceRules && payload.family == "locker" && !GoalPending("lockergem"))
+                    continue;
+                if (payload.family == "gem")
+                    Add(new Piece { family="gem", color=payload.color, x=payload.x, y=payload.y });
+                else AddObstacle(payload);
+            }
             foreach (var created in Pieces.Values.Where(piece => piece.id >= firstId).OrderBy(piece => piece.id))
                 step.created.Add(created.Copy());
             step.duration = Math.Max(step.duration, time + .6f);

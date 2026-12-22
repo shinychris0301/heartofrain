@@ -3,14 +3,18 @@ using UnityEngine;
 using UnityEngine.UI;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.Localization;
+using HeartOfTheRain.App.PreLevel;
 using HeartOfTheRain.Branding.Fonts;
 
 namespace HeartOfTheRain.App.GameplayLoading {
     // Presentation only. Reservations, starting items and failures belong to HomeLevelFlow/profile services.
     public sealed class GameplayLoadingPage:MonoBehaviour {
-        public HomePage home;public Font font;public OptionFFontRoles fontRoles;public GameplayLoadingAssets art;
+        public HomePage home;public PreLevelAssets levelAssets;public Font font;public OptionFFontRoles fontRoles;public GameplayLoadingAssets art;
         public Action RetryRequested,BackRequested;
-        Canvas canvas;CanvasGroup group;RectTransform safe,diagram;Text title,status,detail;Image pattern;
+        const float DiagramWidth=360,DiagramHeight=240;
+        static readonly string[] RainTiles={"tile5","tile1","tile2","tile4","tile5","tile1","tile2","tile1","tile5"};
+        static readonly string[] OrbTiles={"tile1","tile5","tile2","tile4","tile1","tile5","tile2","tile4","tile1"};
+        Canvas canvas;CanvasGroup group;RectTransform safe,diagram;Text title,tipDetail,status,detail;Image pattern;
         readonly Text[] dots=new Text[3];Button retry,back;Vector2Int size;Rect safeArea;float scale;int locale=-1;
         string tip="",lastTip="";bool failed;float began;static int consumedFrame=-1;
         // The frame in which the failure screen answered Escape/back, so the pre-level it re-shows does not close on the same press.
@@ -46,7 +50,10 @@ namespace HeartOfTheRain.App.GameplayLoading {
             pattern=CreateImage("Raindrops",root,"LT_RainPattern");Stretch(pattern.rectTransform);pattern.type=Image.Type.Tiled;pattern.pixelsPerUnitMultiplier=1;pattern.gameObject.SetActive(pattern.sprite);pattern.raycastTarget=false;
             safe=Rect("Safe area",root);title=Label("Power-up tip",safe,40);title.color=new Color(1,.953f,.851f);title.resizeTextForBestFit=true;title.resizeTextMinSize=24;title.resizeTextMaxSize=40;
             var outline=title.gameObject.AddComponent<Outline>();outline.effectColor=new Color(.043f,.18f,.357f);outline.effectDistance=new Vector2(1,-1);
-            diagram=Rect("Static ability diagram",safe);status=Label("Loading status",safe,26);status.resizeTextForBestFit=true;status.resizeTextMinSize=16;status.resizeTextMaxSize=26;
+            diagram=Rect("Static ability diagram",safe);
+            tipDetail=Label("Power-up instruction",safe,18);tipDetail.resizeTextForBestFit=true;
+            tipDetail.resizeTextMinSize=14;tipDetail.resizeTextMaxSize=18;tipDetail.color=new Color32(196,225,249,255);
+            status=Label("Loading status",safe,26);status.resizeTextForBestFit=true;status.resizeTextMinSize=16;status.resizeTextMaxSize=26;
             // The animated dots live on a nested canvas so their per-frame alpha does not re-batch the whole overlay during the prewarm.
             var dotsRoot=Rect("Loading dots",safe);Stretch(dotsRoot);dotsRoot.gameObject.AddComponent<Canvas>();
             for(int i=0;i<3;i++){dots[i]=Label("Decorative dot "+i,dotsRoot,26);dots[i].text=".";}
@@ -69,35 +76,83 @@ namespace HeartOfTheRain.App.GameplayLoading {
         void Reflow(){
             if(!canvas)return;scale=home.CurrentUIScale;canvas.GetComponent<CanvasScaler>().scaleFactor=scale;canvas.scaleFactor=scale;
             var r=Screen.safeArea;if(r.width<=0||r.height<=0)r=new Rect(0,0,Screen.width,Screen.height);safeArea=Screen.safeArea;size=new Vector2Int(Screen.width,Screen.height);locale=GameLocale.Current;
-            float w=r.width/scale,h=r.height/scale;Place(safe,r.x/scale,(Screen.height-r.yMax)/scale,w,h);bool wide=w/h>=1.18f;
-            float dw=Mathf.Min(360,w-28),dh=dw*2/3,tx=18,tw=w-36,ty=h*.19f,dy=Mathf.Max(h*.5f-dh/2,ty+100),dx=(w-dw)/2,fy=failed?h-222:Mathf.Min(h*.87f,h-66);
-            if(wide){dw=Mathf.Min(300,w*.44f,(h-30)*1.5f);dh=dw*2/3;tw=Mathf.Min(360,w-dw-54);dx=(w-dw-24-tw)/2;tx=dx+dw+24;ty=(h-(failed?298:148))/2;fy=ty+96;dy=(h-dh)/2;}
-            bool showTip=tip!=""&&art&&art.Find(tip=="rain"?"Rain_Seeker_Original":"Rainbow_Orb_Original");
-            if(failed&&!wide){float available=fy-16-dy;dw=Mathf.Min(dw,Mathf.Max(0,available)*1.5f);dh=dw*2/3;dx=(w-dw)/2;if(dh<120)showTip=false;}
-            title.gameObject.SetActive(showTip);diagram.gameObject.SetActive(showTip);title.text=GameplayLoadingText.T(tip);AssignFont(title);title.resizeTextMaxSize=wide?34:Mathf.Min(40,Mathf.FloorToInt(w*.104f));Place(title.rectTransform,tx,ty,tw,wide?76:84);
-            Place(diagram,dx,dy,360,240);diagram.localScale=Vector3.one*(dw/360);BuildDiagram();
-            string label=GameplayLoadingText.T(failed?"error":"loading");status.text=label;AssignFont(status);status.resizeTextMaxSize=failed?22:26;
-            float sw=Mathf.Min(tw-(failed?0:30),status.preferredWidth+4);float sx=tx+(tw-sw-(failed?0:26))/2;Place(status.rectTransform,sx,fy,sw,42);
-            for(int i=0;i<3;i++){dots[i].gameObject.SetActive(!failed);Place(dots[i].rectTransform,sx+sw+i*8,fy,8,42);}
-            detail.text=GameplayLoadingText.T("detail");AssignFont(detail);detail.gameObject.SetActive(failed);Place(detail.rectTransform,tx,fy+42,tw,32);
-            retry.gameObject.SetActive(failed);back.gameObject.SetActive(failed);float bw=Mathf.Min(280,tw);Place(retry.GetComponent<RectTransform>(),tx+(tw-bw)/2,fy+82,bw,48);Place(back.GetComponent<RectTransform>(),tx+(tw-bw)/2,fy+139,bw,48);
-            SetButton(retry,GameplayLoadingText.T("retry"));SetButton(back,GameplayLoadingText.T("back"));
+            float w=r.width/scale,h=r.height/scale;
+            Place(safe,r.x/scale,(Screen.height-r.yMax)/scale,w,h);
+            var power=art&&levelAssets?tip=="rain"?art.rainSeeker:levelAssets.Find("RainbowOrb"):null;
+            bool showTip=!failed&&tip!=""&&power&&levelAssets.gameplay;
+            title.gameObject.SetActive(showTip);tipDetail.gameObject.SetActive(showTip);diagram.gameObject.SetActive(showTip);
+            float textWidth=Mathf.Min(400,w-36),textX=(w-textWidth)/2;
+            float statusY=failed?(h-190)/2:(h-42)/2;
+            if(showTip){
+                bool wide=w/h>=1.18f;
+                float diagramWidth,diagramX,diagramY,titleY,detailY;
+                if(wide){
+                    diagramWidth=Mathf.Min(DiagramWidth,w*.43f,h*1.35f);
+                    textWidth=Mathf.Min(360,w-diagramWidth-52);
+                    diagramX=(w-diagramWidth-24-textWidth)/2;
+                    diagramY=(h-diagramWidth*DiagramHeight/DiagramWidth)/2;
+                    textX=diagramX+diagramWidth+24;titleY=(h-162)/2;detailY=titleY+56;statusY=detailY+64;
+                }else{
+                    diagramWidth=Mathf.Min(DiagramWidth,w-36,(h-156)*DiagramWidth/DiagramHeight);
+                    float diagramHeight=diagramWidth*DiagramHeight/DiagramWidth;
+                    diagramX=(w-diagramWidth)/2;
+                    titleY=(h-diagramHeight-148)/2;
+                    diagramY=titleY+48;detailY=diagramY+diagramHeight-4;statusY=detailY+62;
+                }
+                title.text=GameplayLoadingText.T(tip);AssignFont(title);title.resizeTextMaxSize=wide?34:Mathf.Min(40,Mathf.FloorToInt(w*.104f));
+                Place(title.rectTransform,textX,titleY,textWidth,52);
+                tipDetail.text=GameplayLoadingText.T(tip=="rain"?"rainTip":"orbTip");AssignFont(tipDetail);
+                Place(tipDetail.rectTransform,textX,detailY,textWidth,42);
+                Place(diagram,diagramX,diagramY,DiagramWidth,DiagramHeight);
+                diagram.localScale=Vector3.one*(diagramWidth/DiagramWidth);
+                BuildDiagram(power);
+            }
+            PlaceStatus(textX,textWidth,statusY);
+            detail.gameObject.SetActive(failed);retry.gameObject.SetActive(failed);back.gameObject.SetActive(failed);
+            if(failed){
+                detail.text=GameplayLoadingText.T("detail");AssignFont(detail);
+                Place(detail.rectTransform,textX,statusY+42,textWidth,32);
+                float buttonWidth=Mathf.Min(280,textWidth),buttonX=textX+(textWidth-buttonWidth)/2;
+                Place(retry.GetComponent<RectTransform>(),buttonX,statusY+82,buttonWidth,48);
+                Place(back.GetComponent<RectTransform>(),buttonX,statusY+139,buttonWidth,48);
+                SetButton(retry,GameplayLoadingText.T("retry"));SetButton(back,GameplayLoadingText.T("back"));
+            }
             // Fixed decorative dots are excluded from announcements; no percentage is invented.
             var tipLabel=diagram.GetComponent<HomeControlLabel>();if(!tipLabel)tipLabel=diagram.gameObject.AddComponent<HomeControlLabel>();tipLabel.action="loading-tip";tipLabel.label=showTip?GameplayLoadingText.T(tip=="rain"?"rainAlt":"orbAlt"):"";
         }
-        void BuildDiagram(){
-            foreach(Transform child in diagram){child.gameObject.SetActive(false);Destroy(child.gameObject);}if(!diagram.gameObject.activeSelf)return;
-            Art("Original power-up",tip=="rain"?"Rain_Seeker_Original":"Rainbow_Orb_Original",4,64,146,146);
-            string[] tiles=tip=="rain"?new[]{"Water_Drop","Leaf","Ribbon","Stone_Rune","Water_Drop","Leaf","Ribbon","Leaf","Water_Drop"}:new[]{"Stone_Rune","Water_Drop","Ribbon","Leaf","Stone_Rune","Water_Drop","Ribbon","Leaf","Stone_Rune"};
-            for(int i=0;i<9;i++){float x=198+i%3*49,y=56+i/3*49;Art("Cell "+i,"LT_Tip_Cell",x,y,46,46,true);Art("Tile "+i,"TILE_"+tiles[i]+"_V2",x+3,y+3,40,40);}
+        void PlaceStatus(float x,float width,float y){
+            status.text=GameplayLoadingText.T(failed?"error":"loading");AssignFont(status);status.resizeTextMaxSize=failed?24:26;
+            float dotsWidth=failed?0:24;
+            float labelWidth=Mathf.Min(width-dotsWidth,status.preferredWidth+4);
+            float labelX=x+(width-labelWidth-dotsWidth)/2;
+            Place(status.rectTransform,labelX,y,labelWidth,42);
+            for(int i=0;i<dots.Length;i++){
+                dots[i].gameObject.SetActive(!failed);
+                Place(dots[i].rectTransform,labelX+labelWidth+i*8,y,8,42);
+            }
+        }
+        void BuildDiagram(Sprite power){
+            foreach(Transform child in diagram){child.gameObject.SetActive(false);Destroy(child.gameObject);}
+            Art("Gameplay power-up",power,8,52,146,146);
+            string[] tiles=tip=="rain"?RainTiles:OrbTiles;
+            for(int i=0;i<tiles.Length;i++){
+                float x=198+i%3*49,y=56+i/3*49;
+                Art("Cell "+i,"LT_Tip_Cell",x,y,46,46,true);
+            }
             if(tip=="rain")Art("Flight arrow","LT_Flight_Arrow",132,96,72,29);else Art("Color links","LT_Orb_Links",0,0,360,240);
+            for(int i=0;i<tiles.Length;i++){
+                float x=198+i%3*49,y=56+i/3*49;
+                Art("Tile "+i,levelAssets.gameplay.Get(tiles[i]),x+3,y+3,40,40);
+            }
             foreach(int i in tip=="rain"?new[]{3}:new[]{0,4,8})Art("Target "+i,"LT_Target",196+i%3*49,54+i/3*49,50,50,true);
         }
-        void Art(string name,string key,float x,float y,float w,float h,bool sliced=false){var im=CreateImage(name,diagram,key);Place(im.rectTransform,x,y,w,h);im.type=sliced?Image.Type.Sliced:Image.Type.Simple;im.pixelsPerUnitMultiplier=1;im.preserveAspect=!sliced;im.raycastTarget=false;}
-        Image CreateImage(string name,Transform parent,string key){var rt=Rect(name,parent);var im=rt.gameObject.AddComponent<Image>();im.sprite=art?art.Find(key):null;im.raycastTarget=false;if(!im.sprite)im.color=Color.clear;return im;}
+        void Art(string name,string key,float x,float y,float w,float h,bool sliced=false)=>Art(name,art.Find(key),x,y,w,h,sliced);
+        void Art(string name,Sprite sprite,float x,float y,float w,float h,bool sliced=false){var im=CreateImage(name,diagram,sprite);Place(im.rectTransform,x,y,w,h);im.type=sliced?Image.Type.Sliced:Image.Type.Simple;im.pixelsPerUnitMultiplier=1;im.preserveAspect=!sliced;}
+        Image CreateImage(string name,Transform parent,string key)=>CreateImage(name,parent,art?art.Find(key):null);
+        Image CreateImage(string name,Transform parent,Sprite sprite){var rt=Rect(name,parent);var im=rt.gameObject.AddComponent<Image>();im.sprite=sprite;im.raycastTarget=false;if(!sprite)im.color=Color.clear;return im;}
         void AssignFont(Text t){var candidate=fontRoles?fontRoles.GameplayLoading(t.name):null;if(candidate)foreach(char c in t.text)if(!char.IsControl(c)&&!candidate.HasCharacter(c)){candidate=null;break;}t.font=candidate?candidate:font;}
         Text Label(string name,Transform parent,int fontSize){var rt=Rect(name,parent);var t=rt.gameObject.AddComponent<Text>();AssignFont(t);t.fontSize=fontSize;t.alignment=TextAnchor.MiddleCenter;t.color=new Color(1,.953f,.851f);t.raycastTarget=false;t.supportRichText=false;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Truncate;return t;}
-        Button Button(string name,Transform parent,string key,Action action){var im=CreateImage(name,parent,key);im.type=Image.Type.Sliced;im.pixelsPerUnitMultiplier=1;im.raycastTarget=true;var b=im.gameObject.AddComponent<Button>();b.targetGraphic=im;b.onClick.AddListener(()=>action());var text=Label("Label",im.transform,16);Stretch(text.rectTransform);im.gameObject.AddComponent<HomeControlLabel>();return b;}
+        Button Button(string name,Transform parent,string key,Action action){var im=CreateImage(name,parent,key);im.type=Image.Type.Sliced;im.pixelsPerUnitMultiplier=1;im.raycastTarget=true;if(!im.sprite)im.color=key=="GL_Primary"?new Color32(25,112,81,255):new Color32(30,67,103,255);var b=im.gameObject.AddComponent<Button>();b.targetGraphic=im;b.onClick.AddListener(()=>action());var text=Label("Label",im.transform,16);Stretch(text.rectTransform);im.gameObject.AddComponent<HomeControlLabel>();return b;}
         void SetButton(Button b,string label){var t=b.GetComponentInChildren<Text>();t.text=label;AssignFont(t);var a=b.GetComponent<HomeControlLabel>();a.label=label;a.action=b.name;}
         static RectTransform Rect(string name,Transform parent){var go=new GameObject(name,typeof(RectTransform));go.transform.SetParent(parent,false);return (RectTransform)go.transform;}
         static void Stretch(RectTransform r){r.anchorMin=Vector2.zero;r.anchorMax=Vector2.one;r.offsetMin=r.offsetMax=Vector2.zero;}

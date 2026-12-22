@@ -1,0 +1,263 @@
+{
+  "level": 305,
+  "inputs": [
+    {
+      "kind": "swap",
+      "ax": 4,
+      "ay": 9,
+      "bx": 5,
+      "by": 9,
+      "sx": 450.0,
+      "sy": 452.272705078125,
+      "ex": 543.1818237304688,
+      "ey": 452.272705078125,
+      "choices": 34,
+      "guided": true,
+      "remaining": [
+        {
+          "family": "diamondcase",
+          "count": 1
+        },
+        {
+          "family": "floor",
+          "count": 67
+        }
+      ],
+      "caseDial": 12,
+      "before": "e18b02c7ec3560fc",
+      "after": "bb9a4a815eb7079b"
+    },
+    {
+      "kind": "swap",
+      "ax": 5,
+      "ay": 10,
+      "bx": 5,
+      "by": 9,
+      "sx": 543.1818237304688,
+      "sy": 359.0909423828125,
+      "ex": 543.1818237304688,
+      "ey": 452.272705078125,
+      "choices": 34,
+      "guided": true,
+      "remaining": [
+        {
+          "family": "diamondcase",
+          "count": 1
+        },
+        {
+          "family": "floor",
+          "count": 65
+        }
+      ],
+      "caseDial": 11,
+      "before": "bb9a4a815eb7079b",
+      "after": "dee7f63e0351fc12"
+    },
+    {
+      "kind": "swap",
+      "ax": 0,
+      "ay": 5,
+      "bx": 1,
+      "by": 5,
+      "sx": 77.27269744873047,
+      "sy": 825.0,
+      "ex": 170.4545135498047,
+      "ey": 825.0,
+      "choices": 40,
+      "guided": false,
+      "remaining": [
+        {
+          "family": "diamondcase",
+          "count": 1
+        },
+        {
+          "family": "floor",
+          "count": 57
+        }
+      ],
+      "caseDial": 9,
+      "before": "dee7f63e0351fc12",
+      "after": "c25ff58b7ba98526"
+    },
+    {
+      "kind": "swap",
+      "ax": 0,
+      "ay": 7,
+      "bx": 1,
+      "by": 7,
+      "sx": 77.27269744873047,
+      "sy": 638.6364135742188,
+      "ex": 170.4545135498047,
+      "ey": 638.6364135742188,
+      "choices": 45,
+      "guided": false,
+      "remaining": [
+        {
+          "family": "diamondcase",
+          "count": 1
+        },
+        {
+          "family": "floor",
+          "count": 49
+        }
+      ],
+      "caseDial": 9,
+      "before": "c25ff58b7ba98526",
+      "after": "4eae085c13283973"
+    },
+    {
+      "kind": "swap",
+      "ax": 2,
+      "ay": 5,
+      "bx": 2,
+      "by": 6,
+      "sx": 263.6363525390625,
+      "sy": 825.0,
+      "ex": 263.6363525390625,
+      "ey": 731.8181762695312,
+      "choices": 46,
+      "guided": false,
+      "remaining": [
+        {
+          "family": "diamondcase",
+          "count": 1
+        },
+        {
+          "family": "floor",
+          "count": 47
+        }
+      ],
+      "caseDial": 9,
+      "before": "4eae085c13283973",
+      "after": "4fcbf95351bd6ef8"
+    },
+    {
+      "kind": "swap",
+      "ax": 2,
+      "ay": 6,
+      "bx": 2,
+      "by": 7,
+      "sx": 263.6363525390625,
+      "sy": 731.8181762695312,
+      "ex": 263.6363525390625,
+      "ey": 638.6364135742188,
+      "choices": 55,
+      "guided": false,
+      "remaining": [],
+      "caseDial": 9,
+      "before": "4fcbf95351bd6ef8",
+      "after": ""
+    }
+  ],
+  "findings": [],
+  "introduction": "diamondcase",
+  "introductionScreen": "L305-Introduction.webp",
+  "lastIntroduction": "diamondcase",
+  "seed": 1872527389,
+  "moveBudget": 32,
+  "goals": [
+    {
+      "family": "diamondcase",
+      "count": 1
+    },
+    {
+      "family": "floor",
+      "count": 70
+    }
+  ],
+  "openingChoices": 34,
+  "playback": 1.0,
+  "opening": "L305-Opening.webp",
+  "unrelatedSwipeIgnored": true,
+  "lesson": [
+    {
+      "turn": 0,
+      "guided": true,
+      "moves": 32,
+      "soil": 70,
+      "caseDial": 12,
+      "gesture": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 9,
+        "bx": 5,
+        "by": 9,
+        "sx": 450.0,
+        "sy": 452.272705078125,
+        "ex": 543.1818237304688,
+        "ey": 452.272705078125
+      },
+      "screen": "L305-Guide1.webp"
+    },
+    {
+      "turn": 1,
+      "guided": true,
+      "moves": 31,
+      "soil": 67,
+      "caseDial": 12,
+      "gesture": {
+        "kind": "swap",
+        "ax": 5,
+        "ay": 10,
+        "bx": 5,
+        "by": 9,
+        "sx": 543.1818237304688,
+        "sy": 359.0909423828125,
+        "ex": 543.1818237304688,
+        "ey": 452.272705078125
+      },
+      "screen": "L305-Guide2.webp"
+    },
+    {
+      "turn": 2,
+      "guided": false,
+      "moves": 30,
+      "soil": 65,
+      "caseDial": 11,
+      "gesture": null
+    }
+  ],
+  "before": {
+    "completed": 304,
+    "lives": 5,
+    "coins": 2500,
+    "stars": 304,
+    "tools": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "starting": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "status": "Won",
+  "movesLeft": 26,
+  "remaining": [],
+  "effects": [],
+  "terminal": "L305-Terminal.webp",
+  "settlement": {
+    "attemptState": "Won",
+    "completed": 305,
+    "lives": 5,
+    "coins": 2550,
+    "stars": 305,
+    "tools": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "starting": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chapterChest": 0
+  }
+}

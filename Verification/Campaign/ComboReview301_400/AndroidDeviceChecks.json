@@ -1,0 +1,31 @@
+{
+  "guest": "GoldenHeartTileGrade410",
+  "android": "14",
+  "slot": 1,
+  "runningSlotsBeforeShutdown": [
+    1
+  ],
+  "runningSlotsAfterShutdown": [],
+  "apkSHA256": "ad64d834860670c58216f848838889acb57e165121ab107f02be12ebe2c99c13",
+  "package": "com.heartoftherain.comboreview400",
+  "loggedRuntimeErrors": 0,
+  "logFilter": [
+    "Unity error",
+    "AndroidRuntime error",
+    "libc fatal"
+  ],
+  "monitoredProfiles": {
+    "com.heartoftherain.game": {
+      "count": 88,
+      "sha256": "7c158c9038ff6acb513cff558458b719b443720cbc7ddad5e292557adac15002"
+    },
+    "com.heartoftherain.chapter7review": {
+      "count": 6,
+      "sha256": "bbc6c363f3912351f43250b5a9c4e944b9ce911a3ab95ff16425f3e014c0144c"
+    },
+    "com.heartoftherain.campaignreview400": {
+      "count": 3,
+      "sha256": "380a50f1227393d4deb9ce14ea052185b5281f75343ba422471a13d67c1991da"
+    }
+  }
+}

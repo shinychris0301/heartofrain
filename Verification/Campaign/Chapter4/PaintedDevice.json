@@ -1,0 +1,103 @@
+{
+  "engine": "2022.3.62f3",
+  "guest": "HeartRainChapter3Text376",
+  "instances": 1,
+  "package": "com.heartoftherain.chapter4review",
+  "apkSHA256": "abfcd0496bc15b8cbf80761dc94025c0cd2e0f04c483483b5091104274a0c237",
+  "versionCode": 7,
+  "playbackSpeed": 1,
+  "fixtures": [
+    {
+      "level": 161,
+      "seed": 3901507049,
+      "moves": [
+        26,
+        25,
+        24
+      ],
+      "panes": [
+        36,
+        36,
+        36
+      ],
+      "frames": [
+        "FrostTrellis/Android/L161-Intact.webp",
+        "FrostTrellis/Android/L161-Cracked.webp",
+        "FrostTrellis/Android/L161-Recovered.webp"
+      ]
+    },
+    {
+      "level": 169,
+      "seed": 1772397491,
+      "moves": [
+        21,
+        20
+      ],
+      "panes": [
+        85,
+        0
+      ],
+      "revealedGoals": {
+        "egg": 15,
+        "floor": 44,
+        "frosttrellis": 0,
+        "ironseal": 44,
+        "pumpkin": 15
+      },
+      "frames": [
+        "FrostTrellis/Android/L169-Intact.webp",
+        "FrostTrellis/Android/L169-Revealed.webp"
+      ]
+    },
+    {
+      "level": 182,
+      "seed": 2562035832,
+      "moves": [
+        40,
+        39
+      ],
+      "goals": {
+        "crate": 24,
+        "petal": 24
+      },
+      "frames": [
+        "BlossomReel/Android/L182-Opening.webp",
+        "BlossomReel/Android/L182-Settled.webp"
+      ]
+    },
+    {
+      "level": 185,
+      "seed": 585907661,
+      "moves": [
+        40,
+        39,
+        38
+      ],
+      "lanternHealth": [
+        2,
+        2,
+        1
+      ],
+      "releasedPowerPreserved": true,
+      "frames": [
+        "WatchLantern/Android/L185-Ready.webp",
+        "WatchLantern/Android/L185-Held.webp",
+        "WatchLantern/Android/L185-Released.webp"
+      ]
+    }
+  ],
+  "video": "FrostTrellis/Android/L169-Shatter.mp4",
+  "filesSHA256": {
+    "FrostTrellis/Android/L161-Intact.webp": "a08a797735ed81aace8b09bbac384fc4e3888513b9a244ffca5fdf959d57868e",
+    "FrostTrellis/Android/L161-Cracked.webp": "72c6f139c2e7d31fc0398557f348dc1981b681e72c69d66c2f50e50c48ff7c56",
+    "FrostTrellis/Android/L161-Recovered.webp": "94c5eb3e65febd62421f64c2776709db1a3c480b88af097c4d3fd5df8ab93d6c",
+    "FrostTrellis/Android/L169-Intact.webp": "6f3f189c1e173e8ff9144f2ed174ab8a3b76cded25c63bc64c391904acfc1e02",
+    "FrostTrellis/Android/L169-Revealed.webp": "0f4411a7ca8d176145ceb92ee651b91718cdbafc578d952eff3c07310e22f8a0",
+    "BlossomReel/Android/L182-Opening.webp": "c2166bfbfa619c60d6bdd4d97d3f7c6455d874d0fa392e4b8097113ce25ad26f",
+    "BlossomReel/Android/L182-Settled.webp": "5e2cde43680f5b1f2f535e3111eb2d62e11e1b1d39a0796a00c5f592ac280836",
+    "WatchLantern/Android/L185-Ready.webp": "f388ef8ed64fd5b35fa50c5061c7ee0dda8a97d5124d7835b493b463bf7dbb54",
+    "WatchLantern/Android/L185-Held.webp": "007bcfc6503808ea26d4c604ebf373cfc841f7c95a6312724b5f842ef97d98dd",
+    "WatchLantern/Android/L185-Released.webp": "995845dff40b9f32d59534ca1fb3e43406e7ecb2ac4dfd9bbc32ea485bc69a8f",
+    "FrostTrellis/Android/L169-Shatter.mp4": "c869470213f2af4b6541a9b1208581346aeaf4a94e92ec0edb82cfc37f10f1f6"
+  }
+}

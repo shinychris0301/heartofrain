@@ -197,6 +197,14 @@ namespace HeartOfTheRain.Verification
                     "Buy reflects affordability and Cancel starts enabled.");
                 var buyBounds = ScreenBounds((RectTransform)buy.transform);
                 var cancelBounds = ScreenBounds((RectTransform)cancel.transform);
+                var closeArt = (Image)cancel.targetGraphic;
+                var closeArtBounds = ScreenBounds(closeArt.rectTransform);
+                Check(closeArt.sprite == assets.Get("ToolOffer_Close") && closeArt.sprite && !closeArt.raycastTarget &&
+                      assets.toolOfferCloseMaterial && closeArt.material == assets.toolOfferCloseMaterial &&
+                      closeArt.material.shader.isSupported && closeArt.material.GetFloat("_CloseMark") == 1 &&
+                      Contains(cancelBounds, closeArtBounds) && Contains(panel, closeArtBounds) &&
+                      Vector2.Distance(closeArtBounds.center, cancelBounds.center) < 1,
+                    "The jade enamel material draws a sharp X at the center of the active hit area.");
                 Check(!buyBounds.Overlaps(cancelBounds) && buyBounds.height >= 44 && cancelBounds.height >= 44,
                     "Buy and Cancel have separate touch areas of at least 44 pixels.");
                 var statusBounds = ScreenBounds(Find(dialog, "Booster purchase status"));
@@ -210,6 +218,7 @@ namespace HeartOfTheRain.Verification
                     ScreenCapture.CaptureScreenshot(screenshot);
                     do { yield return null; } while (!File.Exists(screenshot) || File.GetLastWriteTimeUtc(screenshot) <= previous);
                     Check(new FileInfo(screenshot).Length > 0, "Unity rendered the portrait screenshot.");
+                    VerifyClosePixels(screenshot, closeArtBounds);
                 }
 
                 if (tool == 0)
@@ -317,6 +326,36 @@ namespace HeartOfTheRain.Verification
             var corners = new Vector3[4];
             node.GetWorldCorners(corners);
             return Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y);
+        }
+
+        static void VerifyClosePixels(string screenshot, Rect bounds)
+        {
+            var frame = new Texture2D(2, 2);
+            try
+            {
+                Check(frame.LoadImage(File.ReadAllBytes(screenshot)), "Unity screenshot decodes for the close button check.");
+                int y = Mathf.FloorToInt(bounds.center.y);
+                var mark = frame.GetPixel(Mathf.FloorToInt(bounds.center.x), y);
+                var enamel = frame.GetPixel(Mathf.FloorToInt(bounds.center.x + bounds.width * .30f), y);
+                Check(mark.r > .85f && mark.g > .75f && mark.b > .55f &&
+                      enamel.g > enamel.r + .12f && enamel.g > enamel.b + .025f,
+                    "The rendered close control separates the ivory X and jade face at its actual on-screen size.");
+
+                const int rimSamples = 32;
+                int continuousGold = 0;
+                float radius = bounds.width * .426f;
+                for (int i = 0; i < rimSamples; i++)
+                {
+                    float angle = i * (2 * Mathf.PI / rimSamples);
+                    var point = bounds.center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
+                    var color = frame.GetPixel(Mathf.FloorToInt(point.x), Mathf.FloorToInt(point.y));
+                    if (color.r > .56f && color.r > color.g + .06f && color.g > color.b + .15f)
+                        continuousGold++;
+                }
+                Check(continuousGold == rimSamples,
+                    $"The gold rim is defined all the way around at {frame.width}x{frame.height} ({continuousGold}/{rimSamples} samples).");
+            }
+            finally { UnityEngine.Object.Destroy(frame); }
         }
 
         static bool Contains(Rect outer, Rect inner) => inner.xMin >= outer.xMin - 1 && inner.yMin >= outer.yMin - 1 &&

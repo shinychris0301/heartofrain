@@ -1,0 +1,1664 @@
+{
+  "renderer": "Unity 2022.3.62f3 GameplayScreen",
+  "width": 720,
+  "height": 1600,
+  "pixelOrigin": "bottom left except crop boxes, which use top left",
+  "logSHA256": "e434e3bd651905143d3e453e16a2e7414f64c6214130fedbc7e69eff1ec593ff",
+  "levels": [
+    {
+      "level": 10,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C01_L010.json",
+      "definitionSha256": "1444b0e3a1631d35d4b0fd30ef15bb12487fa8bea5c85ca0ecda6f92e1b34ad3",
+      "bodies": [
+        {
+          "x": 2,
+          "y": 0,
+          "columns": 5,
+          "rows": 5,
+          "quota": 20,
+          "phaseColor": 2,
+          "rendererCount": 3,
+          "family": "safe",
+          "rendering": "Hinged doors",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 172.2222137451172,
+            "y": 404.4444580078125,
+            "width": 375.55560302734375,
+            "height": 375.5555419921875
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 172.2222137451172,
+            "y": 404.4444580078125,
+            "width": 375.55560302734375,
+            "height": 375.5555419921875
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 304.0,
+            "y": 558.2222290039062,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 0.0,
+          "maximumHardwareAspectError": 8.938579298956029e-07
+        }
+      ],
+      "opening": "Openings/Level010.webp",
+      "nativePngSHA256": "91ba8f8cc6dad8817c1cf46f643ddd67e4484b9005730750d7a6d83cdc1b8801"
+    },
+    {
+      "level": 15,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C01_L015.json",
+      "definitionSha256": "a8dcba9d0bbd000922da56b99fbad5234e3ebae69198573da318b4a8c38efb9b",
+      "bodies": [
+        {
+          "x": 0,
+          "y": 0,
+          "columns": 7,
+          "rows": 5,
+          "quota": 20,
+          "phaseColor": 4,
+          "rendererCount": 3,
+          "family": "safe",
+          "rendering": "Hinged doors",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 525.77783203125,
+            "height": 375.55548095703125
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 525.77783203125,
+            "height": 375.55548095703125
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 228.88888549804688,
+            "y": 520.666748046875,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 0.0001220703125,
+          "maximumHardwareAspectError": 2.031498979704338e-06
+        }
+      ],
+      "opening": "Openings/Level015.webp",
+      "nativePngSHA256": "1565f59bfb2b8200be56282e864e151ddcab9b8b4bad7a858a888457446ab640",
+      "priorOpening": "Before/Level015.png",
+      "priorSource": {
+        "level": 15,
+        "opening": "E:\\HOTR_BuildTemp\\VaultFootprints\\Native\\Level015.png",
+        "file": "Level015.png",
+        "sha256": "aed9aa37973a7867086717ffe1718211accaf65871841f9b62416f2171122141"
+      },
+      "cropTopLeftPixels": [
+        16,
+        852,
+        553,
+        1239
+      ]
+    },
+    {
+      "level": 20,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C01_L020.json",
+      "definitionSha256": "c09c2327a28631d4b33f86c644bfd62713e68e453eedaeadd1c3df382484d80d",
+      "bodies": [
+        {
+          "x": 0,
+          "y": 0,
+          "columns": 9,
+          "rows": 6,
+          "quota": 10,
+          "phaseColor": 2,
+          "rendererCount": 3,
+          "family": "safe",
+          "rendering": "Hinged doors",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 676.0000610351562,
+            "height": 450.6666259765625
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 676.0000610351562,
+            "height": 450.6666259765625
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 304.0,
+            "y": 558.2222290039062,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 0.0,
+          "maximumHardwareAspectError": 1.3814176327286987e-06
+        }
+      ],
+      "opening": "Openings/Level020.webp",
+      "nativePngSHA256": "75471060df51f01e3fcef68403718a746f341d99e5c6da8cf4b112a15d78c838",
+      "priorOpening": "Before/Level020.png",
+      "priorSource": {
+        "level": 20,
+        "opening": "E:\\HOTR_BuildTemp\\VaultFootprints\\Native\\Level020.png",
+        "file": "Level020.png",
+        "sha256": "9a3a9797ae42f94d8ef8d540485f28b86d741ce5107cc23fd3ffab1db82139c2"
+      },
+      "cropTopLeftPixels": [
+        16,
+        777,
+        704,
+        1239
+      ]
+    },
+    {
+      "level": 25,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C01_L025.json",
+      "definitionSha256": "3eb00c0ecf692776159669da0020740a1eac3b792f91f4565a683d644a16d920",
+      "bodies": [
+        {
+          "x": 1,
+          "y": 0,
+          "columns": 4,
+          "rows": 4,
+          "quota": 12,
+          "phaseColor": 5,
+          "rendererCount": 3,
+          "family": "safe",
+          "rendering": "Hinged doors",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 97.11109161376953,
+            "y": 366.888916015625,
+            "width": 300.4444885253906,
+            "height": 300.44439697265625
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 97.11109161376953,
+            "y": 366.888916015625,
+            "width": 300.4444885253906,
+            "height": 300.44439697265625
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 191.33331298828125,
+            "y": 483.111083984375,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 3.0517578125e-05,
+          "maximumHardwareAspectError": 1.5236238368743216e-06
+        }
+      ],
+      "opening": "Openings/Level025.webp",
+      "nativePngSHA256": "f0fc02edf62b11d10c969df7daf7944a172141d8074fa35b141906e6c7c28df7"
+    },
+    {
+      "level": 50,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C01_L050.json",
+      "definitionSha256": "2012315f4dbe012bff4cc8deb4ff98f8bc91af13c2b13b2bc296fd26c02c27a3",
+      "bodies": [
+        {
+          "x": 5,
+          "y": 0,
+          "columns": 4,
+          "rows": 4,
+          "quota": 10,
+          "phaseColor": 2,
+          "rendererCount": 3,
+          "family": "safe",
+          "rendering": "Hinged doors",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 397.5555725097656,
+            "y": 366.888916015625,
+            "width": 300.4444885253906,
+            "height": 300.44439697265625
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 397.5555725097656,
+            "y": 366.888916015625,
+            "width": 300.4444885253906,
+            "height": 300.44439697265625
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 491.77783203125,
+            "y": 483.111083984375,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 0.0,
+          "maximumHardwareAspectError": 1.5236238368743216e-06
+        }
+      ],
+      "opening": "Openings/Level050.webp",
+      "nativePngSHA256": "a71fab68248e0f06ad1259f812a0eb72a8bcb47feb27471cd1696cf28c4febf6"
+    },
+    {
+      "level": 55,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C02_L055.json",
+      "definitionSha256": "cde4c842ba46e09a4b5e7367a3f57d696ce6f6f6ef92f8d7cca158b5aed1196d",
+      "bodies": [
+        {
+          "x": 0,
+          "y": 0,
+          "columns": 5,
+          "rows": 6,
+          "quota": 10,
+          "phaseColor": 5,
+          "rendererCount": 3,
+          "family": "referencevault",
+          "rendering": "Hinged doors",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 404.4444580078125,
+            "width": 375.55560302734375,
+            "height": 450.66668701171875
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 404.4444580078125,
+            "width": 375.55560302734375,
+            "height": 450.66668701171875
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 153.7777557373047,
+            "y": 595.77783203125,
+            "width": 112.00001525878906,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 0.0,
+          "maximumHardwareAspectError": 5.688183932761604e-07
+        }
+      ],
+      "opening": "Openings/Level055.webp",
+      "nativePngSHA256": "528ddc0172fdf62034bd73a49e7aeae3e646fb51b0b798f425c475095c80af4d",
+      "priorOpening": "Before/Level055.png",
+      "priorSource": {
+        "level": 55,
+        "opening": "E:\\HOTR_BuildTemp\\VaultFootprints\\Native\\Level055.png",
+        "file": "Level055.png",
+        "sha256": "cfd006b0c812ee358d07b48bc051d028c088c02d9c82db5e995bf56ffe59e915"
+      },
+      "cropTopLeftPixels": [
+        16,
+        739,
+        403,
+        1201
+      ]
+    },
+    {
+      "level": 95,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C02_L095.json",
+      "definitionSha256": "bb9213faa0ea9ddce2ff2f38a50fd8548d0664a2e69cb0468cb07a371b78bd22",
+      "bodies": [
+        {
+          "x": 2,
+          "y": 0,
+          "columns": 5,
+          "rows": 5,
+          "quota": 15,
+          "phaseColor": 1,
+          "rendererCount": 3,
+          "family": "referencevault",
+          "rendering": "Hinged doors",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 172.2222137451172,
+            "y": 366.888916015625,
+            "width": 375.55560302734375,
+            "height": 375.55548095703125
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 172.2222137451172,
+            "y": 366.888916015625,
+            "width": 375.55560302734375,
+            "height": 375.55548095703125
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 304.0,
+            "y": 520.666748046875,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 0.0001220703125,
+          "maximumHardwareAspectError": 1.8689792113946169e-06
+        }
+      ],
+      "opening": "Openings/Level095.webp",
+      "nativePngSHA256": "30f7938864bb8b0189da57763b566514429c60d0ce7ebbc3388a78ab40bae5ef"
+    },
+    {
+      "level": 115,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C03_L115.json",
+      "definitionSha256": "94740c2ba701c3ed1a203195ef1cc8532a2be6ac6232bf8aa57b01103274e942",
+      "bodies": [
+        {
+          "x": 0,
+          "y": 0,
+          "columns": 5,
+          "rows": 5,
+          "quota": 12,
+          "phaseColor": 5,
+          "rendererCount": 3,
+          "family": "referencevault",
+          "rendering": "Hinged doors",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 375.55560302734375,
+            "height": 375.55548095703125
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 375.55560302734375,
+            "height": 375.55548095703125
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 153.7777557373047,
+            "y": 520.666748046875,
+            "width": 112.00001525878906,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 0.0001220703125,
+          "maximumHardwareAspectError": 1.8689792113946169e-06
+        }
+      ],
+      "opening": "Openings/Level115.webp",
+      "nativePngSHA256": "e4a9c20bb87bec232670d30a15a02b1b8fd75599eba0bc6e7525ff275299f55e"
+    },
+    {
+      "level": 120,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C03_L120.json",
+      "definitionSha256": "ae408fcfc6d7ed2edc56ad11250752dcac779921960454bb4f46456a133de780",
+      "bodies": [
+        {
+          "x": 0,
+          "y": 0,
+          "columns": 9,
+          "rows": 3,
+          "quota": 9,
+          "phaseColor": 1,
+          "rendererCount": 13,
+          "family": "referencevault",
+          "rendering": "Proportional strips",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 676.0000610351562,
+            "height": 225.33331298828125
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 676.0000610351562,
+            "height": 225.33331298828125
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 304.0,
+            "y": 445.5555419921875,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 3.0517578125e-05,
+          "maximumHardwareAspectError": 6.771652465431544e-07
+        }
+      ],
+      "opening": "Openings/Level120.webp",
+      "nativePngSHA256": "649f9cac3bcac98250d5693906aa6d3bbcbca6bba47d8a5ed83cdc519295854d",
+      "priorOpening": "Before/Level120.webp",
+      "priorSource": {
+        "level": 120,
+        "opening": "Verification/Campaign/Chapter3/Openings/Level120.webp",
+        "sha256": "1c12a420728d26a1817e13a5dde005ab2a809c4a6bd210c1c23ab9f731a41cce"
+      },
+      "cropTopLeftPixels": [
+        16,
+        1002,
+        704,
+        1239
+      ]
+    },
+    {
+      "level": 135,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C03_L135.json",
+      "definitionSha256": "72f27c2df85ac3acf704d8d12c5832d4e3ec0064728741047c4ccba275052b3c",
+      "bodies": [
+        {
+          "x": 5,
+          "y": 4,
+          "columns": 4,
+          "rows": 4,
+          "quota": 8,
+          "phaseColor": 2,
+          "rendererCount": 1,
+          "family": "referencevault",
+          "rendering": "Square sprite",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 397.5555725097656,
+            "y": 667.3333129882812,
+            "width": 300.4444885253906,
+            "height": 300.44451904296875
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 397.5555725097656,
+            "y": 667.3333129882812,
+            "width": 300.4444885253906,
+            "height": 300.44451904296875
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 491.77783203125,
+            "y": 783.5555419921875,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 0.0,
+          "maximumHardwareAspectError": 1.0157475571759278e-07
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "columns": 4,
+          "rows": 4,
+          "quota": 12,
+          "phaseColor": 4,
+          "rendererCount": 1,
+          "family": "referencevault",
+          "rendering": "Square sprite",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 300.4444580078125,
+            "height": 300.44439697265625
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 300.4444580078125,
+            "height": 300.44439697265625
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 116.22221374511719,
+            "y": 483.111083984375,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 1.52587890625e-05,
+          "maximumHardwareAspectError": 2.0314959670031385e-07
+        }
+      ],
+      "opening": "Openings/Level135.webp",
+      "nativePngSHA256": "8505e5d3ec459c4af92896486b51fe11a805c1862fa24aafaac7a584ee27c567"
+    },
+    {
+      "level": 155,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C04_L155.json",
+      "definitionSha256": "5de6ef247c0816330e34c0464ebbeafaa5d2ef1d6a1104cad92a39d5050c1dac",
+      "bodies": [
+        {
+          "x": 0,
+          "y": 6,
+          "columns": 4,
+          "rows": 5,
+          "quota": 18,
+          "phaseColor": 6,
+          "rendererCount": 11,
+          "family": "referencevault",
+          "rendering": "Proportional strips",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 817.5555419921875,
+            "width": 300.4444580078125,
+            "height": 375.5555419921875
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 817.5555419921875,
+            "width": 300.4444580078125,
+            "height": 375.5555419921875
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 116.22221374511719,
+            "y": 971.3333129882812,
+            "width": 112.0,
+            "height": 67.99993896484375
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 6.291359750321135e-05,
+          "maximumHardwareAspectError": 2.0314959670031385e-07
+        }
+      ],
+      "opening": "Openings/Level155.webp",
+      "nativePngSHA256": "c196c61b282c62b923deeab5e13c7b9b917cf69deb1c0e4e2900584fe483a177",
+      "priorOpening": "Before/Level155.webp",
+      "priorSource": {
+        "level": 155,
+        "opening": "Verification/Campaign/Chapter4/Openings/Level155.webp",
+        "sha256": "11b9c6f29d66ab0d084d998a8b3bbcab9c9171e3ce27ee5ccae735791a69e739"
+      },
+      "cropTopLeftPixels": [
+        16,
+        401,
+        328,
+        788
+      ]
+    },
+    {
+      "level": 165,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C04_L165.json",
+      "definitionSha256": "8eb3ab540a43caa8b60a2085d3b78a8f00793a8bbb40019b22f19352e961573d",
+      "bodies": [
+        {
+          "x": 2,
+          "y": 2,
+          "columns": 5,
+          "rows": 5,
+          "quota": 6,
+          "phaseColor": 5,
+          "rendererCount": 3,
+          "family": "referencevault",
+          "rendering": "Hinged doors",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 172.2222137451172,
+            "y": 517.111083984375,
+            "width": 375.55560302734375,
+            "height": 375.5555419921875
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 172.2222137451172,
+            "y": 517.111083984375,
+            "width": 375.55560302734375,
+            "height": 375.5555419921875
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 304.0,
+            "y": 670.888916015625,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 6.103515625e-05,
+          "maximumHardwareAspectError": 8.938579298956029e-07
+        }
+      ],
+      "opening": "Openings/Level165.webp",
+      "nativePngSHA256": "f48c44d54332c935cfcf4107a6566e71f2ec94a51eadb866a5700011edef8fa2"
+    },
+    {
+      "level": 180,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C04_L180.json",
+      "definitionSha256": "c950250f9668fe5cccb950512e67975c26a80730777e41c038a35bba10b84d4e",
+      "bodies": [
+        {
+          "x": 0,
+          "y": 0,
+          "columns": 9,
+          "rows": 6,
+          "quota": 5,
+          "phaseColor": 4,
+          "rendererCount": 13,
+          "family": "referencevault",
+          "rendering": "Proportional strips",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 676.0000610351562,
+            "height": 450.6666259765625
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 676.0000610351562,
+            "height": 450.6666259765625
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 304.0,
+            "y": 558.2222290039062,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 0.0,
+          "maximumHardwareAspectError": 2.708661099859455e-07
+        }
+      ],
+      "opening": "Openings/Level180.webp",
+      "nativePngSHA256": "5c2b8752791827291d205caf1c804a5f43167908faa98efdf577e66285c8675a",
+      "priorOpening": "Before/Level180.webp",
+      "priorSource": {
+        "level": 180,
+        "opening": "Verification/Campaign/Chapter4/Openings/Level180.webp",
+        "sha256": "768f3ead4b06b6ca3c6654f6adf52e36d2370fef0e88b3c777a498d01c0467ec"
+      },
+      "cropTopLeftPixels": [
+        16,
+        777,
+        704,
+        1239
+      ]
+    },
+    {
+      "level": 205,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C05_L205.json",
+      "definitionSha256": "cd36aec3a004a6d911c8781e3c8cff632efef994e8345a07d4a04fca6efcd34b",
+      "bodies": [
+        {
+          "x": 0,
+          "y": 0,
+          "columns": 4,
+          "rows": 5,
+          "quota": 12,
+          "phaseColor": 2,
+          "rendererCount": 11,
+          "family": "referencevault",
+          "rendering": "Proportional strips",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 300.4444580078125,
+            "height": 375.55548095703125
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 300.4444580078125,
+            "height": 375.55548095703125
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 116.22221374511719,
+            "y": 520.666748046875,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 0.00012302029062993824,
+          "maximumHardwareAspectError": 8.125988415486063e-07
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "columns": 5,
+          "rows": 5,
+          "quota": 10,
+          "phaseColor": 1,
+          "rendererCount": 1,
+          "family": "referencevault",
+          "rendering": "Square sprite",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 322.4444274902344,
+            "y": 366.888916015625,
+            "width": 375.5556335449219,
+            "height": 375.55548095703125
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 322.4444274902344,
+            "y": 366.888916015625,
+            "width": 375.5556335449219,
+            "height": 375.55548095703125
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 454.22222900390625,
+            "y": 520.666748046875,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 0.0001220703125,
+          "maximumHardwareAspectError": 4.062991934006277e-07
+        }
+      ],
+      "opening": "Openings/Level205.webp",
+      "nativePngSHA256": "862559ae9225ec676b208fccc3c6638359741e1e3a50517ac62cd0f92e6ee900",
+      "priorOpening": "Before/Level205.webp",
+      "priorSource": {
+        "level": 205,
+        "opening": "Verification/Campaign/Chapter5/Openings/Level205.webp",
+        "sha256": "f49c934c8b8f73210b330779e9e31885d3364d24b1b29e9f7a73e0606f6d53fa"
+      },
+      "cropTopLeftPixels": [
+        16,
+        852,
+        704,
+        1239
+      ]
+    },
+    {
+      "level": 225,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C05_L225.json",
+      "definitionSha256": "c5e7993d69819100f850e8fc51db55261d19f857e40e2457c639ac01bf93c901",
+      "bodies": [
+        {
+          "x": 1,
+          "y": 0,
+          "columns": 7,
+          "rows": 5,
+          "quota": 8,
+          "phaseColor": 2,
+          "rendererCount": 9,
+          "family": "referencevault",
+          "rendering": "Proportional strips",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 97.11109161376953,
+            "y": 366.888916015625,
+            "width": 525.77783203125,
+            "height": 375.55548095703125
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 97.11109161376953,
+            "y": 366.888916015625,
+            "width": 525.77783203125,
+            "height": 375.55548095703125
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 304.0,
+            "y": 520.666748046875,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 0.0001220703125,
+          "maximumHardwareAspectError": 2.4377951035603473e-07
+        }
+      ],
+      "opening": "Openings/Level225.webp",
+      "nativePngSHA256": "9725d90343107e03db079de7a502d74774103c5ddd142bb879784456944f5095",
+      "priorOpening": "Before/Level225.webp",
+      "priorSource": {
+        "level": 225,
+        "opening": "Verification/Campaign/Chapter5/Openings/Level225.webp",
+        "sha256": "e9a9d1af10f0152c08614260c04dd510e61910d519d8f202a0beb0fb0a6dff85"
+      },
+      "cropTopLeftPixels": [
+        92,
+        852,
+        628,
+        1239
+      ]
+    },
+    {
+      "level": 250,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C05_L250.json",
+      "definitionSha256": "69c44519efe108368994d8fd8b812af8af1b0cd7c0a11608c3d89749512d13b7",
+      "bodies": [
+        {
+          "x": 3,
+          "y": 6,
+          "columns": 3,
+          "rows": 5,
+          "quota": 5,
+          "phaseColor": 5,
+          "rendererCount": 13,
+          "family": "referencevault",
+          "rendering": "Proportional strips",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 247.33331298828125,
+            "y": 817.5555419921875,
+            "width": 225.3333740234375,
+            "height": 375.5555419921875
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 247.33331298828125,
+            "y": 817.5555419921875,
+            "width": 225.3333740234375,
+            "height": 375.5555419921875
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 304.0,
+            "y": 971.3333129882812,
+            "width": 112.0,
+            "height": 67.99993896484375
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 6.103515625e-05,
+          "maximumHardwareAspectError": 7.448821293110086e-07
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "columns": 3,
+          "rows": 8,
+          "quota": 9,
+          "phaseColor": 1,
+          "rendererCount": 13,
+          "family": "referencevault",
+          "rendering": "Proportional strips",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 472.66668701171875,
+            "y": 592.2222290039062,
+            "width": 225.3333740234375,
+            "height": 600.8888549804688
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 472.66668701171875,
+            "y": 592.2222290039062,
+            "width": 225.3333740234375,
+            "height": 600.8888549804688
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 529.3333740234375,
+            "y": 858.6666259765625,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 0.0,
+          "maximumHardwareAspectError": 7.448821293110086e-07
+        }
+      ],
+      "opening": "Openings/Level250.webp",
+      "nativePngSHA256": "6654c07f3c99f654861d434332ff3f7d87482cf0be2acfe43e0866c0973319c3",
+      "priorOpening": "Before/Level250.webp",
+      "priorSource": {
+        "level": 250,
+        "opening": "Verification/Campaign/Chapter5/Openings/Level250.webp",
+        "sha256": "a75fff32a20a58344f38c993d721fb23abf19243bfb26c73a59f05a5f6ea216e"
+      },
+      "cropTopLeftPixels": [
+        242,
+        401,
+        704,
+        1013
+      ]
+    },
+    {
+      "level": 260,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C06_L260.json",
+      "definitionSha256": "d829b25abc3c3292a0cba5b385a89bf65008770665e7e2ab68ded3cb43593581",
+      "bodies": [
+        {
+          "x": 0,
+          "y": 1,
+          "columns": 4,
+          "rows": 9,
+          "quota": 8,
+          "phaseColor": 2,
+          "rendererCount": 13,
+          "family": "referencevault",
+          "rendering": "Proportional strips",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 442.0,
+            "width": 300.4444580078125,
+            "height": 676.0
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 442.0,
+            "width": 300.4444580078125,
+            "height": 676.0
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 116.22221374511719,
+            "y": 746.0,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 1.52587890625e-05,
+          "maximumHardwareAspectError": 2.0314959670031385e-07
+        }
+      ],
+      "opening": "Openings/Level260.webp",
+      "nativePngSHA256": "acf45648fdd6cc9786335e1b764b886bc844e9f2eefcc6396d225e0a5aa7d7fd",
+      "priorOpening": "Before/Level260.webp",
+      "priorSource": {
+        "level": 260,
+        "opening": "Verification/Campaign/Chapter6/Openings/Level260.webp",
+        "sha256": "9def57ad156d7ca89a2954c417dc03056ff409c531b46a7dee9f9c1d55788e2f"
+      },
+      "cropTopLeftPixels": [
+        16,
+        477,
+        328,
+        1163
+      ]
+    },
+    {
+      "level": 270,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C06_L270.json",
+      "definitionSha256": "76d78004db68c07df42a77c8a843226d0f364fdb07d28a8e51d5bae8c516033d",
+      "bodies": [
+        {
+          "x": 0,
+          "y": 0,
+          "columns": 9,
+          "rows": 3,
+          "quota": 10,
+          "phaseColor": 4,
+          "rendererCount": 13,
+          "family": "referencevault",
+          "rendering": "Proportional strips",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 676.0000610351562,
+            "height": 225.33331298828125
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 676.0000610351562,
+            "height": 225.33331298828125
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 304.0,
+            "y": 445.5555419921875,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 3.0517578125e-05,
+          "maximumHardwareAspectError": 6.771652465431544e-07
+        }
+      ],
+      "opening": "Openings/Level270.webp",
+      "nativePngSHA256": "c475bbca4d8e827b79f89ae7eb8d1df4b744f32a3628c743abb5fca56de8b763",
+      "priorOpening": "Before/Level270.webp",
+      "priorSource": {
+        "level": 270,
+        "opening": "Verification/Campaign/Chapter6/Openings/Level270.webp",
+        "sha256": "f5c8264c0489afca87a6c4e10497199c3dae51a5f7b3926309ed2f58fcc44432"
+      },
+      "cropTopLeftPixels": [
+        16,
+        1002,
+        704,
+        1239
+      ]
+    },
+    {
+      "level": 295,
+      "definition": "Assets/HeartOfTheRain/M47/Data/Levels/C06_L295.json",
+      "definitionSha256": "f0fe992ebd75b2f9bf9ed4b821b7c9592ba8c4775ecbc42217c1ee83ecbc026e",
+      "bodies": [
+        {
+          "x": 0,
+          "y": 0,
+          "columns": 4,
+          "rows": 4,
+          "quota": 20,
+          "phaseColor": 1,
+          "rendererCount": 1,
+          "family": "referencevault",
+          "rendering": "Square sprite",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 300.4444580078125,
+            "height": 300.44439697265625
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 21.999971389770508,
+            "y": 366.888916015625,
+            "width": 300.4444580078125,
+            "height": 300.44439697265625
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 116.22221374511719,
+            "y": 483.111083984375,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 1.52587890625e-05,
+          "maximumHardwareAspectError": 2.0314959670031385e-07
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "columns": 5,
+          "rows": 4,
+          "quota": 10,
+          "phaseColor": 2,
+          "rendererCount": 9,
+          "family": "referencevault",
+          "rendering": "Proportional strips",
+          "counterStyle": "Required tile and remaining quantity",
+          "footprintPixels": {
+            "serializedVersion": "2",
+            "x": 322.4444274902344,
+            "y": 366.888916015625,
+            "width": 375.5556335449219,
+            "height": 300.44439697265625
+          },
+          "drawnPixels": {
+            "serializedVersion": "2",
+            "x": 322.4444274902344,
+            "y": 366.888916015625,
+            "width": 375.5556335449219,
+            "height": 300.44439697265625
+          },
+          "counterPixels": {
+            "serializedVersion": "2",
+            "x": 454.22222900390625,
+            "y": 483.111083984375,
+            "width": 112.0,
+            "height": 68.0
+          },
+          "protectedArtworkSamples": 30,
+          "centerErrorPixels": 0.0,
+          "maximumHardwareAspectError": 9.141731425188482e-07
+        }
+      ],
+      "opening": "Openings/Level295.webp",
+      "nativePngSHA256": "8f046fe3a4aa246f804c5f8ae8ae165280826cc7a6e6180f8c4e374b18548ee8",
+      "priorOpening": "Before/Level295.webp",
+      "priorSource": {
+        "level": 295,
+        "opening": "Verification/Campaign/Chapter6/Openings/Level295.webp",
+        "sha256": "8a88dae0fb0e3dfde5c40180b62b28338877b189c6108d1477dcc1bba042841b"
+      },
+      "cropTopLeftPixels": [
+        16,
+        927,
+        704,
+        1239
+      ]
+    }
+  ],
+  "level260ReplaySHA256": "b744592910930049cc1a034c5508ff8db2665f00f5b54eaa73ee1775e5b377bc",
+  "level260Playback": [
+    {
+      "stage": "ChangedQuota",
+      "body": {
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 9,
+        "quota": 5,
+        "phaseColor": 2,
+        "rendererCount": 13,
+        "family": "referencevault",
+        "rendering": "Proportional strips",
+        "counterStyle": "Required tile and remaining quantity",
+        "footprintPixels": {
+          "serializedVersion": "2",
+          "x": 21.999971389770508,
+          "y": 442.0,
+          "width": 300.4444580078125,
+          "height": 676.0
+        },
+        "drawnPixels": {
+          "serializedVersion": "2",
+          "x": 21.999971389770508,
+          "y": 442.0,
+          "width": 300.4444580078125,
+          "height": 676.0
+        },
+        "counterPixels": {
+          "serializedVersion": "2",
+          "x": 116.22221374511719,
+          "y": 746.0,
+          "width": 112.0,
+          "height": 68.0
+        },
+        "protectedArtworkSamples": 30,
+        "centerErrorPixels": 1.52587890625e-05,
+        "maximumHardwareAspectError": 2.0314959670031385e-07
+      },
+      "turn": 3,
+      "pngSHA256": "7214f5a4f1e9f31394e98c42abea3a51e0cfe03c7bd5d56aae7766f9ba6f769b"
+    },
+    {
+      "stage": "LastTile",
+      "body": {
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 9,
+        "quota": 1,
+        "phaseColor": 2,
+        "rendererCount": 13,
+        "family": "referencevault",
+        "rendering": "Proportional strips",
+        "counterStyle": "Required tile and remaining quantity",
+        "footprintPixels": {
+          "serializedVersion": "2",
+          "x": 21.999971389770508,
+          "y": 442.0,
+          "width": 300.4444580078125,
+          "height": 676.0
+        },
+        "drawnPixels": {
+          "serializedVersion": "2",
+          "x": 21.999971389770508,
+          "y": 442.0,
+          "width": 300.4444580078125,
+          "height": 676.0
+        },
+        "counterPixels": {
+          "serializedVersion": "2",
+          "x": 116.22221374511719,
+          "y": 746.0,
+          "width": 112.0,
+          "height": 68.0
+        },
+        "protectedArtworkSamples": 30,
+        "centerErrorPixels": 1.52587890625e-05,
+        "maximumHardwareAspectError": 2.0314959670031385e-07
+      },
+      "turn": 6,
+      "pngSHA256": "5c868e69279d2d28d3c5361198414ed79f4843088781c4d8c2dcf4d05451456c"
+    },
+    {
+      "stage": "Reveal",
+      "turn": 15,
+      "pngSHA256": "8230bd3a43efcbf1f0e95db7840cc16e4a79d9ab2dc36b7223f18c056178c237"
+    }
+  ],
+  "dualVaultPlayback": [
+    {
+      "level": 135,
+      "seed": 135023,
+      "checkedFrames": 559,
+      "powerFrames": 154,
+      "contactFrames": 475,
+      "photographedPhaseTurn": 3,
+      "survivingTurn": 0,
+      "survivingCheckpointRestored": false,
+      "firstOpened": "",
+      "survivingAnchor": "",
+      "settled": [
+        {
+          "turn": 0,
+          "locks": [
+            "5,4 tile2 × 8",
+            "0,0 tile4 × 12"
+          ]
+        },
+        {
+          "turn": 1,
+          "locks": [
+            "5,4 tile2 × 8",
+            "0,0 tile4 × 6"
+          ]
+        },
+        {
+          "turn": 2,
+          "locks": [
+            "5,4 tile2 × 2",
+            "0,0 tile4 × 3"
+          ]
+        },
+        {
+          "turn": 3,
+          "locks": [
+            "5,4 tile4 × 5",
+            "0,0 tile2 × 6"
+          ]
+        },
+        {
+          "turn": 4,
+          "locks": [
+            "5,4 tile1 × 9",
+            "0,0 tile2 × 6"
+          ]
+        },
+        {
+          "turn": 5,
+          "locks": [
+            "5,4 tile1 × 4",
+            "0,0 tile5 × 12"
+          ]
+        },
+        {
+          "turn": 6,
+          "locks": [
+            "5,4 tile1 × 2",
+            "0,0 tile5 × 5"
+          ]
+        },
+        {
+          "turn": 7,
+          "locks": []
+        }
+      ],
+      "replaySHA256": "3f0b0844b666997eca76612753a67130bacaf63e40f3df4b7055a12884693c4b",
+      "captures": [
+        {
+          "turn": 3,
+          "file": "Playback/Level135-QuotaPhase.webp",
+          "nativePngSHA256": "f4268a79db5d253ae4a71495f63f1aea643e8edaf848afab0a4827b8167ca1ee"
+        }
+      ]
+    },
+    {
+      "level": 205,
+      "seed": 205037,
+      "checkedFrames": 429,
+      "powerFrames": 78,
+      "contactFrames": 311,
+      "photographedPhaseTurn": 1,
+      "survivingTurn": 0,
+      "survivingCheckpointRestored": false,
+      "firstOpened": "",
+      "survivingAnchor": "",
+      "settled": [
+        {
+          "turn": 0,
+          "locks": [
+            "0,0 tile2 × 12",
+            "4,0 tile1 × 10"
+          ]
+        },
+        {
+          "turn": 1,
+          "locks": [
+            "0,0 tile2 × 9",
+            "4,0 tile4 × 9"
+          ]
+        },
+        {
+          "turn": 2,
+          "locks": [
+            "0,0 tile2 × 6",
+            "4,0 tile4 × 3"
+          ]
+        },
+        {
+          "turn": 3,
+          "locks": [
+            "0,0 tile5 × 9",
+            "4,0 tile4 × 3"
+          ]
+        },
+        {
+          "turn": 4,
+          "locks": [
+            "0,0 tile5 × 3",
+            "4,0 tile4 × 3"
+          ]
+        },
+        {
+          "turn": 5,
+          "locks": [
+            "0,0 tile5 × 3",
+            "4,0 tile4 × 3"
+          ]
+        },
+        {
+          "turn": 6,
+          "locks": [
+            "0,0 tile5 × 3",
+            "4,0 tile4 × 1"
+          ]
+        },
+        {
+          "turn": 7,
+          "locks": [
+            "0,0 tile5 × 3",
+            "4,0 tile4 × 1"
+          ]
+        },
+        {
+          "turn": 8,
+          "locks": [
+            "0,0 tile5 × 3",
+            "4,0 tile4 × 1"
+          ]
+        },
+        {
+          "turn": 9,
+          "locks": [
+            "0,0 tile5 × 3",
+            "4,0 tile4 × 1"
+          ]
+        },
+        {
+          "turn": 10,
+          "locks": []
+        }
+      ],
+      "replaySHA256": "eb4a5c17bb51b472f323274846bd97297a37b9925b642492bb5ff88870bb4012",
+      "captures": [
+        {
+          "turn": 1,
+          "file": "Playback/Level205-QuotaPhase.webp",
+          "nativePngSHA256": "65afdbae7fafb538def0d50bd2b55cf2f1f676309cbe74fd00a6e0a8137d96d7"
+        }
+      ]
+    },
+    {
+      "level": 250,
+      "seed": 250037,
+      "checkedFrames": 560,
+      "powerFrames": 175,
+      "contactFrames": 326,
+      "photographedPhaseTurn": 2,
+      "survivingTurn": 4,
+      "survivingCheckpointRestored": true,
+      "firstOpened": "3,6",
+      "survivingAnchor": "6,3",
+      "settled": [
+        {
+          "turn": 0,
+          "locks": [
+            "3,6 tile5 × 5",
+            "6,3 tile1 × 9"
+          ]
+        },
+        {
+          "turn": 1,
+          "locks": [
+            "3,6 tile5 × 1",
+            "6,3 tile1 × 9"
+          ]
+        },
+        {
+          "turn": 2,
+          "locks": [
+            "3,6 tile4 × 3",
+            "6,3 tile1 × 7"
+          ]
+        },
+        {
+          "turn": 3,
+          "locks": [
+            "3,6 tile4 × 3",
+            "6,3 tile1 × 2"
+          ]
+        },
+        {
+          "turn": 4,
+          "locks": [
+            "6,3 tile1 × 1"
+          ]
+        },
+        {
+          "turn": 5,
+          "locks": [
+            "6,3 tile5 × 3"
+          ]
+        },
+        {
+          "turn": 6,
+          "locks": [
+            "6,3 tile5 × 3"
+          ]
+        },
+        {
+          "turn": 7,
+          "locks": [
+            "6,3 tile5 × 3"
+          ]
+        },
+        {
+          "turn": 8,
+          "locks": []
+        }
+      ],
+      "replaySHA256": "a7299e51eb756bce760c2505b5ecdf75b19b5dfc36e123b48c2bf0b6c16a0215",
+      "captures": [
+        {
+          "turn": 2,
+          "file": "Playback/Level250-QuotaPhase.webp",
+          "nativePngSHA256": "5afcf208043ab563544cbfe05abd4cbc80643d140bad7453122d2327aaa23591"
+        },
+        {
+          "turn": 4,
+          "file": "Playback/Level250-SurvivingQuota.webp",
+          "nativePngSHA256": "88dd45dad998391df3614fc1fc7f765d4d7727b598534ed8cd715cfa7be0359f"
+        }
+      ]
+    },
+    {
+      "level": 295,
+      "seed": 295037,
+      "checkedFrames": 837,
+      "powerFrames": 334,
+      "contactFrames": 702,
+      "photographedPhaseTurn": 2,
+      "survivingTurn": 6,
+      "survivingCheckpointRestored": true,
+      "firstOpened": "4,0",
+      "survivingAnchor": "0,0",
+      "settled": [
+        {
+          "turn": 0,
+          "locks": [
+            "0,0 tile1 × 20",
+            "4,0 tile2 × 10"
+          ]
+        },
+        {
+          "turn": 1,
+          "locks": [
+            "0,0 tile1 × 8",
+            "4,0 tile2 × 10"
+          ]
+        },
+        {
+          "turn": 2,
+          "locks": [
+            "0,0 tile1 × 1",
+            "4,0 tile4 × 20"
+          ]
+        },
+        {
+          "turn": 3,
+          "locks": [
+            "0,0 tile5 × 34",
+            "4,0 tile4 × 15"
+          ]
+        },
+        {
+          "turn": 4,
+          "locks": [
+            "0,0 tile5 × 30",
+            "4,0 tile4 × 8"
+          ]
+        },
+        {
+          "turn": 5,
+          "locks": [
+            "0,0 tile5 × 29",
+            "4,0 tile4 × 2"
+          ]
+        },
+        {
+          "turn": 6,
+          "locks": [
+            "0,0 tile5 × 22"
+          ]
+        },
+        {
+          "turn": 7,
+          "locks": [
+            "0,0 tile5 × 6"
+          ]
+        },
+        {
+          "turn": 8,
+          "locks": []
+        }
+      ],
+      "replaySHA256": "f357c022ac3eb012f5db86df204ca247315898098f8da4d8946caa91236a3282",
+      "captures": [
+        {
+          "turn": 2,
+          "file": "Playback/Level295-QuotaPhase.webp",
+          "nativePngSHA256": "149ab04d94fd4f3823a31d2eaea6a66f4531bbb4efee3f68c519c554ffad3add"
+        },
+        {
+          "turn": 6,
+          "file": "Playback/Level295-SurvivingQuota.webp",
+          "nativePngSHA256": "1b35d88ba05e04f7b25c09afe2808c809cb247280fdfa09db12ee976d8e876f8"
+        }
+      ]
+    }
+  ],
+  "artifacts": {
+    "Before/Level015.png": "aed9aa37973a7867086717ffe1718211accaf65871841f9b62416f2171122141",
+    "Before/Level020.png": "9a3a9797ae42f94d8ef8d540485f28b86d741ce5107cc23fd3ffab1db82139c2",
+    "Before/Level055.png": "cfd006b0c812ee358d07b48bc051d028c088c02d9c82db5e995bf56ffe59e915",
+    "Before/Level120.webp": "1c12a420728d26a1817e13a5dde005ab2a809c4a6bd210c1c23ab9f731a41cce",
+    "Before/Level155.webp": "11b9c6f29d66ab0d084d998a8b3bbcab9c9171e3ce27ee5ccae735791a69e739",
+    "Before/Level180.webp": "768f3ead4b06b6ca3c6654f6adf52e36d2370fef0e88b3c777a498d01c0467ec",
+    "Before/Level205.webp": "f49c934c8b8f73210b330779e9e31885d3364d24b1b29e9f7a73e0606f6d53fa",
+    "Before/Level225.webp": "e9a9d1af10f0152c08614260c04dd510e61910d519d8f202a0beb0fb0a6dff85",
+    "Before/Level250.webp": "a75fff32a20a58344f38c993d721fb23abf19243bfb26c73a59f05a5f6ea216e",
+    "Before/Level260.webp": "9def57ad156d7ca89a2954c417dc03056ff409c531b46a7dee9f9c1d55788e2f",
+    "Before/Level270.webp": "f5c8264c0489afca87a6c4e10497199c3dae51a5f7b3926309ed2f58fcc44432",
+    "Before/Level295.webp": "8a88dae0fb0e3dfde5c40180b62b28338877b189c6108d1477dcc1bba042841b",
+    "Before/Sources.json": "4e8a457b35537e621d18915be49e2b35ff8f1d904522b6767d983eaf90e5eac3",
+    "Crops/Level015-After.webp": "82eda98c53564593368aec3eed69cfbc24e33626aac593510d7a2202d3774385",
+    "Crops/Level015-Before.webp": "424f57e2b1d0790439e23cfb7b95f805adc68c206c60d099f00f4f59924df398",
+    "Crops/Level020-After.webp": "4d088436f3313eaf29f86000562bd90dec54e175015650a3e6af5b3e99453e1f",
+    "Crops/Level020-Before.webp": "869d32c911a8e7cdea50b7226bb17e3e262e8aebd56f49d5180f7b4fbb235281",
+    "Crops/Level055-After.webp": "53be3d0e34af34847d10afc4fbd48e6c4671a91a1195810acc63d79ea081af8d",
+    "Crops/Level055-Before.webp": "0843c9111b6f05d21ac37d18b35cd05e4d4af8fad8e8eacf0218ebbe377ee3a3",
+    "Crops/Level120-After.webp": "84b23b14b21c071690e0fbc3c0fe1ec52d35ae41d8ca2df6440b7de8be59478c",
+    "Crops/Level120-Before.webp": "098ae15058daf6e8e616a83c295023e1c3bce073636bae30ef9ebd1f7e3dffff",
+    "Crops/Level135-QuotaOpening.webp": "cc110fe584fe3d604f6c9217678848979b10d796c9830e4847257ede372c1221",
+    "Crops/Level135-QuotaPhase.webp": "a95b15b8a4681041c2b00e8149a2c90ec5adc266345adf0744918b890f0d4162",
+    "Crops/Level155-After.webp": "abc8e486eb810fc6e569ae9fc4fd4ae61bf79a971feae2a404be1961b4bf8cdb",
+    "Crops/Level155-Before.webp": "0576d2401bd738e99438131ad67a804149a198421b8adf4839bc9d56b952ea81",
+    "Crops/Level180-After.webp": "f298f01c27885d089a337fd273f3ab70c0b95ac0bc88bb5825602b2e176b58cf",
+    "Crops/Level180-Before.webp": "64a3d76a64f5a9693bdcbe918aac381f141bd476de0ecae2944faa03094399cf",
+    "Crops/Level205-After.webp": "b03745094c29bbbd349e318c9f73b76d7b8b9fc4dc08910282b275f08491456e",
+    "Crops/Level205-Before.webp": "f3f556c9d0eefaa2afe05822bc012613aa6e46ef8a38cd2e166640fa2492c947",
+    "Crops/Level205-QuotaPhase.webp": "7b1f5303a97a3f750977df773eb1195630a345110025cdc5d39871e026c66bd3",
+    "Crops/Level225-After.webp": "a53ec9c3d394e4e3f96203a1ed8045ec7893eca94383563d2058f3a7b0fb3512",
+    "Crops/Level225-Before.webp": "c4e4abea42a31019b95a27e144a6c00a63f0f2ce012f08edcbd375e4d69ea697",
+    "Crops/Level250-After.webp": "d913cfc1e06038f69b502b1c7837673715fe5de41697cb470112a93962e258b8",
+    "Crops/Level250-Before.webp": "daaf715491d5a8fa5ebd781184190eb2f87f7233bba945f84a754b05cb0cc448",
+    "Crops/Level250-QuotaPhase.webp": "faea4392df3fcccf17ab3f99880594112decfedb8a0ca51b5a133aa401cfaa61",
+    "Crops/Level250-SurvivingQuota.webp": "ca213a310adf5b4a24ffa3afbaaf40aafc16011c291d32ea88e3158e5b7429f4",
+    "Crops/Level260-After.webp": "74d0253a07a0ee5c36697c98584e21fcf9c1f3f4df2a7d3002f6ae25c1177468",
+    "Crops/Level260-Before.webp": "9fa2f041280a3adc369a7d28a8454d29019e42924f983e1448eb8180035fae58",
+    "Crops/Level260-ChangedQuota.webp": "cd86d07863290ecb723741a02bf9ba10b777327e650c27ebfc071ddf0b24401b",
+    "Crops/Level260-LastTile.webp": "41f2f27a11f902ad17f1c5d309d5e05d2f7ab266ed6d2d30409c769ecfe1b854",
+    "Crops/Level260-Reveal.webp": "652e38aa203701553ea7804becc3a279b78fd23298100b1f225cc818a308c32a",
+    "Crops/Level270-After.webp": "c9166d8c767ff017450d15749cb10e805f82dac48ddaa9dfd4dc7609b287c826",
+    "Crops/Level270-Before.webp": "240f8334c0f166c61a2fb656ace93cc746a436c50783b5a20a5edc4f24ec0320",
+    "Crops/Level295-After.webp": "89bdb7d55540a7ed750a903b42e7995763fef2131735600173bcc838e02f7226",
+    "Crops/Level295-Before.webp": "71ca0d500d193c173d16b146b3c6f62067c58723ea05c939eff8c0b7be9b15bd",
+    "Crops/Level295-QuotaPhase.webp": "0fbd8b28a5328bb61a97dff5166745a96b7fde81356188b10fb9245ad3046119",
+    "Crops/Level295-SurvivingQuota.webp": "11a68600f9ef50dc5dc762e4247b8891610444c2c9d39e0c8ab1aa95d6452cbb",
+    "Gallery.html": "35ab94799eeb7fcf47bad842da60428660b57f2917bab5e7f73ad3cf20747a13",
+    "Openings/Level010.webp": "72b180b16f9d6dad7db93dffedaaf6cb9e6305b070bf1f6714bab45d332fa338",
+    "Openings/Level015.webp": "c3b17d63b692e178cca1f5fc32e64982e384558b1db021a97b9daa41fc40cbab",
+    "Openings/Level020.webp": "be4dcf588a54f03ab04990918ff8ad825481c7f7c39a8de712d615296bd5aeec",
+    "Openings/Level025.webp": "9d6b037ba40989e68495db7cdcbc6d9311f85ac4ebc2c61e5a0c613120f4086b",
+    "Openings/Level050.webp": "de363d8ef10ff7035161bb240ae9b0cf7fd3c16b550ae3542a4429239c284834",
+    "Openings/Level055.webp": "c5c6cfdda1e48ab373eb5fdf1a3178d90ac42baee6182b8ff896c91754be4180",
+    "Openings/Level095.webp": "bc4736857cbeb969c83ca345d63140554d6669a44eb14478fcacb15e3f49a429",
+    "Openings/Level115.webp": "14a65fd5d3b53d39f4f5151d3608391c7a056348671bdc96b50204bab05f42e0",
+    "Openings/Level120.webp": "13924e09dad922d120ec9c3acef695763e5d3e56545db43b8089715239ce619c",
+    "Openings/Level135.webp": "81c4a3acbb5479841be4fe1ad70f0080ea811f983cdb53417906036a258bc553",
+    "Openings/Level155.webp": "0433d3fae94f7de353681f35a188fbc912b7a053f9d89deaf6e1cc0d7c659334",
+    "Openings/Level165.webp": "81403e5e3d979a4bd1315d6398f834fac08da35173adcd5585cb51b532820d0c",
+    "Openings/Level180.webp": "0bed31223ec56e5de57a46931a5d9de1a366ec1bde05a460a01277ad48d4a979",
+    "Openings/Level205.webp": "f6a207b5970d1383b07d96c4c7c36f11948e447b4bd22ca34408c03613010f40",
+    "Openings/Level225.webp": "8fb784800f76d39d2d844f4f46d921c3c5f50283dc7390bf6797d1d2b23a6441",
+    "Openings/Level250.webp": "a33e21b7b02f64625f631204187be693f7cfe508dfa93b1e82362a6d04babd62",
+    "Openings/Level260.webp": "661fbf0d0ea3065f84a83747e2ef9932fcf1079ecc4959c1b5776cbda8e51ac0",
+    "Openings/Level270.webp": "0d8e252d87d8b918031e4d4c442318344e5768ac21b2ba72a5d37c8c06ac0dd9",
+    "Openings/Level295.webp": "42544dac55be657f13da6fd6dcaf50e8b36751864d346bee35809ce32c5ef047",
+    "Playback/Level135-QuotaPhase.webp": "4044738374e856e02e10b6a8800dba17e1ad1836655be4366510c5ec7af336b6",
+    "Playback/Level205-QuotaPhase.webp": "a2c106b229d35468a187e072820d5dcf96afa0e853b2bbb639490492c8d3e225",
+    "Playback/Level250-QuotaPhase.webp": "57b9c668fe6e12501342a7efbc8ba0f6d7fd8ffdea1e0985677425caecb1a6ae",
+    "Playback/Level250-SurvivingQuota.webp": "189b209204212e6f56b4ae85c9f898b79e294a63ed9703b2a768234a8f8155ee",
+    "Playback/Level260-ChangedQuota.webp": "f6e7ac409ac52f1abb4b8f02ed0baf22dbf50e63f169e2a85df464edd15147e6",
+    "Playback/Level260-LastTile.webp": "1d1b10411c13a8bfdcc2b47ffc78374be50db94160450a67f0018fea9b989cb7",
+    "Playback/Level260-Reveal.webp": "c95fa4abfbb5d9a6a5b2b5079e57592451460459f216c58091e5e2c3c8393b99",
+    "Playback/Level295-QuotaPhase.webp": "815358f19e4e2a34074ba660b4bceb1352c7998c4f4a32f576f578709657fcdb",
+    "Playback/Level295-SurvivingQuota.webp": "e673c6ddf4854e43557ddd120931e07233695b3f45a683a6405956d204dd7fa5"
+  }
+}

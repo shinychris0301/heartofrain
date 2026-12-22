@@ -47,7 +47,8 @@ namespace HeartOfTheRain.Verification
             if(!home.RewardPresentationForeground){
                 home.SendMessage("OnApplicationPause",false);home.SendMessage("OnApplicationFocus",true);
             }
-            var proceed=home.transform.Find("Chapter reward/Reward card/Continue")?.GetComponent<Button>();
+            var proceed=home.transform.Find("Chapter reward")?.GetComponentsInChildren<Button>()
+                .FirstOrDefault(button=>button.GetComponent<HomeControlLabel>()?.action=="continue");
             if(proceed&&proceed.interactable)ClickVisible(proceed);
         }
 

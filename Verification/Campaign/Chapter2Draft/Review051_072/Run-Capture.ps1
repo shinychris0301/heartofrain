@@ -10,8 +10,8 @@ $draft = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $project = Join-Path $root 'Unity'
 $shared = Join-Path $draft 'ReferenceReview073_100'
 $output = [IO.Path]::GetFullPath($OutputDirectory)
-if ([IO.Path]::GetPathRoot($root) -ne 'E:\' -or [IO.Path]::GetPathRoot($output) -ne 'E:\') {
-    throw 'The Unity project and its output must reside on E:.'
+if ([IO.Path]::GetPathRoot($root) -ne 'F:\' -or [IO.Path]::GetPathRoot($output) -ne 'F:\') {
+    throw 'The Unity project and its output must reside on F:.'
 }
 if (Test-Path -LiteralPath $output) { throw "Specify a fresh output directory. Found $output" }
 

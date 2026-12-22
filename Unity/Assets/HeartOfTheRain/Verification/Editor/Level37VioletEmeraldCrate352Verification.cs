@@ -28,7 +28,7 @@ namespace HeartOfTheRain.Verification {
         public static void Run(){
             var report=new Report();string output=Environment.GetEnvironmentVariable("HOTR_REVIEW352_OUTPUT");
             try{
-                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: output required",report);
+                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: output required",report);
                 var asset=AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HeartOfTheRain/Verification/Candidates/Level37_VioletEmeraldCrate352.json");
                 Need(asset!=null,"Level 37 candidate missing",report);
                 var level=JsonUtility.FromJson<LevelData>(asset.text);var board=new BoardModel(level);board.ValidateCampaignOpening();
@@ -82,7 +82,7 @@ namespace HeartOfTheRain.Verification {
                 Need(report.path!=null&&report.terminalVacant==0,"No checked Level 37 clear within 17 moves",report);
                 report.status="PASS_LEVEL37_CANDIDATE";
             }catch(Exception e){report.error=e.ToString();}
-            var full=Path.GetFullPath(output??"E:\\HOTR_BuildTemp\\Review352\\MissingOutput.json");
+            var full=Path.GetFullPath(output??"F:\\HOTR_BuildTemp\\Review352\\MissingOutput.json");
             Directory.CreateDirectory(Path.GetDirectoryName(full));File.WriteAllText(full,JsonUtility.ToJson(report,true));
             EditorApplication.Exit(report.status=="PASS_LEVEL37_CANDIDATE"?0:1);
         }

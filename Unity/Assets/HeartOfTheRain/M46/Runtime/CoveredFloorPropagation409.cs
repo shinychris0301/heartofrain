@@ -100,7 +100,7 @@ namespace HeartOfTheRain.M46 {
                 if(CoveredFloor.Add(pair.Key))GoalDelta("floor",-1);floorTimes409[pair.Key]=pair.Value;wave.Record(pair.Key,Level.columns,pair.Value);changed=true;
             }if(++passes>Active.Count*floorWaves409.Count+1)throw new InvalidOperationException("Floor transport did not converge");}while(changed);
         }
-        void FinishFloorWaves409(){
+        void FinishFloorWaves409(TurnResult turn){
             if(floorWaves409.Count==0)return;
             // A final bottle can seed the last planned power in a chain.
             if(TimedSyrupFloor)EvaluateFloorWaves409();
@@ -114,7 +114,15 @@ namespace HeartOfTheRain.M46 {
                 foreach(var wave in floorWaves409)wave.Step.floorChanges.RemoveAll(c=>cells.Contains(Key(c.x,c.y))||!best.ContainsKey(Key(c.x,c.y))||!object.ReferenceEquals(best[Key(c.x,c.y)],c));
             }
             void SetSnapshot(BoardSnapshot snapshot){snapshot.coveredFloorCells=cells.OrderBy(k=>k).Select(k=>new Cell(k%Level.columns,k/Level.columns)).ToArray();foreach(var g in snapshot.goals)if(g.family=="floor")g.count=Active.Count-cells.Count;}
-            foreach(var wave in floorWaves409){SetSnapshot(wave.Step.before);foreach(var c in wave.Step.floorChanges)cells.Add(Key(c.x,c.y));SetSnapshot(wave.Step.after);}
+            // A Mill Cart can break a Syrup Jar while a power chain resolves.
+            // Its spill belongs to the cart animation and is visible to later steps.
+            int first=turn.steps.IndexOf(floorWaves409[0].Step);
+            for(int i=first;i<turn.steps.Count;i++){
+                var step=turn.steps[i];
+                SetSnapshot(step.before);
+                foreach(var c in step.floorChanges)cells.Add(Key(c.x,c.y));
+                SetSnapshot(step.after);
+            }
             if(!cells.SetEquals(CoveredFloor))throw new InvalidOperationException("Floor snapshots lost a transported cell");ResetFloorWaves409();
         }
     }

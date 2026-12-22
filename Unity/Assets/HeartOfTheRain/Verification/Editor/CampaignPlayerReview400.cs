@@ -72,7 +72,7 @@ namespace HeartOfTheRain.Verification {
             var choices=board.LegalSwaps().Select(Swap).ToList();
             if(board.LaserOpeningPending442)
                 return choices.Where(a=>board.IsLaserOpeningSwap442(a.ax,a.ay,a.bx,a.by)).ToList();
-            foreach(var power in board.Pieces.Values.Where(p=>p.family=="power").OrderBy(p=>p.id))choices.Add(new Action{kind="tap",ax=power.x,ay=power.y});
+            foreach(var power in board.Pieces.Values.Where(board.CanActivatePower).OrderBy(p=>p.id))choices.Add(new Action{kind="tap",ax=power.x,ay=power.y});
             return choices;
         }
         static int ColorAt(BoardModel b,Action a,int x,int y){
@@ -129,6 +129,13 @@ namespace HeartOfTheRain.Verification {
             if(safe!=null)score+=matched.Count(k=>ColorAt(b,a,k%b.Level.columns,k/b.Level.columns)==safe.color)*3;
             if(origin?.family=="power"||partner?.family=="power")score+=5;
             return score;
+        }
+        internal static ReplayMove ChooseVisibleGesture(BoardModel board,System.Random tieBreaks){
+            var choices=Choices(board);
+            var selected=choices.Select(a=>new {action=a,score=VisibleScore(board,a)+tieBreaks.NextDouble()*2})
+                .OrderByDescending(entry=>entry.score).FirstOrDefault()?.action;
+            return selected==null?null:new ReplayMove{kind=selected.kind,ax=selected.ax,ay=selected.ay,
+                bx=selected.kind=="tap"?selected.ax:selected.bx,by=selected.kind=="tap"?selected.ay:selected.by};
         }
         static void Need(bool valid,string reason){if(!valid)throw new InvalidOperationException(reason);}
         static void CheckBoard(BoardModel board){

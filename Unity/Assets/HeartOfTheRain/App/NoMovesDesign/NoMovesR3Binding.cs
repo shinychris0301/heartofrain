@@ -25,7 +25,8 @@ namespace HeartOfTheRain.App.NoMoves {
             r3.FontRoles=art.fontRoles;
             r3.FallbackTitle=art.titleFont;
             r3.FallbackBody=art.bodyFont;
-            r3.SetPlayerAvatar(home.PlayerAvatar,home.PlayerAvatarMask);
+            r3.Dariya.sprite=art.hero;
+            r3.Dariya.enabled=art.hero;
             labels.WatchAd=ShowRewarded?NoMovesText.T("watchAd"):null;
             labels.AdStatus=Screen=="offer"?AdStatusText:null;
             // The existing catalog is a preview. Browse the 1,000-coin entry;

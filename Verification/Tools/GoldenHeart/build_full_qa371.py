@@ -2,7 +2,7 @@
 
 The clone is prepared by copying Release319/Game, then overlaying the current
 Unity/Assets/HeartOfTheRain tree. This script never prints or stores the signing
-password. All project, build, Gradle, temporary and APK paths are on E:.
+password. All project, build, Gradle, temporary and APK paths are on F:.
 """
 from __future__ import annotations
 
@@ -14,11 +14,11 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
-WORK = Path(r"E:\HOTR_BuildTemp\GoldenHeartFullQA371")
+WORK = Path(r"F:\HOTR_BuildTemp\GoldenHeartFullQA371")
 GAME = WORK / "Game"
 APK = WORK / "Builds" / "GoldenHeart_FullQA371_v320.apk"
 REPORT = ROOT / "Verification" / "Evidence" / "GoldenHeart" / "FullQA371"
-EDITOR = Path(r"E:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Unity.exe")
+EDITOR = Path(r"F:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Unity.exe")
 JDK = EDITOR.parent / "Data" / "PlaybackEngines" / "AndroidPlayer" / "OpenJDK"
 SDK = EDITOR.parent / "Data" / "PlaybackEngines" / "AndroidPlayer" / "SDK"
 CERT = "7257537a5b329cc5b018d93299d748404432c1b49f1b2388444ab843a4ba170d"
@@ -32,8 +32,8 @@ import manage_release_signing as signing  # noqa: E402
 def fail_if_unprepared() -> None:
     if not GAME.is_dir() or not EDITOR.is_file() or APK.exists():
         raise RuntimeError("Fresh isolated game and APK output required")
-    if any(path.drive.upper() != "E:" for path in (ROOT, WORK, GAME, APK, REPORT, EDITOR)):
-        raise RuntimeError("Project and build paths must stay on E:")
+    if any(path.drive.upper() != "F:" for path in (ROOT, WORK, GAME, APK, REPORT, EDITOR)):
+        raise RuntimeError("Project and build paths must stay on F:")
     source = ROOT / "Unity" / "Assets" / "HeartOfTheRain"
     target = GAME / "Assets" / "HeartOfTheRain"
     for relative in (
@@ -88,7 +88,7 @@ def main() -> int:
     env = {key: value for key, value in os.environ.items()
            if not key.upper().startswith("HOTR_") and not re.search(r"KEYSTORE|KEYALIAS|STOREPASS|KEYPASS", key, re.I)}
     env.update({
-        "GRADLE_USER_HOME": r"E:\HOTR_FontGradleCache",
+        "GRADLE_USER_HOME": r"F:\HOTR_FontGradleCache",
         "JAVA_HOME": str(JDK),
         "TEMP": str(WORK / "Temp"), "TMP": str(WORK / "Temp"), "TMPDIR": str(WORK / "Temp"),
         "HOTR_BUILD_CHANNEL": "direct_live",

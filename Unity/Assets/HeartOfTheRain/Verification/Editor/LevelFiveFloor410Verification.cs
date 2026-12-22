@@ -27,7 +27,7 @@ namespace HeartOfTheRain.Verification {
             }
             var state=b.Checkpoint();var copy=BoardModel.FromCheckpoint(b.Level,state);Need(JsonUtility.ToJson(copy.Checkpoint())==JsonUtility.ToJson(state),label+" exact checkpoint roundtrip");
         }
-        public static void Run(){string output=Environment.GetEnvironmentVariable("HOTR_REVIEW410_NATIVE_OUTPUT");if(string.IsNullOrEmpty(output)||!Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Explicit E: output required");report=new Report();int exit=1;
+        public static void Run(){string output=Environment.GetEnvironmentVariable("HOTR_REVIEW410_NATIVE_OUTPUT");if(string.IsNullOrEmpty(output)||!Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Explicit F: output required");report=new Report();int exit=1;
             try{
                 var assets=AssetDatabase.LoadAssetAtPath<M46Assets>("Assets/HeartOfTheRain/M48/M48Chapter01Boards.asset");var levels=assets.levels.Select(a=>JsonUtility.FromJson<LevelData>(a.text)).ToArray();var level=levels[4];
                 Need(level.globalLevel==5&&level.columns==9&&level.rows==11&&level.activeCells.Length==59,"Level 5 9x11 / 59-cell diamond");int[] widths={1,3,5,7,9,9,9,7,5,3,1};Need(Enumerable.Range(0,11).All(y=>level.activeCells.Count(c=>c.y==y)==widths[y]),"All eleven reference row widths match");

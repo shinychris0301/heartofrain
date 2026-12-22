@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "renderer": "GameplayScreen",
+  "width": 720,
+  "height": 1600,
+  "frames": [
+    {
+      "file": "LauncherMesh/Launcher-PodWake.webp",
+      "phase": "powerFall",
+      "level": 152,
+      "fragments": 163,
+      "visibleDraws": 286,
+      "eventTime": 2.707409381866455,
+      "phaseTime": 2.6374094486236572,
+      "originalSHA256": "34c1c585663f9109a3051b8193ca82a6671aac89492d4fefd1345570fba4c4b3",
+      "reviewSHA256": "126db645f373af248628e4332a09cca50604b18e9e47b629ebc82f34a25a32dd"
+    },
+    {
+      "file": "LauncherMesh/Launcher-PodContact.webp",
+      "phase": "powerFall",
+      "level": 152,
+      "fragments": 175,
+      "visibleDraws": 327,
+      "eventTime": 2.707409381866455,
+      "phaseTime": 2.8074092864990234,
+      "originalSHA256": "89495c7504e8f2347ee51cf6c3597d3e117c6b495d5e54f7af64d0eb6c89165d",
+      "reviewSHA256": "3573733f4e5f58e5e6392a4f9e19115dd818b29711aa2e75e44e13d7d0f565c3"
+    }
+  ],
+  "unity": "2022.3.62f3",
+  "graphics": "Windows Editor, Direct3D 11",
+  "geometryOverrideErrors": 0,
+  "captureLogSHA256": "e9ee777d33a4e16d68bfff87946b355369f3b270bf1c027b32a290d351427566",
+  "definitionSHA256": "1c4ba83063a2d91f1f2329f79d95723b922ef14e58120bfdf50dc594d4e1527c"
+}

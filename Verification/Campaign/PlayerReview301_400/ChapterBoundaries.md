@@ -1,0 +1,12 @@
+# Chapter boundary wins on Android
+
+The player cleared levels 350 and 400 with touchscreen gestures on the same Android 14 LDPlayer guest. Each case replayed a known successful native route from its original refill seed with zero starting boosters and zero inventory tools. These two targeted wins are additional to the independent difficulty attempts.
+
+| Level | Turns used | What appeared after the win | Durable progression |
+|---|---:|---|---|
+| 350 | 15 of 16 | Chapter 8 opening, chapter 7 chest and the Home button for level 351 | 350 completed and level 351 playable. [Chapter opening](ChapterBoundaries/L350/ChapterOpening.webp) · [Chest](ChapterBoundaries/L350/ChapterChest.webp) · [Home](ChapterBoundaries/L350/AfterChest.webp) |
+| 400 | 13 of 16 | Chapter 9 opening, chapter 8 chest and the campaign completion notice announcing a future version | 400 completed and 400 the last playable level. [Chapter opening](ChapterBoundaries/L400/ChapterOpening.webp) · [Chest](ChapterBoundaries/L400/ChapterChest.webp) · [Completion notice](ChapterBoundaries/L400/AfterChest.webp) |
+
+Both runs began with 2,500 coins and five lives. Each win awarded 50 coins and one star. Closing the illustrated story reader opened a chest with 1,000 coins, three of each of the four starting boosters and three of each of the four inventory tools. Pressing Continue confirmed the chest. The profiles retained 3,550 coins, five lives and the awarded inventory after closing and restarting the app. Each checksummed save contained one confirmed chapter grant and the original first-clear receipt. [Level 350 opening](ChapterBoundaries/L350/Opening.webp) · [Level 350 winning position](ChapterBoundaries/L350/WinningMove.webp) · [Level 400 opening](ChapterBoundaries/L400/Opening.webp) · [Level 400 winning position](ChapterBoundaries/L400/WinningMove.webp)
+
+The Android board fingerprint matched the native replay before every gesture and after every nonterminal gesture. At the final move the chapter flow removed the board before Android telemetry emitted the terminal fingerprint. The two durable first-clear receipts, story screens and chests establish the actual Android wins. The restart screenshots caught the launch splash. The persistence check read the saved wallet in each relaunched process. [Level 350 gestures, settlement and hashes](ChapterBoundaries/L350/Result.json) · [Level 400 gestures, settlement and hashes](ChapterBoundaries/L400/Result.json)

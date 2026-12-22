@@ -11,7 +11,7 @@ from PIL import Image, ImageStat
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-WORK = Path("E:/HOTR_BuildTemp/BoosterSpotlights364")
+WORK = Path("F:/HOTR_BuildTemp/BoosterSpotlights364")
 sys.path.insert(0, str(HERE.parent / "Integrated001_100"))
 import play_device as game
 

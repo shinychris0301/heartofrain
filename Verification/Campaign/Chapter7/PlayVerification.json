@@ -1,0 +1,328 @@
+{
+  "unity": "2022.3.62f3",
+  "dateUTC": "2026-12-10",
+  "status": "PASS",
+  "verify": {
+    "levels": 50,
+    "seedsPerLevel": 3,
+    "obstacleRules": true,
+    "chapterSettlement": true,
+    "logSHA256": "33dc9a3979330bafc40d44a21ff8f103eb233d36b22ebb71990148414d3ca48f"
+  },
+  "previousCampaign": {
+    "firstLevel": 151,
+    "lastLevel": 300,
+    "winningReplays": 450,
+    "logSHA256": "cc31934f0e57f7397d50e4ed1fc832816ec2e6260a4b5f9d50151773c908aa43"
+  },
+  "gameplayScreen": {
+    "renderer": "Unity GameplayScreen",
+    "mode": "Accelerated standard-route playback",
+    "won": 50,
+    "ordinaryMoves": 788,
+    "zeroRemainingGoals": true,
+    "logSHA256": "a539b9d8f4d6f93a6e85c90995f737f7535a2b94d9885f33e2f1047dc6ef4799",
+    "levels": [
+      {
+        "level": 301,
+        "used": 9,
+        "budget": 30,
+        "routeSHA256": "b1dbdc0c39e9a34cc2a425bf388f0711827ac8c9cdc48ab8bcca93302e26b20c"
+      },
+      {
+        "level": 302,
+        "used": 8,
+        "budget": 16,
+        "routeSHA256": "3a94a962457fa3cf972781dc40a99091c2f5f2a1d2c17ba11fece950d687568d"
+      },
+      {
+        "level": 303,
+        "used": 16,
+        "budget": 19,
+        "routeSHA256": "f1c5bb28af51c25c6d31a0b8be331bcd41192889ff02b2cdae5050559106767a"
+      },
+      {
+        "level": 304,
+        "used": 11,
+        "budget": 18,
+        "routeSHA256": "132059cf922210ca145e36be2c7c790dd0800097446ca8659bebb3fb768b2f2f"
+      },
+      {
+        "level": 305,
+        "used": 6,
+        "budget": 32,
+        "routeSHA256": "2edadb3c213b1deab6a1ceca33a618c52431a2f113601175d2cb66b7e55e026e"
+      },
+      {
+        "level": 306,
+        "used": 14,
+        "budget": 17,
+        "routeSHA256": "9d016e5a16abda5b053faedbe117494b4716ee373b9a5be436c03a58f8899fcb"
+      },
+      {
+        "level": 307,
+        "used": 15,
+        "budget": 16,
+        "routeSHA256": "25d3dab50b061cf932d613a22670f90d423e11a0d46fa6714ad9242abf10cc07"
+      },
+      {
+        "level": 308,
+        "used": 17,
+        "budget": 18,
+        "routeSHA256": "0eb038bc79da2698072a084e28fa533b5c3dedff89fa958052bc490d1918f5c2"
+      },
+      {
+        "level": 309,
+        "used": 19,
+        "budget": 21,
+        "routeSHA256": "4021b7b2960ce82834fcdfaaa5d36097207055d402baa854efdce0b785cbf023"
+      },
+      {
+        "level": 310,
+        "used": 15,
+        "budget": 25,
+        "routeSHA256": "a950f074e38a766d3788d295bef0efa7ecf6d21281a77758d1a0c9158503d543"
+      },
+      {
+        "level": 311,
+        "used": 21,
+        "budget": 23,
+        "routeSHA256": "ab6fd9da15783f0090bb4f1af55c0b7cf007f4da885f04fe2f751e46724c6aba"
+      },
+      {
+        "level": 312,
+        "used": 18,
+        "budget": 21,
+        "routeSHA256": "a1f18549df80b836b2a27dca0f2616d865791552c23148105806018a1d58a8c5"
+      },
+      {
+        "level": 313,
+        "used": 10,
+        "budget": 17,
+        "routeSHA256": "a7611e905a89ff51e6cf874927750337fd48d467f85e51e27479d00d04b5a98a"
+      },
+      {
+        "level": 314,
+        "used": 14,
+        "budget": 25,
+        "routeSHA256": "9582e330d9fd45c796daadd12f403558dec39c0e4a05066564e7b993b5d480f0"
+      },
+      {
+        "level": 315,
+        "used": 16,
+        "budget": 24,
+        "routeSHA256": "b0bed2c3b4647f30d3120b644480b65122ee8fbcdeb7198d51d37333afee29b6"
+      },
+      {
+        "level": 316,
+        "used": 12,
+        "budget": 16,
+        "routeSHA256": "4fb4227525a05cab2c18949170a1ae702d0f56acb0ddb6c480f2b3d894cf3331"
+      },
+      {
+        "level": 317,
+        "used": 23,
+        "budget": 25,
+        "routeSHA256": "b6867520cdc759d095bbe73ac10476b2b83bc8e96b043c910efeb1f2bedc49ec"
+      },
+      {
+        "level": 318,
+        "used": 9,
+        "budget": 18,
+        "routeSHA256": "4567e848b71ef346637f7a5f9211ff9c84412d423d54b50fb698201fd171b014"
+      },
+      {
+        "level": 319,
+        "used": 12,
+        "budget": 25,
+        "routeSHA256": "da62ffc77fe7196cbd4bd9297be67b900758ae313e316372c3bf1da10e3d753c"
+      },
+      {
+        "level": 320,
+        "used": 18,
+        "budget": 21,
+        "routeSHA256": "2c4aec8d700227cd3e21bdadbe55475ecdb7ef11b743deef7c5df729d05a204c"
+      },
+      {
+        "level": 321,
+        "used": 22,
+        "budget": 35,
+        "routeSHA256": "54ed005db19a7591470e9b6d0f65a27342047c905735a282fff26457d0c7793d"
+      },
+      {
+        "level": 322,
+        "used": 14,
+        "budget": 20,
+        "routeSHA256": "13d2ba6162ed15a356690d353ae8d5685d6fb663ac0c9c50dbcc22dd72d943a2"
+      },
+      {
+        "level": 323,
+        "used": 13,
+        "budget": 21,
+        "routeSHA256": "05fdd2041a08bbb16ac371cc586e53042220e3ec35431bb0873e278cf62e1f46"
+      },
+      {
+        "level": 324,
+        "used": 16,
+        "budget": 20,
+        "routeSHA256": "ab6ae3dea8ae85f4f8fb35abb94cd649a11811b6856403fdd3feea400b63c2cd"
+      },
+      {
+        "level": 325,
+        "used": 15,
+        "budget": 25,
+        "routeSHA256": "0a9bbecc0646231759ab2a1e1eaf2db3de1697a6db485befdde720387823faed"
+      },
+      {
+        "level": 326,
+        "used": 20,
+        "budget": 27,
+        "routeSHA256": "b0efac7d34da6174073e6d560405e6a854e3ee665ce6dc18ed0eab754dea1d31"
+      },
+      {
+        "level": 327,
+        "used": 21,
+        "budget": 24,
+        "routeSHA256": "5886630c5a91d31edd95e77e6fec3066f514e557f4fa61c86b964c9935693d64"
+      },
+      {
+        "level": 328,
+        "used": 14,
+        "budget": 24,
+        "routeSHA256": "a2455bbac660f79a7b78d6af842d5b194b0d14452e230b089ab89faf1354cdcf"
+      },
+      {
+        "level": 329,
+        "used": 18,
+        "budget": 24,
+        "routeSHA256": "e6fdc6b28f81197192ba033659ec08c69319045cf74b1cfabc352eb025a7d3f2"
+      },
+      {
+        "level": 330,
+        "used": 14,
+        "budget": 21,
+        "routeSHA256": "73e4671bbe30da5f98d5bbb783a8be1165ef926917138140f03bb5f7dbea4864"
+      },
+      {
+        "level": 331,
+        "used": 19,
+        "budget": 20,
+        "routeSHA256": "8d50b6b1fed0889f0a7ae3fa0aaeeeff9b904d70c0a9c220bd722fc9a1babb03"
+      },
+      {
+        "level": 332,
+        "used": 21,
+        "budget": 22,
+        "routeSHA256": "86a143e80c608f8cfcd0e8a9b497479d1db59d601ccb6d1c55567bc8dd806668"
+      },
+      {
+        "level": 333,
+        "used": 15,
+        "budget": 23,
+        "routeSHA256": "5a6329cee93423c88e7398e9707d4904b63a6154924fd273cea0417482d157de"
+      },
+      {
+        "level": 334,
+        "used": 11,
+        "budget": 17,
+        "routeSHA256": "bbd458b153bd11df55e9214fee64828a7056991aed94e415fc4a31dff1045240"
+      },
+      {
+        "level": 335,
+        "used": 21,
+        "budget": 24,
+        "routeSHA256": "a748ce7f301f420a28db5f57ed1b582391361c9db1598e2772beab319823b9ec"
+      },
+      {
+        "level": 336,
+        "used": 17,
+        "budget": 20,
+        "routeSHA256": "1a1b6103da94fb6d4abef9141f3da2160eaedea06dfa05903f23cdeace6eda75"
+      },
+      {
+        "level": 337,
+        "used": 19,
+        "budget": 24,
+        "routeSHA256": "d940340c5a4aa243e780ac084b8ef3fdcdb4612004c46d64ab51812b420d0aca"
+      },
+      {
+        "level": 338,
+        "used": 13,
+        "budget": 24,
+        "routeSHA256": "f3cfa8792da2cbb7e7a0f6850080d96b3f4853e6e8a092e9be398a87c95039f6"
+      },
+      {
+        "level": 339,
+        "used": 19,
+        "budget": 23,
+        "routeSHA256": "e8319c4e194381a42ee0157fd3da4974cfc7e30d89c915a8ec5ab08fcee8e74f"
+      },
+      {
+        "level": 340,
+        "used": 13,
+        "budget": 21,
+        "routeSHA256": "6dd93aa72e656ceb65fe29a3feca1875569c11b67bb9594983420b8b70bf3bfe"
+      },
+      {
+        "level": 341,
+        "used": 16,
+        "budget": 24,
+        "routeSHA256": "72d1de9dbf2463481455b68c96c72e0b89ebb84709013d63f20d51b930467569"
+      },
+      {
+        "level": 342,
+        "used": 22,
+        "budget": 24,
+        "routeSHA256": "eb3b92b0e921eee316c871011ec008c43cd148096c7ff16974bf5e32a5a9f3dd"
+      },
+      {
+        "level": 343,
+        "used": 17,
+        "budget": 17,
+        "routeSHA256": "119408f962a42a625b4955c803fe9d680908a414a1a3aefd2c3dcc1e459d8caf"
+      },
+      {
+        "level": 344,
+        "used": 17,
+        "budget": 23,
+        "routeSHA256": "238b21e961fdd50a53befa38359dbd440e08c3e676ec538ca59c0180ba1a907b"
+      },
+      {
+        "level": 345,
+        "used": 16,
+        "budget": 24,
+        "routeSHA256": "6ae968ad47c14b36dca11a44891ede5ef31716e9342ad0fd718dcfefeb0c59f7"
+      },
+      {
+        "level": 346,
+        "used": 21,
+        "budget": 23,
+        "routeSHA256": "d32f876ca0dd6681fbab9925d9ae534a230e8af70b014f4647aaca3ce1b5d674"
+      },
+      {
+        "level": 347,
+        "used": 16,
+        "budget": 19,
+        "routeSHA256": "42cd7a16e29cd53b5b99481bf2172976b1cc8466bdc463cfaffbfaf9805eabc3"
+      },
+      {
+        "level": 348,
+        "used": 18,
+        "budget": 21,
+        "routeSHA256": "9ac90df93b1746b2631c2fcf4e7832eb9ee8dfd4b64509d16961f478fe85455f"
+      },
+      {
+        "level": 349,
+        "used": 14,
+        "budget": 19,
+        "routeSHA256": "016f34bebc69596728a94fcffad75c7e70a7e5a0858d3c078db0f46d18d21450"
+      },
+      {
+        "level": 350,
+        "used": 13,
+        "budget": 16,
+        "routeSHA256": "ab83675621b8171069271fae22b48fe5440471d032f383dd0ef099f3b8281305"
+      }
+    ]
+  }
+}

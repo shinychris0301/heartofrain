@@ -21,12 +21,13 @@ namespace HeartOfTheRain.M46
         readonly ReviewPlan plan;
         readonly int x, y;
         readonly bool rocket, vertical;
-        readonly float launch, approach;
+        readonly float launch, approach, durationScale;
         internal float DurationAdded { get; private set; }
 
         internal TurtlePayloadTiming(ReviewPlan plan)
         {
             this.plan = plan;
+            durationScale = BoardPlayback.PowerDurationScale(plan);
             x = plan.originX;
             y = plan.originY;
             rocket = plan.kind == 4 || plan.kind == 5;
@@ -50,7 +51,7 @@ namespace HeartOfTheRain.M46
         {
             int lane = Lane(cx, cy);
             float previous = lane >= 0 ? laneDelay[lane] : 0;
-            float delay = Math.Max(0, ready - natural - previous);
+            float delay = Math.Max(0, (ready - natural) / durationScale - previous);
             if (delay > .00001f && lane >= 0)
             {
                 approaches[lane].Add((Math.Max(launch, time - approach), time, delay));
@@ -231,6 +232,9 @@ namespace HeartOfTheRain.M46
                 removed = step.removed.Select(r => new Removed { piece = r.piece, time = RemovalTime(r), cause = r.cause }).ToList(),
                 collections = step.collections.Select(Collection).ToList(),
                 floorChanges = step.floorChanges.Select(f => new FloorCover { x = f.x, y = f.y, time = ContactTime(f.x, f.y, f.time) }).ToList(),
+                winterChanges = step.winterChanges?.Select(c => c.AtTime(ContactTime(c.x, c.y, c.time))).ToList(),
+                petalChanges = step.petalChanges?.Select(p => p.AtTime((p.placed || p.swept) && damageDelay.TryGetValue(p.sourceId, out float delay)
+                    ? p.time + delay : ContactTime(p.x, p.y, p.time))).ToList(),
                 obstacleContacts = step.obstacleContacts.Select(c => new Contact { x = c.x, y = c.y, activation = c.activation,
                     adjacentColorClear = c.adjacentColorClear, color = c.color, time = ContactTime(c.x, c.y, c.time) }).ToList()
             };
@@ -438,7 +442,7 @@ namespace HeartOfTheRain.M46
                 foreach(var removed in step.removed){
                     float time=When(removed.time);
                     merged.removed.Add(new Removed{piece=removed.piece,time=time,cause=removed.cause});
-                    float hold=step.kind=="match"||removed.cause=="turtle_power"?RemovalBodyHold(removed):removed.cause=="obstacle"?(removed.piece.family=="cabinet"?.8f:.24f):.04f;
+                    float hold=step.kind=="match"||removed.cause=="turtle_power"||removed.cause=="reel_retract"?RemovalBodyHold(removed):removed.cause=="obstacle"?(removed.piece.family=="cabinet"?.8f:.24f):.04f;
                     Owner(removed.piece.id,removed.piece.x,removed.piece.y,time+hold,step.before);
                 }
                 foreach(var damage in step.damage){
@@ -447,11 +451,14 @@ namespace HeartOfTheRain.M46
                         beforeCoverHP=damage.beforeCoverHP,afterCoverHP=damage.afterCoverHP,beforeColor=damage.beforeColor,afterColor=damage.afterColor,time=time,activation=damage.activation});
                     lastDamage[damage.id]=time;Owner(damage.id,damage.x,damage.y,time+(damage.family=="crystal"?.24f:.12f),step.before);
                     if(damage.beforeCoverHP>0){coverReady[damage.id]=time+.8f;end=Math.Max(end,time+.8f);}
+                    if(BoardModel.ChapterFourFamily(damage.family))end=Math.Max(end,time+.66f);
                 }
                 foreach(var made in step.created)merged.created.Add(made);
                 foreach(var collection in step.collections)merged.collections.Add(new GoalCollection{x=collection.x,y=collection.y,family=collection.family,
                     amount=collection.amount,color=collection.color,launch=When(collection.launch),arrival=When(collection.arrival),offsetX=collection.offsetX,offsetY=collection.offsetY});
                 foreach(var floor in step.floorChanges)merged.floorChanges.Add(new FloorCover{x=floor.x,y=floor.y,time=When(floor.time)});
+                if (step.winterChanges != null) MergeWinterEvents(merged,track,geometry,Release,coverReady,ref end);
+                if(step.petalChanges!=null){if(merged.petalChanges==null)merged.petalChanges=new List<PetalChange>();foreach(var change in step.petalChanges){float time=When(change.time);merged.petalChanges.Add(change.AtTime(time));end=Math.Max(end,time+.23f);}}
                 foreach(var contact in step.obstacleContacts){
                     float time=When(contact.time);
                     merged.obstacleContacts.Add(new Contact{x=contact.x,y=contact.y,time=time,activation=contact.activation,color=contact.color,adjacentColorClear=contact.adjacentColorClear});
@@ -566,7 +573,7 @@ namespace HeartOfTheRain.M46
                 bool simultaneous=simultaneousReleases.TryGetValue(step,out float lead);
                 if(!simultaneous)lead=LeadIn(step,child);
                 var plan=step.powerPlan;
-                float windup=ComboWindup(plan),atStep=step.kind=="power"?step.triggerTime:0;
+                float windup=ComboWindup(plan),durationScale=PowerDurationScale(plan),windupScale=ComboWindupScale(plan),atStep=step.kind=="power"?step.triggerTime:0;
                 var item=step.turtlePowerTrigger;
                 bool consumedItem=step.powerSourceSnapshot?.id>0&&item!=null;
                 bool itemCrossing=consumedItem&&!item.alreadyQueued;
@@ -599,7 +606,7 @@ namespace HeartOfTheRain.M46
                 float startupAt=atStep;
                 float earliestDelayedContact=float.PositiveInfinity;
                 void WaitForContact(float ready,float rawTime,float gap=0){
-                    float requiredStart=ready-Local(rawTime,lead,windup)+gap;
+                    float requiredStart=ready-ClockTime(rawTime,lead,0,0,windup,durationScale,windupScale)+gap;
                     if((turtleChain||simultaneous)&&requiredStart>startupAt)
                         earliestDelayedContact=Math.Min(earliestDelayedContact,rawTime);
                     atStep=Math.Max(atStep,requiredStart);
@@ -630,7 +637,7 @@ namespace HeartOfTheRain.M46
                             if(reservation.source!=ownRoll)ready=Math.Max(ready,reservation.ready);
                         var target=step.before.pieces.FirstOrDefault(piece=>piece.x==contact.x&&piece.y==contact.y);
                         if(target!=null&&arrivals.TryGetValue(target.id,out float arrival))ready=Math.Max(ready,arrival);
-                        if(independent)payload.WaitFor(contact.x,contact.y,contact.time,startupAt+Local(contact.time,lead,windup),ready);
+                        if(independent)payload.WaitFor(contact.x,contact.y,contact.time,startupAt+ClockTime(contact.time,lead,0,0,windup,durationScale,windupScale),ready);
                         else if(ready>0)WaitForContact(ready,contact.time);
                     }
                 }
@@ -655,9 +662,10 @@ namespace HeartOfTheRain.M46
                     float ready=float.NegativeInfinity;
                     if(lastDamage.TryGetValue(hit.id,out float previous))ready=previous+.001f;
                     if(coverReady.TryGetValue(hit.id,out float covered))ready=Math.Max(ready,covered);
-                    return ready-track.start+track.leadIn;
+                    return TrackAge(track,ready);
                 }
-                var shown=DeferSharedHits(payload?.Retimed(step,EarliestLauncherImpact)??step,track,lastDamage,coverReady);
+                var shown=DeferSharedHits(payload?.Retimed(step,EarliestLauncherImpact)??step,track,lastDamage,coverReady,
+                    geometry.IsChapterTen?merged.petalChanges:null);
                 if(!ReferenceEquals(shown,step))track.view=shown;
                 var clock=new PowerClock{model=step.triggerTime,track=track};
                 foreach(var source in step.removed.Where(removed=>removed.cause=="source"))parents[source.piece.id]=clock;
@@ -669,7 +677,7 @@ namespace HeartOfTheRain.M46
                         Release(contact.x,contact.y,TrackTime(track,when)+.04f);
                     }
                     foreach(var power in plan.powers??new ReviewPower[0])Release(power.x,power.y,TrackTime(track,power.end)+.025f);
-                    if(plan.kind==7)Release(plan.originX,plan.originY,TrackTime(track,plan.primary)+8f/60);
+                    if(plan.kind==7)Release(plan.originX,plan.originY,TrackTime(track,plan.primary+8f/60));
                     if(plan.kind==11||plan.kind==16)Release(plan.originX,plan.originY,TrackTime(track,32f/30)+.12f);
                     end=Math.Max(end,TrackTime(track,plan.primary)+.04f);
                 }else if(step.booster!=null)foreach(var contact in step.booster.contacts)Release(contact.x,contact.y,atStep+contact.time+.04f);

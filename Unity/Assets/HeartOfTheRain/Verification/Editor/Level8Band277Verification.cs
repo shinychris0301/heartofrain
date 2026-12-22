@@ -26,9 +26,9 @@ namespace HeartOfTheRain.Verification {
         public static void Run(){
             var report=new Result();string output=Environment.GetEnvironmentVariable("HOTR_REVIEW277_OUTPUT");
             try{
-                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: report path required");
+                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: report path required");
                 var source=Path.GetFullPath("../Verification/Campaign/Review277/C01_L008_Candidate.json");
-                Need(source.StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: candidate path required");
+                Need(source.StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: candidate path required");
                 var active=AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HeartOfTheRain/M47/Data/Levels/C01_L008.json");
                 var bank=AssetDatabase.LoadAssetAtPath<M46Assets>("Assets/HeartOfTheRain/M48/M48Chapter01Boards.asset");
                 Need(active&&bank&&bank.levels.Length==50&&bank.levels[7]==active&&

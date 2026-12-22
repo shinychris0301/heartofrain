@@ -1,4 +1,4 @@
-"""Lock-held ASGI rehearsal on an E: schema126 copy; never binds a listener.
+"""Lock-held ASGI rehearsal on an F: schema126 copy; never binds a listener.
 
 This context refuses the hosted authority path, does no migration, and accepts
 no production permit. Its sole purpose is exercising the real HTTP/service
@@ -105,14 +105,14 @@ def _preflight(database, registry, catalog):
 @contextmanager
 def open_isolated_campaign_application(database_path, catalog_path, registry,
                                        commerce_config_path, *, clock=None):
-    """Yield a real ASGI app on a disposable E: copy; never open a socket."""
+    """Yield a real ASGI app on a disposable F: copy; never open a socket."""
     database = Path(database_path).resolve()
     catalog_file = Path(catalog_path).resolve()
     commerce_file = Path(commerce_config_path).resolve()
-    if (database.drive.upper() != 'E:' or not database.is_relative_to(_CACHE)
+    if (database.drive.upper() != 'F:' or not database.is_relative_to(_CACHE)
             or not database.is_file() or not catalog_file.is_file()
             or not commerce_file.is_file() or not commerce_file.is_relative_to(_CACHE)):
-        raise RuntimeError('isolated_campaign_e_drive_copy_required')
+        raise RuntimeError('isolated_campaign_f_drive_copy_required')
     catalog = LevelCatalog.model_validate_json(catalog_file.read_bytes())
     commerce = json.loads(commerce_file.read_text(encoding='utf-8-sig'))
     if commerce.get('verificationMode') != 'sdk_client_reported' or commerce.get('enabled') is not False:

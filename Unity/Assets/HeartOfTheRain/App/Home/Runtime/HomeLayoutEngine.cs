@@ -63,11 +63,15 @@ namespace HeartOfTheRain.App.Home
         static void Event(HomeFrame f,string id,string icon,string name,string status,float x,float y,float w,float h,
             bool dimIcon=false,string action=null)
         {
-            Group(f,id,x,y,w,h,action??id,GameLocale.T(name)+", "+GameLocale.T(status));
+            bool hasStatus = !string.IsNullOrWhiteSpace(status);
+            string label = GameLocale.T(name);
+            if (hasStatus) label += ", " + GameLocale.T(status);
+            Group(f,id,x,y,w,h,action??id,label);
             float ah=Math.Min(h,w*1.13f),aw=ah/1.13f,ox=(w-aw)/2;
             float plate=aw*.76f;
             Sprite(f,id+"-art",id,"PrizeWheelMedallion",ox+(aw-plate)/2,ah*.125f,plate,plate,false,true);
-            Sprite(f,id+"-status-art",id,"R3_Header",ox+aw*.115f,ah*.792f,aw*.77f,ah*.199f);
+            if (hasStatus)
+                Sprite(f,id+"-status-art",id,"R3_Header",ox+aw*.115f,ah*.792f,aw*.77f,ah*.199f);
             Sprite(f,id+"-front",id,"R3_Ribbon",ox-aw*.012f,ah*.619f,aw*1.024f,ah*.246f);
             float iconWidth=aw*.86f,iconHeight=ah*.602f,iconY=ah*.021f;
             if(action=="prize-wheel")
@@ -82,8 +86,9 @@ namespace HeartOfTheRain.App.Home
                 if(dimIcon)image.color="#FFFFFFA6";
             }
             Text(f,id+"-title",id,name,ox+aw*.04f,ah*.635f,aw*.92f,ah*.145f,(int)Math.Round(aw*.145f),"#09182A",false);
-            Text(f,id+"-status",id,status,ox+aw*.14f,ah*.82f,aw*.72f,ah*.145f,(int)Math.Round(aw*.149f),
-                status=="Ready"?"#D7FFD1":"#FFFFFF");
+            if (hasStatus)
+                Text(f,id+"-status",id,status,ox+aw*.14f,ah*.82f,aw*.72f,ah*.145f,(int)Math.Round(aw*.149f),
+                    status=="Ready"?"#D7FFD1":"#FFFFFF");
         }
         static void RewardedEvent(HomeFrame f,string id,HomeState state,float x,float y,float w,float h)
         {

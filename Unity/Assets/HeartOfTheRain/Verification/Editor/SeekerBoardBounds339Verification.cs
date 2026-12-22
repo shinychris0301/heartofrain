@@ -78,8 +78,8 @@ namespace HeartOfTheRain.Verification {
             var report=new Report();
             void Check(bool okay,string message){report.checks++;if(!okay)throw new InvalidOperationException(message);}
             string path=Environment.GetEnvironmentVariable("HOTR_REVIEW339_OUTPUT");
-            if(string.IsNullOrWhiteSpace(path)||!Path.GetFullPath(path).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase)){
-                Debug.LogError("E: verification output required");EditorApplication.Exit(1);return;
+            if(string.IsNullOrWhiteSpace(path)||!Path.GetFullPath(path).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase)){
+                Debug.LogError("F: verification output required");EditorApplication.Exit(1);return;
             }
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             try{

@@ -50,13 +50,15 @@ namespace HeartOfTheRain.Verification {
                 report.third=CreatedSeeker(third);
                 Check(third.accepted&&report.third==11,"Third square did not return to Rain Seeker",report);
                 Check(thirdBoard.Checkpoint().seekerBirthCount==3,"Three births did not advance sequence exactly three times",report);
-                var unsupported=new BoardModel(level);
-                Check(unsupported.InjectReviewPower(3,4,16)&&unsupported.InjectReviewPower(4,4,16),"Golden pair fixture invalid",report);
-                var before=JsonUtility.ToJson(unsupported.Snapshot());
-                Check(!unsupported.Swap(3,4,4,4).accepted&&before==JsonUtility.ToJson(unsupported.Snapshot()),"Golden + Golden unexpectedly gained a rule",report);
+                var goldenPair=new BoardModel(level);
+                Check(goldenPair.InjectReviewPower(3,4,16)&&goldenPair.InjectReviewPower(4,4,16),"Golden pair fixture invalid",report);
+                var combined=goldenPair.Swap(3,4,4,4);
+                var pairPlan=combined.steps.FirstOrDefault(s=>s.powerPlan!=null)?.powerPlan;
+                Check(combined.accepted&&pairPlan?.kind==BoardModel.DoubleGoldenSeekerCombo&&pairPlan.createdSeekers==5&&
+                    pairPlan.flights.Length==5&&pairPlan.flights.All(f=>f.golden),"Two Golden Seekers launch five Golden children",report);
                 var ui=AssetDatabase.LoadAssetAtPath<GameplayUIAssets>("Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset");
-                Check(ui!=null&&ui.boards!=null&&ui.boards.levels.Length==50,"Authored Chapter 1 boards missing",report);
-                foreach(var source in ui.boards.levels) {
+                Check(ui!=null&&ui.boards!=null&&ui.boards.levels.Length>=50,"Authored Chapter 1 boards missing",report);
+                foreach(var source in ui.boards.levels.Take(50)) {
                     var campaign=new BoardModel(JsonUtility.FromJson<LevelData>(source.text));
                     TurnResult result;
                     if(campaign.OpeningHammerPending)

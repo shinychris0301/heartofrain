@@ -2,6 +2,7 @@ using UnityEngine;
 namespace HeartOfTheRain.App.GameplayLoading {
     public sealed class GameplayLoadingAssets:ScriptableObject {
         public Sprite[] sprites;
+        public Sprite rainSeeker;
         public Sprite Find(string name){if(sprites!=null)foreach(var s in sprites)if(s&&s.name==name)return s;return null;}
         public static GameplayLoadingAssets Load()=>Resources.Load<GameplayLoadingAssets>("HOTR_GameplayLoading/Design");
         public static ResourceRequest LoadAsync()=>Resources.LoadAsync<GameplayLoadingAssets>("HOTR_GameplayLoading/Design");

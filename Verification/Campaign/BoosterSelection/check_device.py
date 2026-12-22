@@ -11,7 +11,7 @@ from PIL import Image, ImageStat
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-WORK = Path("E:/HOTR_BuildTemp/BoosterSelection365")
+WORK = Path("F:/HOTR_BuildTemp/BoosterSelection365")
 OLD = HERE.parent / "BoosterSpotlights"
 OUTPUT = HERE
 DEVICE_MODEL = b"BoosterFocus"
@@ -62,8 +62,8 @@ def patch(x, y, radius=12):
 
 def fixture(level):
     if level == 12:
-        return Path("E:/HOTR_BuildTemp/Level012TutorialUser/Profile/profile.json")
-    return Path("E:/HOTR_BuildTemp/BoosterSpotlights364/Profiles") / str(level) / "profile.json"
+        return Path("F:/HOTR_BuildTemp/Level012TutorialUser/Profile/profile.json")
+    return Path("F:/HOTR_BuildTemp/BoosterSpotlights364/Profiles") / str(level) / "profile.json"
 
 
 def enter(level):
@@ -128,7 +128,7 @@ def stocked(base, data):
     assert all(.87 < ratio(normal,base,patch(111+175*i,1476)) < 1.13 for i in range(4))
     panel(0)
     tap(815,1476)
-    gear = Image.open("E:/HOTR_BuildTemp/HammerTarget363/ControlSettings.webp")
+    gear = Image.open("F:/HOTR_BuildTemp/HammerTarget363/ControlSettings.webp")
     wait(lambda im: visuals.distance(im,gear,[(735,993,850,1102),(740,1130,851,1230)]) < 25, "Settings")
     tap(815,1476)
     wait(lambda im: ratio(im,base,HEADER) > .9 and visuals.moves(im)==30, "Resume")

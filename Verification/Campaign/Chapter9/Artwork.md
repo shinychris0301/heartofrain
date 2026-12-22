@@ -1,0 +1,19 @@
+# Chapter 9 artwork
+
+The built-in imagegen tool generated one original transparent atlas. Four single sprites were extracted for [the Unity resource folder](../../../Unity/Assets/HeartOfTheRain/Resources/HOTR_ChapterNine/). Each image has a centered pivot, alpha transparency and one world unit per sprite. The Blueprint is 512 pixels square. The three smaller pieces are 256 pixels square.
+
+| Snow | Snowman | Blueprint | Pin |
+|---|---|---|---|
+| ![Snow](../../../Unity/Assets/HeartOfTheRain/Resources/HOTR_ChapterNine/snow.png) | ![Snowman](../../../Unity/Assets/HeartOfTheRain/Resources/HOTR_ChapterNine/snow_figure.png) | ![Blueprint](../../../Unity/Assets/HeartOfTheRain/Resources/HOTR_ChapterNine/blueprint.png) | ![Pin](../../../Unity/Assets/HeartOfTheRain/Resources/HOTR_ChapterNine/blueprint_pin.png) |
+
+## Animation pieces
+
+The snowman sends portions of the approved hat, mitten, scarf and carrot into separate arcs. [WinterArt.cs](../../../Unity/Assets/HeartOfTheRain/M48/Runtime/WinterArt.cs) draws a shared 448 × 56 texture for ice, powder, soft shadows, rings, brass, sparkles, flakes and curled paper. [ChapterNinePresentation.cs](../../../Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterNinePresentation.cs) shades the paired rolls in ivory, teal and brass. [ChapterNineImpactEffects.cs](../../../Unity/Assets/HeartOfTheRain/M48/Runtime/ChapterNineImpactEffects.cs) controls the timing and trajectories. These effects use the existing 2D board renderer. The four source illustrations and their import settings are unchanged.
+
+## Generation prompt
+
+Single production-ready game sprite atlas, square canvas exactly 2 by 2 matrix, four original game pieces on genuine transparent alpha. NO visible grid between objects, no captions. Strict layout. Every quadrant is an independent sprite, each has fully transparent margins on all sides. Leave center axes entirely blank. Each of four objects nearly fills 85 percent of its own quadrant, equal scale. Sharp, lovingly hand-painted polished 3D casual puzzle game props inspired by Murom in winter, warm bronze and rich teal enamel with glints of sunlight from upper-left. Strong simple silhouettes, beautiful edge bevel highlights, front view orthographic. Texture detail with strong readability at 70 pixels. No scenery, no typography, no shadow outside each piece.
+TOP LEFT centered at (25%,25%): one very cute chubby two-ball SNOWMAN figure, bright white snow and blue shaded contours, coal smile and eyes, carrot nose, short stick arms and mittens, knitted deep teal winter hat with golden embroidery and red pompom, scarf of cranberry red. Front-facing, see entire snowman.
+TOP RIGHT centered at (75%,25%): one square snow tile. A solid, thick, plump cushion of fresh white snow powdered with frost, very subtly softened square corners, icy cyan-blue under-lip at edges, a few blue shadow dimples and white sparkles, broad clean almost white center. Perfect square straight-on view without perspective. No snowman, no frame or symbols.
+BOTTOM LEFT centered at (25%,75%): one flat square unfolded architectural blueprint on rich midnight peacock blue paper, subtle pale blue drafting grid across it, central fine gold etched illustration of a village timber bridge with a little steeple, restrained double gilded line border with four corner filigree accents. NO PINS, no scroll handles. Perfect straight aligned square edges, straight on front view like a single textile swatch, no perspective. Faint architecture not too busy.
+BOTTOM RIGHT centered at (75%,75%): one single glossy amber-red brass pushpin, round large shiny orange enamel cabochon head with thick warm yellow gold bezel and a short silver spike angled down left. Viewed in a slight angle from the top, like a fat thumbtack on a map, saturated orange and golden specular glints, isolated single pin, no board. Absolutely no extra assets. Each fully separated by invisible background.

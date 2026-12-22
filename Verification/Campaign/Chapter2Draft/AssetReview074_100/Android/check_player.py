@@ -13,7 +13,7 @@ def play(run, serial, first, last, retry_seed):
     evidence = run / "Evidence"
     device = evidence / (f"Retry{first}_{retry_seed}" if retry_seed else "Touch")
     device.mkdir(exist_ok=True)
-    adb = ["E:/AndroidDev/Sdk/platform-tools/adb.exe", "-s", serial]
+    adb = ["F:/AndroidDev/Sdk/platform-tools/adb.exe", "-s", serial]
 
     def call(*args, timeout=90, check=True):
         result = subprocess.run([*adb, *map(str, args)], capture_output=True, timeout=timeout)

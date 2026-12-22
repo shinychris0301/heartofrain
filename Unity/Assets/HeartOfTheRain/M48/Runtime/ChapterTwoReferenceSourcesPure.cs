@@ -9,7 +9,7 @@ namespace HeartOfTheRain.M46
         // goal remains valid before the first bottle creates a source, and after
         // the last bottle has retired. The authored definition is the authority.
         bool ReferenceSourceFloorPending => Level.chapterTwoReferenceVersion == 1 &&
-            Goals.ContainsKey("floor") && (Level.obstacles.Any(obstacle => obstacle.family == "syrupbottle") || Level.IsChapterThree && Level.referenceVault?.payload?.Any(p => p.family == "syrupbottle")==true);
+            Goals.ContainsKey("floor") && (Level.obstacles.Any(obstacle => obstacle.family == "syrupbottle") || Level.UsesChapterThreeObstacles && Level.referenceVault?.payload?.Any(p => p.family == "syrupbottle")==true);
         bool TimedSyrupFloor => Level.UsesTimedSyrupDischarge && Level.floorTransportVersion >= 3;
 
         bool HitReferenceSourceObstacle(Piece obstacle, BoardStep step, float time, string activation, bool direct)
@@ -17,7 +17,7 @@ namespace HeartOfTheRain.M46
             bool bottle = obstacle.family == "syrupbottle";
             if (!bottle && obstacle.family != "camera") return false;
             if (!bottle && !direct) return true;
-            if (!bottle && CameraBindingEnabled && step.kind != "power") return true;
+            if (!bottle && CameraBindingEnabled && !IsPowerContact(step,activation)) return true;
 
             var previous = step.damage.LastOrDefault(hit => hit.id == obstacle.id);
             if (previous != null) time = Math.Max(time, previous.time + .16f);
@@ -54,7 +54,7 @@ namespace HeartOfTheRain.M46
                 // A bottle hits its full active row or column. Its retired
                 // footprint is the source for new floor coverage.
                 var footprint = members.Select(member => Key(member.x, member.y));
-                if (TimedSyrupFloor && step.kind == "power")
+                if (TimedSyrupFloor && IsPowerContact(step,activation))
                     SeedBottleFloor409(footprint, step, time + .10f);
                 else
                     CoverFloor(footprint, step, time + .10f);

@@ -1,0 +1,55 @@
+{
+  "guest": "GoldenHeartTileGrade410",
+  "android": "14",
+  "slot": 1,
+  "package": "com.heartoftherain.campaignreview500",
+  "apkSHA256": "516b1c5a6797dd9f1bf76d9e118afe706c0307e7c2ce9d9ec6259419697461a1",
+  "runningBefore": [
+    1
+  ],
+  "afterRestart": {
+    "currentLevel": 500,
+    "completed": 500,
+    "coins": 6701,
+    "lives": 5,
+    "stars": 500,
+    "tools": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "starting": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "pendingChapterOpening": 0
+  },
+  "profilesAfter": {
+    "com.heartoftherain.game": {
+      "count": 88,
+      "sha256": "7c158c9038ff6acb513cff558458b719b443720cbc7ddad5e292557adac15002"
+    },
+    "com.heartoftherain.chapter7review": {
+      "count": 6,
+      "sha256": "bbc6c363f3912351f43250b5a9c4e944b9ce911a3ab95ff16425f3e014c0144c"
+    },
+    "com.heartoftherain.campaignreview400": {
+      "count": 3,
+      "sha256": "380a50f1227393d4deb9ce14ea052185b5281f75343ba422471a13d67c1991da"
+    },
+    "com.heartoftherain.comboreview400": {
+      "count": 3,
+      "sha256": "653a5b22acaf6f02d6b27b0cd4ad055fa9d54e172cd4f2f07741a7c967dde28a"
+    },
+    "com.heartoftherain.campaignreview450": {
+      "count": 3,
+      "sha256": "0b9e314676a3a8216fa12b0e11b2e4eec9c6a978242dda89e01eb8e72c704524"
+    }
+  },
+  "loggedErrors": 0,
+  "sampleCount": 280,
+  "runningAfter": []
+}

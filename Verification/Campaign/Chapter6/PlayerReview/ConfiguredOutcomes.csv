@@ -1,0 +1,101 @@
+level,budget,policy,wins,attempts,winPercent,standardWinsOf12,firstRetryWinsOf12,secondRetryWinsOf12,distinctInputsAtTheirSeeds,moves,medianWinningMoves,mostFrequentOutstandingGoalsOnLosses
+251,25,prior,19,36,52.8,6,3,10,36,844,22,petal 15/17; riverfish 15/17; frosttrellis 4/17
+251,25,goalAware,17,36,47.2,6,5,6,36,852,22,petal 19/19; riverfish 11/19; frosttrellis 6/19
+252,22,prior,0,36,0.0,0,0,0,36,792,,floor 36/36; sword 36/36; launcher 32/36
+252,22,goalAware,0,36,0.0,0,0,0,36,792,,floor 36/36; sword 36/36; launcher 30/36
+253,18,prior,9,36,25.0,6,3,0,36,626,16,petal 27/27; bloom 20/27; rainlight 20/27
+253,18,goalAware,16,36,44.4,8,7,1,36,585,15.0,petal 20/20; bloom 6/20; rainlight 1/20
+254,22,prior,10,36,27.8,4,1,5,36,773,20.5,ghost 26/26; violet 11/26; bloom 10/26
+254,22,goalAware,19,36,52.8,10,2,7,36,736,20,ghost 17/17; violet 8/17; launcher 7/17
+255,21,prior,0,36,0.0,0,0,0,36,756,,riverfish 36/36; spiketrap 36/36; watchlantern 29/36
+255,21,goalAware,1,36,2.8,0,1,0,36,756,21,spiketrap 35/35; riverfish 33/35; watchlantern 20/35
+256,27,prior,1,36,2.8,0,0,1,36,971,26,petal 35/35; bloom 27/35; volt 26/35
+256,27,goalAware,2,36,5.6,1,1,0,36,969,25.5,bloom 34/34; volt 32/34; petal 29/34
+257,21,prior,1,36,2.8,0,1,0,36,753,18,floor 35/35; crate 32/35; bloom 31/35
+257,21,goalAware,7,36,19.4,1,0,6,36,749,21,floor 29/29; crate 24/29; millcart 22/29
+258,18,prior,0,36,0.0,0,0,0,36,648,,rainlight 36/36; riverfish 36/36; floor 35/36
+258,18,goalAware,0,36,0.0,0,0,0,36,648,,floor 34/36; rainlight 32/36; riverfish 31/36
+259,27,prior,3,36,8.3,1,2,0,36,966,25,volt 33/33; millcart 30/33; sword 30/33
+259,27,goalAware,4,36,11.1,1,0,3,36,968,26.0,millcart 32/32; volt 32/32; sword 30/32
+260,23,prior,1,36,2.8,0,1,0,36,826,21,bloom 35/35; riverfish 35/35; spiketrap 34/35
+260,23,goalAware,0,36,0.0,0,0,0,36,828,,bloom 36/36; riverfish 36/36; spiketrap 36/36
+261,40,prior,36,36,100.0,12,12,12,36,927,24.5,
+261,40,goalAware,36,36,100.0,12,12,12,36,797,20.5,
+262,18,prior,5,36,13.9,3,0,2,36,636,16,mummy 31/31; violet 17/31
+262,18,goalAware,10,36,27.8,4,5,1,36,640,17.0,mummy 26/26; violet 10/26
+263,20,prior,3,36,8.3,3,0,0,36,714,17,mummy 33/33; ghost 17/33; crate 17/33
+263,20,goalAware,10,36,27.8,0,7,3,36,696,19.0,mummy 26/26; crate 7/26
+264,24,prior,0,36,0.0,0,0,0,36,864,,emerald 36/36; floor 36/36; sword 36/36
+264,24,goalAware,0,36,0.0,0,0,0,36,864,,floor 36/36; sword 36/36; emerald 35/36
+265,23,prior,0,36,0.0,0,0,0,36,828,,camera 35/36; mummy 35/36; volt 35/36
+265,23,goalAware,5,36,13.9,0,3,2,36,822,22,mummy 31/31; volt 30/31; camera 28/31
+266,20,prior,20,36,55.6,7,8,5,36,637,16.5,floor 16/16; rainlight 8/16; launcher 7/16
+266,20,goalAware,30,36,83.3,11,12,7,36,540,13.0,floor 6/6; rainlight 3/6
+267,20,prior,8,36,22.2,2,6,0,36,700,18.5,petal 27/28; bloom 18/28; ironseal 9/28
+267,20,goalAware,8,36,22.2,3,4,1,36,705,18.0,petal 28/28; bloom 23/28; ironseal 6/28
+268,20,prior,0,36,0.0,0,0,0,36,720,,floor 36/36; pumpkin 30/36; millcart 25/36
+268,20,goalAware,8,36,22.2,5,2,1,36,706,19.0,floor 28/28; pumpkin 22/28; millcart 18/28
+269,25,prior,0,36,0.0,0,0,0,36,900,,mummy 36/36; sculpture 36/36; volt 36/36
+269,25,goalAware,0,36,0.0,0,0,0,36,900,,mummy 36/36; sculpture 36/36; volt 36/36
+270,26,prior,4,36,11.1,2,2,0,36,928,25.0,mummy 32/32; laser 30/32; frosttrellis 22/32
+270,26,goalAware,6,36,16.7,1,4,1,36,900,19.5,mummy 30/30; laser 27/30; frosttrellis 22/30
+271,26,prior,0,36,0.0,0,0,0,36,936,,ironseal 36/36; volt 36/36; mummy 32/36
+271,26,goalAware,0,36,0.0,0,0,0,36,936,,volt 36/36; ironseal 35/36; mummy 32/36
+272,24,prior,1,36,2.8,0,1,0,36,862,22,sculpture 35/35; mummy 34/35; millcart 32/35
+272,24,goalAware,1,36,2.8,0,0,1,36,863,23,mummy 35/35; millcart 33/35; sculpture 33/35
+273,21,prior,2,36,5.6,2,0,0,36,754,20.0,rainlight 33/34; petal 24/34; pumpkin 23/34
+273,21,goalAware,3,36,8.3,1,2,0,36,751,20,rainlight 26/33; petal 25/33; pumpkin 10/33
+274,24,prior,17,36,47.2,9,1,7,36,810,21,riverfish 19/19; bloom 7/19; ironseal 5/19
+274,24,goalAware,27,36,75.0,11,6,10,36,736,20,riverfish 9/9; bloom 6/9; ironseal 4/9
+275,27,prior,3,36,8.3,0,2,1,36,970,27,lockergem 33/33; watchlantern 33/33; spiketrap 30/33
+275,27,goalAware,9,36,25.0,1,4,4,36,947,24,lockergem 26/27; spiketrap 26/27; watchlantern 26/27
+276,24,prior,0,36,0.0,0,0,0,36,864,,ghost 36/36; riverfish 36/36; emerald 35/36
+276,24,goalAware,0,36,0.0,0,0,0,36,864,,emerald 36/36; ghost 36/36; riverfish 35/36
+277,22,prior,0,36,0.0,0,0,0,36,792,,floor 36/36; sword 36/36; bloom 34/36
+277,22,goalAware,0,36,0.0,0,0,0,36,792,,floor 36/36; sword 35/36; bloom 32/36
+278,22,prior,1,36,2.8,1,0,0,36,790,20,millcart 35/35; violet 35/35; ghost 29/35
+278,22,goalAware,1,36,2.8,0,1,0,36,792,22,violet 35/35; millcart 33/35; ghost 28/35
+279,24,prior,5,36,13.9,1,4,0,36,847,20,sword 30/31; petal 29/31; mummy 23/31
+279,24,goalAware,2,36,5.6,0,1,1,36,862,23.0,petal 34/34; sword 31/34; mummy 20/34
+280,23,prior,0,36,0.0,0,0,0,36,828,,riverfish 36/36; crate 35/36; laser 35/36
+280,23,goalAware,0,36,0.0,0,0,0,36,828,,laser 36/36; riverfish 36/36; crate 34/36
+281,28,prior,12,36,33.3,2,6,4,36,960,25.0,floor 24/24; sculpture 10/24; syrupbottle 6/24
+281,28,goalAware,34,36,94.4,12,11,11,36,802,21.0,floor 2/2
+282,24,prior,1,36,2.8,0,0,1,36,861,21,bloom 35/35; mummy 35/35; rainlight 33/35
+282,24,goalAware,3,36,8.3,2,0,1,36,859,23,bloom 33/33; mummy 33/33; rainlight 32/33
+283,18,prior,0,36,0.0,0,0,0,36,648,,volt 36/36; mummy 29/36; launcher 2/36
+283,18,goalAware,0,36,0.0,0,0,0,36,648,,volt 36/36; mummy 34/36; launcher 1/36
+284,22,prior,2,36,5.6,2,0,0,36,785,18.5,riverfish 32/34; floor 29/34; frosttrellis 27/34
+284,22,goalAware,7,36,19.4,6,0,1,36,786,22,riverfish 27/29; floor 25/29; frosttrellis 24/29
+285,23,prior,1,36,2.8,0,0,1,36,824,19,lockergem 35/35; millcart 35/35; mummy 30/35
+285,23,goalAware,1,36,2.8,0,1,0,36,828,23,lockergem 35/35; millcart 35/35; camera 25/35
+286,19,prior,8,36,22.2,0,6,2,36,674,18.0,petal 28/28; sculpture 18/28; crate 16/28
+286,19,goalAware,18,36,50.0,7,7,4,36,642,17.0,petal 18/18; sculpture 11/18; crate 6/18
+287,22,prior,2,36,5.6,0,1,1,36,788,20.0,floor 33/34; riverfish 31/34; pumpkin 19/34
+287,22,goalAware,12,36,33.3,3,5,4,36,771,21.0,riverfish 21/24; floor 18/24; pumpkin 11/24
+288,24,prior,0,36,0.0,0,0,0,36,864,,mummy 36/36; violet 22/36; petal 17/36
+288,24,goalAware,1,36,2.8,1,0,0,36,864,24,mummy 35/35; violet 18/35; petal 9/35
+289,22,prior,1,36,2.8,0,1,0,36,790,20,volt 35/35; millcart 19/35; crate 2/35
+289,22,goalAware,3,36,8.3,1,1,1,36,784,20,volt 33/33; millcart 15/33; crate 4/33
+290,24,prior,2,36,5.6,0,0,2,36,862,23.0,spiketrap 34/34; pumpkin 29/34; watchlantern 25/34
+290,24,goalAware,5,36,13.9,1,4,0,36,854,23,spiketrap 31/31; pumpkin 20/31; watchlantern 16/31
+291,24,prior,0,36,0.0,0,0,0,36,864,,frosttrellis 36/36; mummy 36/36; petal 36/36
+291,24,goalAware,0,36,0.0,0,0,0,36,864,,frosttrellis 36/36; mummy 36/36; petal 36/36
+292,22,prior,5,36,13.9,0,0,5,36,785,21,ghost 31/31; mummy 25/31; riverfish 25/31
+292,22,goalAware,1,36,2.8,1,0,0,36,792,22,ghost 35/35; riverfish 28/35; mummy 11/35
+293,18,prior,4,36,11.1,0,2,2,36,644,17.0,floor 32/32; emerald 28/32
+293,18,goalAware,8,36,22.2,4,3,1,36,637,16.0,floor 28/28; emerald 22/28
+294,25,prior,3,36,8.3,1,2,0,36,895,23,petal 32/33; mummy 29/33; pumpkin 17/33
+294,25,goalAware,4,36,11.1,3,1,0,36,889,23.0,petal 31/32; mummy 25/32; pumpkin 17/32
+295,23,prior,2,36,5.6,1,1,0,36,823,20.5,spiketrap 34/34; camera 21/34; coin 21/34
+295,23,goalAware,3,36,8.3,0,2,1,36,820,20,spiketrap 33/33; coin 22/33; camera 19/33
+296,26,prior,8,36,22.2,2,1,5,36,910,23.0,petal 28/28; riverfish 26/28; bloom 13/28
+296,26,goalAware,9,36,25.0,6,1,2,36,902,22,petal 27/27; riverfish 17/27; bloom 11/27
+297,20,prior,4,36,11.1,3,0,1,36,715,19.0,floor 30/32; mummy 23/32; pumpkin 22/32
+297,20,goalAware,11,36,30.6,5,0,6,36,687,19,floor 25/25; mummy 15/25; pumpkin 14/25
+298,20,prior,3,36,8.3,2,0,1,36,711,18,riverfish 33/33; mummy 28/33; emerald 26/33
+298,20,goalAware,6,36,16.7,0,5,1,36,715,19.0,riverfish 30/30; mummy 25/30; emerald 18/30
+299,24,prior,3,36,8.3,0,0,3,36,861,23,floor 33/33; millcart 30/33; bloom 26/33
+299,24,goalAware,4,36,11.1,0,1,3,36,859,23.0,floor 32/32; bloom 30/32; millcart 30/32
+300,24,prior,0,36,0.0,0,0,0,36,864,,mummy 36/36; spiketrap 36/36; watchlantern 29/36
+300,24,goalAware,3,36,8.3,3,0,0,36,862,24,spiketrap 33/33; mummy 29/33; watchlantern 13/33

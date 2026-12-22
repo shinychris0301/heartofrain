@@ -2,12 +2,14 @@ using System.Collections.Generic;
 using UnityEngine;
 namespace HeartOfTheRain.M46 {
  public sealed partial class BoardPresentation {
+  public System.Func<Cell,bool> GuardianFacingRight;
   // The logical family stays "laser" for saved attempts; only the reviewed
   // Level 30 definition opts into this Murom presentation.
   bool GuardianBody442(List<DrawSprite> list,Piece p,Damage hit,float t,float time){
    if(hit!=null&&hit.afterHP==0&&t>=0)return true;
-   if(laserPowerBarriers){
-    float width=GuardianRight452?columns-.5f-p.x:p.x+.5f,center=GuardianRight452?(p.x+columns-.5f)*.5f:(p.x-.5f)*.5f;
+   if(laserPowerBarriers&&!ConcealedByBlueprint(p,true)){
+    bool right=GuardianFacingRight?.Invoke(p)??GuardianRight452;
+    float width=right?columns-.5f-p.x:p.x+.5f,center=right?(p.x+columns-.5f)*.5f:(p.x-.5f)*.5f;
     var halo=Draw(list,"primitive","guardianThread442",time,center,p.y+.5f,18);
     halo.sx=width;halo.sy=.10f;halo.red=1;halo.green=.055f;halo.blue=.025f;halo.alpha=.86f+.08f*Mathf.Sin(time*3);halo.masked=true;
     var thread=Draw(list,"primitive","guardianThread442",time,center,p.y+.5f,19);
@@ -42,6 +44,7 @@ namespace HeartOfTheRain.M46 {
    if(caught!=null&&age<.17f){
     int atlas=PowerAtlas(caught.power);float shrink=Ease(age/.17f);
     var body=Draw(list,"originalPower",Idle(atlas),age,hit.x,hit.y,45,PowerDisplayScale(atlas)*(1-.94f*shrink),atlas);
+    SetRefreshSprite(body,GameplayRefreshArt.IdleBody(atlas));
     body.sy*=1-.35f*shrink;body.angle=100*shrink;body.alpha=1-Ease((age-.10f)/.07f);body.masked=true;body.pieceId=hit.powerId;
    }
    float expand=Ease(age/.11f),implode=Ease((age-.13f)/.34f);

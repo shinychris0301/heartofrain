@@ -27,10 +27,6 @@ namespace HeartOfTheRain.M46 {
         }
         public static string FramePath(string clip,int index)=>Paths(clip)[Math.Max(0,Math.Min(9,index))];
         internal static void AddFrames(ISet<string> paths,string clip){foreach(var path in Paths(clip))paths.Add(path);}
-        internal static void AddResource(ISet<string> paths,Spec spec){
-            if(spec.clip!=null)AddFrames(paths,spec.clip);
-            else if(spec.resource!=null)paths.Add(spec.resource);
-        }
         public static float CanvasCellsForPath(string path){
             if(path.Contains("/Fragments/"))return .32f;
             if(path.EndsWith("/Effects/BombBurst",StringComparison.Ordinal))return 1.5f;
@@ -154,9 +150,9 @@ namespace HeartOfTheRain.M46 {
                     needed.Add(M46AtlasBank.TurtleRetractPath);
                     needed.Add(M46AtlasBank.TurtleShellPath);
                 }
-                if(step.booster!=null)AddBoosterResources(needed,step.booster.kind);
+                if(step.booster!=null)BoosterTimeline.AddRefreshArt(needed,step.booster.kind);
                 foreach(var removed in step.removed){
-                    if(removed.piece.family=="gem"&&(removed.cause=="match"||removed.cause=="power")){
+                    if(removed.piece.family=="gem"&&(removed.cause=="match"||removed.cause=="power"||removed.cause=="cart")){
                         string clip=TileBreakClip(removed.piece.color);
                         if(clip!=null)AddFrames(needed,clip);
                     }
@@ -178,23 +174,6 @@ namespace HeartOfTheRain.M46 {
                 }
                 foreach(var collection in step.collections)if(collection.family=="rainlight")AddFrames(needed,"Obstacle_Rainlight_Collect");
             }
-        }
-        // These clips are emitted by BoosterTimeline. Board power-up clips are
-        // intentionally excluded: their original atlas pages are prefetched separately.
-        static readonly DrawSprite[] ToolEffectDraws={
-            new DrawSprite{bank="power",atlas=0,key="Flash"},new DrawSprite{bank="power",atlas=0,key="Rays"},
-            new DrawSprite{bank="power",atlas=1,key="Contact"},
-            new DrawSprite{bank="power",atlas=12,key="StarBurst"},new DrawSprite{bank="power",atlas=12,key="StarHit1"},
-            new DrawSprite{bank="power",atlas=12,key="StarTrail"},new DrawSprite{bank="power",atlas=12,key="StarCreate"},
-            new DrawSprite{bank="power",atlas=12,key="StarHit2"},new DrawSprite{bank="power",atlas=5,key="Shockwave"},
-            new DrawSprite{bank="power",atlas=20,key="OR_Link"},
-        };
-        static readonly DrawSprite[] AtlasEffectDraws={
-            new DrawSprite{bank="power",atlas=21,key="OR_Orbit"},new DrawSprite{bank="power",atlas=21,key="OR_SpinStars"},
-        };
-        internal static void AddBoosterResources(ISet<string> needed,BoosterKind kind){
-            foreach(var draw in ToolEffectDraws){Spec spec;if(TryResolve(draw,out spec))AddResource(needed,spec);}
-            if(kind==BoosterKind.Atlas)foreach(var draw in AtlasEffectDraws){Spec spec;if(TryResolve(draw,out spec))AddResource(needed,spec);}
         }
         static Spec Obstacle(string key){
             int slash=key.IndexOf('/');if(slash<=0)return Spec.Image("Effects/ObstacleFlash");

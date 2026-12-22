@@ -16,7 +16,7 @@ namespace HeartOfTheRain.Verification {
         static Report report;static void Need(bool ok,string why){report.checks++;if(!ok)throw new InvalidOperationException(why);}
         static RectTransform Rect(string name,Transform parent){var node=new GameObject(name,typeof(RectTransform));node.layer=31;node.transform.SetParent(parent,false);var r=(RectTransform)node.transform;r.anchorMin=Vector2.zero;r.anchorMax=Vector2.one;r.offsetMin=r.offsetMax=Vector2.zero;return r;}
         public static void Run(){
-            report=new Report();string output=Environment.GetEnvironmentVariable("HOTR_REVIEW408_OUTPUT");if(string.IsNullOrEmpty(output)||!Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Explicit E: output required");Directory.CreateDirectory(output);
+            report=new Report();string output=Environment.GetEnvironmentVariable("HOTR_REVIEW408_OUTPUT");if(string.IsNullOrEmpty(output)||!Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Explicit F: output required");Directory.CreateDirectory(output);
             int exit=1;GameObject canvasObject=null,cameraObject=null;RenderTexture target=null;Texture2D pixels=null;var prior=RenderTexture.active;
             try{
                 Need(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null,"Actual GPU required");EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);

@@ -43,7 +43,7 @@ namespace HeartOfTheRain.M46
             if (!CameraBindingEnabled) return;
             BoardStep step = null;
             // Stable owner order resolves two Cameras competing for the same power.
-            foreach (var camera in Pieces.Values.Where(piece => piece.family == "camera" && piece.IsAnchor).OrderBy(piece => piece.id))
+            foreach (var camera in Pieces.Values.Where(piece => piece.family == "camera" && piece.IsAnchor && !UnderBlueprint(piece)).OrderBy(piece => piece.id))
             {
                 var aimed = Pieces.Values.SingleOrDefault(piece => piece.CameraTargeted && piece.CameraBindingOwnerId == camera.id);
                 var next = FindCameraTarget(camera, result);

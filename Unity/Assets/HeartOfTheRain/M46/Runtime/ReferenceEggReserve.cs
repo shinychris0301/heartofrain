@@ -7,6 +7,8 @@ namespace HeartOfTheRain.M46
     public sealed partial class BoardModel
     {
         int remainingEggReserve;
+        int[] pumpkinReserve;
+        internal IReadOnlyList<int> RemainingPumpkinsByColumn => pumpkinReserve;
         public int RemainingEggReserve => remainingEggReserve;
 
         // The retained Level98 entry shows51 eggs but a101-egg goal. Later
@@ -19,21 +21,51 @@ namespace HeartOfTheRain.M46
                 (Level.chapterTwoReferenceVersion != 1 || !Level.fallingEggs || !Goals.ContainsKey("egg")))
                 throw new ArgumentException("Invalid finite reference egg supply");
             remainingEggReserve = Level.referenceEggReserve;
+            var pumpkins = Level.pumpkinReserveByColumn;
+            if (pumpkins != null && pumpkins.Length > 0)
+            {
+                if (!Level.UsesChapterFiveObstacles || !Goals.ContainsKey("pumpkin") || pumpkins.Length != Level.columns ||
+                    pumpkins.Any(n => n < 0 || n > 999) || pumpkins.Sum() > Goals["pumpkin"])
+                    throw new ArgumentException("Invalid pumpkin refill supply");
+                pumpkinReserve = (int[])pumpkins.Clone();
+            }
         }
 
         void AddReferenceEggReserveGoalCounts(Dictionary<string, int> counts)
         {
             if (remainingEggReserve < 0 || remainingEggReserve > Level.referenceEggReserve)
                 throw new InvalidOperationException("Invalid remaining reference egg supply");
+            if (pumpkinReserve != null)
+            {
+                counts.TryGetValue("pumpkin", out int pumpkins);
+                counts["pumpkin"] = pumpkins + pumpkinReserve.Sum();
+            }
             if (remainingEggReserve == 0) return;
             int visible;
             counts.TryGetValue("egg", out visible);
             counts["egg"] = visible + remainingEggReserve;
         }
 
-        Piece NewReferenceRefillPiece(int x, int y)
+        Piece NewReferenceRefillPiece(int x, int y, int entranceY)
         {
-            if (knightReserveByColumn != null && knightReserveByColumn[x] > 0)
+            if (Level.IsRewardRound) return RewardRefill(x, y);
+            if (guardianReserve != null && guardianReserve[x] > 0)
+            {
+                guardianReserve[x]--;
+                return new Piece { id=nextId++, x=x, y=y, family="crownlion", hp=2 };
+            }
+            if (mummyReserve != null && mummyReserve[x] > 0 && mummyEntrances.Contains(Key(x, entranceY)))
+            {
+                mummyReserve[x]--;
+                return new Piece { id = nextId++, x = x, y = y, family = "mummy", hp = MummyStages };
+            }
+            if (pumpkinReserve != null && pumpkinReserve[x] > 0)
+            {
+                pumpkinReserve[x]--;
+                return new Piece { id = nextId++, x = x, y = y, family = "pumpkin", hp = 2 };
+            }
+            if (knightReserveByColumn != null && knightReserveByColumn[x] > 0 &&
+                (knightEntranceKeys == null || knightEntranceKeys.Contains(Key(x, entranceY))))
             {
                 knightReserveByColumn[x]--;
                 remainingKnightReserve--;
@@ -61,6 +93,12 @@ namespace HeartOfTheRain.M46
             if (state.remainingEggReserve < 0 || state.remainingEggReserve > Level.referenceEggReserve)
                 throw new InvalidOperationException("Invalid reference egg supply checkpoint");
             remainingEggReserve = state.remainingEggReserve;
+            var saved = state.pumpkinReserveByColumn;
+            if (pumpkinReserve == null ? saved?.Length > 0 :
+                saved == null || saved.Length != pumpkinReserve.Length ||
+                saved.Where((count, i) => count < 0 || count > Level.pumpkinReserveByColumn[i]).Any())
+                throw new InvalidOperationException("Invalid remaining pumpkin supply");
+            if (pumpkinReserve != null) pumpkinReserve = (int[])saved.Clone();
         }
 
         IEnumerable<int> EggLaneNeighbors(int key)

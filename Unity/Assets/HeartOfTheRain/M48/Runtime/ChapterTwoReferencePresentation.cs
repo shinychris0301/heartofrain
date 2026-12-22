@@ -7,6 +7,7 @@ namespace HeartOfTheRain.M46
     public sealed partial class BoardPresentation
     {
         public int ReferenceVaultWidth = 5, ReferenceVaultHeight = 5;
+        public Func<int,int,ReferenceVaultDefinition> ReferenceVaultAt;
         public bool ReferenceChapterTwo;
         internal bool CameraBindingPresentationEnabled;
         internal bool SyrupBottleDischargeEffects;
@@ -22,7 +23,13 @@ namespace HeartOfTheRain.M46
             int hp=hit==null ? piece.hp : since<.055f ? hit.beforeHP : hit.afterHP;
             bool firing=hit!=null && hit.afterHP==0 && family=="launcher";
             bool unveiled=hit!=null && hit.afterHP==0 && family=="sculpture";
-            if(firing && since>=.39f || unveiled && since>=.17f)return true;
+            bool timedVolley = firing && StrongObstacleFeedback;
+            float retireAt = .39f;
+            if (timedVolley && step.emissions != null)
+                foreach (var emission in step.emissions)
+                    if (emission.payload == ChapterPayload.Pod && emission.sourceId == piece.id)
+                        retireAt = Mathf.Max(retireAt, emission.launch - hit.time + .11f);
+            if(firing && since>=retireAt || unveiled && since>=.17f)return true;
             hp=Mathf.Max(1,hp);
             float x=piece.x+(family=="launcher"?.5f:0), y=piece.y+(family=="launcher"?.5f:0);
             float kick=since<0 ? 0 : Mathf.Sin(Mathf.Clamp01(since/.23f)*2*Mathf.PI)*(1-Mathf.Clamp01(since/.23f));
@@ -31,7 +38,7 @@ namespace HeartOfTheRain.M46
             body.masked=true; body.pieceId=piece.id;
             body.sx=1+.09f*kick; body.sy=1-.10f*kick;
             body.angle=(family=="sculpture"?-7:3)*kick;
-            if(firing)body.alpha=1-Ease((since-.29f)/.10f);
+            if(firing)body.alpha=1-Ease((since-retireAt+.10f)/.10f);
             if(family=="locker")LockerDoor(list,x,y,since);
             if (family == "coil")
             {
@@ -46,8 +53,27 @@ namespace HeartOfTheRain.M46
             if (family == "launcher")
             {
                 for (int i = 0; i < 5 - hp; i++)
-                    if (!firing || since < .09f + .085f * i)
-                        PodHead(list, new Vector2(x, y) + PodSocket(i), i, .48f, 12);
+                {
+                    float untilLaunch = firing ? .09f + .085f * i - since : 0;
+                    if (timedVolley)
+                    {
+                        untilLaunch = retireAt - since;
+                        if (step.emissions != null)
+                            foreach (var emission in step.emissions)
+                                if (emission.payload == ChapterPayload.Pod && emission.sourceId == piece.id && emission.socket == i)
+                                {
+                                    untilLaunch = emission.launch - age;
+                                    break;
+                                }
+                    }
+                    if (!firing || untilLaunch > 0)
+                    {
+                        // Preload within the socket, then hand the same cap to the flight at its launch event.
+                        float tension = timedVolley ? .07f * Ease(1 - untilLaunch / .10f) : 0;
+                        PodHead(list, new Vector2(x, y) + PodSocket(i), i, .48f - tension, 12, sourceId: piece.id,
+                            opacity: timedVolley ? body.alpha : 1);
+                    }
+                }
             }
             return true;
         }
@@ -71,12 +97,7 @@ namespace HeartOfTheRain.M46
             float bump = since >= 0 && since < .24f ? .03f * Mathf.Sin(Mathf.PI * since / .24f) : 0;
             if(piece.family == "referencevault")
             {
-                var vault = Draw(list, "body", "referenceVault416", time,
-                    piece.x + (ReferenceVaultWidth - 1) * .5f, piece.y + (ReferenceVaultHeight - 1) * .5f, 10);
-                vault.pieceId = piece.id;
-                vault.masked = true;
-                vault.sx = ReferenceVaultWidth / 5f + bump;
-                vault.sy = ReferenceVaultHeight / 5f + bump;
+                DrawReferenceVault(list, piece, time, bump);
                 return true;
             }
             float x = piece.x + (piece.family == "syrupbottle" && !piece.horizontal ? 0 : .5f);

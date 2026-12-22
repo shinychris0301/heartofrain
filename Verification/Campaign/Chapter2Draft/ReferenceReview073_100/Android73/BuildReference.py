@@ -1,12 +1,13 @@
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
 
-root=Path("E:/Projects/Heart_of_the_Rain")
-work=Path("E:/HOTR_BuildTemp/ChapterTwo20261123")
+root=Path(__file__).resolve().parents[5]
+work=Path("F:/HOTR_BuildTemp/ChapterTwo20261123")
 run=work/"Build073Reference"
 game=work/"Game"
 review=run/"Evidence"
@@ -14,7 +15,7 @@ old=root/"Verification/Campaign/Chapter2Draft/Level073DeviceReview/Android/Build
 fresh="Assets/HeartOfTheRain/Verification/ChapterTwoAndroid20261124/ReferenceOpening73"
 assets=root/"Unity/Assets"
 project_assets=game/"Assets"
-engine=Path("E:/HeartRainUnity6LTS95/6000.3.27f1/Editor")
+engine=Path("F:/HeartRainUnity6LTS95/6000.3.27f1/Editor")
 kit=engine/"Data/PlaybackEngines/AndroidPlayer"
 
 def store(path,data):
@@ -23,7 +24,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 env=os.environ.copy()
-env.update(TEMP=str(run/"Scratch"),TMP=str(run/"Scratch"),GRADLE_USER_HOME="E:/HOTR_FontGradleCache",
+env.update(TEMP=str(run/"Scratch"),TMP=str(run/"Scratch"),GRADLE_USER_HOME="F:/HOTR_FontGradleCache",
            ANDROID_HOME=str(kit/"SDK"),ANDROID_USER_HOME=str(work/"AndroidUser"),JAVA_HOME=str(kit/"OpenJDK"),
            PYTHONDONTWRITEBYTECODE="1",HOTR_CHAPTER_TWO_ANDROID_BUILD="1",HOTR_CHAPTER_TWO_ANDROID_OUTPUT=str(review),
            HOTR_CHAPTER_TWO_ANDROID_GENERATED=str(run/"GeneratedGradle"))
@@ -42,6 +43,8 @@ def sync(src,target):
     shutil.copy2(src,target)
 
 template=(old/"ChapterTwoAndroid73ABuild.cs").read_text(encoding="utf-8-sig")
+# Rebase the frozen harness's workspace guards and QA key in the generated copy only.
+template = re.sub(r"\b[A-Z]:(?=[/\\]HOTR_BuildTemp| projection required\.)", work.drive, template)
 template=template.replace('ChapterTwoAndroid73ABuild','ReferenceOpening73Build').replace('ChapterTwoAndroid73AProbe','ReferenceOpening73Probe')
 template=template.replace('com.hotr.chaptertwo20261123','com.hotr.referenceopening73').replace('Level73OrchardLattice','ReferenceOpening73')
 template=template.replace('Level073OrchardLatticeReview.unity','ReferenceOpening73.unity').replace('==52','==53').replace('=52','=53')

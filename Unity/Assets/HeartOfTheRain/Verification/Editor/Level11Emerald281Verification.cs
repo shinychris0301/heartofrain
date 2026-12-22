@@ -25,7 +25,7 @@ namespace HeartOfTheRain.Verification {
         public static void Run(){
             var report=new Report();string path=Environment.GetEnvironmentVariable("HOTR_REVIEW281_LEVEL11_OUTPUT");
             try{
-                Need(!string.IsNullOrWhiteSpace(path)&&Path.GetFullPath(path).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: report path required");
+                Need(!string.IsNullOrWhiteSpace(path)&&Path.GetFullPath(path).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: report path required");
                 var bank=AssetDatabase.LoadAssetAtPath<M46Assets>("Assets/HeartOfTheRain/M48/M48Chapter01Boards.asset");
                 Need(bank&&bank.levels!=null&&bank.levels.Length==50&&bank.levels[10],"Active Level 11 bank binding missing");
                 var level=JsonUtility.FromJson<LevelData>(bank.levels[10].text);

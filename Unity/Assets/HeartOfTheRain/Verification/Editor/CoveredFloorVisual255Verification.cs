@@ -78,7 +78,7 @@ namespace HeartOfTheRain.Verification {
                         Check(tile.GetPixel(0,0).a<.01f,"Covered floor tile spills past its cell");
                     }finally{UnityEngine.Object.DestroyImmediate(tile);UnityEngine.Object.DestroyImmediate(mask);}
                     var directory=Environment.GetEnvironmentVariable("HOTR_FLOOR255_OUT");
-                    Check(!string.IsNullOrEmpty(directory),"Explicit E: output required");
+                    Check(!string.IsNullOrEmpty(directory),"Explicit F: output required");
                     Directory.CreateDirectory(directory);
                     var previews=new List<string>();
                     foreach(var size in new[]{new Vector2Int(360,640),new Vector2Int(390,844)}){
@@ -90,7 +90,7 @@ namespace HeartOfTheRain.Verification {
                 }
             }catch(Exception error){report.error=error.ToString();report.status="FAIL_FLOOR_VISUAL255";}
             var output=Environment.GetEnvironmentVariable("HOTR_FLOOR255_OUT");
-            if(string.IsNullOrEmpty(output))throw new InvalidOperationException("Explicit E: output required");
+            if(string.IsNullOrEmpty(output))throw new InvalidOperationException("Explicit F: output required");
             Directory.CreateDirectory(output);File.WriteAllText(Path.Combine(output,"FloorVisual_Checks.json"),JsonUtility.ToJson(report,true));
             EditorApplication.Exit(report.error==""?0:1);
         }

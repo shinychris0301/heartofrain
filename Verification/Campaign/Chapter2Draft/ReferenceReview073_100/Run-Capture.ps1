@@ -13,7 +13,7 @@ $repo = (Resolve-Path (Join-Path $PSScriptRoot '../../../..')).Path
 $project = Join-Path $repo 'Unity'
 $destination = [IO.Path]::GetFullPath($OutputDirectory)
 foreach ($path in @($repo, $destination)) {
-    if ([IO.Path]::GetPathRoot($path) -ne 'E:\') { throw "Expected an E: path, got $path" }
+    if ([IO.Path]::GetPathRoot($path) -ne 'F:\') { throw "Expected an F: path, got $path" }
 }
 if ($Last -lt $First) { throw 'Last level must follow first level.' }
 if (Test-Path -LiteralPath $destination) { throw "Capture requires a new output directory: $destination" }

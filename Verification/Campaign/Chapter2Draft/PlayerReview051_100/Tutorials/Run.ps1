@@ -3,7 +3,7 @@ $ErrorActionPreference="Stop"
 $repo=(Resolve-Path (Join-Path $PSScriptRoot "../../../../..")).Path
 $project=Join-Path $repo "Unity"
 if($Mode -eq "Before" -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot "Before.json"))){throw "The retained pre-fix report already exists. Use After on the current project."}
-$work=Join-Path "E:/HOTR_BuildTemp" ("Chapter2Tutorials-"+$Mode+"-"+[Guid]::NewGuid().ToString("N"))
+$work=Join-Path "F:/HOTR_BuildTemp" ("Chapter2Tutorials-"+$Mode+"-"+[Guid]::NewGuid().ToString("N"))
 $temp=Join-Path $work "Temp"
 $gi=Join-Path $work "Gi"
 $log=Join-Path $work "Unity.log"

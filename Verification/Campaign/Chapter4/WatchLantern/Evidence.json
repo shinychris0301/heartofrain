@@ -1,0 +1,149 @@
+{
+  "unity": "2022.3.62f3",
+  "renderer": "GameplayScreen",
+  "level": 185,
+  "captureSize": [
+    720,
+    1600
+  ],
+  "combinedCaptureLogSHA256": "10cc53e82067a8e44a80faac16a96945cdf47831c8ca4a0b6c1c234d46985377",
+  "frames": [
+    {
+      "file": "Frames/Lantern-Ready.webp",
+      "phase": "idle",
+      "level": 185,
+      "fragments": 0,
+      "visibleDraws": 79,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "ba6bc3099ec8c89f087116b3ecf6584a503c9cc9df24bdded2f6d80cf17236d3",
+      "sha256": "c55d202cffeccfa5d74ae6f8c42c42b60920e3a2bdbc7363116643d3343f3571"
+    },
+    {
+      "file": "Frames/Lantern-Falling.webp",
+      "phase": "powerFall",
+      "level": 185,
+      "fragments": 0,
+      "visibleDraws": 85,
+      "eventTime": 0.12778174877166748,
+      "phaseTime": 0.12778174877166748,
+      "originalSHA256": "b7d601d41c2b11903fda8df4c3fa89d5828ddd38dde6a52a0de945e271a9f585",
+      "sha256": "0a085d08ff11c3cc358c24b1180cddbac38f688f83bc88fca77b63cc89b45759"
+    },
+    {
+      "file": "Frames/Lantern-CatchFlash.webp",
+      "phase": "powerFall",
+      "level": 185,
+      "fragments": 0,
+      "visibleDraws": 98,
+      "eventTime": 0.12778174877166748,
+      "phaseTime": 0.19678175449371338,
+      "originalSHA256": "9a32b099f78d6a2e3ece4b1b8d9b4c31bf1f62a5c893d9338158298499be1f45",
+      "sha256": "06d3e1accf056d228e3eda8338031962edd8636a577ffd51356c956314dfa5a2"
+    },
+    {
+      "file": "Frames/Lantern-ActiveLock.webp",
+      "phase": "idle",
+      "level": 185,
+      "fragments": 0,
+      "visibleDraws": 91,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "fd553be7804696798f293707e0c8eedbb2570b5f50c42d4afe0ef74446b0dc62",
+      "sha256": "43ccc9db0f23d7c0a0c1d2828df3f9e8bf70ef6409fd9b652c6e04274286672e"
+    },
+    {
+      "file": "Frames/Lantern-Stunned.webp",
+      "phase": "powerFall",
+      "level": 185,
+      "fragments": 30,
+      "visibleDraws": 139,
+      "eventTime": 0.462857186794281,
+      "phaseTime": 0.7728571891784668,
+      "originalSHA256": "00a65e0a2c386928c62c399c51284921b3622de51351b1587f5e7f423d21d5d4",
+      "sha256": "417e3184c946a835d23710f41bd60d31bc491a3b909c6f102dd8f2912599b96e"
+    },
+    {
+      "file": "Frames/Lantern-Relit.webp",
+      "phase": "lanternRelight",
+      "level": 185,
+      "fragments": 1,
+      "visibleDraws": 114,
+      "eventTime": 0.0,
+      "phaseTime": 0.11999999731779099,
+      "originalSHA256": "e686eee1c9bd7308400cd381f76ad3b98498696134813a6c9a9c9eb4b2c63e21",
+      "sha256": "2faac733479a0979659c9510558ee52500e6b2e34f0540a2a951941ead0890d7"
+    },
+    {
+      "file": "Frames/Lantern-Delivered.webp",
+      "phase": "deliver",
+      "level": 185,
+      "fragments": 16,
+      "visibleDraws": 104,
+      "eventTime": 0.699999988079071,
+      "phaseTime": 0.8500000238418579,
+      "originalSHA256": "bdbb4f4f7da74330ac53c55387f8ed1b308ba04008eb0e208a1a64d06afb0d4f",
+      "sha256": "f23dcf8b0498420c1421f642eef9bcf468cf02191a3309fc9873dfba7079f4be"
+    }
+  ],
+  "motion": {
+    "file": "Motion.mp4",
+    "sha256": "6ad8208b15310a1f257ce367e90de28d5c8f02bb889ae3245d44a4b2083f5be6",
+    "clips": [
+      {
+        "clip": "Lantern-Falling",
+        "frames": 17,
+        "sampledPhase": [
+          0.038,
+          0.225
+        ],
+        "frameSHA256": [
+          "bb0a461131bc03eb1fa217d7d70848cf5f56fb9793f1478ea600d322301f9e2d",
+          "1848568b8fddb96384bf03c46ae02154a0e095c0180c37fe1a07f8562fca255e",
+          "6d3ea4cdd4e15e1af3bd0bf42a3318e001503aa4cd8318ce1649d7ea594fdcb5",
+          "757efffb88bbc0122bc36c6e692f63354d45ee056d0028c757bd0dc045fa5c08",
+          "f6e41079c74dca4aa00a0b1e0165c380dd93f2c842c4d923b8bb8a112445e28e",
+          "c00d4bdb68c5f8d07a9bb11f51451b2347f84c6c410330ecc7480595e8514612",
+          "79f2cd8d43cd439f5af756ea60d3079c02c0152a0892d8a0ca4c079a97d3adaf",
+          "3f5707b66b43f5bc2399833bc77b19e483513af5e3633309d7abef02153a8293",
+          "6102bf8746d58896b2cca4465a72c2ea5671e0205281d771a025705022028b08",
+          "0947529c5645d2b1c224643141843c5324a96e08cc8dd6ade4aa066359685943",
+          "da15f2f303dfec064626bbe154c35fc7c39e39ae20f9f93db317b487215091ec",
+          "935efee320b6f1101589b4ae18d5cba3c50144c282aa533929b6337260426ffb",
+          "d4394ae6e8c6ba8a4aa25891b27dce13f08dda2d92329f8aa143f683ca0ea472",
+          "17a9104cd684c0377f518bcf3bb4ead7f6565012449a898b80fec58f6f326eac",
+          "e241727dce887960b9511f72489bbe8ff2b128c392a3a030d29204b1858d6a86",
+          "f40ebeeaea0d31399d03583dd9c0f5b7959a144e86e92b66c22851c2840c78a5",
+          "162a35dafc4ae6d287ffd09b9c2ca35371d6bc3d7a62d6c46601cd1796f60594"
+        ]
+      },
+      {
+        "clip": "Lantern-Stunned",
+        "frames": 17,
+        "sampledPhase": [
+          0.373,
+          1.122
+        ],
+        "frameSHA256": [
+          "c33ca57cf7edde627ca05e2760533627b38a741ec45fc5cb83753b7c54b5d1e2",
+          "bd6d35176108585ef1ef858df2c25f6de15891cabaf8663a1a30e49fd7d43222",
+          "1d8bbe02ea93145e443d97baa9667151971e15000b759161ac65dcc9dbe66715",
+          "25617f6e3eef585e80219a7b2a61c079209fcc337e67539d820c1f2696e82153",
+          "0f9c23dfcfb115bfa2359ffd95f79efc17c36cf318d0e51e4b206bce8b5d834c",
+          "c27348dce66ff6f1be0f51d6be3bdd22ae22e9cc40712eaf6e64bf30d8d0bf61",
+          "88422efc66979db42e5457613154a8f0172d11ec0d82891ae457286180a1a7b1",
+          "5c2f1c6901dc82b47c05f53f160da73c4aa8afcadb3b19fc97667f53008f93a8",
+          "b5d346800d33537826fb8454a20fbe21fae2b9a72d5e84998594d4a9d2470cc8",
+          "46fa99a2fe763d52506ab6a1a8ec626ca25da92a212a7b0b7e6280ec25c7c5ac",
+          "b832b1e62c847c61dfe63d80e7d176c672a131194e05768e3d075c4caa32778c",
+          "6bf5e764d26cd607a47035408285d3160c07c00b5068173e58567c60e1a070de",
+          "9476ba38114b3c45748810dabc6491a29067b8aad3911eac6ea0a9861567f9b7",
+          "7f1bf05ee40b968daa9c6016eceb80ad4496e230931467f6c529daff8d6b6546",
+          "9131c54cceb2659dfec5180f9efafdcd088b2949108a902bdee78a37244a7e23",
+          "d00a7e0619136799866d26688da09baf816d3879a660880166c40e104d4f478e",
+          "bed4f102e66368f373ce557061ecbbe29a766d108833639dd12917ce53b64225"
+        ]
+      }
+    ]
+  }
+}

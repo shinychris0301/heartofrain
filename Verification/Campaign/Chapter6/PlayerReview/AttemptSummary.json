@@ -1,0 +1,443 @@
+{
+  "primaryAttempts": 6600,
+  "primaryWins": 1058,
+  "initialNoClear": [
+    252,
+    258,
+    264,
+    269,
+    271,
+    276,
+    283,
+    291
+  ],
+  "followupAttempts": 960,
+  "followupWins": 2,
+  "noForwardClear": [
+    252,
+    264,
+    269,
+    271,
+    283,
+    291
+  ],
+  "rareFreshClears": [
+    259,
+    260,
+    272,
+    277,
+    280,
+    282,
+    285,
+    289
+  ],
+  "levels": {
+    "251": {
+      "ConfiguredSeeds": 19,
+      "AttemptSeeds": 7,
+      "ConfiguredSeedsGoalAware": 17,
+      "GoalAwareFresh": 13
+    },
+    "252": {
+      "ConfiguredSeeds": 0,
+      "AttemptSeeds": 0,
+      "ConfiguredSeedsGoalAware": 0,
+      "GoalAwareFresh": 0,
+      "HardBoards": 0
+    },
+    "253": {
+      "ConfiguredSeeds": 9,
+      "AttemptSeeds": 10,
+      "ConfiguredSeedsGoalAware": 16,
+      "GoalAwareFresh": 20
+    },
+    "254": {
+      "ConfiguredSeeds": 10,
+      "AttemptSeeds": 9,
+      "ConfiguredSeedsGoalAware": 19,
+      "GoalAwareFresh": 12
+    },
+    "255": {
+      "ConfiguredSeeds": 0,
+      "AttemptSeeds": 0,
+      "ConfiguredSeedsGoalAware": 1,
+      "GoalAwareFresh": 6
+    },
+    "256": {
+      "ConfiguredSeeds": 1,
+      "AttemptSeeds": 1,
+      "ConfiguredSeedsGoalAware": 2,
+      "GoalAwareFresh": 5
+    },
+    "257": {
+      "ConfiguredSeeds": 1,
+      "AttemptSeeds": 6,
+      "ConfiguredSeedsGoalAware": 7,
+      "GoalAwareFresh": 9
+    },
+    "258": {
+      "ConfiguredSeeds": 0,
+      "AttemptSeeds": 0,
+      "ConfiguredSeedsGoalAware": 0,
+      "GoalAwareFresh": 0,
+      "HardBoards": 1
+    },
+    "259": {
+      "ConfiguredSeeds": 3,
+      "AttemptSeeds": 0,
+      "ConfiguredSeedsGoalAware": 4,
+      "GoalAwareFresh": 3
+    },
+    "260": {
+      "ConfiguredSeeds": 1,
+      "AttemptSeeds": 1,
+      "ConfiguredSeedsGoalAware": 0,
+      "GoalAwareFresh": 0
+    },
+    "261": {
+      "ConfiguredSeeds": 36,
+      "AttemptSeeds": 29,
+      "ConfiguredSeedsGoalAware": 36,
+      "GoalAwareFresh": 30
+    },
+    "262": {
+      "ConfiguredSeeds": 5,
+      "AttemptSeeds": 7,
+      "ConfiguredSeedsGoalAware": 10,
+      "GoalAwareFresh": 15
+    },
+    "263": {
+      "ConfiguredSeeds": 3,
+      "AttemptSeeds": 0,
+      "ConfiguredSeedsGoalAware": 10,
+      "GoalAwareFresh": 5
+    },
+    "264": {
+      "ConfiguredSeeds": 0,
+      "AttemptSeeds": 0,
+      "ConfiguredSeedsGoalAware": 0,
+      "GoalAwareFresh": 0,
+      "HardBoards": 0
+    },
+    "265": {
+      "ConfiguredSeeds": 0,
+      "AttemptSeeds": 2,
+      "ConfiguredSeedsGoalAware": 5,
+      "GoalAwareFresh": 2
+    },
+    "266": {
+      "ConfiguredSeeds": 20,
+      "AttemptSeeds": 11,
+      "ConfiguredSeedsGoalAware": 30,
+      "GoalAwareFresh": 21
+    },
+    "267": {
+      "ConfiguredSeeds": 8,
+      "AttemptSeeds": 2,
+      "ConfiguredSeedsGoalAware": 8,
+      "GoalAwareFresh": 11
+    },
+    "268": {
+      "ConfiguredSeeds": 0,
+      "AttemptSeeds": 0,
+      "ConfiguredSeedsGoalAware": 8,
+      "GoalAwareFresh": 4
+    },
+    "269": {
+      "ConfiguredSeeds": 0,
+      "AttemptSeeds": 0,
+      "ConfiguredSeedsGoalAware": 0,
+      "GoalAwareFresh": 0,
+      "HardBoards": 0
+    },
+    "270": {
+      "ConfiguredSeeds": 4,
+      "AttemptSeeds": 4,
+      "ConfiguredSeedsGoalAware": 6,
+      "GoalAwareFresh": 5
+    },
+    "271": {
+      "ConfiguredSeeds": 0,
+      "AttemptSeeds": 0,
+      "ConfiguredSeedsGoalAware": 0,
+      "GoalAwareFresh": 0,
+      "HardBoards": 0
+    },
+    "272": {
+      "ConfiguredSeeds": 1,
+      "AttemptSeeds": 1,
+      "ConfiguredSeedsGoalAware": 1,
+      "GoalAwareFresh": 0
+    },
+    "273": {
+      "ConfiguredSeeds": 2,
+      "AttemptSeeds": 4,
+      "ConfiguredSeedsGoalAware": 3,
+      "GoalAwareFresh": 5
+    },
+    "274": {
+      "ConfiguredSeeds": 17,
+      "AttemptSeeds": 6,
+      "ConfiguredSeedsGoalAware": 27,
+      "GoalAwareFresh": 15
+    },
+    "275": {
+      "ConfiguredSeeds": 3,
+      "AttemptSeeds": 6,
+      "ConfiguredSeedsGoalAware": 9,
+      "GoalAwareFresh": 2
+    },
+    "276": {
+      "ConfiguredSeeds": 0,
+      "AttemptSeeds": 0,
+      "ConfiguredSeedsGoalAware": 0,
+      "GoalAwareFresh": 0,
+      "HardBoards": 1
+    },
+    "277": {
+      "ConfiguredSeeds": 0,
+      "AttemptSeeds": 0,
+      "ConfiguredSeedsGoalAware": 0,
+      "GoalAwareFresh": 3
+    },
+    "278": {
+      "ConfiguredSeeds": 1,
+      "AttemptSeeds": 3,
+      "ConfiguredSeedsGoalAware": 1,
+      "GoalAwareFresh": 5
+    },
+    "279": {
+      "ConfiguredSeeds": 5,
+      "AttemptSeeds": 2,
+      "ConfiguredSeedsGoalAware": 2,
+      "GoalAwareFresh": 4
+    },
+    "280": {
+      "ConfiguredSeeds": 0,
+      "AttemptSeeds": 2,
+      "ConfiguredSeedsGoalAware": 0,
+      "GoalAwareFresh": 1
+    },
+    "281": {
+      "ConfiguredSeeds": 12,
+      "AttemptSeeds": 15,
+      "ConfiguredSeedsGoalAware": 34,
+      "GoalAwareFresh": 22
+    },
+    "282": {
+      "ConfiguredSeeds": 1,
+      "AttemptSeeds": 1,
+      "ConfiguredSeedsGoalAware": 3,
+      "GoalAwareFresh": 0
+    },
+    "283": {
+      "ConfiguredSeeds": 0,
+      "AttemptSeeds": 0,
+      "ConfiguredSeedsGoalAware": 0,
+      "GoalAwareFresh": 0,
+      "HardBoards": 0
+    },
+    "284": {
+      "ConfiguredSeeds": 2,
+      "AttemptSeeds": 2,
+      "ConfiguredSeedsGoalAware": 7,
+      "GoalAwareFresh": 9
+    },
+    "285": {
+      "ConfiguredSeeds": 1,
+      "AttemptSeeds": 0,
+      "ConfiguredSeedsGoalAware": 1,
+      "GoalAwareFresh": 3
+    },
+    "286": {
+      "ConfiguredSeeds": 8,
+      "AttemptSeeds": 11,
+      "ConfiguredSeedsGoalAware": 18,
+      "GoalAwareFresh": 19
+    },
+    "287": {
+      "ConfiguredSeeds": 2,
+      "AttemptSeeds": 3,
+      "ConfiguredSeedsGoalAware": 12,
+      "GoalAwareFresh": 14
+    },
+    "288": {
+      "ConfiguredSeeds": 0,
+      "AttemptSeeds": 2,
+      "ConfiguredSeedsGoalAware": 1,
+      "GoalAwareFresh": 2
+    },
+    "289": {
+      "ConfiguredSeeds": 1,
+      "AttemptSeeds": 1,
+      "ConfiguredSeedsGoalAware": 3,
+      "GoalAwareFresh": 2
+    },
+    "290": {
+      "ConfiguredSeeds": 2,
+      "AttemptSeeds": 3,
+      "ConfiguredSeedsGoalAware": 5,
+      "GoalAwareFresh": 7
+    },
+    "291": {
+      "ConfiguredSeeds": 0,
+      "AttemptSeeds": 0,
+      "ConfiguredSeedsGoalAware": 0,
+      "GoalAwareFresh": 0,
+      "HardBoards": 0
+    },
+    "292": {
+      "ConfiguredSeeds": 5,
+      "AttemptSeeds": 4,
+      "ConfiguredSeedsGoalAware": 1,
+      "GoalAwareFresh": 6
+    },
+    "293": {
+      "ConfiguredSeeds": 4,
+      "AttemptSeeds": 1,
+      "ConfiguredSeedsGoalAware": 8,
+      "GoalAwareFresh": 8
+    },
+    "294": {
+      "ConfiguredSeeds": 3,
+      "AttemptSeeds": 5,
+      "ConfiguredSeedsGoalAware": 4,
+      "GoalAwareFresh": 7
+    },
+    "295": {
+      "ConfiguredSeeds": 2,
+      "AttemptSeeds": 3,
+      "ConfiguredSeedsGoalAware": 3,
+      "GoalAwareFresh": 5
+    },
+    "296": {
+      "ConfiguredSeeds": 8,
+      "AttemptSeeds": 3,
+      "ConfiguredSeedsGoalAware": 9,
+      "GoalAwareFresh": 3
+    },
+    "297": {
+      "ConfiguredSeeds": 4,
+      "AttemptSeeds": 1,
+      "ConfiguredSeedsGoalAware": 11,
+      "GoalAwareFresh": 6
+    },
+    "298": {
+      "ConfiguredSeeds": 3,
+      "AttemptSeeds": 4,
+      "ConfiguredSeedsGoalAware": 6,
+      "GoalAwareFresh": 0
+    },
+    "299": {
+      "ConfiguredSeeds": 3,
+      "AttemptSeeds": 2,
+      "ConfiguredSeedsGoalAware": 4,
+      "GoalAwareFresh": 4
+    },
+    "300": {
+      "ConfiguredSeeds": 0,
+      "AttemptSeeds": 0,
+      "ConfiguredSeedsGoalAware": 3,
+      "GoalAwareFresh": 6
+    }
+  },
+  "traces": {
+    "ConfiguredSeeds": {
+      "log": "E:/HOTR_BuildTemp/Chapter6PlayerReviewFinal/ConfiguredSeeds/Unity.log",
+      "sha256": "6d456e72f3504ae0342327b35c348203e99fe8eaa9e23001e78eeb03bd36f88b",
+      "trials": 1800
+    },
+    "AttemptSeeds": {
+      "log": "E:/HOTR_BuildTemp/Chapter6PlayerReviewFinal/AttemptSeeds/Unity.log",
+      "sha256": "ac749ea5a15d4acf4e3b9425c4819515be3cd4a6f19b8c7aedc1d4152a544f2f",
+      "trials": 1500
+    },
+    "ConfiguredSeedsGoalAware": {
+      "log": "E:/HOTR_BuildTemp/Chapter6PlayerReviewFinal/ConfiguredSeedsGoalAware/Unity.log",
+      "sha256": "f9b2e7de2d0a909302f796d40a1de3afa9b525a781eee7153748cf19032f9290",
+      "trials": 1800
+    },
+    "GoalAwareFresh": {
+      "log": "E:/HOTR_BuildTemp/Chapter6PlayerReviewFinal/GoalAwareFresh/Unity.log",
+      "sha256": "6952e2925c52e9d97151e61f5869b07655a7c4e6f1f17916020c8512f14b38b9",
+      "trials": 1500
+    },
+    "HardBoards": {
+      "log": "E:/HOTR_BuildTemp/Chapter6PlayerReviewFinal/HardBoards/Unity.log",
+      "sha256": "9e9435b13fb315640df0c6a40a35690d602bcd5c755ee1524ada53b1d7da818b",
+      "trials": 960
+    }
+  },
+  "boardModelSourceHashes": {
+    "M46/Runtime/BoardContinuation.cs": "26ea2f609f80d306c10d9b86bb68ac1e358fbb0edb3b2a2502f50451f1501eea",
+    "M46/Runtime/BoardModel.cs": "8cd6aff00420cc807f756eaef441b8e91daca2e6b3180bfdad470a745e780571",
+    "M46/Runtime/ColoredCabinet431.cs": "94223597bb3ab57138bcfbbd8a5b8791b2495d2a2f2c2e9f05512925fd06a7bf",
+    "M46/Runtime/CoveredFloorPropagation409.cs": "023b45a3529234ecc14150ee08757101d0bfb904c957d88199a9f9c380db9a71",
+    "M46/Runtime/LaserBarrier401.cs": "fe85b924fee883920779055394684a3ae3f8575f40f0ff7b11239aa50c84213a",
+    "M46/Runtime/ObstacleLayers.cs": "29c6cb173c362abd4095d76cbbee6594a6bc65c5fa9541ac10b28f3f13499adb",
+    "M46/Runtime/ReferenceEggReserve.cs": "6a0a4eed2659e877f410171d0e7a7dda346c2dfa230ee109730e78c23986427b",
+    "M46/Runtime/RegularTiles402.cs": "c1797983abf08d074b9157064eabe7e98fb29c71466cf638b8b1d022658fe440",
+    "M46/Runtime/SpiritRefill439.cs": "600b18064903386cef9fdd537415e9f3fa0b1bfc372e4b8c177354ef2197d066",
+    "M46/Runtime/StartingPowersPure.cs": "6c99a188348da926b07b51e65697c7c78e55c6cf04d0f44afb7a1a464e7f6c88",
+    "M46/Runtime/TurtlePowerItems51Pure.cs": "e4aa0fd545dfaa5704b095e15d786c830f7c95259d71ae8dc95e66a820ffd54f",
+    "M48/Runtime/AdvancedObstacleRulesPure.cs": "70a14a655e0004a9492797cc0434178daf752688726b9c995322dfabecb589fe",
+    "M48/Runtime/CameraBinding70.cs": "79e4677fc7d797284d99a0cd1184b71f8cbec3a0168d4c4600d48b320a281d96",
+    "M48/Runtime/CampaignValidationPure.cs": "4c0f7ff2a8eb5205a49e8dace9603e9ee0d48b43d32da2dfa8c07a240e1a9a67",
+    "M48/Runtime/ChapterFiveGardenRules.cs": "df00a18ddfa09a05f6ce920d02cf72a91d60a9e2b167a3af677ab5b52e2ec04f",
+    "M48/Runtime/ChapterFourFrostWalls.cs": "6f8858c245f4900e9b172d57d60aed6228b400b6d103cda731cd9bb450712ca3",
+    "M48/Runtime/ChapterFourObstacles.cs": "31d0979b634924c879f88db7f015a5cf80e0c617f61ee6f7830312df31819018",
+    "M48/Runtime/ChapterSixMummyRules.cs": "62220907ee503a6adc68a4f0bf88960c8669138e4c70f6056b713febe625361b",
+    "M48/Runtime/ChapterThreeObstacles.cs": "30f9049e2f4113d1a66d2108dff7249fbf54704ddee467b25d0032d0b3f5391a",
+    "M48/Runtime/ChapterTwoReferenceSourcesPure.cs": "cce7a4f0b60fe16a4579162e5a27e10c4c41c916eff83924a449d92b8467e682",
+    "M48/Runtime/ChapterTwoReferenceVaultPure.cs": "602a6ae0355343a68d3fa243dca48d284ae6c5e380bd3b2c482599036fa78749",
+    "M48/Runtime/SafeCoinRules280.cs": "03ec535f4cd0e1d2de29457588fdc8f1b477b43285b3a52d6cadddf242d4555a",
+    "M48/Runtime/SpringReservoirRules.cs": "19986fe4629ae3cd212236952093624b784eea0a7240b89ec1076a69bf2a458b"
+  },
+  "freshReplayCohorts": {
+    "251": "GoalAwareFresh",
+    "253": "GoalAwareFresh",
+    "254": "GoalAwareFresh",
+    "255": "GoalAwareFresh",
+    "256": "GoalAwareFresh",
+    "257": "GoalAwareFresh",
+    "258": "HardBoards",
+    "259": "GoalAwareFresh",
+    "260": "AttemptSeeds",
+    "261": "GoalAwareFresh",
+    "262": "GoalAwareFresh",
+    "263": "GoalAwareFresh",
+    "265": "GoalAwareFresh",
+    "266": "GoalAwareFresh",
+    "267": "GoalAwareFresh",
+    "268": "GoalAwareFresh",
+    "270": "GoalAwareFresh",
+    "272": "AttemptSeeds",
+    "273": "GoalAwareFresh",
+    "274": "GoalAwareFresh",
+    "275": "GoalAwareFresh",
+    "276": "HardBoards",
+    "277": "GoalAwareFresh",
+    "278": "GoalAwareFresh",
+    "279": "GoalAwareFresh",
+    "280": "GoalAwareFresh",
+    "281": "GoalAwareFresh",
+    "282": "AttemptSeeds",
+    "284": "GoalAwareFresh",
+    "285": "GoalAwareFresh",
+    "286": "GoalAwareFresh",
+    "287": "GoalAwareFresh",
+    "288": "GoalAwareFresh",
+    "289": "GoalAwareFresh",
+    "290": "GoalAwareFresh",
+    "292": "GoalAwareFresh",
+    "293": "GoalAwareFresh",
+    "294": "GoalAwareFresh",
+    "295": "GoalAwareFresh",
+    "296": "GoalAwareFresh",
+    "297": "GoalAwareFresh",
+    "298": "AttemptSeeds",
+    "299": "GoalAwareFresh",
+    "300": "GoalAwareFresh"
+  },
+  "freshReplaysSHA256": "7d37d1b85923c12877a70243b88216f97bbf8622e001d727bec5c4e0375d4ce5"
+}

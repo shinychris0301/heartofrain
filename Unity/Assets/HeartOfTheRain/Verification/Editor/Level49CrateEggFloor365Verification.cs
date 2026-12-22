@@ -29,8 +29,8 @@ namespace HeartOfTheRain.Verification {
             string input=Environment.GetEnvironmentVariable("HOTR_REVIEW365_OUTPUT");
             string output=Environment.GetEnvironmentVariable("HOTR_REVIEW365_REPLAY_OUTPUT");
             if(string.IsNullOrWhiteSpace(input)||string.IsNullOrWhiteSpace(output)||
-                !Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("E: replay paths required");
+                !Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("F: replay paths required");
             var report=JsonUtility.FromJson<Report>(File.ReadAllText(input));
             if(report.status!="PASS_LEVEL49_PREFLIGHT"||report.path==null||report.path.Length!=16)
                 throw new InvalidOperationException("Checked Level 49 path missing");
@@ -55,7 +55,7 @@ namespace HeartOfTheRain.Verification {
         public static void Run(){
             var r=new Report();string output=Environment.GetEnvironmentVariable("HOTR_REVIEW365_OUTPUT");
             try{
-                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: output required",r);
+                Need(!string.IsNullOrWhiteSpace(output)&&Path.GetFullPath(output).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: output required",r);
                 var asset=AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HeartOfTheRain/Verification/Candidates/Level49_CrateEggFloor365.json");
                 Need(asset!=null,"Level 49 candidate missing",r);
                 var level=JsonUtility.FromJson<LevelData>(asset.text);var board=new BoardModel(level);
@@ -102,7 +102,7 @@ namespace HeartOfTheRain.Verification {
                 Need(r.bestStatus=="Won"&&r.bestVacant==0,"No checked Level 49 clear within 31 moves",r);
                 r.status="PASS_LEVEL49_PREFLIGHT";
             }catch(Exception e){r.error=e.ToString();}
-            var full=Path.GetFullPath(output??"E:\\HOTR_BuildTemp\\Review365\\MissingOutput.json");
+            var full=Path.GetFullPath(output??"F:\\HOTR_BuildTemp\\Review365\\MissingOutput.json");
             Directory.CreateDirectory(Path.GetDirectoryName(full));File.WriteAllText(full,JsonUtility.ToJson(r,true));
             EditorApplication.Exit(r.status=="PASS_LEVEL49_PREFLIGHT"?0:1);
         }

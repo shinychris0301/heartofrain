@@ -53,7 +53,7 @@ namespace HeartOfTheRain.NoMovesEditor
             v.BandImage=Image("Band",v.Content,"NM_Continue_Band.png");v.Band=v.BandImage.rectTransform;
             v.Title=Text("Title",v.Band,title,30,Cream);
             v.Hero=Node("Hero",v.Band);
-            v.Dariya=Image("Dariya",v.Hero,"NM_Dariya_Continue.png",true);
+            v.Dariya=Image("Dariya",v.Hero,"NM_Dariya_Disappointed.png",true);
             v.Offer=Node("MoveOffer",v.Hero);
             v.Halo=Image("Halo",v.Offer,"NM_Offer_Halo.png",true);
             v.Badge=Image("Badge",v.Offer,"NM_Moves_Badge.png",true);

@@ -9,7 +9,7 @@ evidence=run/"Evidence"
 package="com.hotr.referenceopening73"
 old_package="com.hotr.chaptertwo20261123"
 serial="emulator-5554"
-adb=Path("E:/AndroidDev/Sdk/platform-tools/adb.exe")
+adb=Path("F:/AndroidDev/Sdk/platform-tools/adb.exe")
 def tool(*args,timeout=80):
     return subprocess.run([str(adb),"-s",serial,*args],capture_output=True,check=True,timeout=timeout).stdout
 def command(*args):

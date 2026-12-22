@@ -9,6 +9,7 @@ namespace HeartOfTheRain.M46
         const string CameraBinding = "cameraBinding";
         const string CameraBindSourcePrefix = "camera_bind/";
         internal const string CameraBindingLatchKey = "cameraBindingLatch";
+        internal const string CameraBindingGrilleKey = "cameraBindingGrille";
         internal const string CameraBindingTargetKey = "cameraBindingTarget";
         internal const string CameraBindingBeamKey = "cameraBindingBeam";
         internal const string CameraBindingHaloKey = "cameraBindingHalo";
@@ -28,7 +29,8 @@ namespace HeartOfTheRain.M46
                 power.CameraBound ? 1 : power.CameraTargeted ? 2 : 0;
             if (state == 0) return;
 
-            string key = state == 1 ? CameraBindingLatchKey : CameraBindingTargetKey;
+            string key = state == 2 ? CameraBindingTargetKey :
+                StrongObstacleFeedback ? CameraBindingGrilleKey : CameraBindingLatchKey;
             var latch = Draw(list, "primitive", key, time, x, y, 14);
             latch.masked = true;
             latch.pieceId = power.id;
@@ -38,6 +40,8 @@ namespace HeartOfTheRain.M46
         {
             if (contact.afterCoverHP == 0)
             {
+                if (StrongObstacleFeedback && contact.beforeCoverHP == 1 && since >= 0)
+                    CageRailRelease(list, contact, since);
                 if (contact.beforeCoverHP == 1 && since >= 0 && since < ReleaseTime)
                 {
                     float progress = since / ReleaseTime;
@@ -87,6 +91,25 @@ namespace HeartOfTheRain.M46
                 if (since > -PulseTravel)
                     BindingPulse(list, contact, since, source, afterLaunch);
                 break;
+            }
+        }
+
+        static void CageRailRelease(List<DrawSprite> list, Damage contact, float age)
+        {
+            const float duration = .46f;
+            if (age >= duration) return;
+            float u = age / duration;
+            float spread = u * (2 - u);
+            for (int rail = -1; rail <= 1; rail++)
+            {
+                float x = contact.x + rail * (.20f + .62f * spread);
+                float y = contact.y + (.28f - .15f * Mathf.Abs(rail)) * spread - .58f * u * u;
+                var strip = Draw(list, "chapterCut", "cameraFrame", age, x, y, 46, .22f);
+                strip.pieceId = contact.id;
+                strip.sx *= .61f + .39f * Mathf.Abs(Mathf.Cos(rail + 8 * u));
+                strip.sy *= 1.65f - .55f * u;
+                strip.angle = 90 + (rail == 0 ? 138 : rail * 117) * u;
+                strip.alpha = 1 - Ease((u - .49f) / .51f);
             }
         }
 
@@ -153,7 +176,7 @@ namespace HeartOfTheRain.M46
     {
         const int LatchSize = 96;
 
-        public static Texture2D CreateMarker(bool targeted)
+        public static Texture2D CreateMarker(bool targeted, bool grille = false)
         {
             const int size = LatchSize;
             Color outline = new Color32(52, 34, 24, 255);
@@ -183,6 +206,17 @@ namespace HeartOfTheRain.M46
 
                     if (!targeted)
                     {
+                        if (grille)
+                        {
+                            float arch = BoxDistance(corner, .0f, .0f, .366f, .395f, .075f);
+                            Paint(ref pixel, oak, Mathf.Abs(arch) - .019f);
+                            Paint(ref pixel, gold, Mathf.Abs(arch) - .009f);
+                            float barX = Mathf.Min(corner.x, Mathf.Abs(corner.x - .204f));
+                            float bars = BoxDistance(new Vector2(barX, point.y), 0, -.01f, .022f, .362f, .013f);
+                            Paint(ref pixel, outline, bars - .009f);
+                            Paint(ref pixel, gold, bars + .002f);
+                            Paint(ref pixel, highlight, Mathf.Max(bars + .005f, barX - .007f));
+                        }
                         Paint(ref pixel, oak, grip + .001f);
                         Paint(ref pixel, gold, grip + .008f);
                         Paint(ref pixel, highlight, Mathf.Max(grip + .012f, .428f - corner.y));

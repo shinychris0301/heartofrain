@@ -11,6 +11,13 @@ namespace HeartOfTheRain.App.Journey
    // directly so its pageable texture cache cannot unload a shared background.
    if(id=="Chapter003")return home.chapterThreeBackground;
    if(id=="Chapter004")return home.chapterFourBackground;
+   if(id=="Chapter006")return home.chapterSixBackground;
+   if(id=="Chapter007")return home.chapterSevenBackground;
+   if(id=="Chapter008")return home.chapterEightBackground;
+   if(id=="Chapter009"&&home.chapterNineBackground)return home.chapterNineBackground;
+   if(id=="Chapter010"&&home.chapterTenBackground)return home.chapterTenBackground;
+   if(id=="Chapter011"&&home.chapterElevenBackground)return home.chapterElevenBackground;
+   if(id=="Chapter005")return home.chapterFiveBackground;
    foreach(var item in sprites)if(item.id==id)return item.sprite;
    return preLevel.Find(id);
   }
@@ -22,7 +29,7 @@ namespace HeartOfTheRain.App.Journey
     int digit=id[i]-'0';if(digit<0||digit>9)return null;
     chapter=chapter*10+digit;
    }
-   if(chapter<5||chapter>100)return null;
+   if(chapter<12||chapter>100)return null;
    return "GoldenHeart/ChapterIllustrations/"+id;
   }
  }

@@ -42,10 +42,11 @@ namespace HeartOfTheRain.M47 {
   }
 
  public bool IsBlocking=>(standaloneVictory&&standaloneVictory.IsVisible)||modal!=null||(ExternalSettingsVisible!=null&&ExternalSettingsVisible())||(ExternalResultVisible!=null&&ExternalResultVisible());public float Height{get;private set;}=1280;
-  Canvas canvas;CanvasScaler scaler;RectTransform safe,modal,header;Text moves,helper;Image movesPanel;Material brightHeaderMaterial;readonly List<GameObject> goalObjects=new List<GameObject>();
+  Canvas canvas;CanvasScaler scaler;RectTransform safe,modal,header;Text moves,helper,goalTitle;Image movesPanel;Material brightHeaderMaterial;readonly List<GameObject> goalObjects=new List<GameObject>();
   Material boosterBadgeMaterial,boosterMaterial,selectedBoosterMaterial;
-  public bool SafeDesign416;SafeLockHUD416 safeLocks416;public SafeLockHUD416 SafeLocks416=>safeLocks416;
-  RectTransform safeCounterBadge;Text safeCounter;Image safeCounterImage;int safeCounterValue=-1,safeCounterColor=-1;
+  readonly List<SafeLockHUD416> vaultCounters=new List<SafeLockHUD416>();
+  public bool SafeDesign416{get;private set;}
+  public SafeLockHUD416 SafeLocks416=>vaultCounters.Count>0?vaultCounters[0]:null;
   readonly Image[] boosterFrames=new Image[4];readonly Text[] counts=new Text[4];readonly Button[] boosterButtons=new Button[4];
   readonly string[] boosterIds={"boosterHammer","boosterAxe","boosterRam","boosterAtlas"};readonly string[] boosterNames={"Hammer","Axe","Ram","Atlas"};
   int selected=-1;float modalOpened;Rect previousSafe;bool first=true;RectTransform bar;Button settings;
@@ -56,56 +57,13 @@ namespace HeartOfTheRain.M47 {
   readonly List<float> goalPulse=new List<float>();
   readonly List<Image> collectionImages=new List<Image>();int collectionCount;
   public void BeginCollections(){collectionCount=0;}
-  RectTransform secondVaultBadge;
-  Text secondVaultText;
-  Image secondVaultImage;
-  public void SetSecondVaultCounter(Piece piece,Vector2 screen){
-   if(piece==null){if(secondVaultBadge)secondVaultBadge.gameObject.SetActive(false);return;}
-   if(!safeCounterBadge)return;
-   if(!secondVaultBadge){
-    secondVaultBadge=Instantiate(safeCounterBadge,safe);
-    secondVaultBadge.name="Second vault counter";
-    secondVaultText=secondVaultBadge.GetComponentInChildren<Text>(true);
-    secondVaultImage=secondVaultBadge.GetComponent<Image>();
-   }
-   secondVaultBadge.gameObject.SetActive(true);
-   RectTransformUtility.ScreenPointToLocalPointInRectangle(safe,screen,null,out var point);
-   secondVaultBadge.anchoredPosition=point;
-   secondVaultText.text=piece.hp.ToString();
-   secondVaultImage.color=piece.color==2?new Color32(255,174,167,255):piece.color==5?new Color32(113,201,255,255):
-    piece.color==4?new Color32(255,230,117,255):new Color32(168,246,184,255);
+  public void PrepareVaultCounters(int count){
+   SafeDesign416=count>0;
+   while(vaultCounters.Count<count)vaultCounters.Add(new SafeLockHUD416(safe,assets));
+   foreach(var counter in vaultCounters)counter.Show(null,Vector2.zero,true);
   }
-  public void SetSafeCounter(Piece piece,Vector2 screen){
-   if(SafeDesign416&&safe){if(safeCounterBadge)safeCounterBadge.gameObject.SetActive(false);if(safeLocks416==null)safeLocks416=new SafeLockHUD416(safe,assets);safeLocks416.Show(piece,screen,IsBlocking);return;}if(safeLocks416!=null)safeLocks416.Show(null,screen,true);
-   if(piece==null){if(safeCounterBadge&&safeCounterBadge.gameObject.activeSelf)safeCounterBadge.gameObject.SetActive(false);return;}
-   if(!safe)return;
-   if(!safeCounter){
-    var node=GO("Safe color counter",safe);safeCounterBadge=(RectTransform)node.transform;
-    safeCounterBadge.anchorMin=safeCounterBadge.anchorMax=new Vector2(0,1);
-    safeCounterBadge.pivot=new Vector2(.5f,.5f);safeCounterBadge.sizeDelta=new Vector2(82,62);
-    safeCounterBadge.SetAsLastSibling();safeCounterImage=node.AddComponent<Image>();
-    safeCounterImage.sprite=assets.Get("Badge_Count");safeCounterImage.preserveAspect=true;safeCounterImage.raycastTarget=false;
-    var number=GO("Safe remaining",node.transform);var bounds=(RectTransform)number.transform;
-    bounds.anchorMin=Vector2.zero;bounds.anchorMax=Vector2.one;bounds.offsetMin=Vector2.zero;bounds.offsetMax=Vector2.zero;
-    safeCounter=number.AddComponent<Text>();
-    safeCounter.font=assets.bold;safeCounter.fontSize=32;safeCounter.fontStyle=FontStyle.Bold;
-    safeCounter.alignment=TextAnchor.MiddleCenter;safeCounter.raycastTarget=false;
-    safeCounter.horizontalOverflow=HorizontalWrapMode.Overflow;
-    var outline=number.AddComponent<Outline>();outline.effectColor=new Color32(6,31,60,240);
-    outline.effectDistance=new Vector2(1.5f,-1.5f);
-   }
-   Vector2 local;RectTransformUtility.ScreenPointToLocalPointInRectangle(safe,screen,null,out local);
-   safeCounterBadge.anchoredPosition=local;
-   if(!safeCounterBadge.gameObject.activeSelf)safeCounterBadge.gameObject.SetActive(true);
-   if(safeCounterValue==piece.hp&&safeCounterColor==piece.color)return;
-   safeCounterValue=piece.hp;safeCounterColor=piece.color;safeCounter.text=piece.hp.ToString();
-   bool smallBlue=piece.family=="referencevault"&&piece.color==5||piece.safeWidth==4&&piece.color==4;
-   safeCounter.color=smallBlue?new Color32(227,247,255,255):
-    piece.color==2?new Color32(255,225,221,255):
-    piece.color==4||piece.color==5?new Color32(255,243,166,255):new Color32(222,255,226,255);
-   safeCounterImage.color=smallBlue?new Color32(113,201,255,255):
-    piece.color==2?new Color32(255,174,167,255):
-    piece.color==4||piece.color==5?new Color32(255,230,117,255):new Color32(168,246,184,255);
+  public void ShowVaultCounter(int index,Piece piece,Vector2 screen,float cellPixels=0){
+   vaultCounters[index].Show(piece,screen,IsBlocking,cellPixels/canvas.scaleFactor);
   }
   public void DrawCollection(Sprite sprite,Vector2 screen,Vector2 pixelSize,float angle,Color color,Material material=null){
    if(collectionCount>=collectionImages.Count){var go=GO("Goal collection",safe);var im=go.AddComponent<Image>();im.raycastTarget=false;collectionImages.Add(im);}
@@ -148,7 +106,7 @@ namespace HeartOfTheRain.M47 {
   }
   Button Click(Transform p,string id,string title,float x,float y,float w,float h,Action action,bool slice=true){var im=Picture(p,id,x,y,w,h,slice);im.raycastTarget=true;var b=im.gameObject.AddComponent<Button>();b.targetGraphic=im;var colors=b.colors;colors.pressedColor=new Color(.86f,.83f,.78f);colors.highlightedColor=Color.white;colors.disabledColor=new Color(.65f,.70f,.72f);b.colors=colors;b.onClick.AddListener(()=>{feedback.Play("ui_tap",.65f);action?.Invoke();});if(title!=null)DialogLabel(im.transform,"action",title,5,0,w-10,h-8,26,cream);return b;}
   Material FooterMaterial(float mode){if(assets.footerControlsShader==null)return null;var material=new Material(assets.footerControlsShader);material.SetFloat("_Mode",mode);return material;}
-  void OnDestroy(){safeLocks416?.Dispose();DisposeIntroductionSprites();if(brightHeaderMaterial!=null)Destroy(brightHeaderMaterial);if(boosterBadgeMaterial!=null)Destroy(boosterBadgeMaterial);if(boosterMaterial!=null)Destroy(boosterMaterial);if(selectedBoosterMaterial!=null)Destroy(selectedBoosterMaterial);}
+  void OnDestroy(){foreach(var counter in vaultCounters)counter.Dispose();DisposeIntroductionSprites();if(brightHeaderMaterial!=null)Destroy(brightHeaderMaterial);if(boosterBadgeMaterial!=null)Destroy(boosterBadgeMaterial);if(boosterMaterial!=null)Destroy(boosterMaterial);if(selectedBoosterMaterial!=null)Destroy(selectedBoosterMaterial);}
   public void Build(){
    if(FindFirstObjectByType<EventSystem>()==null){var es=new GameObject("Gameplay input",typeof(EventSystem));es.transform.SetParent(transform,false);
 #if ENABLE_INPUT_SYSTEM
@@ -163,7 +121,7 @@ namespace HeartOfTheRain.M47 {
    var chrome=Picture(header,"Panel_Header",0,0,660,192);
    if(assets.headerChromeShader!=null){brightHeaderMaterial=new Material(assets.headerChromeShader);chrome.material=brightHeaderMaterial;}
    movesPanel=Picture(header,"Panel_Moves",12,44,112,120,true);Picture(header,"Label_Tab",20,28,96,34,true);HudLabel(header,"section","Moves",22,27,92,34,22,Color.white);moves=HudCounter(header,"moves","26",new Rect(18,67,100,84),58,1.35f);
-   Picture(header,"Panel_Goals",136,44,324,122,true);Picture(header,"Label_Tab",234,28,128,34,true);HudLabel(header,"section","Targets",236,27,124,34,22,Color.white);
+   Picture(header,"Panel_Goals",136,44,324,122,true);Picture(header,"Label_Tab",234,28,128,34,true);goalTitle=HudLabel(header,"section","Targets",236,27,124,34,22,Color.white);
    const float avatarSize=180;
    var avatar=Picture(header,"Avatar_Mask",472,6,avatarSize,avatarSize);
    avatar.gameObject.AddComponent<Mask>().showMaskGraphic=false;
@@ -175,8 +133,9 @@ namespace HeartOfTheRain.M47 {
     image.name="Player avatar";image.sprite=portrait;
    }
    Picture(header,"Avatar_Frame",472,6,avatarSize,avatarSize);
-   helper=HudLabel(safe,"helper","",34,6,652,28,19,Color.white,false);
    bar=Place(GO("Gameplay controls",safe),0,Height-166,720,166);
+   // The tool-selection shade belongs to the controls. Keep the targeting text readable above it.
+   helper=HudLabel(safe,"helper","",34,6,652,28,19,Color.white,false);
    boosterBadgeMaterial=FooterMaterial(4);
    boosterMaterial=FooterMaterial(5);
    selectedBoosterMaterial=FooterMaterial(6);
@@ -194,11 +153,9 @@ namespace HeartOfTheRain.M47 {
     badge.name="Booster quantity badge";badge.material=boosterBadgeMaterial;
     counts[i]=HudLabel(b.transform,"booster-count","3",86,86,43,43,30,new Color32(255,253,241,255));
    }
-   const float settingsSize=98f,settingsIconSize=settingsSize*SettingsIconRatio;
-   const float settingsIconInset=(settingsSize-settingsIconSize)*.5f;
-   settings=Click(bar,"Settings_Disc",null,590,17,settingsSize,settingsSize,ShowPause,slice:false);
+   const float settingsSize=98f;
+   settings=Click(bar,"Settings_Gear",null,590,17,settingsSize,settingsSize,ShowPause,slice:false);
    settings.name="Settings";
-   Picture(settings.transform,"Icon_Settings",settingsIconInset,settingsIconInset,settingsIconSize,settingsIconSize);
    var settingsLabel=settings.gameObject.AddComponent<HomeControlLabel>();
    settingsLabel.action="settings";settingsLabel.label=GameLocale.T("Settings");
   }
@@ -220,9 +177,11 @@ namespace HeartOfTheRain.M47 {
     if(introductionClock!=null&&introductionClock.Finished){var complete=introductionFinished;LastObstacleIntroductionVisibleSeconds=introductionClock.FullyVisibleSeconds;LastObstacleIntroductionFamily=ObstacleIntroductionFamily;Close(false);complete?.Invoke();}
    }
   }
-  public void UpdateState(int number,int moveCount,Goal[] goals,BoosterInventory stock,int selection,bool busy,string hint){
+  bool previousPetalSource;
+  public void UpdateState(int number,int moveCount,Goal[] goals,BoosterInventory stock,int selection,bool busy,string hint,bool pendingPetals=false){
    if(previousMoves!=moveCount){SetHudText(moves,"moves",moveCount.ToString());GoalIconLayout106.FitCount(moves);previousMoves=moveCount;}if(previousHint!=hint||previousLocale!=GameLocale.Revision){SetHudText(helper,"helper",GameLocale.T(hint??""),false);previousHint=hint;previousLocale=GameLocale.Revision;}selected=selection;
    bool changed=goalFamilies.Length!=goals.Length;for(int i=0;!changed&&i<goals.Length;i++)changed=goalFamilies[i]!=goals[i].family;
+   if(changed && goalTitle)SetHudText(goalTitle,"section",GameLocale.T(goals.Length==1 && goals[0].family==BoardModel.RewardCoin?"Reward":"Targets"));
    if(changed){foreach(var go in goalObjects){go.SetActive(false);Destroy(go);}goalObjects.Clear();goalCounters.Clear();goalPulse.Clear();goalRects.Clear();goalFamilies=new string[goals.Length];previousGoalCounts=new int[goals.Length];
     float span=Math.Min(296,goals.Length*104),w=span/Math.Max(1,goals.Length);
     var artwork=GoalIconLayout106.Artwork(w);
@@ -254,13 +213,17 @@ namespace HeartOfTheRain.M47 {
     }}
 
    for(int i=0;i<goals.Length;i++){
-    int count=goals[i].count;if(previousGoalCounts[i]==count)continue;
-    if(previousGoalCounts[i]>=0){goalPulse[i]=Time.unscaledTime;if(count==0)feedback.Play("goal_complete",.65f,"success");}
+    int count=goals[i].count;
+    bool petal=goals[i].family=="petal";
+    bool complete=count==0 && goals[i].family!=BoardModel.RewardCoin && !(petal && pendingPetals);
+    if(previousGoalCounts[i]==count && !(petal && previousPetalSource!=pendingPetals))continue;
+    if(previousGoalCounts[i]>=0){goalPulse[i]=Time.unscaledTime;if(complete)feedback.Play("goal_complete",.65f,"success");}
     previousGoalCounts[i]=count;var counter=goalCounters[i];
-    SetHudText(counter,"goal-count",count==0?"✓":count.ToString());
-    counter.color=count==0?new Color32(211,248,220,255):Color.white;
+    SetHudText(counter,"goal-count",complete?"✓":count.ToString());
+    counter.color=complete?new Color32(211,248,220,255):Color.white;
     GoalIconLayout106.FitCount(counter);
    }
+   previousPetalSource=pendingPetals;
    for(int i=0;i<4;i++){
     int n=stock.Count((BoosterKind)i);
     if(previousStock[i]!=n){
@@ -273,7 +236,7 @@ namespace HeartOfTheRain.M47 {
    }
    previousSelection=selection;
   }
-  public static string GoalSprite(string family){switch(family){case "sculpture":return "sculpture_1";case "volt":case "launcher":case "lockergem":return family;case "pumpkin":return "pumpkin_2";case "sword":return "sword_1";case "camera":return "camera_4";case "syrupbottle":return "syrupbottle_3";case "coin":return "coin_1";case "crystal":return "crystalIcon";case "emerald":return "emeraldIcon";case "pod":case "ghost":return "waterSpirit";case "rainlight":return "rainlight";case "crate":return "crate_1";case "egg":return "egg_1";case "cistern":return "cistern_2";case "millcart":return "millcart_1";case "ironseal":return "ironseal_1";case "moss":return "moss_1";case "violet":return "violet_1";case "floor":return "Focus_Cell";case "stone":return "stone_1";case "pail":return "pail_Full";case "case":return "case_1";case "laser":return "laser_3";default:return "gate_1";}}
+  public static string GoalSprite(string family){switch(family){case "goldenegg":return "goldenegg";case "snow":return "snow";case StormBellArtwork.Family:return StormBellArtwork.Bell;case ChapterSevenArtwork.Guardian:return ChapterSevenArtwork.Exposed;case ChapterSevenArtwork.Case:return ChapterSevenArtwork.Jewel;case LinenSproutArtwork.Family:return LinenSproutArtwork.Free;case "frosttrellis":return "frostGoal";case "watchlantern":return "watchlantern_2";case "bloom":return "bloom";case "spiketrap":return "spiketrap_raised";case ChapterFiveArtwork.Fish:return ChapterFiveArtwork.FreeFish;case "blossomreel":case "petal":case "volt":case "launcher":case "lockergem":return family;case "sculpture":return "sculpture_1";case "pumpkin":return "pumpkin_2";case "sword":return "sword_1";case "camera":return "camera_4";case "syrupbottle":return "syrupbottle_3";case BoardModel.RewardCoin:case "coin":return "coin_1";case "crystal":return "crystalIcon";case "emerald":return "emeraldIcon";case "pod":case "ghost":return "waterSpirit";case "rainlight":return "rainlight";case "crate":return "crate_1";case "egg":return "egg_1";case "cistern":return "cistern_2";case "millcart":return "millcart_1";case "ironseal":return "ironseal_1";case "moss":return "moss_1";case "violet":return "violet_1";case "floor":return "Focus_Cell";case "stone":return "stone_1";case "pail":return "pail_Full";case "case":return "case_1";case "laser":return "laser_3";default:return "gate_1";}}
   public bool TryGoalScreenPoint(string family,out Vector2 point){
    RectTransform rect;point=Vector2.zero;if(!goalRects.TryGetValue(family,out rect))return false;point=RectTransformUtility.WorldToScreenPoint(null,rect.TransformPoint(rect.rect.center));return true;
   }
@@ -322,6 +285,6 @@ namespace HeartOfTheRain.M47 {
 
   public void ShowTutorial(){PauseChanged?.Invoke(true);var p=Dialog("Your first match","Swap two neighboring tiles to line up three of the same kind.");Picture(p,"Button_Settings",212,236,136,136,true);Picture(p,"Icon_Hand",239,258,82,82);Click(p,"Button_Teal","Got it",64,446,432,94,()=>Close(true));}
   public void ShowExitConfirmation(Action cancel,Action confirm){PauseChanged?.Invoke(true);var p=Dialog("Exit level?","If you exit now, you will lose a life.");Picture(p,"Icon_Retry",238,230,84,84);Click(p,"Button_Teal","Keep playing",64,342,432,94,()=>{Close(false);cancel?.Invoke();});Click(p,"Button_Burgundy","Exit",64,446,432,88,()=>{Close(false);confirm?.Invoke();});}
-  public void Close(bool resume){introductionClock=null;introductionFinished=null;ClearIntroductionVisual();ObstacleIntroductionFamily=null;CloseExternalSettings?.Invoke();if(modal!=null){modal.gameObject.SetActive(false);Destroy(modal.gameObject);modal=null;}safeLocks416?.SetBlocked(IsBlocking);if(resume)PauseChanged?.Invoke(false);}
+  public void Close(bool resume){introductionClock=null;introductionFinished=null;ClearIntroductionVisual();ObstacleIntroductionFamily=null;CloseExternalSettings?.Invoke();if(modal!=null){modal.gameObject.SetActive(false);Destroy(modal.gameObject);modal=null;}foreach(var counter in vaultCounters)counter.SetBlocked(IsBlocking);if(resume)PauseChanged?.Invoke(false);}
  }
 }

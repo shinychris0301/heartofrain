@@ -1,0 +1,60 @@
+{
+  "effect": "Petals454",
+  "phase": "powerFall",
+  "moveFingerprint": "b5e6f9d41a3cc5a2",
+  "level": 454,
+  "move": 10,
+  "seed": 454173,
+  "fps": 24,
+  "frames": 67,
+  "reduced": false,
+  "contactClock": 53.84019088745117,
+  "firstClock": 53.696533203125,
+  "lastClock": 56.446617126464844,
+  "renderer": "Unity Editor 2022.3.62f3 GameplayScreen",
+  "width": 720,
+  "height": 1600,
+  "timing": {
+    "start": 52.19019,
+    "paint": 2.844632,
+    "clear": 3.004632,
+    "launch": 3.084632,
+    "arrival": 3.564632
+  },
+  "file": "Petals454.mp4",
+  "videoSha256": "96a2ca66715ef2bfe5b24136402efd90c1ff4196802f12a50484f85b2d3d1947",
+  "routeSha256": "2b44368d3c4d80c144c4027eb0be19e26321c51526bddde35becdb1c21c4d30a",
+  "logSha256": "ff777f6685e99471673072fc2a06bbd323c97b01a6a2ef2c472820377662bf21",
+  "framesSha256": "18c8ee30ec049bb7b1b69197c4473acab786dbac8cb61021bee112c480fc4c09",
+  "hudSha256": "7c4d1fb8dc6a765ef894d51308dbef75a49579189bac5b2b623f616fecbb5841",
+  "hudObservations": 67,
+  "minVisible": 4,
+  "maxVisible": 33,
+  "distinctFrames": 67,
+  "stills": [
+    {
+      "file": "Petals454-Chain.png",
+      "sha256": "fd35af0d6ebfe1aeaccecb95f12876bb0fa0c0ab3c9fb27c1229da947ba3c5e3",
+      "index": 24,
+      "phaseTime": 2.5063
+    },
+    {
+      "file": "Petals454-Reveal.png",
+      "sha256": "8d090fc70b323a42401d3a5a59b64088faf54ca0687620dd2b261c64046f6014",
+      "index": 34,
+      "phaseTime": 2.923
+    },
+    {
+      "file": "Petals454-Flight.png",
+      "sha256": "6e80d2e3ba680a265f47843d46f45621f3162dedc8fd787b4af70b6896769809",
+      "index": 44,
+      "phaseTime": 3.3397
+    },
+    {
+      "file": "Petals454-Arrival.png",
+      "sha256": "bfc7a8c7f4afec6725c27b08952e8eb35004aadedf2027a2f3439d972f74fc1c",
+      "index": 53,
+      "phaseTime": 3.7147
+    }
+  ]
+}

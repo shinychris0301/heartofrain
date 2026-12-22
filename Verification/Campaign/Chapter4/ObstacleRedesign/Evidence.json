@@ -1,0 +1,526 @@
+{
+  "unity": "2022.3.62f3",
+  "renderer": "GameplayScreen",
+  "size": [
+    720,
+    1600
+  ],
+  "frames": [
+    {
+      "file": "Frames/Reel-FullSpindle.webp",
+      "phase": "idle",
+      "level": 182,
+      "fragments": 0,
+      "visibleDraws": 103,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "61a5a1b194cabdacdc23b06304118bc2b1e0120a8afe32e38a54d69494763db3",
+      "frameSHA256": "ace2410ddcb84fa5689e540d9bfc31cdd0cd5b110a1a38b04b756baf214df4f2",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/Reel-Winding.webp",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 12,
+      "visibleDraws": 125,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.875,
+      "originalSHA256": "69d3ed83bbeaee3fcd795b102d8433f57c01ec84e57ddcaec15494cc755e2432",
+      "frameSHA256": "aac13cc857c3b64eaf4a601adc5834f0da66322215e5c1a47b3a271f9adb7ead",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/Reel-PetalsInFlight.webp",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 30,
+      "visibleDraws": 146,
+      "eventTime": 1.0,
+      "phaseTime": 0.9300000071525574,
+      "originalSHA256": "9acb87b739b6bd525228a8835d84b84fb8348670065b4fac3e5758c2648ca348",
+      "frameSHA256": "5aa6920ae956494d101e9a20962657690a403e07139e2bec38ea3368402dd2e5",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/Reel-LessonWave.webp",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 243,
+      "visibleDraws": 463,
+      "eventTime": 0.25,
+      "phaseTime": 0.48000001907348633,
+      "originalSHA256": "841697ce38a5c4e48575dafe2e8dbf971df33962afc7a798314e82b787f02380",
+      "frameSHA256": "04626f7f628cd56081b7a18946d775948d1ca71cc0131d01aeebebbe9966d521",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/Reel-LessonSettled.webp",
+      "phase": "idle",
+      "level": 182,
+      "fragments": 0,
+      "visibleDraws": 153,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "0ce0cef717a9ebc9e5d039e886010fecb8e89048061eb224e3c07c0309449ac4",
+      "frameSHA256": "e28e67dc9099c5a434ddbfeb218a442571d7a8151ac7179a5c54f4799e5216af",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/Lantern-Ready.webp",
+      "phase": "idle",
+      "level": 185,
+      "fragments": 0,
+      "visibleDraws": 79,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "8250584b026a4ca9ad062cc8e4f4c910afafab751c193c16c344f2078c7299b6",
+      "frameSHA256": "0a26043115ff665092664a515ecd548af4174ebc1d0fb1c0e3a4d33c70b1e9d1",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/Lantern-Falling.webp",
+      "phase": "powerFall",
+      "level": 185,
+      "fragments": 0,
+      "visibleDraws": 85,
+      "eventTime": 0.12778174877166748,
+      "phaseTime": 0.12778174877166748,
+      "originalSHA256": "de783448d71e2b6b8d9c6ea6d5c0ae5efeb4c643eaddea42f669a8129eff5bbc",
+      "frameSHA256": "78c3413c521eed99421ce34f1fd703e21310572b9884b71e7b93ce99793fb1f9",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/Lantern-ActiveLock.webp",
+      "phase": "idle",
+      "level": 185,
+      "fragments": 0,
+      "visibleDraws": 90,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "b5427ac72dd0887d94f4f214aa3c0004d887a94590e0ee7f5e8b0d716c2df92f",
+      "frameSHA256": "438cd8deb49f6607eeb71c2951eaf499f2be0fd9f3f316fa9ba05f865167e32c",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/Lantern-Stunned.webp",
+      "phase": "powerFall",
+      "level": 185,
+      "fragments": 30,
+      "visibleDraws": 137,
+      "eventTime": 0.462857186794281,
+      "phaseTime": 0.7728571891784668,
+      "originalSHA256": "d184fd030a87ff4213a1d31205b98bfcc75fb85629b6d5d56fbfede9386806da",
+      "frameSHA256": "0eb99fc89e2a568b69a6a5e37354a3cb0b3b3f885a6160346bc34a3729850451",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/Lantern-Relit.webp",
+      "phase": "lanternRelight",
+      "level": 185,
+      "fragments": 1,
+      "visibleDraws": 106,
+      "eventTime": 0.0,
+      "phaseTime": 0.11999999731779099,
+      "originalSHA256": "094742453b7cebf64685084b8aa51cca3c933f5c9b88bda939ceb2a99d64b7bf",
+      "frameSHA256": "1726577eaff8bd76b64fc64b2d0b895bd84afb694f5542f52c08953e41dd7d4c",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/Lantern-Delivered.webp",
+      "phase": "deliver",
+      "level": 185,
+      "fragments": 16,
+      "visibleDraws": 100,
+      "eventTime": 0.699999988079071,
+      "phaseTime": 0.8500000238418579,
+      "originalSHA256": "7a533929ba82abde818ec30f57356f7ff2096818c896eb8812f0c014c6d76468",
+      "frameSHA256": "ecbcb7b95fa2f47041fe348baa67386103c992c80b35850d957bbded083ce666",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/Trellis-AdjacentMatch.webp",
+      "phase": "idle",
+      "level": 161,
+      "fragments": 0,
+      "visibleDraws": 78,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "b415f4472a5ca3bfcf84a8dc528b48ca134b25c6731e3448666be9bc1f9670ac",
+      "frameSHA256": "76b6449bfd2885de3168ee8665d7ba19ee93288de49ab42c418b26ffc03a2f93",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/Trellis-AwayMatch.webp",
+      "phase": "idle",
+      "level": 161,
+      "fragments": 0,
+      "visibleDraws": 72,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "4f262a4b6085f5c37257a37906e6b082c8734b8edfa5716e044104c5e366b2d0",
+      "frameSHA256": "a0ef913ba9ada3bb8dbeb8c716339efc190e0cb1d6eb9f02b7ddd665317b7f61",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/Trellis-ShardsInFlight.webp",
+      "phase": "powerFall",
+      "level": 161,
+      "fragments": 139,
+      "visibleDraws": 233,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 1.0099999904632568,
+      "originalSHA256": "7b48f52b57a5e0428bcdfca6a189b5499b503830d8bd1af971ae64eed08b8799",
+      "frameSHA256": "740f309d07a7f40804648f045a8d944bcb458a134c268594aabbba6a63637c20",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/FrostPayload-StillCovered.webp",
+      "phase": "frostRelease",
+      "level": 169,
+      "fragments": 321,
+      "visibleDraws": 441,
+      "eventTime": 0.11900000274181366,
+      "phaseTime": 0.10400000214576721,
+      "originalSHA256": "77be8b9dd11ac70d545f96f1e6a59089ff0b8c7de8f9f33f1c688d21e0ce5f57",
+      "frameSHA256": "3ba836069b1c07fa41f42a2cfe56a6f8ab3246bf59545ee1fe48691c8d6580e1",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/FrostPayload-Emerges.webp",
+      "phase": "frostRelease",
+      "level": 169,
+      "fragments": 572,
+      "visibleDraws": 785,
+      "eventTime": 0.11900000274181366,
+      "phaseTime": 0.30400002002716064,
+      "originalSHA256": "93e7a747905d7d1ad0d1a47f74fe63fd065965a477953f9035cddedb75047b8d",
+      "frameSHA256": "0fd8b1fea06322e68e9e7a5eea67a8ef777698e58515e9f5f6ae5f92d1b960d2",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/FrostPayload-GoalSettled.webp",
+      "phase": "frostRelease",
+      "level": 169,
+      "fragments": 412,
+      "visibleDraws": 508,
+      "eventTime": 0.11900000274181366,
+      "phaseTime": 0.7689999938011169,
+      "originalSHA256": "d044fbcd9efc198c2245d4500d4570dd2ad8d8cdf3293e7460a80b13feaea00e",
+      "frameSHA256": "bf53f6abd946fc24c5e489d3047775f2d5a66556fca7cee583f79ade649220df",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/Locker-BankBreaks.webp",
+      "phase": "powerFall",
+      "level": 190,
+      "fragments": 99,
+      "visibleDraws": 228,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.9900000095367432,
+      "originalSHA256": "0a6993bc71aad70990c78d618dfeda9c726e47fb993626144aa974ad49468eca",
+      "frameSHA256": "05371541a8cccac9f700aeb78b503733706f7d49de8e6cea1bd84e5e60700cd6",
+      "captureLogSHA256": "9eb6d83baaf25d32beef8662cb1e8e66c938a63cfc6e9803a34600f7c543bfbf"
+    },
+    {
+      "file": "Frames/Volt-Landing.webp",
+      "phase": "powerFall",
+      "level": 151,
+      "fragments": 101,
+      "visibleDraws": 189,
+      "eventTime": 2.553328514099121,
+      "phaseTime": 2.6433284282684326,
+      "originalSHA256": "5410de41f8a9bfe1cf14978bc5ebed9d0963438a4b94281c352c829128d2c215",
+      "frameSHA256": "80a6512dd049e320e40343199d868a6c99e1dfd010e3094e6af384fecc7d1447",
+      "captureLogSHA256": "93c9f84cb9cd15dbcdbbbff6eca0ec18e0b7807a46f9b775cb02b13737fd2564"
+    },
+    {
+      "file": "Frames/Launcher-SeatedPod.webp",
+      "phase": "powerFall",
+      "level": 152,
+      "fragments": 13,
+      "visibleDraws": 132,
+      "eventTime": 2.077409267425537,
+      "phaseTime": 2.0524091720581055,
+      "originalSHA256": "00555346fc1c2e6283697b133197f6b44a6acf2e35f35cdb267d639a0593294d",
+      "frameSHA256": "5ad32d97d3a75a65edb9e5bdb56bd0ad1369ab87964d4e718a914f6882229748",
+      "captureLogSHA256": "93c9f84cb9cd15dbcdbbbff6eca0ec18e0b7807a46f9b775cb02b13737fd2564"
+    },
+    {
+      "file": "Frames/Launcher-Departure.webp",
+      "phase": "powerFall",
+      "level": 152,
+      "fragments": 21,
+      "visibleDraws": 142,
+      "eventTime": 2.077409267425537,
+      "phaseTime": 2.1324093341827393,
+      "originalSHA256": "478a4654e15bb5a1309eefc2c0f01c592d54e1e101609dcd048e3396ce8f10bf",
+      "frameSHA256": "2cafd5f4e23df849014bf86a440bcf7945384cde85b870829b810e727ff9ce6b",
+      "captureLogSHA256": "93c9f84cb9cd15dbcdbbbff6eca0ec18e0b7807a46f9b775cb02b13737fd2564"
+    },
+    {
+      "file": "Frames/Launcher-PodContact.webp",
+      "phase": "powerFall",
+      "level": 152,
+      "fragments": 183,
+      "visibleDraws": 346,
+      "eventTime": 2.707409381866455,
+      "phaseTime": 2.8074092864990234,
+      "originalSHA256": "0b2d8f385d2c6484d8e3a79db724aced853b8809c5c8951a9588dbc5c9e4a642",
+      "frameSHA256": "618d90e0d4a805454ea3417883639ef94c010c8358abf02d4f03eb5ca739f5a1",
+      "captureLogSHA256": "93c9f84cb9cd15dbcdbbbff6eca0ec18e0b7807a46f9b775cb02b13737fd2564"
+    },
+    {
+      "file": "Frames/SpiritBox-KnightReveal.webp",
+      "phase": "powerFall",
+      "level": 153,
+      "fragments": 460,
+      "visibleDraws": 588,
+      "eventTime": 2.9502978324890137,
+      "phaseTime": 3.0902979373931885,
+      "originalSHA256": "ba074cff9bb1e31d60f4a5c2378a682d8639ca5c47e050d65033beeab826a8eb",
+      "frameSHA256": "66cc2c6f5a28a58b6293e2aa493eea4865109e21ff42c752b858e52cd519abed",
+      "captureLogSHA256": "93c9f84cb9cd15dbcdbbbff6eca0ec18e0b7807a46f9b775cb02b13737fd2564"
+    },
+    {
+      "file": "Frames/Kingfisher-SandstoneScatter.webp",
+      "phase": "powerFall",
+      "level": 160,
+      "fragments": 21,
+      "visibleDraws": 109,
+      "eventTime": 1.9633334875106812,
+      "phaseTime": 2.1433334350585938,
+      "originalSHA256": "7612f9375dcc69d6058abbddc189d7975e746f880532663997df147c4f0907c2",
+      "frameSHA256": "2342b0cebb3d6ef9e27eb327560a13b88fa819d764ef2c181f801c48611d55bc",
+      "captureLogSHA256": "93c9f84cb9cd15dbcdbbbff6eca0ec18e0b7807a46f9b775cb02b13737fd2564"
+    },
+    {
+      "file": "Frames/Camera-CageClosed.webp",
+      "phase": "cameraBinding",
+      "level": 200,
+      "fragments": 0,
+      "visibleDraws": 108,
+      "eventTime": 0.11999999731779099,
+      "phaseTime": 0.16499999165534973,
+      "originalSHA256": "03ead03c801e55144eb9f14d98d291706e3b8731089d91eac64ff9f65dfcf574",
+      "frameSHA256": "f114ee3a337c13c1ada6c7521baf661bf6524cd7cf1c64165bf33a38b9f0e641",
+      "captureLogSHA256": "93c9f84cb9cd15dbcdbbbff6eca0ec18e0b7807a46f9b775cb02b13737fd2564"
+    },
+    {
+      "file": "Frames/Camera-CageRails.webp",
+      "phase": "powerFall",
+      "level": 200,
+      "fragments": 33,
+      "visibleDraws": 147,
+      "eventTime": 0.3349999785423279,
+      "phaseTime": 0.44999998807907104,
+      "originalSHA256": "210046c1d7901dc48136c5428cd15e121c9cf324e999b6fc0cc83625d9df63cb",
+      "frameSHA256": "a2c028cc8195e784faf77135ea6a01814b7b34833f3a9276034dd28ea7b58ed2",
+      "captureLogSHA256": "93c9f84cb9cd15dbcdbbbff6eca0ec18e0b7807a46f9b775cb02b13737fd2564"
+    },
+    {
+      "file": "Frames/Trellis-SettledLayer3.webp",
+      "phase": "idle",
+      "level": 161,
+      "fragments": 0,
+      "visibleDraws": 73,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "01284f46d09d3b35b097c78baae234030d9f22e79d2056fc7b5260f24426f497",
+      "frameSHA256": "206bdecaedb4faea4bd9fa65f8171a6ab5b3bfeb96fc308336bde6c614404bd8",
+      "captureLogSHA256": "386ac10f23a136068f668143e19c6c7e71d9825955e15ad33b1098bc7f24d87e"
+    },
+    {
+      "file": "Frames/Trellis-SettledLayer2.webp",
+      "phase": "idle",
+      "level": 161,
+      "fragments": 0,
+      "visibleDraws": 73,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "bc4a050d1910ec81eff7251f2374479b34027eceb2c9e42cdf729c0441b8454d",
+      "frameSHA256": "fe07ded984300d3e10e99d52be9904bc6dc5a819e60e3320793af5bb3c60008e",
+      "captureLogSHA256": "386ac10f23a136068f668143e19c6c7e71d9825955e15ad33b1098bc7f24d87e"
+    },
+    {
+      "file": "Frames/Trellis-SettledLayer1.webp",
+      "phase": "idle",
+      "level": 161,
+      "fragments": 0,
+      "visibleDraws": 73,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "b43e65831ac7d7459f5c9b3a2cc1a15f75f2f94960f2524d0acce32d2c3540ff",
+      "frameSHA256": "66248b3aad95a4081dd36cb257b76a16ce8891049de378ace9d2de6781d3959c",
+      "captureLogSHA256": "386ac10f23a136068f668143e19c6c7e71d9825955e15ad33b1098bc7f24d87e"
+    }
+  ],
+  "motion": {
+    "file": "ObstacleMotion.mp4",
+    "sha256": "16599a7a38a4287f5740f1103ea8a983208f305bfb53554ac81f5851cb57b2b9",
+    "samples": [
+      {
+        "clip": "Trellis-Shattered",
+        "frames": 17,
+        "sampledSeconds": [
+          0.71,
+          1.47
+        ],
+        "sampleSHA256": [
+          "a42a17d62e540f1b5e17c17b026d0b3207e35c8a6a81587e9f20412f10272601",
+          "a1a4a2fe599da65524cb8619cd5692a3eff733358711e46219587ad498be2772",
+          "1956181c42db71a524411e8c5a60af0358289e97b72b1df0b9df3799ee195437",
+          "c20755fe2832a61a41ac1900bc4b2836acc16cff6228ee1b33fe3203deef2585",
+          "e3d58abadbf00d7bbf84cb977e6c209c13f3ef84e3fc9e73dc2993486d7fc893",
+          "37743c65cf76f7d6c3c0e3d8dbd3755e38fe8858bbd2355f6e27b80404259d68",
+          "d1e2e4629332038797c077015ab9f6715a11b6e2cdd17d037729d3f668122ac3",
+          "593cc154f404b2c8d69335974975913871964c73d21a9eaf3ea5bbfabf7cad42",
+          "1ee06d2fc83512731a267bb2914afcab48219e46354668d02020bec92f83d78a",
+          "f2bdb0b1cf4f9dd20623edadafc246254f3dd8d13d566580bc7f146248f405d3",
+          "8d7bf999cb27205022300abe0ac8f42fd3622273fed4d1e30ab7766d6d1b5ceb",
+          "d6e8aff03d5c6a0bd9b6842034d03119557c473de080e9954a374d3757e95bc2",
+          "43b1b36bce8c488bace0179358e83c74c90d6c57ce219b207294f780e431bcd0",
+          "a17dd2a4c70e128ff036c0ebd8b6e8424593bdbbdc76937f3670cea4a616efc3",
+          "d51b814dc5069faf4f288fe29dd3cdf3348d679b81482417f18ef8349919868f",
+          "72112ac4de220101820fb3c89fafea13ab6e5356c3dce7c2f63eb1de517461aa",
+          "7ea53c1be478b6ae4e3c9a90066231feaf9ce24898f86a066535792e37898d45"
+        ]
+      },
+      {
+        "clip": "FrostPayload-StillCovered",
+        "frames": 17,
+        "sampledSeconds": [
+          0.029,
+          0.789
+        ],
+        "sampleSHA256": [
+          "0a5d7006e584408f0c9e6cb9ccc9a2684955f3477fc23ecc8d8023e23cf41a28",
+          "faa62bd546092ca729c46eafbfd08dc150214853b28a49e0af51022e11e393fa",
+          "b4797799c59c30862c75c99fe7c5e0efd2f3a423d4aa380478bca21e52a19991",
+          "c65483979f81d9a553bc652aa8c54c3aec14e523de228cc9ea89d7cce5187ca8",
+          "2ad4bfa88b534f1256768edca808405e7e3eb24b31c5792842ce621fcb41228b",
+          "df6d442b7fec3aa8121c340b75a1248894e9a151225ffc25ac9ca0c91c39cdea",
+          "28c89d3a5869be42fd40288d4f45d043de1dd0765224b139cc763647a1dc5706",
+          "963877bca2a53646a17e061d3d5d614b191c5c3d58111e5b9d76a94cb0d83c90",
+          "646c72bae535122ac18281dd72bf9717a5c54a214c8874c74f1b200c6bfceb41",
+          "b6fa76a859723777ec4c24c40fc9185ee5307801218bed4894ee62ce4ecf2233",
+          "48c3fa49216f76d5f964747f3456dcd75451274a9c605ef06c70deccfb7ca25c",
+          "715b1f85fedbbb40b5159c064a8b84bc3c24cdce2211b7587e8483acb39ef94a",
+          "3e73cd8b43ceeef871f37141705f3f56da992b8a0ac7ddc74508ad6a66534d18",
+          "585e4e639bf78b53d8624ec943e8f99ccdd1946559e018c84572e353b68c6823",
+          "771935a80f2910d58e4f77cc6e1c8680346a13416f75535eedf777825348e147",
+          "39b1a0f461d834cac069994e5f879a73222e1a0ec92547461e45c7dba2cfbf42",
+          "0c599c21819ac76eaddf8f61f8997853c805f9c2938c190a8ed8ff477db9b387"
+        ]
+      },
+      {
+        "clip": "Reel-Winding",
+        "frames": 17,
+        "sampledSeconds": [
+          0.71,
+          1.459
+        ],
+        "sampleSHA256": [
+          "3ac70d83e808cd6843af44aa76fc7bf466d2e2dd3d2e3d424bc1c0e1c462c52e",
+          "3b691a25edefb6895aefb7a8b9b9351ec62a42b6c7442622af998e4216bcece2",
+          "45d53f0f98ab5cef615b466b6a6740cef8eac6d73e9571088545deaa1ecb3888",
+          "83b665e215f1e3450fea758b928a3d66441049083e8c000b1f1d311c6998aac2",
+          "b015432c9a37e152052ffa6d2d107846f058ec1e13263455b86d754dc154c6bc",
+          "1dbf6399358b8f9cb9a8e553462da0be64ddb9dbb4e9253579a96bfb149fc9c6",
+          "dc57118e55577b7065ae175a4e3239946b3330fdeb8e59ab692282031a79a38c",
+          "749220e337795b7e0a07d478a1494661342d221afc8aa17d02bfc0a486796ed1",
+          "dddb2bd109cbc63cecd88864918fbcd48e9da3baefc3778ab31fbeb7779edb79",
+          "50f8eed715d4b926d83c7f964181ff82b3d04f554efe32f6c99577744dae1e46",
+          "c4217ced06d44a7e16fb35f551111c18f652068cebfd3e7621f6dc5cabf51990",
+          "8473ed6ffeefd9fb2ef70e3146dd73ea4c1697d3ed0effaf6998e42865cb5894",
+          "c74db762093e1460ab4d3edcf35f6f35cdabb08da3060b2c3999f3ee1fa0ba1c",
+          "933511d57bd67165b5b2acc5baaa2b7fbd2d815aea73bea713fdc58a26ac27c0",
+          "8893ace6d566bdcca851404ba07648a5a99210b6f679ee6ffd2a59b33ddc0f49",
+          "28af4e58897097c88322d85d0db09527dacdc71cb574f36ee598424f0b78342f",
+          "b1cdb9ed8755990a3d164d3749b4a0580fc9f8d75d50db4d71b8c2a689676a9c"
+        ]
+      },
+      {
+        "clip": "Reel-LessonWave",
+        "frames": 17,
+        "sampledSeconds": [
+          0.16,
+          0.92
+        ],
+        "sampleSHA256": [
+          "9fced8fce811622f8e8eff2eb47295aa0bdf5021ce4cfe6f2957d9afaf1404b5",
+          "fd9605c2b8b4267011d29a5bcbe2acb5f9a0e6adaca1f52cc58a82fea8f33d68",
+          "6cccc4443f4ab05029cb6f98c601ff0c47a35e53c00635fb1ae6542f2029460a",
+          "ccac3fd194d07f636fef5a0b751f8c963ec16dba5e80eb5da34ce4c78a01711c",
+          "f316e133963886bc5ef331ab0ba2caea40f4c0b2030eca1f395d738e98329cf6",
+          "2ecd36d092ba0348de13e2bcd03404c5e67fc541fa62c2393329c42b57c39dfe",
+          "14a1fc4951452ce6dc418ef3808a8921e397b6f60738beec428c2ec67615838a",
+          "f7a1219a90010a3c6c287b8f50777eb15b0cf1b0ea4b1f026171670e2ceaf9cc",
+          "59b23a4d9bfc07484a9bb5f555b233c3ac594f88f334cd6778660b3a7a73648f",
+          "899a3fe5f510f595c5ec1bc4421fc2ec615d8c2820b63c17330f064397027e34",
+          "011042df747264f2c4c925f6480adc3a229a7e6acdfd8ed59bdf769e4d50f059",
+          "29134d102754f986158769df8663a01a6360f8599ff5c755ee3ccfaddb8342d9",
+          "eff2d2e57f0b91ff94c91ccf2fe0b4145881faa697fe17a6d301a2049cf7c4de",
+          "e146e8e986d9fb922812b087609a6b8d369e1edf5ae8ccbae9bfd2c301a4f703",
+          "bc709796cd814664369d52aba145f5577b3384b605c9552c97de9d2010affa95",
+          "eed41adbc8c50970ac17b660bc5de9b5d3c492dcf0d3e16df27abbf3fd44b066",
+          "2fa3d0598fcb09ebe4d30dfb9fb788ce0ca0d7eb409db69feb686ab91ef67f00"
+        ]
+      },
+      {
+        "clip": "Lantern-Falling",
+        "frames": 17,
+        "sampledSeconds": [
+          0.038,
+          0.225
+        ],
+        "sampleSHA256": [
+          "941be7a643b7ce13ce04d4f3c89adecfb649ae34320c855d2030b7b4dda30874",
+          "a6aed3150f93c2a49a9cdaa4c4afea3d7c26caf156308069a53ed87b2392a989",
+          "96c941f0777fd0a6297229bbde55412074886019cb70d9c3913c540c63995cce",
+          "339cd1c48bfe58eb0bae05386378ea1e42a1870a1ea55bbf7ee5c9dd546d41a6",
+          "bae16451f7e9e1ebdab88ae094584fc07fd0df4c3dcd45bba83b0c56d0f26b3e",
+          "fca6dd543ab0d300f5aaf398a819a7e19b086c5c10a189998445d66f4a696f38",
+          "56d77915d5693260d2bca0c93df3113c2a668dad8c02922a9cde632e60770824",
+          "76bb5e0a5dccd1bd83765f6e7d2b6e634fa9e7527d8763dce75c28ce99ece324",
+          "6bb299a8e6d4f1ba855ad2f09ff44e2aa14d936a0ba22891a307ac9d44a13ee6",
+          "6a4da512e1e360d36f0db59da9252f0e7ed52753b1d895f8fbc157ee7482101b",
+          "cb4a9a5b750a59e04056d294e0ae82750ff70f9423d2e596b62d810fcba5b634",
+          "778df0712f3f1f49f9fd4e52859945ae0f6ad33748ae571c4ce83f440e97f30e",
+          "a73de2f187236de16b92b2863d590a06b1976e933657b98c9af67466cd7af17c",
+          "069bdd2e6d19af51fc93bff19af7740bc72320bb3ea67f80d1693cec9d43383a",
+          "7c7d62a9799666f3cdd378f8a219bac139540f166d2ce51f0659f4baa2361e4e",
+          "4ea2578a1b76f13c90bd488cf7603b2fd0b29ab71c94ff84dc97a9d339f716db",
+          "83e128d17a110b494c786bd51770db1a8f97068c5106f315a6297854eea02964"
+        ]
+      },
+      {
+        "clip": "Lantern-Stunned",
+        "frames": 17,
+        "sampledSeconds": [
+          0.373,
+          1.122
+        ],
+        "sampleSHA256": [
+          "ba33ce7aa52f8372f70faee9b9a034ed1665653e621bdf145c6405c4d55f49d1",
+          "7a17c1f8bee91dffe2bd33e0e5b39165f0f6662e6acc2dfa6d43ed87adaa9b46",
+          "e384b7badb2f98bcecb66066a7520039c783c946c27f3109c8fcd8e878128a1f",
+          "81fa7ddd3983b1af5c187724fa1d3417d0d113cee8f65fb9ed08a9fefafb7b29",
+          "7ec88aaf972f142be5c572a1ae613032bdd9a77b5276e31e9ab3be70d38eaa00",
+          "e94308879dcb8b6b8a96c962933d49c865a8daa1a31757373130bd632621920e",
+          "da0565b815980222a2edc24a78406f21f543d3a804e9608e4c85e9abac53af90",
+          "c6bc83821dbe49591601385b7e32f6b5c73a280caaf84029ab16a9ccd247a54a",
+          "1be402e0cbeee7ad566c308868d6cad515b71ce42aa1f73e293be4106e93ae64",
+          "0c78881993f1db3ab5caad0725258d3bb3cbf28cd46cbe7ce833a4588a9b1f68",
+          "c975dfa3de650724483ed95d724aeb4d446d87e326667306dfd7c6425eb3ea36",
+          "d3aa41088653a560169711626fce16137b354390add0722898bfb3f54fb91bd4",
+          "5a197423897a367e999cbcbe13d03d8b46d80be415cdee77643278de13e01a3e",
+          "efc76ec01677d660ee30d834cee9be12d88e9c0df82a9c34ccc2929833b3f697",
+          "d904cff3a369fa46a8e6e8395e0bc2a07d63b99db781c31fd8bb51c7214ab5b1",
+          "e427947ff5e23c29f2083196dcbb935d5d8eae195389ce45104b64e94bcfac28",
+          "d6f2c526e5bda3a3a2e8b35cde4217c08b6c96d663ed7a7ac2b36c00b600f195"
+        ]
+      }
+    ]
+  }
+}

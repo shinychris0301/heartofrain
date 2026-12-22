@@ -23,6 +23,7 @@ namespace HeartOfTheRain.App.Profile {
         public bool IsTransient {get;private set;}
         public bool Ready {get;private set;}
         public int PendingChapterChest {get;private set;}
+        public int PendingChapterOpening {get;private set;}
         public bool ApplyingView {get;private set;}
         public string LastError {get;private set;}
         HomePage home;PreLevelAssets assets;long displayedDay,displayedRevision;int displayedLocale;bool refreshOnHome,startupRecovered;
@@ -194,6 +195,7 @@ namespace HeartOfTheRain.App.Profile {
                 state.dailyVisible,state.prizeWheelVisible,state.prizeWheelStatus);
         void Apply(PlayerProfile p,bool exitSnapshot=false){
             PendingChapterChest = !ServerSession || LocalEconomyMode ? ProfileService.NextChapterChest(p) : 0;
+            PendingChapterOpening = !ServerSession || LocalEconomyMode ? p.pendingChapterOpening : 0;
             var state=home.State;
             var previous=exitSnapshot?ExitPresentation(state):default;
             state.walletUnavailable=ServerSession&&!ServerSession.Ready&&!LocalEconomyMode;state.currentLevel=HeartOfTheRain.App.PreLevel.CampaignFrontier.DisplayLevel(p.completed,p.currentLevel,assets.gameplay.boards.levels.Length);state.coins=p.coins;state.stars=p.stars;state.lives=p.lives;state.maxLives=p.maxLives;state.chapterNumber=CampaignProgression.HomeChapter(p.completed);state.completedLevelsInChapter=CampaignProgression.CompletedInChapter(p.completed);

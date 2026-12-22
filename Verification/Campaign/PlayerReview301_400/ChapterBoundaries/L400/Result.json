@@ -1,0 +1,518 @@
+{
+  "level": 400,
+  "seed": 726048116,
+  "attempt": "a82696173a3f4c0e9d848a4396d60a4e",
+  "grid": [
+    77.272705078125,
+    1290.9091186523438,
+    93.18182373046875,
+    -93.18182373046875
+  ],
+  "calibrator": 305,
+  "replaySHA256": "24b0d46933165d7046826fa710c1e429231fb217a56a34bc0953a156b281fe08",
+  "apkSHA256": "df9264f3f7ca8913309416b89a7eac3ed32d029d2e9e73772d5f5158c8246ddd",
+  "serial": "127.0.0.1:5557",
+  "inputs": [
+    {
+      "command": "s8,4,8,5",
+      "android": {
+        "kind": "swap",
+        "ax": 8,
+        "ay": 4,
+        "bx": 8,
+        "by": 5,
+        "sx": 823,
+        "sy": 918,
+        "ex": 823,
+        "ey": 825
+      },
+      "before": "fe4d68225c861ff0",
+      "after": "16e0154040a7eedd",
+      "expectedAfter": "16e0154040a7eedd",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 8,
+        "ay": 4,
+        "bx": 8,
+        "by": 5,
+        "sx": 822.727294921875,
+        "sy": 918.1818237304688,
+        "ex": 822.727294921875,
+        "ey": 825.0
+      }
+    },
+    {
+      "command": "s7,3,8,3",
+      "android": {
+        "kind": "swap",
+        "ax": 7,
+        "ay": 3,
+        "bx": 8,
+        "by": 3,
+        "sx": 730,
+        "sy": 1011,
+        "ex": 823,
+        "ey": 1011
+      },
+      "before": "16e0154040a7eedd",
+      "after": "dac53d110dfee0f6",
+      "expectedAfter": "dac53d110dfee0f6",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 7,
+        "ay": 3,
+        "bx": 8,
+        "by": 3,
+        "sx": 729.5455322265625,
+        "sy": 1011.3636474609375,
+        "ex": 822.727294921875,
+        "ey": 1011.3636474609375
+      }
+    },
+    {
+      "command": "s7,6,8,6",
+      "android": {
+        "kind": "swap",
+        "ax": 7,
+        "ay": 6,
+        "bx": 8,
+        "by": 6,
+        "sx": 730,
+        "sy": 732,
+        "ex": 823,
+        "ey": 732
+      },
+      "before": "dac53d110dfee0f6",
+      "after": "deaf99c730a89ded",
+      "expectedAfter": "deaf99c730a89ded",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 7,
+        "ay": 6,
+        "bx": 8,
+        "by": 6,
+        "sx": 729.5455322265625,
+        "sy": 731.8181762695312,
+        "ex": 822.727294921875,
+        "ey": 731.8181762695312
+      }
+    },
+    {
+      "command": "s4,9,4,10",
+      "android": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 9,
+        "bx": 4,
+        "by": 10,
+        "sx": 450,
+        "sy": 452,
+        "ex": 450,
+        "ey": 359
+      },
+      "before": "deaf99c730a89ded",
+      "after": "79de4060a9526eea",
+      "expectedAfter": "79de4060a9526eea",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 9,
+        "bx": 4,
+        "by": 10,
+        "sx": 450.0,
+        "sy": 452.272705078125,
+        "ex": 450.0,
+        "ey": 359.0909423828125
+      }
+    },
+    {
+      "command": "s4,8,3,8",
+      "android": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 8,
+        "bx": 3,
+        "by": 8,
+        "sx": 450,
+        "sy": 545,
+        "ex": 357,
+        "ey": 545
+      },
+      "before": "79de4060a9526eea",
+      "after": "ab5a9ec8327d3226",
+      "expectedAfter": "ab5a9ec8327d3226",
+      "visibleRecommendation": {
+        "kind": "tap",
+        "ax": 4,
+        "ay": 8,
+        "bx": 4,
+        "by": 8,
+        "sx": 450.0,
+        "sy": 545.4544677734375,
+        "ex": 450.0,
+        "ey": 545.4544677734375
+      }
+    },
+    {
+      "command": "s4,8,4,9",
+      "android": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 8,
+        "bx": 4,
+        "by": 9,
+        "sx": 450,
+        "sy": 545,
+        "ex": 450,
+        "ey": 452
+      },
+      "before": "ab5a9ec8327d3226",
+      "after": "6acfb1f5c8ca8d5f",
+      "expectedAfter": "6acfb1f5c8ca8d5f",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 8,
+        "bx": 4,
+        "by": 9,
+        "sx": 450.0,
+        "sy": 545.4544677734375,
+        "ex": 450.0,
+        "ey": 452.272705078125
+      }
+    },
+    {
+      "command": "s4,8,3,8",
+      "android": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 8,
+        "bx": 3,
+        "by": 8,
+        "sx": 450,
+        "sy": 545,
+        "ex": 357,
+        "ey": 545
+      },
+      "before": "6acfb1f5c8ca8d5f",
+      "after": "93a688c23ce601fa",
+      "expectedAfter": "93a688c23ce601fa",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 3,
+        "ay": 8,
+        "bx": 4,
+        "by": 8,
+        "sx": 356.81817626953125,
+        "sy": 545.4544677734375,
+        "ex": 450.0,
+        "ey": 545.4544677734375
+      }
+    },
+    {
+      "command": "s4,9,4,10",
+      "android": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 9,
+        "bx": 4,
+        "by": 10,
+        "sx": 450,
+        "sy": 452,
+        "ex": 450,
+        "ey": 359
+      },
+      "before": "93a688c23ce601fa",
+      "after": "3b1d7baa57b31eda",
+      "expectedAfter": "3b1d7baa57b31eda",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 9,
+        "bx": 4,
+        "by": 10,
+        "sx": 450.0,
+        "sy": 452.272705078125,
+        "ex": 450.0,
+        "ey": 359.0909423828125
+      }
+    },
+    {
+      "command": "s2,7,3,7",
+      "android": {
+        "kind": "swap",
+        "ax": 2,
+        "ay": 7,
+        "bx": 3,
+        "by": 7,
+        "sx": 264,
+        "sy": 639,
+        "ex": 357,
+        "ey": 639
+      },
+      "before": "3b1d7baa57b31eda",
+      "after": "87069aafa5a20ed3",
+      "expectedAfter": "87069aafa5a20ed3",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 2,
+        "ay": 7,
+        "bx": 3,
+        "by": 7,
+        "sx": 263.6363525390625,
+        "sy": 638.6364135742188,
+        "ex": 356.81817626953125,
+        "ey": 638.6364135742188
+      }
+    },
+    {
+      "command": "s1,8,0,8",
+      "android": {
+        "kind": "swap",
+        "ax": 1,
+        "ay": 8,
+        "bx": 0,
+        "by": 8,
+        "sx": 170,
+        "sy": 545,
+        "ex": 77,
+        "ey": 545
+      },
+      "before": "87069aafa5a20ed3",
+      "after": "b00b5b62e6c21537",
+      "expectedAfter": "b00b5b62e6c21537",
+      "visibleRecommendation": {
+        "kind": "tap",
+        "ax": 1,
+        "ay": 8,
+        "bx": 1,
+        "by": 8,
+        "sx": 170.4545135498047,
+        "sy": 545.4544677734375,
+        "ex": 170.4545135498047,
+        "ey": 545.4544677734375
+      }
+    },
+    {
+      "command": "s7,7,6,7",
+      "android": {
+        "kind": "swap",
+        "ax": 7,
+        "ay": 7,
+        "bx": 6,
+        "by": 7,
+        "sx": 730,
+        "sy": 639,
+        "ex": 636,
+        "ey": 639
+      },
+      "before": "b00b5b62e6c21537",
+      "after": "d9bbb56b664c6fd3",
+      "expectedAfter": "d9bbb56b664c6fd3",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 6,
+        "ay": 7,
+        "bx": 7,
+        "by": 7,
+        "sx": 636.3636474609375,
+        "sy": 638.6364135742188,
+        "ex": 729.5455322265625,
+        "ey": 638.6364135742188
+      }
+    },
+    {
+      "command": "s7,5,7,4",
+      "android": {
+        "kind": "swap",
+        "ax": 7,
+        "ay": 5,
+        "bx": 7,
+        "by": 4,
+        "sx": 730,
+        "sy": 825,
+        "ex": 730,
+        "ey": 918
+      },
+      "before": "d9bbb56b664c6fd3",
+      "after": "8c4e789f5aa8e4dc",
+      "expectedAfter": "8c4e789f5aa8e4dc",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 7,
+        "ay": 4,
+        "bx": 7,
+        "by": 5,
+        "sx": 729.5455322265625,
+        "sy": 918.1818237304688,
+        "ex": 729.5455322265625,
+        "ey": 825.0
+      }
+    },
+    {
+      "command": "s4,7,4,6",
+      "android": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 7,
+        "bx": 4,
+        "by": 6,
+        "sx": 450,
+        "sy": 639,
+        "ex": 450,
+        "ey": 732
+      },
+      "before": "8c4e789f5aa8e4dc",
+      "after": "",
+      "expectedAfter": "e055227582c2a9d9",
+      "visibleRecommendation": {
+        "kind": "swap",
+        "ax": 4,
+        "ay": 6,
+        "bx": 4,
+        "by": 7,
+        "sx": 450.0,
+        "sy": 731.8181762695312,
+        "ex": 450.0,
+        "ey": 638.6364135742188
+      }
+    }
+  ],
+  "before": {
+    "currentLevel": 400,
+    "completed": 399,
+    "coins": 2500,
+    "lives": 5,
+    "stars": 399,
+    "tools": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "starting": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pendingChapterOpening": 0
+  },
+  "storyWallet": {
+    "currentLevel": 400,
+    "completed": 400,
+    "coins": 2550,
+    "lives": 5,
+    "stars": 400,
+    "tools": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "starting": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pendingChapterOpening": 9
+  },
+  "chapterOpened": 9,
+  "chestWallet": {
+    "currentLevel": 400,
+    "completed": 400,
+    "coins": 3550,
+    "lives": 5,
+    "stars": 400,
+    "tools": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "starting": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "pendingChapterOpening": 0
+  },
+  "chapterGrant": {
+    "coins": 1000,
+    "stars": 0,
+    "starting": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "tools": [
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "firstClear": {
+    "id": "a82696173a3f4c0e9d848a4396d60a4e",
+    "seed": 726048116,
+    "level": 400,
+    "state": "Won",
+    "firstClear": true,
+    "completedBefore": 399,
+    "completedAfter": 400,
+    "awardedCoins": 50,
+    "awardedStars": 1,
+    "livesAfter": 5
+  },
+  "confirmed": {
+    "currentLevel": 400,
+    "completed": 400,
+    "coins": 3550,
+    "lives": 5,
+    "stars": 400,
+    "tools": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "starting": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "pendingChapterOpening": 0
+  },
+  "reloaded": {
+    "currentLevel": 400,
+    "completed": 400,
+    "coins": 3550,
+    "lives": 5,
+    "stars": 400,
+    "tools": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "starting": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "pendingChapterOpening": 0
+  },
+  "screensSHA256": {
+    "Opening.webp": "95e19bdb8c230bc35bd2029912e70a32c7fb8f72d3ad4cf23dd96fe6557dc36a",
+    "WinningMove.webp": "f3fbac8617b221a18fc7075a1146cfeba3ee8ea7fb9fd6cf6adfb2192f0af797",
+    "ChapterOpening.webp": "3597390c9ae3a95700a6b03119111080b840d96601a4e7fd0b05c021f07c6a51",
+    "ChapterChest.webp": "a1b137ae8a99bf64128881f02e03b58fc09c696a9badc096f0e7935046e16924",
+    "AfterChest.webp": "1b54a10ec23309b8eb092153fea288d3b85a49c83204fedcd6996cdc436921e1",
+    "AfterColdRestart.webp": "ec3dbda35399467b04aa684ec5f6e4b3098d49ea2c4959fa20519320271ad476"
+  }
+}

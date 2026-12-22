@@ -7,6 +7,7 @@ using System.Reflection;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.PreLevel;
@@ -67,7 +68,12 @@ namespace HeartOfTheRain.Verification
             SetPortraitView(true);
             Run();
         }
-        static void SetPortraitView(bool enable)
+        public static void RunCompactPortrait()
+        {
+            SetPortraitView(true, 320, 568);
+            Run();
+        }
+        static void SetPortraitView(bool enable, int width = 720, int height = 1600)
         {
             int index = SessionState.GetInt(Key + ".portrait", -1);
             if (!enable && index < 0) return;
@@ -84,7 +90,7 @@ namespace HeartOfTheRain.Verification
                 var sizeType = Enum.Parse(assembly.GetType("UnityEditor.GameViewSizeType"), "FixedResolution");
                 var size = Activator.CreateInstance(assembly.GetType("UnityEditor.GameViewSize"),
                     BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, null,
-                    new object[] { sizeType, 720, 1600, "HOTR pre-level" }, null);
+                    new object[] { sizeType, width, height, "HOTR pre-level" }, null);
                 SessionState.SetInt(Key + ".previousSize", (int)selected.GetValue(view));
                 SessionState.SetInt(Key + ".portrait", index);
                 group.GetType().GetMethod("AddCustomSize").Invoke(group, new[] { size });
@@ -200,7 +206,19 @@ namespace HeartOfTheRain.Verification
                         Next(13); break;
                     case 13:
                         var replayPreview = home.GetComponent<PreLevelModal>();
-                        replayPreview.Requested("close");
+                        var headerClose = VerifyPreLevelClose(replayPreview);
+                        var closePointer = new PointerEventData(EventSystem.current)
+                        {
+                            button = PointerEventData.InputButton.Left,
+                            position = ButtonCenter(headerClose)
+                        };
+                        var closeHits = new List<RaycastResult>();
+                        EventSystem.current.RaycastAll(closePointer, closeHits);
+                        if (closeHits.Count == 0 || closeHits[0].gameObject != headerClose.gameObject)
+                            throw new InvalidOperationException("The preview X is not the top hit at its visible center.");
+                        ExecuteEvents.Execute(headerClose.gameObject, closePointer, ExecuteEvents.pointerClickHandler);
+                        if (replayPreview.IsVisible) throw new InvalidOperationException("The preview X did not dismiss the modal.");
+                        report.checks.Add("A raycast to the enlarged preview X closes the live level preview.");
                         VerifyPreLevelFeedback(replayPreview);
                         flow.Open(27);
                         var grassIndex = Array.FindIndex(flow.Preview.goals, goal => goal.family == "violet");
@@ -329,6 +347,7 @@ namespace HeartOfTheRain.Verification
                         Next(); break;
                     case 6:
                         if (!flow.RetryVisible) return;
+                        VerifyPreLevelClose(home.GetComponent<PreLevelModal>());
                         if (home.State.lives != Math.Max(0, lives - 1)) throw new InvalidOperationException("Confirmed exit life charge differs.");
                         if (LastAttempt.state != "Lost") throw new InvalidOperationException("Confirmed exit did not settle the attempt as Lost: " + LastAttempt.state);
                         report.checks.Add("Confirmed exit charged one life, settled the attempt as Lost and opened the HomeLevelFlow retry pre-level.");
@@ -350,6 +369,10 @@ namespace HeartOfTheRain.Verification
                         report.checks.Add("Backgrounding while the flow blocks input opens no pause or restart dialog (launch-window guard).");
                         InvokePause(screen, true);
                         if (!controller.IsSettingsVisible) throw new InvalidOperationException("Backgrounding during play did not open the connected settings modal.");
+                        var retryModal = screen.GetComponent<GameplaySettingsModal>();
+                        var retryControls = screen.transform.Find("Gameplay Settings Canvas").GetComponentsInChildren<Button>();
+                        if (retryControls.Length != 4 || retryControls.Any(control => control.image.sprite != retryModal.gear.image.sprite))
+                            throw new InvalidOperationException("The retry board must use the shared settings frame when opened by a pause.");
                         hud.Close(true);
                         if (controller.IsVisible || screen.Paused) throw new InvalidOperationException("Closing the settings modal did not resume gameplay.");
                         report.checks.Add("Backgrounding during play routes to the connected settings modal, never the legacy restart dialog; closing it resumes.");
@@ -463,34 +486,31 @@ namespace HeartOfTheRain.Verification
             var gear = buttons.Single(b => b.name == "resume");
             var hud = modal.GetComponent<GameplayHUD>();
             var hudFace = modal.gear.image;
-            var hudIcon = modal.gear.transform.Find("Icon_Settings").GetComponent<Image>();
-            var overlayIcon = gear.transform.Find("Settings icon").GetComponent<Image>();
-            if (!hudFace.sprite || hudFace.sprite != hud.assets.Get("Settings_Disc") ||
+            if (!hudFace.sprite || hudFace.sprite != hud.assets.Get("Settings_Gear") ||
                 hudFace.sprite == modal.assets.Find("ToggleOn") || hudFace.type != Image.Type.Simple ||
                 !hudFace.preserveAspect || hudFace.rectTransform.sizeDelta != new Vector2(98, 98) ||
-                hudFace.material != hudFace.defaultMaterial ||
-                !hudIcon.sprite || hudIcon.sprite != hud.assets.Get("Icon_Settings") ||
-                hudIcon.color.r < .9f || hudIcon.color.g < .9f || hudIcon.color.b < .9f)
-                throw new InvalidOperationException("The HUD gear must use its dedicated enamel and brass face with an ivory gear and full touch area.");
-            Canvas.ForceUpdateCanvases();
-            float hudIconRatio = hudIcon.rectTransform.rect.width / hudFace.rectTransform.rect.width;
-            float overlayIconRatio = overlayIcon.rectTransform.rect.width / gear.image.rectTransform.rect.width;
+                hudFace.material != hudFace.defaultMaterial)
+                throw new InvalidOperationException("The HUD gear must use the painted blue and gold sprite with its full touch area.");
             if (gear.image.sprite != hudFace.sprite || gear.image.material != hudFace.material ||
-                gear.image.color != hudFace.color || overlayIcon.sprite != hudIcon.sprite || overlayIcon.color != hudIcon.color ||
-                Mathf.Abs(hudIconRatio - overlayIconRatio) > .001f)
-                throw new InvalidOperationException("The overlay gear must match the HUD gear face and icon.");
-            report.checks.Add("The HUD and overlay gears share the same enamel and brass face and ivory gear at the same proportions.");
+                gear.image.color != hudFace.color || !gear.image.preserveAspect)
+                throw new InvalidOperationException("The overlay gear must match the HUD gear.");
+            report.checks.Add("The HUD and overlay gears share the same painted sprite and proportions.");
             var shade = canvas.Find("Settings shade").GetComponent<Image>();
             if (!shade.raycastTarget || shade.color.r != 0 || shade.color.g != 0 || shade.color.b != 0 ||
                 shade.color.a < .5f || shade.rectTransform.anchorMin != Vector2.zero || shade.rectTransform.anchorMax != Vector2.one)
                 throw new InvalidOperationException("Gameplay Settings requires a full-screen, input-blocking black shade.");
-            var on = modal.assets.Find("QuickControlOn");
-            var off = modal.assets.Find("QuickControlMuted");
-            var red = modal.assets.Find("QuickControlExit");
-            if (!on || !off || !red || on == off || on == red || off == red ||
-                new[] { on, off, red }.Any(face => face.rect.size != hudFace.sprite.rect.size) ||
-                exitButton.image.sprite != red || exitButton.image.material != exitButton.image.defaultMaterial)
-                throw new InvalidOperationException("The quick controls need dedicated matching circular faces for active audio, muted audio and Exit.");
+            var face = modal.assets.Find("QuickControl");
+            var activePaint = modal.assets.quickControlActive;
+            var mutedPaint = modal.assets.quickControlMuted;
+            var exitPaint = modal.assets.quickControlExit;
+            if (!face || face == hudFace.sprite || buttons.Any(button =>
+                button.image.sprite != hudFace.sprite || !button.image.preserveAspect || !button.colors.Equals(modal.gear.colors)) ||
+                !activePaint || !mutedPaint || !exitPaint ||
+                new[] { activePaint, mutedPaint, exitPaint }.Distinct().Count() != 3 ||
+                activePaint.shader != mutedPaint.shader || activePaint.shader != exitPaint.shader || exitButton.image.material != exitPaint ||
+                new[] { activePaint, mutedPaint, exitPaint }.Any(material =>
+                    material.GetFloat("_UseGearFrame") != 1 || material.GetTexture("_FaceTex") != face.texture))
+                throw new InvalidOperationException("The quick controls must share the gear's frame and transition colors while retaining three enamel palettes.");
             Canvas.ForceUpdateCanvases();
             var exitGlyph = exitButton.GetComponentInChildren<GameplayExitGlyph>();
             var exitMesh = exitGlyph ? exitGlyph.canvasRenderer.GetMesh() : null;
@@ -502,10 +522,12 @@ namespace HeartOfTheRain.Verification
             foreach (var button in new[] { musicButton, soundButton, exitButton })
             {
                 var center = ButtonCenter(button);
-                if (Mathf.Abs(center.x - prior.x) > 1f || center.y <= prior.y)
-                    throw new InvalidOperationException("The quick controls must stack upward from the HUD gear.");
+                if (Mathf.Abs(center.x - prior.x) > 1f || center.y <= prior.y ||
+                    Vector2.Distance(button.image.rectTransform.rect.size, gear.image.rectTransform.rect.size) > 1f)
+                    throw new InvalidOperationException("The quick controls must match the gear's size and stack upward from it.");
                 prior = center;
             }
+            report.checks.Add("Settings, Music, Sound and Exit use the same gold frame, button size and interaction colors.");
 
             var game = modal.GetComponent<GameplayScreen>();
             var audio = modal.GetComponents<AudioSource>().Single(source => source.clip == modal.assets.reviewMusic);
@@ -518,28 +540,35 @@ namespace HeartOfTheRain.Verification
             bool muted = audio.mute, soundEnabled = feedback.soundEnabled;
             try
             {
-                if (musicButton.image.sprite != (muted ? off : on) || soundButton.image.sprite != (soundEnabled ? on : off))
-                    throw new InvalidOperationException("The quick controls must open with the faces for the saved audio states.");
+                if (musicButton.image.material != (muted ? mutedPaint : activePaint) ||
+                    soundButton.image.material != (soundEnabled ? activePaint : mutedPaint) ||
+                    musicButton.transform.Find("Music off").gameObject.activeSelf != muted ||
+                    soundButton.transform.Find("Sound off").gameObject.activeSelf == soundEnabled)
+                    throw new InvalidOperationException("The quick controls must open with the indicators for the saved audio states.");
                 musicButton.onClick.Invoke();
                 if (audio.mute == muted || feedback.soundEnabled != soundEnabled ||
                     PlayerPrefs.GetInt(musicKey, -1) != (audio.mute ? 0 : 1) ||
-                    musicButton.image.sprite != (audio.mute ? off : on) ||
+                    musicButton.image.material != (audio.mute ? mutedPaint : activePaint) ||
                     musicButton.transform.Find("Music off").gameObject.activeSelf != audio.mute)
                     throw new InvalidOperationException("The music button did not update music, its icon and its saved preference independently.");
                 musicButton.onClick.Invoke();
                 soundButton.onClick.Invoke();
                 if (audio.mute != muted || feedback.soundEnabled == soundEnabled ||
                     PlayerPrefs.GetInt(soundKey, -1) != (feedback.soundEnabled ? 1 : 0) ||
-                    soundButton.image.sprite != (feedback.soundEnabled ? on : off) ||
+                    soundButton.image.material != (feedback.soundEnabled ? activePaint : mutedPaint) ||
                     soundButton.transform.Find("Sound off").gameObject.activeSelf == feedback.soundEnabled)
                     throw new InvalidOperationException("The sound button did not update SFX, its icon and its saved preference independently.");
                 soundButton.onClick.Invoke();
                 if (!audio.mute) musicButton.onClick.Invoke();
                 if (feedback.soundEnabled) soundButton.onClick.Invoke();
                 CaptureFrame(Path.Combine(Output, "Gameplay_Quick_Settings_Muted.png"));
+                VerifyQuickSettingsPress(modal, musicButton, "Music icon", "Music off");
+                VerifyQuickSettingsPress(modal, soundButton, "Sound icon", "Sound off");
+                VerifyQuickSettingsPress(modal, exitButton, "Exit icon");
+                report.checks.Add("Pressing the quick controls shades their emblems and mute indicators with the button face.");
                 if (audio.mute != muted) musicButton.onClick.Invoke();
                 if (feedback.soundEnabled != soundEnabled) soundButton.onClick.Invoke();
-                report.checks.Add("Circular brass controls render green audio, slate muted audio with a slash and red Exit.");
+                report.checks.Add("The gold-rimmed quick controls show green for active audio, slate and a slash for muted audio, and garnet for Exit.");
                 if (!game.Paused || game.Model.Moves != movesBefore)
                     throw new InvalidOperationException("Toggling audio changed gameplay.");
                 gear.onClick.Invoke();
@@ -560,10 +589,51 @@ namespace HeartOfTheRain.Verification
             return exitButton;
         }
 
+        static void VerifyQuickSettingsPress(GameplaySettingsModal modal, Button button, params string[] layers)
+        {
+            var oldColors = button.colors;
+            var colors = oldColors;
+            colors.fadeDuration = 0;
+            var oldSelection = EventSystem.current.currentSelectedGameObject;
+            var pointer = new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left };
+            var update = typeof(GameplaySettingsModal).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic);
+            button.colors = colors;
+            try
+            {
+                ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerDownHandler);
+                update.Invoke(modal, null);
+                var tint = button.image.canvasRenderer.GetColor();
+                if (tint != colors.pressedColor || layers.Any(name =>
+                    button.transform.Find(name).GetComponent<Image>().canvasRenderer.GetColor() != tint))
+                    throw new InvalidOperationException("The entire control must show the same pressed state: " + button.name);
+            }
+            finally
+            {
+                ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerUpHandler);
+                EventSystem.current.SetSelectedGameObject(oldSelection);
+                button.colors = oldColors;
+                update.Invoke(modal, null);
+            }
+        }
+
         static Vector2 ButtonCenter(Button button)
         {
             var rect = (RectTransform)button.transform;
             return RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center));
+        }
+
+        static Button VerifyPreLevelClose(PreLevelModal modal)
+        {
+            Canvas.ForceUpdateCanvases();
+            var panel = FindNode(modal.transform, "panel");
+            var close = FindNode(panel, "close").GetComponent<Button>();
+            var art = FindNode(panel, "close-art").GetComponent<Image>();
+            var rect = (RectTransform)close.transform;
+            if (art.sprite != modal.assets.Find("Close") || Mathf.Abs(art.rectTransform.rect.width - 41.6f) > .01f ||
+                Mathf.Abs(art.rectTransform.rect.height - 41.6f) > .01f || rect.rect.size != new Vector2(44, 44) ||
+                Vector3.Distance(rect.TransformPoint(rect.rect.center), art.rectTransform.TransformPoint(art.rectTransform.rect.center)) > .1f)
+                throw new InvalidOperationException("The preview X must enlarge by 30 percent around the existing touch center.");
+            return close;
         }
 
         static Transform FindNode(Transform root, string name)

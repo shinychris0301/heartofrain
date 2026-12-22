@@ -1,0 +1,756 @@
+{
+  "id": "C05_L246",
+  "name": "The Sweetwater Mill",
+  "globalLevel": 246,
+  "columns": 9,
+  "rows": 11,
+  "movesProposal": 25,
+  "difficulty": "normal",
+  "retryOpeningStyle": "fixed",
+  "tileSeed": 246037,
+  "retryOpeningSeeds": [
+    246109,
+    246173
+  ],
+  "tilePaletteVersion": 1,
+  "activeColors": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "chapterTwoReferenceVersion": 1,
+  "chapterFiveVersion": 1,
+  "anchoredCrates": true,
+  "fallingEggs": true,
+  "topFedGapTransit": true,
+  "activeCells": [
+    {
+      "x": 4,
+      "y": 10
+    },
+    {
+      "x": 5,
+      "y": 10
+    },
+    {
+      "x": 6,
+      "y": 10
+    },
+    {
+      "x": 7,
+      "y": 10
+    },
+    {
+      "x": 8,
+      "y": 10
+    },
+    {
+      "x": 4,
+      "y": 9
+    },
+    {
+      "x": 5,
+      "y": 9
+    },
+    {
+      "x": 6,
+      "y": 9
+    },
+    {
+      "x": 7,
+      "y": 9
+    },
+    {
+      "x": 8,
+      "y": 9
+    },
+    {
+      "x": 4,
+      "y": 8
+    },
+    {
+      "x": 5,
+      "y": 8
+    },
+    {
+      "x": 6,
+      "y": 8
+    },
+    {
+      "x": 7,
+      "y": 8
+    },
+    {
+      "x": 8,
+      "y": 8
+    },
+    {
+      "x": 4,
+      "y": 7
+    },
+    {
+      "x": 5,
+      "y": 7
+    },
+    {
+      "x": 6,
+      "y": 7
+    },
+    {
+      "x": 7,
+      "y": 7
+    },
+    {
+      "x": 8,
+      "y": 7
+    },
+    {
+      "x": 4,
+      "y": 6
+    },
+    {
+      "x": 5,
+      "y": 6
+    },
+    {
+      "x": 6,
+      "y": 6
+    },
+    {
+      "x": 7,
+      "y": 6
+    },
+    {
+      "x": 8,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 5
+    },
+    {
+      "x": 4,
+      "y": 5
+    },
+    {
+      "x": 5,
+      "y": 5
+    },
+    {
+      "x": 6,
+      "y": 5
+    },
+    {
+      "x": 7,
+      "y": 5
+    },
+    {
+      "x": 8,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 2,
+      "y": 4
+    },
+    {
+      "x": 3,
+      "y": 4
+    },
+    {
+      "x": 4,
+      "y": 4
+    },
+    {
+      "x": 5,
+      "y": 4
+    },
+    {
+      "x": 6,
+      "y": 4
+    },
+    {
+      "x": 7,
+      "y": 4
+    },
+    {
+      "x": 8,
+      "y": 4
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 1,
+      "y": 3
+    },
+    {
+      "x": 2,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 4,
+      "y": 3
+    },
+    {
+      "x": 5,
+      "y": 3
+    },
+    {
+      "x": 6,
+      "y": 3
+    },
+    {
+      "x": 7,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 2,
+      "y": 2
+    },
+    {
+      "x": 3,
+      "y": 2
+    },
+    {
+      "x": 4,
+      "y": 2
+    },
+    {
+      "x": 5,
+      "y": 2
+    },
+    {
+      "x": 6,
+      "y": 2
+    },
+    {
+      "x": 0,
+      "y": 1
+    },
+    {
+      "x": 1,
+      "y": 1
+    },
+    {
+      "x": 2,
+      "y": 1
+    },
+    {
+      "x": 3,
+      "y": 1
+    },
+    {
+      "x": 4,
+      "y": 1
+    },
+    {
+      "x": 5,
+      "y": 1
+    },
+    {
+      "x": 0,
+      "y": 0
+    },
+    {
+      "x": 1,
+      "y": 0
+    },
+    {
+      "x": 2,
+      "y": 0
+    },
+    {
+      "x": 3,
+      "y": 0
+    },
+    {
+      "x": 4,
+      "y": 0
+    }
+  ],
+  "spawnPoints": [
+    {
+      "x": 4,
+      "y": 10
+    },
+    {
+      "x": 5,
+      "y": 10
+    },
+    {
+      "x": 6,
+      "y": 10
+    },
+    {
+      "x": 7,
+      "y": 10
+    },
+    {
+      "x": 8,
+      "y": 10
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 5
+    }
+  ],
+  "deliveryExits": [],
+  "initialTiles": [
+    {
+      "x": 4,
+      "y": 10,
+      "color": 4
+    },
+    {
+      "x": 4,
+      "y": 9,
+      "color": 1
+    },
+    {
+      "x": 4,
+      "y": 8,
+      "color": 2
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "color": 1
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "color": 2
+    },
+    {
+      "x": 5,
+      "y": 10,
+      "color": 1
+    },
+    {
+      "x": 5,
+      "y": 9,
+      "color": 4
+    },
+    {
+      "x": 5,
+      "y": 8,
+      "color": 1
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "color": 2
+    },
+    {
+      "x": 6,
+      "y": 10,
+      "color": 4
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "color": 5
+    },
+    {
+      "x": 6,
+      "y": 8,
+      "color": 1
+    },
+    {
+      "x": 7,
+      "y": 10,
+      "color": 5
+    },
+    {
+      "x": 7,
+      "y": 9,
+      "color": 4
+    },
+    {
+      "x": 8,
+      "y": 10,
+      "color": 4
+    }
+  ],
+  "initialPowerUps": [],
+  "obstacles": [
+    {
+      "x": 8,
+      "y": 4,
+      "family": "emerald",
+      "hp": 6,
+      "horizontal": false,
+      "reverse": false,
+      "color": 1
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "family": "emerald",
+      "hp": 6,
+      "horizontal": false,
+      "reverse": false,
+      "color": 1
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "family": "emerald",
+      "hp": 6,
+      "horizontal": false,
+      "reverse": false,
+      "color": 1
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "family": "emerald",
+      "hp": 6,
+      "horizontal": false,
+      "reverse": false,
+      "color": 1
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "family": "emerald",
+      "hp": 6,
+      "horizontal": false,
+      "reverse": false,
+      "color": 1
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "family": "bloom",
+      "hp": 2
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "family": "syrupbottle",
+      "hp": 3
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "family": "syrupbottle",
+      "hp": 3
+    }
+  ],
+  "goals": [
+    {
+      "family": "syrupbottle",
+      "count": 2
+    },
+    {
+      "family": "bloom",
+      "count": 20
+    },
+    {
+      "family": "emerald",
+      "count": 5
+    },
+    {
+      "family": "floor",
+      "count": 69
+    }
+  ],
+  "bloomBeds": [
+    {
+      "cells": [
+        {
+          "x": 0,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "cells": [
+        {
+          "x": 1,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "cells": [
+        {
+          "x": 2,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "cells": [
+        {
+          "x": 3,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "cells": [
+        {
+          "x": 0,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "cells": [
+        {
+          "x": 1,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "cells": [
+        {
+          "x": 2,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "cells": [
+        {
+          "x": 3,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "cells": [
+        {
+          "x": 0,
+          "y": 3
+        },
+        {
+          "x": 0,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "cells": [
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "cells": [
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "cells": [
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "cells": [
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 3,
+          "y": 0
+        }
+      ]
+    }
+  ],
+  "floorTransportVersion": 3,
+  "coveredFloorCells": [],
+  "timedSyrupDischarge": true
+}

@@ -1,10 +1,10 @@
-param([string]$Output='E:/HOTR_BuildTemp/PlayerReview001_100/AtlasAfter',
-      [string]$Workspace='E:/HOTR_BuildTemp/LateChapterReferenceModel')
+param([string]$Output='F:/HOTR_BuildTemp/PlayerReview001_100/AtlasAfter',
+      [string]$Workspace='F:/HOTR_BuildTemp/LateChapterReferenceModel')
 $ErrorActionPreference='Stop'
 $repo=(Resolve-Path "$PSScriptRoot/../../..").Path
 $project=[IO.Path]::GetFullPath("$Workspace/Unity")
-if(!$project.StartsWith('E:\',[StringComparison]::OrdinalIgnoreCase) -or $project -eq "$repo\Unity"){
-    throw 'Use an isolated Unity project on E:'
+if(!$project.StartsWith('F:\',[StringComparison]::OrdinalIgnoreCase) -or $project -eq "$repo\Unity"){
+    throw 'Use an isolated Unity project on F:'
 }
 $editor=Join-Path $project 'Assets/HeartOfTheRain/Verification/Editor'
 New-Item -ItemType Directory -Force $editor | Out-Null

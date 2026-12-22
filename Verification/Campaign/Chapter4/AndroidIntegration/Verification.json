@@ -1,0 +1,149 @@
+{
+  "engine": "2022.3.62f3",
+  "package": "com.heartoftherain.chapter4review",
+  "device": {
+    "guest": "HeartRainChapter3Text376",
+    "instances": 1,
+    "apkSHA256": "caeaee839124806ee6382644ae9929110fcea176adcdc11e294df8e056a20d4f",
+    "versionCode": 4
+  },
+  "viewport": [
+    900,
+    1600
+  ],
+  "boardPlaybackSpeed": 6,
+  "latestFinale": {
+    "level": 200,
+    "seed": 1488884626,
+    "routeSHA256": "1b05c89b855dee2943e66a2ac6c32ad2d00e8378b6cb14c822e943164b7f00dc",
+    "movesUsed": 15,
+    "moveBudget": 25,
+    "regularRewardCoins": 50,
+    "regularRewardStars": 1,
+    "chapterRewardCoins": 1000,
+    "startingStock": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "toolStock": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "coinsAfterRelaunch": 3550,
+    "starsAfterRelaunch": 200,
+    "completedAfterRelaunch": 200,
+    "frames": [
+      {
+        "file": "L200-Opening.webp",
+        "sha256": "b2af91521f36685851003fdf38f83241558bb1b18d49132de29108aaa67cb000"
+      },
+      {
+        "file": "L200-Finale.webp",
+        "sha256": "f2809aa7f4f6f5dcfda1aa2ca11b6bfcced1e7c5a74b507539b21f8926912444"
+      },
+      {
+        "file": "L200-Chest.webp",
+        "sha256": "3119820b2910f0441298537212e8f25da65990bda7b41c92d5263bad2d0bdb98"
+      },
+      {
+        "file": "L200-CampaignFrontier.webp",
+        "sha256": "62496e03cea684c4049ec686d898c226b0fdfdd2fac1b3dc5f91c7dcd18c3433"
+      }
+    ]
+  },
+  "previousBuildDevice": {
+    "serial": "127.0.0.1:5589",
+    "guest": "HeartRainChapter3Text376",
+    "instances": 1,
+    "apkSHA256": "fe373cafe5c2b843d1b8908fb0a6957f9a07ddc96cd6d6f336a3ff65a2455361"
+  },
+  "obstacleAttempts": [
+    {
+      "level": 169,
+      "seed": 3795221490,
+      "movesUsed": 21,
+      "moveBudget": 21,
+      "result": "Lost",
+      "goalsAfterOpeningAction": [
+        {
+          "family": "egg",
+          "count": 15
+        },
+        {
+          "family": "floor",
+          "count": 44
+        },
+        {
+          "family": "frosttrellis",
+          "count": 0
+        },
+        {
+          "family": "ironseal",
+          "count": 44
+        },
+        {
+          "family": "pumpkin",
+          "count": 15
+        }
+      ],
+      "attemptSHA256": "9e422b267d83ad27a0bc2f7408bc81eb7ff2c8602c9e04ca9d76c46dfbf358e4",
+      "opening": {
+        "file": "L169-Opening.webp",
+        "sha256": "19c4517a652c00935c3b89aae3b46506319d105841ccc8b93b81a7400a3a77ef"
+      }
+    },
+    {
+      "level": 182,
+      "seed": 2544598989,
+      "movesUsed": 27,
+      "moveBudget": 40,
+      "result": "Won",
+      "goalsAfterOpeningAction": [
+        {
+          "family": "crate",
+          "count": 24
+        },
+        {
+          "family": "petal",
+          "count": 24
+        }
+      ],
+      "attemptSHA256": "54b35313a787db5c3966670d28e6cb1d332d25dde225e30d158edf56c1a17955",
+      "opening": {
+        "file": "L182-Opening.webp",
+        "sha256": "192f48ec2f4c27cadcf1842de333359e2917de78194cba2a884d4231173ad1ca"
+      }
+    },
+    {
+      "level": 185,
+      "seed": 398382258,
+      "movesUsed": 13,
+      "moveBudget": 40,
+      "result": "Won",
+      "goalsAfterOpeningAction": [
+        {
+          "family": "crate",
+          "count": 15
+        },
+        {
+          "family": "watchlantern",
+          "count": 3
+        }
+      ],
+      "attemptSHA256": "ff87904607793ed8ed484658b15033658413b5d95ac894a8da62cb782a910259",
+      "opening": {
+        "file": "L185-Opening.webp",
+        "sha256": "5835b83ae8aae6c5e9dcd02535b8c7c6ec565c61ebe0cea5d2f1bf588f9bed46"
+      }
+    }
+  ],
+  "chapterFourRoutes": {
+    "seeds": 150,
+    "levels": 50,
+    "nativeLogSHA256": "eda0d61d64943aee0b9863840b4a68c633b317e740d4d9fc057e16a50d75b867"
+  }
+}

@@ -36,16 +36,17 @@ namespace HeartOfTheRain.M46 {
         {
             var retrySeeds = Level.retryOpeningSeeds;
             if (retrySeeds == null || retrySeeds.Length == 0) return;
-            bool fixedReferencePowers = Level.chapterTwoReferenceVersion == 1 &&
+            bool fixedChapterFive = Level.IsChapterFive && Level.retryOpeningStyle == "fixed";
+            bool fixedOpeningPowers = (Level.chapterTwoReferenceVersion == 1 || fixedChapterFive) &&
                 Level.retryOpeningStyle == "fixed" && Pieces.Values.Any(piece => piece.family == "power");
-            if (!Level.UsesReferenceCampaign || Level.tilePaletteVersion != 1 || Level.tileSeed <= 0 ||
+            if (!(Level.UsesReferenceCampaign || fixedChapterFive) || Level.tilePaletteVersion != 1 || Level.tileSeed <= 0 ||
                 retrySeeds.Length != 2 || retrySeeds[0] == retrySeeds[1] ||
                 retrySeeds.Any(candidate => candidate <= 0 || candidate == Level.tileSeed) ||
-                Pieces.Values.Any(piece => piece.family == "power") && !fixedReferencePowers ||
+                Pieces.Values.Any(piece => piece.family == "power") && !fixedOpeningPowers ||
                 OpeningAtlasPending || OpeningRamPending || OpeningAxePending || OpeningHammerPending)
-                throw new ArgumentException("Invalid Chapter 2 retry openings");
+                throw new ArgumentException("Invalid authored retry openings");
             if (seed != (uint)retrySeeds[0] && seed != (uint)retrySeeds[1]) return;
-            if (fixedReferencePowers) return;
+            if (fixedOpeningPowers) return;
 
             var gems = Pieces.Values.Where(piece => piece.family == "gem")
                 .OrderBy(piece => piece.y).ThenBy(piece => piece.x).ToArray();

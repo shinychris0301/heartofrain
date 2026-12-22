@@ -1,0 +1,194 @@
+# Reviewed Android opening coordinates, row:column from the top left.
+# Each ice line is one visible connected block with its own border.
+# A reel/bar suffix identifies its base side and complete footprint length.
+[176]
+pumpkin 0-1:0-1,7-8 2-3:0-2,6-8 4:0-8
+sculpture 5-6:4 7-10:3-5
+bottleH 9-10:0
+ice 5:0-1
+ice 6:0-1
+ice 7:0-1
+ice 8:0-1
+ice 5-6:2
+ice 5:3
+ice 6:3
+ice 5:5
+ice 6:5
+ice 5-6:6
+ice 5:7-8
+ice 6:7-8
+ice 7:7-8
+ice 8:7-8
+ice 9:7-8
+ice 10:7-8
+[177]
+millcart 0:0
+launcher 0:6
+crate1 0-3:4-5 4-5:0-3
+crate4 2-5:8 6:6-8 7:6 8:4-6 9:4 10:0-4
+ironseal 2-3:6-7 4-5:4-7 6-7:2-5
+swordrack 6:0 8:0,2 7:7 9:5,7
+[178]
+crate1 0:0-2,6-8 1:0-1,7-8 2:0,8
+violet2 0:3-5 1:2-6 2:1-7
+launcher 4:0,7
+ice 6:0-2
+ice 6:3-5 7:4
+ice 6:6-8
+ice 7:1-3
+ice 7:5-7
+ice 8:0-2
+ice 8:3-5
+ice 8:6-8
+ice 9:1-3
+ice 9:5-7
+ice 10:0-2
+ice 9:4 10:3-5
+ice 10:6-8
+soil 6:0-8 7:1-7 8:0-8 9:1-7 10:0-8
+[179]
+egg 1-3:0-5 4-6:3-8 7-9:6-8
+sculpture 4:0-2 7:3-5 10:6-8
+coil 6:0-1 7:0 8:0-1 9:0,2,4 10:1-4
+[180]
+laser 1,3:4
+vault 5:0 9x6 sun5,leaf9,heart6 mixed
+ice 6:2 7:1-2
+ice 6:3 7:3-4
+ice 6:4-5 7:5
+ice 6:6 7:6-7
+ice 8:1-2 9:1
+ice 8:6-7 9:7
+[181]
+reelB9 1:2,6
+reelB7 2:1,7
+reelB5 3:0,8
+[182]
+reelR4 1-3:4 7-9:4
+reelL4 4-6:0
+crate1 1-3:0-3
+crate2 4-6:4-7
+crate3 7-9:0-3
+[183]
+reelT6 0:0,4,8
+ghostbox 6-9:0,4,8
+ironseal 6-9:1-3,5-7
+[184]
+reelT4 1:0-5
+reelR3 5-10:6
+cabinet 5:0,4 7:2 9:0,4
+ice 5-6:2-3
+ice 7-8:0-1
+ice 7-8:4-5
+ice 9-10:2-3
+[185]
+watchlantern 0:1,4,7
+crate2 5-9:1,4,7
+rocketH 2:2
+[186]
+coil 0-4:5,8
+barB10 0:6,7
+armored 0:6,7
+launcher 6,8:1
+sculpture 6-9:0,3,5,8 6-8:4 10:0-3,5-8
+[187]
+violet1 0:3-8 1:2-7 2:1-6 3:0-5
+swordrack 4:0,2,4 6,8:4
+ice 6-7:0-3 8-9:2-3
+paint 8-9:0-1
+empty 8-9:0-1
+[188]
+millcart 2:8 4:0
+pumpkin 3-5:5-8 6-7:0-8 8-10:0-3
+soil pumpkin
+sculpture 3-4:4 5:0-4 8:4-8 9-10:4
+[189]
+reelR3 0-4:6
+reelL3 6-10:0
+ice 0-4:1 5:1-7 6-10:7
+barB5 6:3-6
+armored 6:3-6
+coil 0-1,3-4:0 6-7,9-10:8
+[190]
+watchlantern 0:1,4,7
+crate1 2:0,8 3:0-1,7-8 4:0-2,6-8
+crate3 7-9:0-2,6-8
+pumpkin 5-6:1-7 7-8:3-5
+locker 9:3-5 10:1-3,5-7
+[191]
+crate1 2:2-5 3:1-6 4:0-7 5:1-6 6:2-5
+ghostbox 5:0,7 6-8:0-1,6-7 9:1,6
+sculpture 7:2-5 8-9:3-4 10:2-5
+syrupbottle 8:2,5
+[192]
+millcart 0-1:0
+reelT4 0:5-8
+reelL7 4-5:0
+launcher 4:7
+ice 6,10:3-8 7-9:3,8
+ice 7:4-6 8:4-5 9:4
+ice 7:7 8:6-7 9:5-7
+[193]
+ironseal 0-9:3-4
+coil 0-5:0
+cabinet 0,2,4,6:1
+soil cabinet
+violet1 1:5 2:5-6 3:5-7 4-5:5-8
+[194]
+swordrack 1,3:4 5:0,2,4
+pumpkin 1-6:6-8 7:3-6 8:4-6 9:5-6 10:6
+reelL3 7:0
+reelL4 8:0
+reelL5 9:0
+reelL6 10:0
+launcher 7:7
+[195]
+watchlantern 0:0,3,4,7
+ice 1-4:0
+ice 1-4:3-4
+ice 1-4:7
+laser 5:3,4
+crate2 7:3-4 8:0-7 9:1-6 10:0-7
+[196]
+violet1 0-5:0-4
+sculpture 6:5 7:5-6 8:5-7 9:5-8
+reelT6 0:5
+reelT7 0:6
+reelT8 0:7
+reelT9 0:8
+[197]
+millcart 0:4 2:0,8
+ironseal 1:3-5 2:2-6 3:1-7 4:2-6 5:3-5 6:4
+crate2 3:0,8 4:0-1,7-8 5:0-2,6-8 6:0-3,5-8
+ice 7:0
+ice 7-8:1
+ice 7-9:2
+ice 7-10:3
+ice 7-10:4
+ice 7-10:5
+ice 7-9:6
+ice 7-8:7
+ice 7:8
+paint 8:0,8 9:1,7 10:2,6
+empty 8:0,8 9:1,7 10:2,6
+[198]
+egg 3-7:4-8
+coil 0:0-1 1:0 9:3 10:2-3
+reelB7 4:0 0:3
+reelB6 3:1 2:2
+ice 0:2 1:1-2 2:0-1 3:0
+ice 7:3 8:2-3 9:1-2 10:1
+[199]
+launcher 0:7 9:0
+barT10 1:2
+barB10 0:6
+armored 1:2 0:6
+syrupbottle 1:0 8:8
+swordrack 3,5,7:0 2,4,6:7
+[200]
+watchlantern 0:6-7 1:4-5 2:2-3
+reelB8 3:2-3
+reelB7 2:4-5
+reelB6 1:6-7
+locker 0-5:8
+camera 7:6 9:4,6

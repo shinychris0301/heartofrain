@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-03",
+  "unity": "2022.3.62f3",
+  "runtimeInputsSHA256": {
+    "Assets/HeartOfTheRain/M48/Runtime/ChapterFourArtwork.cs": "b01d7f4edfedd6500f20bb46b01387a416759fb2ac7a85ac5185c10016d75276",
+    "Assets/HeartOfTheRain/M48/Runtime/ChapterFourEffects.cs": "bd9f9aff45c21f8d2f641bf85b2a1321ea1236974fc8e09ebb12cd2f7b77c3ab"
+  },
+  "native": {
+    "renderer": "GameplayScreen",
+    "checkedStills": 12,
+    "capturedPixels": [
+      "CHAPTER4_RENDERED_PETAL_BEDS 24 visible in Reel-LessonSettled.png",
+      "CHAPTER4_RENDERED_PETAL_RELIEF bed=(3,8) petalPixels=26 shadowPixels=13 controlRim=0",
+      "CHAPTER4_RENDERED_PETAL_BEDS 24 visible in Reel-PetalBedExposed.png"
+    ],
+    "logSHA256": "b48f141ca982ef10a1cf079466189d868204581fbf1232dde1a67a8648e3a989",
+    "photos": {
+      "Level182-Settled.webp": {
+        "sourceSHA256": "1fad581d1f011d2550fd1e1feb10997744ca049b1d3497f8ec2401b8fcc0a1f8",
+        "webpSHA256": "b5318c63c55faca1ff59e7dba5723f955b67bde7eac85e1c9f6223d011388b10"
+      },
+      "Level182-Exposed.webp": {
+        "sourceSHA256": "6795606f588e75e195405ab192f4e6ac71108f55967b9eea14d544c52c8f3f5e",
+        "webpSHA256": "7d7bf9a8049f7bf7697ea5e0253cad8fa6d19cfe36b495b4c950cf5c4186ec14"
+      }
+    },
+    "comparison": {
+      "file": "Comparison.webp",
+      "sha256": "c411caf2eeb44a5a2f22be1802fd66c2b4e19aa79266d01092e8d36a4eb2cdfd",
+      "cropSource": [
+        720,
+        1600
+      ],
+      "previousWaveSHA256": "1028bf8c3d1f89de10c9bda9f5e6511610129e99abcf422d415a2da997c8596a",
+      "updatedWaveSHA256": "f42fbcb5744c6db9c830c7c5955e488b36b69c28edf511e83bbe548643d9d22b",
+      "previousSettledSHA256": "123924fb0210b72cc7cb510833747fa10b93bdb6c2c41a3cc2a19680d27a5fd4",
+      "phaseTimes": [
+        0.48000001907348633,
+        0.0
+      ]
+    },
+    "combinedCapture": {
+      "checkedStills": 44,
+      "logSHA256": "92cd78d9cd50123ee24d2a7b9cc98d559496ab595b02df85fbf8a0ba755e532d"
+    },
+    "campaignModel": {
+      "levels": 50,
+      "logSHA256": "feb6cfbb07de19383207c1acb88dabdd5ff8f03ab5c09a3025aa7e52dc7a48db"
+    }
+  },
+  "android": {
+    "package": "com.heartoftherain.chapter4review",
+    "versionCode": 14,
+    "guest": "HeartRainChapter3Text376",
+    "instances": 1,
+    "speed": 1,
+    "apk": "E:/HOTR_BuildTemp/BlossomReelReview/AndroidQA14/GoldenHeart-Chapter4-Review.apk",
+    "apkSHA256": "40b8b23ad6ed49559b8ea21bb0252aa1a77c661694a25446063caae565ab4960",
+    "fixture": {
+      "level": 182,
+      "seed": 1641171809,
+      "move": {
+        "kind": "swap",
+        "ax": 8,
+        "ay": 8,
+        "bx": 8,
+        "by": 9,
+        "sx": 825.5556030273438,
+        "sy": 496.388916015625,
+        "ex": 825.5556030273438,
+        "ey": 402.5
+      },
+      "moves": [
+        40,
+        39
+      ],
+      "openingGoals": {
+        "crate": 36,
+        "petal": 0
+      },
+      "goals": {
+        "crate": 24,
+        "petal": 24
+      },
+      "anchorsBefore": [
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          4,
+          4
+        ],
+        [
+          0,
+          5,
+          4
+        ],
+        [
+          7,
+          0,
+          4
+        ],
+        [
+          7,
+          1,
+          4
+        ],
+        [
+          7,
+          2,
+          4
+        ],
+        [
+          7,
+          6,
+          4
+        ],
+        [
+          7,
+          7,
+          4
+        ],
+        [
+          7,
+          8,
+          4
+        ]
+      ],
+      "anchorsAfter": [
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          4,
+          4
+        ],
+        [
+          0,
+          5,
+          4
+        ],
+        [
+          7,
+          0,
+          4
+        ],
+        [
+          7,
+          1,
+          4
+        ],
+        [
+          7,
+          2,
+          4
+        ]
+      ],
+      "retracted": [],
+      "released": [
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "opening": "L182-Opening.webp",
+      "settled": "L182-Settled.webp",
+      "recording": {
+        "name": "L182-Reel.mp4",
+        "duration": 7.754311,
+        "width": 540,
+        "height": 960,
+        "averageFrameRate": "20970000/697889",
+        "source": "Android screenrecord",
+        "secondsFromLaunchToTouchRequest": 1.062
+      },
+      "filesSHA256": {
+        "L182-Opening.webp": "55784c59b0e6fe60d97ddeb9259372ffc45803204e46bd8cd2083c48b2c27689",
+        "L182-Settled.webp": "c55318059dda873fb31eac2ce7d5b5f32f6bfc505fe4471604e6678b05f0bfd7",
+        "L182-Reel.mp4": "9c5de61334e858a937ba2818bb77d42fa10e1f7bd1801b640bf01ba852b8a6b8"
+      }
+    },
+    "clip": "Level182-Planting.mp4",
+    "clipSHA256": "638677677d2947d57a976306997f92cf2dda7154a285940371d69bd15d6b650c",
+    "screenshot": "Android-Level182.webp"
+  }
+}

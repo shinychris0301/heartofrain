@@ -8,21 +8,27 @@ namespace HeartOfTheRain.M46 {
         internal const float ReleaseDelay = .10f;
     }
     public sealed partial class BoardModel {
-        public static string GoalFamily(Piece p)=>p.family=="coil"?"volt":p.family=="locker"?"lockergem":p.family=="cabinet"?"rainlight":p.family=="safe"||p.family=="referencevault"?"coin":p.family=="ghostbox"?"ghost":p.family=="swordrack"?"sword":p.family;
+        public static string GoalFamily(Piece p)=>p.family=="coop"?"goldenegg":p.family=="coil"?"volt":p.family=="locker"?"lockergem":p.family=="cabinet"?"rainlight":p.family=="safe"||p.family=="referencevault"?"coin":p.family=="ghostbox"?"ghost":p.family=="swordrack"?"sword":ReservoirFamily(p.family)?"riverfish":p.family;
         // Ghost boxes are shared emitters. Their collection quota is authored
         // separately; one visible box is not one remaining ghost.
-        public static int GoalUnits(Piece p)=>p.family=="coil"||p.family=="locker"||p.family=="ghostbox"||p.family=="referencevault"?0:p.family=="cabinet"?Math.Min(4,p.hp):p.family=="swordrack"?Math.Min(10,p.hp):p.family=="safe"?SafeCoins(p.safeCoinCount):1;
+        public static int GoalUnits(Piece p)=>p.family=="coop"||p.family=="coil"||p.family=="locker"||p.family=="ghostbox"||p.family=="referencevault"?0:p.family=="cabinet"?Math.Min(4,p.hp):p.family=="swordrack"?Math.Min(10,p.hp):p.family=="safe"?SafeCoins(p.safeCoinCount):p.family=="springreservoir"?4:p.family=="fishcapsule"?2:1;
         static int SafeCoins(int configured)=>configured==0?25:configured;
         static int SafeWidth(int configured)=>configured==0?5:configured;
         static int SafeHeight(int width)=>width==4?4:width==9?6:5;
         static int SafeStartHP(int width)=>width==4?12:width==9?10:20;
         void AddObstacle(ObstacleCell o){
-            if(TryAddReferenceVaultObstacle(o) || TryAddChapterThree(o))return;
+            if(o.lampColors?.Length>0 && (o.family!="cabinet" || !Level.UsesChapterSixObstacles || Level.cabinetColorVersion!=1 ||
+                o.lampColors.Length!=4 || o.lampColors.Any(color=>!RegularTiles402.Contains(color))))
+                throw new ArgumentException("Colored lights require four valid cabinet slots.");
+            if(o.family=="coop"){AddCoop(o);return;}
+            if(TryAddStormBell(o) || TryAddChapterSeven(o) || TryAddReferenceVaultObstacle(o) || TryAddChapterThree(o) || TryAddChapterFour(o) || TryAddSpringReservoir(o) || TryAddBloom(o))return;
+            if(o.family=="mummy" && (!Level.UsesChapterSixObstacles || !Goals.ContainsKey("mummy") || o.hp!=MummyStages || o.color!=-1))
+                throw new ArgumentException("An opening mummy requires all three stages and its collection goal.");
             if(o.family=="pumpkin"&&(Level.chapterTwoReferenceVersion!=1||o.hp!=2||!Goals.ContainsKey("pumpkin")))
                 throw new ArgumentException("Pumpkins require a versioned Chapter 2 goal and two hit stages");
             if(o.family=="swordrack"&&(Level.chapterTwoReferenceVersion!=1||o.hp!=11||!Goals.ContainsKey("sword")))
                 throw new ArgumentException("Sword Racks require a versioned Chapter 2 sword goal and a closed ten-sword rack");
-            if(o.family=="syrupbottle"&&(Level.chapterTwoReferenceVersion!=1||o.hp!=3||!Goals.ContainsKey("syrupbottle")&&!(Level.IsChapterThree&&Goals.ContainsKey("floor"))))
+            if(o.family=="syrupbottle"&&(Level.chapterTwoReferenceVersion!=1||o.hp!=3||!Goals.ContainsKey("syrupbottle")&&!(Level.UsesChapterThreeObstacles&&Goals.ContainsKey("floor"))))
                 throw new ArgumentException("Syrup Bottles require a versioned Chapter 2 source goal and three hit stages");
             if(o.family=="camera"&&(Level.chapterTwoReferenceVersion!=1||o.hp!=4||!Goals.ContainsKey("camera")))
                 throw new ArgumentException("Cameras require a versioned Chapter 2 goal and four direct-hit stages");
@@ -35,7 +41,7 @@ namespace HeartOfTheRain.M46 {
             if(o.horizontal&&o.family!="emerald"&&o.family!="syrupbottle")throw new ArgumentException("Only an Emerald bar or Syrup Bottle may be horizontal");
             if(o.reverse&&(o.family!="emerald"||Level.chapterTwoReferenceVersion!=1&&!o.horizontal&&!(Level.FloorRevealedByEmerald||Level.globalLevel==14&&Level.emeraldSleeveLayers==2&&o.x==0&&o.y==10&&o.hp==11)))throw new ArgumentException("Unsupported reversed Emerald orientation");
             if(o.family=="cabinet"&&(o.hp<1||o.hp>5))throw new ArgumentException("Cabinet stage must be 1–5");
-            if(o.family=="laser"&&o.hp!=3)throw new ArgumentException("Laser must begin with three power-up hits remaining");
+            if(o.family=="laser"&&o.hp!=(Level.IsRewardRound?1:3))throw new ArgumentException("Invalid initial Guardian Seal strength");
             if(o.family=="pod"&&(o.hp<1||o.hp>3))throw new ArgumentException("Pod stage must be 1–3");
             if(o.family=="ghostbox"&&o.hp!=1)throw new ArgumentException("Ghost box must be an intact single-cell emitter");
             int safeWidth=SafeWidth(o.safeWidth);
@@ -65,7 +71,7 @@ namespace HeartOfTheRain.M46 {
                 throw new ArgumentException("A seven-column Safe requires its authored reveal");
             if(o.safeRevealEmeralds&&(o.family!="safe"||SafeWidth(o.safeWidth)!=7||SafeCoins(o.safeCoinCount)!=20))
                 throw new ArgumentException("A seven-column Safe must reveal its authored 20 coins with Emeralds");
-            var p=new Piece{x=o.x,y=o.y,hp=o.hp,color=o.family=="cabinet"&&Level.cabinetColorVersion==1?15:o.color,family=o.family,horizontal=o.horizontal,reverse=o.reverse,safeCoinCount=o.safeCoinCount,safeWidth=o.safeWidth,safeRevealEmeralds=o.safeRevealEmeralds,coverHP=o.family=="emerald"&&(Level.chapterTwoReferenceVersion==1&&o.color==3&&Level.emeraldSleeveLayers==2||Level.FloorRevealedByEmerald||Level.emeraldBankVersion451==1||Level.emeraldBarVersion444==1||o.color==3&&(o.horizontal&&o.reverse||Level.globalLevel==14&&!o.horizontal)||Level.globalLevel==19&&o.color==6&&!o.horizontal&&!o.reverse)?Level.emeraldSleeveLayers:0};Add(p);
+            var p=new Piece{x=o.x,y=o.y,hp=o.hp,color=o.family=="cabinet"&&Level.cabinetColorVersion==1?OpeningCabinetLights(o):o.color,family=o.family,horizontal=o.horizontal,reverse=o.reverse,safeCoinCount=o.safeCoinCount,safeWidth=o.safeWidth,safeRevealEmeralds=o.safeRevealEmeralds,coverHP=o.family=="emerald"&&(Level.chapterTwoReferenceVersion==1&&o.color==3&&Level.emeraldSleeveLayers==2||Level.FloorRevealedByEmerald||Level.emeraldBankVersion451==1||Level.emeraldBarVersion444==1||o.color==3&&(o.horizontal&&o.reverse||Level.globalLevel==14&&!o.horizontal)||Level.globalLevel==19&&o.color==6&&!o.horizontal&&!o.reverse)?Level.emeraldSleeveLayers:0};Add(p);
             if(o.family!="crystal"&&o.family!="emerald"&&o.family!="cabinet"&&o.family!="swordrack"&&o.family!="camera"&&o.family!="syrupbottle"&&o.family!="safe"&&o.family!="laser")return;
             p.ownerId=p.id;int width=o.family=="safe"?safeWidth:o.family=="cabinet"||o.family=="swordrack"||o.family=="camera"?2:o.family=="syrupbottle"?(o.horizontal?2:1):o.family=="emerald"&&o.horizontal?o.hp:1,height=o.family=="safe"?SafeHeight(safeWidth):o.family=="cabinet"||o.family=="swordrack"||o.family=="camera"||o.family=="laser"?2:o.family=="syrupbottle"?(o.horizontal?1:2):o.family=="emerald"&&o.horizontal?1:o.hp;
             for(int dy=0;dy<height;dy++)for(int dx=0;dx<width;dx++)if(dx!=0||dy!=0)
@@ -92,8 +98,9 @@ namespace HeartOfTheRain.M46 {
                     }
                     if(owner==null||!owner.IsAnchor||owner.family!=p.family||owner.hp!=p.hp||owner.coverHP!=p.coverHP||owner.color!=p.color||owner.horizontal!=p.horizontal||owner.reverse!=p.reverse||owner.safeCoinCount!=p.safeCoinCount||owner.safeWidth!=p.safeWidth||owner.safeRevealEmeralds!=p.safeRevealEmeralds)throw new InvalidOperationException("Invalid shared obstacle owner");
                 }
+                if(Level.UsesChapterFiveObstacles)ValidateReservoirFootprints(footprintCounts);
                 foreach(var root in Pieces.Values)if(root.IsAnchor&&(root.family=="cabinet"||root.family=="swordrack"||root.family=="camera"||root.family=="syrupbottle"||root.family=="crystal"||root.family=="emerald"||root.family=="safe"||root.family=="laser")){
-                    if(root.family=="cabinet"&&Level.cabinetColorVersion==1&&(root.color<1||root.color>15||(root.hp==5?root.color!=15:root.hp!=CabinetLights431(root.color))))throw new InvalidOperationException("Invalid colored cabinet light mask");
+                    if(root.family=="cabinet"&&Level.cabinetColorVersion==1&&!ValidCabinetLights(root))throw new InvalidOperationException("Invalid colored cabinet light mask");
                     int w=root.family=="safe"?SafeWidth(root.safeWidth):root.family=="cabinet"||root.family=="swordrack"||root.family=="camera"?2:root.family=="syrupbottle"?(root.horizontal?2:1):root.family=="emerald"&&root.horizontal?root.hp:1,h=root.family=="safe"?SafeHeight(w):root.family=="cabinet"||root.family=="swordrack"||root.family=="camera"||root.family=="laser"?2:root.family=="syrupbottle"?(root.horizontal?1:2):root.family=="emerald"&&root.horizontal?1:root.hp,count;footprintCounts.TryGetValue(root.id,out count);
                     if(count!=w*h)throw new InvalidOperationException("Incomplete obstacle footprint");
                     for(int dy=0;dy<h;dy++)for(int dx=0;dx<w;dx++)if(At(root.x+(root.reverse?-dx:dx),root.y+(root.reverse&&!root.horizontal?-dy:dy))?.ownerId!=root.id)throw new InvalidOperationException("Broken footprint");
@@ -105,7 +112,9 @@ namespace HeartOfTheRain.M46 {
                         throw new InvalidOperationException("Safe setup differs from authored level");
                     // A vertical Emerald may have another obstacle above its
                     // current footprint (the Level 19 Spirit Box row does).
-                    if(root.family=="crystal"||root.family=="emerald"&&!root.horizontal)foreach(var p in Pieces.Values)
+                    // Chapter 6 places other actors beyond a bar's top end (level 298).
+                    // The preceding checks enforce its complete, nonoverlapping live footprint.
+                    if(root.family=="crystal"||root.family=="emerald"&&!root.horizontal&&!Level.UsesChapterSixObstacles)foreach(var p in Pieces.Values)
                         if(p.x==root.x&&(root.family!="emerald"||(root.reverse?p.y<=root.y&&p.y>root.y-root.hp:p.y>=root.y&&p.y<root.y+root.hp))&&
                            p.family!="gem"&&p.family!="power"&&p.ownerId!=root.id&&
                            !(root.family=="emerald"&&p.family=="crate"&&p.y>=root.y+root.hp&&
@@ -243,7 +252,7 @@ namespace HeartOfTheRain.M46 {
             switch(piece.family){
                 case "crate":case "egg":case "violet":case "moss":case "coin":case "pod":
                 case "ghostbox":case "crystal":case "emerald":case "cabinet":case "pumpkin":
-                case "swordrack":case "cistern":case "syrupbottle":return true;
+                case "swordrack":case "cistern":case "syrupbottle":case "snow":case "coop":return true;
                 default:return false;
             }
         }
@@ -251,9 +260,12 @@ namespace HeartOfTheRain.M46 {
             strike=null;blocked=false;int distance=0;
             while(Inside(actor.x+direction*(distance+1),actor.y)){
                 var target=At(actor.x+direction*(distance+1),actor.y);
+                // A combined Orb is already firing from this occupied cell.
+                // Only an available or still-queued item can be picked up by a shell.
+                if(target?.id==chargingOrbId||WatchLanternLocksPower(target)){blocked=true;break;}
                 if(target!=null&&target.family!="gem"&&target.family!="power"){
                     if(!TurtleMatchDamageable(target)){blocked=true;break;}
-                    if(target.hp>1||target.coverHP>0||target.family=="ghostbox"){
+                    if(target.hp>1||target.coverHP>0||target.family=="ghostbox"||target.family=="coop"){
                         strike=target;blocked=true;break;
                     }
                 }
@@ -286,10 +298,12 @@ namespace HeartOfTheRain.M46 {
                 sourceKind=contact.SourceKind??"match",sourceId=source,rollStart=rollStart,unrollStart=unroll};
             int travelled=distance;bool stoppedEarly=false;
             for(int cell=1;cell<=distance;cell++){
-                var target=At(from+direction*cell,row);if(target==null)continue;
+                int x=from+direction*cell;
                 float time=rollStart+cell*.12f;
+                if(snow!=null)ClearSnow(x,row,step,time,key);
+                var target=At(x,row);if(target==null)continue;
                 if(target.family=="gem")RemoveGem(target,step,time,"cart");
-                else if(target.family=="power")ConsumeTurtlePower(target,actor,step,time,source);
+                else if(target.family=="power"&&!WatchLanternLocksPower(target))ConsumeTurtlePower(target,actor,step,time,source);
                 else if(TurtleMatchDamageable(target))Hit(target,step,time,key,true,-1);
                 // A revealed payload or surviving shared owner still owns its
                 // cell. The shell never overlaps it or strikes it twice.
@@ -449,6 +463,11 @@ namespace HeartOfTheRain.M46 {
                     foreach(var box in Pieces.Values.Where(q=>q.family=="ghostbox").ToArray()){
                         Pieces.Remove(Key(box.x,box.y));
                         step.removed.Add(new Removed{piece=box.Copy(),time=time+.72f,cause="ghost_release"});
+                        RevealConcealedMummy(box,step,activation);
+                        if(Level.concealedKnightCells?.Any(c=>c.x==box.x && c.y==box.y)==true){
+                            var knight=new Piece{x=box.x,y=box.y,family="ironseal",hp=1};
+                            Add(knight);acceptedDamage.Add(activation+"/"+knight.id);step.created.Add(knight.Copy());
+                        }
                     }
                 }
                 return true;
@@ -470,13 +489,18 @@ namespace HeartOfTheRain.M46 {
             step.damage.Add(new Damage{id=p.id,x=p.x,y=p.y,family=p.family,beforeHP=before,afterHP=p.hp,time=time,activation=activation});
             var members=p.ownerId==0?new[]{p}:Pieces.Values.Where(q=>q.ownerId==p.id).ToArray();
             foreach(var member in members)member.hp=p.hp;
-            if((p.family=="crystal"||p.family=="emerald")&&p.hp>0)Pieces.Remove(p.family=="emerald"&&p.horizontal?Key(p.x+(p.reverse?-p.hp:p.hp),p.y):Key(p.x,p.y+(p.reverse?-p.hp:p.hp)));
+            if((p.family=="crystal"||p.family=="emerald")&&p.hp>0){
+                int tip=p.family=="emerald"&&p.horizontal?Key(p.x+(p.reverse?-p.hp:p.hp),p.y):Key(p.x,p.y+(p.reverse?-p.hp:p.hp));
+                Pieces.Remove(tip);
+                RevealConcealedGuardian(tip,step,activation);
+            }
             if(p.family=="cabinet"&&before<5){
                 int slot=4-before;GoalDelta("rainlight",-1);step.collections.Add(new GoalCollection{family="rainlight",x=p.x,y=p.y,offsetX=.5f+(slot%2==0?-.345f:.345f),offsetY=.5f+(slot<2?.24f:-.36f),launch=time+.1f,arrival=time+.82f});
                 step.duration=Math.Max(step.duration,time+1.1f);
             }
             if(p.hp==0){
                 foreach(var member in members)Pieces.Remove(Key(member.x,member.y));
+                if(p.family=="emerald")RevealConcealedGuardian(Key(p.x,p.y),step,activation);
                 if(p.family!="cabinet")GoalDelta(p.family,-1);
                 var old=p.Copy();old.hp=before;step.removed.Add(new Removed{piece=old,time=time,cause="obstacle"});
                 if(p.family=="pod"){

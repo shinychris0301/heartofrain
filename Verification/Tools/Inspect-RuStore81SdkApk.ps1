@@ -1,4 +1,4 @@
-param([string]$RepositoryRoot='E:\Projects\Heart_of_the_Rain')
+param([string]$RepositoryRoot=(Join-Path $PSScriptRoot '..\..'))
 $ErrorActionPreference='Stop'
 $repo=[IO.Path]::GetFullPath($RepositoryRoot)
 $spike=Join-Path $repo '.verification-cache/RuStore81/Spike'

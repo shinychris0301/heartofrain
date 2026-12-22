@@ -1,0 +1,24 @@
+{
+  "package": "com.heartoftherain.campaignreview400",
+  "guest": "GoldenHeartTileGrade410",
+  "slot": 1,
+  "serial": "127.0.0.1:5557",
+  "independentAttemptsByBuild": {
+    "Android": 0,
+    "Verified": 2,
+    "FloorFix": 6,
+    "LoadingFix": 92
+  },
+  "profiles": {
+    "sha256Before": "0a8831f38f61ecc8ecb256e49d5e215d06d2d793cc12ec63fbe24c8b6f08a56d",
+    "unchangedFilesByPackage": {
+      "com.heartoftherain.game": 88,
+      "com.heartoftherain.chapter7review": 6
+    },
+    "testPackage": "com.heartoftherain.campaignreview400"
+  },
+  "runningSlotsBeforeShutdown": [
+    1
+  ],
+  "runningSlotsAfterShutdown": []
+}

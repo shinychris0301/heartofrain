@@ -1,0 +1,60 @@
+{
+    "attemptId": "6f22ad833922e6d2d5a1c9eff4f3cc12",
+    "seed": 3378546976,
+    "level": 301,
+    "startingId": 25,
+    "secondId": 1,
+    "createdSeekers": 5,
+    "assigned": 5,
+    "unassigned": 0,
+    "selected": [
+        0,
+        0,
+        0,
+        1
+    ],
+    "remainingStock": [
+        2,
+        2,
+        2,
+        1
+    ],
+    "actions": [
+        {
+            "kind": "swap",
+            "before": "1b4068a6332f9856",
+            "after": "2ee03b4cea0b6a9d",
+            "ax": 1,
+            "ay": 5,
+            "bx": 2,
+            "by": 5
+        },
+        {
+            "kind": "swap",
+            "before": "2ee03b4cea0b6a9d",
+            "after": "e60cd792adb485f7",
+            "ax": 0,
+            "ay": 8,
+            "bx": 1,
+            "by": 8
+        },
+        {
+            "kind": "swap",
+            "before": "e60cd792adb485f7",
+            "after": "580ba8d1b70d7523",
+            "ax": 0,
+            "ay": 2,
+            "bx": 1,
+            "by": 2
+        },
+        {
+            "kind": "swap",
+            "before": "580ba8d1b70d7523",
+            "after": "763d2041b0575877",
+            "ax": 1,
+            "ay": 4,
+            "bx": 2,
+            "by": 4
+        }
+    ]
+}

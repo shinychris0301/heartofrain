@@ -161,7 +161,7 @@ namespace HeartOfTheRain.Verification
             report = new Report();
             try
             {
-                if (!Path.GetFullPath(Output).StartsWith("E:\\", StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("E: evidence output is required.");
+                if (!Path.GetFullPath(Output).StartsWith("F:\\", StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("F: evidence output is required.");
                 Directory.CreateDirectory(Output);
                 EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
                 foreach (int level in new[] { 56, 58, 60, 66, 75, 78, 88, 90, 97 }) CheckLevel(level);

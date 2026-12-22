@@ -30,7 +30,34 @@ namespace HeartOfTheRain.App.Localization
                 new[] {"Канал, ведущий к дому", "Дарья тщательно прокладывает на карте путь нового оросительного канала от чистой реки к полям за деревней. Борис, давний друг Петра, проверяет уклон деревянным уровнем, а Ярослав собирает добровольцев.", "Пётр носит камни наравне с рабочими, не держась особняком из-за своего звания. К вечеру первая струйка воды достигает пересохшей борозды. Дарья улыбается: теперь дар Сердца не будет останавливаться у городских стен.\n\nБорис: «Хороший канал начинается с точного измерения»."}
             }
         };
+        static readonly string[] ChapterFourTitles = {
+            "La primera corriente clara",
+            "Le premier ruisseau limpide",
+            "Der erste klare Wasserlauf",
+            "Первый чистый поток"
+        };
         public static string Title(int chapter, string source) { return Get(chapter, 0, source); }
+        static readonly string[] ChapterFiveTitles = {
+            "Pan para cada mesa", "Du pain pour chaque table", "Brot für jeden Tisch", "Хлеб для каждого стола"
+        };
+        static readonly string[] ChapterSixTitles = {
+            "El jardín de agua clara", "Le jardin d’eau claire", "Der Garten des klaren Wassers", "Сад чистой воды"
+        };
+        static readonly string[] ChapterSevenTitles = {
+            "El patio abierto de Yaroslav", "La cour ouverte de Iaroslav", "Jaroslaws offener Hof", "Открытый двор Ярослава"
+        };
+        static readonly string[] ChapterEightTitles = {
+            "El puente de los buenos vecinos", "Le pont des bons voisins", "Die Brücke der guten Nachbarn", "Мост добрых соседей"
+        };
+        static readonly string[] ChapterNineTitles = {
+            "Canciones en el huerto", "Chansons au verger", "Lieder im Obstgarten", "Песни в цветущем саду"
+        };
+        static readonly string[] ChapterElevenTitles = {
+            "El segundo pozo", "Le deuxième puits", "Der zweite Brunnen", "Второй колодец"
+        };
+        static readonly string[] ChapterTenTitles = {
+            "El pozo de nuestra promesa", "Le puits de notre promesse", "Der Brunnen unseres Versprechens", "Колодец нашего обещания"
+        };
         public static string Opening(int chapter, string source) { return Get(chapter, 1, source); }
         public static string Ending(int chapter, string source) { return Get(chapter, 2, source); }
         public static string Title(JourneyChapter chapter) => Get(chapter.number, 0, chapter.title, chapter.russianTitle);
@@ -41,6 +68,14 @@ namespace HeartOfTheRain.App.Localization
             if (GameLocale.Current == 4 && !string.IsNullOrWhiteSpace(russian)) return russian;
             int locale = GameLocale.Current - 1;
             if (locale < 0 || locale >= Murom.Length || chapter < 1) return source;
+            if (chapter == 4 && field == 0) return ChapterFourTitles[locale];
+            if (chapter == 5 && field == 0) return ChapterFiveTitles[locale];
+            if (chapter == 6 && field == 0) return ChapterSixTitles[locale];
+            if (chapter == 7 && field == 0) return ChapterSevenTitles[locale];
+            if (chapter == 8 && field == 0) return ChapterEightTitles[locale];
+            if (chapter == 9 && field == 0) return ChapterNineTitles[locale];
+            if (chapter == 10 && field == 0) return ChapterTenTitles[locale];
+            if (chapter == 11 && field == 0) return ChapterElevenTitles[locale];
             if (chapter <= Murom[locale].Length) return Murom[locale][chapter - 1][field];
             return source;
         }

@@ -1,0 +1,265 @@
+{
+  "unity": "2022.3.62f3",
+  "catalogSize": 300,
+  "firstLevel": 251,
+  "lastLevel": 300,
+  "nativeOpenings": 50,
+  "openingSeedsChecked": 150,
+  "acceptedFirstMoves": 150,
+  "openingAndPostMoveCheckpointRestores": 300,
+  "settlement": "250 to 251 and 300 to a single Chapter 6 Home chest payout",
+  "openingAndSettlementTrace": {
+    "log": "E:/HOTR_BuildTemp/Chapter6Campaign/CurrentHudAndRules/Unity.log",
+    "sha256": "420e753f692d4d467900305a8fc845af387ca4d6b6b80f3a1ebfb940262e435f"
+  },
+  "sproutEffectsTrace": {
+    "log": "E:/HOTR_BuildTemp/Chapter6Campaign/Effects/Unity.log",
+    "sha256": "7c34ad091b1c0dac6bca4c5f07911cdcc5dedace447aecb3fcadbfdd09ca5f9b"
+  },
+  "standardModelRoutes": {
+    "completed": 50,
+    "moves": 732,
+    "movesRange": [
+      6,
+      24
+    ],
+    "checkpointRestores": 732,
+    "trace": {
+      "log": "E:/HOTR_BuildTemp/Chapter6ReelRoutes/ModelCheck/Unity.log",
+      "sha256": "481b607c08da66c2f93db9059d37b9b54f29d5ebadbdeae08cbc08eadf45b1e1"
+    }
+  },
+  "standardGameplayScreenRoutes": {
+    "renderer": "Unity GameplayScreen",
+    "width": 720,
+    "height": 1600,
+    "playbackSpeed": 48,
+    "completed": 50,
+    "moves": 732,
+    "totalClearRunsIncludingRepeats": 54,
+    "finalVaultArtworkReplayLevels": [
+      260,
+      270,
+      295
+    ],
+    "sessions": [
+      {
+        "session": "PlayFirst",
+        "levels": [
+          251,
+          252,
+          254,
+          255,
+          256,
+          257,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          274,
+          275,
+          276,
+          277,
+          278,
+          280,
+          281,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          290,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300
+        ],
+        "completed": 42,
+        "moves": 632,
+        "log": "E:/HOTR_BuildTemp/Chapter6Campaign/PlayFirst/Unity.log",
+        "sha256": "7be563056962dd2a14ffe63637601911e15d2e049394ea2117c519aefa99d689"
+      },
+      {
+        "session": "PlayRemaining",
+        "levels": [
+          253,
+          258,
+          260,
+          266,
+          270,
+          273,
+          279,
+          282,
+          289,
+          291,
+          295
+        ],
+        "completed": 11,
+        "moves": 148,
+        "log": "E:/HOTR_BuildTemp/Chapter6Campaign/PlayRemaining/Unity.log",
+        "sha256": "7fa6bb137fe49df1cfc5bde9c257922f26bcbc3765b354935b41cb38f6deb96e"
+      },
+      {
+        "session": "SourceReelTiming291",
+        "levels": [
+          291
+        ],
+        "completed": 1,
+        "moves": 22,
+        "log": "E:/HOTR_BuildTemp/Chapter6ReelRoutes/Screen/Unity.log",
+        "sha256": "e7353bc2e5840d3be64cfab803b7c48b608653eb2bb0baf176619a9c74f82f3b"
+      }
+    ],
+    "finalReelRefillReplayLevels": [
+      291
+    ]
+  },
+  "previousCampaignModelRoutes": {
+    "first": 151,
+    "last": 250,
+    "completed": 300,
+    "checkpointRestores": 4179,
+    "trace": {
+      "log": "E:/HOTR_BuildTemp/Chapter6ReelRoutes/Regression/Unity.log",
+      "sha256": "5ddfe0861b1129c137dc281f31f616bcab0ce42b2396fbee72a00dc5edc5bb9f"
+    }
+  },
+  "artifacts": {
+    "sourceReceipts": {
+      "file": "Sources.json",
+      "sha256": "19d173c22cd5639d6cdca98276abd127b27c13206b93fb2271533bf7d14bd423"
+    },
+    "referenceAudit": {
+      "file": "ReferenceAudit.json",
+      "sha256": "e0244534fc7d6736c56248f501e5bac1b018977d11c4ba1f2a05de1eeb825f8d"
+    },
+    "openingManifest": {
+      "file": "CaptureManifest.json",
+      "sha256": "e94e12e211cd4fdeb42dede6119f360f24ce44f24f2f323fefef8a081b6e9fe0"
+    },
+    "standardResults": {
+      "file": "RouteResults.json",
+      "sha256": "51f944a3970cf3a4fb30437550d29826fd42cdbe696550fb23812a2ce650ecba"
+    },
+    "standardReplays": {
+      "file": "StandardReplays.zip",
+      "sha256": "7341ae6f34a78909951ba5495372cad09c42c1eefbbf4395353298188d286edf"
+    },
+    "sproutEffects": {
+      "file": "Effects/Capture.json",
+      "sha256": "9fdb9546655b2d0219955ca4c650b27bd60d5a9095ec7ca67aceff2c48b4508c"
+    },
+    "retryResults": {
+      "file": "RetryResults.json",
+      "sha256": "d92ae30fc62fc1455e94c1ec889281f86c80e81b36bb4b8b6584b4bad64a3508"
+    },
+    "retryReplays": {
+      "file": "RetryReplays.zip",
+      "sha256": "f7d692e4172efa6d82d6fde35178dbb00e7635ef0a9441a48f08771d880bf265"
+    },
+    "vaultReview": {
+      "file": "../VaultFootprints/Verification.json",
+      "sha256": "af961ed7b1e8674c38f5cdbe27c2f2b102abb9536d722638303bf40dac4c75d9"
+    },
+    "objectivePreviews": {
+      "file": "Previews/PreviewGoals.json",
+      "sha256": "cf26a25966615280b8a9c6108074eb4510fa05a5cecb149cc828ef9a8def8131"
+    },
+    "forwardSkillStudy": {
+      "file": "PlayerReview/AttemptSummary.json",
+      "sha256": "4d688726efc94f3565d18973c42e4de0c7366a6abf5b0a54de74625d35e1f5f6"
+    },
+    "configuredPlayerStudy": {
+      "file": "PlayerReview/ConfiguredSummary.json",
+      "sha256": "a2fa77e17beeec7fb6be896586be39b7d398cc9f89d5ddab1447dfa36c943688"
+    },
+    "playerTerminalScreens": {
+      "file": "PlayerReview/Screen/Verification.json",
+      "sha256": "c6f66ef86b786015eb6bb41c3d10ee4e874ae84d1ac349ff18e78e68ca9a1bf9"
+    },
+    "sproutParity": {
+      "file": "Effects/Parity/Evidence.json",
+      "sha256": "ae6a8b4e07bcbd634385a287bed4b85e06bcd13cb89a5e980c4592564343ec54"
+    }
+  },
+  "configuredSeedModelRoutes": {
+    "completed": 150,
+    "retrySeeds": 100,
+    "moves": 2227,
+    "checkpointRestores": 2227,
+    "trace": {
+      "log": "E:/HOTR_BuildTemp/Chapter6ReelRoutes/ModelCheck/Unity.log",
+      "sha256": "481b607c08da66c2f93db9059d37b9b54f29d5ebadbdeae08cbc08eadf45b1e1"
+    }
+  },
+  "earlierLevelIntegrity": {
+    "source": "E:/HOTR_BuildTemp/Release417/FrozenSource/HeartOfTheRain/M47/Data/Levels",
+    "byteIdenticalDefinitions": 250,
+    "byteIdenticalMetaFiles": 250,
+    "orderedNameAndSHA256Digest": "10cc0098a0749945a8b900e7b7abd9b76e0f13532854dd18077a58c3eb59f5d2",
+    "uniqueCatalogGUIDsInGlobalLevelOrder": 300,
+    "catalogSHA256": "7908351550451f5a5eb1eeefa459f66ff4caf673445002f9effae699708ac317"
+  },
+  "reelRefillRegression": {
+    "level": 291,
+    "runtimeSHA256": {
+      "M46/Runtime/BoardModel.cs": "8cd6aff00420cc807f756eaef441b8e91daca2e6b3180bfdad470a745e780571",
+      "M48/Runtime/ChapterSixMummyRules.cs": "62220907ee503a6adc68a4f0bf88960c8669138e4c70f6056b713febe625361b"
+    },
+    "archived291RouteMoves": {
+      "291037": 22,
+      "291109": 24,
+      "291173": 22
+    },
+    "coordinateComparison": {
+      "log": "E:/HOTR_BuildTemp/Chapter6ReelRoutes/RecoverLog/Unity.log",
+      "sha256": "7e8a12c0471ffdba1cf6b539d023405dfcfdd64eef7945c1bf758eda9c9aa423"
+    },
+    "modelTrace": {
+      "log": "E:/HOTR_BuildTemp/Chapter6ReelRoutes/ModelCheck/Unity.log",
+      "sha256": "481b607c08da66c2f93db9059d37b9b54f29d5ebadbdeae08cbc08eadf45b1e1"
+    },
+    "screenTrace": {
+      "log": "E:/HOTR_BuildTemp/Chapter6ReelRoutes/Screen/Unity.log",
+      "sha256": "e7353bc2e5840d3be64cfab803b7c48b608653eb2bb0baf176619a9c74f82f3b"
+    },
+    "previousCampaignTrace": {
+      "log": "E:/HOTR_BuildTemp/Chapter6ReelRoutes/Regression/Unity.log",
+      "sha256": "5ddfe0861b1129c137dc281f31f616bcab0ce42b2396fbee72a00dc5edc5bb9f"
+    },
+    "matchingArchivedRouteFingerprints": 150,
+    "matchingArchivedPerSeedResults": 150
+  },
+  "forwardPlayerReview": {
+    "moveAllowancesCheckedAgainstReference": 50,
+    "initialAttempts": 6600,
+    "initialWins": 1058,
+    "followupAttempts": 960,
+    "followupWins": 2,
+    "levelsWithFreshUnboostedClear": 44,
+    "noForwardClear": [
+      252,
+      264,
+      269,
+      271,
+      283,
+      291
+    ],
+    "humanSkillCalibration": "unmeasured"
+  }
+}

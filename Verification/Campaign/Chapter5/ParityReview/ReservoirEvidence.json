@@ -1,0 +1,159 @@
+{
+  "unity": "2022.3.62f3",
+  "level": 201,
+  "screen": "GameplayScreen",
+  "captureCommands": "Four controlled Hammer contacts on one reservoir followed by two on one emitted capsule and two on one fish. The final counter was 19 of 20.",
+  "unityLogSHA256": "1f7672ce65ed068e51512cefa985c4327df5d7ef6cb6a4c6d3dde2bf4b67c2b1",
+  "completedFrameCount": 72,
+  "stateLog": [
+    "CHAPTER5_AUDIT CapsuleBefore id=77 xy=2,8 horizontal=False pixel=247,520 hp=2 goal=20",
+    "CHAPTER5_AUDIT CapsuleAfter id=77 xy=2,8 horizontal=False pixel=247,520 hp=1 goal=20",
+    "CHAPTER5_AUDIT FishBefore id=85 xy=5,8 horizontal=False pixel=473,557 hp=2 goal=20",
+    "CHAPTER5_AUDIT FishAfter id=85 xy=5,8 horizontal=False pixel=473,557 hp=1 goal=20",
+    "CHAPTER5_AUDIT collected id=85 goal=19"
+  ],
+  "selectedFrames": [
+    {
+      "file": "CapsuleBefore.png",
+      "phase": "idle",
+      "level": 201,
+      "fragments": 0,
+      "visibleDraws": 73,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "sha256": "e49c0bf47d20f8ec217d10d235635492fcd500e21d9fd9bb32403a37d3efc8e9"
+    },
+    {
+      "file": "CapsuleAfter.png",
+      "phase": "idle",
+      "level": 201,
+      "fragments": 0,
+      "visibleDraws": 71,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "sha256": "367a977ebc6b192f8a29509061574196e2889032a3ee31b44edd364fde792512"
+    },
+    {
+      "file": "FishBefore.png",
+      "phase": "idle",
+      "level": 201,
+      "fragments": 9,
+      "visibleDraws": 85,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "sha256": "cc165509b07e2d35a9ac25c42ef181539644b4b16af38947b190b6257e36ae76"
+    },
+    {
+      "file": "FishAfter.png",
+      "phase": "idle",
+      "level": 201,
+      "fragments": 0,
+      "visibleDraws": 70,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "sha256": "10e588aea329766bdc2e2a7ad491a9207a4435bf3dd430acc0a4c822c22e12fd"
+    },
+    {
+      "file": "FishLaunch.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 15,
+      "visibleDraws": 94,
+      "eventTime": 0.9500000476837158,
+      "phaseTime": 1.1100000143051147,
+      "sha256": "735438266c657fb58baa8c9494129aeeff715d802620f35475ced123a61d80f6"
+    },
+    {
+      "file": "FishCollection.png",
+      "phase": "powerFall",
+      "level": 201,
+      "fragments": 5,
+      "visibleDraws": 88,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.9600000381469727,
+      "sha256": "5c0e90953465ac40d9ca4c189f8e64a37b9d06b6fa7d21fa6db6f81e646826c9"
+    }
+  ],
+  "comparisonCrops": [
+    {
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_45f93634-b7af-4dd5-ad2b-85c68b46d9a0/Screens/20261202T004053_979464000_Continuous_L201_A1_G1_2_after_0.png",
+      "sha256": "154c64b287d6dfaba0a1a1790293f16ccc941a70d612728a908bfdefaa55eef3",
+      "cropXYXY": [
+        528,
+        968,
+        748,
+        1187
+      ]
+    },
+    {
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_45f93634-b7af-4dd5-ad2b-85c68b46d9a0/Screens/20261202T004107_051914200_Continuous_L201_A1_G1_3_after_0.png",
+      "sha256": "aa2e0393999f3979f6a6685d19252f2f34a16f5fea5df6ee30ec44b89aba3763",
+      "cropXYXY": [
+        528,
+        968,
+        748,
+        1187
+      ]
+    },
+    {
+      "file": "Verification/Campaign/Chapter5/ParityReview/Native/CapsuleBefore.png",
+      "sha256": "e49c0bf47d20f8ec217d10d235635492fcd500e21d9fd9bb32403a37d3efc8e9",
+      "cropXYXY": [
+        158,
+        432,
+        336,
+        608
+      ]
+    },
+    {
+      "file": "Verification/Campaign/Chapter5/ParityReview/Native/CapsuleAfter.png",
+      "sha256": "367a977ebc6b192f8a29509061574196e2889032a3ee31b44edd364fde792512",
+      "cropXYXY": [
+        158,
+        432,
+        336,
+        608
+      ]
+    },
+    {
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_5e4cf534-8f78-43db-8d25-42a22d5b2701/Screens/20261202T021531_166489400_Continuous_L210_A1_G1_16_after_0.png",
+      "sha256": "10cb8d0e52978a33096fa4501af2b11b1c577ea6b74b8f14582c3874d9654d94",
+      "cropXYXY": [
+        154,
+        1061,
+        373,
+        1281
+      ]
+    },
+    {
+      "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_5e4cf534-8f78-43db-8d25-42a22d5b2701/Screens/20261202T021543_051203600_Continuous_L210_A1_G1_17_after_0.png",
+      "sha256": "4e4fdfff09dfb38204ae484dadfd05e8a82a82477d651486f8935d78c30573b9",
+      "cropXYXY": [
+        154,
+        1061,
+        373,
+        1281
+      ]
+    },
+    {
+      "file": "Verification/Campaign/Chapter5/ParityReview/Native/FishBefore.png",
+      "sha256": "cc165509b07e2d35a9ac25c42ef181539644b4b16af38947b190b6257e36ae76",
+      "cropXYXY": [
+        384,
+        468,
+        562,
+        646
+      ]
+    },
+    {
+      "file": "Verification/Campaign/Chapter5/ParityReview/Native/FishAfter.png",
+      "sha256": "10e588aea329766bdc2e2a7ad491a9207a4435bf3dd430acc0a4c822c22e12fd",
+      "cropXYXY": [
+        384,
+        468,
+        562,
+        646
+      ]
+    }
+  ]
+}

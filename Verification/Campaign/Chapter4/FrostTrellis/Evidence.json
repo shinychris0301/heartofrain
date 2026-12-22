@@ -1,0 +1,211 @@
+{
+  "unity": "2022.3.62f3",
+  "renderer": "GameplayScreen",
+  "captureSize": [
+    720,
+    1600
+  ],
+  "captureLogSHA256": "4ef8e0c020e5f636af57bd4672a77a1a6a955bbe84657b5c4ca96898a8d52578",
+  "modelLogSHA256": "af4ccc8c2ee5b5c464bde0f58a1de40a090e86e6f086a18708c8607f0ce0c85b",
+  "frames": [
+    {
+      "file": "Frames/Trellis-Intact.webp",
+      "phase": "idle",
+      "level": 161,
+      "fragments": 0,
+      "visibleDraws": 72,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "8ea19938a2957e326ef54cd01fe4acffa099b4b1c2e6e16f6639b42fde76f033",
+      "sha256": "2c5d37c57ec8becd177837dfb61ecee1ac67782f5ace691865d09ac3ca804291"
+    },
+    {
+      "file": "Frames/Trellis-AdjacentMatch.webp",
+      "phase": "idle",
+      "level": 161,
+      "fragments": 0,
+      "visibleDraws": 78,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "b1bb0ab8a030c82ef2d1c6d794f84b52a7d4f8feb57ccab89a7cdee225ad26f3",
+      "sha256": "a1455f19204e305cd94492d9296a27f9f8f6133c592ebc52f3d5b7437d19da09"
+    },
+    {
+      "file": "Frames/Trellis-AwayMatch.webp",
+      "phase": "idle",
+      "level": 161,
+      "fragments": 0,
+      "visibleDraws": 72,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "cdaf4b558bb9dc7ef718dbf97133d6d7618ad8c462a6259468ea58d3e3d829ab",
+      "sha256": "8b4adb7d6b3caf08a2787059ae35a41ea1606eb1bfde7c7fea30d9a04f21fc77"
+    },
+    {
+      "file": "Frames/Trellis-SettledLayer3.webp",
+      "phase": "idle",
+      "level": 161,
+      "fragments": 0,
+      "visibleDraws": 73,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "0ce3f913c8860789dcc0d575ee37f6f10aff40b256320a7796c1ea79cc738760",
+      "sha256": "5bbb1e97ec44f679f851dd159ebed19d9af4e33c0b5e94887905e7428ec78c1c"
+    },
+    {
+      "file": "Frames/Trellis-SettledLayer2.webp",
+      "phase": "idle",
+      "level": 161,
+      "fragments": 0,
+      "visibleDraws": 73,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "cb27314ef7aa4f8888b9b7a403b4667c8545b3dfcba25d16158e207c36580b6f",
+      "sha256": "dff0d32d050f513681fb2844fffdbb38527306f8a3327071dd7ec2783d63204d"
+    },
+    {
+      "file": "Frames/Trellis-SettledLayer1.webp",
+      "phase": "idle",
+      "level": 161,
+      "fragments": 0,
+      "visibleDraws": 73,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "7d2208a9dfea44c01dba566c78a90d61523f687ed5def98372417cb8fde70a41",
+      "sha256": "46d367235287a1dce5d077fea10c6d5acd264d9148d09cb678a0001af1838547"
+    },
+    {
+      "file": "Frames/Trellis-Shattered.webp",
+      "phase": "powerFall",
+      "level": 161,
+      "fragments": 36,
+      "visibleDraws": 125,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.8799999952316284,
+      "originalSHA256": "39fc3339f1da4964cb54b3863617c766bf3409675b390fa2af1d593c6b7a46cc",
+      "sha256": "255d6c3e04de56438a82a37fe14480a306c257f94d1d610e35d1d167633aa511"
+    },
+    {
+      "file": "Frames/Trellis-ShardsInFlight.webp",
+      "phase": "powerFall",
+      "level": 161,
+      "fragments": 99,
+      "visibleDraws": 188,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 1.0099999904632568,
+      "originalSHA256": "94c11ff5a92baf1f8651f514462c3d2522a644583e6e33a579cedd9e89eed6e3",
+      "sha256": "f870c3b1a6ac89967a308ee8c251831d2ebb93235c01fa03372c642b559691bc"
+    },
+    {
+      "file": "Frames/FrostPayload-StillCovered.webp",
+      "phase": "frostRelease",
+      "level": 169,
+      "fragments": 141,
+      "visibleDraws": 218,
+      "eventTime": 0.11900000274181366,
+      "phaseTime": 0.10400000214576721,
+      "originalSHA256": "5ff90b904aa8b1838b445f56906563165f4d757c3887e4e73f0d37de06a46d59",
+      "sha256": "d039f95193f52627fae0341a559f212d17caeb7b14d794d66799c735abbef287"
+    },
+    {
+      "file": "Frames/FrostPayload-Emerges.webp",
+      "phase": "frostRelease",
+      "level": 169,
+      "fragments": 340,
+      "visibleDraws": 462,
+      "eventTime": 0.11900000274181366,
+      "phaseTime": 0.30400002002716064,
+      "originalSHA256": "f9adb265da1e03336f1bd9a50a22466ccf2528c79fe18d59fd0b5f4d12808329",
+      "sha256": "1c984148adb303f64f13a06daa1f3b897eebbac5db24ac4b78766868cd6965c0"
+    },
+    {
+      "file": "Frames/FrostPayload-GoalCounting.webp",
+      "phase": "frostRelease",
+      "level": 169,
+      "fragments": 141,
+      "visibleDraws": 218,
+      "eventTime": 0.11900000274181366,
+      "phaseTime": 0.11050000786781311,
+      "originalSHA256": "4880a095225eabda7bb95e0ec58f8f04b6bb5f560c327a397d38fcc75943d8a6",
+      "sha256": "05a40726760d3d4d150473666f92dbae9ec45d2db29b3635fdb8842c5daf3ec3"
+    },
+    {
+      "file": "Frames/FrostPayload-GoalSettled.webp",
+      "phase": "frostRelease",
+      "level": 169,
+      "fragments": 336,
+      "visibleDraws": 454,
+      "eventTime": 0.11900000274181366,
+      "phaseTime": 0.2410000115633011,
+      "originalSHA256": "2bd157b878890e3312b52961fcdd64ac1ce33f87de7011375b3a673a78b4fd96",
+      "sha256": "a6c79729c1954d3dcc9ecabffd6a91d296592fa5e14e286b22b97d326809071b"
+    }
+  ],
+  "comparison": {
+    "file": "BeforeAfter.webp",
+    "sha256": "f1dbe3dadac348528fe068bad1069a65b3a5fab9f6e10e1278c0f4f59fbde2e7"
+  },
+  "motion": {
+    "file": "FrostMotion.mp4",
+    "sha256": "8c2e91c202661e5d2d7bd4c435eeccb03ca8ae0c12847191da6d31a10267142c",
+    "clips": [
+      {
+        "clip": "Trellis-Shattered",
+        "frames": 17,
+        "sampledPhase": [
+          0.71,
+          1.47
+        ],
+        "frameSHA256": [
+          "bd32e547abe8e0440d625b1ed66bc672668b225e71f57b6d795786921f4f6eef",
+          "9e785eb509945d08502a252e5f8aa6c1962fdc4bc2d9be7d85043c30582723ed",
+          "4b9901cba7f6cad299ee2248c4cce74d11e24ad63382a86842a639e87a2a5b3a",
+          "ecae2eb87ec86ed722c1d1644f87784de0fae62de7ac7c799a8aadc13e1f9dbb",
+          "f76f87ffc13d3293982b8f7b767739d9981192f5147e1ac3f42eb96116767095",
+          "9e42338ba36355511ac1e8a1ea81dc6df0c960eb08a409d53216e82b6cd9444c",
+          "36a2a5f767ceb6bd7627771fd0e0c497f3a067ddb3d127a3788cb9df6bd7a031",
+          "bb1351117f6029dcbdd363c718de54bc52094d97dfd261140d6474695d4c5f9a",
+          "d728f6e6c0b087f3aee684bdaa341250431449f1cd118a03675eb87998416b57",
+          "27c15939447d5da2c585e8cb8b1879e2ee72317ff6028c3c28a667061845a398",
+          "65995bb3a81bec16b73dcb84641b6454d061d1d11b6f990d789ba2b65d5131ae",
+          "e4a9458b5c3c0c4f7ac4fe061c8a180ba4f0d9262b3bcf8cee827691b50093e2",
+          "91a30a9fc73056b8dcd4c2aa3754b4bb5ada8ffeeccbcbeeb3851bb064bb1780",
+          "253c264491a7dec1a44a9e1cd529fe066b6cd895aad7b832e533cd277d682d2c",
+          "5bc92b92c8c5f0870a4f2a3a98d151b9395128d6e591001404f607a138fcfabd",
+          "3bae485062da26c3aab4eb01fd449f41c96535c4e079e24ececc55448b9a18bc",
+          "47385fb9d4b7850e416056e358d3049ec86fc4632a0eba519a444018a11ff6c8"
+        ]
+      },
+      {
+        "clip": "FrostPayload-StillCovered",
+        "frames": 17,
+        "sampledPhase": [
+          0.029,
+          0.789
+        ],
+        "frameSHA256": [
+          "7c4030da41a7d6d8d01269b61cf792450bb01987245dcebd3e14399cbe05958a",
+          "ddc767dccabf017c83b5194c06c9d1a111088753b3870c7a6a4121e37ed65ae0",
+          "094bea7bc1cfd50ded908a3099cd00768dde049b3910bfa2c83c116876cab870",
+          "a26aeb50323c0a3b56dbbdc76e634526159ca1e65e8817824e83398054cd6d05",
+          "0b3fa569ed15eb4dfe41c5fd198f48cd172b58af17f903d954c513f3376e2822",
+          "d49a9dc24097edceb3828c018329ca8ea93b5ca05029d60ba804bad12bde5649",
+          "bdcb838fcc6e9b2f668bfec6b56e46b0f050c86fe21ec6fad7fb56bbbf809a80",
+          "16b2afefdd0952d34b34fe8e9a6b618c759f87cb45f5b09ac0dfd9e2dd7ce8ed",
+          "67b0bb46e7ffd212876e845199c639a085bd28e755711f36765279d4d0cc71d0",
+          "8f38861b9947b178b3b0de1d25b48a804261079a8cbfc7edddbd57bb8d5bb080",
+          "6273d234a172a0b27210787cd2bf5cceada1c686e76872b746a4289be17c5b22",
+          "c02efa6caf0b1b353bb41444b42bc12115a198c7116e579f5daca82afb296b4a",
+          "9a9fd06a97a117436058d9c8cac348f36cf8dbee27831329221a8ec228705880",
+          "26f1242504a18f472b02786b0fc216c6453c4586a439c7e0f095781be49d4d6f",
+          "65805f9aaba504f263e2836bcc9737b40a7201a0003c67c9b6bd9593db3d0f86",
+          "dcb66da1e2e7d16ce12131d614261f6bcebfd4fc9ea3beafe57c3b466764fa0c",
+          "6817d6767fd988cf69eaa34154478420af51edc46bfb702257aee3d9f7c6e8db"
+        ]
+      }
+    ]
+  },
+  "paintedBoardVariants": 16,
+  "pixelsPerBoardPane": 224,
+  "paintedCrackStages": 3
+}

@@ -2,11 +2,15 @@
 import argparse,hashlib,json,re,subprocess,time
 from datetime import datetime,timezone
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hotr_ldplayer import find_ldconsole
 
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'Verification/Evidence/LaunchRuStoreR3'
 ADB=Path(r'C:\Program Files\Unity\Hub\Editor\2022.3.62f3\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools\adb.exe')
-CONSOLE=Path(r'E:\LDPlayer\LDPlayer14\ldconsole.exe')
+CONSOLE=find_ldconsole()
 PKG='com.heartoftherain.verification'
 BASE=f'/sdcard/Android/data/{PKG}/files'
 APK=ROOT/'Unity/Builds/Verification/HeartOfTheRain_Development.apk'

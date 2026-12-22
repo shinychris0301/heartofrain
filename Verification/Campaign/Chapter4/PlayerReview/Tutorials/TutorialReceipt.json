@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "unity": "2022.3.62f3",
+  "renderer": "GameplayScreen",
+  "platform": "Windows Editor",
+  "input": "Production player swap handler",
+  "levelsScanned": 50,
+  "firstVisitGuidedGestures": 6,
+  "retries": 4,
+  "emptyPetalHammerPassed": true,
+  "nativeLogSHA256": "5875a3ddad77b684526f3c7dcd9363ece426ebcc40a664c29725ffda58693247",
+  "steps": [
+    {
+      "level": 161,
+      "phase": 1,
+      "fromCell": [
+        6,
+        7
+      ],
+      "toCell": [
+        5,
+        7
+      ],
+      "movesAfter": 25,
+      "levelDefinitionSHA256": "bb62022d9072b97a8f72ce507f74f3d50d51fc1ee71823cae698f44fb023a074",
+      "captureSHA256": "06fc8bb9e449765130f10db2c6397c6189aaab7317f89f1a3136ad0a5dd14e0a",
+      "screenshot": "Screens/Level161-Step1.webp",
+      "webpSHA256": "fb74fbe30f284fb1b038de99806ca33e091dc07ac780fd1a3bedb70fea9b9a38"
+    },
+    {
+      "level": 161,
+      "phase": 2,
+      "fromCell": [
+        6,
+        8
+      ],
+      "toCell": [
+        5,
+        8
+      ],
+      "movesAfter": 24,
+      "levelDefinitionSHA256": "bb62022d9072b97a8f72ce507f74f3d50d51fc1ee71823cae698f44fb023a074",
+      "captureSHA256": "8e1dbd5dcef27777b4d2e4b024cce5973bbc6ac3853bb513bde4d34347e7ed4b",
+      "screenshot": "Screens/Level161-Step2.webp",
+      "webpSHA256": "aa6aa7795aefe12c2732b76e6f83d20fe41da4e3be7ce4970b133c0705d12170"
+    },
+    {
+      "level": 181,
+      "phase": 1,
+      "fromCell": [
+        3,
+        2
+      ],
+      "toCell": [
+        4,
+        2
+      ],
+      "movesAfter": 24,
+      "levelDefinitionSHA256": "d9703b74a26fa4e3da1e71f121ea036474144c9b0d5003aebdf1aff648441d47",
+      "captureSHA256": "28c7624a8117c75616ff7511c41e59f3cd10f311075d5200af205feb9e651396",
+      "screenshot": "Screens/Level181-Step1.webp",
+      "webpSHA256": "e19c02984e56f6afb3689491a8e37b8486f3a4b8826ed423f12a29fd1dded95c"
+    },
+    {
+      "level": 182,
+      "phase": 1,
+      "fromCell": [
+        8,
+        8
+      ],
+      "toCell": [
+        8,
+        9
+      ],
+      "movesAfter": 39,
+      "levelDefinitionSHA256": "27e29e2e8c7d4808af934bb6e3b8726fd5c84af5211e6ec56347bd3fd582de95",
+      "captureSHA256": "b72ed0445f59b1b62a21591a6dcf114430ab9482e334897f29128c389508f83a",
+      "screenshot": "Screens/Level182-Step1.webp",
+      "webpSHA256": "1cd7674a75cf9bb4c370c4dc151ea65d2a14ef8148d052f124468fcbc386b5ff"
+    },
+    {
+      "level": 185,
+      "phase": 1,
+      "fromCell": [
+        5,
+        7
+      ],
+      "toCell": [
+        5,
+        8
+      ],
+      "movesAfter": 39,
+      "levelDefinitionSHA256": "6b1cc79faa379964cc9871412a9ea53b7229e9ead7e6a0d9549d6531a409fee7",
+      "captureSHA256": "80e0e049850918c826a83a8d4affde0a6ff60f888f9a87ab357dfc9349ac0254",
+      "screenshot": "Screens/Level185-Step1.webp",
+      "webpSHA256": "f148118cba3672e1e0a3f9604c7febfe7fa2f453e14240604722d0afb995bfa4"
+    },
+    {
+      "level": 185,
+      "phase": 2,
+      "fromCell": [
+        2,
+        7
+      ],
+      "toCell": [
+        2,
+        8
+      ],
+      "movesAfter": 38,
+      "levelDefinitionSHA256": "6b1cc79faa379964cc9871412a9ea53b7229e9ead7e6a0d9549d6531a409fee7",
+      "captureSHA256": "be867738bda89304b9a7e72e04909f52a36e198cf5b76630035187f5a7405a2d",
+      "screenshot": "Screens/Level185-Step2.webp",
+      "webpSHA256": "1605574d478b56b17f04797ab6d92c331149a33e1cfebbd3c28ff275880dce25"
+    }
+  ],
+  "frostObservationPanes": 3,
+  "frostObservationBlocksInput": true
+}

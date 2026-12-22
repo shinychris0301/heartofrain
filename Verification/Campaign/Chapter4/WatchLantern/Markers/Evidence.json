@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-03",
+  "unity": "2022.3.62f3",
+  "runtimeInputsSHA256": {
+    "Assets/HeartOfTheRain/M48/Runtime/ChapterFourArtwork.cs": "e4d0bc08d8ecde933c60f059de86840763f2fcd7c96e347023f785ccb912afa9",
+    "Assets/HeartOfTheRain/M48/Runtime/ChapterFourEffects.cs": "cef2f6fda39044f7d1465d1a79b2acde5c12a9e48b7454ae2bce6aa04781b7f9"
+  },
+  "native": {
+    "renderer": "GameplayScreen",
+    "checkedFrames": 8,
+    "combinedFrames": 45,
+    "pixelCheck": "CHAPTER4_RENDERED_LANTERN_MARKERS left=60 right=60 lockJade=115 lockBronze=152",
+    "horizontalSharedHold": true,
+    "nativeLogSHA256": "f9cc21e0c74f35adb6000fd296510c1f05e8a91539368ed2b7de10021f0525e6",
+    "combinedLogSHA256": "f55c6e1ad7fe76d079c4e00d7b3828b992e5c793b2b4008480b16bcf4e85a8cd",
+    "comparisonSourcesSHA256": {
+      "previous": "81302618712948faf0b5b8f5b0367f67f2eaaa0a83d72955eb3867a807b5b8e9",
+      "redesigned": "da9db217757b579e89a19bc0530946a80b64445705be9e5a203e77c38bbbb982"
+    }
+  },
+  "android": {
+    "engine": "2022.3.62f3",
+    "guest": "HeartRainChapter3Text376",
+    "instances": 1,
+    "package": "com.heartoftherain.chapter4review",
+    "versionCode": 18,
+    "playbackSpeed": 1,
+    "apkSHA256": "3b0bdd59d43c9d984ee84c3a8fb6213052830b96c2ba1f8557b17043e8dcb409",
+    "fixture": {
+      "level": 185,
+      "seed": 1099566256,
+      "gestures": [
+        {
+          "kind": "swap",
+          "ax": 5,
+          "ay": 7,
+          "bx": 5,
+          "by": 8,
+          "sx": 543.888916015625,
+          "sy": 590.2777709960938,
+          "ex": 543.888916015625,
+          "ey": 496.388916015625
+        },
+        {
+          "kind": "swap",
+          "ax": 2,
+          "ay": 7,
+          "bx": 2,
+          "by": 8,
+          "sx": 262.2221984863281,
+          "sy": 590.2777709960938,
+          "ex": 262.2221984863281,
+          "ey": 496.388916015625
+        },
+        {
+          "kind": "swap",
+          "ax": 2,
+          "ay": 6,
+          "bx": 3,
+          "by": 6,
+          "sx": 262.22235107421875,
+          "sy": 684.1666259765625,
+          "ex": 356.1112060546875,
+          "ey": 684.1666259765625
+        }
+      ],
+      "rejectedDuringGuide": [
+        {
+          "kind": "tap",
+          "ax": 5,
+          "ay": 8,
+          "bx": 5,
+          "by": 8,
+          "sx": 543.888916015625,
+          "sy": 496.388916015625,
+          "ex": 543.888916015625,
+          "ey": 496.388916015625
+        },
+        {
+          "kind": "swap",
+          "ax": 5,
+          "ay": 8,
+          "bx": 5,
+          "by": 7,
+          "sx": 543.888916015625,
+          "sy": 496.388916015625,
+          "ex": 543.888916015625,
+          "ey": 590.2777709960938
+        }
+      ],
+      "rejectedAfterGuide": [
+        {
+          "kind": "tap",
+          "ax": 5,
+          "ay": 8,
+          "bx": 5,
+          "by": 8,
+          "sx": 543.888916015625,
+          "sy": 496.388916015625,
+          "ex": 543.888916015625,
+          "ey": 496.388916015625
+        },
+        {
+          "kind": "swap",
+          "ax": 5,
+          "ay": 8,
+          "bx": 5,
+          "by": 7,
+          "sx": 543.888916015625,
+          "sy": 496.388916015625,
+          "ex": 543.888916015625,
+          "ey": 590.2777709960938
+        }
+      ],
+      "sameRocketRecaptured": true,
+      "moves": [
+        40,
+        39,
+        38,
+        37
+      ],
+      "lanternHealth": [
+        2,
+        2,
+        1,
+        2
+      ],
+      "sameRocketPreserved": true,
+      "retry": true,
+      "states": "L185-States.json",
+      "recordings": [
+        {
+          "secondsFromLaunchToTouchRequest": 1.063,
+          "name": "L185-Catch.mp4",
+          "duration": 7.990189,
+          "width": 540,
+          "height": 960,
+          "averageFrameRate": "39960000/719117",
+          "source": "Android screenrecord"
+        },
+        {
+          "secondsFromLaunchToTouchRequest": 1.063,
+          "name": "L185-Release.mp4",
+          "duration": 7.280278,
+          "width": 540,
+          "height": 960,
+          "averageFrameRate": "1342800/26209",
+          "source": "Android screenrecord"
+        },
+        {
+          "secondsFromLaunchToTouchRequest": 1.062,
+          "name": "L185-Relight.mp4",
+          "duration": 7.839822,
+          "width": 540,
+          "height": 960,
+          "averageFrameRate": "2210625/44099",
+          "source": "Android screenrecord"
+        }
+      ],
+      "frames": [
+        "L185-Ready.webp",
+        "L185-Held.webp",
+        "L185-Released.webp",
+        "L185-Relit.webp",
+        "L185-RetryPreview.webp",
+        "L185-RetryReady.webp"
+      ],
+      "openingPreview": "L185-Preview.webp"
+    },
+    "filesSHA256": {
+      "L185-States.json": "485c5af5d83a3492558b05f62ee06f46a19fc48a30e98482a1a4345699b58db2",
+      "L185-Ready.webp": "a3071eea70719757deee9f11a27270846e7fab2a5b73676155e8f811cb663bc4",
+      "L185-Held.webp": "91fecd8fa71607be15245d6348251ec521697fb1222f50ec10f92153f0ffcac4",
+      "L185-Released.webp": "29e23ea9861e35b39d7db6f38ffdf4132cebac50a7b2895ca42dfc3e599ebd32",
+      "L185-Relit.webp": "60a8435b0b595915640c9b9aca62c9896e72d666293c8794f07328abf9332419",
+      "L185-RetryPreview.webp": "b564157d06b4832663e8506b9110a08b6ee221fe2ebee54df88963b47dcb9826",
+      "L185-RetryReady.webp": "4753d81bcc352b05915140ff7ff3383bb814dcc39ecb06bc1b6dbb0b3610981b",
+      "L185-Catch.mp4": "45afc21d48d7cce19c6cfefe17d42852417e473a36580f79c1e759eb26def58f",
+      "L185-Release.mp4": "62b80919733db3b2b2b95e790aa29878d73fcdfbc90ed3ae511ec00b1aaaee23",
+      "L185-Relight.mp4": "501802b2b64632fced728898a60f249c131599b65504d50f886155501ad02f8d",
+      "L185-Preview.webp": "392203848fce04e9719f4fbe9ee65408be0970db595147b7315c0b32159bcec2"
+    },
+    "apk": "E:/HOTR_BuildTemp/WatchLanternReview/AndroidQA18/GoldenHeart-Chapter4-Review.apk"
+  },
+  "evidenceSHA256": {
+    "BeforeAfter.webp": "7197d81ee769884795cc2837547f4ddfc04f76f85e13b46f2339f09692c442d7",
+    "L185-Held.webp": "91fecd8fa71607be15245d6348251ec521697fb1222f50ec10f92153f0ffcac4",
+    "L185-Released.webp": "29e23ea9861e35b39d7db6f38ffdf4132cebac50a7b2895ca42dfc3e599ebd32",
+    "L185-Relit.webp": "60a8435b0b595915640c9b9aca62c9896e72d666293c8794f07328abf9332419"
+  },
+  "qaStageSetup": {
+    "priorProbeSHA256": "c1bba3482cb7055f951392c639d468220fafdcc3834d0087977d0df719f29468",
+    "updatedProbeSHA256": "0f0c1d01f96fb6f320237685d10a2f9deef8465f210dbc813d679e7bd5c7b5c2",
+    "profileBackedUp": true,
+    "change": "The isolated stage reset clears mock tool-purchase receipts with their attempt journal."
+  }
+}

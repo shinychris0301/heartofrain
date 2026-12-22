@@ -52,6 +52,48 @@ namespace HeartOfTheRain.M47 {
         public WorkTiming Timing {get{lock(gate)return timing;}}
         public bool Cancelled=>Volatile.Read(ref cancelled)!=0;
 
+        // Exercise the runtime compiler on a private, deterministic board while
+        // Android loads the real level. The fixture never reaches the renderer
+        // or the live level's move, save, and reward services.
+        internal static int WarmPlanner(CommandResourcePreparation context,Func<bool> cancelled){
+            const int size=5;
+            var colors=new[]{1,2,4,5};
+            var cells=new List<Cell>();
+            var tiles=new List<GemCell>();
+            var spawns=new List<Cell>();
+            for(int y=0;y<size;y++)for(int x=0;x<size;x++){
+                cells.Add(new Cell(x,y));
+                if(y==size-1)spawns.Add(new Cell(x,y));
+                if(x==0&&y==0)continue;
+                int color=colors[(x+2*y)%colors.Length];
+                if((x==2&&(y==1||y==3))||(x==1&&y==2))color=1;
+                if(x==2&&y==2)color=2;
+                tiles.Add(new GemCell{x=x,y=y,color=color});
+            }
+            var level=new LevelData{id="playback-warmup",columns=size,rows=size,movesProposal=10,
+                tileSeed=17,tilePaletteVersion=1,activeColors=colors,activeCells=cells.ToArray(),
+                spawnPoints=spawns.ToArray(),initialTiles=tiles.ToArray(),
+                obstacles=new[]{new ObstacleCell{x=0,y=0,family="stone",hp=3}},
+                goals=new[]{new Goal{family="stone",count=1}}};
+            var geometry=CaptureGeometry(level);
+            int warmed=0;
+            foreach(bool combo in new[]{false,true}){
+                if(cancelled())break;
+                var sample=new BoardModel(level,17);
+                if(combo&&(!sample.InjectReviewPower(1,2,4)||!sample.InjectReviewPower(2,2,21)))
+                    throw new InvalidOperationException("Warmup pair is unavailable");
+                var command=sample.Swap(1,2,2,2);
+                if(!command.accepted||!TryCreatePureSwapPrefix(command.steps,out var head))
+                    throw new InvalidOperationException("Warmup swap is unavailable");
+                var queue=BoardPlayback.BuildDetached(command.steps,geometry,false,cancelled:cancelled);
+                if(queue.Count<2||!SameHead(queue[0],head))
+                    throw new InvalidOperationException("Warmup compilation changed the swap");
+                context.Build(queue);
+                warmed++;
+            }
+            return warmed;
+        }
+
         public PlaybackPreparationJob79(BoardStep[] immutableSteps,LevelData detachedGeometry,BoardStep publishedPrefix,CommandResourcePreparation detachedContext,bool capturedCheckpoint74,long generation){
             if(immutableSteps==null)throw new ArgumentNullException(nameof(immutableSteps));
             if(publishedPrefix==null)throw new ArgumentNullException(nameof(publishedPrefix));
@@ -66,14 +108,30 @@ namespace HeartOfTheRain.M47 {
         public static LevelData CaptureGeometry(LevelData source){
             if(source==null)return null;
             bool turtle=source.UsesTurtleRoll;
-            bool chapterThreeTurtle=turtle&&source.IsChapterThree;
+            bool obstacleBasedTurtle=turtle&&source.UsesChapterThreeObstacles;
+            // Both the swap handoff and its worker detach this geometry. Preserve
+            // the timelines selected by the original level on either pass. The
+            // Turtle planner only needs the count, including those inside a vault.
+            IEnumerable<ObstacleCell> turtles=obstacleBasedTurtle?source.obstacles:null;
+            if(obstacleBasedTurtle&&source.IsChapterTen)
+                turtles=turtles.Concat(source.AllReferenceVaults().SelectMany(v=>v.payload??Array.Empty<ObstacleCell>()));
             return new LevelData{columns=source.columns,rows=source.rows,globalLevel=source.globalLevel,
-                id=turtle?source.id:null,chapterTwoReferenceVersion=turtle||(source.globalLevel==56||source.globalLevel==65||source.globalLevel==69)&&source.chapterTwoReferenceVersion==1?source.chapterTwoReferenceVersion:0,turtleRollVersion=turtle?1:0,
-                // Chapter 3 derives its Turtle count from the authored obstacles.
-                // Keep the inputs to UsesTurtleRoll when the worker recaptures.
-                chapterThreeReferenceVersion=chapterThreeTurtle?source.chapterThreeReferenceVersion:0,
-                referenceKnightReserve=chapterThreeTurtle?source.referenceKnightReserve:0,
-                obstacles=chapterThreeTurtle?source.obstacles.Where(cell=>cell.family=="millcart")
+                id=source.id,chapterTwoReferenceVersion=source.chapterTwoReferenceVersion,turtleRollVersion=turtle?1:0,
+                chapterThreeReferenceVersion=source.chapterThreeReferenceVersion,
+                chapterFourVersion=source.chapterFourVersion,
+                chapterFiveVersion=source.chapterFiveVersion,
+                chapterSixVersion=source.chapterSixVersion,
+                chapterSevenVersion=source.chapterSevenVersion,
+                chapterEightVersion=source.chapterEightVersion,
+                chapterNineVersion=source.chapterNineVersion,
+                chapterTenVersion=source.chapterTenVersion,
+                blueprints=source.UsesChapterNineObstacles?source.blueprints?.Select(sheet=>new BlueprintDefinition{
+                    x=sheet.x,y=sheet.y,width=sheet.width,height=sheet.height,
+                    cells=sheet.cells?.Select(c=>new Cell(c.x,c.y)).ToArray()}).ToArray():null,
+                chapterFourReferenceVersion=source.chapterFourReferenceVersion,
+                topFedGapTransit=source.topFedGapTransit,
+                referenceKnightReserve=source.referenceKnightReserve,
+                obstacles=obstacleBasedTurtle?turtles.Where(cell=>cell.family=="millcart")
                     .Select(cell=>new ObstacleCell{x=cell.x,y=cell.y,family=cell.family,hp=cell.hp}).ToArray():null,
                 anchoredCrates=source.anchoredCrates,fallingEggs=source.fallingEggs,laserPowerBarriers=source.laserPowerBarriers,guardianRayDirection452=source.guardianRayDirection452,
                 spiritRefillVersion=turtle?source.spiritRefillVersion:0,

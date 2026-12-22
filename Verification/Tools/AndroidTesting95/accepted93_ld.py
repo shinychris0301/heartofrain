@@ -14,7 +14,11 @@ from pathlib import Path
 import re
 import socket
 import subprocess
+import sys
 import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from hotr_ldplayer import find_ldconsole
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / 'Verification/Evidence/AndroidTesting95/Runs'
@@ -27,7 +31,7 @@ PACKAGE = 'com.heartoftherain.verification'
 SUMMARY = ROOT / 'Verification/Evidence/Review93/Summary.json'
 SUMMARY_SHA = 'e6b761f46bd57a6d7b0c3c69a0cf00a3411fad4c700ce31e44598199a9432cfd'
 ADB = Path('C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb.exe')
-CONSOLE = Path('E:/LDPlayer/LDPlayer14/ldconsole.exe')
+CONSOLE = find_ldconsole()
 BASE = '/sdcard/Android/data/' + PACKAGE + '/files'
 ACTIVITY = PACKAGE + '/com.unity3d.player.UnityPlayerActivity'
 BOOT_COMMAND = 'shell cat /proc/sys/kernel/random/boot_id'

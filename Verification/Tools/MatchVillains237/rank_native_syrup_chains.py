@@ -6,26 +6,26 @@ activation, order, target, propagation, damage or result is predicted.
 """
 from __future__ import annotations
 
-from rank_native_syrup import prioritize as original_prioritize
-from play_visual_moves import visible_syrup_corners
+from rank_native_syrup import covered_cells, prioritize as original_prioritize
 
 
 _POWER_TYPES = {"PH": "RocketH", "PV": "RocketV", "PT": "TNT",
                 "PF": "Flyer", "PL": "LuckySnitch"}
 
 
-def prioritize(hsv, board, geometry, moves):
+def prioritize(hsv, board, geometry, moves, *, visible_covered=None):
     # The original ranker owns baseline membership and tie ordering. Keep its
     # returned sequence even if its implementation later filters or reorders it.
-    baseline = original_prioritize(hsv, board, geometry, moves)
+    if visible_covered is None:
+        baseline = original_prioritize(hsv, board, geometry, moves)
+    else:
+        baseline = original_prioritize(hsv, board, geometry, moves, visible_covered=visible_covered)
     if not baseline:
         return baseline
     rows, cols = len(board), len(board[0])
     active = {(r, c) for r, row in enumerate(board) for c, symbol in enumerate(row)
               if symbol != "#"}
-    covered = {cell for cell in active if visible_syrup_corners(
-        hsv, geometry["x0"] + cell[1]*geometry["dx"],
-        geometry["y0"] + cell[0]*geometry["dy"], geometry) >= 2}
+    covered = covered_cells(hsv, geometry, active) if visible_covered is None else visible_covered & active
     powers = {cell: _POWER_TYPES[board[cell[0]][cell[1]]]
               for cell in active if board[cell[0]][cell[1]] in _POWER_TYPES}
 

@@ -1,0 +1,228 @@
+{
+  "unity": "2022.3.62f3",
+  "renderer": "GameplayScreen",
+  "width": 720,
+  "height": 1600,
+  "traces": [
+    {
+      "log": "E:/HOTR_BuildTemp/Chapter6PlayerReview/TerminalCasesFinal/Unity.log",
+      "sha256": "440ddfb3c4b5ca029ad7a47061dae11904802b9c8a4c8d6fe68301963b979638",
+      "modelSourcesSHA256": {
+        "M46/Runtime/BoardModel.cs": "8cd6aff00420cc807f756eaef441b8e91daca2e6b3180bfdad470a745e780571",
+        "M46/Runtime/LivePowerPlan.cs": "2284538ce4c2fa9ef02ec1a4601c435f31b94d2dbc34dff9af9586f966d4d9c2",
+        "M48/Runtime/ChapterSixMummyRules.cs": "62220907ee503a6adc68a4f0bf88960c8669138e4c70f6056b713febe625361b"
+      },
+      "levels": [
+        258,
+        264,
+        276,
+        291,
+        300
+      ]
+    }
+  ],
+  "inputDirectory": "E:/HOTR_BuildTemp/Chapter6PlayerReviewFinal/TerminalInputs",
+  "freshDirectory": "E:/HOTR_BuildTemp/Chapter6PlayerReviewFinal/GoalAwareFresh",
+  "followupDirectory": "E:/HOTR_BuildTemp/Chapter6PlayerReviewFinal/HardBoards",
+  "reproducedLossTrace": {
+    "log": "E:/HOTR_BuildTemp/Chapter6PlayerReviewFinal/FirstFreshLosses/Unity.log",
+    "sha256": "75227aedc697377036b7803c2fc528bf508e6cf68659ef09603aedc0d5eaed5d"
+  },
+  "inputArchiveSHA256": "f484a068c64ccd5ebad53d0189f8e9d5851e51a1d8f682975e31f5d233b9776c",
+  "levels": [
+    {
+      "level": 258,
+      "budget": 18,
+      "turns": 18,
+      "movesLeft": 0,
+      "seed": 2959246541,
+      "status": "Won",
+      "terminalFingerprint": "aef3f22b4919d442",
+      "remaining": [
+        {
+          "family": "floor",
+          "count": 0
+        },
+        {
+          "family": "rainlight",
+          "count": 0
+        },
+        {
+          "family": "riverfish",
+          "count": 0
+        }
+      ],
+      "attemptId": "f06d85a0773a4ad3b25d9437cca290bd",
+      "sample": 49,
+      "decisionSeed": 875373284,
+      "style": 1,
+      "originalTrialFile": "E:/HOTR_BuildTemp/Chapter6PlayerReviewFinal/HardBoards/Level258.json",
+      "originalTrialSHA256": "b0dd99d22262945f510e194431d3758540532b3ebbe97962bac3bf41bb3fd79c",
+      "sourceReplaySHA256": "42945530bac090b4f8ce94e7321815641bb83281ae12b5f7d99b3d78f1bbecfc",
+      "capture": "E:/HOTR_BuildTemp/Chapter6PlayerReview/TerminalCasesFinal/Terminal258.png",
+      "captureSHA256": "815c292cfd24633acb68403bbde9610a148f2ceff7cc54e83c4c1fb45f083a40",
+      "image": "Level258-Win.webp",
+      "imageSHA256": "269e3b86f68059c32580229f447dc04962eeae4f66f7c4c3cd12342075c75d99"
+    },
+    {
+      "level": 264,
+      "budget": 24,
+      "turns": 24,
+      "movesLeft": 0,
+      "seed": 4092001696,
+      "status": "Out of moves",
+      "terminalFingerprint": "edfec113782d3236",
+      "remaining": [
+        {
+          "family": "emerald",
+          "count": 2
+        },
+        {
+          "family": "floor",
+          "count": 79
+        },
+        {
+          "family": "mummy",
+          "count": 1
+        },
+        {
+          "family": "sword",
+          "count": 37
+        },
+        {
+          "family": "syrupbottle",
+          "count": 1
+        }
+      ],
+      "attemptId": "be0de6bf16844de88b157a743252ad00",
+      "sample": 0,
+      "decisionSeed": 1325581234,
+      "style": 0,
+      "originalTrialFile": "E:/HOTR_BuildTemp/Chapter6PlayerReviewFinal/GoalAwareFresh/Level264.json",
+      "originalTrialSHA256": "bbb835a84d6e67908579a2318c63626e231d27c608eeb6bf5ba74a944e5debfa",
+      "sourceReplaySHA256": "13690ad273d26c89185e92c9b010538abef3f3b3e7945b2ed2e2a22b550fc43c",
+      "capture": "E:/HOTR_BuildTemp/Chapter6PlayerReview/TerminalCasesFinal/Terminal264.png",
+      "captureSHA256": "aa2426ab47843e75f09eee178caa394094fb30c0f469dc3cdad4b82db1bc9819",
+      "image": "Level264-Loss.webp",
+      "imageSHA256": "40ae679a2658f20f31b4d5ff25913cfa518286b44a8e02e35c4adaa2311b6808"
+    },
+    {
+      "level": 276,
+      "budget": 24,
+      "turns": 19,
+      "movesLeft": 5,
+      "seed": 1340220821,
+      "status": "Won",
+      "terminalFingerprint": "bc08312763d40084",
+      "remaining": [
+        {
+          "family": "emerald",
+          "count": 0
+        },
+        {
+          "family": "ghost",
+          "count": 0
+        },
+        {
+          "family": "riverfish",
+          "count": 0
+        }
+      ],
+      "attemptId": "0ad497da6db948c5b9efb3b559f272d3",
+      "sample": 98,
+      "decisionSeed": 1030670563,
+      "style": 2,
+      "originalTrialFile": "E:/HOTR_BuildTemp/Chapter6PlayerReviewFinal/HardBoards/Level276.json",
+      "originalTrialSHA256": "684c9cd035a9b0a3e24583965db15d3178c3b03dbc90797c4a7755d580725fd6",
+      "sourceReplaySHA256": "f596449713158924bc5552ecdf1f9a0ec670f097f1884b4e3b169387ca06b60a",
+      "capture": "E:/HOTR_BuildTemp/Chapter6PlayerReview/TerminalCasesFinal/Terminal276.png",
+      "captureSHA256": "e67662d8c8a29c6e68fb412322ad69218818e83278a0072e3c625a22af142f6a",
+      "image": "Level276-Win.webp",
+      "imageSHA256": "9b70d5fb420bde914ef671476b6dce6d392bf4af4401f0398028f6989ca945f6"
+    },
+    {
+      "level": 291,
+      "budget": 24,
+      "turns": 24,
+      "movesLeft": 0,
+      "seed": 1717075167,
+      "status": "Out of moves",
+      "terminalFingerprint": "f96ab0a9a0accf29",
+      "remaining": [
+        {
+          "family": "egg",
+          "count": 2
+        },
+        {
+          "family": "frosttrellis",
+          "count": 21
+        },
+        {
+          "family": "launcher",
+          "count": 0
+        },
+        {
+          "family": "mummy",
+          "count": 36
+        },
+        {
+          "family": "petal",
+          "count": 24
+        }
+      ],
+      "attemptId": "0042a22e44ec471db1d4322c81ed0e38",
+      "sample": 0,
+      "decisionSeed": 1758844945,
+      "style": 0,
+      "originalTrialFile": "E:/HOTR_BuildTemp/Chapter6PlayerReviewFinal/GoalAwareFresh/Level291.json",
+      "originalTrialSHA256": "07ab4dcf3234b4133a329c98afab4dce96838b92fba6a40e7dbe0894f449a2a2",
+      "sourceReplaySHA256": "b7cb3cecaad861ce66db5312c3a8dcd67822f370f295f0bca01997561186af93",
+      "capture": "E:/HOTR_BuildTemp/Chapter6PlayerReview/TerminalCasesFinal/Terminal291.png",
+      "captureSHA256": "c51c1929af64cd687348ad45104d878b48533459c62e5eeeef353378ab196f93",
+      "image": "Level291-Loss.webp",
+      "imageSHA256": "c9b7b3a45dabcf2821ec437069dad84b651dee4daefa6689309af612f0a6c804"
+    },
+    {
+      "level": 300,
+      "budget": 24,
+      "turns": 24,
+      "movesLeft": 0,
+      "seed": 3319132108,
+      "status": "Won",
+      "terminalFingerprint": "de51f5d817d37d87",
+      "remaining": [
+        {
+          "family": "egg",
+          "count": 0
+        },
+        {
+          "family": "laser",
+          "count": 0
+        },
+        {
+          "family": "mummy",
+          "count": 0
+        },
+        {
+          "family": "spiketrap",
+          "count": 0
+        },
+        {
+          "family": "watchlantern",
+          "count": 0
+        }
+      ],
+      "attemptId": "c5c1461e5af04c7bb009cd2512ce77b4",
+      "sample": 7,
+      "decisionSeed": 861825161,
+      "style": 1,
+      "originalTrialFile": "E:/HOTR_BuildTemp/Chapter6PlayerReviewFinal/GoalAwareFresh/Level300.json",
+      "originalTrialSHA256": "f7ac5b0f835c140dc0173f3fc56200c2ea1bcc9d6d52f8980fad9cfc99e397fe",
+      "sourceReplaySHA256": "7858a7a89185179b4b229199737688dbaa0ea47462dc5fdaaca74f54859f51b1",
+      "capture": "E:/HOTR_BuildTemp/Chapter6PlayerReview/TerminalCasesFinal/Terminal300.png",
+      "captureSHA256": "ae602250ad0ad6133a7202cceba94795617c3cc619e82ddc4f893cde39b2f8f4",
+      "image": "Level300-Win.webp",
+      "imageSHA256": "d073a32ef908be2e4b103c9da8a4fd2f06f2dcd90f08c5af0ad5fba95784b878"
+    }
+  ]
+}

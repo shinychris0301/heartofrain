@@ -1,5 +1,5 @@
 {
-  "count": 349,
+  "count": 339,
   "textures": [
     {
       "source": "Assets/HeartOfTheRain/M47/Art/Boards/C01_L001_Surface.png",
@@ -1574,106 +1574,6 @@
       "rgbaBytes": 1048576,
       "astc6x6Bytes": 118336,
       "sha256": "67810473286ee1abca7423d00f8782777f0556f4d191b5c4852952502ab64b2b"
-    },
-    {
-      "source": "Assets/HeartOfTheRain/M46/Art/Tiles/TILE_Lantern_Gem_V2.png",
-      "resource": "M48Textures/e17816c24d815a308c13f6b045bed3aa",
-      "path": "Assets/HeartOfTheRain/M48/Resources/M48Textures/e17816c24d815a308c13f6b045bed3aa.png",
-      "width": 512,
-      "height": 512,
-      "rgbaBytes": 1048576,
-      "astc6x6Bytes": 118336,
-      "sha256": "2ddf9374c11aca255133014881657ee09a4f91b5f040f15fd7fad511e3435333"
-    },
-    {
-      "source": "Assets/HeartOfTheRain/M46/Art/Tiles/TILE_Leaf_V2.png",
-      "resource": "M48Textures/0131e6eea9585125b54cdf904db6dc4a",
-      "path": "Assets/HeartOfTheRain/M48/Resources/M48Textures/0131e6eea9585125b54cdf904db6dc4a.png",
-      "width": 512,
-      "height": 512,
-      "rgbaBytes": 1048576,
-      "astc6x6Bytes": 118336,
-      "sha256": "be68da01d613967fcf4620cb8c7dc611dbcb5cebd8a831209e7c51bfe53ab750"
-    },
-    {
-      "source": "Assets/HeartOfTheRain/M46/Art/Tiles/TILE_Ribbon_V2.png",
-      "resource": "M48Textures/52f9d7ce752657ee86e7884d8ae4d271",
-      "path": "Assets/HeartOfTheRain/M48/Resources/M48Textures/52f9d7ce752657ee86e7884d8ae4d271.png",
-      "width": 512,
-      "height": 512,
-      "rgbaBytes": 1048576,
-      "astc6x6Bytes": 118336,
-      "sha256": "b89a300f226880c44b87c675649d9ee6201a2c4096c177685a7bee787bb117e1"
-    },
-    {
-      "source": "Assets/HeartOfTheRain/M46/Art/Tiles/TILE_Stone_Rune_V2.png",
-      "resource": "M48Textures/e8628db9872c5418836ed8d99afb3072",
-      "path": "Assets/HeartOfTheRain/M48/Resources/M48Textures/e8628db9872c5418836ed8d99afb3072.png",
-      "width": 512,
-      "height": 512,
-      "rgbaBytes": 1048576,
-      "astc6x6Bytes": 118336,
-      "sha256": "76d9dc979d35f9399e3479372a43d71159b3823f8b7f1da54d08058cf369f926"
-    },
-    {
-      "source": "Assets/HeartOfTheRain/M46/Art/Tiles/TILE_Sun_Shard_V2.png",
-      "resource": "M48Textures/d7e33e5ca0375406a5f1ab0108e98aac",
-      "path": "Assets/HeartOfTheRain/M48/Resources/M48Textures/d7e33e5ca0375406a5f1ab0108e98aac.png",
-      "width": 512,
-      "height": 512,
-      "rgbaBytes": 1048576,
-      "astc6x6Bytes": 118336,
-      "sha256": "b9752fafd371bca682663083b978c382c19edf0c7a336197602e637e952aa417"
-    },
-    {
-      "source": "Assets/HeartOfTheRain/M46/Art/Tiles/TILE_Water_Drop_V2.png",
-      "resource": "M48Textures/c2de4f2020235a648ebf03e95bfebb16",
-      "path": "Assets/HeartOfTheRain/M48/Resources/M48Textures/c2de4f2020235a648ebf03e95bfebb16.png",
-      "width": 512,
-      "height": 512,
-      "rgbaBytes": 1048576,
-      "astc6x6Bytes": 118336,
-      "sha256": "4d283bfebaa632e481c0853760ecfe737a800e09867aa80b74327cc0aecb3f93"
-    },
-    {
-      "source": "Assets/HeartOfTheRain/Boosters/Art/Hammer.png",
-      "resource": "M48Textures/3b83193b2e2153809f45f5ebf57ee9ff",
-      "path": "Assets/HeartOfTheRain/M48/Resources/M48Textures/3b83193b2e2153809f45f5ebf57ee9ff.png",
-      "width": 1254,
-      "height": 1254,
-      "rgbaBytes": 6290064,
-      "astc6x6Bytes": 698896,
-      "sha256": "d55f05a0a17ccd723c583943ffb955274bf73950ec156ec906c3598f68a3ff9f"
-    },
-    {
-      "source": "Assets/HeartOfTheRain/Boosters/Art/Axe.png",
-      "resource": "M48Textures/261e8f30056654fab60e04fef6bde457",
-      "path": "Assets/HeartOfTheRain/M48/Resources/M48Textures/261e8f30056654fab60e04fef6bde457.png",
-      "width": 1254,
-      "height": 1254,
-      "rgbaBytes": 6290064,
-      "astc6x6Bytes": 698896,
-      "sha256": "2e626857644844f34d6791625bc18f9bbdccca2daca5338f3955335ad1ee92a4"
-    },
-    {
-      "source": "Assets/HeartOfTheRain/Boosters/Art/Ram.png",
-      "resource": "M48Textures/e0d1655f7f4c57448f9fdec274867a0a",
-      "path": "Assets/HeartOfTheRain/M48/Resources/M48Textures/e0d1655f7f4c57448f9fdec274867a0a.png",
-      "width": 1254,
-      "height": 1254,
-      "rgbaBytes": 6290064,
-      "astc6x6Bytes": 698896,
-      "sha256": "33f77fe87ce8591ad7f5e8f69959bc403a61c74b2f0ba43ce57250e4a22be760"
-    },
-    {
-      "source": "Assets/HeartOfTheRain/Boosters/Art/Atlas.png",
-      "resource": "M48Textures/0dcacbe2fc475380a4766bd1153863b5",
-      "path": "Assets/HeartOfTheRain/M48/Resources/M48Textures/0dcacbe2fc475380a4766bd1153863b5.png",
-      "width": 1254,
-      "height": 1254,
-      "rgbaBytes": 6290064,
-      "astc6x6Bytes": 698896,
-      "sha256": "2eb2fcab7258bc7ae7fa184ab5239fd97b938568759bfc6742aa34bf48fb432f"
     },
     {
       "source": "Assets/HeartOfTheRain/M46/Art/FX/crate/Wood_Tumble_0_00.png",

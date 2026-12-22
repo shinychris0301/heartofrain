@@ -1,0 +1,146 @@
+{
+  "engine": "Unity 2022.3.62f3",
+  "host": "Editor Play Mode",
+  "resolution": [
+    720,
+    1600
+  ],
+  "logSHA256": "2ea2d0934aa1dd3540d2f714cb6b514664bd9b6b64362155c9cb28c54567eaf5",
+  "checks": [
+    "CHAPTER10_STARTERS_OK levels=50 grants=2400 bloomOpenings=135 guardedAtlas=36 rewardOpenings=48",
+    "CHAPTER10_EXAMPLE_OK level=453 tool=Axe seed=453037 turn=1 moves=18 setup=0 debit=1",
+    "CHAPTER10_EXAMPLE_OK level=455 tool=Hammer seed=455037 turn=5 moves=18 setup=2 debit=1",
+    "CHAPTER10_EXAMPLE_OK level=460 tool=Ram seed=460037 turn=12 moves=9 setup=0 debit=1",
+    "CHAPTER10_EXAMPLE_OK level=464 tool=Atlas seed=464037 turn=0 moves=25 setup=0 debit=1",
+    "CHAPTER10_TUTORIAL_CARD_OK 451 locales=5 seconds=7.01",
+    "CHAPTER10_TOOL_PROMPTS_OK locales=5 prompts=15 sameButtonCancels=12 pauseCancels=3",
+    "CHAPTER10_VACANT_OK locales=5 validIdleHint=1 debits=0",
+    "CHAPTER10_TOOL_OK level=451 tool=Hammer moves=30 debit=1",
+    "CHAPTER10_TOOL_OK level=455 tool=Axe moves=23 debit=1",
+    "CHAPTER10_TOOL_OK level=455 tool=Ram moves=23 debit=1",
+    "CHAPTER10_TOOL_OK level=464 tool=Atlas moves=25 debit=1",
+    "CHAPTER10_TUTORIALS_OK levels=50 cards=451 freeTools=0 gestures=0 tools=4 emptyRequests=4"
+  ],
+  "sourceRecords": [
+    {
+      "level": 451,
+      "title": "Chicken",
+      "instruction": "Make a match next to CHICKEN to collect EGG!",
+      "tutorial": {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_b08a8d33-4dcd-4d62-923a-5f2da2a15a34/Screens/20261209T222936_333896900_L451OpeningReviewLive.png",
+        "sha256": "c5394cb1dfc5af93271f535f1b41d8c701fab29fa3f4d5903e2fc1d5b9c932a2"
+      },
+      "opening": {
+        "file": "Verification/Evidence/MatchVillains237/ADBBlueStacks/Boot_b08a8d33-4dcd-4d62-923a-5f2da2a15a34/Screens/20261209T223000_912825800_Continuous_ReviewedOpeningResume.png",
+        "sha256": "cd14befd040579c6e9f414b927d627c307cf0236b5f642697853a7c350027fd6"
+      },
+      "opening_moves": 30,
+      "goal": {
+        "GoldenEggs": 50
+      }
+    }
+  ],
+  "toolExamples": [
+    {
+      "level": 453,
+      "source": "Cannon",
+      "local": "Axe",
+      "target": [
+        5,
+        0
+      ],
+      "frames": {
+        "file": "Verification/Evidence/MatchVillains237/Derived/Campaign401_500/PowerCombinations/Level453_ToolFrames.jpg",
+        "sha256": "6fdd4ce00c28bdd691cc950e0c6708bbd9ca8b4e81818fa28a8b88bc89199199"
+      },
+      "checkpoint": {
+        "file": "Verification/Evidence/MatchVillains237/Derived/Campaign401_500/Checkpoints/L453_A2.json",
+        "sha256": "9076185e2c04978c0722b2d841311ec03742bc9da5dfb6ba9374c1c099076314"
+      },
+      "moves": 2
+    },
+    {
+      "level": 455,
+      "source": "Hammer",
+      "local": "Hammer",
+      "target": [
+        7,
+        8
+      ],
+      "frames": {
+        "file": "Verification/Evidence/MatchVillains237/Derived/Campaign401_500/PowerCombinations/Level455_ToolFrames.jpg",
+        "sha256": "fe211b13b0c6d8ee02039da915345ff8db2ddd5ceca51506d8f22ff471d5ed80"
+      },
+      "checkpoint": {
+        "file": "Verification/Evidence/MatchVillains237/Derived/Campaign401_500/Checkpoints/L455_A2.json",
+        "sha256": "3163b8d5197d78bacdffbee1e27c71c562255a10badf26a45a24a07daebcafc9"
+      },
+      "moves": 2
+    },
+    {
+      "level": 460,
+      "source": "Axe",
+      "local": "Ram",
+      "target": [
+        6,
+        7
+      ],
+      "frames": {
+        "file": "Verification/Evidence/MatchVillains237/Derived/Campaign401_500/PowerCombinations/Level460_ToolFrames.jpg",
+        "sha256": "0f79b2829fc7e30379c99129d411f5b0a016746f40d466d7729c4330bb35d239"
+      },
+      "checkpoint": {
+        "file": "Verification/Evidence/MatchVillains237/Derived/Campaign401_500/Checkpoints/L460_A2.json",
+        "sha256": "c6b4162d50099d5805cd48c547e02f16adf4040121334f24051965d98a71f63d"
+      },
+      "moves": 3
+    },
+    {
+      "level": 464,
+      "source": "Magic Book",
+      "local": "Atlas",
+      "target": null,
+      "frames": {
+        "file": "Verification/Evidence/MatchVillains237/Derived/Campaign401_500/PowerCombinations/Level464_ToolFrames.jpg",
+        "sha256": "9f1d81597670b8179944fd64a978997423173f76286bcad8717df41ff48c4aba"
+      },
+      "checkpoint": {
+        "file": "Verification/Evidence/MatchVillains237/Derived/Campaign401_500/Checkpoints/L464_A2.json",
+        "sha256": "2e89b30672a5acb3487411fd3dd0ede8151a9829861c4b38c545f0cd27329072"
+      },
+      "moves": 3
+    }
+  ],
+  "additionalManagedExamples": {
+    "host": "Stand-alone .NET",
+    "cases": 15,
+    "sourceRecords": [
+      {
+        "level": 476,
+        "path": "Verification/Evidence/MatchVillains237/Derived/Campaign401_500/Checkpoints/L476_A3.json",
+        "sha256": "0ea70c337e9670252502b768d51ddea26d3a29382b7c20e585026d7e8839d736"
+      },
+      {
+        "level": 495,
+        "path": "Verification/Evidence/MatchVillains237/Derived/Campaign401_500/Checkpoints/L495_A2.json",
+        "sha256": "aac30c9fbf75834f0a34edb430c3aefec74031ef959ea7dc9b19237fffa15cd9"
+      }
+    ],
+    "resultSHA256": "69240b7a5d466a59a1ec90e6d8eeee75ac28fb9712aaa9be0f08743d4758387b"
+  },
+  "promptBrightPixels": {
+    "Level451-Hammer.png": 1009,
+    "Level451-Axe.png": 974,
+    "Level451-Ram.png": 845
+  },
+  "imageSHA256": {
+    "Tutorial451-en.png": "7c534ae9cb6ca0b15044d912b892e4bb6e8dabfa5d4b35a15cf0fe3009ec4d66",
+    "Tutorial451-es.png": "5a9bd874cbf9dfa729a1ddf01c0358c0df66d3afd3e5ad9b8cc840c2a585054b",
+    "Tutorial451-fr.png": "5683a818916bfe55638a2815c51f5ca840e9c668f34538c71a198aa4570164c3",
+    "Tutorial451-de.png": "8757597cfc0a6a29cea355d0bb8c2ff4a0f16d82243fb4f43e0d683a42e7a755",
+    "Tutorial451-ru.png": "8f97ef53baac99007a09f2fcac33e9235dd98b83100b552a12034a1e513dbea9",
+    "Level451-Hammer.png": "8b262804d0238630534b59543fde728e16415050edab75f7910fba90193945fb",
+    "Level451-Axe.png": "949d3c95ee0760aa5d01a11b141eac7b635dce707ca092c15ba83a1f219f6cb5",
+    "Level451-Ram.png": "99a8b6f4647af4c2ed65ff8232f33bf74c31d7e809e83ac424b06d1d4381da3b"
+  }
+}

@@ -81,7 +81,7 @@ namespace HeartOfTheRain.Verification {
                 report.outOfMoves=report.paths.Count(path=>path.status=="Out of moves");report.faults=report.paths.Count(path=>path.status=="ERROR");
                 report.status=report.faults>0?"FAIL_MODEL_HAZARD":report.wins>0?"PASS_WIN_PATH_FOUND":"BOUNDED_SEARCH_NO_WIN";
             }catch(Exception error){report.error=error.ToString();report.status="FAIL_SETUP";}
-            var output=Environment.GetEnvironmentVariable("HOTR_VIOLET261_OUT");Check(!string.IsNullOrEmpty(output),"Explicit E: output required");
+            var output=Environment.GetEnvironmentVariable("HOTR_VIOLET261_OUT");Check(!string.IsNullOrEmpty(output),"Explicit F: output required");
             Directory.CreateDirectory(output);File.WriteAllText(Path.Combine(output,"VioletPaths_Checks.json"),JsonUtility.ToJson(report,true));
             EditorApplication.Exit(report.error==""&&report.faults==0?0:1);
         }

@@ -51,6 +51,37 @@ namespace HeartOfTheRain.Verification
             public int Read(string key,int fallback)=>values.ContainsKey(key)?values[key]:fallback;
             public void Write(string key,int value){values[key]=value;}public void Flush(){}
         }
+        // The Seeker review retained the first 18 actions and refreshed the ending
+        // to keep a legal 22-action clear with two moves left. See SeekerReview/Routes.
+        public static CampaignReplay CheckedLevel50Replay(LevelData level)
+        {
+            const int authoredSeed = 467050;
+            if (level.globalLevel != 50 || level.tileSeed != authoredSeed)
+                throw new InvalidOperationException("The current Level 50 review fixture requires its authored definition and seed.");
+            var board = new BoardModel(level, authoredSeed);
+            var route = Level50Route();
+            foreach (var action in route)
+            {
+                action.before = CampaignReplayRules.Fingerprint(board);
+                var outcome = action.kind == "tap" ? board.Tap(action.ax, action.ay) : board.Swap(action.ax, action.ay, action.bx, action.by);
+                if (!outcome.accepted) throw new InvalidOperationException("Current Level 50 review input rejected: " + outcome.reason);
+                action.after = CampaignReplayRules.Fingerprint(board);
+            }
+            if (board.Status != "Won" || board.Moves != 2 || board.Goals.Values.Any(value => value != 0))
+                throw new InvalidOperationException("The current Level 50 review route should win with two moves left.");
+            return new CampaignReplay { level = 50, seed = authoredSeed, budget = level.movesProposal, expectedStatus = board.Status, actions = route };
+        }
+
+        static ReplayMove[] Level50Route() => new[] {
+            Swap(1, 9, 1, 10), Tap(1, 10), Swap(2, 8, 2, 9), Tap(2, 9), Swap(2, 7, 3, 7), Tap(3, 6),
+            Tap(0, 8), Swap(1, 2, 1, 3), Tap(4, 4), Swap(4, 5, 4, 6), Tap(4, 6), Swap(7, 6, 7, 7),
+            Tap(3, 1), Swap(4, 2, 4, 3), Swap(2, 7, 3, 7), Swap(4, 5, 5, 5), Swap(1, 9, 2, 9),
+            Swap(6, 2, 6, 3), Swap(5, 1, 6, 1), Swap(4, 2, 4, 3), Swap(6, 2, 7, 2), Swap(3, 5, 3, 6)
+        };
+
+        static ReplayMove Swap(int ax, int ay, int bx, int by) => new ReplayMove { kind = "swap", ax = ax, ay = ay, bx = bx, by = by };
+        static ReplayMove Tap(int x, int y) => new ReplayMove { kind = "tap", ax = x, ay = y };
+
         static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
         static T Field<T>(object o,string name)=>(T)o.GetType().GetField(name,Private).GetValue(o);
         static void Invoke(object o,string name,params object[] args)=>o.GetType().GetMethod(name,Private).Invoke(o,args);
@@ -433,9 +464,13 @@ namespace HeartOfTheRain.Verification
             Check(home.State.lives==lives-1&&!game.Paused,"Exit cancellation preserves life and resumes");
             flow.ReturnHomeForReview();game=null;yield return null;
             var replays=JsonUtility.FromJson<CampaignReplaySet>(Resources.Load<TextAsset>("HOTR_Playtests/Campaign_Replays").text);
-            foreach(var run in replays.runs)
+            var profile=home.GetComponent<PlayerProfileHost>();
+            if(!profile.IsTransient)throw new InvalidOperationException("Connected win fixtures require a disposable profile");
+            foreach(var recorded in replays.runs)
             {
-                home.State.currentLevel=run.level;home.State.completedLevelsInChapter=run.level-1;home.State.coins=1250;home.State.stars=0;home.ApplyState(home.State);
+                var run=recorded.level==50 ? CheckedLevel50Replay(JsonUtility.FromJson<LevelData>(flow.assets.gameplay.boards.levels[49].text)) : recorded;
+                profile.Service.Change(p=>{p.currentLevel=run.level;p.completed=run.level-1;p.coins=1250;p.stars=0;return true;});
+                if(!profile.Refresh())throw new InvalidOperationException("Connected win fixture could not refresh its disposable profile");
                 flow.Open(run.level);modal.Requested("play");yield return ConnectedLaunch(flow,"Connected_Replay_L"+run.level);
                 game=FindFirstObjectByType<GameplayScreen>();game.playbackSpeed=10;game.Load(run.level-1,(uint)run.seed,"regression-replay");yield return Wait(()=>game.InitializationComplete);
                 foreach(var action in run.actions)
@@ -443,16 +478,43 @@ namespace HeartOfTheRain.Verification
                     string error;bool accepted=game.ReviewReplayMove(action,out error);Check(accepted,"Connected replay L"+run.level+" "+action.before);if(!accepted)throw new InvalidOperationException(error);
                     yield return Playback("Connected_Replay_L"+run.level,false);
                 }
-                yield return Wait(()=>VictoryCelebrationPlayer.IsPlaying(home)||ChapterCelebrationPlayer.IsPlaying(home));
+                if(run.level%CampaignProgression.LevelsPerChapter==0)
+                {
+                    var journey=home.GetComponent<JourneyPage>();
+                    int nextChapter=run.level/CampaignProgression.LevelsPerChapter+1;
+                    yield return Wait(()=>journey.IsVisible&&journey.Reading);
+                    Check(journey.ReviewState.readingChapter==nextChapter&&journey.ReviewState.beat==0&&
+                        profile.Service.Read().pendingChapterOpening==nextChapter&&!home.GetComponent<ChapterChestView>()&&
+                        !ChapterCelebrationPlayer.IsPlaying(home)&&!VictoryCelebrationPlayer.IsPlaying(home),
+                        "A first chapter clear opens its next Journey story before the reward");
+                    yield return Page("Connected_Chapter_Opening_L"+run.level);
+                    journey.Request("next");Check(journey.ReviewState.beat==1,"Next shows the story ending");
+                    journey.Request("previous");Check(journey.ReviewState.beat==0,"Back returns to the story opening");
+                    journey.Request("next");journey.Request("reader-close");journey.Request("reader-close");
+                    yield return Wait(()=>home.GetComponent<ChapterChestView>());
+                    Check(!ChapterCelebrationPlayer.IsPlaying(home)&&!VictoryCelebrationPlayer.IsPlaying(home)&&
+                        !journey.IsVisible&&!flow.Playing&&!home.PresentationInteractable,
+                        "Closing the chapter story returns directly to the shared chest");
+                    var chest=home.GetComponentsInChildren<Canvas>().Single(c=>c.name=="Chapter reward");
+                    var proceed=chest.GetComponentsInChildren<Button>(true).Single(b=>b.name=="Continue");
+                    yield return Wait(()=>proceed.IsInteractable()&&home.RewardPresentationForeground);
+                    var opened=profile.Service.Read();string key="chapter-completion/"+(run.level/CampaignProgression.LevelsPerChapter);
+                    var grant=opened.rewards.Single(r=>r.key==key);
+                    Check(opened.pendingChapterOpening==0&&!grant.chapterChestConfirmed&&opened.coins==1300+grant.grant.coins&&opened.stars==1,
+                        "Connected chapter clear credits the first clear and its chest once");
+                    yield return Page("Connected_Chapter_Reward_L"+run.level);
+                    proceed.onClick.Invoke();yield return Wait(()=>home.PresentationInteractable);
+                    var confirmed=profile.Service.Read();
+                    Check(confirmed.rewards.Single(r=>r.key==key).chapterChestConfirmed&&confirmed.coins==opened.coins&&
+                        confirmed.tools.SequenceEqual(opened.tools)&&confirmed.starting.SequenceEqual(opened.starting),
+                        "Chapter Continue acknowledges the existing grant");
+                    game=null;continue;
+                }
+                yield return Wait(()=>VictoryCelebrationPlayer.IsPlaying(home));
                 Check(home.State.coins==1300&&home.State.stars==1,"Connected L"+run.level+" grants one first-clear reward");
                 yield return new WaitForSecondsRealtime(.8f);yield return Page("Connected_Win_L"+run.level);
-                var victory=home.GetComponent<VictoryCelebrationPlayer>();var finale=home.GetComponent<ChapterCelebrationPlayer>();
-                if(finale&&finale.IsVisible)
-                {
-                    yield return new WaitForSecondsRealtime(3);yield return Page("Finale_Daria");
-                    yield return new WaitForSecondsRealtime(5);yield return Page("Finale_City_Hook");finale.Finish();finale.Finish();
-                }
-                else if(victory){yield return Wait(()=>!victory.IsVisible,10);victory.Finish();}
+                var victory=home.GetComponent<VictoryCelebrationPlayer>();
+                yield return Wait(()=>!victory.IsVisible,10);victory.Finish();
                 Check(home.State.coins==1300&&home.State.stars==1,"Celebration completion cannot grant a duplicate reward L"+run.level);
                 Check(!modal.IsVisible&&!flow.Playing,"Celebration returns Home without next-level modal L"+run.level);
                 yield return Page("Home_Reward_Increase_L"+run.level);

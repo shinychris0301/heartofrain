@@ -1,0 +1,27 @@
+{
+  "unity": "2022.3.62f3",
+  "renderer": "GameplayScreen",
+  "stills": 23,
+  "motionSamples": {
+    "Trellis-Shattered": 17,
+    "Trellis-StepShatter": 25,
+    "FrostPayload-StillCovered": 29
+  },
+  "shatterIntervals": {
+    "198": {
+      "panes": 6,
+      "seconds": 0.27
+    },
+    "169": {
+      "panes": 85,
+      "seconds": 0.67
+    }
+  },
+  "effectLogSHA256": "dc2a16235a8a87daf880245383ad52346104fde54e5d76f89e49a4b5ec7350aa",
+  "sequence": {
+    "file": "Sequence.webp",
+    "sha256": "d4bd11ca000cc0ac059ce8f5bc606c6814c8ff7e0690c28568aeafa7d56e769e"
+  },
+  "campaignModelLogSHA256": "d5d59598766d0c09f43e051b87926f10688ef01034fed36cf6ecf0b2b6bab732",
+  "level198RouteLogSHA256": "a7bca6b9fec21561455dad6813f6586eca89b41d708adafad41306b87bd1cc51"
+}

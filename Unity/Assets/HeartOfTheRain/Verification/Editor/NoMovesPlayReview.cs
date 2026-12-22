@@ -83,7 +83,7 @@ namespace HeartOfTheRain.Verification {
   static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
   static string Output=>Path.GetFullPath(Environment.GetEnvironmentVariable("HOTR_NO_MOVES_OUTPUT")??"../Verification/Evidence/NoMovesR2");
   internal static FileProfileRepository CreateExitProfile(){
-   if(!Output.StartsWith(@"E:\",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("The exit test profile must stay on E:");
+   if(!Output.StartsWith(@"F:\",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("The exit test profile must stay on F:");
    return new FileProfileRepository(Path.Combine(Output,"ExitProfileFixture_"+Guid.NewGuid().ToString("N")),()=>PlayerProfile.New(new[]{5,5,3,2}));
   }
   static T Field<T>(object o,string n)=>(T)o.GetType().GetField(n,Private).GetValue(o);
@@ -102,6 +102,7 @@ namespace HeartOfTheRain.Verification {
    SetSize(0);yield return null;var first=UnityEngine.Object.FindFirstObjectByType<FirstStartPage>();while(!first||!first.Initialized){first=UnityEngine.Object.FindFirstObjectByType<FirstStartPage>();yield return null;}
    first.Request("skip");first.Request("skip");home=UnityEngine.Object.FindFirstObjectByType<HomePage>();flow=home.GetComponent<HomeLevelFlow>();host=home.GetComponent<PlayerProfileHost>();
    if(ReviewExit){yield return ReviewExitFlow();Finish(null);yield break;}
+   GameLocale.Select(0);
    var appearance=home.GetComponent<ProfilePage>();appearance.Show();
    appearance.GetComponentsInChildren<Button>().Single(button=>button.name=="Choice Dariya").onClick.Invoke();
    appearance.Hide();
@@ -128,12 +129,7 @@ namespace HeartOfTheRain.Verification {
     yield return null;
    }
    Check(game.Model.Status=="Out of moves"&&!game.GetComponent<GameplayHUD>().LossPending,"Zero-move turn is intercepted before old loss settlement");Check(controller.Page.Screen=="offer"&&host.Service.Read().lives==5,"The notice transitions to the Continue offer without a life debit");Check(firstOverlay==null||firstOverlay==controller.Page.R3,"Resolved offer reuses the same loading prefab");Check(!Field<Canvas>(controller.Page,"canvas").gameObject.activeSelf,"Continue does not draw the notice canvas underneath its panel");
-   Check(controller.Page.R3.Dariya.isActiveAndEnabled&&controller.Page.R3.Dariya.sprite==chosenAvatar&&chosenAvatar!=controller.Page.art.hero,
-    "The live Continue offer shows the selected profile portrait instead of its original art");
-   var profileMask=Resources.Load<ProfileAssets>(ProfileAssets.ResourcePath).Find("RoundMask");
-   var crop=controller.Page.R3.Dariya.transform.parent;
-   Check(crop.GetComponent<Mask>().isActiveAndEnabled&&crop.GetComponent<Image>().sprite==profileMask,
-    "The Continue offer uses the profile's round crop");
+   VerifyContinueDariya(controller.Page.R3.Dariya,chosenAvatar);
    string attempt=Field<string>(flow,"attemptId");string checkpoint=JsonUtility.ToJson(game.Model.Checkpoint());Check(host.Service.Read().attempts.Last().state=="Started","Attempt remains started");Capture("Connected_Offer_EN.png");
    if(rewardedReview){
     report.scope="Native Unity gameplay and Out of Moves UI with a transient profile and scripted rewarded-ad provider. No real ad request or device check.";
@@ -151,12 +147,10 @@ namespace HeartOfTheRain.Verification {
     Check(JsonUtility.ToJson(game.Model.Checkpoint())==checkpoint,"Restoration preserves the exact board checkpoint");
     Check(game.GetComponent<GameplayHUD>().GetComponentsInChildren<Image>().Single(image=>image.name=="Player avatar").sprite==chosenAvatar,
      "A restored game renders the selected Daria portrait");
-    Check(controller.Page.R3.Dariya.isActiveAndEnabled&&controller.Page.R3.Dariya.sprite==chosenAvatar,
-     "The restored Continue offer displays the same selected portrait");
+    VerifyContinueDariya(controller.Page.R3.Dariya,chosenAvatar);
     controller.Page.Show("unknown",controller.Offer,host.Service.Read().coins,false);
-    Check(controller.Page.Nodes["Player avatar"].GetComponent<Image>().sprite==chosenAvatar,
-     "The Continue purchase reconciliation also displays the selected portrait");
-    report.flow.Add("Daria remains selected after the gameplay screen is restored");
+    VerifyContinueDariya(controller.Page.Nodes["Dariya"].GetComponent<Image>(),chosenAvatar);
+    report.flow.Add("Restored gameplay retains the chosen avatar and Continue retains its own Dariya art");
     Finish(null);yield break;
    }
    if(Environment.GetEnvironmentVariable("HOTR_NO_MOVES_NOTICE_ONLY")=="1"){
@@ -169,6 +163,22 @@ namespace HeartOfTheRain.Verification {
     yield return ReviewLayoutsAndCards();
    yield return ReviewCoinContinue(chosenAvatar,checkpoint);
    Finish(null);
+  }
+  void VerifyContinueDariya(Image portrait,Sprite chosenAvatar){
+   Check(portrait&&portrait.isActiveAndEnabled&&portrait.sprite&&portrait.sprite==controller.Page.art.hero&&portrait.sprite!=chosenAvatar,
+    "The Continue modal shows its dedicated Dariya sprite for the selected player");
+   Check(portrait.preserveAspect&&!portrait.GetComponentInParent<Mask>(),"Continue preserves Dariya's proportions and transparent silhouette");
+  }
+  void CaptureConfirmation(string name){
+   NoMovesDeviceProbe.VerifyConfirmation(controller.Page,Check);
+   var keep=controller.Page.Nodes["Keep attempt"].GetComponent<Button>();
+   var end=controller.Page.Nodes["End attempt"].GetComponent<Button>();
+   Capture(name,(image,camera)=>{
+    var keepColor=SampleButtonFace(image,camera,keep);
+    var endColor=SampleButtonFace(image,camera,end);
+    Check(keepColor.g>keepColor.r*1.25f&&keepColor.g>keepColor.b*1.25f,"The rendered Keep Playing button has a green face");
+    Check(endColor.r>endColor.g*1.25f&&endColor.r>endColor.b*1.25f,"The rendered End Level button has a red face");
+   });
   }
   IEnumerator ReviewLayoutsAndCards(){
    // Exercise the actual page with a deliberately delayed asset/error and a
@@ -223,13 +233,35 @@ namespace HeartOfTheRain.Verification {
    introHud.VerificationObstacleForeground=null;
   }
   IEnumerator ReviewCoinContinue(Sprite chosenAvatar,string checkpoint){
-   GameLocale.Select(0);SetSize(0);yield return null;controller.Page.Show("offer",controller.Offer,1600,false);
+   GameLocale.Select(0);SetSize(0);yield return null;
+   controller.Page.Show("unknown",controller.Offer,1600,false);
+   VerifyContinueDariya(controller.Page.Nodes["Dariya"].GetComponent<Image>(),chosenAvatar);
+   controller.Page.Show("offer",controller.Offer,1600,false);
    game.GetComponent<GameplayHUD>().ShowPause();Check(!game.GetComponent<HeartOfTheRain.App.Settings.GameplaySettingsController>().IsVisible,"Settings cannot cover Continue");
    host.Service.Change(p=>{p.coins=700;return true;});controller.Request("play");Check(controller.Page.Screen=="shop","Insufficient Play On opens Shop in the same action");Check(string.IsNullOrEmpty(host.Service.Read().attempts.Last().continuation.pending),"Insufficient Play On dispatches no spend");Check(!home.PresentationVisible,"Home remains hidden after unpaid restoration");Check(JsonUtility.ToJson(game.Model.Checkpoint())==checkpoint&&host.Service.Read().lives==5,"Shop preserves board, RNG, life");Capture("Connected_Shop_Insufficient.png");
    controller.Request("store");Check(host.Service.Read().coins==700&&controller.Page.Screen=="shop","Unavailable preview store grants no coins");
    Set(flow,"gameplay",null);game.gameObject.SetActive(false);Destroy(game.gameObject);host.Service.RecoverInterrupted();flow.StartCoroutine((IEnumerator)typeof(HomeLevelFlow).GetMethod("RestoreContinueAttempt",Private).Invoke(flow,null));yield return null;
    while(!(game=UnityEngine.Object.FindFirstObjectByType<GameplayScreen>())||!game.Ready)yield return null;controller=game.GetComponent<NoMovesController>();while(!controller||controller.Page.Screen!="shop"){controller=game.GetComponent<NoMovesController>();yield return null;}
-   Check(!home.PresentationVisible,"Home remains hidden after unpaid restoration");Check(JsonUtility.ToJson(game.Model.Checkpoint())==checkpoint&&host.Service.Read().coins==700&&host.Service.Read().lives==5,"Reopening Shop restores the exact zero-move board without settlement");var beforeBoard=game.Model;report.flow.Add("Unpaid Shop reconstruction / same checkpoint / no life loss");Capture("Connected_Restored_Shop.png");controller.Request("back");Check(controller.Page.Screen=="offer","Shop Back restores same offer");controller.Request("back");Check(controller.Page.Screen=="confirm","Close requires end confirmation");controller.Request("back");Check(controller.Page.Screen=="offer"&&game.Model.Moves==0,"Cancel returns to offer, never zero-move gameplay");
+   Check(!home.PresentationVisible,"Home remains hidden after unpaid restoration");Check(JsonUtility.ToJson(game.Model.Checkpoint())==checkpoint&&host.Service.Read().coins==700&&host.Service.Read().lives==5,"Reopening Shop restores the exact zero-move board without settlement");var beforeBoard=game.Model;report.flow.Add("Unpaid Shop reconstruction / same checkpoint / no life loss");Capture("Connected_Restored_Shop.png");controller.Request("back");Check(controller.Page.Screen=="offer","Shop Back restores same offer");
+   Click(controller.Page.R3.CloseButton,"The live Continue close opens its End Level confirmation");
+   Check(controller.Page.Screen=="confirm","Close requires end confirmation");
+   CaptureConfirmation("Connected_End_Confirmation.png");
+   Click(controller.Page.Nodes["Keep attempt"].GetComponent<Button>(),"Keep Playing uses the live confirmation button");
+   Check(controller.Page.Screen=="offer"&&game.Model.Moves==0&&host.Service.Read().lives==5,"Keep Playing returns to the offer and preserves lives");
+   VerifyContinueDariya(controller.Page.R3.Dariya,chosenAvatar);
+   SetSize(1);GameLocale.Select(4);
+   yield return WaitFor(()=>Screen.width==320&&Screen.height==568&&GameLocale.Codes[GameLocale.Current]=="ru","Compact Russian viewport is active");
+   yield return null;
+   VerifyContinueDariya(controller.Page.R3.Dariya,chosenAvatar);
+   Capture("Connected_Offer_RU_Compact.png");
+   Click(controller.Page.R3.CloseButton,"The compact Russian Continue close opens End Level");
+   Check(controller.Page.Nodes["Keep attempt label"].GetComponent<Text>().text=="\u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c \u0438\u0433\u0440\u0443"&&
+    controller.Page.Nodes["End attempt label"].GetComponent<Text>().text=="\u0417\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u044c \u0443\u0440\u043e\u0432\u0435\u043d\u044c","The compact confirmation retains both Russian action labels");
+   InspectText();
+   CaptureConfirmation("Connected_End_Confirmation_RU_Compact.png");
+   report.layouts+=2;
+   Click(controller.Page.Nodes["Keep attempt"].GetComponent<Button>(),"Keep Playing returns from the compact Russian confirmation");
+   SetSize(0);GameLocale.Select(0);yield return null;yield return null;
    var stalePlay=controller.Page.Nodes["Play on"].GetComponent<Button>();controller.Request("shop");host.Service.Grant("NoMovesReview/credit","verification",new RewardGrant{coins=1300});stalePlay.onClick.Invoke();controller.Request("play");Check(game.Model.Moves==0&&host.Service.Read().coins==2000,"Stale offer callback and Shop state cannot spend after a coin credit");controller.Request("back");controller.Request("play");while(controller.Active)yield return null;
    Check(ReferenceEquals(game.Model,beforeBoard)&&game.Model.Moves==5&&game.Model.Status=="Playing","Purchase resumes same board instance with five moves");Check(host.Service.Read().coins==1100&&host.Service.Read().lives==5,"One 900-coin debit, no life debit");controller.Request("play");Check(host.Service.Read().coins==1100,"Repeated callback cannot charge twice");report.flow.Add("Single Continue panel / offer / settings gate / insufficient direct Shop / preview store / Back / confirmed exit cancel / atomic continue");Capture("Connected_Resumed.png");
    // Recreate gameplay against the same durable-shaped journal. The profile
@@ -254,7 +286,9 @@ namespace HeartOfTheRain.Verification {
     controller.Request("play");Check(host.Service.Read().coins==balance-900,"Repeated UI callback cannot charge again");Capture("Connected_Purchase_"+purchase+".png");
    }
    report.flow.Add("Three purchases in one attempt / all five granted moves consumed between offers / no life debit / stale receipt rejected");
-   BudgetOne();Swap();while(game.Busy)yield return null;while(!controller.Active||(controller.Page.Screen=="notice"||controller.Page.Screen=="loading"))yield return null;Check(controller.Offer!=null&&controller.Page.Screen=="offer","A further purchase remains available");Check(!ContinueJournal.Restorable(new AttemptRecord{continuation=new ContinueJournal()}),"Empty journal is not resumable");controller.Request("back");Capture("Connected_End_Confirmation.png");controller.Request("end");
+   BudgetOne();Swap();while(game.Busy)yield return null;while(!controller.Active||(controller.Page.Screen=="notice"||controller.Page.Screen=="loading"))yield return null;Check(controller.Offer!=null&&controller.Page.Screen=="offer","A further purchase remains available");Check(!ContinueJournal.Restorable(new AttemptRecord{continuation=new ContinueJournal()}),"Empty journal is not resumable");
+   Click(controller.Page.R3.CloseButton,"The live Continue close reopens End Level");
+   Click(controller.Page.Nodes["End attempt"].GetComponent<Button>(),"The red End Level button settles the attempt");
    while(!flow.RetryVisible)yield return null;Check(host.Service.Read().lives==4&&host.Service.Read().attempts.Last().state=="Lost","Confirmed end reaches existing Try Again with one life debit");report.flow.Add("Voluntary confirmed loss after repeated purchases / existing Try Again");Capture("Connected_Try_Again.png");
    // A natural one-move model fixture proves win priority without changing a level asset.
    var win=WinningFixture();var wb=new BoardModel(win);var won=wb.Swap(1,1,1,0);Check(won.accepted&&wb.Moves==0&&wb.Status=="Won","Final-move clear wins before out-of-moves offer");

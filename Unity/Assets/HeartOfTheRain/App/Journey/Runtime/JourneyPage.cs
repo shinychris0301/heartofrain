@@ -25,6 +25,7 @@ namespace HeartOfTheRain.App.Journey
   const float ChapterArtRetireInterval=.08f, HiddenChapterArtGrace=.35f;
   float chapterArtRetireAt=float.PositiveInfinity;
   ResourceRequest chapterArtRequest;
+  Action chapterOpeningClosed;
   public bool IsVisible=>canvas&&canvas.gameObject.activeSelf;
   public bool Reading=>session!=null&&session.Reading;
   public JourneyState ReviewState=>session==null?null:session.State;
@@ -39,10 +40,30 @@ namespace HeartOfTheRain.App.Journey
   public void ApplyCampaignProgress(int completedLevels){campaignProgress=Math.Max(0,completedLevels);if(session!=null){RefreshProgress();if(IsVisible)Reflow(false);}}
   public void UseHomeProgress(){campaignProgress=-1;if(session!=null){RefreshProgress();if(IsVisible)Reflow(false);}}
   void Route(string action){if(action=="journey")Show();}
+  bool CanOpen()
+  {
+   if(session==null||!isActiveAndEnabled||chapterOpeningClosed!=null)return false;
+   var flow=home.GetComponent<HomeLevelFlow>();var modal=home.GetComponent<PreLevelModal>();
+   return !(flow&&flow.Playing)&&!(modal&&modal.IsVisible);
+  }
+  void Present()
+  {
+   Build();canvas.gameObject.SetActive(true);opened=Time.unscaledTime;home.SetPresentation(false,false);
+  }
+  // The caller resumes its presentation when the player leaves this reader.
+  public bool TryShowChapterOpening(int chapter,Action onClosed)
+  {
+   if(onClosed==null||IsVisible||!CanOpen())return false;
+   RefreshProgress();
+   if(!session.Open(chapter))return false;
+   chapterOpeningClosed=onClosed;
+   Present();Reflow(true);Focus("reader-next");
+   return true;
+  }
   public void Show()
   {
-   if(session==null)return;var flow=home.GetComponent<HomeLevelFlow>();var modal=home.GetComponent<PreLevelModal>();if((flow&&flow.Playing)||(modal&&modal.IsVisible))return;
-   RefreshProgress();session.Close();Build();canvas.gameObject.SetActive(true);opened=Time.unscaledTime;home.SetPresentation(false,false);
+   if(!CanOpen())return;
+   RefreshProgress();session.Close();Present();
    if(archiveFrame==null||LayoutChanged()){Reflow(true);return;}
    CurrentArchivePosition(archiveFrame,out float position,out string focus);
    scroll.StopMovement();
@@ -55,12 +76,20 @@ namespace HeartOfTheRain.App.Journey
   {
    if(!IsVisible)return;session.Close();canvas.gameObject.SetActive(false);unavailableChapterArt.Clear();
    chapterArtRetireAt=Time.unscaledTime+HiddenChapterArtGrace;
+   var closed=chapterOpeningClosed;chapterOpeningClosed=null;
+   if(closed!=null){if(showHome)home.SetPresentation(true,false);closed();return;}
    if(!showHome)return;home.SetPresentation(true,true);
    if(EventSystem.current)foreach(var c in home.GetComponentsInChildren<HomeControlLabel>())if(c.action=="journey"){var b=c.GetComponent<Button>();if(b&&b.interactable){EventSystem.current.SetSelectedGameObject(b.gameObject);break;}}
   }
   public void Request(string action)
   {
    if(!IsVisible||action=="disabled"||ChapterCelebrationPlayer.IsPlaying(home))return;
+   if(chapterOpeningClosed!=null)
+   {
+    if(!home.RewardPresentationForeground)return;
+    if(action=="reader-close"||action=="home"){Hide();return;}
+    if(action!="next"&&action!="previous")return;
+   }
    if(action=="celebration"){if(Reading&&session.State.beat==1&&session.Complete(session.State.readingChapter))ChapterCelebrationPlayer.TryPlay(home,session.State.readingChapter,()=>Focus("reader-watch"));return;}
    if(action=="home"){Hide();return;}
    if(action=="leaderboard"||action=="teams"||action=="shop"){Hide(false);home.NavigationRequested.Invoke(action);return;}
@@ -128,6 +157,7 @@ namespace HeartOfTheRain.App.Journey
    readerText=null;readerArt=null;
    if(Reading)
    {
+    if(chapterOpeningClosed!=null)nodes["reader-close"].GetComponent<HomeControlLabel>().label=GameLocale.T("Close");
     // Paint beyond the safe-area clip, while controls remain inside it. The
     // opaque lower field fills any physical navigation inset under the panel.
     float fullW=Screen.width/scale,fullH=Screen.height/scale;
@@ -356,6 +386,12 @@ namespace HeartOfTheRain.App.Journey
   static Color ColorOf(string s){Color c;return ColorUtility.TryParseHtmlString(s,out c)?c:Color.white;}
   static RectTransform Rect(string name,Transform parent){var go=new GameObject(name,typeof(RectTransform));go.transform.SetParent(parent,false);return (RectTransform)go.transform;}
   static void Place(RectTransform r,float x,float y,float w,float h){r.anchorMin=r.anchorMax=r.pivot=new Vector2(0,1);r.anchoredPosition=new Vector2(x,-y);r.sizeDelta=new Vector2(w,h);}
+  void OnDisable()
+  {
+   // The reward coordinator can resume an interrupted transition from the profile.
+   if(chapterOpeningClosed==null)return;
+   chapterOpeningClosed=null;Hide(false);
+  }
   void OnDestroy(){if(home)home.NavigationRequested.RemoveListener(Route);ClearChapterArtTargets();foreach(var texture in loadedChapterArt.Values)if(texture)Resources.UnloadAsset(texture);loadedChapterArt.Clear();}
  }
 }

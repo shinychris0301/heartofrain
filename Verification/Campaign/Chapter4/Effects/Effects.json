@@ -1,0 +1,238 @@
+{
+  "status": "PASS",
+  "renderer": "GameplayScreen",
+  "width": 720,
+  "height": 1600,
+  "frames": [
+    {
+      "file": "Frames/Trellis-Intact.webp",
+      "phase": "idle",
+      "level": 161,
+      "fragments": 0,
+      "visibleDraws": 104,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "90625aba5b6e214362160c61449f6ad343cc619214052a0a60726ecf8aab35c2",
+      "webpSHA256": "b9b8a408bdcfb842fba41b77b56fb55b58e03e4f3bc45247017e5a5b10d53b80"
+    },
+    {
+      "file": "Frames/Trellis-FirstHit.webp",
+      "phase": "powerFall",
+      "level": 161,
+      "fragments": 7,
+      "visibleDraws": 120,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.9300000071525574,
+      "originalSHA256": "7130c1bad37e79f1b86502d43fab9c7a2034d1be07028623dc9649546c02fbb8",
+      "webpSHA256": "440e0b954cd61ea5217b049ef47f6f58a08ad616fc11d32a6bf486e332848006"
+    },
+    {
+      "file": "Frames/Trellis-Mending.webp",
+      "phase": "trellisMend",
+      "level": 161,
+      "fragments": 9,
+      "visibleDraws": 137,
+      "eventTime": 0.0,
+      "phaseTime": 0.11999999731779099,
+      "originalSHA256": "e8660fa5422f87fce0fefa26eea651857242efb19bbd5308b81631ab88e741e3",
+      "webpSHA256": "3505845ab76ae8bebe835d1ed91f0eaab477bdea26af056d601e9205a40ea9fa"
+    },
+    {
+      "file": "Frames/Trellis-Layer3.webp",
+      "phase": "powerFall",
+      "level": 161,
+      "fragments": 7,
+      "visibleDraws": 118,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 1.0199999809265137,
+      "originalSHA256": "a67777222e70c8cdcc3fe2e25d78ac9e2945891f2a3e17cc4001cc5f6e28531e",
+      "webpSHA256": "58117d308313fd0e3533efbeb7b0c8e51fc35a28f085515f01b7a633d1345d38"
+    },
+    {
+      "file": "Frames/Trellis-Layer2.webp",
+      "phase": "powerFall",
+      "level": 161,
+      "fragments": 7,
+      "visibleDraws": 118,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 1.0199999809265137,
+      "originalSHA256": "b6750cbdd1a8aa13d626196e8aa0bd91aeed82b6c3a3fe86e139392028812031",
+      "webpSHA256": "8218389a38a728edbb8cccd5a05e14c6940fdd2b91c9471d11219f9efda90d36"
+    },
+    {
+      "file": "Frames/Trellis-Layer1.webp",
+      "phase": "powerFall",
+      "level": 161,
+      "fragments": 7,
+      "visibleDraws": 118,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 1.0199999809265137,
+      "originalSHA256": "9554d839fd4e7d87cce66bef1536a2437301051a44b71bafc5b9ef6db9f400d4",
+      "webpSHA256": "830ec795c88923563e8f672d4a44edd4342fb6f5dd1b763ce9dc780e1d1be866"
+    },
+    {
+      "file": "Frames/Trellis-Shattered.webp",
+      "phase": "powerFall",
+      "level": 161,
+      "fragments": 108,
+      "visibleDraws": 216,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 1.0099999904632568,
+      "originalSHA256": "e5e76c9303645dc620db21d931be8825746abf247f7c6656c94548d75c13ace5",
+      "webpSHA256": "eaf12856028b46d8e864a0b8e1b562c62bdc1bff8e2ce2c9563afd7a531e5c07"
+    },
+    {
+      "file": "Frames/Reel-FullSpindle.webp",
+      "phase": "idle",
+      "level": 182,
+      "fragments": 0,
+      "visibleDraws": 76,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "7cda3d6aa56751d88a40cf10a911762360b8150caa01c1b28b1fea4b5e03bfa6",
+      "webpSHA256": "506620131c69a753d6c9ecdc08891fb7b1dac2e967812d85bbe8455c5f746241"
+    },
+    {
+      "file": "Frames/Reel-TipRetracts.webp",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 6,
+      "visibleDraws": 89,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 1.0,
+      "originalSHA256": "ba5bd69cf72f6168cd33776bb3bb37cde99ce0ac446f54ae839a02657a27d88d",
+      "webpSHA256": "8277f1ed92ecc515685054230f182364ff3709ef28f9788ce8ba174d6fc46322"
+    },
+    {
+      "file": "Frames/Reel-PetalsInFlight.webp",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 14,
+      "visibleDraws": 97,
+      "eventTime": 1.0,
+      "phaseTime": 0.9300000071525574,
+      "originalSHA256": "ba9b9d9aecbd471ecb80610be0efe936720a723732e27c39eefe70e5613ad0ab",
+      "webpSHA256": "f153e0ca4a83a53353fcb3e8b5d8e4e9da96569a6fee5e720178fccc6acda39e"
+    },
+    {
+      "file": "Frames/Reel-LaneImpact.webp",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 32,
+      "visibleDraws": 140,
+      "eventTime": 1.0,
+      "phaseTime": 1.190000057220459,
+      "originalSHA256": "d0e7fe7a8e931ee12d4dd84e77bbf32741d35f0b6811d332a2a62c19dc88d243",
+      "webpSHA256": "ebefe6f6034c04314f601737f4d815590f1db419657af92b46393cbfe5e42509"
+    },
+    {
+      "file": "Frames/Reel-PetalBeds.webp",
+      "phase": "idle",
+      "level": 182,
+      "fragments": 0,
+      "visibleDraws": 123,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "1ed6566e0b5dea184e6a09c39bb9c1440de5b0b9602494fa945c813fd2960d24",
+      "webpSHA256": "b7665a10c3d55bb6b303dee649e32ba9ec105ba8a6663693af135e6d6bed2854"
+    },
+    {
+      "file": "Frames/Reel-LessonWave.webp",
+      "phase": "powerFall",
+      "level": 182,
+      "fragments": 105,
+      "visibleDraws": 262,
+      "eventTime": 0.25,
+      "phaseTime": 0.48000001907348633,
+      "originalSHA256": "864d6df91f1431d018ecd31cdbc61ad688b6fd3ed47a4fc84a0009d6c3194ad3",
+      "webpSHA256": "647e97e6b9a64aa80276846d0c0a791c3feb5790d2ee91ddddf212f9cf742d39"
+    },
+    {
+      "file": "Frames/Reel-LessonSettled.webp",
+      "phase": "idle",
+      "level": 182,
+      "fragments": 0,
+      "visibleDraws": 136,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "2ce63852c7203562b2aef13e8b8ddaf77c2a60b7d16babd94cd222731e91895a",
+      "webpSHA256": "5fc6ba3432f13eedea228a00754e8fa012d6eb609d3bbc3639493c3c6f7b08fb"
+    },
+    {
+      "file": "Frames/Lantern-ActiveLock.webp",
+      "phase": "idle",
+      "level": 185,
+      "fragments": 0,
+      "visibleDraws": 83,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "da8486b5cf4443db5e232674e09ff205f9a92f080172442c912946035d725175",
+      "webpSHA256": "85d8038f173e1680919fcae3b44c58d812a35781fc16d0dfd00ba1178c89b6e2"
+    },
+    {
+      "file": "Frames/Lantern-Stunned.webp",
+      "phase": "powerFall",
+      "level": 185,
+      "fragments": 8,
+      "visibleDraws": 110,
+      "eventTime": 0.462857186794281,
+      "phaseTime": 0.7728571891784668,
+      "originalSHA256": "339cddeb1fc6f6ee27f967cf77c4410e94be643b3408873a66b3c0304d116532",
+      "webpSHA256": "0df37bc3d87c41e84a9ef04f962669417487630482f56f503814aceca39f5d6b"
+    },
+    {
+      "file": "Frames/Lantern-Relit.webp",
+      "phase": "lanternRelight",
+      "level": 185,
+      "fragments": 0,
+      "visibleDraws": 97,
+      "eventTime": 0.0,
+      "phaseTime": 0.11999999731779099,
+      "originalSHA256": "53ccd875e03870c2eb0135a5ff53fda9cae6b2243c458c497d56d3eda8ea8718",
+      "webpSHA256": "18e4e64bc03e7ea6b791582b2c82b9c10bf620c207ac416a39236604324d1ab0"
+    },
+    {
+      "file": "Frames/Lantern-Delivered.webp",
+      "phase": "deliver",
+      "level": 185,
+      "fragments": 8,
+      "visibleDraws": 90,
+      "eventTime": 0.699999988079071,
+      "phaseTime": 0.8500000238418579,
+      "originalSHA256": "82ad977285ddbfad49dce7c0fb30b26cd3ca58ac78b655a8266e3bb7bf3e449a",
+      "webpSHA256": "50371e425a72e6100362e390563977ec41dfb60fb3f85c91d1a19f6f660454a0"
+    },
+    {
+      "file": "Frames/Locker-BeforeLastJewel.webp",
+      "phase": "idle",
+      "level": 190,
+      "fragments": 0,
+      "visibleDraws": 95,
+      "eventTime": 0.0,
+      "phaseTime": 0.0,
+      "originalSHA256": "1fa89219280a35f32bd7e89f7e4015fbf14906b23d0628764c1792623ebfe408",
+      "webpSHA256": "d5ca586c07d10e3671b8caa95f4680320c1568fb751c92d79c8f64f211f693e8"
+    },
+    {
+      "file": "Frames/Locker-BankBreaks.webp",
+      "phase": "powerFall",
+      "level": 190,
+      "fragments": 63,
+      "visibleDraws": 193,
+      "eventTime": 0.800000011920929,
+      "phaseTime": 0.9900000095367432,
+      "originalSHA256": "8bcefb3a8233e8d00ad5986d0c29c3ba4742c0a23623eb3f245a44bec2645c1e",
+      "webpSHA256": "1a41fe73c6163305bbd98d5277506d7940a4664abbe3d81aa731711192f120e7"
+    }
+  ],
+  "engine": "Unity 2022.3.62f3",
+  "graphics": "Windows Editor, Direct3D 11, NVIDIA GeForce RTX 5060 Ti",
+  "captureLogSHA256": "e85562542f8414775cf185ae0e9b1f38b2b859c6149c9fbb62881497d8211a9a",
+  "modelRegressionLogSHA256": "b031643760c180b0b0ebc5d6befd800dbb491f13caadc07404c39022c2c00256",
+  "levels": {
+    "161": "bb62022d9072b97a8f72ce507f74f3d50d51fc1ee71823cae698f44fb023a074",
+    "182": "27e29e2e8c7d4808af934bb6e3b8726fd5c84af5211e6ec56347bd3fd582de95",
+    "185": "6b1cc79faa379964cc9871412a9ea53b7229e9ead7e6a0d9549d6531a409fee7",
+    "190": "38966acfeb75b39cceedf74d16bf67fee4eba6bf3719a423084f1144525893b9"
+  }
+}

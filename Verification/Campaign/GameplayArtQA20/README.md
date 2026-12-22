@@ -1,0 +1,11 @@
+# Gameplay artwork QA20
+
+The isolated Android app uses the four supplied ordinary tile sprites and their authored mipmaps, with trilinear filtering and the supplied −0.5 mip bias. Unity verified the native Android texture format, all ten mip levels, and the live tile scale on Level 151. Each native texture stream contains the exact authored reduced levels. The side-by-side uses equal crops from the same phone at the same board size. [Native tile check](TileRefreshNative.json) · [Mip artifact receipt](TileMipArtifactReceipt.json) · [Phone comparison](TileEdges.png)
+
+The update uses the supplied Rain Seeker and Golden Seeker bodies, articulated flight, wake, and impact, with the supplied split pose for Golden Seeker. Rocket exhaust, Dynamite blast and recoil, and Rainbow Swirl beams run on the live board. Move and hit timing still come from the campaign rules. [Artwork receipt](ApprovedVisualSources.json) · [Files updated in the QA project](ChangedInputs.json)
+
+Hammer plays the supplied strike and sparks. Axe and Ram use the supplied straight light wakes and contact cues. Atlas uses the open-book body, animated page swirl, and tile trails. The gameplay tool panel uses the supplied Ram and Atlas sprites. The Level One project also includes a standalone Village Court scene with its own board and HUD. The preview uses the existing campaign scenes. [Level 151 opening](Opening.webp)
+
+Unity 2022.3.62f3 built version 0.9.216-review (20), package `com.heartoftherain.gameplaydesignreview`, for ARM64 IL2CPP. The package check verified 200 level definitions and 36 refreshed textures. [APK audit](PackageAudit.json)
+
+The realme Note 60x recorded 12 completed touchscreen actions across Levels 151, 158, and 182. All four tools each spent one item and zero moves. The ordinary match, power-up activations, and Rain Seeker creation each spent one move. The Level 182 lesson delivered a vertical Rocket, which was activated by a tap. The installed QA APK matched the built SHA-256. The RuStore APK and both save hashes were verified before and after the test. The QA app is open at Level 158 with 23 moves left. [Phone results](PhoneResults.json) · [Device shader check](ApprovedShaderDevice.log) · [Ready screen](Ready.webp)

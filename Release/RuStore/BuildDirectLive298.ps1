@@ -5,17 +5,17 @@ $project = Join-Path $repo '.verification-cache\Live293\Game'
 $config = Join-Path $PSScriptRoot 'direct-live-298.json'
 $apk = Join-Path $PSScriptRoot 'Builds\HeartOfTheRain_DirectLive298.apk'
 $evidence = Join-Path $repo 'Verification\Evidence\Release298'
-$unity = 'E:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Unity.exe'
-$javaHome = 'E:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK'
-$gradleHome = 'E:\HOTR_FontGradleCache'
-$buildTemp = 'E:\HOTR_BuildTemp\Release'
+$unity = 'F:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Unity.exe'
+$javaHome = 'F:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK'
+$gradleHome = 'F:\HOTR_FontGradleCache'
+$buildTemp = 'F:\HOTR_BuildTemp\Release'
 $privateDirectory = Join-Path $env:LOCALAPPDATA 'HeartOfTheRain\ReleaseSigning\RuStore'
 $keystore = Join-Path $privateDirectory 'heartoftherain-release.keystore'
 $protectedPath = Join-Path $privateDirectory 'password.dpapi'
 $expectedCert = '7257537a5b329cc5b018d93299d748404432c1b49f1b2388444ab843a4ba170d'
 foreach ($path in @($repo, $project, $config, $apk, $evidence, $unity, $javaHome, $gradleHome, $buildTemp)) {
-    if (-not [System.IO.Path]::GetFullPath($path).StartsWith('E:\', [System.StringComparison]::OrdinalIgnoreCase)) {
-        throw "Project or build path is not on E: $path"
+    if (-not [System.IO.Path]::GetFullPath($path).StartsWith('F:\', [System.StringComparison]::OrdinalIgnoreCase)) {
+        throw "Project or build path is not on F: $path"
     }
 }
 foreach ($path in @($project, $config, $unity, $javaHome, $keystore)) {
@@ -54,7 +54,7 @@ if ($journeyAsset -notmatch $approvedBackdrop -or $sharedBackground -notmatch $a
 }
 if ($Check) {
     Write-Output 'CHECK PASS: v297 release snapshot, shared Journey background, v298 metadata, Unity editor, and release keystore are present.'
-    Write-Output "Project, APK, logs, Gradle cache and temporary build paths are on E: ($buildTemp)."
+    Write-Output "Project, APK, logs, Gradle cache and temporary build paths are on F: ($buildTemp)."
     Write-Output ('Original protected signing input present: ' + (Test-Path -LiteralPath $protectedPath))
     exit 0
 }
@@ -103,7 +103,7 @@ if ($receipt.status -ne 'PASS_DIRECT_LIVE293' -or $receipt.versionCode -ne 298 -
 }
 $actualHash = (Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($actualHash -ne $receipt.apkSha256) { throw 'The APK SHA-256 differs from the Unity receipt.' }
-$sdk = 'E:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK'
+$sdk = 'F:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK'
 $aapt = Join-Path $sdk 'build-tools\36.0.0\aapt.exe'
 $apksigner = Join-Path $sdk 'build-tools\36.0.0\apksigner.bat'
 $env:JAVA_HOME = $javaHome

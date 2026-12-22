@@ -1,7 +1,7 @@
 """Repackage the last working v319 source as signed v321 for in-place rollback.
 
 The user's Android data remains in place. The original v319 APK and Unity source
-are never overwritten. Project, build, logs and temporary files stay on E:.
+are never overwritten. Project, build, logs and temporary files stay on F:.
 """
 from __future__ import annotations
 
@@ -13,11 +13,11 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
-WORK = Path(r"E:\HOTR_BuildTemp\SafeRestore321")
+WORK = Path(r"F:\HOTR_BuildTemp\SafeRestore321")
 GAME = WORK / "Game"
 APK = WORK / "Builds" / "HeartOfTheRain_SafeRestore321.apk"
 REPORT = ROOT / "Verification" / "Evidence" / "GoldenHeart" / "SafeRestore321"
-EDITOR = Path(r"E:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Unity.exe")
+EDITOR = Path(r"F:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Unity.exe")
 JDK = EDITOR.parent / "Data" / "PlaybackEngines" / "AndroidPlayer" / "OpenJDK"
 SDK = EDITOR.parent / "Data" / "PlaybackEngines" / "AndroidPlayer" / "SDK"
 CERT = "7257537a5b329cc5b018d93299d748404432c1b49f1b2388444ab843a4ba170d"
@@ -28,8 +28,8 @@ import manage_release_signing as signing  # noqa: E402
 
 
 def main() -> int:
-    if any(path.drive.upper() != "E:" for path in (ROOT, WORK, GAME, APK, REPORT, EDITOR)):
-        raise RuntimeError("All project and output paths must be on E:")
+    if any(path.drive.upper() != "F:" for path in (ROOT, WORK, GAME, APK, REPORT, EDITOR)):
+        raise RuntimeError("All project and output paths must be on F:")
     if not GAME.is_dir() or APK.exists():
         raise RuntimeError("Fresh isolated rollback build required")
     settings = (GAME / "ProjectSettings" / "ProjectSettings.asset").read_text("utf-8-sig")
@@ -52,7 +52,7 @@ def main() -> int:
     env = {key: value for key, value in os.environ.items()
            if not key.upper().startswith("HOTR_") and not re.search(r"KEYSTORE|KEYALIAS|STOREPASS|KEYPASS", key, re.I)}
     env.update({
-        "GRADLE_USER_HOME": r"E:\HOTR_FontGradleCache", "JAVA_HOME": str(JDK),
+        "GRADLE_USER_HOME": r"F:\HOTR_FontGradleCache", "JAVA_HOME": str(JDK),
         "TEMP": str(WORK / "Temp"), "TMP": str(WORK / "Temp"), "TMPDIR": str(WORK / "Temp"),
         "HOTR_BUILD_CHANNEL": "direct_live", "HOTR_RUSTORE_RELEASE_CONFIG": str(config_path),
         "HOTR_DIRECT137_APK": str(APK), "HOTR_DIRECT137_OUT": str(REPORT),

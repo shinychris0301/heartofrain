@@ -1,0 +1,171 @@
+{
+  "host": "Offline managed model. Alternative rule only. No changes applied to any game build.",
+  "controls": {
+    "live": [
+      8,
+      [
+        5,
+        9
+      ]
+    ],
+    "split": [
+      4,
+      [
+        3,
+        5
+      ]
+    ],
+    "stacked": [
+      0,
+      [
+        5,
+        5
+      ]
+    ],
+    "row5": [
+      0,
+      2
+    ]
+  },
+  "level455Timing": {
+    "current": {
+      "open": 180,
+      "byMove5": 61,
+      "median": 6.0,
+      "medianWin": 6
+    },
+    "experiment": {
+      "open": 177,
+      "byMove5": 1,
+      "median": 12,
+      "medianWin": 7
+    }
+  },
+  "rejectedRecordedPaths": 18,
+  "levels": [
+    {
+      "level": 455,
+      "baseline": {
+        "wins": 43,
+        "pinnedAtEnd": 0,
+        "inputs": 4044,
+        "pairs": 718
+      },
+      "experiment": {
+        "wins": 13,
+        "pinnedAtEnd": 3,
+        "inputs": 4116,
+        "pairs": 600
+      },
+      "paired": {
+        "LL": 129,
+        "LW": 8,
+        "WL": 38,
+        "WW": 5
+      }
+    },
+    {
+      "level": 465,
+      "baseline": {
+        "wins": 67,
+        "pinnedAtEnd": 3,
+        "inputs": 3415,
+        "pairs": 401
+      },
+      "experiment": {
+        "wins": 59,
+        "pinnedAtEnd": 18,
+        "inputs": 3454,
+        "pairs": 463
+      },
+      "paired": {
+        "LL": 90,
+        "LW": 23,
+        "WL": 31,
+        "WW": 36
+      }
+    },
+    {
+      "level": 470,
+      "baseline": {
+        "wins": 0,
+        "pinnedAtEnd": 20,
+        "inputs": 2880,
+        "pairs": 461
+      },
+      "experiment": {
+        "wins": 0,
+        "pinnedAtEnd": 120,
+        "inputs": 2880,
+        "pairs": 269
+      },
+      "paired": {
+        "LL": 180
+      }
+    },
+    {
+      "level": 480,
+      "baseline": {
+        "wins": 32,
+        "pinnedAtEnd": 4,
+        "inputs": 3172,
+        "pairs": 479
+      },
+      "experiment": {
+        "wins": 2,
+        "pinnedAtEnd": 137,
+        "inputs": 3237,
+        "pairs": 406
+      },
+      "paired": {
+        "LL": 147,
+        "LW": 1,
+        "WL": 31,
+        "WW": 1
+      }
+    },
+    {
+      "level": 490,
+      "baseline": {
+        "wins": 6,
+        "pinnedAtEnd": 24,
+        "inputs": 3770,
+        "pairs": 511
+      },
+      "experiment": {
+        "wins": 0,
+        "pinnedAtEnd": 125,
+        "inputs": 3780,
+        "pairs": 487
+      },
+      "paired": {
+        "LL": 174,
+        "WL": 6
+      }
+    },
+    {
+      "level": 495,
+      "baseline": {
+        "wins": 11,
+        "pinnedAtEnd": 0,
+        "inputs": 5384,
+        "pairs": 940
+      },
+      "experiment": {
+        "wins": 6,
+        "pinnedAtEnd": 1,
+        "inputs": 5394,
+        "pairs": 899
+      },
+      "paired": {
+        "LL": 164,
+        "LW": 5,
+        "WL": 10,
+        "WW": 1
+      }
+    }
+  ],
+  "experimentSha256": "3ec3a126e35f4473fe122bf9eb7eee21753faef70d70cbb39f42cba945647bbb",
+  "compilerScriptSha256": "3959bd784d921df6dcd487d4872d1b56e087c00ddfad4b8f5bbeda4cfe8cd0db",
+  "archiveSha256": "63837ad67d906ba6f4fcc52137f1fc56e37d3cf9e1537ea147cdb100de55b798"
+}

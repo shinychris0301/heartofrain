@@ -35,8 +35,8 @@ namespace HeartOfTheRain.M48 {
         GameplayScreen screen; bool open,wasPaused,captureDuringMeasure,manualDuringMeasure;string measureSessionId="",levelText="21",startedUTC;
         readonly List<ReviewSample> samples=new List<ReviewSample>();
         Vector2 scroll;
-        public static readonly string[] PresetNames={"Bomb","Rocket","Rainbow Orb","Rain Seeker","Golden Seeker","Rocket + Bomb","Double Bomb","Double Rocket","Double Orb","Rain + Rocket","Rain + Bomb","Rain + Rain","Orb + Rocket","Orb + Bomb","Orb + Rain","Golden + Rocket","Golden + Bomb","Golden + Rain","Golden + Orb"};
-        public static readonly int[,] Presets={{21,-1},{4,-1},{7,-1},{11,-1},{16,-1},{4,21},{21,21},{4,5},{7,7},{11,4},{11,21},{11,11},{7,4},{7,21},{7,11},{16,4},{16,21},{16,11},{16,7}};
+        public static readonly string[] PresetNames={"Bomb","Rocket","Rainbow Orb","Rain Seeker","Golden Seeker","Rocket + Bomb","Double Bomb","Double Rocket","Double Orb","Rain + Rocket","Rain + Bomb","Rain + Rain","Orb + Rocket","Orb + Bomb","Orb + Rain","Golden + Rocket","Golden + Bomb","Golden + Rain","Golden + Orb","Golden + Golden"};
+        public static readonly int[,] Presets={{21,-1},{4,-1},{7,-1},{11,-1},{16,-1},{4,21},{21,21},{4,5},{7,7},{11,4},{11,21},{11,11},{7,4},{7,21},{7,11},{16,4},{16,21},{16,11},{16,7},{16,16}};
         void Start(){screen=GetComponent<GameplayScreen>();if(!Application.isEditor&&!Debug.isDebugBuild){showReviewButton=false;enabled=false;}}
         void Update(){TickManualPlaytest();if(!IsMeasuring)return;
             captureDuringMeasure|=Capturing;manualDuringMeasure|=ManualPlaytestRunning;

@@ -16,8 +16,8 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / "Release" / "Signing"))
 import manage_release_signing as signing  # noqa: E402
 
-JDK = Path(r"E:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK")
-TEMP_ROOT = Path(r"E:\HOTR_BuildTemp\Review291Temp")
+JDK = Path(r"F:\HeartRainUnity6LTS95\6000.3.27f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK")
+TEMP_ROOT = Path(r"F:\HOTR_BuildTemp\Review291Temp")
 ROOT = Path(os.environ["LOCALAPPDATA"]) / "HeartOfTheRain" / "ReleaseSigning" / "RuStore"
 BUILD = HERE / "BuildMeasure315.ps1"
 
@@ -25,8 +25,8 @@ BUILD = HERE / "BuildMeasure315.ps1"
 def main() -> int:
     if os.name != "nt":
         raise RuntimeError("Windows signing custody required")
-    if TEMP_ROOT.drive.upper() != "E:":
-        raise RuntimeError("Release temporary files must stay on E:")
+    if TEMP_ROOT.drive.upper() != "F:":
+        raise RuntimeError("Release temporary files must stay on F:")
     TEMP_ROOT.mkdir(parents=True, exist_ok=True)
     for name in ("TEMP", "TMP", "TMPDIR"):
         os.environ[name] = str(TEMP_ROOT)

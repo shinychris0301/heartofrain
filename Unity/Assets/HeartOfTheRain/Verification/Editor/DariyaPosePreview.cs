@@ -54,9 +54,9 @@ namespace HeartOfTheRain.Verification
                 throw new ArgumentException("Supply HOTR_DARIYA_POSE_PNG and HOTR_DARIYA_POSE_OUTPUT.");
             input = Path.GetFullPath(input);
             output = Path.GetFullPath(output);
-            if (!input.StartsWith("E:\\", StringComparison.OrdinalIgnoreCase) ||
-                !output.StartsWith("E:\\", StringComparison.OrdinalIgnoreCase) || Directory.Exists(output))
-                throw new ArgumentException("Use an E: source PNG and a new E: output directory.");
+            if (!input.StartsWith("F:\\", StringComparison.OrdinalIgnoreCase) ||
+                !output.StartsWith("F:\\", StringComparison.OrdinalIgnoreCase) || Directory.Exists(output))
+                throw new ArgumentException("Use an F: source PNG and a new F: output directory.");
 
             SessionState.SetString(Key + ".input", input);
             SessionState.SetString(Key + ".output", output);

@@ -59,7 +59,7 @@ namespace HeartOfTheRain.Verification {
                 if(report.counterfactualThirdAccepted&&counterfactual.Status=="Playing")report.counterfactualFourthAccepted=counterfactual.Swap(7,2,8,2).accepted;
                 report.status="PASS_COUNTERFACTUAL_RECORDED";
             }catch(Exception error){report.status="FAIL_COUNTERFACTUAL";report.error=error.ToString();}
-            var output=Environment.GetEnvironmentVariable("HOTR_VIOLET263_OUT");Need(!string.IsNullOrEmpty(output),"Explicit E: output required");
+            var output=Environment.GetEnvironmentVariable("HOTR_VIOLET263_OUT");Need(!string.IsNullOrEmpty(output),"Explicit F: output required");
             Directory.CreateDirectory(output);File.WriteAllText(Path.Combine(output,"VioletSecondRefill_Counterfactual.json"),JsonUtility.ToJson(report,true));
             EditorApplication.Exit(report.error==""?0:1);
         }

@@ -1,0 +1,79 @@
+{
+  "editor": "Unity 2022.3.62f3",
+  "level": 455,
+  "sampleHz": 120,
+  "videoFps": 24,
+  "editorScriptSHA256": "94a2f0c3505f94838ff8a9981ffe6a765e5bdc8a38afa7f7bce610442e1c7fe7",
+  "editorLog": [
+    "TRACK455_TRIAL 78 frames=55 seed=978527099 before=614d1258fdc6bd8c after=e1904d0f68a4bd31",
+    "TRACK455_TRIAL 33 frames=55 seed=3114823287 before=3855ced388703004 after=f63875f533770e19",
+    "TRACK455_OK"
+  ],
+  "assemblySHA256": "b4a18afbfae227ad51c110cfdebda869e95e4e3ccbcf6579f1c068fd75aa980f",
+  "width": 720,
+  "height": 1600,
+  "clips": {
+    "Trial78.mp4": {
+      "frames": 55,
+      "sha256": "2397bfb1f12f48d325ee0f83fce8683b9040a7cc13ceb2336992b36d687b8baa"
+    },
+    "Trial33.mp4": {
+      "frames": 55,
+      "sha256": "aa47865c0024ef3f528683ce4b6b1541562a7008a24cc88c7beb190413638ccf"
+    }
+  },
+  "stills": {
+    "Trial78.png": {
+      "request": 38,
+      "drawSample": {
+        "trial": "78",
+        "frame": "39",
+        "seconds": "0.833333",
+        "clock": "1.700624",
+        "rollAge": "0.227618"
+      },
+      "key": "emeraldSleeveChip419",
+      "drawsAtOnset": 10,
+      "sha256": "a0e60c5bcb45df57ace166bd81aae19378b3d82b2f102efcab52d4d4d6332411"
+    },
+    "Trial78-SameTime.png": {
+      "request": 14,
+      "drawSample": {
+        "trial": "78",
+        "frame": "15",
+        "seconds": "0.633333",
+        "clock": "1.500624",
+        "rollAge": "0.027618"
+      },
+      "key": "emeraldSleeveChip419",
+      "drawsAtSample": 0,
+      "sha256": "fb69805b63b13cc4bc6506b6b318a1d81f42b7030d2b8670077696d40ecc62a1"
+    },
+    "Trial33.png": {
+      "request": 34,
+      "drawSample": {
+        "trial": "33",
+        "frame": "35",
+        "seconds": "2.491692",
+        "clock": "4.073907",
+        "rollAge": "0.191692"
+      },
+      "key": "cameraBindingHalo",
+      "drawsAtOnset": 1,
+      "sha256": "8a5629cd227d36d03680a9a93dc45a0378be491b6444125e59666347281b6d0c"
+    },
+    "Trial33-SameTime.png": {
+      "request": 19,
+      "drawSample": {
+        "trial": "33",
+        "frame": "20",
+        "seconds": "2.366692",
+        "clock": "3.948907",
+        "rollAge": "0.066692"
+      },
+      "key": "cameraBindingHalo",
+      "drawsAtSample": 0,
+      "sha256": "2f0814310f21554c52462fe584cb22b40b1fd7da7e5c8adf98dd488e26834ee0"
+    }
+  }
+}

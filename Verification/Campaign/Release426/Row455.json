@@ -1,0 +1,758 @@
+{
+  "host": "Managed .NET 10 using Assembly-CSharp.dll",
+  "seed": 455037,
+  "observedRows": [
+    "BBGY",
+    "YYBY",
+    "YBGB",
+    "GBGQ",
+    "GYBG",
+    "YGRG",
+    "BYBB",
+    "BYRY",
+    "YRYR",
+    "BBYY"
+  ],
+  "before": "20261209T225600_304134200_Continuous_L455_A1_G0_4_after_2.png",
+  "beforeSha256": "254bae6d41a3eab23020ec32e7202337ec103f02e764fa6230dc18f178838c85",
+  "after": "20261209T225603_436763300_Continuous_L455_A1_G0_5_after_0.png",
+  "afterSha256": "ef1e00720a5d9be708b6a633aebaf16fda1e61ebee8b77632a1482087da46f0c",
+  "assemblySha256": "8978bf0475b06c4221d67d756fe94ba1124dcb86c26c8ab4f7834d16aaa06703",
+  "levelSha256": "8d01db8d9c1e267bd1016a1fb8b24646ac409756dddac6e9b9f5f20a313ccab8",
+  "probeSha256": "fc9afdba220b90a78d1d6fa37a8005d5780163365e522c993e5fe5b60f96d4fb",
+  "cases": [
+    {
+      "mode": "recordedRow5",
+      "grid": [
+        "YYBY",
+        "YBGB",
+        "GBGQ",
+        "GYBG",
+        "RHHB",
+        "YGRG",
+        "BYBB",
+        "BYRY",
+        "YRYR",
+        "BBYY"
+      ],
+      "stream": 1014228360,
+      "refill": [
+        "RGGG",
+        "YYBY",
+        "YBGB",
+        "GBGQ",
+        "GYBG",
+        "YGRG",
+        "BYBB",
+        "BYRY",
+        "YRYR",
+        "BBYY"
+      ],
+      "sameRefill": false,
+      "tapX": 1,
+      "tapY": 5,
+      "pinsBefore": [
+        {
+          "index": 4,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "index": 10,
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "shots": 2,
+      "remaining": 1,
+      "unrolled": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "power",
+          "power": 4,
+          "originX": 1,
+          "originY": 5,
+          "triggerOriginId": 0,
+          "before": 2,
+          "after": 2,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 1,
+          "kind": "power",
+          "power": 4,
+          "originX": 2,
+          "originY": 5,
+          "triggerOriginId": 133,
+          "before": 2,
+          "after": 2,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 2,
+          "kind": "gravity",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 2,
+          "after": 2,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 3,
+          "kind": "match",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 2,
+          "after": 1,
+          "pins": [
+            {
+              "index": 4,
+              "x": 4,
+              "y": 1,
+              "time": 0.05
+            }
+          ],
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 4,
+          "kind": "gravity",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 1,
+          "after": 1,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 5,
+          "kind": "settled",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 1,
+          "after": 1,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        }
+      ],
+      "emeraldGoal": 10,
+      "cameraGoal": 3
+    },
+    {
+      "mode": "observedRefillRow5",
+      "grid": [
+        "YYBY",
+        "YBGB",
+        "GBGQ",
+        "GYBG",
+        "RHHB",
+        "YGRG",
+        "BYBB",
+        "BYRY",
+        "YRYR",
+        "BBYY"
+      ],
+      "stream": 233,
+      "refill": [
+        "BBGY",
+        "YYBY",
+        "YBGB",
+        "GBGQ",
+        "GYBG",
+        "YGRG",
+        "BYBB",
+        "BYRY",
+        "YRYR",
+        "BBYY"
+      ],
+      "sameRefill": true,
+      "tapX": 1,
+      "tapY": 5,
+      "pinsBefore": [
+        {
+          "index": 4,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "index": 10,
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "shots": 2,
+      "remaining": 2,
+      "unrolled": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "power",
+          "power": 4,
+          "originX": 1,
+          "originY": 5,
+          "triggerOriginId": 0,
+          "before": 2,
+          "after": 2,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 1,
+          "kind": "power",
+          "power": 4,
+          "originX": 2,
+          "originY": 5,
+          "triggerOriginId": 133,
+          "before": 2,
+          "after": 2,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 2,
+          "kind": "gravity",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 2,
+          "after": 2,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 3,
+          "kind": "settled",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 2,
+          "after": 2,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        }
+      ],
+      "emeraldGoal": 10,
+      "cameraGoal": 3
+    },
+    {
+      "mode": "singleRow5",
+      "grid": [
+        "YYBY",
+        "YBGB",
+        "GBGQ",
+        "GYBG",
+        "RHBB",
+        "YGRG",
+        "BYBB",
+        "BYRY",
+        "YRYR",
+        "BBYY"
+      ],
+      "stream": 233,
+      "refill": [
+        "BBGY",
+        "YYBY",
+        "YBGB",
+        "GBGQ",
+        "GYBG",
+        "YGRG",
+        "BYBB",
+        "BYRY",
+        "YRYR",
+        "BBYY"
+      ],
+      "sameRefill": true,
+      "tapX": 1,
+      "tapY": 5,
+      "pinsBefore": [
+        {
+          "index": 4,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "index": 10,
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "shots": 1,
+      "remaining": 2,
+      "unrolled": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "power",
+          "power": 4,
+          "originX": 1,
+          "originY": 5,
+          "triggerOriginId": 0,
+          "before": 2,
+          "after": 2,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 1,
+          "kind": "gravity",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 2,
+          "after": 2,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 2,
+          "kind": "settled",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 2,
+          "after": 2,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        }
+      ],
+      "emeraldGoal": 10,
+      "cameraGoal": 3
+    },
+    {
+      "mode": "singleRow9",
+      "grid": [
+        "YYBY",
+        "YBGB",
+        "GBGQ",
+        "GYBG",
+        "RHHB",
+        "YGRG",
+        "BYBB",
+        "BYRY",
+        "YHYR",
+        "BBYY"
+      ],
+      "stream": 233,
+      "refill": [
+        "BBGY",
+        "YYBY",
+        "YBGB",
+        "GBGQ",
+        "GYBG",
+        "RHHB",
+        "YGRG",
+        "BYBB",
+        "BYRY",
+        "BBYY"
+      ],
+      "sameRefill": false,
+      "tapX": 1,
+      "tapY": 1,
+      "pinsBefore": [
+        {
+          "index": 4,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "index": 10,
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "shots": 1,
+      "remaining": 1,
+      "unrolled": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "power",
+          "power": 4,
+          "originX": 1,
+          "originY": 1,
+          "triggerOriginId": 0,
+          "before": 2,
+          "after": 1,
+          "pins": [
+            {
+              "index": 4,
+              "x": 4,
+              "y": 1,
+              "time": 1.2142857
+            }
+          ],
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 1,
+          "kind": "gravity",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 1,
+          "after": 1,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 2,
+          "kind": "match",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 1,
+          "after": 1,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 3,
+          "kind": "gravity",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 1,
+          "after": 1,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 4,
+          "kind": "settled",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 1,
+          "after": 1,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        }
+      ],
+      "emeraldGoal": 10,
+      "cameraGoal": 3
+    },
+    {
+      "mode": "pairRow9",
+      "grid": [
+        "YYBY",
+        "YBGB",
+        "GBGQ",
+        "GYBG",
+        "RHHB",
+        "YGRG",
+        "BYBB",
+        "BYRY",
+        "YHHR",
+        "BBYY"
+      ],
+      "stream": 233,
+      "refill": [
+        "BBGY",
+        "YYBY",
+        "YBGB",
+        "GBGQ",
+        "GYBG",
+        "RHHB",
+        "YGRG",
+        "BYBB",
+        "BYRY",
+        "BBYY"
+      ],
+      "sameRefill": false,
+      "tapX": 1,
+      "tapY": 1,
+      "pinsBefore": [
+        {
+          "index": 4,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "index": 10,
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "shots": 2,
+      "remaining": 0,
+      "unrolled": true,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "power",
+          "power": 4,
+          "originX": 1,
+          "originY": 1,
+          "triggerOriginId": 0,
+          "before": 2,
+          "after": 1,
+          "pins": [
+            {
+              "index": 4,
+              "x": 4,
+              "y": 1,
+              "time": 1.2142857
+            }
+          ],
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 1,
+          "kind": "power",
+          "power": 4,
+          "originX": 2,
+          "originY": 1,
+          "triggerOriginId": 8,
+          "before": 1,
+          "after": 0,
+          "pins": [
+            {
+              "index": 10,
+              "x": 4,
+              "y": 1,
+              "time": 1.1428572
+            }
+          ],
+          "opened": true,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 2,
+          "kind": "gravity",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 0,
+          "after": 0,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 3,
+          "kind": "match",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 0,
+          "after": 0,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 4,
+          "kind": "gravity",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 0,
+          "after": 0,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 5,
+          "kind": "cameraBinding",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 0,
+          "after": 0,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 6,
+          "kind": "settled",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 0,
+          "after": 0,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        }
+      ],
+      "emeraldGoal": 10,
+      "cameraGoal": 3
+    },
+    {
+      "mode": "finalPinRow9",
+      "grid": [
+        "YYBY",
+        "YBGB",
+        "GBGQ",
+        "GYBG",
+        "RHHB",
+        "YGRG",
+        "BYBB",
+        "BYRY",
+        "YHYR",
+        "BBYY"
+      ],
+      "stream": 233,
+      "refill": [
+        "BBGY",
+        "YYBY",
+        "YBGB",
+        "GBGQ",
+        "GYBG",
+        "RHHB",
+        "YGRG",
+        "BYBB",
+        "BYRY",
+        "BBYY"
+      ],
+      "sameRefill": false,
+      "tapX": 1,
+      "tapY": 1,
+      "pinsBefore": [
+        {
+          "index": 4,
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "shots": 1,
+      "remaining": 0,
+      "unrolled": true,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "power",
+          "power": 4,
+          "originX": 1,
+          "originY": 1,
+          "triggerOriginId": 0,
+          "before": 1,
+          "after": 0,
+          "pins": [
+            {
+              "index": 4,
+              "x": 4,
+              "y": 1,
+              "time": 1.2142857
+            }
+          ],
+          "opened": true,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 1,
+          "kind": "gravity",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 0,
+          "after": 0,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 2,
+          "kind": "match",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 0,
+          "after": 0,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 3,
+          "kind": "gravity",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 0,
+          "after": 0,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 4,
+          "kind": "cameraBinding",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 0,
+          "after": 0,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        },
+        {
+          "index": 5,
+          "kind": "settled",
+          "power": null,
+          "originX": null,
+          "originY": null,
+          "triggerOriginId": 0,
+          "before": 0,
+          "after": 0,
+          "pins": null,
+          "opened": false,
+          "emeraldDamage": 0
+        }
+      ],
+      "emeraldGoal": 10,
+      "cameraGoal": 3
+    }
+  ]
+}

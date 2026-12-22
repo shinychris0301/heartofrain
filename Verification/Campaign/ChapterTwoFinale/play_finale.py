@@ -17,7 +17,7 @@ import check_device as timing
 game = timing.game
 game.ADB[2] = "127.0.0.1:5581"
 game.IDENTITIES[game.ADB[2]] = b"ChapterFinale"
-WORK = Path("E:/HOTR_BuildTemp/ChapterTwoFinale368")
+WORK = Path("F:/HOTR_BuildTemp/ChapterTwoFinale368")
 timing.HERE = HERE
 timing.REPORT = HERE / "Android.json"
 timing.WORK = WORK

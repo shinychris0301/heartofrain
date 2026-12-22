@@ -1,0 +1,7 @@
+# Chapter 2 story after level 50
+
+The first clear of level 50 opened Chapter 2 of the Journey reader on its Opening page. The 22-action replay cleared the board with two moves left. The fixture read the visible chapter title, prose and illustration on both pages, then sent pointer events to Next, Back, Next and Done. The story appeared once. The normal win celebration, the old chapter cinematic and the result card stayed closed. [Opening](Chapter2_Opening_393x852.webp) and [Ending](Chapter2_Ending_393x852.webp)
+
+While the reader was open, the profile recorded level 50 as won and Chapter 2 as awaiting dismissal. Opening level 51, the archive or Shop could not interrupt the story. Done cleared the pending opening and brought up the shared chest above Home. The receipt recorded 1,000 coins and three of each of the four starting powers and four tools. Continue acknowledged the receipt and enabled the level 51 preview. A later manual reread returned to the Journey archive and kept the same balance and receipt. [Chest opening](ChapterChest_320x568.webp), [compact reward layout](ChapterReward_320x568.webp) and [tall reward layout](ChapterReward_393x852.webp)
+
+All 58 checks passed in Unity 2022.3.62f3 Play Mode using a disposable local profile and the actual Home flow. The gameplay and reader controls ran in the Unity Editor. [Result](PlayMode.txt), [native log](Unity.log.gz), [input and capture hashes](Evidence.json) and [fixture](../../../../Unity/Assets/HeartOfTheRain/Verification/Editor/ChapterFinalePortraitPlayVerification.cs)

@@ -1,3 +1,8 @@
+Open the active workspace at F:\Projects\Heart_of_the_Rain
+Use the Unity 2022.3.62f3 project in the Unity folder. See Verification/DriveMigration/README.md for build instructions and Codex_Handoff/Documentation/00_START_HERE.md for current status.
+
+Original handoff
+
 Work on Heart of the Rain using the supplied M67R4 baseline. Read AGENTS.md and Codex_Handoff/Documentation/00_START_HERE.md, 01_STATUS_AND_DECISIONS.md, 03_UNITY_SETUP_AND_ARCHITECTURE.md, and 09_IMPLEMENTATION_BACKLOG.md.
 
 First inspect the actual repository and establish a clean Unity2022.3.62f3 import/compile baseline if Unity is available. Report exact blockers and do not upgrade the engine or redesign assets. The first production milestone is durable profile persistence and migration, followed by unified attempt settlement and persistent booster inventory. Preserve the approved 2D visuals, separate Rocket/Bomb stock, all50 Chapter1 layouts and current celebration.

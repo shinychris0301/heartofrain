@@ -7,7 +7,16 @@ using UnityEngine;
 namespace HeartOfTheRain.App.Profile {
     public sealed partial class ProfilePage {
         ServerGameSession onlineGateway;ServerProfileController83 onlineProfile;bool onlineAuthorizing;int onlineGeneration;
-        bool ServerSelected {get{var host=home?home.GetComponent<PlayerProfileHost>():null;return host&&host.ServerSession;}}
+        bool ServerSelected {
+            get {
+                var host=home?home.GetComponent<PlayerProfileHost>():null;
+                if(!host || !host.ServerSession)return false;
+                var gateway=host.ServerSession;
+                // A direct-wallet installation also carries a gateway before it has any social identity.
+                return !host.LocalEconomyMode || gateway.SocialEnabled ||
+                    (onlineGateway==gateway && onlineProfile!=null);
+            }
+        }
         ServerGameSession ProfileGateway=>home?home.GetComponent<PlayerProfileHost>()?.ServerSession:null;
         ProfileData ViewSnapshot(){
             var value=store==null?new ProfileData():store.Snapshot;
@@ -35,13 +44,15 @@ namespace HeartOfTheRain.App.Profile {
             if(!IsVisible)return;RefreshText();RenderCollection();
         }
         void PaintServerRename(){
-            if(ServerSelected&&renameOpen){bool pending=onlineProfile?.PendingRename==true;nameInput.interactable=!onlineAuthorizing&&onlineProfile?.Busy!=true&&!pending;
-                save.interactable=!onlineAuthorizing&&onlineProfile!=null&&!onlineProfile.Busy&&onlineProfile.Profile!=null;
-                save.GetComponentInChildren<UnityEngine.UI.Text>().text=pending?OnlineProfileText83.T("Retry"):ProfileText.T("Save");
-                if(pending)errorLabel.text=OnlineProfileText83.T("Pending");else if(onlineAuthorizing||onlineProfile?.Busy==true)errorLabel.text=OnlineProfileText83.T("Loading");
-                else if((onlineProfile==null||onlineProfile.Error!=null)&&string.IsNullOrEmpty(error))errorLabel.text=ProfileText.T("save-failed");
-                while(errorLabel.preferredHeight>errorLabel.rectTransform.rect.height&&errorLabel.fontSize>12)errorLabel.fontSize--;
-            }
+            if(!renameOpen)return;
+            if(!ServerSelected){nameInput.interactable=true;save.interactable=true;return;}
+            bool pending=onlineProfile?.PendingRename==true;
+            nameInput.interactable=!onlineAuthorizing&&onlineProfile?.Busy!=true&&!pending;
+            save.interactable=!onlineAuthorizing&&onlineProfile!=null&&!onlineProfile.Busy&&onlineProfile.Profile!=null;
+            save.GetComponentInChildren<UnityEngine.UI.Text>().text=pending?OnlineProfileText83.T("Retry"):ProfileText.T("Save");
+            if(pending)errorLabel.text=OnlineProfileText83.T("Pending");else if(onlineAuthorizing||onlineProfile?.Busy==true)errorLabel.text=OnlineProfileText83.T("Loading");
+            else if((onlineProfile==null||onlineProfile.Error!=null)&&string.IsNullOrEmpty(error))errorLabel.text=ProfileText.T("save-failed");
+            while(errorLabel.preferredHeight>errorLabel.rectTransform.rect.height&&errorLabel.fontSize>12)errorLabel.fontSize--;
         }
         void SaveServerName(){
             if(onlineProfile==null||onlineAuthorizing){OpenServerProfile();return;}

@@ -1,0 +1,604 @@
+{
+    "status": "PASS_NATIVE_SEEKER_TARGET_PRIORITY",
+    "error": "",
+    "checks": 18504,
+    "levels": 500,
+    "runs": 500,
+    "inputs": 6764,
+    "seekerActivations": 3661,
+    "flights": 8187,
+    "scenarios": [
+        {
+            "name": "Rain Seeker prioritizes obstacles",
+            "landings": [
+                {
+                    "x": 7,
+                    "y": 6
+                }
+            ]
+        },
+        {
+            "name": "Rain Seeker chains existing powers",
+            "landings": [
+                {
+                    "x": 7,
+                    "y": 2
+                }
+            ]
+        },
+        {
+            "name": "Masked no-target case 11",
+            "landings": []
+        },
+        {
+            "name": "Empty soil 11",
+            "landings": [
+                {
+                    "x": 2,
+                    "y": 3
+                }
+            ]
+        },
+        {
+            "name": "Camera-bound Rocket 11",
+            "landings": [
+                {
+                    "x": 1,
+                    "y": 1
+                }
+            ]
+        },
+        {
+            "name": "Gold Seeker prioritizes obstacles",
+            "landings": [
+                {
+                    "x": 2,
+                    "y": 3
+                },
+                {
+                    "x": 7,
+                    "y": 6
+                }
+            ]
+        },
+        {
+            "name": "Gold Seeker chains existing powers",
+            "landings": [
+                {
+                    "x": 2,
+                    "y": 7
+                },
+                {
+                    "x": 7,
+                    "y": 2
+                }
+            ]
+        },
+        {
+            "name": "Masked no-target case 16",
+            "landings": []
+        },
+        {
+            "name": "Empty soil 16",
+            "landings": [
+                {
+                    "x": 2,
+                    "y": 3
+                },
+                {
+                    "x": 7,
+                    "y": 6
+                }
+            ]
+        },
+        {
+            "name": "Camera-bound Rocket 16",
+            "landings": [
+                {
+                    "x": 1,
+                    "y": 1
+                },
+                {
+                    "x": 7,
+                    "y": 6
+                }
+            ]
+        },
+        {
+            "name": "Seeker combination 12",
+            "landings": [
+                {
+                    "x": 2,
+                    "y": 3
+                }
+            ]
+        },
+        {
+            "name": "Seeker combination 13",
+            "landings": [
+                {
+                    "x": 2,
+                    "y": 3
+                }
+            ]
+        },
+        {
+            "name": "Seeker combination 14",
+            "landings": [
+                {
+                    "x": 2,
+                    "y": 3
+                },
+                {
+                    "x": 2,
+                    "y": 7
+                },
+                {
+                    "x": 7,
+                    "y": 6
+                }
+            ]
+        },
+        {
+            "name": "Seeker combination 15",
+            "landings": [
+                {
+                    "x": 7,
+                    "y": 6
+                },
+                {
+                    "x": 2,
+                    "y": 3
+                },
+                {
+                    "x": 2,
+                    "y": 7
+                },
+                {
+                    "x": 7,
+                    "y": 2
+                }
+            ]
+        },
+        {
+            "name": "Seeker combination 17",
+            "landings": [
+                {
+                    "x": 2,
+                    "y": 3
+                },
+                {
+                    "x": 7,
+                    "y": 6
+                }
+            ]
+        },
+        {
+            "name": "Seeker combination 18",
+            "landings": [
+                {
+                    "x": 2,
+                    "y": 3
+                },
+                {
+                    "x": 7,
+                    "y": 6
+                }
+            ]
+        },
+        {
+            "name": "Seeker combination 19",
+            "landings": [
+                {
+                    "x": 2,
+                    "y": 3
+                },
+                {
+                    "x": 7,
+                    "y": 6
+                },
+                {
+                    "x": 2,
+                    "y": 7
+                },
+                {
+                    "x": 7,
+                    "y": 2
+                }
+            ]
+        },
+        {
+            "name": "Seeker combination 20",
+            "landings": [
+                {
+                    "x": 2,
+                    "y": 3
+                },
+                {
+                    "x": 7,
+                    "y": 6
+                },
+                {
+                    "x": 2,
+                    "y": 7
+                },
+                {
+                    "x": 7,
+                    "y": 2
+                },
+                {
+                    "x": 7,
+                    "y": 8
+                },
+                {
+                    "x": 8,
+                    "y": 0
+                },
+                {
+                    "x": 0,
+                    "y": 7
+                }
+            ]
+        },
+        {
+            "name": "Locked Safe",
+            "landings": [
+                {
+                    "x": 2,
+                    "y": 4
+                }
+            ]
+        },
+        {
+            "name": "Exposed Soil",
+            "landings": [
+                {
+                    "x": 5,
+                    "y": 6
+                }
+            ]
+        },
+        {
+            "name": "Last cabinet light",
+            "landings": [
+                {
+                    "x": 0,
+                    "y": 0
+                },
+                {
+                    "x": 5,
+                    "y": 6
+                }
+            ]
+        },
+        {
+            "name": "Level 414 reservoir 11",
+            "landings": [
+                {
+                    "x": 7,
+                    "y": 5
+                },
+                {
+                    "x": 0,
+                    "y": 8
+                },
+                {
+                    "x": 6,
+                    "y": 5
+                },
+                {
+                    "x": 1,
+                    "y": 0
+                },
+                {
+                    "x": 2,
+                    "y": 0
+                },
+                {
+                    "x": 3,
+                    "y": 0
+                },
+                {
+                    "x": 5,
+                    "y": 6
+                },
+                {
+                    "x": 2,
+                    "y": 7
+                },
+                {
+                    "x": 4,
+                    "y": 5
+                },
+                {
+                    "x": 3,
+                    "y": 4
+                },
+                {
+                    "x": 2,
+                    "y": 4
+                },
+                {
+                    "x": 8,
+                    "y": 2
+                },
+                {
+                    "x": 3,
+                    "y": 8
+                },
+                {
+                    "x": 6,
+                    "y": 2
+                }
+            ]
+        },
+        {
+            "name": "Level 414 reservoir 16",
+            "landings": [
+                {
+                    "x": 0,
+                    "y": 8
+                },
+                {
+                    "x": 7,
+                    "y": 5
+                },
+                {
+                    "x": 1,
+                    "y": 0
+                },
+                {
+                    "x": 6,
+                    "y": 5
+                },
+                {
+                    "x": 2,
+                    "y": 0
+                },
+                {
+                    "x": 2,
+                    "y": 7
+                },
+                {
+                    "x": 3,
+                    "y": 0
+                },
+                {
+                    "x": 5,
+                    "y": 6
+                },
+                {
+                    "x": 2,
+                    "y": 4
+                },
+                {
+                    "x": 4,
+                    "y": 5
+                },
+                {
+                    "x": 3,
+                    "y": 4
+                },
+                {
+                    "x": 8,
+                    "y": 2
+                },
+                {
+                    "x": 3,
+                    "y": 8
+                },
+                {
+                    "x": 6,
+                    "y": 2
+                },
+                {
+                    "x": 2,
+                    "y": 9
+                },
+                {
+                    "x": 5,
+                    "y": 10
+                },
+                {
+                    "x": 2,
+                    "y": 8
+                },
+                {
+                    "x": 5,
+                    "y": 8
+                }
+            ]
+        },
+        {
+            "name": "Level 455 11",
+            "landings": [
+                {
+                    "x": 4,
+                    "y": 9
+                }
+            ]
+        },
+        {
+            "name": "Level 455 16",
+            "landings": [
+                {
+                    "x": 4,
+                    "y": 0
+                },
+                {
+                    "x": 4,
+                    "y": 9
+                }
+            ]
+        },
+        {
+            "name": "Level 455 12",
+            "landings": [
+                {
+                    "x": 4,
+                    "y": 0
+                }
+            ]
+        },
+        {
+            "name": "Level 455 17",
+            "landings": [
+                {
+                    "x": 4,
+                    "y": 0
+                },
+                {
+                    "x": 4,
+                    "y": 8
+                }
+            ]
+        },
+        {
+            "name": "Already queued power",
+            "landings": [
+                {
+                    "x": 2,
+                    "y": 6
+                }
+            ]
+        },
+        {
+            "name": "Seeker combination 22",
+            "landings": [
+                {
+                    "x": 0,
+                    "y": 0
+                },
+                {
+                    "x": 2,
+                    "y": 3
+                },
+                {
+                    "x": 2,
+                    "y": 7
+                },
+                {
+                    "x": 7,
+                    "y": 2
+                },
+                {
+                    "x": 7,
+                    "y": 6
+                }
+            ]
+        },
+        {
+            "name": "Golden pair (4, 4) to (5, 4)",
+            "landings": [
+                {
+                    "x": 1,
+                    "y": 1
+                },
+                {
+                    "x": 1,
+                    "y": 7
+                },
+                {
+                    "x": 4,
+                    "y": 0
+                },
+                {
+                    "x": 7,
+                    "y": 1
+                },
+                {
+                    "x": 7,
+                    "y": 7
+                }
+            ]
+        },
+        {
+            "name": "Golden pair (5, 4) to (4, 4)",
+            "landings": [
+                {
+                    "x": 1,
+                    "y": 1
+                },
+                {
+                    "x": 1,
+                    "y": 7
+                },
+                {
+                    "x": 4,
+                    "y": 0
+                },
+                {
+                    "x": 7,
+                    "y": 1
+                },
+                {
+                    "x": 7,
+                    "y": 7
+                }
+            ]
+        },
+        {
+            "name": "Golden pair (4, 4) to (4, 5)",
+            "landings": [
+                {
+                    "x": 1,
+                    "y": 1
+                },
+                {
+                    "x": 1,
+                    "y": 7
+                },
+                {
+                    "x": 4,
+                    "y": 0
+                },
+                {
+                    "x": 7,
+                    "y": 1
+                },
+                {
+                    "x": 7,
+                    "y": 7
+                }
+            ]
+        },
+        {
+            "name": "Golden pair (4, 5) to (4, 4)",
+            "landings": [
+                {
+                    "x": 1,
+                    "y": 1
+                },
+                {
+                    "x": 1,
+                    "y": 7
+                },
+                {
+                    "x": 4,
+                    "y": 0
+                },
+                {
+                    "x": 7,
+                    "y": 1
+                },
+                {
+                    "x": 7,
+                    "y": 7
+                }
+            ]
+        },
+        {
+            "name": "Masked Golden pair",
+            "landings": [
+                {
+                    "x": 2,
+                    "y": 3
+                },
+                {
+                    "x": 7,
+                    "y": 6
+                }
+            ]
+        }
+    ]
+}

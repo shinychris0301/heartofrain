@@ -172,7 +172,8 @@ namespace HeartOfTheRain.Verification
             Check(artPaths.Length == 98 && new HashSet<string>(artPaths, StringComparer.Ordinal).SetEquals(expected.Skip(2).Select(IllustrationResource)),
                 "Chapters 3 through 100 each have one canonical illustration.");
             report.catalogIllustrations = artPaths.Length;
-            foreach (var (number, sprite) in new[] { (3, page.assets.home.chapterThreeBackground), (4, page.assets.home.chapterFourBackground) })
+            foreach (var (number, sprite) in new[] { (3, page.assets.home.chapterThreeBackground), (4, page.assets.home.chapterFourBackground),
+                (5, page.assets.home.chapterFiveBackground) })
                 Check(sprite && ExactIllustration(sprite.texture, number) && page.assets.Find(IllustrationKey(number)) == sprite,
                     "Chapter " + number + " Journey artwork uses the same canonical sprite as Home.");
             Check(catalog.chapters.Skip(2).All(c => c.art == IllustrationKey(c.number)), "Every chapter after Chapter 2 links to its numbered illustration.");
@@ -561,10 +562,10 @@ namespace HeartOfTheRain.Verification
             var state = home.State;
             var original = (state.currentLevel, state.chapterNumber, state.completedLevelsInChapter);
             var artwork = new[] { page.assets.home.chapterBackground, page.assets.home.chapterTwoBackground,
-                page.assets.home.chapterThreeBackground, page.assets.home.chapterFourBackground };
+                page.assets.home.chapterThreeBackground, page.assets.home.chapterFourBackground, page.assets.home.chapterFiveBackground };
             try
             {
-                foreach (var (completed, chapter) in new[] { (49, 1), (50, 2), (99, 2), (100, 3), (149, 3), (150, 4) })
+                foreach (var (completed, chapter) in new[] { (49, 1), (50, 2), (99, 2), (100, 3), (149, 3), (150, 4), (199, 4), (200, 5) })
                 {
                     state.currentLevel = CampaignFrontier.DisplayLevel(completed, CampaignProgression.NextPlayable(completed),
                         CampaignProgression.MaxSupportedLevel);
@@ -573,7 +574,7 @@ namespace HeartOfTheRain.Verification
                     home.ApplyState(state);
                     var sprite = artwork[chapter - 1];
                     AssertHomeArtwork(sprite, "After " + completed + " clears, Home shows the Chapter " + chapter + " artwork.");
-                    if (completed != 100 && completed != 150) continue;
+                    if (completed != 100 && completed != 150 && completed != 200) continue;
 
                     page.UseHomeProgress();
                     home.Request("journey");
@@ -583,9 +584,9 @@ namespace HeartOfTheRain.Verification
                     scroll.StopMovement();
                     scroll.verticalNormalizedPosition = 0;
                     yield return new WaitUntil(() => CenterVisible(Cover(100)) && ExactIllustration(Cover(100).texture, 100));
-                    Check(!Cover(3) && !Cover(4) && Field<IDictionary>("loadedChapterArt").Keys.Cast<string>()
-                        .All(path => path != IllustrationResource(3) && path != IllustrationResource(4)),
-                        "Scrolling away retires both shared cards without adding their artwork to the pageable cache.");
+                    Check(!Cover(3) && !Cover(4) && !Cover(5) && Field<IDictionary>("loadedChapterArt").Keys.Cast<string>()
+                        .All(path => path != IllustrationResource(3) && path != IllustrationResource(4) && path != IllustrationResource(5)),
+                        "Scrolling away retires the shared cards without adding their artwork to the pageable cache.");
                     page.Request("home");
                     AssertHomeArtwork(sprite, "Returning from Journey preserves the Chapter " + chapter + " Home and profile artwork.");
                     Capture($"Home_Chapter{chapter}_720x1600.png", recordWindow: false, canvas: home.GetComponentInChildren<Canvas>());
@@ -604,22 +605,25 @@ namespace HeartOfTheRain.Verification
 
         static IEnumerator VerifyDeferredIllustrationRetirement()
         {
-            EnterJourney(200);
-            yield return new WaitUntil(() => CenterVisible(Cover(5)) && ExactIllustration(Cover(5).texture, 5));
-            var cover = Cover(5);
+            // The early chapters share their illustrations with Home. Exercise a cover owned by the archive cache.
+            const int chapter = 50;
+            EnterJourney((chapter - 1) * JourneySession.LevelsPerChapter);
+            yield return new WaitUntil(() => CenterVisible(Cover(chapter)) && ExactIllustration(Cover(chapter).texture, chapter));
+            var cover = Cover(chapter);
             var cache = Field<IDictionary>("loadedChapterArt");
+            Check(cache.Contains(IllustrationResource(chapter)), "The archive cache owns the chapter illustration under test.");
             int resident = cache.Count;
             page.Request("home");
             Check(!page.IsVisible && resident > 0 && cache.Count == resident,
                 "Returning Home defers chapter texture retirement beyond the navigation action.");
             yield return new WaitUntil(HiddenIllustrationsReleased);
-            Check(cover && cover.texture && !ExactIllustration(cover.texture, 5),
+            Check(cover && cover.texture && !ExactIllustration(cover.texture, chapter),
                 "The hidden archive releases chapter art while retaining reusable cards with their placeholders.");
             page.home.NavigationRequested.Invoke("journey");
-            Check(Cover(5) == cover, "Reopening after the cache drains reuses the visible chapter card.");
-            CheckEntry(5);
-            yield return new WaitUntil(() => ExactIllustration(cover.texture, 5));
-            Check(ExactIllustration(cover.texture, 5), "Reopening reloads the exact illustration into the retained chapter card.");
+            Check(Cover(chapter) == cover, "Reopening after the cache drains reuses the visible chapter card.");
+            CheckEntry(chapter);
+            yield return new WaitUntil(() => ExactIllustration(cover.texture, chapter));
+            Check(ExactIllustration(cover.texture, chapter), "Reopening reloads the exact illustration into the retained chapter card.");
             page.Hide();
             page.UseHomeProgress();
         }

@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace HeartOfTheRain.Verification
 {
-    // Native Editor transactions against isolated E: file repositories. These
+    // Native Editor transactions against isolated F: file repositories. These
     // fixtures exercise settlement contracts, not human gameplay or Android.
     public static class ChapterTwoProgressionVerification
     {
@@ -231,7 +231,7 @@ namespace HeartOfTheRain.Verification
             {
                 reportDirectory = Environment.GetEnvironmentVariable("HOTR_CHAPTER_TWO_PROGRESSION_OUTPUT") ?? Path.GetFullPath("../.verification-cache/ChapterTwoReference/Progression");
                 root = Path.Combine(reportDirectory, "Run-" + Id());
-                Need(Path.GetFullPath(root).StartsWith("E:\\", StringComparison.OrdinalIgnoreCase), "Isolated progression evidence must stay on E:.");
+                Need(Path.GetFullPath(root).StartsWith("F:\\", StringComparison.OrdinalIgnoreCase), "Isolated progression evidence must stay on F:.");
                 Directory.CreateDirectory(root); report.directory = root;
                 var ui = AssetDatabase.LoadAssetAtPath<GameplayUIAssets>("Assets/HeartOfTheRain/M48/M48GameplayUIAssets.asset");
                 Need(ui && ui.boards && ui.boards.levels.Length >= 50, "The approved Chapter1 catalog must exist.");

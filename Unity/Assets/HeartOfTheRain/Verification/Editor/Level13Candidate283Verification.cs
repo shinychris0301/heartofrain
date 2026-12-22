@@ -28,7 +28,7 @@ namespace HeartOfTheRain.Verification {
         public static void Run(){
             var report=new Report();var path=Environment.GetEnvironmentVariable("HOTR_REVIEW283_LEVEL13_OUTPUT");
             try{
-                Need(!string.IsNullOrWhiteSpace(path)&&Path.GetFullPath(path).StartsWith("E:\\",StringComparison.OrdinalIgnoreCase),"E: report path required");
+                Need(!string.IsNullOrWhiteSpace(path)&&Path.GetFullPath(path).StartsWith("F:\\",StringComparison.OrdinalIgnoreCase),"F: report path required");
                 var asset=AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HeartOfTheRain/M47/Data/Levels/C01_L013_EmeraldFloorCandidate_R1.json");
                 Need(asset,"Level 13 candidate asset missing");
                 var level=JsonUtility.FromJson<LevelData>(asset.text);

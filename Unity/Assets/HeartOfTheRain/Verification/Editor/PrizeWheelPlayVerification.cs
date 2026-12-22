@@ -1,10 +1,13 @@
 #if UNITY_EDITOR
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using HeartOfTheRain.App.Home;
 using HeartOfTheRain.App.Localization;
+using HeartOfTheRain.App.PreLevel;
 using HeartOfTheRain.App.Profile;
 using HeartOfTheRain.App.Shop;
 using UnityEditor;
@@ -42,12 +45,23 @@ namespace HeartOfTheRain.Verification {
         static double reducedRevealStartedAt;
         static float previousAngle, pausedAngle;
         static Vector2 earlySparkPosition;
-        static bool extendedPrizeCaptured, reducedPrizeCaptured;
+        static bool extendedPrizeCaptured, reducedPrizeCaptured, normalBombCaptured;
         static PrizeWheelReceipt originalAward, interruptedAward;
+        static IEnumerator catalogReview;
+
+        [Serializable] sealed class PrizeArtCheck {
+            public string kind, segmentAsset, awardAsset, screenshot;
+            public int slot, cost, amount;
+            public bool fullLives;
+        }
+
+        [Serializable] sealed class PrizeArtReport {
+            public List<PrizeArtCheck> spins = new List<PrizeArtCheck>();
+        }
 
         static PrizeWheelPlayVerification() {
             if (!SessionState.GetBool(Key, false)) return;
-            deadline = EditorApplication.timeSinceStartup + 90;
+            deadline = EditorApplication.timeSinceStartup + 145;
             SceneManager.sceneLoaded += Isolate;
             EditorApplication.update += Tick;
         }
@@ -110,7 +124,8 @@ namespace HeartOfTheRain.Verification {
         }
 
         static Button ButtonNamed(string name) {
-            var button = UnityEngine.Object.FindObjectsByType<Button>(FindObjectsSortMode.None)
+            var parent = name == "Close" || name == "Spin" ? WheelCanvas : home.transform;
+            var button = parent.GetComponentsInChildren<Button>()
                 .SingleOrDefault(b => b.name == name && b.isActiveAndEnabled);
             Check(button, "Active button missing: " + name);
             return button;
@@ -131,12 +146,14 @@ namespace HeartOfTheRain.Verification {
             entry.onClick.Invoke();
         }
 
-        static Transform Wheel => GameObject.Find("Wheel").transform;
+        static Transform WheelCanvas => home.transform.Find("Prize Wheel Canvas");
+        static Transform Wheel => WheelCanvas.Find("Safe area/Prize Wheel panel/Wheel");
+        static Transform GiftReveal => Wheel.Find("Prize Wheel gift reveal");
+        static bool GiftVisible => GiftReveal && GiftReveal.gameObject.activeInHierarchy;
         static Transform Rotor => Wheel.Find("Wheel rotor");
 
         static T Visible<T>(string name, float minimumAlpha = .30f) where T : Graphic {
-            var node = GameObject.Find(name);
-            var graphic = node ? node.GetComponent<T>() : null;
+            var graphic = WheelCanvas.GetComponentsInChildren<T>().SingleOrDefault(item => item.name == name);
             if (!graphic || !graphic.isActiveAndEnabled) return null;
             float alpha = graphic.GetComponentsInParent<CanvasGroup>()
                 .Aggregate(graphic.color.a, (value, group) => value * group.alpha);
@@ -165,6 +182,7 @@ namespace HeartOfTheRain.Verification {
         static void CheckAward(PrizeWheelReceipt receipt, Image icon, Text quantity) {
             var selection = Rotor.Find("Prize " + (receipt.PrizeIndex + 1) + "/Icon").GetComponent<Image>();
             Check(icon && selection.sprite && icon.sprite == selection.sprite, "Displayed gift icon matches the winning segment");
+            Check(icon.sprite == ExpectedPrizeArt(receipt.Kind, receipt.Amount), "Saved award uses the gameplay or wallet artwork for " + receipt.Kind);
             Check(quantity && int.TryParse(quantity.text, out int amount) && amount == receipt.Amount,
                 "Displayed gift quantity matches the saved award");
         }
@@ -244,6 +262,9 @@ namespace HeartOfTheRain.Verification {
                     Check(page && host.PrizeWheel != null && home.State.prizeWheelVisible, "Live local wallet action missing");
                     // Batch mode can enter the scene paused before the test simulates its own background event.
                     ApplicationPause.Invoke(page, new object[] { false });
+                    var draws = new Queue<int>(new[] { 2, 1, 6, 6 });
+                    typeof(PlayerProfileHost).GetProperty(nameof(PlayerProfileHost.PrizeWheel), AllInstance)
+                        .SetValue(host, new PrizeWheelService(host.Service, host.Now, _ => draws.Dequeue()));
                     GameLocale.Select(4);
                     home.State.reduceMotion = false;
                     OpenFromHome();
@@ -266,7 +287,7 @@ namespace HeartOfTheRain.Verification {
                     stage++;
                     return;
                 } else if (stage == 3) {
-                    if (!GameObject.Find("Prize Wheel gift reveal")) {
+                    if (!GiftVisible) {
                         TrackSpin(page);
                         return;
                     }
@@ -277,7 +298,7 @@ namespace HeartOfTheRain.Verification {
                 } else if (stage == 4) {
                     var chest = Visible<Image>("Gift chest", .80f);
                     if (!chest) return;
-                    Check(page.IsSpinning && chest.sprite && GameObject.Find("Prize Wheel gift reveal"), "Reveal shows a chest at landing");
+                    Check(page.IsSpinning && chest.sprite == DailyGiftDesignAssets.Load().chest && GiftVisible, "Reveal shows a chest at landing");
                     CheckWheelVisibility(false);
                     CheckLanding(originalAward);
                     var action = ButtonNamed("Spin");
@@ -291,7 +312,7 @@ namespace HeartOfTheRain.Verification {
                     var icon = Visible<Image>("Gift prize", .70f);
                     var quantity = Visible<Text>("Gift quantity", .70f);
                     if (!icon || !quantity) return;
-                    var sparks = GameObject.Find("Gift sparks");
+                    var sparks = GiftReveal.Find("Gift sparks");
                     Check(page.IsSpinning && Visible<Graphic>("Golden burst", .50f) && sparks
                         && sparks.GetComponentsInChildren<Image>().Any(star => star.color.a > .45f),
                         "A visible ray burst and stars celebrate the awarded prize");
@@ -316,7 +337,7 @@ namespace HeartOfTheRain.Verification {
                     Check(page.IsVisible && !host.PrizeWheel.View().IsFree, "The free spin exposes its paid offer afterward");
                     CheckWheelVisibility(true);
                     CheckLanding(originalAward);
-                    Check(!GameObject.Find("Prize Wheel gift reveal"), "The gift disappears when the wheel returns");
+                    Check(!GiftVisible, "The gift disappears when the wheel returns");
                     Check(extendedPrizeCaptured && revealTime > 2.25 && revealTime < 2.65,
                         "The wheel returns directly after the extended reward animation");
                     File.AppendAllText(Path.Combine(Output, "SpinTiming.txt"), FormattableString.Invariant(
@@ -335,7 +356,7 @@ namespace HeartOfTheRain.Verification {
                     Tap(action);
                     Check(page.IsSpinning, "The first paid tap after the reward ends starts the next spin immediately");
                     CheckWheelVisibility(true);
-                    Check(!GameObject.Find("Prize Wheel gift reveal"), "The next spin clears the previous award presentation");
+                    Check(!GiftVisible, "The next spin clears the previous award presentation");
                     CheckQuantities();
                     var receipts = host.Service.Read().prizeWheelSpins;
                     Check(receipts.Count == 2 && receipts[1].Cost == PrizeWheelService.PaidSpinCoins, "Paid spin did not settle once at the shown price");
@@ -353,14 +374,14 @@ namespace HeartOfTheRain.Verification {
                     }
                     if (resumedAt > 0) {
                         Check(page.IsSpinning && Mathf.Abs(Mathf.DeltaAngle(pausedAngle, Rotor.localEulerAngles.z)) < .005f
-                            && !GameObject.Find("Prize Wheel gift reveal"), "Backgrounding freezes the current spin stage and its angle");
+                            && !GiftVisible, "Backgrounding freezes the current spin stage and its angle");
                         ApplicationPause.Invoke(page, new object[] { false });
                         resumedAt = -1;
                     }
                     if (!Visible<Image>("Gift chest")) return;
                     ButtonNamed("Close").onClick.Invoke();
                     Check(!page.IsVisible && !page.IsSpinning && home.PresentationInteractable
-                        && !GameObject.Find("Prize Wheel gift reveal"), "Closing during the reveal hides it and restores Home");
+                        && !GiftVisible, "Closing during the reveal hides it and restores Home");
                     Size(1);
                 } else if (stage == 9) {
                     if (!At(Narrow)) return;
@@ -371,7 +392,7 @@ namespace HeartOfTheRain.Verification {
                     var receipts = host.Service.Read().prizeWheelSpins;
                     Check(receipts.Count == 2 && receipts[1].CommandId == interruptedAward.CommandId,
                         "Closing during the reveal preserves the paid award without repeating it");
-                    Check(!page.IsSpinning && !GameObject.Find("Prize Wheel gift reveal"), "Opening again starts a fresh presentation");
+                    Check(!page.IsSpinning && !GiftVisible, "Opening again starts a fresh presentation");
                     CheckWheelVisibility(true);
                     CheckQuantities();
                     Capture("Narrow.png");
@@ -401,7 +422,7 @@ namespace HeartOfTheRain.Verification {
                     return;
                 } else if (stage == 12) {
                     if (!reducedPrizeCaptured) {
-                        if (!GameObject.Find("Prize Wheel gift reveal")) return;
+                        if (!GiftVisible) return;
                         var award = host.Service.Read().prizeWheelSpins[2];
                         CheckLanding(award);
                         CheckPrizePresentation(award);
@@ -414,7 +435,7 @@ namespace HeartOfTheRain.Verification {
                     File.AppendAllText(Path.Combine(Output, "SpinTiming.txt"), FormattableString.Invariant(
                         $"Reduced-motion reward display {staticTime:0.00}s\n"));
                     CheckWheelVisibility(true);
-                    Check(!GameObject.Find("Prize Wheel gift reveal"), "The dial returns after the static reduced-motion award");
+                    Check(!GiftVisible, "The dial returns after the static reduced-motion award");
                     CheckInsufficientCoinsNotice(InsufficientCoinsNotice, "Prize Wheel");
                     Capture("InsufficientCoins.png");
                 } else if (stage == 13) {
@@ -425,7 +446,7 @@ namespace HeartOfTheRain.Verification {
                     Capture("InsufficientCoinsDismissed.png");
                     Tap(ButtonNamed("Spin"));
                 } else if (stage == 15) {
-                    if (GameObject.Find("Prize Wheel gift reveal")) return;
+                    if (GiftVisible) return;
                     CheckWheelVisibility(true);
                     CheckInsufficientCoinsNotice(InsufficientCoinsNotice, "Prize Wheel", acknowledging: true);
                     Check(host.Service.Read().prizeWheelSpins.Count == 3,
@@ -463,6 +484,12 @@ namespace HeartOfTheRain.Verification {
                     CheckWheelVisibility(false);
                     CheckLanding(host.Service.Read().prizeWheelSpins[3]);
                 } else if (stage == 21) {
+                    if (!normalBombCaptured && !Visible<Image>("Gift chest") && Visible<Image>("Gift prize", .98f)
+                        && Visible<Text>("Gift quantity", .98f)) {
+                        CheckPrizePresentation(host.Service.Read().prizeWheelSpins[3]);
+                        Capture("NormalBombAward.png");
+                        normalBombCaptured = true;
+                    }
                     if (page.IsSpinning) return;
                     Time.timeScale = 1;
                     CheckWheelVisibility(true);
@@ -475,8 +502,12 @@ namespace HeartOfTheRain.Verification {
                     Check(new[] { "FreeSpin.png", "WheelStopped.png", "GiftChest.png", "GiftAward.png", "GiftAwardExtended.png", "NextSpinReady.png", "Narrow.png",
                         "ReducedMotionPrize.png",
                         "InsufficientCoins.png", "InsufficientCoinsAfterTap.png", "InsufficientCoinsDismissed.png",
-                        "InsufficientCoinsRussian.png", "WheelRestored.png" }
+                        "InsufficientCoinsRussian.png", "WheelRestored.png", "NormalBombAward.png" }
                         .All(name => File.Exists(Path.Combine(Output, name))), "Unity screenshot missing");
+                    Size(0);
+                    catalogReview = ReviewCatalog(page);
+                } else if (stage == 23) {
+                    if (catalogReview.MoveNext()) return;
                     Finish(null);
                     return;
                 }
@@ -487,7 +518,7 @@ namespace HeartOfTheRain.Verification {
             }
         }
 
-        static Vector2 GiftSparkPosition() => ((RectTransform)GameObject.Find("Gift sparks").transform.GetChild(0)).anchoredPosition;
+        static Vector2 GiftSparkPosition() => ((RectTransform)GiftReveal.Find("Gift sparks").GetChild(0)).anchoredPosition;
 
         static bool Above(RectTransform upper, RectTransform lower) {
             var upperCorners = new Vector3[4];
@@ -553,10 +584,107 @@ namespace HeartOfTheRain.Verification {
                 Check(wedge && wedge.childCount == 2 && wedge.Find("Icon").GetComponent<Image>().sprite
                     && int.TryParse(wedge.Find("Amount").GetComponent<Text>().text, out int quantity)
                     && quantity == prizes[i].Amount, "Each wedge must show one icon and its quantity");
+                var icon = wedge.Find("Icon").GetComponent<Image>();
+                Check(icon.preserveAspect && icon.sprite == ExpectedPrizeArt(prizes[i].Kind, prizes[i].Amount),
+                    $"Wheel slot {i + 1} uses the correct artwork for {prizes[i].Kind} ×{prizes[i].Amount}");
                 var label = wedge.Find("Amount").GetComponent<Text>();
+                Check(Above(icon.rectTransform, label.rectTransform), "Segment icon must fit above its amount");
                 Check(label.cachedTextGenerator.vertexCount >= label.text.Length * 4 &&
                     label.cachedTextGenerator.characterCountVisible >= label.text.Length, "Quantity glyphs missing from the laid-out canvas");
             }
+        }
+
+        static Sprite ExpectedPrizeArt(PrizeWheelKind kind, int amount) {
+            var assets = home.GetComponent<HomeLevelFlow>().assets;
+            switch (kind) {
+                case PrizeWheelKind.Hammer: return assets.gameplay.Get("boosterHammer");
+                case PrizeWheelKind.Ram: return assets.gameplay.Get("boosterRam");
+                case PrizeWheelKind.Axe: return assets.gameplay.Get("boosterAxe");
+                case PrizeWheelKind.Coins: return amount >= 500 ? assets.home.Find("PrizeWheelCoinPouch") : DailyGiftDesignAssets.Load().coin;
+                case PrizeWheelKind.Life: return assets.home.Find("PrizeWheelLife");
+                case PrizeWheelKind.Rocket:
+                case PrizeWheelKind.Bomb:
+                case PrizeWheelKind.RainbowOrb:
+                case PrizeWheelKind.GoldenSeeker:
+                    return AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/HeartOfTheRain/App/PreLevel/Art/GameplayIdle_{kind}.png");
+                default: throw new ArgumentOutOfRangeException(nameof(kind));
+            }
+        }
+
+        static IEnumerator ReviewCatalog(PrizeWheelPage page) {
+            while (!At(Portrait)) yield return null;
+            Tap(ButtonNamed("Close"));
+            home.State.reduceMotion = true;
+            GameLocale.Select(0);
+            host.Service.Change(profile => { profile.coins = 5000; return true; });
+            int chosen = 0;
+            long now = host.Now();
+            // Only the clock and random draw are fixed; the live button and service still perform each spin.
+            typeof(PlayerProfileHost).GetProperty(nameof(PlayerProfileHost.PrizeWheel), AllInstance)
+                .SetValue(host, new PrizeWheelService(host.Service, () => now, _ => chosen));
+            var report = new PrizeArtReport();
+            int slots = host.PrizeWheel.View().Prizes.Count;
+            for (int test = 0; test <= slots; test++) {
+                bool fullLives = test == slots;
+                chosen = fullLives ? 3 : test;
+                now += 86400;
+                for (int price = 0; price < 2; price++) {
+                    host.Service.Change(profile => {
+                        profile.lives = fullLives ? profile.maxLives : profile.maxLives - 1;
+                        profile.livesRefillDueUnix = fullLives ? 0 : now + LifeRules.RegenerationSeconds;
+                        return true;
+                    });
+                    host.Refresh();
+                    OpenFromHome();
+                    yield return null;
+                    var offer = host.PrizeWheel.View();
+                    Check(offer.IsFree == (price == 0) && offer.CanSpin, "Expected free/paid offer for scripted draw");
+                    CheckQuantities();
+                    var prize = offer.Prizes[chosen];
+                    var selection = Rotor.Find("Prize " + (chosen + 1) + "/Icon").GetComponent<Image>();
+                    string tier = offer.IsFree ? "Free" : "Paid";
+                    if (test == 0 || fullLives) {
+                        Capture(tier + (fullLives ? "FullLives" : "Standard") + "Dial.png");
+                        yield return null;
+                    }
+                    var before = host.Service.Read();
+                    Tap(ButtonNamed("Spin"));
+                    while (!Visible<Image>("Gift prize", .95f) || !Visible<Text>("Gift quantity", .95f)) yield return null;
+                    var after = host.Service.Read();
+                    var receipt = after.prizeWheelSpins.Last();
+                    Check(after.prizeWheelSpins.Count == before.prizeWheelSpins.Count + 1 && receipt.PrizeIndex == chosen
+                        && receipt.Cost == offer.Cost && receipt.Kind == prize.Kind && receipt.Amount == prize.Amount,
+                        "A single spin must award the item and quantity on its selected wedge");
+                    Check(after.coins == before.coins - offer.Cost + (prize.Kind == PrizeWheelKind.Coins ? prize.Amount : 0),
+                        "Actual wallet debit and credit match the displayed spin");
+                    int starter = Array.IndexOf(new[] { PrizeWheelKind.Rocket, PrizeWheelKind.Bomb, PrizeWheelKind.RainbowOrb,
+                        PrizeWheelKind.GoldenSeeker }, prize.Kind);
+                    int tool = Array.IndexOf(new[] { PrizeWheelKind.Hammer, PrizeWheelKind.Axe, PrizeWheelKind.Ram }, prize.Kind);
+                    for (int i = 0; i < before.starting.Length; i++)
+                        Check(after.starting[i] == before.starting[i] + (i == starter ? prize.Amount : 0),
+                            "Starter inventory matches the award");
+                    for (int i = 0; i < before.tools.Length; i++)
+                        Check(after.tools[i] == before.tools[i] + (i == tool ? prize.Amount : 0), "Tool inventory matches the award");
+                    Check(after.lives == before.lives + (prize.Kind == PrizeWheelKind.Life ? prize.Amount : 0), "Life award matches the wheel");
+                    CheckLanding(receipt);
+                    CheckPrizePresentation(receipt);
+                    var icon = Visible<Image>("Gift prize", .95f);
+                    string screenshot = $"Award-{tier}-{chosen + 1}-{prize.Kind}" + (fullLives ? "-FullLives" : "") + ".png";
+                    Capture(screenshot);
+                    report.spins.Add(new PrizeArtCheck {
+                        kind = prize.Kind.ToString(), slot = chosen + 1, cost = receipt.Cost, amount = receipt.Amount,
+                        fullLives = fullLives, segmentAsset = AssetDatabase.GetAssetPath(selection.sprite),
+                        awardAsset = AssetDatabase.GetAssetPath(icon.sprite), screenshot = screenshot
+                    });
+                    while (page.IsSpinning) yield return null;
+                    Tap(ButtonNamed("Close"));
+                    yield return null;
+                }
+            }
+            foreach (var spin in report.spins) {
+                while (!File.Exists(Path.Combine(Output, spin.screenshot))) yield return null;
+            }
+            File.WriteAllText(Path.Combine(Output, "PrizeArtwork.json"), JsonUtility.ToJson(report, true));
         }
 
         static void Finish(Exception error) {
